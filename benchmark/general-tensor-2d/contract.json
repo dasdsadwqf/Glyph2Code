@@ -1,0 +1,11 @@
+{
+ "design": "general-tensor-2d",
+ "options": {},
+ "example": {
+  "gamma": 0,
+  "radial": 0.7,
+  "orientation": 0
+ },
+ "encoding": "由一般二维张量的规范化参数生成椭圆、特征向量轮廓或带分区的鞍形。\n构造 R(γ)diag(1,q)。γ 改变实谱、特征方向以及非鞍形的循环色图位置。\n令 x=2r−1，q=x/(1+sqrt(1−x²))。r=.5 给出秩一线；非实或重复根用特征椭圆，异号实谱用分色凹鞍，同号实谱用凸形。\n整体旋转各特征端点和轮廓，颜色按原 γ/特征方向关系保留。\n固定 viewBox [-1.1,-1.1,2.2,2.2]。用同一 16 级循环色表插值，按实根情形绘 SVG 椭圆轮廓、秩一线或四区鞍。输出 y 坐标取相反号。\n适用范围。图 6 极坐标圆盘单个缩样。规范化奇异值比与旋角确定二维张量形态。\n补充绘制规范。从0弧度起每 π/8 一色，按角度对2π取模，在相邻 RGB 间线性插值取整，末级接首级。 固定标定 {\"rgb\":[[231,76,76],[225,110,83],[222,145,90],[216,176,98],[212,212,105],[178,177,137],[144,144,168],[111,109,178],[83,91,168],[76,104,177],[71,133,148],[65,160,106],[70,182,73],[106,161,66],[146,132,70],[190,104,73]]}",
+ "input": "{ \"gamma\": number; \"radial\": number; \"orientation\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { gamma: number; radial: number; orientation: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"取 γ=0–360°、r=0–1，整体方向为 −180–180°。矩阵整体幅值已规范化，不在此结构输入。\",\"fields\":{\"gamma\":{\"max\":360,\"min\":0,\"type\":\"number\"},\"orientation\":{\"max\":180,\"min\":-180,\"type\":\"number\"},\"radial\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"没有空记录图形。\",\"missing\":\"三项都需提供。\",\"null\":\"不接受未知张量。\",\"zero\":\"r=0 是带号奇异值 q=−1。γ 或整体方向零不额外旋转。\"}},\"fields\":{\"gamma\":{\"meaning\":\"规范化矩阵中的旋转分量角。\",\"unit\":\"度\"},\"orientation\":{\"meaning\":\"规范形画出后的整体方向。\",\"unit\":\"度\"},\"radial\":{\"meaning\":\"规范形第二带号奇异值的径向坐标 r。\",\"unit\":\"归一化比例\"}}}"
+}

@@ -1,0 +1,14 @@
+{
+ "design": "cohort-filter",
+ "options": {},
+ "example": {
+  "drift": 0.8479012399309414,
+  "excludedShown": false,
+  "outgoingDrift": [
+   0.45008883216545315,
+   0.07537613012806199
+  ]
+ },
+ "encoding": "以过程标记和连线显示一次筛选引入的漂移，并显示或折叠被排除分支。\n过程标记和输入边填充由灰至红色标计算，输入边宽等于 baseWidth × (1 + 4 × drift)。\n真值绘制三向门标及分开的两条曲线；假值绘制单门标和一条直线。\n逐路线控制灰红色和按该路线基宽缩放的线宽，省略时使用步骤总漂移。\n固定门标中心、窗口、端点坐标及曲线路段控制点；整体形态由分支可见位决定。各路线的基线粗细和色标校准依据原锚点。 第一槽随唯一路径或分叉第一路绘制；第二槽只在有第二路时生效。\n补充绘制规范。令中心(x,y)、门宽高(w,h)，入线终点 (x,y−h/2−incomingGap)。展开时每路按左右符号 s=−1,+1，从(x+sw,y+h/2+gap)经控制点(x+sw,(outgoing.y+y)/2)以二次曲线到(x+s×branchSpan,outgoing.y)。各路用对应基准宽度乘 (1+4×漂移)。漂移 t 用 RGB(153−2t,153−104t,153−104t)加各路校正，截断取整。 固定标定 {\"filter\":{\"frame\":[63,51],\"center\":[31.069,17.139],\"calibration\":[10.8077,-1,1],\"gate\":[6.4,19],\"tab\":3,\"baseWidth\":1.7437,\"gap\":0,\"incoming\":[26.5,0],\"outgoing\":[31.21,51],\"branchSpan\":18,\"incomingGap\":3,\"outgoingCalibration\":[[5.0673,-1.5,1.5],[23.5,6,8]],\"outgoingBaseWidths\":[1.7645,3.8083]}}",
+ "input": "{ \"drift\": number; \"excludedShown\": true | false; \"outgoingDrift\"?: [number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { drift: number; excludedShown: boolean; outgoingDrift?: [number, number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"输出漂移显式给出两个槽位。单路模式只用第一槽。采用图中多个分支已作测量时的按例颜色和宽度校准。\",\"fields\":{\"drift\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"excludedShown\":{\"type\":\"enum\",\"values\":[true,false]},\"outgoingDrift\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"optional\":true,\"type\":\"tuple\"}},\"states\":{\"empty\":\"拒绝\",\"missing\":\"允许省略 outgoingDrift，输出复用步骤漂移；其余字段须明确给出。\",\"null\":\"拒绝\",\"zero\":\"零漂移保持基宽及参考色，门标及边仍保留。\"}},\"fields\":{\"drift\":{\"meaning\":\"筛选步骤漂移的归一显示量\",\"unit\":\"0–1 显示比例\"},\"excludedShown\":{\"meaning\":\"是否同时显示被排除组\",\"unit\":\"布尔状态\"},\"outgoingDrift\":{\"meaning\":\"两条候选输出路线独立的漂移值\",\"unit\":\"0–1 显示比例\"}}}"
+}

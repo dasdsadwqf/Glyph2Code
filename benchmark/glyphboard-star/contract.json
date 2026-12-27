@@ -1,0 +1,65 @@
+{
+ "design": "glyphboard-star",
+ "options": {
+  "figure": {
+   "mode": "star",
+   "frame": [
+    129,
+    157
+   ],
+   "center": [
+    63.05169998978828,
+    70.00967134208068
+   ],
+   "radius": 62.9356915459553,
+   "startAngle": 0.087909912902578,
+   "background": "#ffffff",
+   "areaColor": "#ffffff",
+   "axisColor": "#c6c6c6",
+   "ringColor": "#d4d4d4",
+   "axisWidth": 2.471905252511503,
+   "ringWidth": 2.4997859121479804,
+   "petalWidth": 1.4997466163616877,
+   "starWidth": 2.654678789920896,
+   "starOpacity": 0.2897497232397879,
+   "showArea": false,
+   "showRing": false,
+   "softness": 0.8873390635706907
+  },
+  "featureKeys": [
+   "feature-1",
+   "feature-2",
+   "feature-3",
+   "feature-4",
+   "feature-5"
+  ],
+  "palettes": {
+   "red": [
+    "#b82c29",
+    "#b82c29",
+    "#b82c29",
+    "#b82c29",
+    "#b82c29"
+   ],
+   "violet": [
+    "#4b316e",
+    "#4b316e",
+    "#4b316e",
+    "#4b316e",
+    "#4b316e"
+   ]
+  }
+ },
+ "example": {
+  "values": [
+   null,
+   0.7995579223157891,
+   0.7692852958080986,
+   0.9371037895488286,
+   0
+  ],
+  "palette": "red"
+ },
+ "encoding": "原刊第 2 页图 2 右、第 3 页 “Glyph Level”。同一类五维记录通过属性值的径向顶点和相邻连线呈现。最高细节级别中，缺失省略对应轴，零值保留空轴。\n每个记录含五个归一显示值。标准数值归一原理为按字段极值线性缩放，定性等级由预设表定位。原图的原始变量名、数据值、类别身份和映射字典未知，此题输入就是归一显示值。figure 的 frame、center、radius、startAngle、轴色和轴线宽固定。依数组顺序从 startAngle 起顺时针每 72° 一个槽，从屏幕向右为角度零。每条有效灰轴从圆心到 R；null 槽不画灰轴。用五个点按槽顺序闭合形成色区。第 i 点离中心 R×v，缺失与零均令色区顶点退到中心。闭区填 palette 首色，opacity 为 starOpacity。只连接两端都存在的相邻顶点，缺失从轮廓去掉两条邻边，合法零值保留边并落在中心。各边用同色和 starWidth。无外环或界外图例。形状在 figure.background 白底上绘制，一并给出轻微高斯模糊参数 softness。右侧相邻图、图注、交互覆盖、图例文字均不属于此处的单个 glyph。花瓣各槽的深浅使用给定色表；原刊的深浅变化量与生成规则未知。",
+ "input": "{ \"values\": [number, number, number | null, number | null, number | null] | [number | null, number, number, number | null, number | null] | [number | null, number | null, number, number, number | null] | [number | null, number | null, number | null, number, number] | [number, number | null, number | null, number | null, number]; \"palette\": \"red\" | \"violet\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: [number | null, number | null, number | null, number | null, number | null]; palette: \"red\" | \"violet\" }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"恰好五维。每项为 0 至 1 或 null。至少一对顺环相邻的维度均达到 0.01。\",\"fields\":{\"palette\":{\"type\":\"enum\",\"values\":[\"red\",\"violet\"]},\"values\":{\"type\":\"union\",\"variants\":[{\"items\":[{\"max\":1,\"min\":0.01,\"type\":\"number\"},{\"max\":1,\"min\":0.01,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0.01,\"type\":\"number\"},{\"max\":1,\"min\":0.01,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0.01,\"type\":\"number\"},{\"max\":1,\"min\":0.01,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0.01,\"type\":\"number\"},{\"max\":1,\"min\":0.01,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0.01,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0.01,\"type\":\"number\"}],\"type\":\"tuple\"}]}},\"states\":{\"empty\":\"拒绝空记录及没有上述非零支撑的输入。\",\"missing\":\"拒绝缺字段和欠长数组。\",\"null\":\"对应灰轴省略，保留角槽。\",\"zero\":\"保留整长灰轴，编码长度为零。\"}},\"fields\":{\"palette\":{\"meaning\":\"两个原刊可辨的显示色系列。类别名仅标识配色。\",\"unit\":\"离散色系\"},\"values\":{\"meaning\":\"按原图五个匿名特征轴的显示顺序提供归一量。\",\"unit\":\"无量纲 [0,1]\"}}}"
+}

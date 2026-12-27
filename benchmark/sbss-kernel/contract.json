@@ -1,0 +1,61 @@
+{
+ "design": "sbss-kernel",
+ "propsType": "{ record: { \"id\": \"printed-minimum-2\"; \"innerRadiusKm\": number; \"outerRadiusKm\": number } | null; context: {  }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "id": "printed-minimum-2",
+   "innerRadiusKm": 0,
+   "outerRadiusKm": 50
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "内外值须满足 0≤内≤外≤55 公里。画布和缩放限制使边界完全在固定框内；半径顺序由生产生成器检查。",
+  "fields": {
+   "record": {
+    "fields": {
+     "id": {
+      "type": "enum",
+      "values": [
+       "printed-minimum-2"
+      ]
+     },
+     "innerRadiusKm": {
+      "max": 55,
+      "min": 0,
+      "type": "number"
+     },
+     "outerRadiusKm": {
+      "max": 55,
+      "min": 0,
+      "type": "number"
+     }
+    },
+    "nullable": true,
+    "orderedKeys": [
+     "innerRadiusKm",
+     "outerRadiusKm"
+    ],
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "states": {
+   "empty": "正半径相等为空面积核，不填灰。",
+   "missing": "已知记录须同时给内外界，ID 为冻结测试标识。",
+   "null": "null 是核范围未知。",
+   "zero": "外半径零为明确零核；内半径零且外半径正为实心圆。"
+  }
+ },
+ "fields": {
+  "record": {
+   "meaning": "空间核的明确内外半径。",
+   "unit": "公里"
+  }
+ },
+ "encoding": "同一尺度下以圆或圆环表示空间核的径向覆盖。\n以每公里像素比例将内外半径换算到屏幕，外圆填灰，内圆按偶奇规则挖开；环内外边界以黑线强调。\n原刊视框为 53×54，中心 [26.46493038, 27.85216792]，每公里 0.37808384118059574 像素，描边 1.2441758603147517 像素。实心核的内部没有描边；零、空面积和未知状态没有可见圆。\n适用范围。原刊第 8 页图 10(a) 排名归一化面板左侧的最小实心空间核。原文明确内外半径为 0 和 50 公里。内外半径共享以原刊投影校准的显示比例，内半径挖出白孔，外半径控制覆盖外界。描边、画布和灰色保持固定，原刊其余核的确切半径及敏感度数值未知。"
+}

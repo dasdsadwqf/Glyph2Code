@@ -1,0 +1,117 @@
+{
+ "design": "acseeker",
+ "options": {
+  "frame": [
+   177,
+   174
+  ],
+  "center": [
+   87.6984459286272,
+   88.7939408109362
+  ],
+  "radius": 79.79630122456949,
+  "holeRatio": 0.4840277031980749,
+  "splitRatio": 0.7616616284468498,
+  "startAngle": -90,
+  "borderWidth": 2.5,
+  "titleCategories": [
+   {
+    "id": "junior",
+    "label": "junior",
+    "color": "#e5e5ea"
+   },
+   {
+    "id": "intermediate",
+    "label": "intermediate",
+    "color": "#bfbfcc"
+   },
+   {
+    "id": "senior",
+    "label": "senior",
+    "color": "#9a9aad"
+   }
+  ],
+  "citationCategories": [
+   {
+    "id": "Q0",
+    "label": "Q0",
+    "color": "#e2e3e5"
+   },
+   {
+    "id": "Q1",
+    "label": "Q1",
+    "color": "#cfd1d1"
+   },
+   {
+    "id": "Q2",
+    "label": "Q2",
+    "color": "#b9bbbc"
+   },
+   {
+    "id": "Q3",
+    "label": "Q3",
+    "color": "#9fa2a3"
+   },
+   {
+    "id": "Q4",
+    "label": "Q4",
+    "color": "#6f6f6f"
+   }
+  ],
+  "citationOrderByTitle": [
+   [
+    "Q0",
+    "Q2",
+    "Q4",
+    "Q1",
+    "Q3"
+   ],
+   [
+    "Q1",
+    "Q3",
+    "Q0",
+    "Q2",
+    "Q4"
+   ],
+   [
+    "Q2",
+    "Q0",
+    "Q1",
+    "Q3",
+    "Q4"
+   ]
+  ]
+ },
+ "example": {
+  "titleWeights": [
+   0.31666666666666665,
+   0.23281249999999998,
+   0.45052083333333337
+  ],
+  "citationWeights": [
+   [
+    0.412280701754386,
+    0.0,
+    0.1924342105263158,
+    0.0,
+    0.39528508771929827
+   ],
+   [
+    0.0,
+    0.615958240119314,
+    0.0,
+    0.3840417598806861,
+    0.0
+   ],
+   [
+    0.7048169556840077,
+    0.0,
+    0.2951830443159923,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "encoding": "绘制图 5(A) 的职业序列事件两层环。固定圆心、半径、孔比例、分界和颜色，见 options。从 12 点顺时针。内环三段按初、中、高级顺序，角宽=360°×对应 titleWeights/总和。外环每个职级保留同样起止角，在该角域内按该职级 citationWeights 的 Q0–Q4 权重/行和细分；显示顺序由 options.citationOrderByTitle 给出，和输入 Q0 至 Q4 顺序区分。零权重不画。内环从 holeRatio×外半径到 splitRatio×外半径，外环从该分界到外半径。边为白色，线宽 borderWidth。图 5(A) 的权重来自角宽估读，没有原职业事件人数或精确分档边界。不要画黑色图例引线或说明。",
+ "input": "{ \"titleWeights\": [number, number, number]; \"citationWeights\": [[number, number, number, number, number], [number, number, number, number, number], [number, number, number, number, number]] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {titleWeights:[number,number,number]; citationWeights:[[number,number,number,number,number],[number,number,number,number,number],[number,number,number,number,number]]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"三职级至少各有非零权重，每行至少有一个允许档权重非零。引用档行内独立归一。\",\"fields\":{\"citationWeights\":{\"items\":[{\"items\":[{\"max\":1,\"min\":0.03,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0.03,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0.03,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"}],\"type\":\"tuple\"},\"titleWeights\":{\"items\":[{\"max\":1,\"min\":0.05,\"type\":\"number\"},{\"max\":1,\"min\":0.05,\"type\":\"number\"},{\"max\":1,\"min\":0.05,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"不评价全空组。\",\"missing\":\"提供三个职级权重及完整 3×5 行。\",\"null\":\"不允许缺失。\",\"zero\":\"零引用档不画扇区。\"}},\"fields\":{\"citationWeights\":{\"meaning\":\"每个职级内，Q0 至 Q4 引用档的相对量。\",\"unit\":\"行内权重\"},\"titleWeights\":{\"meaning\":\"初级、中级、高级的相对职业序列事件量。\",\"unit\":\"比例权重\"}}}"
+}

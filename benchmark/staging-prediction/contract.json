@@ -1,0 +1,19 @@
+{
+ "design": "staging-prediction",
+ "options": {},
+ "example": {
+  "sectors": [
+   {
+    "percent": 0.9
+   },
+   {
+    "percent": 59.6
+   },
+   {
+    "percent": 39.5
+   }
+  ]
+ },
+ "encoding": "以等角扇区的相对填充对比分期变量各状态的模型概率。\n以本节点最大百分数 pmax 为径向标尺。各扇半径 R×p/pmax，起点 −90° 且各扇 120°。并列最大同样全半径。\n图 5 预测例形的 208×214 裁框，中心 (112.2992,107.85)，R=102.4164。中心没有观察窗的遮罩，采用黑色扇。 已修订右缘以包含原刊完整外圈，评分画布宽 219。\n适用范围。图 5(c) 的三状态计算分期，以最大概率对应满半径，其余扇片按概率与最大值的比率绘制；不绘外围概率标签。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。更正尺寸为 219×214。先放白色圆盘，扇面 #222，分隔线 #999、不透明度 .6、线宽 .78×.023R，末画 #383838 外圈，宽 .023R。设计常量（按原设计坐标，名称仅为标注，不增加输入字段）{\"center\":[112.2992,107.85],\"radius\":102.4164}。公开示例的 viewBox 为 0 0 219 214。有按数据扩界规定时按该规定调整。",
+ "input": "{ \"sectors\": [{ \"percent\": number }, { \"percent\": number }, { \"percent\": number }] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { sectors: [{percent:number},{percent:number},{percent:number}] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"固定三槽，百分率分别为 0–100，合计为 100。\",\"fields\":{\"sectors\":{\"items\":[{\"fields\":{\"percent\":{\"max\":100,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"percent\":{\"max\":100,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"percent\":{\"max\":100,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"referenceGuard\":\"staging-prediction\",\"states\":{\"empty\":\"空列表没有预测含义。\",\"missing\":\"所有槽必须提供百分数。\",\"null\":\"缺少概率不可用 null 渲染。\",\"zero\":\"单零槽不画对应区。全零不能构成概率分布。\"}},\"fields\":{\"sectors\":{\"meaning\":\"按图面三槽顺序列出模型预测分布。\",\"unit\":\"百分数\"}}}"
+}

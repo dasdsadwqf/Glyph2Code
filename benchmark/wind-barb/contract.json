@@ -1,0 +1,85 @@
+{
+ "design": "wind-barb",
+ "propsType": "{ record: { \"id\": \"wind\"; \"speedKnots\": number | null; \"fromBearingDegrees\": number | null }; context: {  }; options: { \"style\": { \"shaftLength\": number; \"shaftWidth\": number; \"featherWidth\": number; \"fullFeatherAxial\": number; \"fullFeatherCross\": number; \"halfFeatherAxial\": number; \"halfFeatherCross\": number; \"featherSpacing\": number; \"loneHalfFeatherInset\": number; \"flagAxial\": number; \"flagCross\": number; \"flagFeatherGap\": number; \"calmRadii\": Array<number>; \"calmWidths\": Array<number>; \"edgeSoftness\": number; \"strokeColor\": string; \"background\": string; \"padding\": number } } }",
+ "fixedOptions": {
+  "style": {
+   "shaftLength": 220,
+   "shaftWidth": 6,
+   "featherWidth": 4,
+   "fullFeatherAxial": 44,
+   "fullFeatherCross": 43,
+   "halfFeatherAxial": 22,
+   "halfFeatherCross": 21,
+   "featherSpacing": 22,
+   "loneHalfFeatherInset": 23,
+   "flagAxial": 45,
+   "flagCross": 42,
+   "flagFeatherGap": 21,
+   "calmRadii": [
+    9,
+    15
+   ],
+   "calmWidths": [
+    2,
+    3
+   ],
+   "edgeSoftness": 1,
+   "strokeColor": "#101010",
+   "background": "#ffffff",
+   "padding": 8
+  }
+ },
+ "example": {
+  "record": {
+   "id": "wind",
+   "speedKnots": 15,
+   "fromBearingDegrees": 315
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "速度以节输入。用最近 5 节编码，正中点向上。来向从北起顺时针；360 与 0 同向。",
+  "fields": {
+   "record": {
+    "fields": {
+     "fromBearingDegrees": {
+      "max": 360,
+      "min": 0,
+      "nullable": true,
+      "type": "number"
+     },
+     "id": {
+      "type": "enum",
+      "values": [
+       "wind"
+      ]
+     },
+     "speedKnots": {
+      "max": 100,
+      "min": 0,
+      "nullable": true,
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "states": {
+   "empty": "不接受空对象。",
+   "missing": "三个字段均提供，速度或方向未知用 null。",
+   "null": "速度未知或非静风来向未知时不画风羽。两种未知在元数据区分。",
+   "zero": "落在零节档画双圈，方位不会旋转双圈。"
+  }
+ },
+ "fields": {
+  "record": {
+   "meaning": "单测点水平风记录，速度和来向分别提供。",
+   "unit": "节、从北顺时针的度"
+  }
+ },
+ "encoding": "一枚标准风羽表示单测点的水平风速度及来向。风杆由测量端指向来风，北为 0°。用最近 5 节编码；每 50 节一个三角旗，余量每 10 节一根长羽、余 5 节一根短羽。静风画两个同心圆，不画杆。未知速度或未知的非静风方向不画风羽。所有显示样式取固定配置，背景无测量格线。图例的纸面角度未用作实际风向。\n256×256 是显示窗口。根 SVG 用下述设计坐标的 viewBox，xMidYMid meet 等比居中，只缩放一次，留白透明。尺寸均取 options.style。速度为 null，或量化后非静风而方向为 null 时保留空 SVG，无杆、环、文字或占位符。先按最近 5 节量化（正中点向上），量化为零无论方向如何均只画同心空心圆，按 calmRadii 和 calmWidths 配对。其余以测量点为原点，沿局部 +x 画杆，整组绕原点旋转 fromBearingDegrees−90 度，羽及旗在局部 +y 一侧。\n从杆端向原点排旗，步长为 flagAxial+flagFeatherGap。旗锚点 x 对应实心三角形 (x−flagAxial,0)、(x,0)、(x,flagCross)。首羽相对杆端内退旗数乘旗步长；无旗且仅一根短羽时改用 loneHalfFeatherInset。先长后短，锚点依次向内间隔 featherSpacing，羽尖从锚点加对应的 (Axial,Cross)。杆长通常为 shaftLength；若最内锚点或旗底的内退量达到杆长，改取该最大内退量加 max(shaftWidth,featherSpacing)。杆和羽均为圆头，按配置宽度和 strokeColor 绘制。\n以旋转后的实际图形求轴对齐包围盒。计入各端点的半线宽、三角形顶点或静风圆的最外缘，四边再各加 padding+4×edgeSoftness 作为动态 viewBox。高斯模糊标准差为 edgeSoftness。"
+}

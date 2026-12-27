@@ -1,0 +1,17 @@
+{
+ "design": "ego-slider-diverging",
+ "options": {},
+ "example": {
+  "density": 1,
+  "first": 30.39948,
+  "second": 16.528,
+  "alters": [
+   37.521,
+   13.739722222222223,
+   23.93375,
+   24.805527777777776
+  ]
+ },
+ "encoding": "一枚 ego 在某时间步的两层显示。外圈四类构成按给定非负权重归一，按固有色顺序排列。first 和 second 是外、内圆的显示半径。历史接口名 density 只表示比较色代理；负值混合紫色，正值混合黄色，零为白色，绝对值决定混合强度。原刊的比较色用来区分一阶与二阶 alter 数量孰多，当前任务不从屏幕半径推断人数或色标换算。\n适用范围。图 5(a) Alternative 2 单个快照。纸面尺寸和色标是显示代理，无法恢复实际网络节点数及原归一化。原刊的其他快照布局及图 5(b) 时步连线另行保留。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。以原点为中心，视框半边长为 max(32,first,second,radius)+4，其中未提供的 radius 按 0 计。四类顺序色为 #98c456、#74a2be、#c9caca、#e37871，白色分隔宽 0.4。中心负端 #7a65a8，正端 #fad6af，按 sRGB 与白色混合。",
+ "input": "{ \"density\": number; \"first\": number; \"second\": number; \"alters\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {density:number; first:number; second:number; alters:number[]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"四个类别固定有序，各权重只用来计算构成。中心内圈的半径不得超过类别饼外半径。发散值表示当前演示色标，没有可追溯人数差换算。 数据输入中的长度为演示显示位，实际网络数值未知。\",\"fields\":{\"alters\":{\"items\":{\"max\":100,\"min\":0,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"density\":{\"max\":1,\"min\":-1,\"type\":\"number\"},\"first\":{\"max\":34,\"min\":0,\"type\":\"number\"},\"second\":{\"max\":34,\"min\":0,\"type\":\"number\"}},\"orderedPairs\":[[\"second\",\"first\"]],\"states\":{\"empty\":\"拒绝空记录。数组采用指定槽数，空视觉结果通过合法零值表示。\",\"missing\":\"拒绝省略任何必要显示输入。\",\"null\":\"此显示契约不接受 null；缺失原始数据见来源字段。\",\"zero\":\"全零类别权重无彩色扇区，零半径或条高对应退化图形。density=0 为白色。\"}},\"fields\":{\"alters\":{\"meaning\":\"四个类别 新增、变弱、不变、增强 的相对数量权重。\",\"unit\":\"非负相对权重\"},\"density\":{\"meaning\":\"旧接口沿用的字段名。这里只指内圆紫色至黄色的有符号显示比较值，并不表示网络密度。\",\"unit\":\"相对尺度 −1–1\"},\"first\":{\"meaning\":\"外圈的显示半径，具体人数与原刊半径换算未知。\",\"unit\":\"SVG 显示单位\"},\"second\":{\"meaning\":\"内圈的显示半径，具体人数与原刊半径换算未知。\",\"unit\":\"SVG 显示单位\"}}}"
+}

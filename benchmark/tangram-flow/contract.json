@@ -1,0 +1,34 @@
+{
+ "design": "tangram-flow",
+ "options": {
+  "frame": [
+   -44,
+   -44,
+   88,
+   88
+  ],
+  "center": [
+   0,
+   0
+  ],
+  "basisLength": 52,
+  "halfGap": 0.25,
+  "totalFill": "#b3de69",
+  "firstTimeFill": "#bc80bd"
+ },
+ "example": {
+  "angle": 0,
+  "sides": [
+   {
+    "size": 0.92517,
+    "share": 0.3981364821386203
+   },
+   {
+    "size": 0,
+    "share": 0
+   }
+  ]
+ },
+ "encoding": "中心 (0,0)，视图 -44 -44 88 88。对每向先计算 a=52√size/√2，第一次访客内片用 b=a×(share+√share)/2。按负向 s=−1、正向 s=+1，半尺度 t 的三点为 (s×0.25,−t)、(s×(t+0.25),0)、(s×0.25,t)。外绿 #b3de69，内紫 #bc80bd。整对以中心按 angle 顺时针旋转。两向共享一套显示尺度；原刊没有公开人次数值与图面的标定。遵循第 4.2 节平均比值规则。地图蓝色连线、房间标签和讲解模板的箭头被排除。\n适用范围。一个 glyph 显示两个房间之间的双向访客总量及对应的首次通行占比。图 5(b) 是可见单方向的样例，图 5(a,c) 与图 6 提供双向与房间连线旋转。固定沿房间连线的箭头式对向三角，保留原图 5 讲解模板身份。",
+ "input": "{ \"sides\": [{ \"size\": number; \"share\": number }, { \"size\": number; \"share\": number }]; \"angle\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { sides: [negative: Side, positive: Side]; angle:number }; type Side = { size:number; share:number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"每向分别支持 0–1 的总量显示尺度和首次比例。角度自屏幕正右顺时针。\",\"fields\":{\"angle\":{\"max\":180,\"min\":-180,\"type\":\"number\"},\"sides\":{\"items\":[{\"fields\":{\"share\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"size\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"share\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"size\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"拒绝\",\"missing\":\"拒绝\",\"null\":\"拒绝\",\"zero\":\"单向 size=0 时该向退化；share=0 只保留该向外三角。angle=0 是水平朝向。\"}},\"fields\":{\"angle\":{\"meaning\":\"自屏幕右向顺时针的连线朝向。\",\"unit\":\"度\"},\"sides\":{\"meaning\":\"双向依次为局部朝左、朝右；size 是图面归一总通行尺度，share 是该向首次通行相对比例。\",\"unit\":\"归一化比例\"}}}"
+}

@@ -1,0 +1,129 @@
+{
+ "design": "lbsn-anonymization-displacement",
+ "propsType": "{ record: { \"variant\": \"displacement\"; \"points\": Array<{ \"id\": \"synthetic-local-1\" | \"synthetic-local-2\" | \"synthetic-local-3\" | \"synthetic-local-4\" | \"synthetic-local-5\" | \"synthetic-local-6\"; \"offset\": [number, number] | null }> | null }; context: {  }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "variant": "displacement",
+   "points": [
+    {
+     "id": "synthetic-local-1",
+     "offset": [
+      0,
+      31
+     ]
+    },
+    {
+     "id": "synthetic-local-2",
+     "offset": [
+      28,
+      33
+     ]
+    },
+    {
+     "id": "synthetic-local-3",
+     "offset": [
+      40,
+      9
+     ]
+    },
+    {
+     "id": "synthetic-local-4",
+     "offset": [
+      -32,
+      12
+     ]
+    },
+    {
+     "id": "synthetic-local-5",
+     "offset": [
+      -25,
+      -40
+     ]
+    },
+    {
+     "id": "synthetic-local-6",
+     "offset": [
+      -5,
+      -20
+     ]
+    }
+   ]
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "匿名位置固定为局部原点；同一共同尺度投影至每个原点，局部点 ID 唯一。",
+  "fields": {
+   "record": {
+    "fields": {
+     "points": {
+      "items": {
+       "fields": {
+        "id": {
+         "type": "enum",
+         "values": [
+          "synthetic-local-1",
+          "synthetic-local-2",
+          "synthetic-local-3",
+          "synthetic-local-4",
+          "synthetic-local-5",
+          "synthetic-local-6"
+         ]
+        },
+        "offset": {
+         "items": [
+          {
+           "max": 45,
+           "min": -45,
+           "type": "number"
+          },
+          {
+           "max": 45,
+           "min": -45,
+           "type": "number"
+          }
+         ],
+         "nullable": true,
+         "type": "tuple"
+        }
+       },
+       "type": "object"
+      },
+      "maxItems": 6,
+      "minItems": 0,
+      "nullable": true,
+      "type": "array",
+      "uniqueBy": [
+       "id"
+      ]
+     },
+     "variant": {
+      "type": "enum",
+      "values": [
+       "displacement"
+      ]
+     }
+    },
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "states": {
+   "empty": "空点集为已知无有效射线。",
+   "missing": "点集键必填，点 ID 非空。",
+   "null": "null 偏移不画对应射线，null 点集只保留匿名中心。",
+   "zero": "零偏移在匿名化中心。"
+  }
+ },
+ "fields": {
+  "record": {
+   "meaning": "一处匿名位置周围的原始位置局部偏移，每个原点占一条射线和一个端点。",
+   "unit": "局部空间距离单位"
+  }
+ },
+ "encoding": "绘制 Fig.5(c)(d) 匿名位置周围的原始位置：中央紫点为匿名位置，各原点为蓝色端点。射线方向为以匿名位置为原点指向原点的方向，长度按欧氏距离共同缩放。偏移 [x,y] 在 SVG 中映射为 (cx+k×x,cy−k×y)，k 固定为 2。局部点 ID 仅控制可追踪性。轴尺、标号、附近曲线不是该 glyph 的数据通道。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。offset=(x,y) 时端点为中心加 (2x,−2y)。中心半径 3.4、色 #e917e9，端点半径 2.5、色 #a7eefd。连线和点边用 #343b41，宽分别为 1.25、1.15。未知偏移跳过，列表为空或未知仍保留中心。设计常量（按原设计坐标，名称仅为标注，不增加输入字段）{\"options.center\":[132.08,122.2],\"options.pixelsPerDistance\":2}。公开示例的 viewBox 为 0 0 254 260。有按数据扩界规定时按该规定调整。"
+}

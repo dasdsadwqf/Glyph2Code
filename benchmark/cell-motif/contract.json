@@ -1,0 +1,33 @@
+{
+ "design": "cell-motif",
+ "options": {},
+ "example": {
+  "occurrence": 2.140316,
+  "phenotypes": [
+   {
+    "name": "Phenotype 1",
+    "mean": 0.353472,
+    "deviation": 0.206944,
+    "cutoutInset": 7.25,
+    "color": "#1977b4"
+   },
+   {
+    "name": "Phenotype 2",
+    "mean": 0.646528,
+    "deviation": 0.214583,
+    "cutoutInset": 4.75,
+    "color": "#269f48"
+   }
+  ],
+  "significance": {
+   "contrast": 0.6,
+   "size": 89,
+   "corner": [
+    359,
+    9
+   ]
+  }
+ },
+ "encoding": "环形微环境符号呈现中心细胞表型、邻域组成和可选的聚合差异。\n中心半径=50√occurrence，故中心盘面积与录入相对出现量成正比。\n按各 mean / Σmean 分配环扇角。差异挖空角约为 360°×deviation/Σmean，起点由 cutoutInset 定位并裁在本扇区内。\n以 round(255×(1−contrast)) 作为三角各通道。几何固定，contrast 只改明暗。\n图 10(d) 的 372×375 白底，中心盘色固定为红，环上邻域以蓝和绿显示，右上固定三角用灰度强调。 表型名与类别色固定。单独改变相对平均权重时重算各扇角，挖空起点按内缩角设置，端点不会越过所属扇区。\n适用范围。图 10(d) 的双邻域表型与右上显著性标记。用原刊转写的显示代理，真实细胞计数、统计显著性与量纲未知。",
+ "input": "{ \"occurrence\": number; \"phenotypes\": [{ \"name\": \"Phenotype 1\"; \"mean\": number; \"deviation\": number; \"cutoutInset\": number; \"color\": \"#1977b4\" }, { \"name\": \"Phenotype 2\"; \"mean\": number; \"deviation\": number; \"cutoutInset\": number; \"color\": \"#269f48\" }]; \"significance\": { \"contrast\": number; \"size\": 89; \"corner\": [359, 9] } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { occurrence: number; phenotypes: {name:string;mean:number;deviation:number;cutoutInset:number;color:string}[]; significance: {contrast:number;size:number;corner:[number,number]} }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"固定两个邻域表型与一个聚合显著性标记。正 mean 为相对非负权重，内部联合归一，不是输入真实细胞计数。显著性不是原 p 值。\",\"fields\":{\"occurrence\":{\"max\":3.5,\"min\":0,\"type\":\"number\"},\"phenotypes\":{\"items\":[{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#1977b4\"]},\"cutoutInset\":{\"max\":12,\"min\":0,\"type\":\"number\"},\"deviation\":{\"max\":0.5,\"min\":0,\"type\":\"number\"},\"mean\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"name\":{\"type\":\"enum\",\"values\":[\"Phenotype 1\"]}},\"type\":\"object\"},{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#269f48\"]},\"cutoutInset\":{\"max\":12,\"min\":0,\"type\":\"number\"},\"deviation\":{\"max\":0.5,\"min\":0,\"type\":\"number\"},\"mean\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"name\":{\"type\":\"enum\",\"values\":[\"Phenotype 2\"]}},\"type\":\"object\"}],\"type\":\"tuple\"},\"significance\":{\"fields\":{\"contrast\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"corner\":{\"items\":[{\"type\":\"enum\",\"values\":[359]},{\"type\":\"enum\",\"values\":[9]}],\"type\":\"tuple\"},\"size\":{\"type\":\"enum\",\"values\":[89]}},\"type\":\"object\"}},\"states\":{\"empty\":\"无类别的空数组拒绝。\",\"missing\":\"需两个完整表型及其锚点显著性数据。\",\"null\":\"未知数不能代零。\",\"zero\":\"中心出现量零无中心盘，mean 全零无环扇。deviation 零无挖空，contrast 零为白。\"}},\"fields\":{\"occurrence\":{\"meaning\":\"当前中心表型的相对 motif 出现量显示值。\",\"unit\":\"相对面积份额\"},\"phenotypes\":{\"meaning\":\"两个有固定色和顺序的邻域表型，含非负平均频数权与频数差异及其切缺起点偏移。\",\"unit\":\"相对份额、图面角与 sRGB\"},\"significance\":{\"meaning\":\"图面所用显著性三角的灰度代理及定长位置。\",\"unit\":\"0–1 对比值与显示长度\"}}}"
+}

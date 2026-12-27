@@ -1,0 +1,88 @@
+{
+ "design": "textflow-event",
+ "propsType": "{ record: { \"id\": \"NEW-505cd15268f1-p004-a786e768b0:1\"; \"beforeTopics\": Array<\"demo-A\" | \"demo-B\" | \"demo-C\" | \"demo-D\"> | null; \"afterTopics\": Array<\"demo-A\" | \"demo-B\" | \"demo-C\" | \"demo-D\"> | null; \"importance\": number | null } | null; context: {  }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "id": "NEW-505cd15268f1-p004-a786e768b0:1",
+   "beforeTopics": [],
+   "afterTopics": [
+    "demo-B"
+   ],
+   "importance": 0.9757604896180858
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "主题 ID 在同一时段内唯一。重要性在图中既定的 0–1 域，采用 0.6–1.4 的固定示例缩放；不把源截图当作真实事件列表。 隐藏输入先各生成出生、消亡、分裂、合并样例，再覆盖拓扑已知而重要性未知；连续、无事件、复杂拓扑和集合未知在合法记录中仍有独立状态。",
+  "fields": {
+   "record": {
+    "fields": {
+     "afterTopics": {
+      "items": {
+       "type": "enum",
+       "values": [
+        "demo-A",
+        "demo-B",
+        "demo-C",
+        "demo-D"
+       ]
+      },
+      "maxItems": 4,
+      "minItems": 0,
+      "nullable": true,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "beforeTopics": {
+      "items": {
+       "type": "enum",
+       "values": [
+        "demo-A",
+        "demo-B",
+        "demo-C",
+        "demo-D"
+       ]
+      },
+      "maxItems": 4,
+      "minItems": 0,
+      "nullable": true,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "id": {
+      "type": "enum",
+      "values": [
+       "NEW-505cd15268f1-p004-a786e768b0:1"
+      ]
+     },
+     "importance": {
+      "max": 1,
+      "min": 0,
+      "nullable": true,
+      "type": "number"
+     }
+    },
+    "nullable": true,
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "states": {
+   "empty": "前后均为空时为无事件。",
+   "missing": "可选字段按组件默认行为处理，必填字段缺失为无效输入。",
+   "null": "任一集合或重要性未知会显示相应未知状态。",
+   "zero": "重要性零取演示最小尺度。"
+  }
+ },
+ "fields": {
+  "record": {
+   "meaning": "时段前后的主题集合、事件重要性与来源标识。",
+   "unit": "主题标识及归一化重要量"
+  }
+ },
+ "encoding": "用局部符号显示一个主题在连续时段的出生、消亡、分裂或合并。\n空到有为出生标记，有到空为消亡；一到多是分裂，多到一为合并。重要性控制整体缩放。无类型或信息不足时保留组件状态。\n四类形态分别使用实心或空心椭圆及双臂合并/分叉线段，保留来源颜色与样式。\n补充绘制规范。各分支按各自局部样式再应用重要性缩放。split 从左侧主干分往右上和右下，merge 反向，armLength 表示水平投影，upperHeight、lowerHeight 表示两臂纵向偏移。 固定标定 {\"style\":{\"birth\":{\"radii\":[6.31361771,6.31362915],\"stroke\":\"#a75656\",\"width\":0.53100002,\"fill\":\"#a75756\"},\"death\":{\"radii\":[5.31463242,5.31463242],\"stroke\":\"#a75656\",\"width\":2.12599993},\"split\":{\"stemLength\":5.85400391,\"armLength\":4.7749939,\"upperHeight\":5.13699341,\"lowerHeight\":5.13800049,\"stroke\":\"#a75756\",\"width\":5.84600019},\"merge\":{\"stemLength\":5.85400391,\"armLength\":4.7749939,\"upperHeight\":5.13699341,\"lowerHeight\":5.13800049,\"stroke\":\"#6b574c\",\"width\":5.84600019},\"background\":\"#ffffff\",\"padding\":1}}\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。重要性由 [0,1] 线性映射到 [.6,1.4]，对端点截断。无法判定事件或重要性未知时不绘制事件标记。不同事件共享同一比较视框。公开示例的 viewBox 为 -13.28781 -12.28399 26.57561 24.56939。有按数据扩界规定时按该规定调整。"
+}

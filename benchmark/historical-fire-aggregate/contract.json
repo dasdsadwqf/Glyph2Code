@@ -1,0 +1,12 @@
+{
+ "design": "historical-fire-aggregate",
+ "options": {},
+ "example": {
+  "count": 207,
+  "startYear": 2010,
+  "endYear": 2017,
+  "hasLargeFire": true
+ },
+ "encoding": "用一块分区圆形摘要显示区域内的火灾总数、首末年份和是否包含大型火灾。\n圆左上显示次数文字，并以现有分段线性色标映射浅黄至深红；色标在 207 饱和。\n与 endYear 组合为底部的年份范围文字。\n与 startYear 组合为底部的年份范围文字。\n为真时右上绘米白火焰以及底线，并更改该区底色；否则使用灰底。\n左上、右上各占四分之一圆；底半圆为紫色年份区。固定外半径、圆心与字体。 灰色和火焰表示是否触发原刊的 100 英亩阈值，独立于总次数。颜色采样控制点（次数、RGB）为 [[0,[243,248,164]],[8,[232,236,145]],[35,[229,211,88]],[207,[173,62,89]]]。 固定布局（显示单位） {\"center\":[48.0,49.05000000000001],\"radius\":39.0,\"reference\":[50,364,98,100]}。\n适用范围。图 2(e)、第 4.3 与 5.1 节。左上为火灾次数及颜色，右上火焰表示至少有一场超过 100 英亩的火灾。下半圆是首末年份。",
+ "input": "{ \"count\": number; \"startYear\": number; \"endYear\": number; \"hasLargeFire\": true | false } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { count: number; startYear: number; endYear: number; hasLargeFire: boolean }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"至少一场火灾。首末年份属于原刊数据覆盖的 2010–2017，末年不早于首年。\",\"fields\":{\"count\":{\"max\":250,\"min\":1,\"type\":\"integer\"},\"endYear\":{\"max\":2017,\"min\":2010,\"type\":\"integer\"},\"hasLargeFire\":{\"type\":\"enum\",\"values\":[true,false]},\"startYear\":{\"max\":2017,\"min\":2010,\"type\":\"integer\"}},\"orderedPairs\":[[\"startYear\",\"endYear\"]],\"states\":{\"empty\":\"拒绝\",\"missing\":\"拒绝\",\"null\":\"拒绝\",\"zero\":\"零场没有此区域摘要。\"}},\"fields\":{\"count\":{\"meaning\":\"聚合区域中的火灾次数\",\"unit\":\"次\"},\"endYear\":{\"meaning\":\"所收集火灾的结束年份\",\"unit\":\"公历年\"},\"hasLargeFire\":{\"meaning\":\"是否至少出现一场超过 100 英亩的火灾\",\"unit\":\"布尔状态\"},\"startYear\":{\"meaning\":\"所收集火灾的开始年份\",\"unit\":\"公历年\"}}}"
+}

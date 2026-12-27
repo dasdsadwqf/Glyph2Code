@@ -1,0 +1,36 @@
+{
+ "design": "disk-arrow",
+ "options": {},
+ "example": {
+  "vectors": [
+   [
+    0,
+    95,
+    17
+   ],
+   [
+    48,
+    132,
+    29
+   ],
+   [
+    -48,
+    177,
+    30
+   ]
+  ],
+  "options": {
+   "metric": "AAD",
+   "directionMean": "unit-vector",
+   "zeroDirection": "ignore",
+   "magnitudeScale": 1,
+   "dispersionScale": 1,
+   "diskScale": 70,
+   "diskMapping": "radius",
+   "minDiskRadius": 4,
+   "minHeadLength": 8
+  }
+ },
+ "encoding": "用带圆盘的三维箭头概括一组向量的平均方向、平均幅值和离散程度。\n计算模长平均与分散，以及所选算法的平均方向和方向角离散。箭轴指向平均方向，总长表平均模长，箭头长和尾盘尺寸分别表示模长和方向离散。\nAAD 为平均绝对偏差，MAD 取绝对偏差的中位数，variance 对当前偏差值取平方均值。平均方向可按单位向量或原向量平均。尾盘可令半径或面积与离散量成正比；箭头长不超过总长。\nCanvas 生成三部分三维网格和投影，使用原实例的相机、材质、固定圆盘厚度与轴宽。 忽略零向量方向时仍保留该向量幅值；error 禁止该输入。min 尺度只在低于门槛时起作用，使用同向等长的小组单独核验。\n补充绘制规范。相机按右手系依次绕固定 Y、X、Z 轴旋转，角度按度给出。投影横轴向右、纵轴向上，视图深度较大者在前。尾端位于 tail，屏幕位移等于投影位移乘 scale。几何绕平均轴等角分段，phase 是圆周初相位，轴半径、圆盘厚度和材质固定，数据仍决定轴向、长度与盘半径。 固定标定 {\"frame\":[124,209],\"tail\":[63.55801029,183.79955485],\"scale\":1,\"shaftRadius\":6.36713727,\"diskThickness\":0.70680234,\"camera\":[0,0,0],\"phase\":0.29708956,\"shaftSides\":6,\"headSides\":6,\"diskSides\":64,\"smoothHead\":false,\"smoothShaft\":true,\"light\":[0.3,0.5,1],\"materials\":{\"disk\":{\"color\":\"#354d8e\",\"ambient\":0,\"diffuse\":1.51915909,\"specular\":2.49241087,\"shininess\":20},\"shaft\":{\"color\":\"#5567b2\",\"ambient\":0.26597027,\"diffuse\":1.00482321,\"specular\":0.00972065,\"shininess\":20},\"head\":{\"color\":\"#5772c1\",\"ambient\":0,\"diffuse\":1.03418147,\"specular\":0,\"shininess\":20}},\"softness\":1} 上文提到的 Canvas 是原图的绘制方式，本任务遵守统一的 SVG 输出约定；以局部投影面片或线段实现。",
+ "input": "{ \"vectors\": Array<[number, number, number]>; \"options\": { \"metric\": \"AAD\" | \"MAD\" | \"variance\"; \"directionMean\": \"unit-vector\" | \"vector\"; \"zeroDirection\": \"ignore\" | \"error\"; \"magnitudeScale\": number; \"dispersionScale\": number; \"diskScale\": number; \"diskMapping\": \"radius\" | \"area\"; \"minDiskRadius\": number; \"minHeadLength\": number } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<DiskArrowData, 'vectors' | 'options'>（vectors 分支）\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"向量各分量有限；零向量在 ignore 下参与模长而不参与方向，选择 error 时不能输入零向量。资料不足或平均方向抵消时保留程序定义的退化输出。\",\"fields\":{\"options\":{\"fields\":{\"directionMean\":{\"type\":\"enum\",\"values\":[\"unit-vector\",\"vector\"]},\"diskMapping\":{\"type\":\"enum\",\"values\":[\"radius\",\"area\"]},\"diskScale\":{\"max\":100,\"min\":40,\"type\":\"number\"},\"dispersionScale\":{\"max\":1.6,\"min\":0.4,\"type\":\"number\"},\"magnitudeScale\":{\"max\":1.5,\"min\":0.5,\"type\":\"number\"},\"metric\":{\"type\":\"enum\",\"values\":[\"AAD\",\"MAD\",\"variance\"]},\"minDiskRadius\":{\"max\":5,\"min\":0,\"type\":\"number\"},\"minHeadLength\":{\"max\":10,\"min\":0,\"type\":\"number\"},\"zeroDirection\":{\"type\":\"enum\",\"values\":[\"ignore\",\"error\"]}},\"type\":\"object\"},\"vectors\":{\"items\":{\"items\":[{\"max\":250,\"min\":-250,\"type\":\"number\"},{\"max\":250,\"min\":-250,\"type\":\"number\"},{\"max\":250,\"min\":-250,\"type\":\"number\"}],\"type\":\"tuple\"},\"maxItems\":8,\"minItems\":0,\"type\":\"array\"}},\"referenceGuard\":\"disk-arrow\",\"states\":{\"empty\":\"空列表触发空集合。\",\"missing\":\"可选字段按组件默认行为处理，必填字段缺失为无效输入。\",\"null\":\"合成向量验证入口不收 null。\",\"zero\":\"全零向量没有可估计的方向，保留零状态。\"}},\"fields\":{\"options\":{\"meaning\":\"统计方法与统计量到部件尺寸的比例。\",\"unit\":\"枚举、SVG 比例及长度\"},\"vectors\":{\"meaning\":\"局部三维向量集合；这里采样的是自定义例向量。\",\"unit\":\"三个数据分量\"}}}"
+}

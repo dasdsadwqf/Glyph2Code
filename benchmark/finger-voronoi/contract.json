@@ -1,0 +1,74 @@
+{
+ "design": "finger-voronoi",
+ "options": {
+  "frame": [
+   475,
+   410
+  ],
+  "outlineRatio": 1.2962962962962963,
+  "neutral": "#eeeeee",
+  "selectedColor": "#e6288a"
+ },
+ "example": {
+  "hull": [
+   [
+    20.839777172975346,
+    387.5296712678654
+   ],
+   [
+    33.322434949388615,
+    269.7833375573742
+   ],
+   [
+    87.35440480198315,
+    75.5147204166894
+   ],
+   [
+    117.0564451229731,
+    31.38744182169262
+   ],
+   [
+    448.0358766678382,
+    91.69767488170584
+   ],
+   [
+    413.38669825564176,
+    224.48280527203144
+   ]
+  ],
+  "sites": [
+   {
+    "id": "1",
+    "x": 130.9118001441523,
+    "y": 253.18755476975184,
+    "power": 0.0,
+    "shade": 0.9176470588235294
+   },
+   {
+    "id": "2",
+    "x": 209.4193055505501,
+    "y": 108.46259256015372,
+    "power": -7128.026291281715,
+    "shade": 0.9490196078431372
+   },
+   {
+    "id": "3",
+    "x": 110.71505323775914,
+    "y": 93.22585315848792,
+    "power": -10253.895279777396,
+    "shade": 0.8745098039215686
+   },
+   {
+    "id": "4",
+    "x": 336.9380610229091,
+    "y": 166.45270076298283,
+    "power": -5907.818021167226,
+    "shade": 0.8941176470588236
+   }
+  ],
+  "selected": [],
+  "strokeWidth": 6.75
+ },
+ "encoding": "将每个站点 i 的单元限制在 convex hull 内，并对所有其他站点 j 取半平面交。任一点 p 属于 i 的条件为 ||p−si||²−poweri ≤ ||p−sj||²−powerj。生成的多边形按 shade×255 取整着灰，shade 缺失时用 options.neutral。selected 中的站点用 options.selectedColor。内部黑色边使用 strokeWidth，外缘黑色描边宽度再乘 options.outlineRatio。同一单元不会画入原刊红色编号。\n适用范围。图 9(f) 是用 Voronoi 单元表达指状结构的分支。评测从已给定的显示凸包、站点和幂偏移求平面分区，深浅使用已经换算的灰度。图 9(g) 独立给出同一四分支的灰度。站点与幂偏移是复现边线的显示参数，物理分支延展、深度和原作者优化器未知。原刊红色编号用于联系其他示意图，留作图外说明。",
+ "input": "{ \"hull\": Array<[number, number]>; \"sites\": Array<{ \"id\": \"1\" | \"2\" | \"3\" | \"4\"; \"x\": number; \"y\": number; \"power\": number; \"shade\": number | null }>; \"selected\": Array<\"1\" | \"2\" | \"3\" | \"4\">; \"strokeWidth\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<FingerVoronoiData, 'hull' | 'sites' | 'selected' | 'strokeWidth'>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"凸包以顺时针或逆时针记录，允许共线段上的不同顶点，排除重复顶点和退化边界。最多 4 个站点（四个示例 ID），ID 和坐标二元组须分别唯一。选中 ID 无重复，且来自本记录现有站点。无站点时保留空单元。\",\"fields\":{\"hull\":{\"items\":{\"items\":[{\"max\":475,\"min\":0,\"type\":\"number\"},{\"max\":410,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"maxItems\":8,\"minItems\":3,\"type\":\"array\"},\"selected\":{\"items\":{\"type\":\"enum\",\"values\":[\"1\",\"2\",\"3\",\"4\"]},\"maxItems\":4,\"minItems\":0,\"type\":\"array\",\"uniqueItems\":true},\"sites\":{\"items\":{\"fields\":{\"id\":{\"type\":\"enum\",\"values\":[\"1\",\"2\",\"3\",\"4\"]},\"power\":{\"max\":6000,\"min\":-14000,\"type\":\"number\"},\"shade\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"x\":{\"max\":475,\"min\":0,\"type\":\"number\"},\"y\":{\"max\":410,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":4,\"minItems\":0,\"type\":\"array\",\"uniqueFields\":[\"id\"]},\"strokeWidth\":{\"max\":9,\"min\":1,\"type\":\"number\"}},\"referenceGuard\":\"finger-voronoi\",\"states\":{\"empty\":\"无站点时不生成单元。\",\"missing\":\"可选字段按组件默认行为处理，必填字段缺失为无效输入。\",\"null\":\"shade=null 使用中性色。\",\"zero\":\"零 power 为合法基准权重；灰度零为黑。\"},\"subsetOfKeys\":[{\"key\":\"id\",\"source\":\"sites\",\"target\":\"selected\"}]},\"fields\":{\"hull\":{\"meaning\":\"包围分枝投影的有序凸边界。\",\"unit\":\"SVG 坐标\"},\"selected\":{\"meaning\":\"高亮的已存在分枝 ID。\",\"unit\":\"标识\"},\"sites\":{\"meaning\":\"各分枝站点、幂权重和灰度。\",\"unit\":\"SVG 坐标、平方距离代理和灰度\"},\"strokeWidth\":{\"meaning\":\"单元描边宽。\",\"unit\":\"SVG 单位\"}}}"
+}

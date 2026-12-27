@@ -1,0 +1,164 @@
+{
+ "design": "texture-line",
+ "options": {},
+ "example": {
+  "data": {
+   "mode": "lines",
+   "frame": [
+    20,
+    20
+   ],
+   "background": "#ffffff",
+   "families": [
+    {
+     "angle": 0,
+     "spacing": 1.07,
+     "phase": 5.55,
+     "width": 0.48,
+     "color": "#231f20",
+     "lines": [
+      {
+       "drift": 0,
+       "segments": [
+        [
+         4.25,
+         15.8,
+         0,
+         1
+        ]
+       ],
+       "wobble": [
+        0,
+        0,
+        0
+       ],
+       "opacity": 1
+      },
+      {
+       "drift": 0,
+       "segments": [
+        [
+         4.25,
+         15.8,
+         0,
+         1
+        ]
+       ],
+       "wobble": [
+        0,
+        0,
+        0
+       ],
+       "opacity": 1
+      },
+      {
+       "drift": 0,
+       "segments": [
+        [
+         4.25,
+         15.8,
+         0,
+         1
+        ]
+       ],
+       "wobble": [
+        0,
+        0,
+        0
+       ],
+       "opacity": 1
+      },
+      {
+       "drift": 0,
+       "segments": [
+        [
+         4.25,
+         15.8,
+         0,
+         1
+        ]
+       ],
+       "wobble": [
+        0,
+        0,
+        0
+       ],
+       "opacity": 1
+      },
+      {
+       "drift": 0,
+       "segments": [
+        [
+         4.25,
+         15.8,
+         0,
+         1
+        ]
+       ],
+       "wobble": [
+        0,
+        0,
+        0
+       ],
+       "opacity": 1
+      },
+      {
+       "drift": 0,
+       "segments": [
+        [
+         4.25,
+         15.8,
+         0,
+         1
+        ]
+       ],
+       "wobble": [
+        0,
+        0,
+        0
+       ],
+       "opacity": 1
+      },
+      {
+       "drift": 0,
+       "segments": [
+        [
+         4.25,
+         15.8,
+         0,
+         1
+        ]
+       ],
+       "wobble": [
+        0,
+        0,
+        0
+       ],
+       "opacity": 1
+      },
+      {
+       "drift": 0,
+       "segments": [
+        [
+         4.25,
+         15.8,
+         0,
+         1
+        ]
+       ],
+       "wobble": [
+        0,
+        0,
+        0
+       ],
+       "opacity": 1
+      }
+     ]
+    }
+   ]
+  },
+  "variation": 0
+ },
+ "encoding": "以单独一组平行线生成黑白纹理，并调节起伏和笔宽。\n第 i 条线的法向位置为相位 + i×间距 + variation×(线残差+段偏移+起伏)。用角度将沿线与法向坐标旋转至画布。段笔宽等于组宽×段笔宽比例，透明度由线给定。\n对线残差、段偏移与波形偏差统一施加线性倍率。\n固定 20×20 合成画幅，一组黑白纹理与独立底色。所有线作为裁切到框内的折线绘制。\n此版本局限于保证线条留在视框内的窄角合成域。公开例参照原刊八条实水平纹理，用本版坐标参数呈现。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。底色是响应输入的视觉编码。按上述规则绘制该层数据矩形并更新其填色，不能作为固定画布省略。公开示例的 viewBox 为 0 0 20 20。有按数据扩界规定时按该规定调整。",
+ "input": "{ \"data\": { \"mode\": \"lines\"; \"frame\": [20, 20]; \"background\": \"#ffffff\" | \"#dddddd\"; \"families\": Array<{ \"angle\": number; \"spacing\": number; \"phase\": number; \"width\": number; \"color\": \"#231f20\" | \"#555555\"; \"lines\": Array<{ \"drift\": number; \"segments\": Array<[number, number, number, number]>; \"wobble\": Array<number>; \"opacity\": number }> }> }; \"variation\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { data:{mode:'lines';frame:[number,number];background:string;families:{angle:number;spacing:number;phase:number;width:number;color:string;lines:{drift:number;segments:[number,number,number,number][];wobble:number[];opacity:number}[]}[]}; variation:number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"一组包含 4–8 根至少 0.45 不透明度的线。固定 20×20 画幅。沿线坐标 start 4–5、end 15–16，旋转角 ±10°；三点折线和其最大笔宽均留在画框内。相位、间距、笔宽比及各项扰动是同一可见合成域，原刊测量参数未知。\",\"fields\":{\"data\":{\"fields\":{\"background\":{\"type\":\"enum\",\"values\":[\"#ffffff\",\"#dddddd\"]},\"families\":{\"items\":{\"fields\":{\"angle\":{\"max\":10,\"min\":-10,\"type\":\"number\"},\"color\":{\"type\":\"enum\",\"values\":[\"#231f20\",\"#555555\"]},\"lines\":{\"items\":{\"fields\":{\"drift\":{\"max\":0.5,\"min\":-0.5,\"type\":\"number\"},\"opacity\":{\"max\":1,\"min\":0.45,\"type\":\"number\"},\"segments\":{\"items\":{\"items\":[{\"max\":5,\"min\":4,\"type\":\"number\"},{\"max\":16,\"min\":15,\"type\":\"number\"},{\"max\":0.5,\"min\":-0.5,\"type\":\"number\"},{\"max\":1.2,\"min\":0.8,\"type\":\"number\"}],\"type\":\"tuple\"},\"maxItems\":1,\"minItems\":1,\"type\":\"array\"},\"wobble\":{\"items\":{\"max\":0.5,\"min\":-0.5,\"type\":\"number\"},\"maxItems\":3,\"minItems\":3,\"type\":\"array\"}},\"type\":\"object\"},\"maxItems\":8,\"minItems\":4,\"type\":\"array\"},\"phase\":{\"max\":6,\"min\":5,\"type\":\"number\"},\"spacing\":{\"max\":1.1,\"min\":1,\"type\":\"number\"},\"width\":{\"max\":0.85,\"min\":0.35,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":1,\"minItems\":1,\"type\":\"array\"},\"frame\":{\"items\":[{\"type\":\"enum\",\"values\":[20]},{\"type\":\"enum\",\"values\":[20]}],\"type\":\"tuple\"},\"mode\":{\"type\":\"enum\",\"values\":[\"lines\"]}},\"type\":\"object\"},\"variation\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"拒绝缺少必要输入的空记录。\",\"missing\":\"拒绝省略必要字段。\",\"null\":\"不接受 null。原始未知资料按出处保留。\",\"zero\":\"variation=0 时将测量或输入残差置零，保留名义行列与线组。\"}},\"fields\":{\"data\":{\"meaning\":\"线组方向、间距、起始偏移、笔宽、墨色与各线局部段。\",\"unit\":\"SVG 画幅单位，方向为度\"},\"variation\":{\"meaning\":\"对偏移与起伏统一调节。\",\"unit\":\"倍数\"}}}"
+}

@@ -1,0 +1,47 @@
+{
+ "design": "chromatin-cone",
+ "options": {},
+ "example": {
+  "points": [
+   [
+    -3,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    0
+   ],
+   [
+    -3,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    0
+   ],
+   [
+    0,
+    -2.55,
+    0
+   ],
+   [
+    0,
+    2.55,
+    0
+   ]
+  ],
+  "multiplier": 0.82,
+  "color": "#9ec34f",
+  "camera": [
+   -8.6,
+   0,
+   54.35
+  ]
+ },
+ "encoding": "从一个三维染色质区域样本的主方向和主要变异尺度绘制双锥摘要。\n求均值与离差。最大轴向范围的 .75 是归一化半跨度，将离差除以该尺度，形成按 3 除的三维散布矩阵；第一特征向量定轴，前两个特征值分别定轴向半长和底半径。接近各向同性时退回球。\n将半径和半长除以该缩放分母，再由共享画幅 scale 转换至画面。\n统一用给定颜色着三维表面，再由固定光照和材质参数计算亮暗。\n按固定相机函数把三参数变为正交旋转，使主方向和侧面投影改变。\n画幅 360×360，中心 (180,180)，每数据单位 52 像素。固定白底、圆尖上限 0.005、退化点半径 0.7。亮度由固定材质控制，环境光 0.236286，漫反射 0.773779，轮廓下限 0.661507，指数 0.735345，光源向量 (0.009582,-0.012882,1)，无高光。锥轴朝向在正交相机下按照偏航、俯仰、滚转顺序投影。同位置点可以重复，重复点单独贡献散布。整数索引顺序与整体平移不改变形状。仅复现图 2(c) 的染色质区域圆角双锥。灰色连接管和图 2(d,e) 的接触锥体属于上下文。公开点云为匹配原图绿锥投影比例、朝向及颜色的合成示例。原选区点云、科学特征值、色值及相机均未知。",
+ "input": "{ \"points\": Array<Array<number>>; \"multiplier\": number; \"color\": \"#9ec34f\" | \"#598bd3\" | \"#ce7567\"; \"camera\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { points:[number,number,number][]; multiplier:number; color:string; camera:[number,number,number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"采用 point-data，旧形状参数必须为 null。点云坐标须有限，点可重合。相机和光照仅影响视图。源刊纸面坐标仅作锚点，当前测试点是合成输入。 此版评测固定最多六点以维持视口；旧契约可处理至 12 点。\",\"fields\":{\"camera\":{\"items\":{\"max\":70,\"min\":-70,\"type\":\"number\"},\"maxItems\":3,\"minItems\":3,\"type\":\"array\"},\"color\":{\"type\":\"enum\",\"values\":[\"#9ec34f\",\"#598bd3\",\"#ce7567\"]},\"multiplier\":{\"max\":2,\"min\":0.8,\"type\":\"number\"},\"points\":{\"items\":{\"items\":{\"max\":3,\"min\":-3,\"type\":\"number\"},\"maxItems\":3,\"minItems\":3,\"type\":\"array\"},\"maxItems\":6,\"minItems\":0,\"type\":\"array\"}},\"states\":{\"empty\":\"points=[] 表示空区域，只留下背景。\",\"missing\":\"拒绝省略必要输入。\",\"null\":\"点云必须显式为数组。\",\"zero\":\"坐标为 0 可表示该轴原点。单一点或全重合时画退化点。\"}},\"fields\":{\"camera\":{\"meaning\":\"双锥显示相机的偏航、俯仰与滚转。\",\"unit\":\"度\"},\"color\":{\"meaning\":\"选区用的显示色。\",\"unit\":\"sRGB\"},\"multiplier\":{\"meaning\":\"决定绘制大小的正比例分母。\",\"unit\":\"无量纲倍率\"},\"points\":{\"meaning\":\"同一选区的一组人工或实测三维样本位置。\",\"unit\":\"调用方统一的三维坐标单位\"}}}"
+}

@@ -1,0 +1,215 @@
+{
+ "design": "eminds-pattern",
+ "propsType": "{ record: { \"id\": \"pattern-sample\"; \"rows\": Array<{ \"id\": \"a\" | \"b\"; \"stages\": Array<\"A\" | \"B\" | \"C\" | null>; \"count\": number | null }> | null }; context: { parameters: { \"patternLength\": 2; \"columnWidth\": 24; \"columnGap\": 1; \"rowGap\": 2; \"heightMode\": \"frequency\" | \"proportion\"; \"pixelsPerCount\": number; \"proportionHeight\": 45; \"order\": \"provided\" | \"count-desc\"; \"stageColors\": { \"A\": \"#e5a555\"; \"B\": \"#24889b\"; \"C\": \"#bf6877\" }; \"highlightedIds\": Array<\"a\" | \"b\"> } }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "id": "pattern-sample",
+   "rows": [
+    {
+     "id": "a",
+     "count": 12,
+     "stages": [
+      "B",
+      "A"
+     ]
+    },
+    {
+     "id": "b",
+     "count": 18,
+     "stages": [
+      "C",
+      "B"
+     ]
+    }
+   ]
+  },
+  "context": {
+   "parameters": {
+    "patternLength": 2,
+    "columnWidth": 24,
+    "columnGap": 1,
+    "rowGap": 2,
+    "heightMode": "frequency",
+    "pixelsPerCount": 2.5,
+    "proportionHeight": 45,
+    "order": "provided",
+    "stageColors": {
+     "A": "#e5a555",
+     "B": "#24889b",
+     "C": "#bf6877"
+    },
+    "highlightedIds": []
+   }
+  }
+ },
+ "domain": {
+  "constraints": "模式行 ID 唯一，每行两阶段；两种高度规则和排序均可在同一组显式记录上验证。",
+  "fields": {
+   "record": {
+    "fields": {
+     "id": {
+      "type": "enum",
+      "values": [
+       "pattern-sample"
+      ]
+     },
+     "rows": {
+      "items": {
+       "fields": {
+        "count": {
+         "max": 50,
+         "min": 0,
+         "nullable": true,
+         "type": "integer"
+        },
+        "id": {
+         "type": "enum",
+         "values": [
+          "a",
+          "b"
+         ]
+        },
+        "stages": {
+         "items": {
+          "type": "enum",
+          "values": [
+           "A",
+           "B",
+           "C",
+           null
+          ]
+         },
+         "maxItems": 2,
+         "minItems": 2,
+         "type": "array"
+        }
+       },
+       "type": "object"
+      },
+      "maxItems": 2,
+      "minItems": 0,
+      "nullable": true,
+      "sampleWithoutReplacement": true,
+      "type": "array",
+      "uniqueBy": [
+       "id"
+      ]
+     }
+    },
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {
+     "parameters": {
+      "fields": {
+       "columnGap": {
+        "type": "enum",
+        "values": [
+         1
+        ]
+       },
+       "columnWidth": {
+        "type": "enum",
+        "values": [
+         24
+        ]
+       },
+       "heightMode": {
+        "type": "enum",
+        "values": [
+         "frequency",
+         "proportion"
+        ]
+       },
+       "highlightedIds": {
+        "items": {
+         "type": "enum",
+         "values": [
+          "a",
+          "b"
+         ]
+        },
+        "maxItems": 0,
+        "minItems": 0,
+        "type": "array"
+       },
+       "order": {
+        "type": "enum",
+        "values": [
+         "provided",
+         "count-desc"
+        ]
+       },
+       "patternLength": {
+        "type": "enum",
+        "values": [
+         2
+        ]
+       },
+       "pixelsPerCount": {
+        "max": 2.5001,
+        "min": 2.4999,
+        "type": "number"
+       },
+       "proportionHeight": {
+        "type": "enum",
+        "values": [
+         45
+        ]
+       },
+       "rowGap": {
+        "type": "enum",
+        "values": [
+         2
+        ]
+       },
+       "stageColors": {
+        "fields": {
+         "A": {
+          "type": "enum",
+          "values": [
+           "#e5a555"
+          ]
+         },
+         "B": {
+          "type": "enum",
+          "values": [
+           "#24889b"
+          ]
+         },
+         "C": {
+          "type": "enum",
+          "values": [
+           "#bf6877"
+          ]
+         }
+        },
+        "type": "object"
+       }
+      },
+      "type": "object"
+     }
+    }
+   }
+  },
+  "states": {
+   "empty": "空行数组代表已知无模式。",
+   "missing": "需要明确记录和共同选项。",
+   "null": "某阶段或频数可为空。整组未知显示问号。",
+   "zero": "零次数是已知零频，保留独立状态。"
+  }
+ },
+ "fields": {
+  "context.parameters": {
+   "meaning": "共享高度尺度、色表及排序。",
+   "unit": "显示宽度、共同计数尺度及规则"
+  },
+  "record": {
+   "meaning": "模式行、已知的两阶段顺序及频次。",
+   "unit": "类别和次数"
+  }
+ },
+ "encoding": "用明确的阶段序列和频次生成 EMINDS 模式节点的内部结构。\n同一行按输入阶段顺序取色，同一模式的色块共享与频次相符的行高。\n频数模式用总次数乘单位比例得到总高度；比例模式使用固定总高度。排序可用原顺序或频次降序。\n以 SVG 色块绘制行列。面板与间隔仅用于排版，同一面板共用一个频次高度尺度。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。rows 或行计数未知时画 ?，已知空列表画 ∅，不生成虚构色行。由 plotOrigin 向右下排布，按 panel、单元格和高亮边线的外界扩充原框。设计常量（按原设计坐标，名称仅为标注，不增加输入字段）{\"frame\":[82,112],\"plotOrigin\":[16,13],\"style\":{\"background\":\"#ffffff\",\"panelBackground\":\"#ffffff\",\"stroke\":\"#f4f5f5\",\"strokeWidth\":1.23,\"padding\":4,\"outline\":true,\"highlight\":\"#ed7851\",\"highlightWidth\":1.5,\"unknown\":\"#999999\",\"stateSize\":12,\"bookendGap\":3,\"bookendWidth\":1}}。"
+}

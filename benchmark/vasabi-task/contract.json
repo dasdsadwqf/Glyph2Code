@@ -1,0 +1,33 @@
+{
+ "design": "vasabi-task",
+ "options": {
+  "threshold": 0.1,
+  "topK": 4,
+  "order": "probability",
+  "frequencyDomain": [
+   0,
+   100
+  ],
+  "palette": {
+   "g0": "#8fd2c7",
+   "g1": "#bebad9",
+   "g2": "#feeb78"
+  }
+ },
+ "example": {
+  "taskId": "0",
+  "groups": [
+   "g0",
+   "g0",
+   "g1",
+   "g2",
+   "g2"
+  ],
+  "frequencies": [
+   0.035,
+   0.08
+  ]
+ },
+ "encoding": "238×54 白底画布。五个边长 40.6 的动作块从 (27,6.7) 起绘，g0 #8fd2c7、g1 #bebad9、g2 #feeb78。在块前 2 像素处共同右对齐两根向左的条，条宽为频率×200。浅灰 #cccccc 背景组条高度 40.6，先画；深灰 #666666 关注组条高度 20.3，后画；两条的高度中点相同。任务 ID 用 Calibri 31.25 像素，色 #4d4d4d，基线坐标 (30,37)。\n适用范围。图 5 的 Task 0 最上行，原文明示绿绿紫黄黄五个主动作及两组灰频率条。评分接收已选主动作及显示比例，上游原始动作概率未知。",
+ "input": "{ \"taskId\": \"0\" | \"1\" | \"2\"; \"groups\": Array<\"g0\" | \"g1\" | \"g2\">; \"frequencies\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {taskId:\"0\"|\"1\"|\"2\";groups:ActionGroup[];frequencies:[number,number]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"五个动作槽已由上游选好。两条频率各 0 到 .12，为固定视窗内的显示比例。\",\"fields\":{\"frequencies\":{\"items\":{\"max\":0.12,\"min\":0,\"type\":\"number\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"},\"groups\":{\"items\":{\"type\":\"enum\",\"values\":[\"g0\",\"g1\",\"g2\"]},\"maxItems\":5,\"minItems\":5,\"type\":\"array\"},\"taskId\":{\"type\":\"enum\",\"values\":[\"0\",\"1\",\"2\"]}},\"states\":{\"empty\":\"拒绝。\",\"missing\":\"拒绝。\",\"null\":\"拒绝。\",\"zero\":\"频率 0 时该条无面积。\"}},\"fields\":{\"frequencies\":{\"meaning\":\"关注组和更大背景组的显示频率\",\"unit\":\"比例\"},\"groups\":{\"meaning\":\"五个主动作的类别，按显示顺序\",\"unit\":\"类别\"},\"taskId\":{\"meaning\":\"任务标识\",\"unit\":\"文本\"}}}"
+}

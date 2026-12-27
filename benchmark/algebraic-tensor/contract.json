@@ -1,0 +1,150 @@
+{
+ "design": "algebraic-tensor",
+ "propsType": "{ record: { \"id\": \"new-spectral-record-2\"; \"eigenvalues\": [number, number, number]; \"orientation\": [number, number, number] }; context: { parameters: { \"shape\": \"superquadric\" | \"ellipsoid\"; \"operation\": \"tensor-scale\" | \"glyph-scale\"; \"axisScale\": [number, 1, 1] } }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "id": "new-spectral-record-2",
+   "eigenvalues": [
+    2,
+    1,
+    1
+   ],
+   "orientation": [
+    0,
+    0,
+    0
+   ]
+  },
+  "context": {
+   "parameters": {
+    "shape": "superquadric",
+    "operation": "tensor-scale",
+    "axisScale": [
+     0.5,
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "domain": {
+  "constraints": "三个特征值按原轴顺序提供，支持改变原轴 1 的缩放。旋转与相机独立。",
+  "fields": {
+   "record": {
+    "fields": {
+     "eigenvalues": {
+      "items": [
+       {
+        "max": 2,
+        "min": 0.6,
+        "type": "number"
+       },
+       {
+        "max": 2,
+        "min": 0.6,
+        "type": "number"
+       },
+       {
+        "max": 2,
+        "min": 0.6,
+        "type": "number"
+       }
+      ],
+      "type": "tuple"
+     },
+     "id": {
+      "type": "enum",
+      "values": [
+       "new-spectral-record-2"
+      ]
+     },
+     "orientation": {
+      "items": [
+       {
+        "max": 42,
+        "min": -42,
+        "type": "number"
+       },
+       {
+        "max": 42,
+        "min": -42,
+        "type": "number"
+       },
+       {
+        "max": 42,
+        "min": -42,
+        "type": "number"
+       }
+      ],
+      "type": "tuple"
+     }
+    },
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {
+     "parameters": {
+      "fields": {
+       "axisScale": {
+        "items": [
+         {
+          "max": 1.25,
+          "min": 0.4,
+          "type": "number"
+         },
+         {
+          "type": "enum",
+          "values": [
+           1
+          ]
+         },
+         {
+          "type": "enum",
+          "values": [
+           1
+          ]
+         }
+        ],
+        "type": "tuple"
+       },
+       "operation": {
+        "type": "enum",
+        "values": [
+         "tensor-scale",
+         "glyph-scale"
+        ]
+       },
+       "shape": {
+        "type": "enum",
+        "values": [
+         "superquadric",
+         "ellipsoid"
+        ]
+       }
+      },
+      "type": "object"
+     }
+    }
+   }
+  },
+  "states": {
+   "empty": "拒绝。",
+   "missing": "谱、方向、形状与变换次序均须给出。",
+   "null": "拒绝。",
+   "zero": "方向 0° 是恒等旋转，张量尺度必须为正。"
+  }
+ },
+ "fields": {
+  "context.parameters": {
+   "meaning": "选择形体、锐度及操作顺序，轴尺度按调用者原基底索引。",
+   "unit": "显示模式及相对倍率"
+  },
+  "record": {
+   "meaning": "调用者谱、三个基底旋转角和冻结标识。",
+   "unit": "相对特征值及度"
+  }
+ },
+ "encoding": "两个顺序使用相同有效轴长，只有超二次指数的计算谱不同。先缩张量时，对缩后谱降序取 m≥b≥s；先绘图时按原谱排序并求指数，然后将各原轴乘 axisScale，仍绑定原特征基。L=(m−b)/(m+b+s)，P=2(b−s)/(m+b+s)。取 α=max(1−L,1−P)^γ 和 β=min(1−L,1−P)^γ，固定 γ=7.228262518959627。椭球 α=β=1，两种次序都使用缩后轴长。设 spow 是带符号幂，网格纬度 20 带、方位 36 段。参数点为 [spow(sinφ,β),spow(cosφ,β)×spow(cosθ,α),spow(cosφ,β)×spow(sinθ,α)]。P>L 时先映为 [y,z,x]，再乘按顺序绑定的轴长并恢复原基。朝向及相机依次为 yaw 绕 Y、pitch 绕 X、roll 绕 Z。正交投影 x 向右、y 向上。可见面使用平滑法向和相机空间单位光向量，亮度 b=clamp(法向点积灯光,0,1)，灰度 ambient+diffuse×b+specular×b^20。固定图面 {\"ambient\":30.0,\"background\":\"#ffffff\",\"camera\":[33.532515621922855,0,22.4],\"center\":[190,190],\"diffuse\":190.0,\"frame\":[380,380],\"light\":[-0.6,0.8,1.0],\"pixelsPerUnit\":48,\"specular\":25.0}。\n适用范围。图 4(c–d) 的变换次序实验。最长轴缩到另两个相同轴时，先缩张量再绘制得到球体。先绘制超二次曲面再缩轴保留原曲面指数。椭球中两个次序一致。原文给出相等关系，绝对单位和光照未知。"
+}

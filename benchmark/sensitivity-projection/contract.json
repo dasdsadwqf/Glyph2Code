@@ -1,0 +1,98 @@
+{
+ "design": "sensitivity-projection",
+ "propsType": "{ record: { \"point\": [number, number]; \"sensitivities\": Array<{ \"id\": \"Z1\"; \"vector\": [number, number] | null }> } | null; context: {  }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "point": [
+    4.914337158203125,
+    5.540316263834636
+   ],
+   "sensitivities": [
+    {
+     "id": "Z1",
+     "vector": [
+      1,
+      0.6666667244992852
+     ]
+    }
+   ]
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "只覆盖图 10 的单线输入；同组件多线扇和幅值星是另两种配置。",
+  "fields": {
+   "record": {
+    "fields": {
+     "point": {
+      "items": [
+       {
+        "max": 10,
+        "min": 0,
+        "type": "number"
+       },
+       {
+        "max": 10,
+        "min": 0,
+        "type": "number"
+       }
+      ],
+      "type": "tuple"
+     },
+     "sensitivities": {
+      "items": {
+       "fields": {
+        "id": {
+         "type": "enum",
+         "values": [
+          "Z1"
+         ]
+        },
+        "vector": {
+         "items": [
+          {
+           "max": 3,
+           "min": -3,
+           "type": "number"
+          },
+          {
+           "max": 3,
+           "min": -3,
+           "type": "number"
+          }
+         ],
+         "nullable": true,
+         "type": "tuple"
+        }
+       },
+       "type": "object"
+      },
+      "maxItems": 1,
+      "minItems": 0,
+      "type": "array"
+     }
+    },
+    "nullable": true,
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "states": {
+   "empty": "空向量表表示无方向项。",
+   "missing": "点和敏感度字段必须有。",
+   "null": "未知向量及整记录明确为空。",
+   "zero": "零向量不画方向线。"
+  }
+ },
+ "fields": {
+  "record": {
+   "meaning": "二维投影点与一个敏感度向量。",
+   "unit": "相对坐标"
+  }
+ },
+ "encoding": "线形变体。画布 180×180，点中心为 (60+6x,120−6y)，点半径 14.658，线宽 5.864，点和线均为 #221f1f。对非零向量 (u,v) 归一化，屏幕方向为 (u,−v)，线在点两侧各延伸 52.85。向量乘任意非零常数保持同一条线。零或未知向量只画点。整条记录缺失时在中心显示问号。添加固定留白以容纳测试中的完整方向线。\n适用范围。Chan 等原刊第 9 页图 10 右上单线。点的位置表示投影后的二维坐标，固定长度的双向线表示二维投影导数的轴向。裁框左侧残留数学标注属于解释文字。公开输入是刊图位置和斜率的相对值，原数据、导数的符号和幅值未知。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。整条记录未知是例外，此时使用 0 0 168 168，只在 (84,90) 居中绘字号 18 的 ?。正常态按 180×180 基准，若超界，点外缘和两线端半线宽各再加 1，分别向外取整扩框。"
+}

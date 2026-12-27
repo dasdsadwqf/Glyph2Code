@@ -1,0 +1,31 @@
+{
+ "design": "distance-cartographic",
+ "options": {
+  "maxLength": 100,
+  "halfWidth": 28,
+  "step": 34,
+  "gap": 0,
+  "strokeWidth": 0.65,
+  "ink": "#646464",
+  "frame": [
+   256,
+   256
+  ],
+  "center": [
+   128,
+   128
+  ],
+  "link": {
+   "halfLength": 99,
+   "radius": 4.5,
+   "strokeWidth": 1.15,
+   "ink": "#747474"
+  }
+ },
+ "example": {
+  "error": 0.86,
+  "angle": 0
+ },
+ "encoding": "一枚 glyph 表示一对地理点当前间距相对目标不相似度所要求间距的误差。误差为正需要拉远，画带排线的山形；误差为负需要靠近，画双轨狭桥。绝对值按 1/3、2/3 分为三个显示级别，生成一个至三个标记；零保留端点连线，省略误差符号。端点连线和误差标记随 angle 共同绕中心旋转，端点距离与尺寸由固定显示配置给定。",
+ "input": "{ \"error\": number; \"angle\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { error: number; angle: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"angle 的冻结有效域为 −90° 到 +90°，以两端点连线的纸面姿态表示。两个端点角对正误差山形可能给出不同朝向。误差标记和端点连线采用同一旋转。\",\"fields\":{\"angle\":{\"max\":90,\"min\":-90,\"type\":\"number\"},\"error\":{\"max\":1,\"min\":-1,\"type\":\"number\"}},\"states\":{\"empty\":\"拒绝\",\"missing\":\"拒绝\",\"null\":\"拒绝\",\"zero\":\"误差为零时距离标记留空。\"}},\"fields\":{\"angle\":{\"meaning\":\"显示符号相对本地竖轴的顺时针旋转\",\"unit\":\"°\"},\"error\":{\"meaning\":\"两地距离相对目标距离的有符号偏差\",\"unit\":\"比值\"}}}"
+}

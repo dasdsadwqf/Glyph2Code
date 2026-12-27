@@ -1,0 +1,97 @@
+{
+ "design": "agent-vis-radial",
+ "options": {},
+ "example": {
+  "agentCount": 27,
+  "departments": [
+   {
+    "id": "unknown",
+    "color": "#588ac3",
+    "weight": 3,
+    "values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "other",
+    "color": "#ffa532",
+    "weight": 10,
+    "values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "tech-support",
+    "color": "#ff6669",
+    "weight": 1,
+    "values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "sales",
+    "color": "#86dbd2",
+    "weight": 1,
+    "values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "billing",
+    "color": "#64b758",
+    "weight": 11,
+    "values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "retention",
+    "color": "#b1856b",
+    "weight": 1,
+    "values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "values": [
+   0.1,
+   0.11,
+   0.31,
+   0.075,
+   0.147,
+   0.54
+  ]
+ },
+ "encoding": "复现 Fig.3 的一个父群体图符。计数用白底徽标标示，固定外观、角度和比例。条形的显示长度由固定底量加相对值乘幅度构成，渐层中心色随同一相对值沿固定色标插值。六根条从正北每隔 60° 向外转，中心圆环叠在条形内侧。部门占比乘一圈作为圆环扇角。部门色固定。本任务不评测图外图例，也不估计原始通话记录、真实指标单位或论文提到的可选变尺寸函数。\n适用范围。第 7–8 页 §6.3 与图 3 说明六条向外条形的长度和色阶共同表达群体六项属性均值。中心圆环以部门颜色与占比扇角编码群体构成，内部标注子图符数。原图明确中心计数 27。\n补充绘制规范。从 record.values 取六维数值，分别按 domains 归一化并截断至 [0,1]，得到各自的 t。部门内 values 不用于计算条长。以 frame 为局部视框尺寸。记 r=size.radius，条宽 w=r×barWidth，条形总长为 r×(barBaseline+barSpan×t)，含固定底量。以 center 为起点，从 startAngle 度沿顺时针每隔 60 度伸出一条，0 度指向右。中央部门圆环覆盖条形内端。ramp 仅用于数值，部门色独立。相邻结点间逐通道线性插值，四舍五入到整数，超出范围取最近端点。 固定标定 {\"frame\":[281,216],\"center\":[152.5,109.5],\"domains\":[[0,1],[0,1],[0,1],[0,1],[0,1],[0,1]],\"size\":{\"mode\":\"fixed\",\"radius\":81,\"offset\":-62.45895246,\"gain\":168.66825587},\"style\":{\"barWidth\":0.61,\"barSpan\":1.5,\"barBaseline\":1,\"hole\":0.12345679,\"countFont\":0.14814815,\"countOffset\":[0,0],\"lineWidth\":0.02,\"axisWidth\":0.009,\"bandWidth\":1.12,\"bandHeight\":0.112,\"bandOffset\":[0,0.568],\"bodyHighlight\":0.40860885,\"bodyRim\":0.33016856,\"barHighlight\":0.71588902,\"barRim\":0.50863058,\"startAngle\":-90},\"ramp\":[{\"at\":0,\"color\":\"#266ba2\"},{\"at\":0.07,\"color\":\"#266ba2\"},{\"at\":0.075,\"color\":\"#25699d\"},{\"at\":0.1,\"color\":\"#286ca4\"},{\"at\":0.11,\"color\":\"#2b6ea6\"},{\"at\":0.147,\"color\":\"#3878ae\"},{\"at\":0.24,\"color\":\"#6fa7c9\"},{\"at\":0.285,\"color\":\"#8cc3d6\"},{\"at\":0.31,\"color\":\"#9ecfd8\"},{\"at\":0.38,\"color\":\"#c1dac6\"},{\"at\":0.477,\"color\":\"#ebe9a9\"},{\"at\":0.54,\"color\":\"#ebd78d\"},{\"at\":1,\"color\":\"#d7191c\"}]}",
+ "input": "{ \"agentCount\": number; \"departments\": [{ \"id\": \"unknown\"; \"color\": \"#588ac3\"; \"weight\": number; \"values\": Array<0> }, { \"id\": \"other\"; \"color\": \"#ffa532\"; \"weight\": number; \"values\": Array<0> }, { \"id\": \"tech-support\"; \"color\": \"#ff6669\"; \"weight\": number; \"values\": Array<0> }, { \"id\": \"sales\"; \"color\": \"#86dbd2\"; \"weight\": number; \"values\": Array<0> }, { \"id\": \"billing\"; \"color\": \"#64b758\"; \"weight\": number; \"values\": Array<0> }, { \"id\": \"retention\"; \"color\": \"#b1856b\"; \"weight\": number; \"values\": Array<0> }]; \"values\": [number, number, number, number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { agentCount: number; departments: Array<{ id:string; color:string; weight:number; values:number[] }>; values:number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"固定图 3 的父群体版式。人数为两位数；六个可见部门按原图顺序和固定色值列出，严格正的显示权重用于相对比例，人数独立于显示权重之和。原图人数为 27，原始观测和图例数值域未知。\",\"fields\":{\"agentCount\":{\"max\":89,\"min\":10,\"type\":\"integer\"},\"departments\":{\"items\":[{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#588ac3\"]},\"id\":{\"type\":\"enum\",\"values\":[\"unknown\"]},\"values\":{\"items\":{\"type\":\"enum\",\"values\":[0]},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"weight\":{\"max\":17,\"min\":0.15,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#ffa532\"]},\"id\":{\"type\":\"enum\",\"values\":[\"other\"]},\"values\":{\"items\":{\"type\":\"enum\",\"values\":[0]},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"weight\":{\"max\":17,\"min\":0.15,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#ff6669\"]},\"id\":{\"type\":\"enum\",\"values\":[\"tech-support\"]},\"values\":{\"items\":{\"type\":\"enum\",\"values\":[0]},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"weight\":{\"max\":17,\"min\":0.15,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#86dbd2\"]},\"id\":{\"type\":\"enum\",\"values\":[\"sales\"]},\"values\":{\"items\":{\"type\":\"enum\",\"values\":[0]},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"weight\":{\"max\":17,\"min\":0.15,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#64b758\"]},\"id\":{\"type\":\"enum\",\"values\":[\"billing\"]},\"values\":{\"items\":{\"type\":\"enum\",\"values\":[0]},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"weight\":{\"max\":17,\"min\":0.15,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#b1856b\"]},\"id\":{\"type\":\"enum\",\"values\":[\"retention\"]},\"values\":{\"items\":{\"type\":\"enum\",\"values\":[0]},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"weight\":{\"max\":17,\"min\":0.15,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"},\"values\":{\"items\":[{\"max\":0.2,\"min\":0,\"type\":\"number\"},{\"max\":0.4,\"min\":0,\"type\":\"number\"},{\"max\":0.4,\"min\":0,\"type\":\"number\"},{\"max\":0.18,\"min\":0,\"type\":\"number\"},{\"max\":0.62,\"min\":0,\"type\":\"number\"},{\"max\":0.62,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"}},\"referenceGuard\":\"agent-vis-radial\",\"states\":{\"empty\":\"拒绝\",\"missing\":\"拒绝\",\"null\":\"拒绝\",\"zero\":\"部门权重和人数必须为正。指标 0 对应中心或固定基准。\"}},\"fields\":{\"agentCount\":{\"meaning\":\"父图符的实际子图符数。作为中心两位数版式中的计数。\",\"unit\":\"人\"},\"departments\":{\"meaning\":\"图 3 已出现的 6 个部门及固定色值。weight 为显示比例代理，渲染时除以六部合计。此方案不用部门内指标，values 固定六个 0。\",\"unit\":\"权重为人或等效份额；values 为显示比例\"},\"values\":{\"meaning\":\"六个按图中位置读取的群体显示均值，无单位，条长与颜色同时变化。\",\"unit\":\"0–1 显示比例\"}}}"
+}

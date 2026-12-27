@@ -1,0 +1,12 @@
+{
+ "design": "bladder-bubble",
+ "options": {
+  "areaPerVolume": 1
+ },
+ "example": {
+  "volume": 370.51805,
+  "cluster": 1
+ },
+ "encoding": "半径 = sqrt(volume/π)，圆心固定在此窗。三个簇的基色依次是浅绿 #89b2a5、橙 #ca9e88、紫调 #9ca6b9。深背景 #151515。阴影和轮边为固定造型；圆心与径向渐变相对于面积改变保持一致。各渐变点 RGB 为 clamp(round(基色 RGB × multiplier + 255 × white),0,255)。按 (偏移,multiplier,white) 依次为 (0,1.27714,-.46319)、(.13,1.26944,-.38126)、(.28,1.1896,-.1827)、(.5,.95396,.03509)、(.74,.62852,.28514)、(.9,.43852,.34123)、(1,.30798,.19776)。图面 29×29，圆心 [14.136656000000002, 13.999607]。\n适用范围。图 4 独立观测气泡。圆面积随体积成比例，类别颜色表示 GMS 形态簇。论文中用于区分簇的坐标偏移属于父矩阵布局，从独立窗的输入移除。无临床原始值。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。原图整幅固定底色只用于展示，提交的画布底层留透明。保留局部填充、轮廓和表达状态的图元，包括其中的白色部分。公开示例的 viewBox 为 0 0 29 29。有按数据扩界规定时按该规定调整。",
+ "input": "{ \"volume\": number; \"cluster\": 1 | 2 | 3 } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {volume:number;cluster:1|2|3}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"体积以共同显示单位提供，体积 420 仍完整置于 29×29 画幅。簇仅为图 4 颜色类别。\",\"fields\":{\"cluster\":{\"type\":\"enum\",\"values\":[1,2,3]},\"volume\":{\"max\":420,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"拒绝。\",\"missing\":\"拒绝。\",\"null\":\"拒绝。\",\"zero\":\"体积 0 时只有深灰底。\"}},\"fields\":{\"cluster\":{\"meaning\":\"绿色、橙色、紫色的三种形态簇\",\"unit\":\"类别\"},\"volume\":{\"meaning\":\"观测体积在共同面积倍率下的显示量\",\"unit\":\"显示面积\"}}}"
+}

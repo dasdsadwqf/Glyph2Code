@@ -1,0 +1,77 @@
+{
+ "design": "mcda-joint-three-lines",
+ "options": {},
+ "example": {
+  "readings": [
+   {
+    "range": [
+     0.46481,
+     0.99815
+    ],
+    "normal": [
+     0.86481,
+     0.93333
+    ],
+    "sample": 0.91667
+   },
+   {
+    "range": [
+     -0.06667,
+     0.19815
+    ],
+    "normal": [
+     -0.06667,
+     -0.03333
+    ],
+    "sample": 0.0
+   },
+   {
+    "range": [
+     0.0,
+     0.6
+    ],
+    "normal": [
+     0.26481,
+     0.4
+    ],
+    "sample": 0.2
+   },
+   {
+    "range": [
+     -0.3,
+     0.0
+    ],
+    "normal": [
+     -0.23519,
+     -0.16667
+    ],
+    "sample": -0.2
+   },
+   {
+    "range": [
+     0.0,
+     0.6
+    ],
+    "normal": [
+     0.26481,
+     0.5
+    ],
+    "sample": 0.46667
+   },
+   {
+    "range": [
+     -0.6,
+     0.2
+    ],
+    "normal": [
+     -0.4,
+     -0.26667
+    ],
+    "sample": -0.4
+   }
+  ],
+  "jointSlot": 0
+ },
+ "encoding": "用三条配对横轨比较一个关节六种旋向的可能范围、正常范围及个体标记。\nrange 决定对应彩色轨线的起止点，normal 决定浅色带的两个端点。sample 放置个体标记：沿该线或弧找位置后画三角。空读数不画标记。\n按行优先定位一枚黑色椭圆，其余五枚保持原示意的非选中填色。\n屈伸、收展、内外旋的成对轨道近邻排列。线型横坐标为 336 + 540 × 读数。相邻两个轨条共享颜色和零点标尺。中部小阵列只提供关节定位。研究中的评估得分属于外部表格。\n区间与三角中心分别使用上述安全域，完整展示端点及三角。六轨前导灰线连接第 1 轨 range 的右端与零位；三轨首组连线连接第 2 轨 range 右端与第 1 轨 range 左端。\n适用范围。表 II J2 的三组成对水平轨，互补方向共享颜色和原刊零标记。原始角度与临床量纲未知，任务使用原图量测的归一显示位置。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。横轨 y 依次 230、237、409、416、589、595，实线宽 10.8。三组实线与色带依次使用 #376ba4/#a0ccfe、#329532/#a0fea0、#957e32/#fee8a0。公开示例的 viewBox 为 10.1 118.1 902.5 566.4。有按数据扩界规定时按该规定调整。",
+ "input": "{ \"readings\": Array<{ \"range\": [number, number]; \"normal\": [number, number]; \"sample\": number | null }>; \"jointSlot\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { readings: { range: [number, number]; normal: [number, number]; sample: number | null }[]; jointSlot: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"六个方向保持固定顺序。range、normal 端点必须升序且至少相差 .0001，合法范围 [-0.6, 1]。sample 取 [-0.515, 0.98] 内的位置或 null，正常区间、最大区间与个体标记分别提供。\",\"fields\":{\"jointSlot\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"readings\":{\"items\":{\"fields\":{\"normal\":{\"items\":[{\"max\":1,\"min\":-0.6,\"type\":\"number\"},{\"max\":1,\"min\":-0.6,\"type\":\"number\"}],\"orderedSpan\":{\"min\":0.0001},\"type\":\"tuple\"},\"range\":{\"items\":[{\"max\":1,\"min\":-0.6,\"type\":\"number\"},{\"max\":1,\"min\":-0.6,\"type\":\"number\"}],\"orderedSpan\":{\"min\":0.0001},\"type\":\"tuple\"},\"sample\":{\"max\":0.98,\"min\":-0.515,\"nullable\":true,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"}},\"states\":{\"empty\":\"拒绝\",\"missing\":\"拒绝\",\"null\":\"各方向的 sample 可显式为 null，此时无个体标记，其他图层照常显示。\",\"zero\":\"零读数位于图面的零位。jointSlot 为 0 时选择左上定位点。\"}},\"fields\":{\"jointSlot\":{\"meaning\":\"二列三行小示意中的关节提示位置，属于图面定位配置\",\"unit\":\"从 0 起的索引\"},\"readings\":{\"meaning\":\"六种旋向按屈曲、伸展、外展、内收、内旋、外旋排列，每项带两个范围端点、两个正常区间端点和一个可空样例位置\",\"unit\":\"归一图面线位置\"}}}"
+}

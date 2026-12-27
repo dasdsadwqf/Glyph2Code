@@ -1,0 +1,105 @@
+{
+ "design": "racquet-editor",
+ "propsType": "{ record: { \"strikeTechnique\": \"serving\" | \"offensive\" | \"control\" | \"defensive\" | \"other\"; \"ballPosition\": \"forehand\" | \"middle\" | \"backhand\"; \"strikePosition\": \"serving\" | \"back-turn\" | \"forehand\" | \"backhand\" | \"pivot\" }; context: {  }; options: { \"layout\": { \"frame\": Array<number>; \"center\": Array<number>; \"radius\": number; \"ringWidth\": number; \"gap\": number; \"barWidth\": number; \"barHeight\": number; \"barGap\": number; \"shapeSize\": number; \"shapeWidth\": number; \"colors\": { \"track\": string; \"active\": string; \"bar\": string; \"shape\": string } }; \"barCounts\": { \"forehand\": number; \"middle\": number; \"backhand\": number }; \"poseStarts\": { \"serving\": null; \"back-turn\": number; \"forehand\": number; \"backhand\": number; \"pivot\": number } } }",
+ "fixedOptions": {
+  "layout": {
+   "frame": [
+    135,
+    134
+   ],
+   "center": [
+    67.5,
+    66.5
+   ],
+   "radius": 52.7,
+   "ringWidth": 20.9,
+   "gap": 4.6,
+   "barWidth": 57.5,
+   "barHeight": 16.1,
+   "barGap": 3.2,
+   "shapeSize": 26.6,
+   "shapeWidth": 5.2,
+   "colors": {
+    "track": "#f2f2f2",
+    "active": "#bfbfbf",
+    "bar": "#bfbfbf",
+    "shape": "#2d2d2d"
+   }
+  },
+  "barCounts": {
+   "forehand": 3,
+   "middle": 2,
+   "backhand": 1
+  },
+  "poseStarts": {
+   "serving": null,
+   "back-turn": 0,
+   "forehand": 90,
+   "backhand": 180,
+   "pivot": 270
+  }
+ },
+ "example": {
+  "record": {
+   "strikeTechnique": "control",
+   "ballPosition": "forehand",
+   "strikePosition": "forehand"
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "选取图 6(C) 可分辨的技术、球位和姿势类型。没有标记的球位 Serving/Special 不进入评分范围。",
+  "fields": {
+   "record": {
+    "fields": {
+     "ballPosition": {
+      "type": "enum",
+      "values": [
+       "forehand",
+       "middle",
+       "backhand"
+      ]
+     },
+     "strikePosition": {
+      "type": "enum",
+      "values": [
+       "serving",
+       "back-turn",
+       "forehand",
+       "backhand",
+       "pivot"
+      ]
+     },
+     "strikeTechnique": {
+      "type": "enum",
+      "values": [
+       "serving",
+       "offensive",
+       "control",
+       "defensive",
+       "other"
+      ]
+     }
+    },
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "states": {
+   "empty": "空对象不合法。",
+   "missing": "三个字段均必填。",
+   "null": "全部字段为原刊可辨认的类别，拒绝空值。",
+   "zero": "无数值零；Serving 姿态沿用灰底且无高亮。"
+  }
+ },
+ "fields": {
+  "record": {
+   "meaning": "预览示例的技术、球位与姿势类别。",
+   "unit": "类别"
+  }
+ },
+ "encoding": "绘制 Figure 6(B) 单个编辑器预览 glyph。版式见 options.layout。淡灰环用白色十字分成四象限。击球姿势按 options.poseStarts 从上方顺时针高亮 90°；Serving 沿用背景轨，无数据弧。球位按 options.barCounts 叠放 3/2/1 个水平灰色矩形，所有矩形在固定中心上下等距排放。最后以深灰画技术标记：Serving 为圆；Offensive 为上下排列的两段上尖折线；Control 为四个朝外的尖角，围成角部断开的菱形；Defensive 为闭合盾形线；Other 为三条短水平线。按中心与固定形状大小绘制圆端线。默认输入从 Figure 6(C) 的可辨认图例读取。该模板说明编码可配置，未标出真实比赛事件。面板、编辑网格、点击指示和图例属于周边界面。"
+}

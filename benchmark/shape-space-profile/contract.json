@@ -1,0 +1,32 @@
+{
+ "design": "shape-space-profile",
+ "options": {
+  "colorRange": [
+   [
+    46,
+    234,
+    82
+   ],
+   [
+    1,
+    191,
+    151
+   ]
+  ]
+ },
+ "example": {
+  "values": [
+   0.24,
+   0.24,
+   0.24,
+   0.4,
+   0.76,
+   0.88,
+   0.88,
+   0.92
+  ],
+  "timePosition": 0
+ },
+ "encoding": "将八个有序的 0–1 值画成连续的等宽阶梯剖面。画布 27×28，白底。基线从 (1,25) 到 (23,25)，每段宽 2.75，段顶高度为 25 减去 25 乘该段值。沿八段上边相连，回到底线。逐 RGB 通道在 (46,234,82) 和 (1,191,151) 间按时间色带位置线性插值，四舍五入到整数。色标端点来自刊图显示估计，线性插值是本任务约定。\n适用范围。Ward 与 Guo 原刊第 4 页图 2 的阶梯剖面。窗口内有序采样值控制等宽条高。第 5 页支持以颜色表示时间序列或周期内的位置，也列有其他颜色编码选项。本测试固定八段和绿至青色标为显示重建约定。图 2 原始样本数、实际时序样本、时间位置及精确色标未知。",
+ "input": "{ \"values\": Array<number>; \"timePosition\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: number[]; timePosition: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"冻结记录恰好八个有序有限值，时间位置独立。时间色需要至少一个有高度的样本才能看见。\",\"fields\":{\"timePosition\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":8,\"minItems\":8,\"type\":\"array\"}},\"states\":{\"empty\":\"拒绝空序列或空记录。\",\"missing\":\"拒绝省略字段。\",\"null\":\"拒绝空字段或样本空值。\",\"zero\":\"零幅值使对应段回到底线。全零只剩白底。时间位置零选色表首端。\"}},\"fields\":{\"timePosition\":{\"meaning\":\"本任务固定色带上的相对位置\",\"unit\":\"比例\"},\"values\":{\"meaning\":\"按时间顺序排列的八段显示高度，作为归一化窗口幅值\",\"unit\":\"归一化幅值\"}}}"
+}

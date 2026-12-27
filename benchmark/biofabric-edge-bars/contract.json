@@ -1,0 +1,33 @@
+{
+ "design": "biofabric-edge-bars",
+ "options": {},
+ "example": {
+  "mode": "embedded",
+  "edge": "A–F",
+  "bars": [
+   {
+    "value": 4.4373779296875,
+    "x": 6.903228759765625,
+    "y": 0.019796752929693184,
+    "thickness": 3.806304931640625,
+    "color": "#7ec2d1"
+   },
+   {
+    "value": 13.56231689453125,
+    "x": 6.85601806640625,
+    "y": 3.8185485839843807,
+    "thickness": 3.80645751953125,
+    "color": "#ec6e82"
+   },
+   {
+    "value": 5.444549560546875,
+    "x": 6.8560333251953125,
+    "y": 7.602178955078131,
+    "thickness": 3.80645751953125,
+    "color": "#ffc820"
+   }
+  ]
+ },
+ "encoding": "在网络边位置横向内嵌每个属性短条。value 控制条宽，条水平居中于 x，顶部位于 y。thickness 控制纵向厚度，color 识别属性，边 ID 只决定辅助文字。普通短条使用圆角和白色描边，外部网络边只作源图上下文。\n适用范围。图 2 (A–F) 的三枚内嵌属性条。源输入是显示长度与位置估计，表格版式由独立任务处理。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。取初始 frame 与所有条矩形向外加半个描边的并集为视框；embedded 描边 0.7744，另一模式 1.8583。无条目时图中不补任何标记。设计常量（按原设计坐标，名称仅为标注，不增加输入字段）{\"frame\":[13.6,11.6]}。",
+ "input": "{ \"mode\": \"embedded\"; \"bars\": Array<{ \"value\": number; \"x\": number; \"y\": number; \"thickness\": number; \"color\": \"#7ec2d1\" | \"#ec6e82\" | \"#ffc820\" | \"#356987\" }>; \"edge\": \"A–F\" | \"B–F\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<BioFabricBarData, 'mode' | 'bars' | 'edge'>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"只评测 embedded。短条颜色是属性身份，长度表达单个属性在给定尺度下的值。\",\"fields\":{\"bars\":{\"items\":{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#7ec2d1\",\"#ec6e82\",\"#ffc820\",\"#356987\"]},\"thickness\":{\"max\":5,\"min\":0.5,\"type\":\"number\"},\"value\":{\"max\":18,\"min\":0,\"type\":\"number\"},\"x\":{\"max\":14,\"min\":0,\"type\":\"number\"},\"y\":{\"max\":12,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":6,\"minItems\":0,\"type\":\"array\"},\"edge\":{\"type\":\"enum\",\"values\":[\"A–F\",\"B–F\"]},\"mode\":{\"type\":\"enum\",\"values\":[\"embedded\"]}},\"states\":{\"empty\":\"空 bars 时不显示属性条。\",\"missing\":\"可选字段按组件默认行为处理，必填字段缺失为无效输入。\",\"null\":\"拒绝未声明可空的字段。\",\"zero\":\"零长度不绘制短条。\"}},\"fields\":{\"bars\":{\"meaning\":\"每条的显示值、锚点、厚度与颜色。\",\"unit\":\"SVG 坐标单位与色值\"},\"edge\":{\"meaning\":\"当前关联边身份。\",\"unit\":\"标识\",\"visual\":false},\"mode\":{\"meaning\":\"固定为 embedded。\",\"unit\":\"版式\"}}}"
+}

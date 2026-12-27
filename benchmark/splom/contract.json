@@ -1,0 +1,11 @@
+{
+ "design": "splom",
+ "options": {},
+ "example": {
+  "classCode": "YX",
+  "strength": 1.0,
+  "palette": "legend"
+ },
+ "encoding": "通过四象限符号概括散点矩阵中两个变量的逻辑依赖，以及可见强度。\n按类别查询四比特掩膜，分别决定右上、左上、左下、右下四个象限是否填充；类别同时选择基准色。\n按比例从白色向该类别基色线性 RGB 插值，逐通道取整。\n根据用途选择同一依赖类别的矩阵或图例基色，象限掩膜仍由类别决定。\n白底 2×2 的等尺寸象限，无描边。图例标题、基因名称与外部散点均为说明上下文。 白色强度端点不显示掩膜可见差异。调色板不改变象限位置，UNL、NC、OR 在两套版式中还共用基色。\n适用范围。图 2 的 YX 图例锚点适用七类掩膜，图 5 和 7 的矩阵色板属于同编码样式。输入依赖强度已经计算为无量纲值，本任务不回推论文原矩阵。\n补充绘制规范。mask 从左到右依次标识右上、左上、左下、右下，1 表示启用。matrix 与 legend 分别为矩阵和图例的 RGB 强度终点。 固定标定 {\"categories\":{\"YX\":{\"mask\":\"1110\",\"matrix\":[0,178,113],\"legend\":[64,161,133]},\"PC\":{\"mask\":\"1010\",\"matrix\":[0,137,217],\"legend\":[38,136,191]},\"XY\":{\"mask\":\"1011\",\"matrix\":[51,36,179],\"legend\":[91,81,165]},\"UNL\":{\"mask\":\"1111\",\"matrix\":[0,0,0],\"legend\":[0,0,0]},\"MX\":{\"mask\":\"0111\",\"matrix\":[163,3,61],\"legend\":[158,0,93]},\"NC\":{\"mask\":\"0101\",\"matrix\":[215,66,76],\"legend\":[215,66,76]},\"OR\":{\"mask\":\"1101\",\"matrix\":[235,101,50],\"legend\":[235,101,50]}}}",
+ "input": "{ \"classCode\": \"YX\" | \"PC\" | \"XY\" | \"UNL\" | \"MX\" | \"NC\" | \"OR\"; \"strength\": number; \"palette\": \"matrix\" | \"legend\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { classCode: \"YX\" | \"PC\" | \"XY\" | \"UNL\" | \"MX\" | \"NC\" | \"OR\"; strength: number; palette: \"matrix\" | \"legend\" }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"类别是图中七种可见代码；strength 为 [0,1] 的有限显示值。palette 为外观模式。\",\"fields\":{\"classCode\":{\"type\":\"enum\",\"values\":[\"YX\",\"PC\",\"XY\",\"UNL\",\"MX\",\"NC\",\"OR\"]},\"palette\":{\"type\":\"enum\",\"values\":[\"matrix\",\"legend\"]},\"strength\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"拒绝\",\"missing\":\"拒绝\",\"null\":\"拒绝\",\"zero\":\"strength=0 所有可填象限都为白，因此掩膜不可见。\"}},\"fields\":{\"classCode\":{\"meaning\":\"逻辑依赖分类代码\",\"unit\":\"类别\"},\"palette\":{\"meaning\":\"矩阵版或图例版的样式配置\",\"unit\":\"类别\"},\"strength\":{\"meaning\":\"画面色深，概念上对应依赖强度\",\"unit\":\"归一化显示比例\"}}}"
+}

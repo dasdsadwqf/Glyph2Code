@@ -1,0 +1,52 @@
+{
+ "design": "wind-arrow",
+ "propsType": "{ record: { \"east\": number | null; \"north\": number | null } | null; context: {  }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "east": 0.09205509265774392,
+   "north": -1.0497475724914165
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "输入两个有限分量，任一未知不推断方向。冻结版以幅值≤0.06 作为有效零点，阈值由调用者配置。",
+  "fields": {
+   "record": {
+    "fields": {
+     "east": {
+      "max": 3,
+      "min": -3,
+      "nullable": true,
+      "type": "number"
+     },
+     "north": {
+      "max": 3,
+      "min": -3,
+      "nullable": true,
+      "type": "number"
+     }
+    },
+    "nullable": true,
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "states": {
+   "empty": "未观测用 null，空对象不是默认零风。",
+   "missing": "拒绝省略整个字段或分量字段，未知显式传 null。",
+   "null": "整个 record 或一个分量未知，中心画问号。",
+   "zero": "两个分量同为 0 或幅值在有效零阈值内，画黑椭圆点，方向未知。单分量为零仍可沿另一轴画箭。"
+  }
+ },
+ "fields": {
+  "record": {
+   "meaning": "同一时空观测的东向、北向水平分量，允许分量或整个记录未知。",
+   "unit": "统一输入风速单位；参考版式每单位 6 显示像素"
+  }
+ },
+ "encoding": "用箭头表示水平风向量的去向和强度，用椭圆点区分有效零风。\n幅值用 hypot(east,north)，方位用 atan2(east,north) 换算成北为 0°、东为 90° 的顺时针角。正风箭长为 6×幅值。有效零风画点，未知风画问号。\n80×65 视框，局部中心 (38,33)，零风点两轴半径为 2。复用 WindGlyph 的 arrow-record 分支：非零箭尾相对中心为 −5，线宽 1.82，箭头长度为 min(4,箭长/2)，半宽为 min(2.2,0.33×箭长)。刊载零点另有按原图标定的版式供出处参考。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。未知状态的问号在局部中心水平与垂直居中，字号 12，颜色 #555555。公开示例的 viewBox 为 0 0 80 65。有按数据扩界规定时按该规定调整。"
+}

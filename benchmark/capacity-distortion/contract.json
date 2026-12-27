@@ -1,0 +1,155 @@
+{
+ "design": "capacity-distortion",
+ "propsType": "{ record: { \"id\": \"capacity-figure8-table\"; \"counts\": [[number | null, number | null, number | null], [number | null, number | null, number | null], [number | null, number | null, number | null]] | null }; context: { parameters: { \"scale\": number } }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "counts": [
+    [
+     24,
+     0,
+     40
+    ],
+    [
+     35,
+     16,
+     30
+    ],
+    [
+     0,
+     0,
+     49
+    ]
+   ],
+   "id": "capacity-figure8-table"
+  },
+  "context": {
+   "parameters": {
+    "scale": 10
+   }
+  }
+ },
+ "domain": {
+  "constraints": "九槽计数必须为整数非负或明确未知。Fig.8 表中恢复的 3×3 计数为原样例，显示代理的局部扇区样式另存。",
+  "fields": {
+   "record": {
+    "fields": {
+     "counts": {
+      "items": [
+       {
+        "items": [
+         {
+          "max": 100,
+          "min": 0,
+          "nullable": true,
+          "type": "integer"
+         },
+         {
+          "max": 100,
+          "min": 0,
+          "nullable": true,
+          "type": "integer"
+         },
+         {
+          "max": 100,
+          "min": 0,
+          "nullable": true,
+          "type": "integer"
+         }
+        ],
+        "type": "tuple"
+       },
+       {
+        "items": [
+         {
+          "max": 100,
+          "min": 0,
+          "nullable": true,
+          "type": "integer"
+         },
+         {
+          "max": 100,
+          "min": 0,
+          "nullable": true,
+          "type": "integer"
+         },
+         {
+          "max": 100,
+          "min": 0,
+          "nullable": true,
+          "type": "integer"
+         }
+        ],
+        "type": "tuple"
+       },
+       {
+        "items": [
+         {
+          "max": 100,
+          "min": 0,
+          "nullable": true,
+          "type": "integer"
+         },
+         {
+          "max": 100,
+          "min": 0,
+          "nullable": true,
+          "type": "integer"
+         },
+         {
+          "max": 100,
+          "min": 0,
+          "nullable": true,
+          "type": "integer"
+         }
+        ],
+        "type": "tuple"
+       }
+      ],
+      "nullable": true,
+      "type": "tuple"
+     },
+     "id": {
+      "type": "enum",
+      "values": [
+       "capacity-figure8-table"
+      ]
+     }
+    },
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {
+     "parameters": {
+      "fields": {
+       "scale": {
+        "max": 18,
+        "min": 3,
+        "type": "number"
+       }
+      },
+      "type": "object"
+     }
+    }
+   }
+  },
+  "states": {
+   "empty": "必填对象不可为空；数组仅在合法域允许时可空。",
+   "missing": "可选字段按组件默认行为处理，必填字段缺失为无效输入。",
+   "null": "null 矩阵全未知。行内 null 会使该行半径不可计算。",
+   "zero": "全零保留空统计状态，某行零时不绘其主扇。"
+  }
+ },
+ "fields": {
+  "context.parameters": {
+   "meaning": "整个统计量到根号半径的共同标定。",
+   "unit": "SVG 单位／√计数"
+  },
+  "record": {
+   "meaning": "相对距离类 × 绝对距离类的 3×3 分组计数。两轴均为收缩、扩张、未越阈值。",
+   "unit": "计数"
+  }
+ },
+ "encoding": "概括一个二维投影的相对与绝对距离失真，用外缘提示穿越阈值的部分。\n每行分 120°，半径按行总和平方根，角跨度按行内份额。有绝对收缩或扩张时在外缘加对应标记。\n乘到所有主扇半径，使用新视框同时容纳所有扇区。\n黄、紫、灰的三个主扇区固定顺序。内部分段和外缘以计数派生；状态提示独立于画面。\n适用范围。图 8 论文表中公布的九计数用作公开例。计数经论文视觉规则重绘，绝对距离分组已在上游计算，画面比例不作原定标。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。三行依次为收缩、扩张、中性；起始角分别 −90°、150°、30°，向右为零，顺时针为正。各行填色 #ffff4e、#853695、#989898。行内任一计数未知则不绘该行；全零行也省略。R=context.parameters.scale×√行总数。按列同一顺序切分 120°；收缩与扩张的外缘分别用 #db0000 与黑色，第三列不加边。边带厚 min(3,max(1,0.065R),0.25R)。正方形视框边长 max(200,ceil(2×最大有效半径+24))，圆心居中。"
+}

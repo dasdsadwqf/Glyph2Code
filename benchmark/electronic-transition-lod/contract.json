@@ -1,0 +1,152 @@
+{
+ "design": "electronic-transition-lod",
+ "propsType": "{ record: { \"transferMatrices\": null; \"dominantParticle\": \"A\" | \"B\" | \"C\"; \"dominantHole\": \"A\" | \"B\" | \"C\" } | { \"transferMatrices\": Array<[[number, number, number], [number, number, number], [number, number, number]]> }; context: {  }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "transferMatrices": null,
+   "dominantParticle": "B",
+   "dominantHole": "A"
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "源图形式明确给上、下主导组。计算形式给 2–5 个非负 3×3 矩阵，各总和为 1，组序固定 A/B/C。",
+  "fields": {
+   "record": {
+    "type": "union",
+    "variants": [
+     {
+      "fields": {
+       "dominantHole": {
+        "type": "enum",
+        "values": [
+         "A",
+         "B",
+         "C"
+        ]
+       },
+       "dominantParticle": {
+        "type": "enum",
+        "values": [
+         "A",
+         "B",
+         "C"
+        ]
+       },
+       "transferMatrices": {
+        "type": "enum",
+        "values": [
+         null
+        ]
+       }
+      },
+      "type": "object"
+     },
+     {
+      "fields": {
+       "transferMatrices": {
+        "items": {
+         "items": [
+          {
+           "items": [
+            {
+             "max": 1,
+             "min": 0,
+             "type": "number"
+            },
+            {
+             "max": 1,
+             "min": 0,
+             "type": "number"
+            },
+            {
+             "max": 1,
+             "min": 0,
+             "type": "number"
+            }
+           ],
+           "type": "tuple"
+          },
+          {
+           "items": [
+            {
+             "max": 1,
+             "min": 0,
+             "type": "number"
+            },
+            {
+             "max": 1,
+             "min": 0,
+             "type": "number"
+            },
+            {
+             "max": 1,
+             "min": 0,
+             "type": "number"
+            }
+           ],
+           "type": "tuple"
+          },
+          {
+           "items": [
+            {
+             "max": 1,
+             "min": 0,
+             "type": "number"
+            },
+            {
+             "max": 1,
+             "min": 0,
+             "type": "number"
+            },
+            {
+             "max": 1,
+             "min": 0,
+             "type": "number"
+            }
+           ],
+           "type": "tuple"
+          }
+         ],
+         "type": "tuple"
+        },
+        "maxItems": 5,
+        "minItems": 2,
+        "nullable": false,
+        "type": "array"
+       }
+      },
+      "type": "object"
+     }
+    ]
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "referenceGuard": "electronic-transition-lod",
+  "states": {
+   "empty": "计算形式不能给空簇。",
+   "missing": "两类输入各自所需字段必须提供。",
+   "null": "公开原图缺矩阵，只提供可观察的上、下赢家。",
+   "zero": "0 为无转移，矩阵总和仍为 1。"
+  }
+ },
+ "fields": {
+  "record.dominantHole": {
+   "meaning": "下方空穴侧主导子组的显示标识",
+   "unit": null
+  },
+  "record.dominantParticle": {
+   "meaning": "上方粒子侧主导子组的显示标识",
+   "unit": null
+  },
+  "record.transferMatrices": {
+   "meaning": "每个成员的电荷转移矩阵，行为空穴子组、列为粒子子组",
+   "unit": "归一化电荷份额"
+  }
+ },
+ "encoding": "白底 53×56。固定两条实心无边框矩形，位置按 [x,y,宽,高]。上方粒子槽 [4.593456, 6.273028, 42.760133, 17.606813]，下方空穴槽 [4.688721, 29.484968, 42.612444, 17.592225]。固定名义颜色为 A RGB(0,0,0)、B RGB(149,149,149)、C RGB(210,210,210)。槽的宽度、位置和高度保持固定，只有填色随主导组变化。直接观察形式用所给子组着色。计算形式对每个成员按列求粒子份额、按行求空穴份额，对每侧各子组跨成员取算术平均。各侧分别选平均份额最高者；平局按 A、B、C，属于本任务的确定性约定。\n适用范围。仅评图 3(a) 第 1 层左侧双槽。论文 §5.3、§6.1、§6.2 支持对簇内成员电荷求均值，各侧选均值最高的子组，particle 在上、hole 在下，以子组色区分。图中直接识别上 B、下 A；A/B/C 为同一图相邻面板的三类颜色别名。未获得原转移矩阵、真实分子子组名称、均值或标准差。第 2、3 层和 ML 圆盘均在这个原框之外。"
+}

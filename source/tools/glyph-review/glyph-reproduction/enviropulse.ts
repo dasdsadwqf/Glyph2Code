@@ -1,0 +1,29 @@
+import{polar}from'./smartadp.ts';import{orderedStarGeometry}from'./ordered-star.ts';
+export interface EnviroPulseData{
+ kind:'bar'|'radar'|'wave'|'amoeba';frame:readonly[number,number];center:readonly[number,number];radius:number;valence:number;arousal:number;factors:number[];phase:number;time:number;playing:boolean;seed:number;
+ strokeWidth:number;trackWidth:number;trackHeight:number;fontSize:number;amplitudeScale:number;cycleBase:number;cycleGain:number;shapePhase:number;contourCount:number;contourStrength:number;contourRadius:number;pulseRate:number;
+ opacity?:number;reference?:readonly[number,number,number,number];atlasSize?:readonly[number,number];
+}
+const clamp=(x:number,a=0,b=1)=>Math.max(a,Math.min(b,x));const frac=(x:number)=>x-Math.floor(x);const triangle=(x:number)=>1-4*Math.abs(frac(x)-.5);
+export function enviroColor(v:number){if(!Number.isFinite(v)||v< -1||v>1)throw Error('效价须在−1到1之间。');const pale=Math.round(255*(1-Math.sqrt(Math.abs(v))));return v<0?'#ff'+pale.toString(16).padStart(2,'0').repeat(2):v>0?'#'+pale.toString(16).padStart(2,'0')+'ff'+pale.toString(16).padStart(2,'0'):'#ffffff';}
+function noise(seed:number,i:number){let x=Math.imul(i+1,374761393)^Math.imul(seed+1,668265263);x=Math.imul(x^(x>>>13),1274126177);return((x^(x>>>16))>>>0)/4294967295;}
+export function enviroBoundary(d:EnviroPulseData,angle:number){
+ const v=d.valence,u=d.phase+d.time*d.pulseRate*(1-.5*v),warp=angle+.06*Math.sin(3*angle+d.seed)+.04*Math.sin(7*angle+d.seed*.17),t=d.contourCount*warp/(2*Math.PI)+d.shapePhase;
+ const gain=d.radius*d.contourStrength*(.005+.025*(1-Math.max(0,v))+.12*Math.max(0,-v))*(.7+.3*Math.sin(Math.PI*frac(u)));
+ const index=Math.floor(t),f=frac(t),sample=(i:number)=>2*noise(d.seed,((i%d.contourCount)+d.contourCount)%d.contourCount)-1,a=sample(index-1),b=sample(index),c=sample(index+1),e=sample(index+2),linear=b+(c-b)*f,cubic=.5*((2*b)+(-a+c)*f+(2*a-5*b+4*c-e)*f*f+(-a+3*b-3*c+e)*f*f*f),smooth=clamp(v*2+.7);
+ return d.radius*(d.contourRadius+.08*Math.max(0,v)-.18*Math.max(0,-v))+gain*((1-smooth)*linear+smooth*cubic);
+}
+function insetTriangle(points:{x:number;y:number}[],gap:number){const[A,B,C]=points as[{x:number;y:number},{x:number;y:number},{x:number;y:number}];const a=Math.hypot(B.x-C.x,B.y-C.y),b=Math.hypot(A.x-C.x,A.y-C.y),c=Math.hypot(A.x-B.x,A.y-B.y),sum=a+b+c;const area=Math.abs((B.x-A.x)*(C.y-A.y)-(B.y-A.y)*(C.x-A.x))/2,r=sum?2*area/sum:0;if(r<=gap)return'';const x=(a*A.x+b*B.x+c*C.x)/sum,y=(a*A.y+b*B.y+c*C.y)/sum,k=1-gap/r;return points.map(p=>`${x+(p.x-x)*k},${y+(p.y-y)*k}`).join(' ');}
+export function enviroGeometry(d:EnviroPulseData){
+ if(![...d.frame,...d.center,d.radius,d.valence,d.arousal,...d.factors,d.phase,d.time,d.seed,d.strokeWidth,d.trackWidth,d.trackHeight,d.fontSize,d.amplitudeScale,d.cycleBase,d.cycleGain,d.shapePhase,d.contourCount,d.contourStrength,d.contourRadius,d.pulseRate,d.opacity??1].every(v=>typeof v==='number'&&Number.isFinite(v))||d.frame.some(v=>v<=0)||d.radius<=0||d.valence< -1||d.valence>1||d.arousal<0||d.arousal>1||d.factors.length!==6||d.factors.some(v=>v<0||v>1)||typeof d.playing!=='boolean'||!Number.isInteger(d.seed)||!Number.isInteger(d.contourCount)||d.contourCount<3||d.strokeWidth<0||d.trackWidth<=0||d.trackHeight<=0||d.fontSize<=0||d.amplitudeScale<0||d.cycleBase<=Math.abs(d.cycleGain)||d.contourStrength<0||d.contourRadius<=0||d.pulseRate<0||(d.opacity??1)<0||(d.opacity??1)>1||!['bar','radar','wave','amoeba'].includes(d.kind))throw Error('请输入有效效价、六维0–1因子、时间和显示尺度；空值不能当零。');
+ const[x,y]=d.center,color=enviroColor(d.valence),rate=d.pulseRate*(1-.5*d.valence),u=d.phase+d.time*rate;
+ const star=orderedStarGeometry({values:d.factors,dataClass:color,size:d.frame,center:d.center,radius:d.radius,strokeWidth:d.strokeWidth,renderStyle:'quality-metrics',axisAngles:Array.from({length:6},(_,i)=>-90+i*60),markerRadius:0});
+ const axes=star.axes,triangles=axes.flatMap((a,i)=>{const pts=[{x,y},a.point,axes[(i+1)%6]!.point];const area=Math.abs((pts[1]!.x-x)*(pts[2]!.y-y)-(pts[1]!.y-y)*(pts[2]!.x-x))/2;return area>1e-10?[{outer:pts.map(p=>`${p.x},${p.y}`).join(' '),inner:insetTriangle(pts,d.strokeWidth*1.55)}]:[];});
+ const cycles=d.cycleBase-d.cycleGain*d.valence,blend=clamp(-d.valence*1.5),amplitude=d.radius*d.arousal*d.amplitudeScale;
+ const wave=Array.from({length:481},(_,i)=>{const p=i/480,t=p*cycles+u,signal=(1-blend)*Math.sin(2*Math.PI*t)+blend*triangle(t+.25);return`${i?'L':'M'} ${x-d.radius+2*d.radius*p} ${y-amplitude*signal}`;}).join(' ');
+ const points=Array.from({length:Math.max(480,d.contourCount*24)},(_,i)=>{const a=i*2*Math.PI/Math.max(480,d.contourCount*24),r=enviroBoundary(d,a);return polar(x,y,r,a*180/Math.PI);});
+ const contour=points.map(p=>`${p.x},${p.y}`).join(' '),scale=.012+.988*(.5-.5*Math.cos(2*Math.PI*u)),pulse=points.map(p=>`${x+(p.x-x)*scale},${y+(p.y-y)*scale}`).join(' ');
+ const track={x:x-d.trackWidth/2,y:y-d.trackHeight/2,width:d.trackWidth,height:d.trackHeight},bar={x:x+Math.min(0,d.valence)*d.trackWidth/2,y:track.y,width:Math.abs(d.valence)*d.trackWidth/2,height:d.trackHeight};
+ const pad=d.strokeWidth+2,extent=Math.max(d.radius,...(d.kind==='amoeba'?points.map(p=>Math.hypot(p.x-x,p.y-y)):[]))+pad;const left=d.kind==='bar'?Math.min(0,track.x-pad):d.kind==='radar'?Math.min(0,...axes.map(a=>a.end.x-pad)):Math.min(0,x-extent),top=d.kind==='bar'?Math.min(0,y-d.fontSize*2-pad):d.kind==='radar'?Math.min(0,...axes.map(a=>a.end.y-pad)):Math.min(0,y-extent),right=d.kind==='bar'?Math.max(d.frame[0],track.x+d.trackWidth+pad):d.kind==='radar'?Math.max(d.frame[0],...axes.map(a=>a.end.x+pad)):Math.max(d.frame[0],x+extent),bottom=d.kind==='bar'?Math.max(d.frame[1],y+d.trackHeight/2+pad):d.kind==='radar'?Math.max(d.frame[1],...axes.map(a=>a.end.y+pad)):Math.max(d.frame[1],y+extent);
+ return{color,rate,axes,triangles,wave,contour,pulse,track,bar,pulseScale:scale,viewBox:[left,top,right-left,bottom-top].join(' ')};
+}

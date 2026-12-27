@@ -1,0 +1,29 @@
+{
+ "design": "eigenvalue-wheel-surface",
+ "options": {
+  "frame": [
+   180,
+   242
+  ],
+  "surface": {
+   "center": [
+    90,
+    121
+   ],
+   "pixelsPerUnit": 18,
+   "camera": [
+    44,
+    18,
+    11
+   ],
+   "sharpness": 3
+  }
+ },
+ "example": {
+  "mean": 2.1,
+  "variance": 0.5,
+  "thetaRadians": 1.0471975511965976
+ },
+ "encoding": "绘制原论文图 1 中的单个张量超二次曲面。输入三项矩参数，依次计算 λᵢ=mean+sqrt(2×variance)×cos(Θ+φᵢ)，相位使用 [0,−2π/3,+2π/3]。三个有序正特征值是曲面三个主轴的相对尺度。\n参考绘制器以 (λ₁−λ₂)/Σλ 及 2(λ₂−λ₃)/Σλ 估计线性和平面各向异性，把两项按大小排序后分别以 (1−量)³ 变换为超二次指数。平面量较大时把曲面的局部坐标循环换位，再使用同一相机、灰色材质与缩放。\n只显示固定白底上的曲面，不包含投影轮、横轴、辐条和图下 Θ、m 标签。投影轮是原刊为读者提供的数值和模式辅助线索，位于当前所有原框之外。这里通过曲面形状评测输入响应，不能要求从图形直接读出精确的三项系数。",
+ "input": "{ \"mean\": number; \"variance\": number; \"thetaRadians\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { mean: number; variance: number; thetaRadians: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"特征值由均值、总体方差和模式角确定，且输入域内的谱始终为正。方差为零时曲面各向同性，角度失去可见作用。\",\"fields\":{\"mean\":{\"max\":2.55,\"min\":1.4,\"type\":\"number\"},\"thetaRadians\":{\"max\":1.0471975511965976,\"min\":0,\"type\":\"number\"},\"variance\":{\"max\":0.8,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"空记录不属于可见曲面任务。\",\"missing\":\"拒绝缺失均值、总体方差或模式角。\",\"null\":\"三个数值均需要给出，不使用 null。\",\"zero\":\"允许零方差，所有谱值等于均值，模式角此时为显示不变量。正方差且模式角为零对应一对较小特征值相等。\"}},\"fields\":{\"mean\":{\"meaning\":\"三个特征值的总体均值，改变三轴整体谱值。\",\"unit\":\"相对谱值\"},\"thetaRadians\":{\"meaning\":\"决定排序谱形态的模式角；方差为零时无视觉贡献。\",\"unit\":\"弧度\"},\"variance\":{\"meaning\":\"三个特征值的总体方差，改变谱间距。\",\"unit\":\"相对谱值平方\"}}}"
+}

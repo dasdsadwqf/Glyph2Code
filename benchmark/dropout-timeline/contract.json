@@ -1,0 +1,21 @@
+{
+ "design": "dropout-timeline",
+ "options": {},
+ "example": {
+  "clickShares": [
+   0.352778,
+   0.369444,
+   0.047222,
+   0.230556
+  ],
+  "outerRadius": 23.39,
+  "innerRadius": 5.0,
+  "assignment": {
+   "mean": 0.6465,
+   "arcEnd": 0.8889,
+   "lowerTick": 0.4236
+  }
+ },
+ "encoding": "绘制一个课程周内一个学习者小组。固定 SVG 78×78，viewBox -39 -39 78 78，圆心 (0,0)。圆环外半径表示观看视频数均值，内半径表示对应标准差，输入为原图纸面比例，确切单位未知。四点击权重归一后从正北顺时针画青绿 #8dd3c7 播放、黄 #fff66c 暂停、珊瑚 #fb8072 重看、蓝 #377eb8 跳过。深灰作业轨半径为外半径+5.2，线宽 1.65，色 #333。均值用半径 4.3 的 #222 黑点，弧从正北顺时针到 arcEnd。可见刻线沿轨半径−2 至+3.5，下界用 lowerTick，上界用 arcEnd。满圈不再画上界线，缺作业只画点击层。作业值均为一圈比例，图中间距和角度仅为显示量测。课程周次、组别、相邻水平连线都属于外部视图，不计入本图符。",
+ "input": "{ \"outerRadius\": number; \"innerRadius\": number; \"clickShares\": Array<number>; \"assignment\": { \"mean\": number; \"arcEnd\": number; \"lowerTick\": number | null } | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {outerRadius:number;innerRadius:number;clickShares:number[];assignment:{mean:number;arcEnd:number;lowerTick:number|null}|null}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"锚点为有视频观看的周活动图。外半径 14–24，内半径 0–12。四点击权重从 0–1，归一化后绘图。作业数据可缺，存在时可见下刻线≤均值≤弧尾，均为整圈比例。作业半径由外半径和固定间距得到。\",\"fields\":{\"assignment\":{\"fields\":{\"arcEnd\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"lowerTick\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"mean\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"nullable\":true,\"orderedKeys\":[\"lowerTick\",\"mean\",\"arcEnd\"],\"type\":\"object\"},\"clickShares\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"innerRadius\":{\"max\":12,\"min\":0,\"type\":\"number\"},\"outerRadius\":{\"max\":24,\"min\":14,\"type\":\"number\"}},\"referenceGuard\":\"dropout-timeline\",\"states\":{\"empty\":\"拒绝\",\"missing\":\"拒绝\",\"null\":\"作业可为空，或只缺下限小刻线。\",\"zero\":\"零内半径填到圆心；零点击类别不画扇段；全零权重不画点击环。\"}},\"fields\":{\"assignment\":{\"meaning\":\"作业百分比平均角与两个可见离散度边界的显示比例。作业轨固定外移 5.2 单位。\",\"unit\":\"角向比例和显示长度\"},\"clickShares\":{\"meaning\":\"播放、暂停、重看、跳过的非负相对量\",\"unit\":\"相对比例\"},\"innerRadius\":{\"meaning\":\"观看视频数标准差的半径代理\",\"unit\":\"显示长度\"},\"outerRadius\":{\"meaning\":\"观看视频数均值的半径代理\",\"unit\":\"显示长度\"}}}"
+}

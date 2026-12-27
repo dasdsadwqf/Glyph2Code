@@ -1,0 +1,44 @@
+{
+ "design": "fluxflow-thread",
+ "options": {
+  "frame": [
+   38,
+   39
+  ],
+  "center": [
+   18.220001220703125,
+   17.1319580078125
+  ],
+  "outlineWidth": 1.055999755859375,
+  "outlineColor": "#010202",
+  "sentimentRadius": 3.1719970703125,
+  "anomalyTones": {
+   "ochre": [
+    "#dc8a3f",
+    "#f0d0b0"
+   ],
+   "neutral": [
+    "#faf7f3",
+    "#fdfbf9"
+   ],
+   "lavender": [
+    "#d8d7e9",
+    "#efeef6"
+   ]
+  },
+  "sentimentColors": [
+   "#f9f6bd",
+   "#9acc68",
+   "#e3ea9b"
+  ]
+ },
+ "example": {
+  "radiusPx": 15.860000610351562,
+  "start": -120.00610182153,
+  "end": -59.99389817847001,
+  "anomalyTone": "ochre",
+  "sentimentColor": "#f9f6bd"
+ },
+ "encoding": "在固定 38×39 图幅中央按用户显示半径 radiusPx 绘外盘，外区填 anomalyTones[anomalyTone][0]。时钟区从右向下为正，以给定 start 到 end 绘浅色扇区，取配对色的第 2 项。固定内圆半径，依 sentimentColor 填色；内圈、外圈、扇区边缘使用固定黑描边。按原刊线性时间线裁切式角端连接绘制，轮外连接线不参与。主题色用图中实际显示，范围只评半径、颜色和方位本身；原人数、绝对时间、两类模型评分未恢复。\n适用范围。图 6(a) 线性时间线左侧单一线程。第 5 页 §5.2.1 说明内圆颜色编码情感，外圆颜色编码异常，外圈半径编码参与用户数，时钟扇区的两个方位对应开始和结束。只评价有独立图面依据的颜色、半径和角度。",
+ "input": "{ \"radiusPx\": number; \"start\": number; \"end\": number; \"anomalyTone\": \"ochre\" | \"neutral\" | \"lavender\"; \"sentimentColor\": \"#f9f6bd\" | \"#9acc68\" | \"#e3ea9b\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { radiusPx:number;start:number;end:number;anomalyTone:\"ochre\"|\"neutral\"|\"lavender\";sentimentColor:string }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"负角按从右向下为正的屏幕坐标计算。起末分在两个不相交范围，正角宽表达时间扇区。\",\"fields\":{\"anomalyTone\":{\"type\":\"enum\",\"values\":[\"ochre\",\"neutral\",\"lavender\"]},\"end\":{\"max\":-26,\"min\":-66,\"type\":\"number\"},\"radiusPx\":{\"max\":15.860000610351562,\"min\":8.54,\"type\":\"number\"},\"sentimentColor\":{\"type\":\"enum\",\"values\":[\"#f9f6bd\",\"#9acc68\",\"#e3ea9b\"]},\"start\":{\"max\":-93,\"min\":-148,\"type\":\"number\"}},\"states\":{\"empty\":\"拒绝。\",\"missing\":\"拒绝。\",\"null\":\"拒绝。\",\"zero\":\"该域给出原图周围有效直径和两个独立端点。\"}},\"fields\":{\"anomalyTone\":{\"meaning\":\"对应异常外圈和较浅时钟区的配对原图颜色。\",\"unit\":\"原图色对\"},\"end\":{\"meaning\":\"线程结束的钟面方位。\",\"unit\":\"屏幕角度\"},\"radiusPx\":{\"meaning\":\"参与用户量所对应的显示外半径。\",\"unit\":\"原图显示像素\"},\"sentimentColor\":{\"meaning\":\"情感内盘填色。\",\"unit\":\"原图 RGB\"},\"start\":{\"meaning\":\"线程开始的钟面方位。\",\"unit\":\"屏幕角度\"}}}"
+}

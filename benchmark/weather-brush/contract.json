@@ -1,0 +1,16 @@
+{
+ "design": "weather-brush",
+ "options": {},
+ "example": {
+  "values": [
+   0.58,
+   0.55,
+   0.6,
+   0.45
+  ],
+  "seed": 2081,
+  "empty": false
+ },
+ "encoding": "在一块天气场中用一组有纹笔触显示温度、蒸气压、风速与降水。\n温度沿色标插值；蒸气压调整网格边长后成平方数量的笔刷；风速调整覆盖率并用平方根修改笔刷宽高；降水量插值到共同旋转范围。\n为真时省略笔刷和未知标记；有数据但任一值未知时画问号。\n固定属性下只改纤维抖动、细纹与透明度。\n圆角软笔触按矩形网格排列，叠加程序生成的纤维和固定模糊。边框按实际笔触边界扩展，以保留所有可见信息。\n补充绘制规范。四通道均用归一值。按温度分别插值中心色和外色，shade 是从中心色混向外色的权重，在笔触横向五个等距位置取色。每边格数为1+round(2×蒸气压)，在以 center 为中心的 field 内取各格中心。格宽高分别乘 paintWidth、paintHeight，再同乘 √(0.09+0.91×风速)。顺时针旋转90°×降水后按 viewScale 缩放。圆角为宽的 corner 倍。沿宽均布64根纵向纤维，复用一组纹理。以 seed 起，逐次先将状态更新为 (1664525×状态+1013904223) mod 2³²，再除以2³²得到 u。每根依次取两端纵向扰动、明度倍率 0.96+0.08u、七次横向扰动和透明度倍率 (1+u)/2。扰动为 (u−0.5)×roughness×对应边长。视框取原框与各笔触含线宽和三倍模糊外延的并集。 固定标定 {\"frame\":[88,157],\"center\":[44,78],\"field\":[120,136],\"palette\":[{\"at\":0,\"color\":\"#090f15\"},{\"at\":0.25,\"color\":\"#302112\"},{\"at\":0.5,\"color\":\"#df2305\"},{\"at\":0.75,\"color\":\"#f82c4e\"},{\"at\":1,\"color\":\"#df47e9\"}],\"centerPalette\":[{\"at\":0,\"color\":\"#212324\"},{\"at\":0.25,\"color\":\"#342922\"},{\"at\":0.5,\"color\":\"#6e2920\"},{\"at\":0.75,\"color\":\"#81323c\"},{\"at\":1,\"color\":\"#784481\"}],\"style\":{\"paintWidth\":0.56,\"paintHeight\":0.82608696,\"minCoverage\":0.09,\"densitySteps\":3,\"angleRange\":[0,90],\"corner\":0.12,\"filaments\":64,\"roughness\":0.04,\"blur\":0.45,\"shade\":[0.85,0.1,0,0.15,0.95],\"filamentOpacity\":0.4,\"background\":\"#ffffff\",\"viewScale\":[1,1.15]}}",
+ "input": "{ \"values\": Array<number | null>; \"empty\": false | true; \"seed\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<WeatherBrushData, 'values' | 'empty' | 'seed'>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"四个数以 [0,1] 采样，风速为 0 仍遵循基础覆盖。使用来源纹理范围、色标及几何，同一数据与种子得到一致输出。\",\"fields\":{\"empty\":{\"type\":\"enum\",\"values\":[false,true]},\"seed\":{\"max\":9999,\"min\":1,\"type\":\"integer\"},\"values\":{\"items\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"}},\"states\":{\"empty\":\"empty 表示无观测，保留底色。\",\"missing\":\"可选字段按组件默认行为处理，必填字段缺失为无效输入。\",\"null\":\"任何单项 null 表示未知并画问号。\",\"zero\":\"四个零值是合法观测，分别取各通道低端。\"}},\"fields\":{\"empty\":{\"meaning\":\"整条观测是否缺席。\",\"unit\":\"布尔值\"},\"seed\":{\"meaning\":\"生成纹理的确定性种子。\",\"unit\":\"种子整数\"},\"values\":{\"meaning\":\"固定顺序为温度、蒸气压、风速、降水。\",\"unit\":\"归一化显示值\"}}}"
+}

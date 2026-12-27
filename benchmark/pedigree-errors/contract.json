@@ -1,0 +1,17 @@
+{
+ "design": "pedigree-errors",
+ "options": {},
+ "example": {
+  "values": {
+   "mode": "display",
+   "count": 9,
+   "grades": {
+    "sire": "few",
+    "novel": "zero",
+    "dam": "few"
+   }
+  }
+ },
+ "encoding": "固定 132×216 白底。上三角表示父方错误，横带表示新等位错误，下三角表示母方错误。中心数字为印出的人数或后代数组长度。显示模式直接使用所给色阶，公开图 9 人及颜色不还原为原始记录。聚合模式按字段对后代取均值或最大值，含 null 则该字段未知。0=灰白 #f0f0f0，(0,.05]=浅蓝 #8080ff，(.05,.2]=中蓝 #4040ff，>.2=深蓝 #0000ff，未知=#b9b9b9。布局边界 (6,3.7) 至 (128,212.3)，中央条带 y=72–140。只在展示模式复现原刊上下灰分隔线。\n适用范围。图 8 的独立后代聚合六边形。9 和三块着色可直接读出，原始后代记录仍未知。原文分别说明父方、新等位、母方的区块和均值、最大值两种聚合，可以用独立合成数据验证。",
+ "input": "{ \"values\": { \"mode\": \"display\"; \"count\": number; \"grades\": { \"sire\": \"zero\" | \"few\" | \"moderate\" | \"many\"; \"novel\": \"zero\" | \"few\" | \"moderate\" | \"many\"; \"dam\": \"zero\" | \"few\" | \"moderate\" | \"many\" } } | { \"mode\": \"aggregate\"; \"aggregate\": \"mean\" | \"max\"; \"offspring\": Array<{ \"sire\": number | null; \"novel\": number | null; \"dam\": number | null }> } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {values:{mode:\"display\";count:number;grades:{sire:Grade;novel:Grade;dam:Grade}}|{mode:\"aggregate\";aggregate:\"mean\"|\"max\";offspring:Offspring[]}}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"显示模式提供印刷数量与三项颜色档。聚合模式为 1–15 个后代且每项错误率在 [0,1]，未知项可空。\",\"fields\":{\"values\":{\"type\":\"union\",\"variants\":[{\"fields\":{\"count\":{\"max\":25,\"min\":1,\"type\":\"integer\"},\"grades\":{\"fields\":{\"dam\":{\"type\":\"enum\",\"values\":[\"zero\",\"few\",\"moderate\",\"many\"]},\"novel\":{\"type\":\"enum\",\"values\":[\"zero\",\"few\",\"moderate\",\"many\"]},\"sire\":{\"type\":\"enum\",\"values\":[\"zero\",\"few\",\"moderate\",\"many\"]}},\"type\":\"object\"},\"mode\":{\"type\":\"enum\",\"values\":[\"display\"]}},\"type\":\"object\"},{\"fields\":{\"aggregate\":{\"type\":\"enum\",\"values\":[\"mean\",\"max\"]},\"mode\":{\"type\":\"enum\",\"values\":[\"aggregate\"]},\"offspring\":{\"items\":{\"fields\":{\"dam\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"novel\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"sire\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":15,\"minItems\":1,\"type\":\"array\"}},\"type\":\"object\"}]}},\"states\":{\"empty\":\"拒绝。\",\"missing\":\"拒绝。\",\"null\":\"单项未知将使该通道聚合未知。\",\"zero\":\"零错误为 zero 灰白。\"}},\"fields\":{\"values\":{\"meaning\":\"Grade 为 zero/few/moderate/many。Offspring 有 sire、novel、dam 三项错误率（number|null）。\",\"unit\":\"人数、色档、错误比例\"}}}"
+}

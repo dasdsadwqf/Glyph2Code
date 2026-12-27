@@ -1,0 +1,106 @@
+{
+ "design": "controversy-burst",
+ "options": {
+  "frame": [
+   384,
+   381
+  ],
+  "center": [
+   190.21978185990636,
+   189.49923606102794
+  ],
+  "radius": 184.04913895551533,
+  "bands": [
+   0,
+   0.6,
+   0.8,
+   1
+  ],
+  "fontSize": 13.5,
+  "fontFamily": "Segoe UI, sans-serif",
+  "sentimentRGB": [
+   [
+    222,
+    49,
+    41
+   ],
+   [
+    244,
+    109,
+    67
+   ],
+   [
+    253,
+    174,
+    97
+   ],
+   [
+    254,
+    224,
+    139
+   ],
+   [
+    255,
+    231,
+    140
+   ],
+   [
+    255,
+    255,
+    198
+   ],
+   [
+    217,
+    239,
+    139
+   ],
+   [
+    166,
+    217,
+    106
+   ],
+   [
+    102,
+    189,
+    99
+   ],
+   [
+    26,
+    152,
+    80
+   ],
+   [
+    0,
+    104,
+    55
+   ]
+  ]
+ },
+ "example": {
+  "shares": [
+   0.76,
+   0.7236842105263158,
+   0.6666666666666667
+  ],
+  "labels": [
+   "cooper",
+   "cooper",
+   "cooper",
+   "matthew mcconaughey",
+   "anne hathaway",
+   "anne hathaway",
+   "michael caine"
+  ],
+  "sentiments": [
+   0.4,
+   0.4,
+   0.4,
+   0.6,
+   0.5,
+   0.5,
+   0.6
+  ]
+ },
+ "encoding": "绘制一个 aspect burst，参照 Figure 3(a) 的 Cooper 三层树。固定外径、中心、画布、层边界和字体见 options。根圆颜色来自根情感。从正上方 −90° 顺时针到 270°。内层两支依据 shares[0] 分配角度；外层每支再按 shares[1] 与 shares[2] 在对应父角域内分段。份额含义是该主题所关联句子的相对量，原数据没有公开。七颜色和词项按根、第一支、第一支叶 1 和叶 2、第二支、第二支叶 1 和叶 2 的先序对应。对 [0,1] 的情感从 options.sentimentRGB 的 11 档等距插值并逐通道四舍五入。图面色值估计区别于原始情感分数。根画实心圆、白边；两圈以环带中半径绘制彩色弧线，线宽为环带宽度减 1，端点圆形。标注用黑色沿切线居中。根词放正上方、路径半径为根外径的 .62；其余置于各自中间弧，使用中心上下 75° 求文字弧，处于下半圆时反转文字路径使词向上读。灰框和 (a) 属于论文注释。",
+ "input": "{ \"shares\": [number, number, number]; \"sentiments\": [number, number, number, number, number, number, number]; \"labels\": [\"cooper\" | \"story\", \"cooper\" | \"lead\", \"cooper\" | \"hero\", \"matthew mcconaughey\" | \"director\", \"anne hathaway\" | \"cast\", \"anne hathaway\" | \"actor\", \"michael caine\" | \"support\"] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {shares:[number,number,number];sentiments:number[];labels:string[]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"固定 1+2+4 层。份额给出每次分叉第一个子节点的同级占比，另一支取 1−占比。\",\"fields\":{\"labels\":{\"items\":[{\"type\":\"enum\",\"values\":[\"cooper\",\"story\"]},{\"type\":\"enum\",\"values\":[\"cooper\",\"lead\"]},{\"type\":\"enum\",\"values\":[\"cooper\",\"hero\"]},{\"type\":\"enum\",\"values\":[\"matthew mcconaughey\",\"director\"]},{\"type\":\"enum\",\"values\":[\"anne hathaway\",\"cast\"]},{\"type\":\"enum\",\"values\":[\"anne hathaway\",\"actor\"]},{\"type\":\"enum\",\"values\":[\"michael caine\",\"support\"]}],\"type\":\"tuple\"},\"sentiments\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"shares\":{\"items\":[{\"max\":0.8,\"min\":0.22,\"type\":\"number\"},{\"max\":0.78,\"min\":0.2,\"type\":\"number\"},{\"max\":0.78,\"min\":0.2,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"空记录不在范围内。\",\"missing\":\"必须提供三份额、七情感值和七标签。\",\"null\":\"字段不可空。\",\"zero\":\"情感 0 是负向色端，样例各支占比均为正。\"}},\"fields\":{\"labels\":{\"meaning\":\"七节点最常见词项，先序与情感同序。\",\"unit\":\"文本\"},\"sentiments\":{\"meaning\":\"七节点从中间开始的先序情感水平。\",\"unit\":\"原图色阶对应的显示估计\"},\"shares\":{\"meaning\":\"按分支从内到外的同级句子相对量。\",\"unit\":\"份额\"}}}"
+}

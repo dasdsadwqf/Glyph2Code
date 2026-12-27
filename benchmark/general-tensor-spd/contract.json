@@ -1,0 +1,17 @@
+{
+ "design": "general-tensor-spd",
+ "options": {},
+ "example": {
+  "eigenvalues": [
+   1.0,
+   0.9,
+   0.4
+  ],
+  "yaw": 62.12661,
+  "pitch": -13.12038,
+  "roll": 53.10657,
+  "sharpness": 3
+ },
+ "encoding": "用有理曲面、退化平面和线段显示对称张量的相对谱与主方向。\n三半轴为特征值除以其 Euclidean 范数。三根有效轴正时画有理表面，二根时画有边杆的平面轮廓，一根时画线段。\n从体坐标按固定顺序做 yaw、pitch、roll。yaw 首先绕竖直轴投影。\npitch 为第二个投影旋转，混合相机的纵轴和深度。\nroll 最后旋转投影画面横纵坐标。\n改变完整三轴表面中角点尖锐程度；对退化线或平面没有效应。\n中心在 SVG 原点。采用原刊图 1(b) 的默认相机、红色面片与灰色边杆，视口动态容纳给定几何。\n适用范围。图 1 第二个正谱例。根据光谱上的三个点核查相对实特征值。\n补充绘制规范。相机按右手系依次绕固定 Y、X、Z 轴旋转，角度按度给出。投影横轴向右、纵轴向上，视图深度较大者在前。三轴有效时每八分体取14级三角网。对循环排列轴 a,b,c，以有理二次弧连接 a、b 轴再向 c 轴扫掠。两弧权均为(1,1/√2,1)，控制点为(1,0)、(h,h)、(0,1)。第一弧 h=0.75+2(min(a,b)/max(a,b)−0.5)³，第二弧令 m=(a+b)/2，h=0.5+0.5(2mc/(m²+c²))^sharpness，指数限于0.01至16。求各方向与曲面交点再按三轴缩放，三种排列按 |(c−a)(c−b)ab| 加权平均，全零则等权。坐标放大44，视框居中正方形，边长至少68，含最大投影半幅的2.14倍。光向(0.18,0.40,0.90)，明度 s=49+144×非负法向点积，面 RGB(61+0.73s,14+0.20s,14+0.17s)。退化边杆 #89756f 宽0.35，单轴线宽0.55。",
+ "input": "{ \"eigenvalues\": [number, number, number]; \"yaw\": number; \"pitch\": number; \"roll\": number; \"sharpness\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { eigenvalues: [number,number,number]; yaw: number; pitch: number; roll: number; sharpness: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"非负谱按已有形态版式可含零，任意非零共同倍数的谱具有相同形状。角度明确，锐度正且限定参考范围。\",\"fields\":{\"eigenvalues\":{\"items\":[{\"max\":1.5,\"min\":0,\"type\":\"number\"},{\"max\":1.5,\"min\":0,\"type\":\"number\"},{\"max\":1.5,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"pitch\":{\"max\":90,\"min\":-90,\"type\":\"number\"},\"roll\":{\"max\":180,\"min\":-180,\"type\":\"number\"},\"sharpness\":{\"max\":6,\"min\":0.2,\"type\":\"number\"},\"yaw\":{\"max\":180,\"min\":-180,\"type\":\"number\"}},\"states\":{\"empty\":\"空谱拒绝。\",\"missing\":\"五个字段必填。\",\"null\":\"缺少谱不能作为零谱。\",\"zero\":\"谱元素零减少有效轴；全零无形体。角为零表示不转。\"}},\"fields\":{\"eigenvalues\":{\"meaning\":\"非负对称三维张量的相对谱。\",\"unit\":\"无量纲相对特征值\"},\"pitch\":{\"meaning\":\"相机仰俯角。\",\"unit\":\"度\"},\"roll\":{\"meaning\":\"相机画面内转动。\",\"unit\":\"度\"},\"sharpness\":{\"meaning\":\"有理曲面顶点锐度的绘制参数。\",\"unit\":\"无量纲指数\"},\"yaw\":{\"meaning\":\"投影相机水平转角。\",\"unit\":\"度\"}}}"
+}

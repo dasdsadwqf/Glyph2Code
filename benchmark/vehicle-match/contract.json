@@ -1,0 +1,70 @@
+{
+ "design": "vehicle-match",
+ "propsType": "{ record: { \"current\": number | null; \"previous\": number | null; \"maximum\": number | null }; context: {  }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "current": 73,
+   "previous": null,
+   "maximum": 76
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "给出共同上限时当前计数不得超上限。此前数可超过上限，触发明确的溢出标记。",
+  "fields": {
+   "record": {
+    "fields": {
+     "current": {
+      "max": 180,
+      "min": 0,
+      "nullable": true,
+      "type": "integer"
+     },
+     "maximum": {
+      "max": 180,
+      "min": 0,
+      "nullable": true,
+      "type": "integer"
+     },
+     "previous": {
+      "max": 180,
+      "min": 0,
+      "nullable": true,
+      "type": "integer"
+     }
+    },
+    "relativeCaps": [
+     {
+      "maxFrom": [
+       "maximum"
+      ],
+      "paths": [
+       [
+        "current"
+       ]
+      ]
+     }
+    ],
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "states": {
+   "empty": "不接受空记录。",
+   "missing": "三项计数键均应给出。",
+   "null": "未知数值显式用 null。",
+   "zero": "零匹配明确表示没有当前匹配。"
+  }
+ },
+ "fields": {
+  "record": {
+   "meaning": "MatchTree 分类节点在筛选后的冲突事件匹配数（current）、上一次筛选的匹配数（previous）与当前所有节点中的最大匹配数（maximum）。",
+   "unit": "匹配数"
+  }
+ },
+ "encoding": "显示 VEHICLE 系统中 MatchTree 分类节点的冲突事件匹配数量，以及相对于上次筛选的变化。\n当前节点匹配数在所有节点当前最大匹配数中的比例控制圆盘颜色。固定尺度下，未变的数量用深灰弧、净增加用绿弧、净减少用红弧。损失弧截到当前尺度上限；上一次匹配数超过该上限时在顶部加红点。\n沿相同环心绘制圆盘、底弧和变化段。没有当前匹配数时仅保留灰色圆盘与底环。\n补充绘制规范。当前占比从0到1，圆盘由 #effdff 过渡至 #18aece。相邻结点间逐通道线性插值，四舍五入到整数，超出范围取最近端点。比例未知为 #eeeeee，轨道 #c8c8c8，稳定、增加和减少依次为 #3c3c3c、#069506、#f17b7b。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。设计常量（按原设计坐标，名称仅为标注，不增加输入字段）{\"layout\":{\"frame\":[178,178],\"fillColors\":[\"#effdff\",\"#18aece\"]}}。公开示例的 viewBox 为 0 0 178 178。有按数据扩界规定时按该规定调整。"
+}

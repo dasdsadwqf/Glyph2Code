@@ -1,0 +1,143 @@
+{
+ "design": "rigid-body-angular",
+ "propsType": "{ record: { \"origin\": [0, 0, 0]; \"axis\": [0, 0, 1] | [1, 0, 1] | null; \"signedValue\": number | null; \"quantity\": \"angular-velocity\"; \"units\": \"rad/s\" }; context: {  }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "signedValue": 4.6,
+   "quantity": "angular-velocity",
+   "units": "rad/s"
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "只测试竖轴 [0,0,1] 与斜轴 [1,0,1]。轴向会归一化。角速度 ±6 rad/s。",
+  "fields": {
+   "record": {
+    "fields": {
+     "axis": {
+      "nullable": true,
+      "type": "union",
+      "variants": [
+       {
+        "items": [
+         {
+          "type": "enum",
+          "values": [
+           0
+          ]
+         },
+         {
+          "type": "enum",
+          "values": [
+           0
+          ]
+         },
+         {
+          "type": "enum",
+          "values": [
+           1
+          ]
+         }
+        ],
+        "type": "tuple"
+       },
+       {
+        "items": [
+         {
+          "type": "enum",
+          "values": [
+           1
+          ]
+         },
+         {
+          "type": "enum",
+          "values": [
+           0
+          ]
+         },
+         {
+          "type": "enum",
+          "values": [
+           1
+          ]
+         }
+        ],
+        "type": "tuple"
+       }
+      ]
+     },
+     "origin": {
+      "items": [
+       {
+        "type": "enum",
+        "values": [
+         0
+        ]
+       },
+       {
+        "type": "enum",
+        "values": [
+         0
+        ]
+       },
+       {
+        "type": "enum",
+        "values": [
+         0
+        ]
+       }
+      ],
+      "type": "tuple"
+     },
+     "quantity": {
+      "type": "enum",
+      "values": [
+       "angular-velocity"
+      ]
+     },
+     "signedValue": {
+      "max": 6,
+      "min": -6,
+      "nullable": true,
+      "type": "number"
+     },
+     "units": {
+      "type": "enum",
+      "values": [
+       "rad/s"
+      ]
+     }
+    },
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "states": {
+   "empty": "空记录拒绝。",
+   "missing": "五项字段需明确。",
+   "null": "轴或读数未知，主图为空并送出状态。",
+   "zero": "零角速度为空螺旋与已知零状态。"
+  }
+ },
+ "fields": {
+  "record": {
+   "meaning": "以作用点、固定范围、可切换轴方向给出的有符号角速度。",
+   "unit": "rad/s"
+  }
+ },
+ "encoding": "复现图 7(b) 的锥形螺旋数据编码。每个 glyph 表示一个指定转轴上的角速度。将转轴 a 归一化。若 |a_z|≥.9，u=normalize((0,1,0)×a)，否则 u=normalize((0,0,1)×a)，v=a×u。六臂初始相位分别为 0°、60°、120°、180°、240°、300°。幅值比 r=|signedValue|/6 决定锥高 6r 及最大扭转幅 130°×r，手性由读数正负决定。各臂从锥尖至半径 1.7 的固定底圆，螺旋径向增量与高度进程线性，扭转从锥尖的完整扭角衰减到底部的零扭角。固定正交投影 screen(x,y,z)=(174+38x,249−38(cos(−80°)y−sin(−80°)z))。画布 348×300，底圆中心 (174,249)，白底。底圆为 2.3 px，六臂为 1.8 px，均用 #181818 描边和圆角连接。\n原刊 radius / height 的文字、标尺和外伸线属于图解。独立样例的角速度和旋向用于展示相同设计，原刊精确物理输入未知。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。转轴或有符号量缺失时不画螺旋和代用符号，保留空画幅。公开示例的 viewBox 为 0 0 348 300。有按数据扩界规定时按该规定调整。"
+}

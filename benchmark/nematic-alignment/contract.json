@@ -1,0 +1,12 @@
+{
+ "design": "nematic-alignment",
+ "options": {},
+ "example": {
+  "alignment": 1,
+  "biaxialFraction": 0,
+  "azimuth": 44.16,
+  "elevation": 32.36
+ },
+ "encoding": "用 A=alignment，q=biaxialFraction。B=q·min(1,k·(1−|A|))，正对齐含零时 k=2，负时 k=1。I=1−|A|−B/k。式 (8) 的两个锐度固定为 1。α=1−B，A≥0 时 β=1−A，A<0 时 β=1+3|A|。半轴均以相同尺度量纲表示。A≥0 时三轴为 (0.1+0.4I, 0.1+0.4(1−A), 0.5)，A<0 时为 (0.1+0.4(1−B/2), 0.5, 0.5)。世界 x=sₓ·Cα(θ)·Cβ(φ)，y=sᵧ·Sα(θ)·Cβ(φ)，z=s_z·Sβ(φ)。Sᵖ(t)=sgn(sin t)·|sin t|ᵖ，Cᵖ 同理用 cos；三角值绝对量小于 10⁻¹⁰ 时置零。先把世界点绕 z 按方位角 A 旋转得到 x′=x cos A−y sin A、d=x sin A+y cos A，再按仰角 E 投影，SVG 坐标为 (44x′,−44(z cos E−d sin E))；深度为 d cos E+z sin E。角度以度输入，计算以弧度。白底固定视口 -36 -34 72 68，同一等比缩放；无图例、标签或背景。等角剖分 20 层纬带与 36 个经向扇区；极区三角形，其余四边形。以朝外的面单位法线 n 判定可见，n_z>10⁻⁸ 才绘制；按平均深度由小到大排列。填充与细描边为相同灰色，灰度 round(49+144·max(0,n·(−.24,.5,.83)))、线宽 .12。\n适用范围。原刊图 4 和式 (4)–(10) 的液晶对齐张量参数化。公开例为纯正单轴上端点；已知的是图中有序端点，方位、仰角和光照属于显示近似。排除图 7、8 的一般无迹张量参数化。",
+ "input": "{ \"alignment\": number; \"azimuth\": number; \"elevation\": number; \"biaxialFraction\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: NematicAlignmentDisplay\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"A∈[−1,1]，双轴比例 q∈[0,1]；比例按 A 的合法上限解码，任意组合均可渲染。\",\"fields\":{\"alignment\":{\"max\":1,\"min\":-1,\"type\":\"number\"},\"azimuth\":{\"max\":70,\"min\":20,\"type\":\"number\"},\"biaxialFraction\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"elevation\":{\"max\":48,\"min\":12,\"type\":\"number\"}},\"states\":{\"empty\":\"不允许。\",\"missing\":\"四值必填。\",\"null\":\"不允许。\",\"zero\":\"两形体系数为零是各向同性；纯单轴端点的双轴上限为零。\"}},\"fields\":{\"alignment\":{\"meaning\":\"有符号的归一单轴系数，μu+−μu−。\",\"unit\":\"无量纲\"},\"azimuth\":{\"meaning\":\"观察方位角。\",\"unit\":\"度\"},\"biaxialFraction\":{\"meaning\":\"在此有序量下，双轴系数占物理允许上限的比例。\",\"unit\":\"无量纲\"},\"elevation\":{\"meaning\":\"观察仰角。\",\"unit\":\"度\"}}}"
+}

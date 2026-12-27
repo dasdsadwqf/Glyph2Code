@@ -1,0 +1,17 @@
+{
+ "design": "meta-burger-nutrient",
+ "options": {},
+ "example": {
+  "nutrients": [
+   1.0,
+   0.18056,
+   1.0,
+   0.0
+  ],
+  "lettuce": 2,
+  "bacon": 1,
+  "sugar": 1
+ },
+ "encoding": "按原刊图 6 重绘一条汉堡记录。圆顶上包的色块从左上、右上、左下、右下对应铁、维生素 A、钙、维生素 C。在 (251,220,178) 到 (245,170,70) 线性插值各通道，再四舍五入。色块裁在同一个圆顶轮廓内。上包中心 x=0，顶 y=0，宽 82.22222，高 32.22222，使用 2.7 阶超椭圆的上半曲线。生菜绿 #90c75d，每层宽 93.88889、高 8.61111，首层 y=32.22222；培根红 #e9502c，宽 81.66667、高 11.38889。以 2 层生菜、1 层培根为基准，培根 y=49.72222，底包 y=61.38889。每增减一层，下方部件移动其层高。底包 #f5a844，高 17.77778，宽 87.22222×sugar。夹层和底包左右居中，圆角半径均为各自高度的一半。上下包各一个，其位置中色值与几何为选取样例的显示约定。显示倍数、营养色阶和层数是可比较的显示参数，不恢复真实营养数值或单位。独立图 6(a) 图例、产品名、虚箭头及说明保持为原刊图例上下文。",
+ "input": "{ \"nutrients\": [number, number, number, number]; \"lettuce\": number; \"bacon\": number; \"sugar\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { nutrients:[number,number,number,number]; lettuce:number; bacon:number; sugar:number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"按铁、维生素 A、钙、维生素 C 的顺序提供四个可比较的显示强度。生菜、培根层数分别为 0 至 5。糖量的输入为归一显示倍率 [0.1,2]，不是克数。所有布局尺寸为纸面拟合常量。\",\"fields\":{\"bacon\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"lettuce\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"nutrients\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"sugar\":{\"max\":2,\"min\":0.1,\"type\":\"number\"}},\"states\":{\"empty\":\"拒绝\",\"missing\":\"拒绝\",\"null\":\"拒绝\",\"zero\":\"营养零为色阶最浅，夹层零省略对应图元。\"}},\"fields\":{\"bacon\":{\"meaning\":\"培根显示层数。\",\"unit\":\"层\"},\"lettuce\":{\"meaning\":\"生菜显示层数。\",\"unit\":\"层\"},\"nutrients\":{\"meaning\":\"铁、维生素 A、钙、维生素 C 的标准化颜色强度。\",\"unit\":\"0 至 1 显示强度\"},\"sugar\":{\"meaning\":\"由原作糖量映射的底包宽度倍率，本地为显示代理。\",\"unit\":\"无量纲倍率\"}}}"
+}

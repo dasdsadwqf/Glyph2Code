@@ -1,0 +1,32 @@
+{
+ "design": "poetry-transition",
+ "options": {},
+ "example": {
+  "mode": "turbulence",
+  "vowels": [
+   {
+    "frontness": 2,
+    "height": 0,
+    "rounded": false
+   },
+   {
+    "frontness": 1,
+    "height": 1,
+    "rounded": true
+   },
+   {
+    "frontness": 2,
+    "height": 2,
+    "rounded": true
+   },
+   {
+    "frontness": 1,
+    "height": 2,
+    "rounded": false
+   }
+  ],
+  "phase": 1.47
+ },
+ "encoding": "以构音格与相邻连线表现一行诗的元音过渡。\n按前后及高度将各元音定位于同一 3×3 构音格。依序连接相邻格，重复于同一格画自环，采用圆唇/非圆唇区别突出当前标记。\n湍流与节拍方案用相同节点/连接关系，并用不同动画强调方式；其余两个方案分别加强高亮或端点。\n动态模式定位当前过渡、高亮点与随进度变化的尾迹，静态模式可能不使用进度。\n构音格原点和步距由源例固定，使用图式选择对应路径与点样式。\n补充绘制规范。格点坐标为 origin 加列、行下标分别乘 step，行列均从0起。进度裁至 [0,末节点序号]，整数部定位有向边，小数部在边上插值，末帧取终点。自环宽按横步距的0.46倍，湍流和节拍的环高为纵步距的0.28倍，静态为0.42倍。 固定标定 {\"frame\":[65,61],\"origin\":[6.3,4.116],\"step\":[27.322,27.441]} 湍流尾迹令 d=进度−采样时刻，d≥−0.26 时透明度为0.28+0.69exp(−0.47|d|)，其余红轨0.36、普通轨0.14。节拍边 i 的透明度为 min(0.78,(0.19+0.13×重复数)×(0.30+0.70exp(−1.7|进度−i−0.5|)))。",
+ "input": "{ \"vowels\": Array<{ \"frontness\": number; \"height\": number; \"rounded\": true | false }>; \"mode\": \"turbulence\" | \"beat\" | \"highlight\" | \"endpoints\"; \"phase\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { vowels: { frontness: number; height: number; rounded: boolean }[]; mode: 'turbulence'|'beat'|'highlight'|'endpoints'; phase: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"元音数组按诗行出现次序；构音两种距离轴各三档，圆唇是独立分类。阶段小数用于在两个序位间插值。\",\"fields\":{\"mode\":{\"type\":\"enum\",\"values\":[\"turbulence\",\"beat\",\"highlight\",\"endpoints\"]},\"phase\":{\"max\":11,\"min\":0,\"type\":\"number\"},\"vowels\":{\"items\":{\"fields\":{\"frontness\":{\"max\":2,\"min\":0,\"type\":\"integer\"},\"height\":{\"max\":2,\"min\":0,\"type\":\"integer\"},\"rounded\":{\"type\":\"enum\",\"values\":[true,false]}},\"type\":\"object\"},\"maxItems\":12,\"minItems\":0,\"type\":\"array\"}},\"states\":{\"empty\":\"输入为空时不画元音与连线，版式底轨仍保留。\",\"missing\":\"拒绝\",\"null\":\"拒绝\",\"zero\":\"构音编码索引 0 表示类别级别的首档。阶段 0 在序列起始。\"}},\"fields\":{\"mode\":{\"meaning\":\"可切换的图式或属性通道方案\",\"unit\":\"版式类别\"},\"phase\":{\"meaning\":\"沿元音相邻边运行的图面阶段\",\"unit\":\"序列索引与相邻线段份额\"},\"vowels\":{\"meaning\":\"从诗句中依顺序提取的元音，每项有前后、高度与圆唇三种分类\",\"unit\":\"两项 0–2 类别和圆唇布尔状态\"}}}"
+}

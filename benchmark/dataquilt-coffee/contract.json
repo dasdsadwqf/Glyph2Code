@@ -1,0 +1,11 @@
+{
+ "design": "dataquilt-coffee",
+ "options": {},
+ "example": {
+  "category": "leaf",
+  "relativeDiameter": 0.96353,
+  "handleDegrees": 8.0
+ },
+ "encoding": "用一枚咖啡杯表示类型、相对饮量与饮用时间的显示方向。\n每类选用一张共享杯面纹理，并使用对应柄色与照片朝向基线。\n乘共同直径得杯面直径，柄随半径缩放。\n按一周取模旋转杯柄和正面纹理。\n工作日属于外部图表。单杯的输入只包括类别、大小和柄角。\n杯面使用本地 JPEG 和实时圆形遮罩。杯柄由 SVG 绘制，图框容纳旋转范围。\n适用范围。图 1 右图独立咖啡杯。杯面对应咖啡类型，大小和杯柄转角对应饮量和饮用时间。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。照片只用于参考侧，提交用本地 SVG 近似杯中纹理。按类别取杯柄底色、亮色、相对宽度、纹理朝向基准角。leaf 叶形拉花 #6cc6b4/#b9f2df/0.38/8°，foam 奶泡 #11191d/#53606a/0.40/44°，heart 心形 #79cab7/#c2f1e0/0.38/10°，black 黑咖啡 #171d20/#617077/0.32/354°，residue 杯底泡沫 #2d1b18/#7f5945/0.42/26°。保留原框并按杯面和转动后的柄扩界。设计常量（按原设计坐标，名称仅为标注，不增加输入字段）{\"center\":[14.75,13.87],\"frame\":[34.8,28.0],\"diameterScale\":28.52,\"handleReach\":1.334}。",
+ "input": "{ \"category\": \"leaf\" | \"foam\" | \"heart\" | \"black\" | \"residue\"; \"relativeDiameter\": number; \"handleDegrees\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: QuiltCoffeeData\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"直径使用归一显示量，柄角取一周。工作日作为来源元数据保存。\",\"fields\":{\"category\":{\"type\":\"enum\",\"values\":[\"leaf\",\"foam\",\"heart\",\"black\",\"residue\"]},\"handleDegrees\":{\"max\":360,\"min\":0,\"type\":\"number\"},\"relativeDiameter\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"不接受空记录。\",\"missing\":\"四项字段必填。\",\"null\":\"所有字段必须有已知值。\",\"zero\":\"相对直径零隐藏整杯，角度零是有效方向。\"}},\"fields\":{\"category\":{\"meaning\":\"图中咖啡杯的可见类别。\",\"unit\":\"类别\"},\"handleDegrees\":{\"meaning\":\"可编辑杯柄方向及饮用时间的显示代理。\",\"unit\":\"度\"},\"relativeDiameter\":{\"meaning\":\"相对共同最大直径的杯径比例。\",\"unit\":\"0–1 比值\"}}}"
+}

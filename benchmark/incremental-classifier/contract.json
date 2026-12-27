@@ -1,0 +1,131 @@
+{
+ "design": "incremental-classifier",
+ "propsType": "{ record: { \"id\": \"sports-example\"; \"documents\": Array<{ \"id\": \"a\" | \"b\" | \"c\" | \"d\" | \"e\"; \"annotation\": \"positive\" | \"negative\" | null; \"prediction\": \"positive\" | \"negative\" | null }> }; context: { parameters: { \"denominator\": \"collection\" } }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "id": "sports-example",
+   "documents": [
+    {
+     "id": "a",
+     "annotation": "positive",
+     "prediction": "positive"
+    },
+    {
+     "id": "b",
+     "annotation": "negative",
+     "prediction": "negative"
+    },
+    {
+     "id": "c",
+     "annotation": "negative",
+     "prediction": "positive"
+    },
+    {
+     "id": "d",
+     "annotation": null,
+     "prediction": "positive"
+    },
+    {
+     "id": "e",
+     "annotation": "positive",
+     "prediction": "negative"
+    }
+   ]
+  },
+  "context": {
+   "parameters": {
+    "denominator": "collection"
+   }
+  }
+ },
+ "domain": {
+  "constraints": "文档 ID 必须唯一，正负分类只允许两类和未知。源图分母不可从印刷宽度唯一还原。",
+  "fields": {
+   "record": {
+    "fields": {
+     "documents": {
+      "items": {
+       "fields": {
+        "annotation": {
+         "type": "enum",
+         "values": [
+          "positive",
+          "negative",
+          null
+         ]
+        },
+        "id": {
+         "type": "enum",
+         "values": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+         ]
+        },
+        "prediction": {
+         "type": "enum",
+         "values": [
+          "positive",
+          "negative",
+          null
+         ]
+        }
+       },
+       "type": "object"
+      },
+      "maxItems": 5,
+      "minItems": 0,
+      "sampleWithoutReplacement": true,
+      "type": "array",
+      "uniqueBy": [
+       "id"
+      ]
+     },
+     "id": {
+      "type": "enum",
+      "values": [
+       "sports-example"
+      ]
+     }
+    },
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {
+     "parameters": {
+      "fields": {
+       "denominator": {
+        "type": "enum",
+        "values": [
+         "collection"
+        ]
+       }
+      },
+      "type": "object"
+     }
+    }
+   }
+  },
+  "states": {
+   "empty": "空文档集返回空条，不代表预测错误。",
+   "missing": "文档 ID、两种标签及分母选择必须显式提供。",
+   "null": "人工或预测值未知时各自为 null。",
+   "zero": "已知零计数对应零条长。"
+  }
+ },
+ "fields": {
+  "context.parameters": {
+   "meaning": "选择计数所除的参考数量。",
+   "unit": "类别"
+  },
+  "record": {
+   "meaning": "文档集合及每份文档的人工标注与模型预测。",
+   "unit": "文档与类别"
+  }
+ },
+ "encoding": "把每篇文档的人工和机器分类汇总为正负两行的预测、标注和一致计数。\n按标注类别及预测类别分别计数，二者一致时进入正确子集。预测用浅色、标注用深色，正确用同类更高深色。\n按完整文档数归一。空文档集无分母，保留原组件的空状态。\n正类位于上行，负类居下。三层高度和颜色沿用版式。\n适用范围。图 2(a) 的正负两行摘要。统一使用完整文档数作为评测分母，属于明示的显示约定。公开输入为双行可见的合成文档，不推断原始分类结果。\n补充绘制规范。总数为零时比例均为0，不画有量色层。正行从下缘向上、负行从上缘向下。薄层和厚层的相对高度分别取 thinFraction 与 tallFraction。 固定标定 {\"frame\":[221,33],\"layout\":{\"positive\":{\"box\":[2.8,0.4,216.0,14.0],\"thinFraction\":0.4571,\"tallFraction\":0.7143},\"negative\":{\"box\":[2.8,14.4,216.0,14.8],\"thinFraction\":0.5,\"tallFraction\":0.7568}},\"style\":{\"background\":\"#ffffff\",\"positivePredicted\":\"#a7d066\",\"positiveAnnotated\":\"#0c6a39\",\"negativePredicted\":\"#f9ac5f\",\"negativeAnnotated\":\"#a61e2a\",\"unknownColor\":\"#777777\",\"stateSize\":7}}\n256×256 是显示窗口。根 SVG 用下述设计坐标的 viewBox，xMidYMid meet 等比居中，只缩放一次，留白透明。viewBox 为 0 0 221 33。两行均从 box 的左边向右叠绘，不做横向堆积。先画预测层（浅，满行高），再画标注层（深，thinFraction），最后画一致层（同一深色，tallFraction）。各层宽度为 box 宽乘该类计数除以 documents.length。每条文档仅对已知的 prediction、annotation 各自计数，二者已知且同类才计入一致数。未知字段不使整行未知。分母包含有缺失字段的文档。空数组、全未知或某层计数为零均不为相应层绘制图元。当前 collection 接口不产生整行问号，也不绘制行框、文字或坐标轴。"
+}

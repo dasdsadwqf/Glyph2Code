@@ -1,0 +1,201 @@
+{
+ "design": "ganviz-classification",
+ "propsType": "{ record: { \"groupId\": \"synthetic\"; \"samples\": Array<{ \"id\": \"a\" | \"b\" | \"c\" | \"d\"; \"truth\": \"real\" | \"fake\"; \"prediction\": null; \"realProbability\": number | null; \"pixels\": [[number, number], [number, number]] | null }> | null }; context: { mode: \"legend\"; parameters: { \"predictionMode\": \"score\"; \"threshold\": number; \"category\": \"TP\" | \"TN\" | \"FP\" | \"FN\" } }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "groupId": "synthetic",
+   "samples": [
+    {
+     "id": "a",
+     "truth": "real",
+     "prediction": null,
+     "realProbability": 0.8,
+     "pixels": null
+    },
+    {
+     "id": "b",
+     "truth": "real",
+     "prediction": null,
+     "realProbability": 0.6,
+     "pixels": null
+    },
+    {
+     "id": "c",
+     "truth": "real",
+     "prediction": null,
+     "realProbability": 0.55,
+     "pixels": null
+    },
+    {
+     "id": "d",
+     "truth": "fake",
+     "prediction": null,
+     "realProbability": 0.4,
+     "pixels": null
+    }
+   ]
+  },
+  "context": {
+   "mode": "legend",
+   "parameters": {
+    "predictionMode": "score",
+    "threshold": 0.5,
+    "category": "TP"
+   }
+  }
+ },
+ "domain": {
+  "constraints": "ID 唯一。真实概率达到阈值时判为真实。源图的印刷计数保留在原图，评测输入单独合成。",
+  "fields": {
+   "record": {
+    "fields": {
+     "groupId": {
+      "type": "enum",
+      "values": [
+       "synthetic"
+      ]
+     },
+     "samples": {
+      "items": {
+       "fields": {
+        "id": {
+         "type": "enum",
+         "values": [
+          "a",
+          "b",
+          "c",
+          "d"
+         ]
+        },
+        "pixels": {
+         "items": [
+          {
+           "items": [
+            {
+             "max": 1,
+             "min": 0,
+             "type": "number"
+            },
+            {
+             "max": 1,
+             "min": 0,
+             "type": "number"
+            }
+           ],
+           "type": "tuple"
+          },
+          {
+           "items": [
+            {
+             "max": 1,
+             "min": 0,
+             "type": "number"
+            },
+            {
+             "max": 1,
+             "min": 0,
+             "type": "number"
+            }
+           ],
+           "type": "tuple"
+          }
+         ],
+         "nullable": true,
+         "type": "tuple"
+        },
+        "prediction": {
+         "type": "enum",
+         "values": [
+          null
+         ]
+        },
+        "realProbability": {
+         "max": 1,
+         "min": 0,
+         "nullable": true,
+         "type": "number"
+        },
+        "truth": {
+         "type": "enum",
+         "values": [
+          "real",
+          "fake"
+         ]
+        }
+       },
+       "type": "object"
+      },
+      "maxItems": 4,
+      "minItems": 0,
+      "nullable": true,
+      "sampleWithoutReplacement": true,
+      "type": "array",
+      "uniqueBy": [
+       "id"
+      ]
+     }
+    },
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {
+     "mode": {
+      "type": "enum",
+      "values": [
+       "legend"
+      ]
+     },
+     "parameters": {
+      "fields": {
+       "category": {
+        "type": "enum",
+        "values": [
+         "TP",
+         "TN",
+         "FP",
+         "FN"
+        ]
+       },
+       "predictionMode": {
+        "type": "enum",
+        "values": [
+         "score"
+        ]
+       },
+       "threshold": {
+        "max": 1,
+        "min": 0,
+        "type": "number"
+       }
+      },
+      "type": "object"
+     }
+    }
+   }
+  },
+  "referenceGuard": "ganviz-classification",
+  "states": {
+   "empty": "空样本集表示已知没有样本，与未知不同。",
+   "missing": "声明的身份、类别与概率等键须存在。",
+   "null": "整个样本集、概率或图像无法提供时允许显式 null；prediction 固定为 null。",
+   "zero": "灰度和概率的零有效；零计数表示已知无对应样本。"
+  }
+ },
+ "fields": {
+  "context.mode": {
+   "meaning": "固定 legend，对应图 7 左侧的混淆计数单元。",
+   "unit": "类别"
+  },
+  "context.parameters": {
+   "meaning": "分数判断阈值与图例单元类别。",
+   "unit": "0–1 概率、类别"
+  },
+  "record": {
+   "meaning": "样本及其真实来源、真实类预测概率。保留可空灰度参数以兼容原组件。",
+   "unit": "0–1 灰度与概率，来源类别"
+  }
+ },
+ "encoding": "一枚 glyph 显示图像分类的一个混淆计数。真实概率达到阈值时预测为真实。按实际来源与预测归入 TP、TN、FP、FN，选取指定类别。用框边样式、类别名和数字呈现。无样本集合显示已知零，未知记录按参考组件规则显示。\n补充绘制规范。按真实标签决定框色，TP、FN 取 realColor，FP、TN 取 fakeColor。预测正确为实线，错误为虚线。box 为左上角及宽高，位置为基线锚点。 固定标定 {\"frame\":[77,77],\"box\":[8.00607287,9.51226994,57.97343532,57.44227552],\"strokeWidth\":2.04196527,\"dash\":[6.5,3.5],\"dashOffsets\":[0,0,0,0],\"realColor\":\"#068e0e\",\"fakeColor\":\"#ff0000\",\"unknownColor\":\"#888888\",\"textColor\":\"#000000\",\"fontSize\":19.46864585,\"fontFamily\":\"Arial\",\"labelPosition\":[10.98644356,31.91112569],\"countPosition\":[58.73819054,55.05237641]}"
+}

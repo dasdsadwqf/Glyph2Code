@@ -1,0 +1,15 @@
+{
+ "design": "schultz-superquadric",
+ "options": {},
+ "example": {
+  "eigenvalues": [
+   1,
+   0.14593010033764323,
+   -0.14384361949741156
+  ],
+  "method": "halo",
+  "offset": 0.03808599754971519
+ },
+ "encoding": "有符号超二次曲面将实对称张量的谱、正负区域和退化结构编码在同一形状。\n按相对谱确定形状区间及超二次曲面指数，沿对应基轴以各特征值幅值缩放，按二次型符号划分暖冷色。\nplain 画原谱主体。halo 另绘偏移谱的后层且只露出未被主体遮蔽的范围，光环色由迹决定。offset 用偏移谱直接构造主体。\n按原符号增加各幅值，零值按正号处理。plain 不使用偏移值。\n图 7(b) 的 195×180 名义裁框。复用既有相机、暖冷色、半透明光栅边缘和共享照明。画布可按真实几何界限扩展。\n适用范围。图 7 中原刊同一谱和视角的形状对照，单独评 superquadric。核对光环和直接偏移作为该论文所述的零值处理方式。\n补充绘制规范。相机按右手系依次绕固定 Y、X、Z 轴旋转，角度按度给出。投影横轴向右、纵轴向上，视图深度较大者在前。对应世界轴投影后按 scale 放大并移至 center，依据投影界限向外扩框。正负区域各取本身基色，照明用归一化 light、环境和镜面项。 固定标定 {\"frame\":[195,180],\"center\":[96,90],\"scale\":211.61217912,\"camera\":[70.75319562,-16.56854037,93.35198275],\"positive\":\"#eb694b\",\"negative\":\"#4f6bd8\",\"light\":[0.00122978,0.00365702,1],\"ambient\":0.227529,\"specular\":0.154504,\"betaMax\":4,\"epsilon\":0.001} 上文提到的 Canvas 是原图的绘制方式，本任务遵守统一的 SVG 输出约定；以局部投影面片或线段实现。",
+ "input": "{ \"eigenvalues\": [number, number, number]; \"method\": \"plain\" | \"halo\" | \"offset\"; \"offset\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { eigenvalues: [number,number,number]; method: \"plain\" | \"halo\" | \"offset\"; offset: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"固定 signed superquadric 表达和锚点镜头。谱各项为 −1 至 1，偏移 0–0.25。负号保留且不依赖输入按符号预排序。\",\"fields\":{\"eigenvalues\":{\"items\":[{\"max\":1,\"min\":-1,\"type\":\"number\"},{\"max\":1,\"min\":-1,\"type\":\"number\"},{\"max\":1,\"min\":-1,\"type\":\"number\"}],\"type\":\"tuple\"},\"method\":{\"type\":\"enum\",\"values\":[\"plain\",\"halo\",\"offset\"]},\"offset\":{\"max\":0.25,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"空谱拒绝。\",\"missing\":\"全部三项必须提供。\",\"null\":\"谱和方式须已知。\",\"zero\":\"全零且 plain 时主体退化；正偏移在 halo/offset 分支可形成非零辅助几何。\"}},\"fields\":{\"eigenvalues\":{\"meaning\":\"带符号的对称张量特征值，顺序绑定三个基底方向。\",\"unit\":\"无量纲相对特征值\"},\"method\":{\"meaning\":\"低阶或退化外观的绘制方式。\",\"unit\":\"显示类别\"},\"offset\":{\"meaning\":\"光环或偏移分支为绝对特征值所加的显示偏移。\",\"unit\":\"相对特征值增量\"}}}"
+}

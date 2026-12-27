@@ -1,0 +1,151 @@
+{
+ "design": "hoopinsight-shot",
+ "propsType": "{ record: { \"before\": { \"regionAttempts\": number; \"allAttempts\": number; \"madeTwo\": number; \"madeThree\": number }; \"after\": { \"regionAttempts\": number; \"allAttempts\": number; \"madeTwo\": number; \"madeThree\": number } }; context: {  }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "before": {
+    "regionAttempts": 40,
+    "allAttempts": 94,
+    "madeTwo": 27,
+    "madeThree": 3
+   },
+   "after": {
+    "regionAttempts": 49,
+    "allAttempts": 70,
+    "madeTwo": 15,
+    "madeThree": 26
+   }
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "区域出手不得超过总出手，命中组合不超过区域出手。两个选择中的有效率采用二分命中加 1.5 倍三分命中，再除以区域出手。",
+  "fields": {
+   "record": {
+    "fields": {
+     "after": {
+      "fields": {
+       "allAttempts": {
+        "max": 160,
+        "min": 0,
+        "type": "integer"
+       },
+       "madeThree": {
+        "max": 160,
+        "min": 0,
+        "type": "integer"
+       },
+       "madeTwo": {
+        "max": 160,
+        "min": 0,
+        "type": "integer"
+       },
+       "regionAttempts": {
+        "max": 160,
+        "min": 0,
+        "type": "integer"
+       }
+      },
+      "relativeCaps": [
+       {
+        "maxFrom": [
+         "allAttempts"
+        ],
+        "paths": [
+         [
+          "regionAttempts"
+         ]
+        ]
+       },
+       {
+        "maxFrom": [
+         "regionAttempts"
+        ],
+        "paths": [
+         [
+          "madeTwo"
+         ],
+         [
+          "madeThree"
+         ]
+        ],
+        "sum": true
+       }
+      ],
+      "type": "object"
+     },
+     "before": {
+      "fields": {
+       "allAttempts": {
+        "max": 160,
+        "min": 0,
+        "type": "integer"
+       },
+       "madeThree": {
+        "max": 160,
+        "min": 0,
+        "type": "integer"
+       },
+       "madeTwo": {
+        "max": 160,
+        "min": 0,
+        "type": "integer"
+       },
+       "regionAttempts": {
+        "max": 160,
+        "min": 0,
+        "type": "integer"
+       }
+      },
+      "relativeCaps": [
+       {
+        "maxFrom": [
+         "allAttempts"
+        ],
+        "paths": [
+         [
+          "regionAttempts"
+         ]
+        ]
+       },
+       {
+        "maxFrom": [
+         "regionAttempts"
+        ],
+        "paths": [
+         [
+          "madeTwo"
+         ],
+         [
+          "madeThree"
+         ]
+        ],
+        "sum": true
+       }
+      ],
+      "type": "object"
+     }
+    },
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "states": {
+   "empty": "每组声明四项，含有计数零。",
+   "missing": "前后窗口四项计数均必填。",
+   "null": "本计数输入子域需要已知量，原未知可另用经验显示状态。",
+   "zero": "零命中合法。零分母不能由组件推断成真实比例。"
+  }
+ },
+ "fields": {
+  "record": {
+   "meaning": "前后两个选择的区域及总出手、两分命中和三分命中。",
+   "unit": "次数"
+  }
+ },
+ "encoding": "对照两个篮球投篮选择窗口在同一区域的投篮份额和效率。\n高度追踪区域出手占比差的绝对值，朝向随增减改变，宽度取两占比均值的标度。有效命中率变化作用于红绿色阶。\n按原设计箭头变体使用固定宽度和效率尺度。外部球场语境不进入局部输入。\n补充绘制规范。令截断函数取 [0,1]。长为35+77×截断(|占比差|/0.25)，宽为3+35×截断(占比均值/0.30)。白色按截断(|效率差|/0.24)向非负端 RGB(105,158,34) 或负端(202,38,45)过渡，通道取整，未知 #858586。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。本任务只画等腰三角。出手占比差增加时底边中点 (121,144)，顶点在正上方；减少时底边中点 (121,45)，顶点在正下方。宽指整个底边长，轮廓黑色宽 0.92。占比差或均值未知、差为零时均不画。公开示例的 viewBox 为 0 0 242 190。有按数据扩界规定时按该规定调整。"
+}

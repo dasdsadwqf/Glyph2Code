@@ -1,0 +1,10 @@
+{
+ "design": "agent-pie",
+ "options": {},
+ "example": {
+  "bugCount": 18,
+  "timeFraction": 0.10486
+ },
+ "encoding": "以一枚圆形 glyph 汇总一次 LLM 求解。内盘画 360° × bugCount/30 的红色，从上方顺时针，余下为绿。外环从上方顺时针画 360° × timeFraction 的蓝色弧，余下为灰。圆心 (50,50)，外半径 50，内盘半径 40，中心白点半径 10。灰 #ccc，蓝 #1d90ff，绿 #33cd32，红 #ff6348，白 #fff。视框 -2 -2 104 104。\n适用范围。图 4 左侧第一颗解树根节点。内盘红绿分别为 30 个执行节点中的错误和有效节点。外环蓝色占比编码整树生成耗时；论文未给外环的时间归一化分母。输入传相对显示份额。",
+ "input": "{ \"timeFraction\": number; \"bugCount\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {bugCount: number; timeFraction: number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"每棵树共 30 个执行节点，聚合树根不计入分母。bugCount 范围为 0–30。\",\"fields\":{\"bugCount\":{\"max\":30,\"min\":0,\"type\":\"integer\"},\"timeFraction\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"拒绝。\",\"missing\":\"拒绝。\",\"null\":\"拒绝。\",\"zero\":\"错误数为 0 则内盘全绿，时间份额 0 则外环全灰。\"}},\"fields\":{\"bugCount\":{\"meaning\":\"执行节点中被判为错误的数量\",\"unit\":\"节点\"},\"timeFraction\":{\"meaning\":\"图面耗时占比，未包含原始耗时量纲\",\"unit\":\"0–1\"}}}"
+}

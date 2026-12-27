@@ -1,0 +1,208 @@
+{
+ "design": "riseer-importance",
+ "propsType": "{ record: { \"predictionY\": number; \"actualY\": number | null; \"features\": { \"year\": number | null; \"month\": number | null; \"classification\": number | null; \"enterprise-state\": number | null; \"enterprise-property\": number | null; \"registered-capital\": number | null; \"credit-rating\": number | null } } | { \"predictionY\": number; \"actualY\": number | null; \"features\": { \"year\": number | null; \"month\": number | null; \"classification\": number | null; \"enterprise-state\": number | null; \"enterprise-property\": number | null; \"registered-capital\": number | null; \"credit-rating\": number | null } }; context: {  }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "predictionY": 69.52987012987013,
+   "actualY": 35.54031209362809,
+   "features": {
+    "year": -18.03026333989908,
+    "month": -17.85349605225301,
+    "classification": -18.03026333989908,
+    "enterprise-state": 17.85349605225301,
+    "enterprise-property": 17.85349605225301,
+    "registered-capital": 17.85349605225301,
+    "credit-rating": 17.85349605225301
+   }
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "同一组贡献使用一个取值域：图示域保持前三项为 [−19,0]、后四项为 [0,19]，且预测 Y 不大于 72。混合符号域七项都在 [−6,6] 且预测 Y 在 [70,91]。",
+  "fields": {
+   "record": {
+    "type": "union",
+    "variants": [
+     {
+      "fields": {
+       "actualY": {
+        "max": 140,
+        "min": 12,
+        "nullable": true,
+        "type": "number"
+       },
+       "features": {
+        "fields": {
+         "classification": {
+          "max": 0,
+          "min": -19,
+          "nullable": true,
+          "type": "number"
+         },
+         "credit-rating": {
+          "max": 19,
+          "min": 0,
+          "nullable": true,
+          "type": "number"
+         },
+         "enterprise-property": {
+          "max": 19,
+          "min": 0,
+          "nullable": true,
+          "type": "number"
+         },
+         "enterprise-state": {
+          "max": 19,
+          "min": 0,
+          "nullable": true,
+          "type": "number"
+         },
+         "month": {
+          "max": 0,
+          "min": -19,
+          "nullable": true,
+          "type": "number"
+         },
+         "registered-capital": {
+          "max": 19,
+          "min": 0,
+          "nullable": true,
+          "type": "number"
+         },
+         "year": {
+          "max": 0,
+          "min": -19,
+          "nullable": true,
+          "type": "number"
+         }
+        },
+        "type": "object"
+       },
+       "predictionY": {
+        "max": 72,
+        "min": 68,
+        "nullable": false,
+        "type": "number"
+       }
+      },
+      "type": "object"
+     },
+     {
+      "fields": {
+       "actualY": {
+        "max": 140,
+        "min": 12,
+        "nullable": true,
+        "type": "number"
+       },
+       "features": {
+        "fields": {
+         "classification": {
+          "max": 6,
+          "min": -6,
+          "nullable": true,
+          "type": "number"
+         },
+         "credit-rating": {
+          "max": 6,
+          "min": -6,
+          "nullable": true,
+          "type": "number"
+         },
+         "enterprise-property": {
+          "max": 6,
+          "min": -6,
+          "nullable": true,
+          "type": "number"
+         },
+         "enterprise-state": {
+          "max": 6,
+          "min": -6,
+          "nullable": true,
+          "type": "number"
+         },
+         "month": {
+          "max": 6,
+          "min": -6,
+          "nullable": true,
+          "type": "number"
+         },
+         "registered-capital": {
+          "max": 6,
+          "min": -6,
+          "nullable": true,
+          "type": "number"
+         },
+         "year": {
+          "max": 6,
+          "min": -6,
+          "nullable": true,
+          "type": "number"
+         }
+        },
+        "type": "object"
+       },
+       "predictionY": {
+        "max": 91,
+        "min": 70,
+        "nullable": false,
+        "type": "number"
+       }
+      },
+      "type": "object"
+     }
+    ]
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "states": {
+   "empty": "七项全零或缺失时仅画值线。",
+   "missing": "预测和七项特征字段必填。",
+   "null": "贡献缺失时省略该带。实际线缺失时省略虚线。",
+   "zero": "0 没有色带。"
+  }
+ },
+ "fields": {
+  "record.actualY": {
+   "meaning": "真实登记量虚线的显示位置，从上到下递增",
+   "unit": "SVG 显示单位"
+  },
+  "record.features.classification": {
+   "meaning": "企业分类的有符号归一化贡献显示量",
+   "unit": "带高的 SVG 显示单位"
+  },
+  "record.features.credit-rating": {
+   "meaning": "信用评级的有符号归一化贡献显示量",
+   "unit": "带高的 SVG 显示单位"
+  },
+  "record.features.enterprise-property": {
+   "meaning": "企业性质的有符号归一化贡献显示量",
+   "unit": "带高的 SVG 显示单位"
+  },
+  "record.features.enterprise-state": {
+   "meaning": "企业状态的有符号归一化贡献显示量",
+   "unit": "带高的 SVG 显示单位"
+  },
+  "record.features.month": {
+   "meaning": "月份的有符号归一化贡献显示量",
+   "unit": "带高的 SVG 显示单位"
+  },
+  "record.features.registered-capital": {
+   "meaning": "注册资本的有符号归一化贡献显示量",
+   "unit": "带高的 SVG 显示单位"
+  },
+  "record.features.year": {
+   "meaning": "年份的有符号归一化贡献显示量",
+   "unit": "带高的 SVG 显示单位"
+  },
+  "record.predictionY": {
+   "meaning": "实线与色带堆叠的基线位置，从上到下递增",
+   "unit": "SVG 显示单位"
+  }
+ },
+ "encoding": "白底 viewBox 0 0 168 161。纵向数值已经变换为从顶端向下计量的显示坐标。色带左边 x=48.633071，宽 48.787931，相邻带间距 3.623729。固定自上到下顺序与颜色为 年份 #65c2a7、月份 #fd8e61、企业分类 #8ea1cb、企业状态 #e78ac3、企业性质 #a5d855、注册资本 #e5c395、信用评级 #ffd930，上下分别过滤后保留其相对顺序。带高等于贡献的绝对值。负色带自预测线往上，最近带的下边距线 1.123403；正色带自预测线往下，最近带的上边距线 2.411943。零和 null 均省略，不留空带槽。色带画完后画黑线，线宽 3.005044。预测实线的 x 范围 [0.198675,158.052380]。观测虚线由六个固定线段组成，x 范围依次 [0.728979,18.582533]、[30.779516,48.633071]、[60.830053,78.683608]、[90.880591,108.734145]、[120.931128,138.784683]、[150.981665,158.759452]。两线相同高度时预测实线覆盖重叠虚线。标注范围仅含色带与两条参考线。\n适用范围。仅评图 2 右侧单个解释示意图。论文 §6.2 明确预测实线、观测虚线和七项归一化 SHAP 贡献；负向特征放在预测的上方，正向放在下方。同侧顺序与固定留白沿用所框示意图。公开输入由图中可见位置和条高读取，原企业登记量、原 SHAP 数值、归一化分母及时间标签未知。隐藏对照仅改变显示量，不声称重建原始数据或连续时间序列。"
+}

@@ -1,0 +1,32 @@
+{
+ "design": "trajectory-choice",
+ "options": {
+  "frame": [
+   150,
+   130
+  ],
+  "interpolation": "smooth",
+  "paint": {
+   "stroke": "#22384f",
+   "strokeWidth": 4,
+   "headLength": 13,
+   "headWidth": 11
+  }
+ },
+ "example": {
+  "samples": [
+   {
+    "t": 0,
+    "x": 75,
+    "y": 100
+   },
+   {
+    "t": 1,
+    "x": 75,
+    "y": 24
+   }
+  ]
+ },
+ "encoding": "把给定时序坐标画成问卷中的轨迹候选，用末端箭头指出运动方向。\n依时间顺序保留不同位置，按 Catmull–Rom 型控制点生成平滑轴线。末端箭头沿最后一个不同位置到终点的向量，长度取配置值与全路径长度的 72% 中较小者，宽度同比缩放。轴线终止在箭头底边中心。时差保存在 duration 属性，同几何而不同时差的记录可有相同像素。\n150×130 白底，冻结仿射为恒等。轴线和箭头色 #22384f，线宽 4，箭长 13、宽 11，零位移定点半径 2。末端有箭时省略被箭头覆盖的尾部轴线节点。 时间戳只决定合法顺序和时长元数据。同一折线的单独时刻变化不会改变像素。",
+ "input": "{ \"samples\": Array<{ \"t\": number; \"x\": number; \"y\": number }> | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { samples: {t: number; x: number; y: number}[] | null }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"已知样本的 t 必须严格递增，组件校验次序而不重新排序。允许相邻点位置重合，几何阶段仅去掉连续重复位置。\",\"fields\":{\"samples\":{\"increasingKey\":\"t\",\"items\":{\"fields\":{\"t\":{\"max\":4,\"min\":0,\"type\":\"number\"},\"x\":{\"max\":150,\"min\":0,\"type\":\"number\"},\"y\":{\"max\":130,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":5,\"minItems\":0,\"nullable\":true,\"type\":\"array\"}},\"states\":{\"empty\":\"samples=[] 表示已知没有采样，只画底面。空记录仍拒绝。\",\"missing\":\"省略 samples 或任一采样分量均拒绝。\",\"null\":\"samples=null 保留采样未知状态，只画底面。\",\"zero\":\"t=0 是合法时刻，坐标零是合法坐标。全轨迹只有一个不同的位置时画定点。\"}},\"fields\":{\"samples\":{\"meaning\":\"时间严格递增的二维轨迹采样。\",\"unit\":\"t 为相对采样时间，x 与 y 为 SVG 显示坐标\"}}}"
+}

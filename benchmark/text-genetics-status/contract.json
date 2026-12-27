@@ -1,0 +1,19 @@
+{
+ "design": "text-genetics-status",
+ "options": {},
+ "example": {
+  "hits": [
+   0.785714
+  ],
+  "essentials": [
+   0.071429,
+   0.214286,
+   0.5,
+   0.642857,
+   0.928571
+  ],
+  "status": "match"
+ },
+ "encoding": "颜色按状态调白混合，none、outside、match、selected 分别用透明比例 .1、.4、1、1。底色为黑基色，其中 selected 用 #ffd150。红色要点和绿色命中各占据原始分箱，红层画整高，绿层覆盖下半部。状态影响底色和两层显示强度。 位置 p 映射为 min(6,floor(7p))。每槽宽 w/7，块左端偏入槽宽的 .1，宽 .8。底黑、基准红 #ff0000、绿 #9acd32，各色分量乘给定透明比例后与白色混合，按整数取整。固定视图 {\"bar\":[0,0,168,34],\"binCount\":7,\"compatibleAllocations\":1,\"figure\":\"states\",\"frame\":[0,0,168,34],\"mode\":\"status\",\"reference\":[0,0,168,34],\"tickOffset\":0}。\n适用范围。原刊图 2 文档状态、红色要点和绿色命中。采用图 2(c) 正常对比度的同版样例，保留图 2(a) 的旧锚点。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。底色是响应输入的视觉编码。按上述规则绘制该层数据矩形并更新其填色，不能作为固定画布省略。公开示例的 viewBox 为 0 0 168 34。有按数据扩界规定时按该规定调整。",
+ "input": "{ \"hits\": Array<number>; \"status\": \"none\" | \"outside\" | \"match\" | \"selected\"; \"essentials\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { hits: number[]; status: 'none'|'outside'|'match'|'selected'; essentials: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"版式固定七个槽，位置从条的左端起归一化。范围边界归最后一槽。重复命中保留计数，分箱策略决定是否分开标记。\",\"fields\":{\"essentials\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":7,\"minItems\":0,\"type\":\"array\"},\"hits\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":11,\"minItems\":0,\"type\":\"array\"},\"status\":{\"type\":\"enum\",\"values\":[\"none\",\"outside\",\"match\",\"selected\"]}},\"states\":{\"empty\":\"空 hits 或 essentials 对应没有相应的命中或片段标记。\",\"missing\":\"拒绝\",\"null\":\"拒绝\",\"zero\":\"位置 0 为第一箱。零命中画无命中状态的底条。\"}},\"fields\":{\"essentials\":{\"meaning\":\"关键片段的归一位置列表\",\"unit\":\"0–1 文档坐标\"},\"hits\":{\"meaning\":\"按文档全长归一的命中位置序列\",\"unit\":\"0–1 文档坐标\"},\"status\":{\"meaning\":\"文档与当前查询的状态\",\"unit\":\"离散状态\"}}}"
+}

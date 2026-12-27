@@ -1,0 +1,9 @@
+{
+ "design": "demowiz-countdown",
+ "options": {},
+ "example": {
+  "remainingSeconds": 0.8530858543071584
+ },
+ "encoding": "以同心红圈提醒演示者距离目标动作还有多久。\n剩余时间处于 0<s≤3 时，按 ceil(s) 画由内到外的前几圈，第 i 圈不透明度取 min(1,s−i)，i 从零起。超过时间窗或已到时只保留十字。\n画幅居中目标与三个固定红色半径，参考固定圈宽及红十字，数据控件是秒输值。\n补充绘制规范。圆环按从内向外编号，半径量至描边中心，crossArmLengths 表示横线与竖线各自的全长，围绕靶心对称，平头。最外可见圆圈内的底色为不透明白，半透明圈在该底色上混合；不铺画布背景。 固定标定 {\"viewBox\":[0,0,200,200],\"target\":[100,100],\"style\":{\"ringRadii\":[45,62,79],\"ringWidth\":8,\"ringColor\":\"#c55e5f\",\"crossArmLengths\":[35,35],\"crossWidth\":4,\"targetColor\":\"#c55e5f\"}}",
+ "input": "{ \"remainingSeconds\": number | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { remainingSeconds: number | null }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"非负有限秒数或 null；仅最后三秒显示倒计时圈。\",\"fields\":{\"remainingSeconds\":{\"max\":10,\"min\":0,\"nullable\":true,\"type\":\"number\"}},\"states\":{\"empty\":\"拒绝\",\"missing\":\"拒绝\",\"null\":\"未知不作零，绘目标十字。\",\"zero\":\"目标时刻无环，保留十字。\"}},\"fields\":{\"remainingSeconds\":{\"meaning\":\"动作前剩余时间\",\"unit\":\"秒\"}}}"
+}

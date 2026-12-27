@@ -1,0 +1,152 @@
+{
+ "design": "nftracer-stakeholder",
+ "propsType": "{ record: { \"counts\": { \"holder\": number | null; \"buyer\": number | null; \"seller\": number | null }; \"correlations\": { \"holder\": number | null; \"buyer\": number | null; \"seller\": number | null } } | null; context: { variant: \"nested-pie\" | \"split-rose\" | \"split-arcs\"; parameters: { \"countAtFullRadius\": number; \"sizeScaling\": \"area\" | \"radius\" } }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "counts": {
+    "holder": 282,
+    "buyer": 470,
+    "seller": 460
+   },
+   "correlations": {
+    "holder": 0.97,
+    "buyer": 0.63,
+    "seller": 0.64
+   }
+  },
+  "context": {
+   "variant": "nested-pie",
+   "parameters": {
+    "countAtFullRadius": 1600,
+    "sizeScaling": "area"
+   }
+  }
+ },
+ "domain": {
+  "constraints": "三个已知相关值落在 −1–1。可选范式、规模参考及原图视框独立；使用原有库存正文例而不是把已拟合外观当成计数。 当三类数值均已知，合计不超过正的整数尺度；数值局部未知时不推断总人数。",
+  "fields": {
+   "record": {
+    "fields": {
+     "correlations": {
+      "fields": {
+       "buyer": {
+        "max": 1,
+        "min": -1,
+        "nullable": true,
+        "type": "number"
+       },
+       "holder": {
+        "max": 1,
+        "min": -1,
+        "nullable": true,
+        "type": "number"
+       },
+       "seller": {
+        "max": 1,
+        "min": -1,
+        "nullable": true,
+        "type": "number"
+       }
+      },
+      "type": "object"
+     },
+     "counts": {
+      "fields": {
+       "buyer": {
+        "max": 900,
+        "min": 0,
+        "nullable": true,
+        "type": "integer"
+       },
+       "holder": {
+        "max": 900,
+        "min": 0,
+        "nullable": true,
+        "type": "integer"
+       },
+       "seller": {
+        "max": 900,
+        "min": 0,
+        "nullable": true,
+        "type": "integer"
+       }
+      },
+      "type": "object"
+     }
+    },
+    "nullable": true,
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {
+     "parameters": {
+      "fields": {
+       "countAtFullRadius": {
+        "max": 2300,
+        "min": 1300,
+        "type": "integer"
+       },
+       "sizeScaling": {
+        "type": "enum",
+        "values": [
+         "area",
+         "radius"
+        ]
+       }
+      },
+      "type": "object"
+     },
+     "variant": {
+      "type": "enum",
+      "values": [
+       "nested-pie",
+       "split-rose",
+       "split-arcs"
+      ]
+     }
+    }
+   }
+  },
+  "relativeCaps": [
+   {
+    "maxFrom": [
+     "context",
+     "parameters",
+     "countAtFullRadius"
+    ],
+    "paths": [
+     [
+      "record",
+      "counts",
+      "*"
+     ]
+    ],
+    "skipUnknown": true,
+    "sum": true
+   }
+  ],
+  "states": {
+   "empty": "必填对象不可为空；数组仅在合法域允许时可空。",
+   "missing": "可选字段按组件默认行为处理，必填字段缺失为无效输入。",
+   "null": "整记录和单项可明确未知。",
+   "zero": "零相关不绘其弧；零规模没有人员编码。"
+  }
+ },
+ "fields": {
+  "context.parameters": {
+   "meaning": "共同半径参考人数与尺寸规范。",
+   "unit": "人数与类别"
+  },
+  "record": {
+   "meaning": "三类角色的计数和对应带符号相关系数。",
+   "unit": "人数、−1 到 1 相关系数"
+  },
+  "context.variant": {
+   "meaning": "三种已有版式。",
+   "unit": "类别"
+  }
+ },
+ "encoding": "比较 NFT 持有者、买家、卖家三种角色的人数分布和有符号相关性。\n选择相关值的扇环弧或玫瑰长度，以及人数扇区布局。\n总人数控制外部尺度，人口份额决定各槽的径向范围；相关绝对值决定弧长或径向大小，正红负蓝。\n面积口径使用平方根半径，半径口径线性缩放。\n角色色统计和有符号相关标记在一个局部圆形窗内按所选版式排列。\n适用范围。图 10(A) 左格、(B) 左格与右格分别是分弧、分玫瑰和同心饼。用 A 的印刷值作共同编辑示例，另外两图的精确源数据未知，公开例采用锚框右格版式。\n补充绘制规范。顺序为 holder、buyer、seller，i 从0起，角度从右顺时针。设缩放后外径的一半为 R。同心饼从−90°开始按人数分角，外环半径0.79R至R，内区半径0.78R×|相关|。分图右侧从−90°起每槽60°，半径从0.29R到R按人数/最大人数插值。分玫瑰在左侧镜像槽按|相关|取同样比例。分弧第 i 圈半径(0.38+0.265i)R、宽0.175R，从 a=256°+3°i 朝360°−a递减扫过全弧的|相关|份额。正色 RGB(250,29,57)，负色(36,165,242)，轨道(238,238,238)。 固定标定 {\"layout\":{\"frame\":[264,258],\"center\":[131.42606725,128.49582868],\"radius\":124.4}}"
+}

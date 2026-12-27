@@ -1,0 +1,213 @@
+{
+ "design": "medicine-rrg",
+ "propsType": "{ record: { \"id\": \"f2659782a724-p004-19666c5a21:1\"; \"focus\": { \"role\": \"physician\"; \"id\": \"d1\" | \"d2\" } | { \"role\": \"patient\"; \"id\": \"p1\" | \"p2\" } | { \"role\": \"medicine\"; \"id\": \"m1\" | \"m2\" }; \"prescriptions\": Array<{ \"physician\": \"d1\" | \"d2\" | \"d3\"; \"patient\": \"p1\" | \"p2\" | \"p3\"; \"medicine\": \"m1\" | \"m2\" | \"m3\" }> | null; \"selections\": { \"physician\": Array<\"d1\" | \"d2\" | \"d3\"> | null; \"patient\": Array<\"p1\" | \"p2\" | \"p3\"> | null; \"medicine\": Array<\"m1\" | \"m2\" | \"m3\"> | null } }; context: {  }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "id": "f2659782a724-p004-19666c5a21:1",
+   "focus": {
+    "role": "physician",
+    "id": "d1"
+   },
+   "prescriptions": [
+    {
+     "physician": "d1",
+     "patient": "p1",
+     "medicine": "m1"
+    },
+    {
+     "physician": "d1",
+     "patient": "p1",
+     "medicine": "m2"
+    }
+   ],
+   "selections": {
+    "physician": [
+     "d1"
+    ],
+    "patient": [
+     "p1"
+    ],
+    "medicine": [
+     "m1",
+     "m2"
+    ]
+   }
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "各选择 ID 归属对应表，焦点 ID 要与角色匹配，探针使用来源示例的角色和 ID。处方三元组只计算关系，不推断病人身份。",
+  "fields": {
+   "record": {
+    "fields": {
+     "focus": {
+      "type": "union",
+      "variants": [
+       {
+        "fields": {
+         "id": {
+          "type": "enum",
+          "values": [
+           "d1",
+           "d2"
+          ]
+         },
+         "role": {
+          "type": "enum",
+          "values": [
+           "physician"
+          ]
+         }
+        },
+        "type": "object"
+       },
+       {
+        "fields": {
+         "id": {
+          "type": "enum",
+          "values": [
+           "p1",
+           "p2"
+          ]
+         },
+         "role": {
+          "type": "enum",
+          "values": [
+           "patient"
+          ]
+         }
+        },
+        "type": "object"
+       },
+       {
+        "fields": {
+         "id": {
+          "type": "enum",
+          "values": [
+           "m1",
+           "m2"
+          ]
+         },
+         "role": {
+          "type": "enum",
+          "values": [
+           "medicine"
+          ]
+         }
+        },
+        "type": "object"
+       }
+      ]
+     },
+     "id": {
+      "type": "enum",
+      "values": [
+       "f2659782a724-p004-19666c5a21:1"
+      ]
+     },
+     "prescriptions": {
+      "items": {
+       "fields": {
+        "medicine": {
+         "type": "enum",
+         "values": [
+          "m1",
+          "m2",
+          "m3"
+         ]
+        },
+        "patient": {
+         "type": "enum",
+         "values": [
+          "p1",
+          "p2",
+          "p3"
+         ]
+        },
+        "physician": {
+         "type": "enum",
+         "values": [
+          "d1",
+          "d2",
+          "d3"
+         ]
+        }
+       },
+       "type": "object"
+      },
+      "maxItems": 8,
+      "minItems": 0,
+      "nullable": true,
+      "type": "array"
+     },
+     "selections": {
+      "fields": {
+       "medicine": {
+        "items": {
+         "type": "enum",
+         "values": [
+          "m1",
+          "m2",
+          "m3"
+         ]
+        },
+        "maxItems": 3,
+        "minItems": 0,
+        "nullable": true,
+        "type": "array"
+       },
+       "patient": {
+        "items": {
+         "type": "enum",
+         "values": [
+          "p1",
+          "p2",
+          "p3"
+         ]
+        },
+        "maxItems": 3,
+        "minItems": 0,
+        "nullable": true,
+        "type": "array"
+       },
+       "physician": {
+        "items": {
+         "type": "enum",
+         "values": [
+          "d1",
+          "d2",
+          "d3"
+         ]
+        },
+        "maxItems": 3,
+        "minItems": 0,
+        "nullable": true,
+        "type": "array"
+       }
+      },
+      "type": "object"
+     }
+    },
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "states": {
+   "empty": "空选择显示没有当前选择。",
+   "missing": "可选字段按组件默认行为处理，必填字段缺失为无效输入。",
+   "null": "prescriptions 或选择为 null 表示信息未知。",
+   "zero": "零相关比例的槽不画色块；小的正比例保留可见高度。只有两张非焦点表的所有选中行配对均与焦点有处方共现时才画粗边框。"
+  }
+ },
+ "fields": {
+  "record": {
+   "meaning": "焦点角色及 ID，处方三元组，以及各表的当前选中行。",
+   "unit": "关联标识、分类和选择集合"
+  }
+ },
+ "encoding": "汇总焦点医师、患者或药品与另外两张表所选行之间的处方共现。\n每个非焦点角色对应独立槽，槽高随其不同相关选中行数除以所选行数的比例变化。零共现时不画该槽；正的小比例保留可见高度。\n只在两张非焦点表之间每一对所选行都和焦点出现在同一处方时，才绘制粗边框。两槽按对应表着色。公开示例复现图 4 的 d1 所选子表关系。\n补充绘制规范。零值不占高，正归一值 t 的高度为 minHeight+(fullHeight−minHeight)×t。角色决定填色，强边用 strongStrokeWidth，普通边用 cellStrokeWidth。 固定标定 {\"style\":{\"slotWidth\":6.408,\"fullHeight\":8.451,\"minHeight\":1.745,\"heightPolicy\":\"offset\",\"gap\":0,\"padding\":1,\"background\":\"#ffffff\",\"colors\":{\"physician\":\"#9cd2ff\",\"patient\":\"#7eff7e\",\"medicine\":\"#ffbe3e\"},\"cellStrokeColors\":[\"#000000\",\"#000000\"],\"cellStrokeWidth\":0.4,\"strongStrokeWidth\":1.2,\"strongStrokeColor\":\"#000000\"}}\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。处方列表未知或为空时只保留空 SVG，不画条或占位字。公开示例的 viewBox 为 0 0 60 44。有按数据扩界规定时按该规定调整。"
+}

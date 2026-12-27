@@ -1,0 +1,27 @@
+{
+ "design": "hifive-cylinder",
+ "options": {},
+ "example": {
+  "axisAngle": -75.85,
+  "axisLength": 22.928,
+  "axisWidth": 0.605,
+  "colors": [
+   "#6b9e69",
+   "#6ca16b"
+  ],
+  "lobes": [
+   {
+    "angle": 80.51,
+    "length": 8.958,
+    "halfWidth": 29.12
+   },
+   {
+    "angle": -42.64,
+    "length": 7.576,
+    "halfWidth": 27.92
+   }
+  ]
+ },
+ "encoding": "以一枚 glyph 表示候选圆柱的主方向和灰色残差投影，保留论文中可见方向线索。\n以 glyph 中心为原点旋转局部主轴组；0° 与水平线对齐。灰色残差角使用图面全局方位。\naxisLength 为从中心到每个圆柱外端的投影长度。\naxisWidth 为圆柱投影半宽，端部曲线内部的圆角还随长度、半宽缩放。\n各可见端使用相应的基色和固定渐变明暗；改变 axisAngle 不自动重估该基色。\n在 144 个圆周方向采样，每瓣贡献 length × 2^(−f^p)，取所有贡献最大值为灰色包络半径。其中 f 为到瓣方向的最近半轴角距除 halfWidth；省略 profilePower 时 p=2，f 改用角距正弦除半宽角正弦。\n两枚端部稍圆的圆柱沿共同轴相背组成，灰色残差路径在上层。固定采用锚点的工作框大小和统一中心。尺寸与角度改变不重算三维相机或原始张量。\n适用范围。限图 5(b) 可见的圆柱对照与灰色残差投影。图 5(a) 正式双锥、方向 RGB 和原始 PDF 分布均属不同任务。扩展固定视口以容纳合法半径。",
+ "input": "{ \"axisAngle\": number; \"axisLength\": number; \"axisWidth\": number; \"colors\": Array<\"#6b9e69\" | \"#6ca16b\" | \"#659963\" | \"#6ba169\">; \"lobes\": Array<{ \"angle\": number; \"length\": number; \"halfWidth\": number; \"profilePower\"?: number }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { axisAngle: number; axisLength: number; axisWidth: number; colors: [string, string]; lobes: { angle: number; length: number; halfWidth: number; profilePower?: number }[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"使用图面显示域，主轴角限制为对置半轴的 ±90°，横、纵尺寸均为有限非负。颜色使用当前设计源实例已有的基色集合。残差可无或最多两对瓣。各瓣形状指数可省略，采用默认正弦距离高斯样式。\",\"fields\":{\"axisAngle\":{\"max\":90,\"min\":-90,\"type\":\"number\"},\"axisLength\":{\"max\":35,\"min\":0,\"type\":\"number\"},\"axisWidth\":{\"max\":18,\"min\":0,\"type\":\"number\"},\"colors\":{\"items\":{\"type\":\"enum\",\"values\":[\"#6b9e69\",\"#6ca16b\",\"#659963\",\"#6ba169\"]},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"},\"lobes\":{\"items\":{\"fields\":{\"angle\":{\"max\":90,\"min\":-90,\"type\":\"number\"},\"halfWidth\":{\"max\":89,\"min\":1,\"type\":\"number\"},\"length\":{\"max\":20,\"min\":0,\"type\":\"number\"},\"profilePower\":{\"max\":8,\"min\":1,\"optional\":true,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":2,\"minItems\":0,\"type\":\"array\"}},\"states\":{\"empty\":\"lobes 为 [] 时不绘制灰色残差。\",\"missing\":\"仅单瓣的 profilePower 可省略。\",\"null\":\"拒绝\",\"zero\":\"0° 使主轴水平，零半长或半宽使轮廓退化。零残差峰长不为外包络增加半径。\"}},\"fields\":{\"axisAngle\":{\"meaning\":\"图面的投影主轴角，正角在屏幕坐标中顺时针\",\"unit\":\"度\"},\"axisLength\":{\"meaning\":\"工作图框估读的轴向半长\",\"unit\":\"图面长度\"},\"axisWidth\":{\"meaning\":\"工作图框估读的横向半宽\",\"unit\":\"图面长度\"},\"colors\":{\"meaning\":\"两端源图拟合基色；在张量椭圆中只有首项参与绘制\",\"unit\":\"离散 sRGB 色样\"},\"lobes\":{\"meaning\":\"残差对瓣投影的方位、峰长、半宽以及可省略的拟合幂\",\"unit\":\"度、图面长度、度、无量纲\"}}}"
+}

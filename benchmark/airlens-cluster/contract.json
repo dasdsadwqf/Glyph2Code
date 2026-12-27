@@ -1,0 +1,71 @@
+{
+ "design": "airlens-cluster",
+ "options": {},
+ "example": {
+  "clusterSizeFraction": 0.44277469540768527,
+  "clusterPalettePosition": 148.875,
+  "pollutants": [
+   {
+    "meanAndPeakRadius": [
+     0.4208955471366553,
+     0.5757588516732274
+    ],
+    "peakPalettePosition": 260.0,
+    "deviationBand": 1,
+    "abnormal": true
+   },
+   {
+    "meanAndPeakRadius": [
+     0.3784810520232755,
+     0.7079731712628066
+    ],
+    "peakPalettePosition": 320.0,
+    "deviationBand": 1,
+    "abnormal": false
+   },
+   {
+    "meanAndPeakRadius": [
+     0.2608639472125934,
+     0.395001025554573
+    ],
+    "peakPalettePosition": 136.0,
+    "deviationBand": 1,
+    "abnormal": false
+   },
+   {
+    "meanAndPeakRadius": [
+     0.28522229208024197,
+     0.4181835748755373
+    ],
+    "peakPalettePosition": 136.0,
+    "deviationBand": 1,
+    "abnormal": true
+   },
+   {
+    "meanAndPeakRadius": [
+     0.2514378845341825,
+     0.5011279748499649
+    ],
+    "peakPalettePosition": 160.5,
+    "deviationBand": 0,
+    "abnormal": false
+   },
+   {
+    "meanAndPeakRadius": [
+     0.21306868259175413,
+     0.4320749035835147
+    ],
+    "peakPalettePosition": 136.0,
+    "deviationBand": 1,
+    "abnormal": false
+   }
+  ],
+  "metrics": [
+   0.55,
+   0.8333333333333334,
+   0.9916666666666667
+  ]
+ },
+ "encoding": "绘制 AirLens 第 4 页图 2(B) 的完整六轴簇，代表一组典型污染模式。以 114×154 的白底 SVG 等比居中，雷达圆心为 (57.45,60.25)，半径 41.25，内圆底为 #f7f7f7。画五道等距灰圈，色 #d9d9d9，线宽 .95。六条轴从 12 点起顺时针每 60° 一轴，白色线宽 1.1。对应第 i 轴的两个半径输入均乘以 41.25。用六个均值点连接闭合平滑轮廓，段 i 到 i+1 的控制点分别是 pᵢ+(pᵢ₊₁−pᵢ₋₁)/6 与 pᵢ₊₁−(pᵢ₊₂−pᵢ)/6。均值区用 clusterPalettePosition 对应颜色，透明度 .69。在峰值位置画与轴垂直的线段，长度为 2×.09×41.25、线宽 3.1，用各轴 peakPalettePosition 对应颜色。颜色分段为 0–50 对应 #75c8ac → #56b684 → #399758、50–100 对应 #fedd83 → #fec965 → #febb5b、100–150 对应 #fda23e → #ed7f2d → #d15f1c、150–200 对应 #fb785c → #f04f42 → #d13035、200–300 对应 #8d8bc1 → #7559a8 → #57248f、300–500 对应 #ad252b → #7a202b → #6f0e1a。在选中的段内，控制色等距，按 RGB 分量线性插值。边界取前一段末色。灰色外环从 41.25 到 52.95，颜色 #ededed。彩色尺寸环从 42.28 开始，厚度为 10.67×clusterSizeFraction，使用均值区的颜色且不透明。每轴覆盖一段 24° 的标准差弧，半径 41.25–52.95。颜色按 deviationBand 从 0 至 5 依次取 #9ecae1, #6baed6, #4292c6, #2171b5, #08519c, #08306b。abnormal 为真时给该弧画 2.15 宽、#383838 色边线。三个灰柱从左到右代表集中度、连续性和联合熵。左端 x 分别为 20.5、45.5、70.5，底 y=150.5，宽 19，高 30×metrics[i]，填 #ccc。描边 #333，宽 1.45，依次为实线、3/3 点线、8/4 长虚线。保留所有编码图元，省略论文引线、文字、相邻簇及跨簇表格底线。",
+ "input": "{ \"clusterSizeFraction\": number; \"clusterPalettePosition\": number; \"pollutants\": [{ \"meanAndPeakRadius\": [number, number]; \"peakPalettePosition\": number; \"deviationBand\": number; \"abnormal\": false | true }, { \"meanAndPeakRadius\": [number, number]; \"peakPalettePosition\": number; \"deviationBand\": number; \"abnormal\": false | true }, { \"meanAndPeakRadius\": [number, number]; \"peakPalettePosition\": number; \"deviationBand\": number; \"abnormal\": false | true }, { \"meanAndPeakRadius\": [number, number]; \"peakPalettePosition\": number; \"deviationBand\": number; \"abnormal\": false | true }, { \"meanAndPeakRadius\": [number, number]; \"peakPalettePosition\": number; \"deviationBand\": number; \"abnormal\": false | true }, { \"meanAndPeakRadius\": [number, number]; \"peakPalettePosition\": number; \"deviationBand\": number; \"abnormal\": false | true }]; \"metrics\": [number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { clusterSizeFraction: number; clusterPalettePosition: number; pollutants: [Axis, Axis, Axis, Axis, Axis, Axis]; metrics: [number, number, number] }\ntype Axis = { meanAndPeakRadius: [number, number]; peakPalettePosition: number; deviationBand: number; abnormal: boolean }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"六轴按 PM2.5、PM10、SO₂、NO₂、CO、O₃ 排列。每轴均值半径不得超过峰值半径。色标位置和半径均为已转换的显示坐标。三项指标的图面高度可以独立变化。\",\"fields\":{\"clusterPalettePosition\":{\"max\":500,\"min\":0,\"type\":\"number\"},\"clusterSizeFraction\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"metrics\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"pollutants\":{\"items\":[{\"fields\":{\"abnormal\":{\"type\":\"enum\",\"values\":[false,true]},\"deviationBand\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"meanAndPeakRadius\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"orderedSpan\":{\"min\":0},\"type\":\"tuple\"},\"peakPalettePosition\":{\"max\":500,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"abnormal\":{\"type\":\"enum\",\"values\":[false,true]},\"deviationBand\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"meanAndPeakRadius\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"orderedSpan\":{\"min\":0},\"type\":\"tuple\"},\"peakPalettePosition\":{\"max\":500,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"abnormal\":{\"type\":\"enum\",\"values\":[false,true]},\"deviationBand\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"meanAndPeakRadius\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"orderedSpan\":{\"min\":0},\"type\":\"tuple\"},\"peakPalettePosition\":{\"max\":500,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"abnormal\":{\"type\":\"enum\",\"values\":[false,true]},\"deviationBand\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"meanAndPeakRadius\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"orderedSpan\":{\"min\":0},\"type\":\"tuple\"},\"peakPalettePosition\":{\"max\":500,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"abnormal\":{\"type\":\"enum\",\"values\":[false,true]},\"deviationBand\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"meanAndPeakRadius\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"orderedSpan\":{\"min\":0},\"type\":\"tuple\"},\"peakPalettePosition\":{\"max\":500,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"abnormal\":{\"type\":\"enum\",\"values\":[false,true]},\"deviationBand\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"meanAndPeakRadius\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"orderedSpan\":{\"min\":0},\"type\":\"tuple\"},\"peakPalettePosition\":{\"max\":500,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"拒绝。\",\"missing\":\"拒绝。\",\"null\":\"拒绝。\",\"zero\":\"簇大小为零时省略高亮环。指标为零时柱高为零。半径为零表示该轴值落在圆心。\"}},\"fields\":{\"clusterPalettePosition\":{\"meaning\":\"由簇均值 AQI 映射得来的色标位置，共同决定雷达面积和高亮环填色。原始观测值未知。\",\"unit\":\"色标坐标\"},\"clusterSizeFraction\":{\"meaning\":\"簇大小相对于各聚类结果中最大簇的图面比例，控制高亮环厚。\",\"unit\":\"比例\"},\"metrics\":{\"meaning\":\"集中度、连续性、联合熵各自的归一柱高。原来的时空分箱和指标原值未知。\",\"unit\":\"显示比例\"},\"pollutants\":{\"meaning\":\"六种污染物的均值和峰值半径、峰值色标位置、标准差色阶和偏度／峰度异常描边。\",\"unit\":\"显示比例、色标坐标、整数色阶、布尔值\"}}}"
+}

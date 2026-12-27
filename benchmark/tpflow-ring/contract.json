@@ -1,0 +1,123 @@
+{
+ "design": "tpflow-ring",
+ "propsType": "{ record: { \"id\": \"UNSEEN\"; \"magnitude\": number | null; \"parts\": Array<{ \"id\": \"A\" | \"B\"; \"weight\": number | null; \"color\": \"#70b69e\" | \"#fa9066\"; \"normalizedDeviations\": Array<number | null> | null }> } | null; context: {  }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "id": "UNSEEN",
+   "magnitude": 15.52782082530879,
+   "parts": [
+    {
+     "id": "B",
+     "weight": 7.851947227225919,
+     "color": "#70b69e",
+     "normalizedDeviations": [
+      0.37086734261599097,
+      -0.07359017248169808,
+      0.2785701418337898,
+      0.35785355377767725,
+      0.12856404064940619,
+      0.15506214839044197,
+      null,
+      0.7144824021587941,
+      0.97207731477909,
+      0.8545265742008148,
+      -0.9165476514420803,
+      -0.5768433717438,
+      0.5177361110301364,
+      -0.5258318490804441,
+      0.6987986453345463,
+      0.6348770880417944
+     ]
+    }
+   ]
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "分区 ID 唯一，分区权重非负，残差范围 [-1,1]；量级必须位于既定参考值 0–100。",
+  "fields": {
+   "record": {
+    "fields": {
+     "id": {
+      "type": "enum",
+      "values": [
+       "UNSEEN"
+      ]
+     },
+     "magnitude": {
+      "max": 100,
+      "min": 0,
+      "nullable": true,
+      "type": "number"
+     },
+     "parts": {
+      "items": {
+       "fields": {
+        "color": {
+         "type": "enum",
+         "values": [
+          "#70b69e",
+          "#fa9066"
+         ]
+        },
+        "id": {
+         "type": "enum",
+         "values": [
+          "A",
+          "B"
+         ]
+        },
+        "normalizedDeviations": {
+         "items": {
+          "max": 1,
+          "min": -1,
+          "nullable": true,
+          "type": "number"
+         },
+         "maxItems": 20,
+         "minItems": 0,
+         "nullable": true,
+         "type": "array"
+        },
+        "weight": {
+         "max": 20,
+         "min": 0,
+         "nullable": true,
+         "type": "number"
+        }
+       },
+       "type": "object"
+      },
+      "maxItems": 2,
+      "minItems": 0,
+      "sampleWithoutReplacement": true,
+      "type": "array",
+      "uniqueBy": [
+       "id"
+      ]
+     }
+    },
+    "nullable": true,
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "states": {
+   "empty": "无分区或总权重为零为空构成；空偏差数组的状态与未知不同。",
+   "missing": "分区声明其权重、颜色和残差；整条记录可以为 null。",
+   "null": "计量未知用 null；任一分区权重未知时构成不绘出。残差包含 null 则整个分区分位未知。",
+   "zero": "零量级表示零面积；零权重分区不绘制。"
+  }
+ },
+ "fields": {
+  "record": {
+   "meaning": "模式量级、分区权重、类别色、各分区归一残差序列",
+   "unit": "无量纲残差与权重；量级使用一致输入单位"
+  }
+ },
+ "encoding": "用节点半径、分区扇面和径向四分位弧表达时间点上的潜在模式及分区偏差。\n圆半径随量级平方根，使面积正比；扇面按权重归一。偏差样本计算 Type 7 四分位，弧距与带符号的归一分位线性对应。\n环形构成先绘，四分位短弧与状态标志后绘，固定色板、放置中心与示例量程。 分区名仅关联同分区的弧和配色。未知偏差和无样本偏差用各自状态标记，不作为真实偏差零值。\n补充绘制规范。外半径 R=13√(量级/100)，内半径为 R×innerRatio。沿分区中线以 R(1+分位值) 为弧半径，角宽 quantileSpan 度，半径0画中心点。全局未知、空、零分别用虚圈问号、实圈∅、实圈0表示。 固定标定 {\"frame\":[40,41],\"center\":[19.63239782,21.38988453],\"innerRatio\":0.63984702,\"startAngle\":-90,\"quantileWidth\":0.9,\"quantileSpan\":23,\"quantileColor\":\"#111111\",\"stateRadius\":7}\n256×256 是显示窗口。根 SVG 用下述设计坐标的 viewBox，xMidYMid meet 等比居中，只缩放一次，留白透明。frame 从 (0,0) 开始，center 是绝对圆心。全局判定依次为 record、magnitude 或任一 weight 未知 → 未知，量级为零 → 零，分区为空或全零权重 → 空，否则正常。前三种只画指定状态圈和居中字符，半径用已知正 R，否则用 stateRadius，未知虚线 2 2。正常时画 #b2b9b7 实心内盘和按数组顺序顺时针排列的彩色环扇，零权重跳过，不描边。单个有效分区为完整环，可用两个半环拼接。\n每个分区独立计算偏差。偏差数组为 null 或含 null 时在分区中线 1.1R 处写 ?，空数组同处写 ∅，保留环扇，不画该分区的弧。其余按升序样本在 (n−1)×p 处线性插值取三个分位，弧角以中线为中心。状态字符用 Arial、字号 1.3×stateRadius、居中、与弧同色。整组 sRGB 高斯模糊标准差 0.45。viewBox 为原 frame 与图元边界向外扩 2.8 后的并集，图元边界计入实际圆、弧端和弧上轴向极值，状态字符按半边长 stateRadius 的方框计。"
+}

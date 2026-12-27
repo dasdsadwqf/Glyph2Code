@@ -1,0 +1,35 @@
+{
+ "design": "duffy-motion",
+ "options": {},
+ "example": {
+  "scale": 0.973661104428096,
+  "velocity": [
+   87.01302790124258,
+   57.50651073926043,
+   29.00252493426733
+  ],
+  "zeroRadius": 36.33483595394627,
+  "vslColor": "#ba51a0",
+  "beat": 2.924346398490613,
+  "lateral": 21.87937990665817,
+  "deviation": 73.73531895452861,
+  "direction": true,
+  "head": {
+   "width": 23.95585669183661,
+   "height": 37.53182110692792,
+   "rotation": 33.916091755943455,
+   "fill": "#d5d8f6"
+  },
+  "tail": {
+   "length": 72.80339199305853,
+   "angle": -71.1387895075369,
+   "width": 6.751661000284427,
+   "markers": 2,
+   "color": "#55afa6",
+   "fan": 48.39023495717657,
+   "fanLength": 25.091837791482476
+  }
+ },
+ "encoding": "在一个运动 glyph 中同时显示速度层、横向运动和头尾形态的投影。\n通过共同的 SVG group 缩放所有标记。\n依次绘制三个 300° 弧；VSL 超过底盘时在内侧补色带。 投影半径依 VCL、VAP、VSL 非增，同值合法。三个数均为显示代理，不是原始速率。\n底盘、尾部起点和多处描边的基准。\n给 VSL 弧及可见的速度内带上色。\n由 210° 开始，以每输入单位 6° 绘制灰色外带。\n最长速度弧的两侧各延伸一段长度。\n在圆心以 0° 为中线着白色缺口，null 隐藏缺口。\n为真在外层弧上方追加黑色三角形。\n将椭圆以给定方向旋转并填色。\n按尾轴线等距摆放标记，独立画尾部扇区。\n速度圆弧、中心盘、横向线、方向标、尾迹和头椭圆依组件顺序叠绘。 评测视口保留原裁框，按实际绘制的缩放范围和描边扩展；原刊预览使用原裁框。",
+ "input": "{ \"scale\": number; \"velocity\": [number, number, number]; \"zeroRadius\": number; \"vslColor\": \"#ba51a0\" | \"#5385b4\"; \"beat\": number; \"lateral\": number; \"deviation\": number | null; \"direction\": true | false; \"head\": { \"width\": number; \"height\": number; \"rotation\": number; \"fill\": \"#c6dfaa\" | \"#d5d8f6\" }; \"tail\": { \"length\": number; \"angle\": number; \"width\": number; \"markers\": number; \"color\": \"#ffa222\" | \"#55afa6\"; \"fan\": number; \"fanLength\": number } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<DuffyData, 'scale' | 'velocity' | 'zeroRadius' | 'vslColor' | 'beat' | 'lateral' | 'deviation' | 'direction' | 'head' | 'tail'>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"速度值按 VCL ≥ VAP ≥ VSL 的常见物理关系构造采样实例；契约使用显示半径，未假设三个输入有相同的原始物理换算。笔画和尾部参数是图面域。 投影半径依 VCL、VAP、VSL 非增，同值合法。三个数均为显示代理，不是原始速率。\",\"fields\":{\"beat\":{\"max\":50,\"min\":0,\"type\":\"number\"},\"deviation\":{\"max\":120,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"direction\":{\"type\":\"enum\",\"values\":[true,false]},\"head\":{\"fields\":{\"fill\":{\"type\":\"enum\",\"values\":[\"#c6dfaa\",\"#d5d8f6\"]},\"height\":{\"max\":80,\"min\":8,\"type\":\"number\"},\"rotation\":{\"max\":90,\"min\":-90,\"type\":\"number\"},\"width\":{\"max\":60,\"min\":8,\"type\":\"number\"}},\"type\":\"object\"},\"lateral\":{\"max\":25,\"min\":0,\"type\":\"number\"},\"scale\":{\"max\":1.25,\"min\":0.5,\"type\":\"number\"},\"tail\":{\"fields\":{\"angle\":{\"max\":75,\"min\":-75,\"type\":\"number\"},\"color\":{\"type\":\"enum\",\"values\":[\"#ffa222\",\"#55afa6\"]},\"fan\":{\"max\":110,\"min\":0,\"type\":\"number\"},\"fanLength\":{\"max\":100,\"min\":0,\"type\":\"number\"},\"length\":{\"max\":120,\"min\":0,\"type\":\"number\"},\"markers\":{\"max\":12,\"min\":1,\"type\":\"integer\"},\"width\":{\"max\":8,\"min\":1,\"type\":\"number\"}},\"type\":\"object\"},\"velocity\":{\"items\":[{\"max\":125,\"min\":0,\"type\":\"number\"},{\"max\":125,\"min\":0,\"type\":\"number\"},{\"max\":125,\"min\":0,\"type\":\"number\"}],\"nonIncreasing\":true,\"type\":\"tuple\"},\"vslColor\":{\"type\":\"enum\",\"values\":[\"#ba51a0\",\"#5385b4\"]},\"zeroRadius\":{\"max\":60,\"min\":20,\"type\":\"number\"}},\"states\":{\"empty\":\"必填对象不可为空；数组仅在合法域允许时可空。\",\"missing\":\"可选字段按组件默认行为处理，必填字段缺失为无效输入。\",\"null\":\"deviation 可为空并省略白色缺口。\",\"zero\":\"零速度或零频率退化为相应无弧；零尾长使标记重合。\"}},\"fields\":{\"beat\":{\"meaning\":\"交叉频率的图面参数。\",\"unit\":\"角长代理\"},\"deviation\":{\"meaning\":\"平均角位移的展示开角。\",\"unit\":\"度\"},\"direction\":{\"meaning\":\"有无方向尖标。\",\"unit\":\"布尔值\"},\"head\":{\"meaning\":\"椭圆头的宽高、旋转和填色。\",\"unit\":\"SVG 单位、度和颜色\"},\"lateral\":{\"meaning\":\"侧向运动的图面距离参数。\",\"unit\":\"SVG 坐标单位\"},\"scale\":{\"meaning\":\"整图统一缩放。\",\"unit\":\"倍率\"},\"tail\":{\"meaning\":\"尾杆长度、转角、杆宽、标记数和扇形显示参数。\",\"unit\":\"SVG 单位、度、计数和颜色\"},\"velocity\":{\"meaning\":\"按 VCL、VAP、VSL 排列的三个速度图面代理。 投影半径依 VCL、VAP、VSL 非增，同值合法。三个数均为显示代理，不是原始速率。\",\"unit\":\"投影半径\"},\"vslColor\":{\"meaning\":\"VSL 辅助色。\",\"unit\":\"RGB 十六进制\"},\"zeroRadius\":{\"meaning\":\"基盘与描边共享的圆半径。\",\"unit\":\"SVG 坐标单位\"}}}"
+}

@@ -1,0 +1,10 @@
+{
+ "design": "speech-minimap",
+ "options": {},
+ "example": {
+  "angle": 175.2588816571263,
+  "suppressed": []
+ },
+ "encoding": "屏幕右方为 0°，正角度向上逆时针。方向使用图 7 的固定校准色表。盘外圆点随来向转动。屏蔽区的环扇不画，点在屏蔽区也不画。\n适用范围。SpeechCompass 图 7(B/D)。图 7(B) 的盘外点表示声源方向。图 7(D) 示意可屏蔽方向，测试覆盖可见扇区与当前声源点。\n补充绘制规范。每项为 [方向角度,R,G,B]。角度按360°循环，末点与下一周首点相连，按角距逐通道线性插值并取整。 固定标定 {\"stops\":[[0,168.0,221.0,236.0],[30,171.0,216.0,194.0],[60,166.5,211.0,143.5],[90,203.0,223.0,147.0],[120,248.0,242.0,149.0],[150,249.0,207.0,152.0],[180,242.5,153.0,153.5],[210,239.0,152.0,189.0],[240,220.5,160.0,196.0],[270,188.0,155.0,200.0],[300,153.0,150.0,199.0],[330,160.0,195.5,230.0]]}\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。取景至少包含原框，来向点转到框外时扩大以容纳点，保持圆心不变。设计常量（按原设计坐标，名称仅为标注，不增加输入字段）{\"frame\":[87,70],\"center\":[52.245477,34.283556],\"dotGap\":1.433087,\"dotRadius\":7.463527,\"radius\":28.514013}。",
+ "input": "{ \"angle\": number; \"suppressed\": Array<\"right\" | \"up\" | \"left\" | \"down\"> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { angle: number; suppressed: (\"right\" | \"up\" | \"left\" | \"down\")[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"显示方位归一至一圈。保留原刊锚框的绘图尺寸、锚点及颜色设置。屏蔽分区各覆盖 90°。\",\"fields\":{\"angle\":{\"max\":360,\"min\":0,\"type\":\"number\"},\"suppressed\":{\"items\":{\"type\":\"enum\",\"values\":[\"right\",\"up\",\"left\",\"down\"]},\"maxItems\":2,\"minItems\":0,\"type\":\"array\"}},\"states\":{\"empty\":\"suppressed=[] 表示各方区可见。\",\"missing\":\"拒绝省略必要显示字段。\",\"null\":\"不接受 null，原始未知项见来源说明。\",\"zero\":\"0° 为屏幕右方。\"}},\"fields\":{\"angle\":{\"meaning\":\"声源相对于界面前向参考的显示方位。\",\"unit\":\"度\"},\"suppressed\":{\"meaning\":\"用户设置的已屏蔽方区。\",\"unit\":\"枚举列表\"}}}"
+}

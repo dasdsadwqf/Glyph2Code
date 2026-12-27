@@ -1,0 +1,44 @@
+{
+ "design": "prompt-edit-glyph",
+ "options": {
+  "radiusPxDomain": [
+   5,
+   12
+  ],
+  "lowOpacity": 0.1,
+  "startDegrees": 0,
+  "direction": "clockwise",
+  "operationPalette": {
+   "insert": "#4a6e8d",
+   "remove": "#cd3033",
+   "change": "#57b28f"
+  },
+  "fixedPublication": {
+   "centerAndPrintCrop": [
+    254,
+    1422,
+    277,
+    1444
+   ],
+   "keepLocalGraphEdge": true
+  }
+ },
+ "example": {
+  "firstShare": 0.5,
+  "cutoffPx": null,
+  "slices": [
+   {
+    "radiusPx": 10.886758389090833,
+    "action": "insert",
+    "included": true
+   },
+   {
+    "radiusPx": 10.886758389090833,
+    "action": "insert",
+    "included": true
+   }
+  ]
+ },
+ "encoding": "第一扇占 firstShare，第二扇填满其余角度。每扇分别使用自己的半径、操作色、成员状态和共用阈值。\n适用范围。原刊第 5 页图 3 冻结原框内的双扇区提示词变更聚合。外层网络边保留为固定背景。两扇角由归一化相对频率确定，从顶部顺时针排列，共占整圆。半径使用原生图像显示像素，作者的权重至半径映射为线性 5 至 12，本题直接消费该变换后的半径。操作类别的颜色在所选束成员上用于填充，非成员用白填充及操作色描边。给定显示半径阈值时，低于阈值的填充与描边透明度均为 0.1，等于或高于阈值为 1。公开样例的两扇区为等角、同色、可见全浓度。其真实计数、总数、权重、阈值和词项对应未知。",
+ "input": "{ \"firstShare\": number; \"cutoffPx\": number | null; \"slices\": [{ \"radiusPx\": number; \"action\": \"insert\" | \"remove\" | \"change\"; \"included\": true | false }, { \"radiusPx\": number; \"action\": \"insert\" | \"remove\" | \"change\"; \"included\": true | false }] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {firstShare: number; cutoffPx: number|null; slices: [Slice,Slice]}; Slice={radiusPx:number; included:boolean; action:\"insert\"|\"remove\"|\"change\"}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"两扇份额和为 1。半径和阈值采用同一显示单位。null 阈值仅用于呈现已观察为不透明的两扇区。\",\"fields\":{\"cutoffPx\":{\"max\":12,\"min\":5,\"nullable\":true,\"type\":\"number\"},\"firstShare\":{\"max\":0.85,\"min\":0.15,\"type\":\"number\"},\"slices\":{\"items\":[{\"fields\":{\"action\":{\"type\":\"enum\",\"values\":[\"insert\",\"remove\",\"change\"]},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"radiusPx\":{\"max\":12,\"min\":5,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"action\":{\"type\":\"enum\",\"values\":[\"insert\",\"remove\",\"change\"]},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"radiusPx\":{\"max\":12,\"min\":5,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"}}},\"fields\":{\"cutoffPx\":{\"meaning\":\"影响阈值变换后的显示半径\",\"unit\":\"原生图片像素\"},\"firstShare\":{\"meaning\":\"首扇区相对频率份额\",\"unit\":\"0–1\"},\"slices\":{\"meaning\":\"有序组成各扇区的显示半径、操作类别及所选束成员状态\",\"unit\":\"原生图片像素／枚举／布尔\"}}}"
+}

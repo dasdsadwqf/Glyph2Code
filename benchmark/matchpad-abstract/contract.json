@@ -1,0 +1,10 @@
+{
+ "design": "matchpad-abstract",
+ "options": {},
+ "example": {
+  "event": "restart",
+  "team": "home"
+ },
+ "encoding": "仅表示单笔比赛事件。以固定几何区分四类事件：重开球是斜四边形，落踢是斜三角和椭圆，地面争球是朝左的三角和横椭圆，传球是 V 形缺口及圆形球。主队填色 #ffa9a7、边线 #ee7775；客队填色 #a3c2db、边线 #749fbd。同一事件绘制同一几何，笔画宽度 1.2，矩形画幅 −2 −2 104 104。无其他辅助图元。\n补充绘制规范。在100单位方格内预留约4边距。重开球上下边等长68，顶边比底边右移24。落踢取右下半三角和球心(19,38)、半轴(15,26)的椭圆。地面争球取右侧竖边、左尖(4,31)，配球心(30,78)、半轴(25,13)。传球从上边两角向底边中心挖 V，球心(50,23)、半轴(25,16)。",
+ "input": "{ \"event\": \"restart\" | \"drop-kick\" | \"ruck\" | \"pass\"; \"team\": \"home\" | \"away\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { event: \"restart\"|\"drop-kick\"|\"ruck\"|\"pass\"; team: \"home\"|\"away\" }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"仅 Table 1 抽象备选中逐例验证的四种有队伍事件；每种事件允许两种队伍。\",\"fields\":{\"event\":{\"type\":\"enum\",\"values\":[\"restart\",\"drop-kick\",\"ruck\",\"pass\"]},\"team\":{\"type\":\"enum\",\"values\":[\"home\",\"away\"]}},\"states\":{\"empty\":\"拒绝\",\"missing\":\"两字段都必填。\",\"null\":\"拒绝\",\"zero\":\"无数值零状态。\"}},\"fields\":{\"event\":{\"meaning\":\"单笔橄榄球事件的词汇表 ID\",\"unit\":\"原刊验证的离散事件类别\"},\"team\":{\"meaning\":\"同一事件可属于主队或客队，红蓝色独立编码且不改变图形。\",\"unit\":\"离散队伍类别\"}}}"
+}

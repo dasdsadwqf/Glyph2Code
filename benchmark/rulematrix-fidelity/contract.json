@@ -1,0 +1,37 @@
+{
+ "design": "rulematrix-fidelity",
+ "options": {
+  "frame": [
+   47,
+   50
+  ],
+  "center": [
+   21.2373046875,
+   26.76806640625
+  ],
+  "outerRadius": 17.3623046875,
+  "innerRadius": 14.827880859375,
+  "background": "#ffffff",
+  "label": {
+   "baseline": [
+    12.07421875,
+    33.3580322265625
+   ],
+   "fontSize": 16.475383758544922,
+   "anchor": "start"
+  },
+  "palette": {
+   "high": "#5cba47",
+   "medium": "#e1d91c",
+   "low": "#ee2730"
+  }
+ },
+ "example": {
+  "reading": {
+   "kind": "ratio",
+   "value": 0.9909893651416102
+  }
+ },
+ "encoding": "令 p 为 reading.value 或 agreements/covered。先以固定圆心、内外半径，从 12 点顺时针画 360p° 环段。p=0 无圆弧，p=1 画完整圆环。使用 Math.round(100p) 的整数文本，无百分号。圆弧与数字同色。p<0.50 为低档红；0.50≤p≤0.80 为中档黄；p>0.80 为高档绿。背景为白，文本 x/y 使用已给的起始锚点和基线，字体 Arial。布局和原刊配色采样值 {\"frame\": [47, 50], \"center\": [21.2373046875, 26.76806640625], \"outerRadius\": 17.3623046875, \"innerRadius\": 14.827880859375, \"background\": \"#ffffff\", \"label\": {\"baseline\": [12.07421875, 33.3580322265625], \"fontSize\": 16.475383758544922, \"anchor\": \"start\"}, \"palette\": {\"high\": \"#5cba47\", \"medium\": \"#e1d91c\", \"low\": \"#ee2730\"}}\n适用范围。图 5 第一条规则的独立保真度图元，图 4 第 2 指注给出三档配色依据。保真度是满足规则条件的样本中，规则预测与原模型预测的一致比例。圆弧和同色整数同时编码这一比例。图 5 固定窗公开输入来自可见圆弧的比例估计，原始一致数、覆盖数及未舍入值未知。不含证据条或变量分布。零覆盖规则处理方式没有原文依据，排除。",
+ "input": "{ \"reading\": { \"kind\": \"counts\"; \"agreements\": number; \"covered\": number } | { \"kind\": \"ratio\"; \"value\": number } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { reading:{kind:'counts';agreements:number;covered:number}|{kind:'ratio';value:number} }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"正覆盖数和不大于覆盖数的一致数，或直接输入0–1比例。\",\"fields\":{\"reading\":{\"type\":\"union\",\"variants\":[{\"fields\":{\"agreements\":{\"max\":1000,\"min\":1,\"type\":\"integer\"},\"covered\":{\"max\":1000,\"min\":1,\"type\":\"integer\"},\"kind\":{\"type\":\"enum\",\"values\":[\"counts\"]}},\"orderedKeys\":[\"agreements\",\"covered\"],\"type\":\"object\"},{\"fields\":{\"kind\":{\"type\":\"enum\",\"values\":[\"ratio\"]},\"value\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"}]}},\"states\":{\"empty\":\"拒绝。\",\"missing\":\"拒绝。\",\"null\":\"拒绝。\",\"zero\":\"ratio=0 时画同色整数 0，无圆弧。零覆盖排除。\"}},\"fields\":{\"reading\":{\"meaning\":\"直接给定一致比例，或给出满足规则的样本数及其中预测一致的样本数。\",\"unit\":\"比例或样本数\"}}}"
+}

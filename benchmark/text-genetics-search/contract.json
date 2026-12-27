@@ -1,0 +1,12 @@
+{
+ "design": "text-genetics-search",
+ "options": {},
+ "example": {
+  "hits": [
+   0.071429
+  ],
+  "mode": "fade"
+ },
+ "encoding": "fade 只用灰阶，0、1–3、4–5、6 以上命中分别取 .1、.33、.66、1 黑色透明比例。其它模式用黑色表示非空，空白档用 .1。ticks 只画至多 11 条白刻线，第 i 条左端为 w×(146.85−13.75i)/161+tickOffset，宽 w×4.55/161，贯穿条高。naive 画唯一占用槽。overflow 先保留所有原占位，再按从左到右处理重复的命中。依距离选最近空位，同距优先左侧，满七槽停止。绿色块画下半条。 位置 p 映射为 min(6,floor(7p))。每槽宽 w/7，块左端偏入槽宽的 .1，宽 .8。底黑、基准红 #ff0000、绿 #9acd32，各色分量乘给定透明比例后与白色混合，按整数取整。固定视图 {\"bar\":[0,0,160,32],\"binCount\":7,\"compatibleAllocations\":1,\"essentials\":[],\"figure\":\"search\",\"frame\":[0,0,161,33],\"reference\":[0,0,161,33],\"status\":\"match\",\"tickOffset\":0}。\n适用范围。原刊图 3 四种查询展示原型。固定七箱；透明度阈值与等距溢出优先左侧为图面标定及评测约定。",
+ "input": "{ \"hits\": Array<number>; \"mode\": \"fade\" | \"ticks\" | \"naive\" | \"overflow\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { hits: number[]; mode: 'fade'|'ticks'|'naive'|'overflow' }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"版式固定七个槽，位置从条的左端起归一化。范围边界归最后一槽。重复命中保留计数，分箱策略决定是否分开标记。\",\"fields\":{\"hits\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":11,\"minItems\":0,\"type\":\"array\"},\"mode\":{\"type\":\"enum\",\"values\":[\"fade\",\"ticks\",\"naive\",\"overflow\"]}},\"states\":{\"empty\":\"空 hits 或 essentials 对应没有相应的命中或片段标记。\",\"missing\":\"拒绝\",\"null\":\"拒绝\",\"zero\":\"位置 0 为第一箱。零命中画无命中状态的底条。\"}},\"fields\":{\"hits\":{\"meaning\":\"按文档全长归一的命中位置序列\",\"unit\":\"0–1 文档坐标\"},\"mode\":{\"meaning\":\"检索显示方案\",\"unit\":\"离散版式\"}}}"
+}

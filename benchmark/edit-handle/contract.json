@@ -1,0 +1,13 @@
+{
+ "design": "edit-handle",
+ "options": {},
+ "example": {
+  "shift": [
+   0,
+   0
+  ],
+  "rateScale": 1
+ },
+ "encoding": "球心及每条箭的起点同量平移 shift。箭用端点向量 atan2 确定方向。仅 rate 箭按 rateScale 乘原长，锥头长取结果和原锥头长的较小值，剩余长度是杆。头长零时略去锥头。所有箭的 endAspect=.17。杆身是半高 shaftRadius 的矩形，两端各接椭圆半帽，纵半径等于力箭的杆半径，横半径再乘 endAspect。头部以杆末端为原点，纵半径 h=headRadius、横半径 hr=h×endAspect。头长 L≤hr 时只画该椭圆；否则从两个椭圆切点 (hr²/L, ±h×sqrt(1−(hr/L)²)) 连接到 (L,0)，基底用背面的椭圆弧闭合。球使用径向渐变 .66/.26 的中心、半径 .82，0/.36/.72/1 位置用 #fff/#f8f8f8/#c5c5c5/#757575。cross 用绿、depth 用红、rate 用蓝，纵向渐变各在 0/.32/1。色值为蓝 #6663a7/#9696c7/#4b498c，绿 #469b42/#75bf6a/#33812b，红 #c35c59/#ed8c83/#913e42。 透明背景，画布向外扩容纳全标记。固定几何和色值 {\"arrows\":[{\"from\":[40,113],\"headLength\":33,\"headRadius\":16,\"radius\":8,\"role\":\"rate\",\"to\":[40,2]},{\"from\":[25,124],\"headLength\":10,\"headRadius\":6,\"radius\":3.4,\"role\":\"cross\",\"to\":[4,124]},{\"from\":[55,126],\"headLength\":10,\"headRadius\":6,\"radius\":3.6,\"role\":\"cross\",\"to\":[79,127]},{\"from\":[35,133],\"headLength\":5,\"headRadius\":6,\"radius\":4.3,\"role\":\"depth\",\"to\":[43,140]}],\"brackets\":[],\"center\":[40,124],\"frame\":[84,147],\"kind\":\"emitter\",\"radius\":15,\"widthScale\":1}。\n适用范围。图 6(a) 与 §4.1。定位球表示水源位置，纵向箭长度映射发射率。其余控制轴与相机投影固定为图面几何。",
+ "input": "{ \"shift\": [number, number]; \"rateScale\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {shift:[number,number];rateScale:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"使用原刊水源的四条固定控制轴。shift 为投影平移，rateScale 只缩放发射率箭。\",\"fields\":{\"rateScale\":{\"max\":1.2,\"min\":0,\"type\":\"number\"},\"shift\":{\"items\":[{\"max\":15,\"min\":-15,\"type\":\"number\"},{\"max\":15,\"min\":-15,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"拒绝空记录。\",\"missing\":\"可选字段按组件默认行为处理，必填字段缺失为无效输入。\",\"null\":\"拒绝未声明可空的字段。\",\"zero\":\"零比例无发射率箭头，允许保留基端帽。\"}},\"fields\":{\"rateScale\":{\"meaning\":\"当前发射率对应的图面长度系数。\",\"unit\":\"倍率\"},\"shift\":{\"meaning\":\"编辑柄相对引用图位置的平面变动。\",\"unit\":\"SVG 坐标单位\"}}}"
+}

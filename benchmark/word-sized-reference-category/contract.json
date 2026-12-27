@@ -1,0 +1,77 @@
+{
+ "design": "word-sized-reference-category",
+ "propsType": "{ record: { \"axis\": \"overlap\"; \"category\": \"overlapping\" | \"disjoint\" | null } | { \"axis\": \"hierarchy\"; \"category\": \"flat\" | \"hierarchical\" | null }; context: {  }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "axis": "overlap",
+   "category": "disjoint"
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "overlap 只能选 overlapping 或 disjoint，hierarchy 只能选 flat 或 hierarchical，另可显式未知。",
+  "fields": {
+   "record": {
+    "type": "union",
+    "variants": [
+     {
+      "fields": {
+       "axis": {
+        "type": "enum",
+        "values": [
+         "overlap"
+        ]
+       },
+       "category": {
+        "type": "enum",
+        "values": [
+         "overlapping",
+         "disjoint",
+         null
+        ]
+       }
+      },
+      "type": "object"
+     },
+     {
+      "fields": {
+       "axis": {
+        "type": "enum",
+        "values": [
+         "hierarchy"
+        ]
+       },
+       "category": {
+        "type": "enum",
+        "values": [
+         "flat",
+         "hierarchical",
+         null
+        ]
+       }
+      },
+      "type": "object"
+     }
+    ]
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "states": {
+   "empty": "不接受空记录。",
+   "missing": "类别码与语义轴须同时指定。",
+   "null": "类别不明时允许 null。",
+   "zero": "类别输入不需要数值零。"
+  }
+ },
+ "fields": {
+  "record": {
+   "meaning": "参考编码轴与该轴对应类别。",
+   "unit": "类别"
+  }
+ },
+ "encoding": "绘制词尺寸类别参考图形，说明集合关系的重叠或层级。\n分离圆环与相交圆环表示不交和交叠，平行分枝和分级分枝表示平面或层级结构。\n共享文本周围的固定参考图框，拓扑结构根据类别生成。\n适用范围。原刊图 1(a) 的不交红环锚点，图例允许两轴四种拓扑。黑色出版框线仅为原图语境。\n补充绘制规范。各局部格分别映射到 glyphBounds。圆环半径55、线宽20、中心 y=65，首环 x=65，分离与重叠的中心距分别为136、75，局部宽分别266、205，高130。分枝格84×52，五叶左边为0、19、39、59、78，宽6。平面型共用顶部高6横梁，叶从 y=6 向下。层级型根在 x=36，y=15分为左右两组，分支中心 x=13与62，y=32处分别接前二与后三叶，叶从 y=38 向下。 固定标定 {\"layout\":{\"frame\":[116,74],\"glyphBounds\":[12,13,95,48]}}"
+}

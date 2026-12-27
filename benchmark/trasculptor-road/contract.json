@@ -1,0 +1,17 @@
+{
+ "design": "trasculptor-road",
+ "options": {
+  "capacity": 100,
+  "delay": 18
+ },
+ "example": {
+  "capacity": 95.284,
+  "volume": 127.474,
+  "freeFlowTime": 14.375,
+  "travelTime": 20,
+  "originalTravelTime": 54,
+  "matrixMaxChange": 65
+ },
+ "encoding": "一枚道路状态 glyph 表示交通比较矩阵中的一条道路在一个方案下的状态。以相同的 132/100 像素标尺和同一中心绘制浅紫容量宽度和深紫实际流量宽度。容量矩形占满单元高度。流量矩形从上方绘制，高度为 225 × (1 − clamp((travelTime − freeFlowTime)/18, 0, 1))。背景为相对原方案旅行时间的变化：travelTime − originalTravelTime 为负时在白到蓝之间线性插值，为正时在白到橙之间线性插值。归一幅度为 abs(变化)/matrixMaxChange，共享全矩阵的分母。边界色、布局和容量与延迟的显示标尺在此任务中固定。公开例是与图 5(C) Road 5 修改后单元的可见长宽相符的合成输入，原容量、流量、旅行时间及论文的共享数值标尺均未知。图 4(C) 教学版的字母、引线和测量箭头及图 5(C) 界面网格线均不由道路组件生成。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。设计常量（按原设计坐标，名称仅为标注，不增加输入字段）{\"cell\":[8.0,10.0,249.0,225.0],\"capacityWidth\":132.0,\"barBaseline\":239,\"timeBar\":[43.04,53.8],\"volumeBar\":[150.64,53.8],\"referenceLine\":[145.26,220.58],\"referenceHeight\":116.5,\"referenceStroke\":3}。公开示例的 viewBox 为 0 0 269 245。有按数据扩界规定时按该规定调整。",
+ "input": "{ \"capacity\": number | null; \"volume\": number | null; \"freeFlowTime\": number | null; \"travelTime\": number | null; \"originalTravelTime\": number | null; \"matrixMaxChange\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { capacity: number | null; volume: number | null; freeFlowTime: number | null; travelTime: number | null; originalTravelTime: number | null; matrixMaxChange: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"时间沿用共同单位。单元原有时间范围为 0–60，因此共享全矩阵最大绝对变化采用 60–120 的合成区间，并始终覆盖当前单元的可能差值。容量与流量可独立变化。测试中的容量和延迟标尺为显示配置。\",\"fields\":{\"capacity\":{\"max\":140,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"freeFlowTime\":{\"max\":60,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"matrixMaxChange\":{\"max\":120,\"min\":60,\"type\":\"number\"},\"originalTravelTime\":{\"max\":60,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"travelTime\":{\"max\":60,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"volume\":{\"max\":130,\"min\":0,\"nullable\":true,\"type\":\"number\"}},\"states\":{\"empty\":\"拒绝空记录。\",\"missing\":\"拒绝省略必要字段，未知必须用适用字段允许的显式状态。\",\"null\":\"缺容量显示未知标记；缺流量或时间相关输入，对应宽、高或背景色显示未知。缺延迟且流量已知时继续画流量宽度标线。\",\"zero\":\"容量或流量 0 产生零宽；旅行时间 0 是合法输入，按差值计算。\"}},\"fields\":{\"capacity\":{\"meaning\":\"当前方案中的道路容量。\",\"unit\":\"与实际流量一致的通行量单位\"},\"freeFlowTime\":{\"meaning\":\"自由流条件下经过道路的时间。\",\"unit\":\"与另外两种旅行时间相同的时间单位\"},\"matrixMaxChange\":{\"meaning\":\"所有矩阵单元相对各自原状态的最大绝对旅行时间变化\",\"unit\":\"与 travelTime 相同的时间单位\"},\"originalTravelTime\":{\"meaning\":\"基准方案下旅行时间。\",\"unit\":\"调用方统一的时间单位\"},\"travelTime\":{\"meaning\":\"当前方案下实际旅行时间。\",\"unit\":\"调用方统一的时间单位\"},\"volume\":{\"meaning\":\"当前方案中的实际交通量。\",\"unit\":\"与容量一致的通行量单位\"}}}"
+}

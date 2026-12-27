@@ -1,0 +1,10 @@
+{
+ "design": "acoustic-c50",
+ "options": {},
+ "example": {
+  "earlyEnergy": 116.817,
+  "lateEnergy": 31.941
+ },
+ "encoding": "在同一基线上画两个半圆。早达向上，晚达向下，每个半径等于对应输入。C50 = 10 log10(earlyEnergy / lateEnergy)，严格大于 3 dB 时下方为绿，否则为红。固定上色 #5dbf87、下方用 #83ca9d 或 #f47960。原图分级色取样后用实色表达，轴变换系数为 y×0.9998、x−0.0003y，视窗为以 (0,0) 居中的 252×252。\n适用范围。第 5 节图 5 两个听音点清晰度示例。上半圆半径与早达声能成比例，下半圆与晚达声能成比例。图例规则为 10 log10(早达/晚达)>3 dB 时下半圆绿色，否则红色。原声能未知，公开例提供统一显示倍率下的能量代理。",
+ "input": "{ \"earlyEnergy\": number; \"lateEnergy\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {earlyEnergy:number; lateEnergy:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"两个有限正数均采用同一个显示倍率。半径单位是显示坐标，不对应原声能物理单位。\",\"fields\":{\"earlyEnergy\":{\"max\":120,\"min\":1,\"type\":\"number\"},\"lateEnergy\":{\"max\":120,\"min\":1,\"type\":\"number\"}},\"states\":{\"empty\":\"拒绝。至少要有两个正能量，才能完整比较两半圆并计算清晰度。\",\"missing\":\"拒绝。至少要有两个正能量，才能完整比较两半圆并计算清晰度。\",\"null\":\"拒绝。至少要有两个正能量，才能完整比较两半圆并计算清晰度。\",\"zero\":\"拒绝。至少要有两个正能量，才能完整比较两半圆并计算清晰度。\"}},\"fields\":{\"earlyEnergy\":{\"meaning\":\"前 50 ms 的接收能量\",\"unit\":\"共同显示倍率下的能量代理\"},\"lateEnergy\":{\"meaning\":\"50 ms 以后的接收能量\",\"unit\":\"共同显示倍率下的能量代理\"}}}"
+}

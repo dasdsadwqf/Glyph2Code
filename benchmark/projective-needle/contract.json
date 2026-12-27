@@ -1,0 +1,78 @@
+{
+ "design": "projective-needle",
+ "propsType": "{ record: { \"apertureDegrees\": number | null; \"bearingDegrees\": number | null; \"usedDepth\": number | null; \"targetDepth\": number | null } | null; context: {  }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "apertureDegrees": 69,
+   "bearingDegrees": 318.125,
+   "usedDepth": 0,
+   "targetDepth": 1
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "固定圆形变体。输入是显示开口和任意单位深度，当前深度可大于目标。",
+  "fields": {
+   "record": {
+    "fields": {
+     "apertureDegrees": {
+      "max": 180,
+      "min": 0,
+      "nullable": true,
+      "type": "number"
+     },
+     "bearingDegrees": {
+      "max": 359.999,
+      "min": 0,
+      "nullable": true,
+      "type": "number"
+     },
+     "targetDepth": {
+      "max": 1.6,
+      "min": 0.4,
+      "nullable": true,
+      "type": "number"
+     },
+     "usedDepth": {
+      "max": 2,
+      "min": 0,
+      "nullable": true,
+      "type": "number"
+     }
+    },
+    "nullable": true,
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "states": {
+   "empty": "整条记录为 null 显示灰色引导环。",
+   "missing": "必须传递全部四个字段，未知用 null。",
+   "null": "角度或非零角度的方位缺失时省略外圆弧。深度或目标缺失给灰色引导环。",
+   "zero": "开口为零显示完整圆。当前深度为零时没有内环填充。目标深度须为正。"
+  }
+ },
+ "fields": {
+  "record.apertureDegrees": {
+   "meaning": "圆弧的显示开口",
+   "unit": "画面角度"
+  },
+  "record.bearingDegrees": {
+   "meaning": "开口中线方位，右为 0°，顺时针增加",
+   "unit": "画面角度"
+  },
+  "record.targetDepth": {
+   "meaning": "合成的目标深度",
+   "unit": "同一任意单位"
+  },
+  "record.usedDepth": {
+   "meaning": "合成的当前深度",
+   "unit": "任意单位"
+  }
+ },
+ "encoding": "固定黑色 552×552 画布，中心 (277.5729,276.9472)，内环和外弧半径分别为 238.8050 与 262.6748，白色引导环线宽 19.4128，外弧线宽 9.4808。开口以 bearingDegrees 为中线，对准时闭合。角和方位未知时省略外弧，内环闭合。内环填充径向宽度为内环半径乘截到 [0,1] 的 usedDepth/targetDepth，沿同一缺口截断。深度或目标为空时改画灰色 #777586 引导环。已越过目标时，中央圆的半径为半径上限乘截到 [0,1] 的 (usedDepth−targetDepth)，上限 64.4774 色 #ff4515。角偏差颜色在 0° #9dff0b、12° #ffc21a、69° #eb090b 内插，越界取端点。深度误差用绝对差值，0 为 #9dff0b，.5 为 #ffe004，1 为 #eb090b，通道分量线性插值。仅绘制编码的圆环与超量区域。\n适用范围。Heinrich 等原刊第 3 页图 1(a) 的双圆弧。开口方向表示建议修正方位，开口大小和外弧颜色表示角偏离。内环由外向内填充表示深度进度，超量用中央红区。公共输入只复现刊图可见的开口和空进度。研究的真实测量与比例标定未提供，测试用固定的合成比例与色标。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。原图整幅固定底色只用于展示，提交的画布底层留透明。保留局部填充、轮廓和表达状态的图元，包括其中的白色部分。设计常量（按原设计坐标，名称仅为标注，不增加输入字段）{\"layout\":{\"variant\":\"circle\",\"frame\":[552,552],\"origin\":[277.572862,276.947215],\"depthRadius\":238.805016,\"angularRadius\":262.674764,\"maxApertureDegrees\":180,\"maxOvershootRadius\":64.477354,\"overshootHoleRadius\":0.0},\"style\":{\"background\":\"#000000\",\"guideColor\":\"#fefefe\",\"guideWidth\":19.412791,\"angularWidth\":9.480767,\"markerColor\":\"#11e3e2\",\"markerWidth\":1.831395,\"depthOutlineWidth\":0.0,\"overshootColor\":\"#ff4515\"}}。公开示例的 viewBox 为 0 0 552 552。有按数据扩界规定时按该规定调整。"
+}

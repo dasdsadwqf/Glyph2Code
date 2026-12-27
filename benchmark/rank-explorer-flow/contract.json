@@ -1,0 +1,42 @@
+{
+ "design": "rank-explorer-flow",
+ "options": {},
+ "example": {
+  "segments": [
+   {
+    "category": 0,
+    "weight": 3.717498779296875
+   },
+   {
+    "category": 1,
+    "weight": 2.7330322265625
+   },
+   {
+    "category": 2,
+    "weight": 4.764404296875
+   },
+   {
+    "category": 3,
+    "weight": 36.610870361328125
+   },
+   {
+    "category": 4,
+    "weight": 6.335479736328125
+   },
+   {
+    "category": 5,
+    "weight": 3.67608642578125
+   },
+   {
+    "category": 6,
+    "weight": 1.9478759765625
+   },
+   {
+    "category": 7,
+    "weight": 1.771026611328125
+   }
+  ]
+ },
+ "encoding": "每个条段的高度为其权重除以所有条段权重之和，再乘固定条高。沿竖条顺序绘制。零权重跳过。类别使用图 5 原色表，合法的显示权重全为零时留空。\n适用范围。图 5 的 β=1 比例条。按来源层或新进、回流等类别上色，各段高为该类显示份额。\n固定样式（显示单位）。画框宽高 [96,257]。色带位置尺寸 [x,y,width,height] [5.7081298828125,5.7591552734375,84.8162841796875,246.22509765625]。整个色带外边框为黑，宽 2.6。类别 0–7 对应颜色 [\"#7c0000\",\"#ffffff\",\"#b3d6d3\",\"#c0e9b6\",\"#ffa29b\",\"#c278b6\",\"#ffd4b6\",\"#007c00\"]。",
+ "input": "{ \"segments\": Array<{ \"category\": number; \"weight\": number }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { segments: { category: number; weight: number }[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"按给定顺序绘制至多八个类别，每类使用 0–7 的固定色位。权重只用于该条内归一。\",\"fields\":{\"segments\":{\"items\":{\"fields\":{\"category\":{\"max\":7,\"min\":0,\"type\":\"integer\"},\"weight\":{\"max\":65,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":8,\"minItems\":0,\"type\":\"array\"}},\"states\":{\"empty\":\"空色段列表绘制空窗。\",\"missing\":\"拒绝\",\"null\":\"拒绝\",\"zero\":\"权重为零时当前段没有面积。所有权重为零时不画外框或色段。\"}},\"fields\":{\"segments\":{\"meaning\":\"顺序排列的来源类别及相对显示权重\",\"unit\":\"类别及相对权重\"}}}"
+}

@@ -1,0 +1,49 @@
+{
+ "design": "qlens-condition",
+ "options": {
+  "layout": "vertical",
+  "unit": "display-proxy",
+  "frame": [
+   128,
+   262
+  ],
+  "center": [
+   66.5,
+   136.5
+  ],
+  "labels": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "conditionScale": "cohort",
+  "conditionReference": 100,
+  "groupReference": 100,
+  "pixelsPerStudent": 2,
+  "areaPerStudent": 450,
+  "conditionSpan": 58,
+  "bodyWidth": 100,
+  "barSpan": 64,
+  "baselineSpan": 23,
+  "startAngle": -180,
+  "zeroColor": "#f3f6fc",
+  "conditionColor": "#afbfed",
+  "groupColor": "#90a8e1",
+  "gridColor": "#dedfe3",
+  "inkColor": "#595b60",
+  "gridWidth": 1.5,
+  "inkWidth": 3
+ },
+ "example": {
+  "widthPx": 102.0,
+  "toneFractions": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "encoding": "固定画心与四个等高纵向槽。从上向下第 i 槽中心宽 widthPx，槽高 conditionSpan。填色将零色和最深色按 toneFractions[i] 线性插值，RGB 通道取最近整数。色深为 0 的格边用浅灰，正色深格边用深灰。先浅后深，避免重叠描边互相覆盖。扩展画框以适应较宽实例。固定原刊正式方案 A；无可见问号、无条件名，无横排、圆饼或条形备选。亮度输入为图面值。\n适用范围。图 7(a) 正式采用的四槽纵排条件图。总宽度编码到达该步/阶段的人数，各槽色深编码满足对应条件的数量。原图为说明例，人数、条件名和随数量变化的完整色函数都未提供。按原图显示宽度和相对色深评分。",
+ "input": "{ \"widthPx\": number; \"toneFractions\": [number, number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { widthPx:number; toneFractions:[number,number,number,number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"文章的正式纵排方案，固定四槽。宽度与色深分别给定；色深按共同的图面区间 0–1。\",\"fields\":{\"toneFractions\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"widthPx\":{\"max\":161,\"min\":40,\"type\":\"number\"}},\"states\":{\"empty\":\"拒绝。\",\"missing\":\"拒绝。\",\"null\":\"拒绝。\",\"zero\":\"0 色深绘浅色。宽度域只含完整可见例。\"}},\"fields\":{\"toneFractions\":{\"meaning\":\"从顶到底四槽颜色在原图浅深色之间的位置。\",\"unit\":\"图面比例\"},\"widthPx\":{\"meaning\":\"到达此状态的组规模显示宽度。\",\"unit\":\"原图像素坐标\"}}}"
+}

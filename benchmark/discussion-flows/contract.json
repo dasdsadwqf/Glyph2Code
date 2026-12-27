@@ -1,0 +1,61 @@
+{
+ "design": "discussion-flows",
+ "options": {},
+ "example": {
+  "topics": [
+   {
+    "slot": 0.0,
+    "segments": [
+     {
+      "role": "grad",
+      "duration": 0.132137
+     },
+     {
+      "role": "professor",
+      "duration": 0.030995
+     },
+     {
+      "role": "grad",
+      "duration": 0.057096
+     }
+    ]
+   },
+   {
+    "slot": 1.00639,
+    "segments": [
+     {
+      "role": "grad",
+      "duration": 0.460033
+     },
+     {
+      "role": "professor",
+      "duration": 0.411093
+     },
+     {
+      "role": "grad",
+      "duration": 0.128874
+     }
+    ]
+   },
+   {
+    "slot": 2.00479,
+    "segments": [
+     {
+      "role": "professor",
+      "duration": 0.026101
+     },
+     {
+      "role": "grad",
+      "duration": 0.008157
+     }
+    ]
+   }
+  ],
+  "durationUnit": 613,
+  "pitch": 62.6,
+  "barWidth": 42.0,
+  "panel": "week"
+ },
+ "encoding": "对比一段按议题顺序排列的会议中各角色贡献的发言时长。\n议题槽位乘 pitch 得横位置；议题内按输入顺序居中叠放，段高为 duration × durationUnit，色由说话角色确定。\n为全部段的纵向比例。\n为议题横位置的线性比例。\n每个段在所属议题横坐标附近使用相同宽度。\n离线组件使用明确的议题记录，切换标识不会触发过滤。\n将议题柱以共用横基准居中堆叠，在左到右顺序比较总讨论量，颜色用于辨识角色。 评测视口根据实际累加的高条增大。每个柱条围绕既有议题基线居中，面板分类保留为元数据。\n适用范围。图 2 一枚会议的三根议程柱；公开例使用原图显示估计。段顺序沿用单个会议，角色控制段色，相对发言时长控制段高。图 3 的过滤和全天布局另行保留。\n补充绘制规范。按角色着色。professor #a55c8e，postdoc #2aa4d3，grad #3db9a8，phd #ffac47，undergrad #ee534e，unknown #dfff0d，other #c0c0c0。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。整幅固定底板仅用于原图展示，提交时根画布留透明。仅省去通铺底色，保留局部底板、填充、轮廓与白色标记。柱中心平移原点为 (363,397.5)。基准框 0 0 993 767 与非零柱段实际边界取并集。公开示例的 viewBox 为 0 0 993 767。有按数据扩界规定时按该规定调整。",
+ "input": "{ \"topics\": Array<{ \"slot\": number; \"segments\": Array<{ \"role\": \"professor\" | \"postdoc\" | \"phd\" | \"grad\" | \"undergrad\" | \"unknown\" | \"other\"; \"duration\": number }> }>; \"durationUnit\": number; \"pitch\": number; \"barWidth\": number; \"panel\": \"week\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<DiscussionFlowsData, 'topics' | 'durationUnit' | 'pitch' | 'barWidth' | 'panel'>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"议题槽位严格递增。当前任务为图 2 的角色着色，面板字段固定 week。durationUnit、pitch、barWidth 是显示缩放，实际分钟及日布局参数未知。\",\"fields\":{\"barWidth\":{\"max\":50,\"min\":20,\"type\":\"number\"},\"durationUnit\":{\"max\":650,\"min\":300,\"type\":\"number\"},\"panel\":{\"type\":\"enum\",\"values\":[\"week\"]},\"pitch\":{\"max\":76,\"min\":30,\"type\":\"number\"},\"topics\":{\"increasingKey\":\"slot\",\"items\":{\"fields\":{\"segments\":{\"items\":{\"fields\":{\"duration\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"role\":{\"type\":\"enum\",\"values\":[\"professor\",\"postdoc\",\"phd\",\"grad\",\"undergrad\",\"unknown\",\"other\"]}},\"type\":\"object\"},\"maxItems\":12,\"minItems\":0,\"type\":\"array\"},\"slot\":{\"max\":6,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":8,\"minItems\":0,\"type\":\"array\"}},\"states\":{\"empty\":\"空议题或无有效发言段时仅保留窗背景。\",\"missing\":\"可选字段按组件默认行为处理，必填字段缺失为无效输入。\",\"null\":\"拒绝未声明可空的字段。\",\"zero\":\"零件发言时长对应零高；第 0 槽位位于锚点。\"}},\"fields\":{\"barWidth\":{\"meaning\":\"全部议题柱的共用显示宽度。\",\"unit\":\"SVG 坐标单位\"},\"durationUnit\":{\"meaning\":\"一个归一化时长单位换成的段高。\",\"unit\":\"SVG 单位／比例\"},\"panel\":{\"meaning\":\"已知原图子面板标识。\",\"unit\":\"元数据\",\"visual\":false},\"pitch\":{\"meaning\":\"相邻槽位的绘图间距。\",\"unit\":\"SVG 坐标单位\"},\"topics\":{\"meaning\":\"按先后位置排列的议题及每个议题的有序发言段。\",\"unit\":\"显示槽位、时长代理与角色\"}}}"
+}

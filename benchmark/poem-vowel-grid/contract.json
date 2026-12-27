@@ -1,0 +1,101 @@
+{
+ "design": "poem-vowel-grid",
+ "propsType": "{ record: { \"current\": { \"frontness\": 0 | 1 | 2; \"height\": 0 | 1 | 2; \"rounded\": false | true } | null; \"previous\": { \"frontness\": 0 | 1 | 2; \"height\": 0 | 1 | 2; \"rounded\": false | true } | null }; context: {  }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "current": {
+    "frontness": 0,
+    "height": 0,
+    "rounded": true
+   },
+   "previous": null
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "每个元音使用可识别的三行三列类标和圆唇状态。",
+  "fields": {
+   "record": {
+    "fields": {
+     "current": {
+      "fields": {
+       "frontness": {
+        "type": "enum",
+        "values": [
+         0,
+         1,
+         2
+        ]
+       },
+       "height": {
+        "type": "enum",
+        "values": [
+         0,
+         1,
+         2
+        ]
+       },
+       "rounded": {
+        "type": "enum",
+        "values": [
+         false,
+         true
+        ]
+       }
+      },
+      "nullable": true,
+      "type": "object"
+     },
+     "previous": {
+      "fields": {
+       "frontness": {
+        "type": "enum",
+        "values": [
+         0,
+         1,
+         2
+        ]
+       },
+       "height": {
+        "type": "enum",
+        "values": [
+         0,
+         1,
+         2
+        ]
+       },
+       "rounded": {
+        "type": "enum",
+        "values": [
+         false,
+         true
+        ]
+       }
+      },
+      "nullable": true,
+      "type": "object"
+     }
+    },
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "states": {
+   "empty": "两项均未知时仅保留空格。",
+   "missing": "两项状态需要给出。",
+   "null": "没有此前元音或部位不明可显式 null。",
+   "zero": "零是有效的行列类别。"
+  }
+ },
+ "fields": {
+  "record": {
+   "meaning": "相邻元音的舌位前后、高低及圆唇标签。",
+   "unit": "有序类别"
+  }
+ },
+ "encoding": "绘制一个元音及其前一元音的发音位置。record.current 和 record.previous 均可为 null，否则各有 frontness、height、rounded。frontness=0/1/2 从左向右表示前/央/后；height=0/1/2 从上向下表示闭/中/开。rounded=true 画橙色圆，false 画紫色方块。当前圆和方分别用 #f1592a 和 #754d9c，前一元音分别用 #f7941d 和 #b19ac6。其余格画 #d1d2d4 灰圆。九格等距，白底且不标数值，格中心约为 x=23/67/112、y=24/68/112，定稿尺寸 137×140，标记半径或方块半边长约 17。同一格两项重合时显示当前项。某项为 null 时不添加其标记，两项都空则显示九个灰圆。\n适用范围。原刊 Figure 2(b/d) 的单个元音舌位图。原文第 5 页给出行列、圆唇形状和颜色映射，图注给出前后时序。图 2(b) 可恢复左上格闭前圆唇、无前态。图 2(d) 可恢复闭前圆唇到闭后圆唇。确切 Unicode 音标及背景诗词未知。同槽当前优先和空记录是组件扩展规则。"
+}

@@ -1,0 +1,22 @@
+{
+ "design": "eye-flower",
+ "options": {},
+ "example": {
+  "confidence": [
+   0.2784,
+   0.102,
+   0.2405,
+   0.0602,
+   0.0,
+   0.0,
+   0.0,
+   0.0649,
+   0.2517
+  ],
+  "threshold": 0.02,
+  "rotation": 0.074,
+  "innerMode": "clipped"
+ },
+ "encoding": "以分类花瓣和注视缩略图重建一次注视的可视化外观。\n置信度乘外瓣到缩略图边缘的距离得到内瓣终点，各槽等角间隔；低于可见阈值的内瓣隐藏。\n仅当值大于等于阈值时绘制该瓣。\n统一旋转瓣形，等角槽顺序保持。\n两种形态共享同一径向界限；截短保留外瓣轮廓对应截面。\n留有固定灰色外瓣，原图的缩略图在中心裁成圆并覆盖瓣根。使用项目内冻结的参考缩略图作为离线夹具。 评测视口完整容纳任意合法旋转的外瓣及其描边。\n适用范围。限图 1(B) 的九槽显示代理与冻结注视缩略图。图 7 确认类别、内瓣随强度增长和下阈值隐去。未知真实模型概率与阈值，不将独立输入解释为归一联合概率。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。注视缩略图为不随输入变化的图层，原始图像仅在参考侧可用。提交侧按公开示例的中心图案用本地 SVG 图元近似并裁入圆内，不外链或嵌入位图。保持各瓣对数据的独立响应。设计常量（按原设计坐标，名称仅为标注，不增加输入字段）{\"center\":[110,110.166],\"radius\":106.109,\"thumbnailRadius\":52.1,\"colors\":[\"#fb8072\",\"#b4d770\",\"#773f11\",\"#efc9db\",\"#8ab6af\",\"#aea4c9\",\"#9ea2b6\",\"#9bbacf\",\"#ffffb3\"],\"backdrop\":\"#cccccc\",\"outline\":\"#aaaaaa\"}。公开示例的 viewBox 为 0 0 220 225。有按数据扩界规定时按该规定调整。",
+ "input": "{ \"confidence\": Array<number>; \"threshold\": number; \"rotation\": number; \"innerMode\"?: \"scaled\" | \"clipped\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: EyeFlowerData，固定原文中心注视缩略图和九类色板\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"按九个固定色槽提供相互独立的 [0,1] 显示强度，不作为真实分类概率使用。\",\"fields\":{\"confidence\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":9,\"minItems\":9,\"type\":\"array\"},\"innerMode\":{\"optional\":true,\"type\":\"enum\",\"values\":[\"scaled\",\"clipped\"]},\"rotation\":{\"max\":360,\"min\":-360,\"type\":\"number\"},\"threshold\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"任务采用恰好九类的数组。\",\"missing\":\"形态省略用 scaled；其余输入显式提供。\",\"null\":\"本绘制器要求已给出的归一置信度，原刊未知概率用来源限定表达。\",\"zero\":\"阈值正时零置信瓣不显示；阈值设零则按组件的等于阈值规则。\"}},\"fields\":{\"confidence\":{\"meaning\":\"固定九槽的独立内瓣显示强度。它是视觉代理，不是分类器的联合概率分布。\",\"unit\":\"无量纲归一比例\"},\"innerMode\":{\"meaning\":\"内瓣生成形态，整体缩放或外瓣上截短\",\"unit\":\"类别\"},\"rotation\":{\"meaning\":\"对应固定类别色槽的整体起始角\",\"unit\":\"度\"},\"threshold\":{\"meaning\":\"内瓣的最小可见置信度\",\"unit\":\"无量纲归一比例\"}}}"
+}

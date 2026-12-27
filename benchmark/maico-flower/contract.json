@@ -1,0 +1,16 @@
+{
+ "design": "maico-flower",
+ "options": {},
+ "example": {
+  "lengths": [
+   4.5,
+   6.25,
+   13.25,
+   7.0
+  ],
+  "model": "green",
+  "background": "#fffdf5"
+ },
+ "encoding": "用四瓣长度、花瓣色与底色显示一条生成音乐样本的指标、模型组和温度提示。\n固定四个花瓣方向，按对应长度缩放每瓣双边贝塞尔轮廓。\n选择九色表中对应花瓣填色，四瓣同色。\n用归一化之后保留的观测底色填满视框。\n四瓣共享原点，按上、右、下、左固定方位，使用统一曲线控制点。中心灰点固定。展示窗里的图例、绿色高亮和样本布局不进入 glyph。 当前任务仅覆盖图 11 的节奏复杂度设计。原图使用上、右、下、左瓣表达音符数、节奏变化、非静音比例和非拍点音符数。公开输入采用完整原框中已有的长度测量与显示色代理，原音符、归一化尺度及确切温度未知。图 5(c) 属另一种指标组合，图 3 的工作流花瓣语义未判定。\n补充绘制规范。model 仅索引花瓣填色，背景色单独处理。 固定标定 {\"rgb\":{\"orange\":[242,142,44],\"purple\":[175,122,161],\"blue\":[78,121,167],\"red\":[225,87,89],\"pink\":[255,157,167],\"teal\":[118,183,178],\"green\":[89,161,79],\"brown\":[156,117,95],\"yellow\":[237,201,73]}}\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。底色是响应输入的视觉编码。按上述规则绘制该层数据矩形并更新其填色，不能作为固定画布省略。正方形视框边长 max(34,2.1×最大瓣长)，原点居中。朝下瓣长 L，从原点到 (0,L) 用三次贝塞尔，控制点为 L×(−.42,.49) 和 L×(−.44,.99)，反向按纵轴镜像闭合。各瓣依次旋转 180°、−90°、0°、90°。最后画半径 1.75 的 #808080 中心圆。orange、purple、blue、red、pink、teal、green、brown、yellow 顺序色为 #f28e2c #af7aa1 #4e79a7 #e15759 #ff9da7 #76b7b2 #59a14f #9c755f #edc949。",
+ "input": "{ \"lengths\": Array<number>; \"model\": \"orange\" | \"purple\" | \"blue\" | \"red\" | \"pink\" | \"teal\" | \"green\" | \"brown\" | \"yellow\"; \"background\": \"#fffaf2\" | \"#ffede8\" | \"#eaeaf4\" | \"#fffdf5\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { lengths: number[]; model: \"orange\" | \"purple\" | \"blue\" | \"red\" | \"pink\" | \"teal\" | \"green\" | \"brown\" | \"yellow\"; background: \"#fffaf2\" | \"#ffede8\" | \"#eaeaf4\" | \"#fffdf5\" }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"lengths 恰好 4 个非负显示长度，测试域为 [0,22]。保留模型类别与背景色输入的分立性；色值只是温度的显示代理。\",\"fields\":{\"background\":{\"type\":\"enum\",\"values\":[\"#fffaf2\",\"#ffede8\",\"#eaeaf4\",\"#fffdf5\"]},\"lengths\":{\"items\":{\"max\":22,\"min\":0,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"model\":{\"type\":\"enum\",\"values\":[\"orange\",\"purple\",\"blue\",\"red\",\"pink\",\"teal\",\"green\",\"brown\",\"yellow\"]}},\"states\":{\"empty\":\"拒绝\",\"missing\":\"拒绝\",\"null\":\"拒绝\",\"zero\":\"瓣长 0 时对应路径退化，该方向没有可见花瓣。\"}},\"fields\":{\"background\":{\"meaning\":\"Figure 11 温度相关的原窗底色代理\",\"unit\":\"RGB 色值\"},\"lengths\":{\"meaning\":\"上、右、下、左瓣。Figure 11 对应音符数、节奏变化次数、非静音比例、非拍点音符数\",\"unit\":\"显示长度\"},\"model\":{\"meaning\":\"生成模型组的可见色别名\",\"unit\":\"类别\"}}}"
+}

@@ -1,0 +1,197 @@
+{
+ "design": "splat-deformation",
+ "propsType": "{ record: { \"gradient\": [[number, number, number], [number, number, number], [number, number, number]]; \"tangentBasis\": [[1, 0, 0], [0, 1, 0]] }; context: { stage: \"reference\" | \"advected\" | \"tangential\" }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "gradient": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "tangentBasis": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "context": {
+   "stage": "reference"
+  }
+ },
+ "domain": {
+  "constraints": "三乘三有限梯度及固定笛卡尔切面。参考状态突出原形，不要求梯度改变参考样式，梯度效应在形变阶段查验。",
+  "fields": {
+   "record": {
+    "fields": {
+     "gradient": {
+      "items": [
+       {
+        "items": [
+         {
+          "max": 1.8,
+          "min": -1.8,
+          "type": "number"
+         },
+         {
+          "max": 1.8,
+          "min": -1.8,
+          "type": "number"
+         },
+         {
+          "max": 1.8,
+          "min": -1.8,
+          "type": "number"
+         }
+        ],
+        "type": "tuple"
+       },
+       {
+        "items": [
+         {
+          "max": 1.8,
+          "min": -1.8,
+          "type": "number"
+         },
+         {
+          "max": 1.8,
+          "min": -1.8,
+          "type": "number"
+         },
+         {
+          "max": 1.8,
+          "min": -1.8,
+          "type": "number"
+         }
+        ],
+        "type": "tuple"
+       },
+       {
+        "items": [
+         {
+          "max": 1.8,
+          "min": -1.8,
+          "type": "number"
+         },
+         {
+          "max": 1.8,
+          "min": -1.8,
+          "type": "number"
+         },
+         {
+          "max": 1.8,
+          "min": -1.8,
+          "type": "number"
+         }
+        ],
+        "type": "tuple"
+       }
+      ],
+      "type": "tuple"
+     },
+     "tangentBasis": {
+      "items": [
+       {
+        "items": [
+         {
+          "type": "enum",
+          "values": [
+           1
+          ]
+         },
+         {
+          "type": "enum",
+          "values": [
+           0
+          ]
+         },
+         {
+          "type": "enum",
+          "values": [
+           0
+          ]
+         }
+        ],
+        "type": "tuple"
+       },
+       {
+        "items": [
+         {
+          "type": "enum",
+          "values": [
+           0
+          ]
+         },
+         {
+          "type": "enum",
+          "values": [
+           1
+          ]
+         },
+         {
+          "type": "enum",
+          "values": [
+           0
+          ]
+         }
+        ],
+        "type": "tuple"
+       }
+      ],
+      "type": "tuple"
+     }
+    },
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {
+     "stage": {
+      "type": "enum",
+      "values": [
+       "reference",
+       "advected",
+       "tangential"
+      ]
+     }
+    }
+   }
+  },
+  "states": {
+   "empty": "空矩阵拒绝。",
+   "missing": "必须提供完整梯度及两条切面基。",
+   "null": "未知梯度没有推定形态。",
+   "zero": "零梯度给零延伸。"
+  }
+ },
+ "fields": {
+  "record": {
+   "meaning": "调用者的三维形变梯度与当前示例切面正交基。",
+   "unit": "无量纲局部梯度"
+  },
+  "context.stage": {
+   "meaning": "未形变、随流变形、切面形变三种展示状态。",
+   "unit": "类别"
+  }
+ },
+ "encoding": "同一个各向同性体元在参考、平流后及切向投影三个阶段的张量示意。以球或椭球截面表达长度变化和主轴。\n初始展示参考截面，变形步骤使用输入梯度构造 Cauchy–Green 并显示对应切面。\n用 FᵀF 计算形变二次型，再投影到切面基并作谱分解，以特征向量和特征值平方根得到椭圆轴。\n使用库存编辑示例的相机、显示比例和作用面。原图采样球属于独立渲染分支。 评测中切向平面边缘超出常规视口时，仅扩充居中视口。同一相机与每单位像素比例继续用于科学几何。\n原刊图 4(b) 的未形变球及其主轴属于本体。标题与左下 XYZ 方向图属于上下文。初始形状独立于梯度，取世界 XYZ 三个单位向量。平流态显示 F 对单位球的变换，将 C=FᵀF 的三个单位特征向量乘 F，得到世界空间半轴。切面阶段以 XY 正交基 B 计算 Bᵀ Fᵀ F B，按特征向量及特征值平方根求二维半轴，再乘 B 回世界空间。用偏航 28°、俯仰 −20°、滚转 −13° 的正交投影与纵轴翻转，比例 31 px 每单位。二维半轴向量 wᵢ 投影后将 Σwᵢwᵢᵀ 的特征值平方根作为椭圆半径，主特征向量定倾角。白底，椭圆填色 #ffdc40，描边 #a8801b 宽 1.05；只剩一条有效半轴时改用同色线段，全零时画半径 2.5 的点。各投影半轴从中心的相对负端到正端画 #9e7309 宽 1；长度超过 8 px 的半轴在正端 53% 位标 λ₁、λ₂ 或 λ₃。切向态灰色底面 #c4c4c4，四顶点为屏幕中心加 (±B₁投影±B₂投影)×(1.35×主半径/31)。正方形边长取 140、向上取整(3.1×主半径+26)、向上取整(2×灰面最大偏移+8) 三者最大，图元居中。图中精确 F 未发表，公开例是球形参照，隐藏例为可计算合成输入。"
+}

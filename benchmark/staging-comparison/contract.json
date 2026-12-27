@@ -1,0 +1,20 @@
+{
+ "design": "staging-comparison",
+ "options": {},
+ "example": {
+  "sectors": [
+   {
+    "state": "M0",
+    "clinical": 1.0,
+    "estimated": 0.871
+   },
+   {
+    "state": "M1",
+    "clinical": 0.0,
+    "estimated": 0.129
+   }
+  ]
+ },
+ "encoding": "等角扇区对照两个肿瘤分期模型计算条件下的节点状态。\n每状态等角分配半圆，蓝色用 clinical×R、黄色用 estimated×R。黄在同扇蓝之上。独立调节各条件的径向值。\n图 6(b) 的双色分支，裁框 363×369，R=175.5529，按 12 点方向顺时针布扇。蓝半透明中心盘表示临床设置的观察条件。总览黑色一致图见同设计的其他已映射实例。 仅渲染图 6(b) 双色低一致模式。原刊另有高一致黑色分支及可调阈值。\n适用范围。图 6(b) 的 M0/M1 蓝黄对照。蓝为已知临床分期条件下的运行；黄色为根据观察计算分期的运行。保留低于高一致阈值的双色分支。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。设计常量（按原设计坐标，名称仅为标注，不增加输入字段）{\"center\":[179.8,182.2221],\"radius\":175.5529}。公开示例的 viewBox 为 0 0 363 369。有按数据扩界规定时按该规定调整。",
+ "input": "{ \"sectors\": [{ \"state\": \"M0\"; \"clinical\": number; \"estimated\": number }, { \"state\": \"M1\"; \"clinical\": number; \"estimated\": number }] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { sectors: [{state:\"M0\"; clinical:number; estimated:number}, {state:\"M1\"; clinical:number; estimated:number}] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"M0 与 M1 的两个结果各自归一。保持图 6(b) 的显著分歧有色分支，M0 临床条件概率在 0.98–1，推断概率在 0–0.875。\",\"fields\":{\"sectors\":{\"items\":[{\"fields\":{\"clinical\":{\"max\":1,\"min\":0.98,\"type\":\"number\"},\"estimated\":{\"max\":0.875,\"min\":0,\"type\":\"number\"},\"state\":{\"type\":\"enum\",\"values\":[\"M0\"]}},\"type\":\"object\"},{\"fields\":{\"clinical\":{\"max\":0.02,\"min\":0,\"type\":\"number\"},\"estimated\":{\"max\":1,\"min\":0.125,\"type\":\"number\"},\"state\":{\"type\":\"enum\",\"values\":[\"M1\"]}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"referenceGuard\":\"staging-comparison\",\"states\":{\"empty\":\"空分布没有模型含义。\",\"missing\":\"每槽的两个值都必需。\",\"null\":\"未测概率不能归零。\",\"zero\":\"单状态概率零让相应有色扇消失。\"}},\"fields\":{\"sectors\":{\"meaning\":\"两个转移状态的两组分布。clinical 是临床记录条件模型，estimated 是估计条件模型。\",\"unit\":\"0–1 概率\"}}}"
+}

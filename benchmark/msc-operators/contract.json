@@ -1,0 +1,201 @@
+{
+ "design": "msc-operators",
+ "propsType": "{ record: { \"id\": \"categories-demo\"; \"rows\": Array<{ \"id\": \"a\" | \"b\" | \"c\" | \"d\" | \"e\"; \"key\": \"A\" | \"B\" | \"C\" | \"D\" | null }> }; context: { operator: { \"kind\": \"input\" } | { \"kind\": \"repeat\"; \"step\": [number, number] } | { \"kind\": \"divide\"; \"orientation\": \"length\"; \"gapRatio\": number } | { \"kind\": \"densify\"; \"orientation\": \"length\" }; parameters: { \"missing\": \"exclude\" | \"separate\" } }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "id": "categories-demo",
+   "rows": [
+    {
+     "id": "b",
+     "key": "B"
+    },
+    {
+     "id": "e",
+     "key": null
+    },
+    {
+     "id": "a",
+     "key": "D"
+    }
+   ]
+  },
+  "context": {
+   "operator": {
+    "kind": "input"
+   },
+   "parameters": {
+    "missing": "exclude"
+   }
+  }
+ },
+ "domain": {
+  "constraints": "ID 唯一。repeat 需要非零 step；divide 需要 length 和 gapRatio；densify 只提供 length；input 无额外参数。",
+  "fields": {
+   "record": {
+    "fields": {
+     "id": {
+      "type": "enum",
+      "values": [
+       "categories-demo"
+      ]
+     },
+     "rows": {
+      "items": {
+       "fields": {
+        "id": {
+         "type": "enum",
+         "values": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+         ]
+        },
+        "key": {
+         "type": "enum",
+         "values": [
+          "A",
+          "B",
+          "C",
+          "D",
+          null
+         ]
+        }
+       },
+       "type": "object"
+      },
+      "maxItems": 5,
+      "minItems": 0,
+      "sampleWithoutReplacement": true,
+      "type": "array",
+      "uniqueBy": [
+       "id"
+      ]
+     }
+    },
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {
+     "operator": {
+      "type": "union",
+      "variants": [
+       {
+        "fields": {
+         "kind": {
+          "type": "enum",
+          "values": [
+           "input"
+          ]
+         }
+        },
+        "type": "object"
+       },
+       {
+        "fields": {
+         "kind": {
+          "type": "enum",
+          "values": [
+           "repeat"
+          ]
+         },
+         "step": {
+          "items": [
+           {
+            "max": 35,
+            "min": 4,
+            "type": "number"
+           },
+           {
+            "max": 10,
+            "min": -10,
+            "type": "number"
+           }
+          ],
+          "type": "tuple"
+         }
+        },
+        "type": "object"
+       },
+       {
+        "fields": {
+         "gapRatio": {
+          "max": 0.6,
+          "min": 0,
+          "type": "number"
+         },
+         "kind": {
+          "type": "enum",
+          "values": [
+           "divide"
+          ]
+         },
+         "orientation": {
+          "type": "enum",
+          "values": [
+           "length"
+          ]
+         }
+        },
+        "type": "object"
+       },
+       {
+        "fields": {
+         "kind": {
+          "type": "enum",
+          "values": [
+           "densify"
+          ]
+         },
+         "orientation": {
+          "type": "enum",
+          "values": [
+           "length"
+          ]
+         }
+        },
+        "type": "object"
+       }
+      ]
+     },
+     "parameters": {
+      "fields": {
+       "missing": {
+        "type": "enum",
+        "values": [
+         "exclude",
+         "separate"
+        ]
+       }
+      },
+      "type": "object"
+     }
+    }
+   }
+  },
+  "states": {
+   "empty": "空数据行代表无类别可绑定。",
+   "missing": "对各算子提供专有参数，记录与策略必填。",
+   "null": "类别键可为 null，依选定策略处理。",
+   "zero": "零间隔允许相邻子段连续。"
+  }
+ },
+ "fields": {
+  "context.operator": {
+   "meaning": "线段支持的算子及其作用参数。",
+   "unit": "类别、布局位移与比例"
+  },
+  "context.parameters": {
+   "meaning": "未知类别是否单独作为一个类别。",
+   "unit": "类别"
+  },
+  "record": {
+   "meaning": "具有独立 ID 和类别键的数据行。",
+   "unit": "有序记录及类别"
+  }
+ },
+ "encoding": "用数据类别控制线段的重复、分割和顶点增密。\n相同类别只计一次；重复为每类生成独立份数，分割为每类分配一段，增密保留轮廓并调整顶点。\nrepeat 使用位移，divide 按线长分段并保留指定间隔，densify 按线长增密，input 保留原始线段。\nexclude 跳过未知，separate 将所有未知归为一个可绘制的类别。\n共享同一个线段构造，不使用原刊校准坐标补画新输入。画框为已知线段布局保留余量。\n256×256 是显示窗口。根 SVG 用下述设计坐标的 viewBox，xMidYMid meet 等比居中，只缩放一次，留白透明。起始 viewBox 为 0 0 230 150，若笔画或端点超出则向相应方向扩大至完整包围。基准线从 (10.461894,23.267597) 到 (75.812161,136.397554)，线宽 2.427516，实心顶点半径 2.708954，均用 #4472c4。按 context.parameters.missing 处理后以不同类别数 n 作图。n=0 时所有算子均不画。算子取自 context.operator。\ninput 画一条基准线，repeat 画 n 条，依次平移 i×step（i 从 0 开始）。divide 将基准线参数化为 [0,1]，令 g=gapRatio，第 i 段范围为 [i/(n−g),(i+1−g)/(n−g)]。上述三种均在每条线段两端画顶点。densify 保留整条基准线，只在 i/(n−1) 的 n 个位置画顶点，n=1 时只在中点画一个。"
+}

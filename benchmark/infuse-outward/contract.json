@@ -1,0 +1,99 @@
+{
+ "design": "infuse-outward",
+ "options": {
+  "frame": [
+   159,
+   161
+  ],
+  "center": [
+   80.70098876953125,
+   81.24420166015625
+  ],
+  "radius": 74.1986083984375,
+  "startAngle": -180,
+  "rayFraction": 1,
+  "outlineWidth": 1.8521270751896708,
+  "spokeWidth": 1.9580457618510536,
+  "featureOpacity": 0.2980000078678131,
+  "barColor": "#000000",
+  "outlineColor": "#000000",
+  "matrixOrigin": [
+   3,
+   3
+  ],
+  "cell": [
+   20,
+   20
+  ],
+  "gridTone": 0.3686274509803922,
+  "matrixContrast": 0.7434753176983776,
+  "gridWidth": 1
+ },
+ "example": {
+  "models": [
+   {
+    "name": "Information Gain",
+    "folds": [
+     0.4072136,
+     0.4226713,
+     0.546419,
+     0.4845592,
+     0.438141,
+     0.3299027,
+     0.505157,
+     null,
+     0.5567228,
+     0.4587599
+    ]
+   },
+   {
+    "name": "Fisher Score",
+    "folds": [
+     0.8247569,
+     0.8453835,
+     0.8814473,
+     0.8092976,
+     0.7938256,
+     0.8505573,
+     0.8608341,
+     0.7422855,
+     0.8299089,
+     0.8556855
+    ]
+   },
+   {
+    "name": "Relative Risk",
+    "folds": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "name": "Odds Ratio",
+    "folds": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  ],
+  "featureColor": "#6a3d9a"
+ },
+ "encoding": "比较同一特征在四种筛选算法与每算法十个交叉验证折上的相对重要性，使用自圆心向外的扇形条长。\n强度 v 的扇形从圆心延伸到 R×v。 算法和折顺序确定各自槽位。\n四算法十折共占据 40 个固定等分槽，每槽 9°，沿顺时针按数组次序绘制。\n同一特征以固定不透明度约 .298 填充圆形底盘。\n源版式为 159 × 161、名义半径约 74.2。圆盘及边线固定，黑色填充显示折的条或扇形。\n固定算法顺序，固定原刊 −180° 起点；评测保留所见槽位和完整边缘。该契约将上游名次排序和入选阈值作为已知输入，不从图上编造原始特征值。",
+ "input": "{ \"models\": [{ \"name\": \"Information Gain\"; \"folds\": Array<number | null> }, { \"name\": \"Fisher Score\"; \"folds\": Array<number | null> }, { \"name\": \"Relative Risk\"; \"folds\": Array<number | null> }, { \"name\": \"Odds Ratio\"; \"folds\": Array<number | null> }]; \"featureColor\": \"#6a3d9a\" | \"#298c70\" | \"#e31a1c\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { models: Array<{ name: string; folds: (number | null)[] }>, featureColor: string }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"固定算法及十折顺序。数值为 0.01–1 的显示强度，null 为未排名。原刊对同一特征的整数名次与最大名次未知。此处从 PDF 可见跨度或亮度估计相对强度。\",\"fields\":{\"featureColor\":{\"type\":\"enum\",\"values\":[\"#6a3d9a\",\"#298c70\",\"#e31a1c\"]},\"models\":{\"items\":[{\"fields\":{\"folds\":{\"items\":{\"max\":1,\"min\":0.01,\"nullable\":true,\"type\":\"number\"},\"maxItems\":10,\"minItems\":10,\"type\":\"array\"},\"name\":{\"type\":\"enum\",\"values\":[\"Information Gain\"]}},\"type\":\"object\"},{\"fields\":{\"folds\":{\"items\":{\"max\":1,\"min\":0.01,\"nullable\":true,\"type\":\"number\"},\"maxItems\":10,\"minItems\":10,\"type\":\"array\"},\"name\":{\"type\":\"enum\",\"values\":[\"Fisher Score\"]}},\"type\":\"object\"},{\"fields\":{\"folds\":{\"items\":{\"max\":1,\"min\":0.01,\"nullable\":true,\"type\":\"number\"},\"maxItems\":10,\"minItems\":10,\"type\":\"array\"},\"name\":{\"type\":\"enum\",\"values\":[\"Relative Risk\"]}},\"type\":\"object\"},{\"fields\":{\"folds\":{\"items\":{\"max\":1,\"min\":0.01,\"nullable\":true,\"type\":\"number\"},\"maxItems\":10,\"minItems\":10,\"type\":\"array\"},\"name\":{\"type\":\"enum\",\"values\":[\"Odds Ratio\"]}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"拒绝空记录和缺少固定槽位的数组。\",\"missing\":\"拒绝省略必要显示输入。\",\"null\":\"在径向图不画对应折标记；矩阵保留白格及网格。\",\"zero\":\"已排名强度不能为 0；未入选用 null。\"}},\"fields\":{\"featureColor\":{\"meaning\":\"被比较特征的类别底色。\",\"unit\":\"sRGB\"},\"models\":{\"meaning\":\"四模型固定顺序：Information Gain、Fisher Score、Relative Risk、Odds Ratio。每项以下标对应一个交叉验证折。\",\"unit\":\"0–1 无量纲显示量\"}}}"
+}

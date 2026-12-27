@@ -1,0 +1,38 @@
+{
+ "design": "qvis-flower",
+ "options": {
+  "colors": [
+   "#9467bd",
+   "#bcbd22",
+   "#2ca02c",
+   "#d62728",
+   "#17becf",
+   "#8c564b",
+   "#1f77b4"
+  ]
+ },
+ "example": {
+  "matches": [
+   [
+    0.0,
+    0.9711,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.8864,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "encoding": "对同图两个固定投影簇展示七个查询槽各自的匹配比例。\n每个槽独立画花瓣，长度为其簇导线半径 × 槽比例；花瓣曲线控制点按长度同比例缩放。角度为槽索引 × 360°／7，自向右方向顺时针递增，颜色按冻结查询色表取值。\n176 × 143 SVG 白底。两簇中心为 (55.75,63.19)、(147.93,86.07)，导线半径为 36、23。先画灰色等角导线，再画花瓣和固定半径的黑色中心点。中心在本测试中固定，原系统用 UMAP 决定位置。\n适用范围。限图 11(C1) 两个近邻投影簇的固定场景。每簇的七瓣独立编码查询匹配相对总集群大小；纸面真实匹配计数和外围等值线不进入本任务。",
+ "input": "{ \"matches\": Array<Array<number>> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { matches: [number[], number[]] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"两簇各用独立的七维比例，不要求行和为 1，因为同一样本可以命中多个查询。冻结版式指定中心、导线半径和每列颜色。\",\"fields\":{\"matches\":{\"items\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":7,\"minItems\":7,\"type\":\"array\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"}},\"states\":{\"empty\":\"契约拒绝空记录与空数组。\",\"missing\":\"契约拒绝，不继承冻结版式原来的记录值。\",\"null\":\"契约拒绝，不作为零或代入样例。\",\"zero\":\"0 只省略该槽花瓣，保留导线与中心点。\"}},\"fields\":{\"matches\":{\"meaning\":\"两行各对应一个 K-means 簇。一行七列按固定查询槽位排序，值为对应查询命中的簇样本占比。\",\"unit\":\"比例（0–1）\"}}}"
+}

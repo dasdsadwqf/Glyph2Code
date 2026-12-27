@@ -1,0 +1,178 @@
+{
+ "design": "hypnos",
+ "options": {
+  "data": {
+   "inputKind": "schema",
+   "level": "column",
+   "frame": [
+    666,
+    186
+   ],
+   "tables": [
+    {
+     "id": "t0",
+     "box": [
+      17,
+      21,
+      155,
+      141
+     ],
+     "columns": [
+      "c0",
+      "c1",
+      "c2"
+     ],
+     "rows": [
+      "r0",
+      "r1",
+      "r2"
+     ],
+     "cells": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ],
+     "columnState": [
+      "normal",
+      "deleted",
+      "normal"
+     ],
+     "empty": false,
+     "visible": true
+    },
+    {
+     "id": "t1",
+     "box": [
+      298,
+      21,
+      105,
+      141
+     ],
+     "columns": [
+      "c0",
+      "c1"
+     ],
+     "rows": [
+      "r0",
+      "r1",
+      "r2"
+     ],
+     "cells": [
+      [
+       "a",
+       "c"
+      ],
+      [
+       "a",
+       "c"
+      ],
+      [
+       "a",
+       "c"
+      ]
+     ],
+     "columnState": [
+      "normal",
+      "normal"
+     ],
+     "empty": false,
+     "visible": true
+    },
+    {
+     "id": "t2",
+     "box": [
+      541,
+      21,
+      104,
+      141
+     ],
+     "columns": [
+      "c0",
+      "c1"
+     ],
+     "rows": [
+      "r0",
+      "r1",
+      "r2"
+     ],
+     "cells": [
+      [
+       "a",
+       "c"
+      ],
+      [
+       "a",
+       "c"
+      ],
+      [
+       "a",
+       "c"
+      ]
+     ],
+     "columnState": [
+      "normal",
+      "normal"
+     ],
+     "empty": false,
+     "visible": true
+    }
+   ],
+   "palette": {
+    "a": "#55a6a9",
+    "b": "#e7776c",
+    "c": "#efaf58",
+    "d": "#cab2d6"
+   },
+   "style": {
+    "background": "#ffffff",
+    "gap": 3,
+    "emptyStroke": "#666666",
+    "emptyWidth": 3,
+    "shaft": 12,
+    "head": 35,
+    "headWidth": 38,
+    "rowShaft": 5,
+    "rowHead": 24,
+    "rowHeadWidth": 24,
+    "curveWidth": 4,
+    "curveHeight": 100,
+    "hatchStep": 13.35,
+    "outlineWidth": 0,
+    "arrowPadding": 0
+   },
+   "outline": null
+  },
+  "tableArrowX": [
+   182,
+   276
+  ],
+  "rowArrowAnchors": [
+   421,
+   481,
+   515
+  ]
+ },
+ "example": {
+  "removedColumn": 1,
+  "columnOrder": "abc",
+  "rowRetained": [
+   true,
+   true,
+   false
+  ]
+ },
+ "encoding": "在固定三个表框中展示先删除一列、再按行追踪的示意。上游每列各行用 columnOrder 给出的该列颜色填充，被删除的一列叠加 45° 白斜纹。第二和第三张表只保留其余两列，列序和颜色延续，保留示意的三行布局。首段用一条黑色粗箭头，下一段三条黑色细箭头各自从 x=421 起。保留行箭头结束于 x=515，删除行用短箭头结束于 x=481，不指向实际输出行。固定配色和表框见 data。斜纹用 13.35 像素节距，白条占 59%，沿 45° 旋转后再水平平移 −0.3 像素。白条在每纹理单元中间，覆盖整个图示删列。\n适用范围。HYPNOS 论文 PDF 第 6 页图 3(b)。原冻结示例位于图 3(a) 的旧版方法对照。本题以图 3(b) 的作者方法示例作图。列颜色表示列级血缘，保留列在下游沿用来源颜色，斜纹表示 1:0 删除列。图 2(b) 用等长贯通箭头表示 1:1，较短的第三箭头表示 1:0 删除。三张三行缩略表和先列操作、再行操作的版式固定。表格是原刊示意，业务数据与原始脚本未知。",
+ "input": "{ \"removedColumn\": 0 | 1 | 2; \"columnOrder\": \"abc\" | \"acb\" | \"bac\" | \"bca\" | \"cab\" | \"cba\"; \"rowRetained\": [false | true, false | true, false | true] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {removedColumn:0|1|2;columnOrder:\"abc\"|\"acb\"|\"bac\"|\"bca\"|\"cab\"|\"cba\";rowRetained:[boolean,boolean,boolean]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"三列的来源类别完整且各异。各行状态独立，固定三个箭头位置。\",\"fields\":{\"columnOrder\":{\"type\":\"enum\",\"values\":[\"abc\",\"acb\",\"bac\",\"bca\",\"cab\",\"cba\"]},\"removedColumn\":{\"type\":\"enum\",\"values\":[0,1,2]},\"rowRetained\":{\"items\":[{\"type\":\"enum\",\"values\":[false,true]},{\"type\":\"enum\",\"values\":[false,true]},{\"type\":\"enum\",\"values\":[false,true]}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"三条均为 false 时各画一条短箭头。三张表保持原示意布局。\",\"missing\":\"三项必填。\",\"null\":\"无缺失态。\",\"zero\":\"removedColumn=0 表示删除第一列。\"}},\"fields\":{\"columnOrder\":{\"meaning\":\"第一张表从左到右的三个柱来源类别。\"},\"removedColumn\":{\"meaning\":\"第一张表被删除的列索引，从左起 0。\"},\"rowRetained\":{\"meaning\":\"从上到下三个示意行是否保留，假表示该行在后一操作删除。\"}}}"
+}

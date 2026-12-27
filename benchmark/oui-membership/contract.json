@@ -1,0 +1,89 @@
+{
+ "design": "oui-membership",
+ "propsType": "{ record: { \"id\": \"demo\"; \"members\": Array<\"A\" | \"B\" | \"C\"> | null } | null; context: { algorithmIds: Array<\"A\" | \"B\" | \"C\"> }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "id": "demo",
+   "members": [
+    "A",
+    "B"
+   ]
+  },
+  "context": {
+   "algorithmIds": [
+    "B",
+    "C",
+    "A"
+   ]
+  }
+ },
+ "domain": {
+  "constraints": "算法域和实际集合均须无重复，后者是前者的子集。本验证范围为原刊 A、B、C 的包含模式。",
+  "fields": {
+   "record": {
+    "fields": {
+     "id": {
+      "type": "enum",
+      "values": [
+       "demo"
+      ]
+     },
+     "members": {
+      "items": {
+       "type": "enum",
+       "values": [
+        "A",
+        "B",
+        "C"
+       ]
+      },
+      "maxItems": 3,
+      "minItems": 0,
+      "nullable": true,
+      "type": "array",
+      "uniqueItems": true
+     }
+    },
+    "nullable": true,
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {
+     "algorithmIds": {
+      "items": {
+       "type": "enum",
+       "values": [
+        "A",
+        "B",
+        "C"
+       ]
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array",
+      "uniqueItems": true
+     }
+    }
+   }
+  },
+  "states": {
+   "empty": "空集合表示已知没有成员，算法域本身非空。",
+   "missing": "算法顺序与组合记录键都需要提供。",
+   "null": "记录或成员集为 null 时保留未知状态。",
+   "zero": "已知无成员以每列小点表示。"
+  }
+ },
+ "fields": {
+  "context.algorithmIds": {
+   "meaning": "当前参与比较的三个有序算法。",
+   "unit": "有序算法标签"
+  },
+  "record": {
+   "meaning": "组合记录及其算法成员。",
+   "unit": "成员集合"
+  }
+ },
+ "encoding": "用固定顺序的大圆和小点表示一个算法组合的成员资格。\n在固定步长下按输入次序映射到各列。\n成员绘制大实心圆，非成员绘制小点。成员未知时不推断各列身份。\n组件以相等间距排列三列。外部算法标签、排他模式的空心点和邻居属于场景或独立模式。\n补充绘制规范（同一设计的固定标定与分支，若与简述不一致，以此为准）。显示窗口 256×256，根 SVG 使用设计坐标，xMidYMid meet 等比居中。viewBox 为 −5.711792 −5.711792 31.984131 11.423584。按 context.algorithmIds 排列，圆心从 (0,0) 起向右每列相隔 10.280273。大圆半径 4.283447，小点半径 0.856689，填充和描边均为 #545454，边宽 0.856689。record 或 members 为 null 时保留空 SVG，不画点或问号。已知空数组画三枚小点。"
+}

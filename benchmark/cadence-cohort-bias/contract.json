@@ -1,0 +1,96 @@
+{
+ "design": "cadence-cohort-bias",
+ "propsType": "{ record: { \"id\": \"example-cohort-1\"; \"cohortSize\": number | null; \"distance\": { \"kind\": \"aggregate\"; \"value\": number } | { \"kind\": \"dimensions\"; \"values\": Array<number | null> } | null }; context: {  }; options: {} }",
+ "fixedOptions": {},
+ "example": {
+  "record": {
+   "id": "example-cohort-1",
+   "cohortSize": 341,
+   "distance": null
+  },
+  "context": {}
+ },
+ "domain": {
+  "constraints": "成员数不得超过参考人数 1000，Hellinger 距离从 0 到 1。聚合或逐维距离选一种。",
+  "fields": {
+   "record": {
+    "fields": {
+     "cohortSize": {
+      "max": 1000,
+      "min": 0,
+      "nullable": true,
+      "type": "integer"
+     },
+     "distance": {
+      "nullable": true,
+      "type": "union",
+      "variants": [
+       {
+        "fields": {
+         "kind": {
+          "type": "enum",
+          "values": [
+           "aggregate"
+          ]
+         },
+         "value": {
+          "max": 1,
+          "min": 0,
+          "type": "number"
+         }
+        },
+        "type": "object"
+       },
+       {
+        "fields": {
+         "kind": {
+          "type": "enum",
+          "values": [
+           "dimensions"
+          ]
+         },
+         "values": {
+          "items": {
+           "max": 1,
+           "min": 0,
+           "nullable": true,
+           "type": "number"
+          },
+          "maxItems": 16,
+          "minItems": 0,
+          "type": "array"
+         }
+        },
+        "type": "object"
+       }
+      ]
+     },
+     "id": {
+      "type": "enum",
+      "values": [
+       "example-cohort-1"
+      ]
+     }
+    },
+    "type": "object"
+   },
+   "context": {
+    "type": "object",
+    "fields": {}
+   }
+  },
+  "states": {
+   "empty": "逐维数组为空则聚合距离未知。",
+   "missing": "ID 可由调用端管理，参考任务固定一个 ID；数值字段声明为必需。",
+   "null": "成员数缺失用 null，距离缺失或任一维未知保持偏差未知。",
+   "zero": "0 个成员为零面积，0 距离在灰端。"
+  }
+ },
+ "fields": {
+  "record": {
+   "meaning": "队列记录 ID、成员数和聚合或逐维 Hellinger 距离",
+   "unit": "人数；距离无量纲"
+  }
+ },
+ "encoding": "以圆面积和灰红色表示队列大小与多维选择偏差。\n面积与成员数成正比；各维距离用八次幂均值聚合，灰至红的饱和程度按聚合距离增大；记录 ID 用来对应样本。\n灰色参考轮廓始终固定，内部数据圆位于其共同中心；示例画布与参考量程来自现有参考输入。\n补充绘制规范。距离0至1从 #999999 到 #95302f。相邻结点间逐通道线性插值，四舍五入到整数，超出范围取最近端点。未知距离使用 #c9c9c9，轮廓 #001200。 固定标定 {\"options\":{\"frame\":[100,100],\"center\":[50,50],\"outerRadius\":37,\"referenceCohortSize\":1000,\"distanceMax\":1,\"outlineWidth\":2}}"
+}

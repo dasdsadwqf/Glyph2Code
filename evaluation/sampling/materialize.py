@@ -3,8 +3,11 @@ import argparse
 from functools import partial
 import json
 from pathlib import Path
-from regenerate import WORKERS, ordered_map, records, protocol
-from protocol import ROOT, public_value
+if __package__:
+    from .regenerate import WORKERS, ordered_map, records, protocol
+else:
+    from regenerate import WORKERS, ordered_map, records, protocol
+ROOT, public_value = protocol.ROOT, protocol.public_value
 
 
 def materialize(name, *, dest, check):

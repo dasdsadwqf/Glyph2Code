@@ -22,3 +22,17 @@ python evaluation/sampling/materialize.py --check --workers 4
 ```
 
 The evaluator resolves a task through [dataset/index.json](../dataset/index.json). A design's domain determines legal values. The benchmark selects how to draw them. Published draws and programs are available from the [release](../README.md#reproduce-the-results). See the [reproduction protocol](../PROTOCOL.md) for details.
+
+## Use the sampler separately
+
+The [shared sampler](../evaluation/sampling/sampler.py) accepts a design dictionary and a policy. It does not read task lists or download data. The following example takes the first three records without writing any files. The public record and any additional excluded records are in the reference interface.
+
+```python
+from evaluation import protocol
+from evaluation.sampling.sampler import sample
+
+design = protocol.domain("C")
+draws = sample(design, protocol.sampling, indices=range(3))
+```
+
+For a new study use a separate policy, e.g. `dict(protocol.sampling, seed=42, samples=256)`. The published evaluator validates the original draw hashes and will reject a different sequence.

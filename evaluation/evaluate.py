@@ -3,8 +3,11 @@ from contextlib import contextmanager
 from concurrent.futures import ThreadPoolExecutor
 from collections.abc import Mapping
 from functools import lru_cache
-import protocol
-from protocol import contract, scoring, public_value
+if __package__:
+    from . import protocol
+else:
+    import protocol
+contract, scoring, public_value = protocol.contract, protocol.scoring, protocol.public_value
 from pathlib import Path
 import argparse, json, hashlib, math, re, subprocess, sys, tempfile
 import cv2
@@ -15,7 +18,10 @@ sys.path[:0]=[str(HERE/d) for d in ('rendering','scoring','sampling')]
 from assets import ROOT, resolve
 import policy as p
 import native
-from regenerate import draw, records as frozen_draws
+if __package__:
+    from .sampling.regenerate import draw, records as frozen_draws
+else:
+    from regenerate import draw, records as frozen_draws
 
 def load(name):
     return json.loads((ROOT/name).read_bytes())
@@ -137,8 +143,8 @@ def snap(tab):
     if raw is None or raw.shape[:2]!=(1024,1024):raise RuntimeError('Unexpected render dimensions')
     return cv2.cvtColor(raw,cv2.COLOR_BGRA2RGBA if raw.shape[-1]==4 else cv2.COLOR_BGR2RGBA)
 
-def ref_batch(driver,n,items,directory):
-    payload,code=reference(n,directory)
+def ref_batch(driver,n,items,directory,*,prepared=None):
+    payload,code=prepared if prepared is not None else reference(n,directory)
     if n=='tensor-base-plane':code=p.tensor_code(code)
     out=[]
     with page(driver,n,code,True) as tab:
@@ -212,7 +218,10 @@ def combine(n, count, chunks):
 
 
 def parallel_evaluate(channel,n,path,count,directory=None,piccl=False,workers=4):
-    return evaluate(None,n,path,count,directory,piccl,channel=channel,workers=workers)
+    result = evaluate(None,n,path,count,directory,piccl,channel=channel,workers=workers)
+    # Compilation can fail before a browser is launched.
+    result.setdefault('browser',None)
+    return result
 
 
 def evaluate(driver,n,path,count,directory=None,piccl=False,*,channel='msedge',workers=1):
@@ -228,11 +237,15 @@ def evaluate(driver,n,path,count,directory=None,piccl=False,*,channel='msedge',w
     except ValueError as exc:
         return failure(compile_error=str(exc))
 
+    # Resolve once on the caller. In particular, never pass PDF document handles
+    # to worker threads. The renderers only consume strings and JSON values.
+    prepared = reference(n,directory)
+
     def run(b, starts):
         parts = []
         for start in starts:
             batch=xs[start:start+GROUP]
-            ref=ref_batch(b,n,batch,directory)
+            ref=ref_batch(b,n,batch,directory,prepared=prepared)
             pred, errors=pred_batch(b,n,batch,src,js,piccl)
             failed=[i for i in range(len(batch)) if i in errors]
             losses=[FAILURE if i in errors else p.loss(target,pred[i])
@@ -241,32 +254,27 @@ def evaluate(driver,n,path,count,directory=None,piccl=False,*,channel='msedge',w
             del ref,pred
         return parts
 
-    versions = set()
     def isolated(starts):
         # A Playwright instance never crosses threads. Each original group still
         # gets fresh, separate contexts for reference, public and held-out input.
         with browser(channel) as b:
-            versions.add(b.version)
-            return run(b,starts)
+            return b.version, run(b,starts)
 
     starts = range(0,count,GROUP)
     workers = min(workers,len(starts))
     try:
-        if workers == 1:
-            chunks = run(driver,starts) if driver is not None else isolated(starts)
-        else:
-            groups = [starts[i::workers] for i in range(workers)]
-            with ThreadPoolExecutor(max_workers=workers) as pool:
-                chunks = [chunk for part in pool.map(isolated,groups) for chunk in part]
+        if workers == 1 and driver is not None:
+            return combine(n,count,run(driver,starts))
+        groups = [starts[i::workers] for i in range(workers)]
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            parts = list(pool.map(isolated,groups))
     except BrowserTimeout as exc:
         if not piccl or 'wait_for_function' not in str(exc):raise
         return failure(factory_error=str(exc)[:150])
-    result = combine(n,count,chunks)
-    if versions:
-        if len(versions) != 1:
-            raise RuntimeError("Browser versions changed during evaluation")
-        result["browser"] = versions.pop()
-    return result
+    if len({version for version,_ in parts}) != 1:
+        raise RuntimeError("Browser versions changed during evaluation")
+    chunks = [chunk for _,part in parts for chunk in part]
+    return dict(combine(n,count,chunks), browser=parts[0][0])
 
 
 def main():

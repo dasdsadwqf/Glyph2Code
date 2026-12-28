@@ -1,16 +1,22 @@
-# Glyph2Vue
+# Glyph2Code
 
 A benchmark for generating reusable glyph components. Given a drawing specification, a typed interface and one illustrated record, generate a program **once**. Keep that program fixed while changing its input. Compare each rendering with the executable reference for the same record.
 
-[中文说明](README.zh-CN.md) · [Task index](benchmark/tasks.json) · [Example specification](benchmark/C/contract.json) · [Results](results/numbers.json) · [Reproduction notes](PROTOCOL.md)
+[**Browse drawing code for all 571 tasks**](benchmark/README.md) · [中文说明](README.zh-CN.md) · [Results](results/numbers.json) · [Reproduction guide](PROTOCOL.md)
 
 <p>
-  <img src="benchmark/C/example.png" width="120" alt="SmartAdP C">
-  <img src="benchmark/agent-pie/example.png" width="120" alt="Agent states">
-  <img src="benchmark/tangram-duration/example.png" width="120" alt="Duration">
-  <img src="benchmark/ovis-sea-level-threshold/example.png" width="120" alt="Sea-level threshold">
-  <img src="benchmark/maico-flower/example.png" width="120" alt="Flower">
+  <a href="source/components/SmartAdpGlyph.vue"><img src="benchmark/C/example.png" width="120" alt="SmartAdP C source"></a>
+  <a href="source/components/AgentPieGlyph.vue"><img src="benchmark/agent-pie/example.png" width="120" alt="Agent states source"></a>
+  <a href="source/components/TangramGlyph.vue"><img src="benchmark/tangram-duration/example.png" width="120" alt="Duration source"></a>
+  <a href="source/components/OvisGlyph.vue"><img src="benchmark/ovis-sea-level-threshold/example.png" width="120" alt="Sea-level threshold source"></a>
+  <a href="source/components/FlowerGlyph.vue"><img src="benchmark/maico-flower/example.png" width="120" alt="Flower source"></a>
 </p>
+
+Click a glyph to open its drawing code. Each task selects one reference program and supplies its own settings. The same component can draw many instances and support several designs.
+
+**SmartAdP example.** [C](benchmark/C/example.png), [D](benchmark/D/example.png) and [E](benchmark/E/example.png) share [SmartAdpGlyph.vue](source/components/SmartAdpGlyph.vue). The design selects the layout. For C, [smartadp.ts](source/components/smartadp.ts) maps speed to pointer angle and relative cost to disk radius. Compare the [public input](benchmark/C/contract.json) with the [128 test inputs](heldout/C.json).
+
+The index links the **reference code** used for comparison. The 15,988 model submissions are represented by their scores and failure flags. Their full generated source is not included.
 
 ## What is included
 
@@ -19,7 +25,8 @@ A benchmark for generating reusable glyph components. Given a drawing specificat
 | [catalog](catalog) | 612 designs, 1,724 encoding entries and 14,826 linked instance annotations. Source locations are metadata. |
 | [benchmark](benchmark) | 571 tasks from 569 designs. Each task has a contract with drawing instructions and one public input. 568 example PNGs are bundled. Three can be reconstructed locally. |
 | [sampling](sampling) and [heldout](heldout) | Legal domains, deterministic generator and 73,088 ordered test inputs, 128 per task. |
-| [reference](reference) and [source](source) | Frozen executable reference bundles, host, task adapters, and the Vue and TypeScript source collection. |
+| [source](source) | Readable [components](source/components), [task variants](source/variants) and [adapters](source/adapters). See the [task-to-code index](benchmark/README.md). |
+| [reference](reference) | Frozen executable programs and rendering host used by the evaluator. |
 | [evaluator](evaluator) | Transparent rendering, foreground comparison and exponential aggregation. Supports Vue SFCs and PiCCL factories. |
 | [results](results) | Four models × seven strategies, 15,988 submissions, 2,046,464 scored positions including failures. NumPy archives and numerical checks. |
 

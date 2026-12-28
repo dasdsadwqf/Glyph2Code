@@ -1,8 +1,22 @@
-# Glyph2Vue 中文说明
+# Glyph2Code 中文说明
 
 给定绘制要求、组件接口和一条带参考图的公开记录，生成一份可复用的图形组件。评测时保持代码不变，让它和参考组件处理相同的 128 条新输入，逐条比较渲染结果。
 
-[英文主页](README.md) · [任务索引](benchmark/tasks.json) · [SmartAdP 示例](benchmark/C/contract.json) · [实验结果](results/numbers.json) · [复现细节](PROTOCOL.md)
+[**查找全部 571 项任务的绘图代码**](benchmark/README.md) · [英文主页](README.md) · [实验结果](results/numbers.json) · [复现细节](PROTOCOL.md)
+
+## 一张图对应一份代码吗？
+
+每项任务指定一个参考程序。同一组件可以绘制多个实例，也可以根据配置呈现不同的设计变体。点击下方任意一张图，都能打开它们共用的 Vue 组件。
+
+<p>
+  <a href="source/components/SmartAdpGlyph.vue"><img src="benchmark/C/example.png" width="120" alt="SmartAdP C 源码"></a>
+  <a href="source/components/SmartAdpGlyph.vue"><img src="benchmark/D/example.png" width="120" alt="SmartAdP D 源码"></a>
+  <a href="source/components/SmartAdpGlyph.vue"><img src="benchmark/E/example.png" width="120" alt="SmartAdP E 源码"></a>
+</p>
+
+以 SmartAdP 的 C、D、E 为例，[Vue 组件](source/components/SmartAdpGlyph.vue)根据 `design` 选择布局，[TypeScript 函数](source/components/smartadp.ts)把数据转换为图形参数。在 [C 的公开示例](benchmark/C/contract.json)中，车速决定指针角度，相对成本决定圆盘半径。换成 [128 条留出输入](heldout/C.json)后，仍由同一组件绘制。
+
+索引中的源码是用于对照的**参考实现**。`source/` 提供可读源码，`reference/` 保存评测实际使用的程序和运行环境。15,988 份模型提交公开了逐条评分和失败标志，未收录全部生成源码。
 
 ## 数据范围
 

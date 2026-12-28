@@ -1,0 +1,15 @@
+import BivariateGlyph from '../components/BivariateGlyph.vue'
+import HaviorThermoGlyph from '../components/HaviorThermoGlyph.vue'
+import HaviorTopicGlyph from '../components/HaviorTopicGlyph.vue'
+
+export function resolveChannel({ design, style, record }: {design: string; style: any; record: any}) {
+  if (design.startsWith('bivariate-')) {
+    return { component: BivariateGlyph, props: { variant: style.variant, ...record } }
+  }
+  if (design === 'havior-thermo') {
+    return { component: HaviorThermoGlyph, props: { data: { ...style, ...record } } }
+  }
+  if (design === 'havior-topic') {
+    return { component: HaviorTopicGlyph, props: { data: { ...style, ...record } } }
+  }
+}

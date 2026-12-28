@@ -1,7 +1,9 @@
 """Small regression tests for installed data and the public task-to-code index."""
 import hashlib
+import io
 import json
 import unittest
+from unittest.mock import patch
 import tempfile
 import zipfile
 from pathlib import Path
@@ -13,6 +15,23 @@ def read(path):
     return json.loads((ROOT / path).read_bytes())
 
 class ReleaseTests(unittest.TestCase):
+    def test_short_download(self):
+        class Response(io.BytesIO):
+            def __init__(self, body, start=0):
+                super().__init__(body)
+                self.status = 206 if start else 200
+                self.headers = {"Content-Length": str(8 - start)}
+                if start:
+                    self.headers["Content-Range"] = f"bytes {start}-7/8"
+
+        for second in (Response(b"efgh", 4), Response(b"abcdefgh")):
+            with tempfile.TemporaryDirectory() as d, patch.object(assets.time, "sleep"), \
+                    patch.object(assets.urllib.request, "urlopen", side_effect=[Response(b"abcd"), second]) as get:
+                target = Path(d) / "pack"
+                assets.fetch("https://example.org/pack", target)
+                self.assertEqual(target.read_bytes(), b"abcdefgh")
+                self.assertEqual(get.call_args.args[0].get_header("Range"), "bytes=4-")
+
     def test_catalog(self):
         designs = read("dataset/designs.json")
         tasks = read("benchmark/tasks.json")

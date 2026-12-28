@@ -1,8 +1,10 @@
 """Install pinned Glyph2Code data. Uses only the Python standard library."""
 import argparse
 import hashlib
+from http.client import HTTPException
 import json
 from pathlib import Path, PurePosixPath
+import re
 import shutil
 import subprocess
 import sys
@@ -37,13 +39,35 @@ def unpack(archive, dest, prefix):
             with z.open(info) as src, target.open("xb") as out:
                 shutil.copyfileobj(src, out)
 
-def fetch(url, target):
+def fetch(url, target, expected=None):
     for attempt in range(3):
+        offset = target.stat().st_size if target.exists() else 0
+        req = urllib.request.Request(url)
+        if offset:
+            req.add_header("Range", f"bytes={offset}-")
         try:
-            with urllib.request.urlopen(url, timeout=90) as src, target.open("wb") as out:
-                shutil.copyfileobj(src, out)
+            with urllib.request.urlopen(req, timeout=90) as src:
+                # A server may ignore Range and send the entire archive again.
+                if src.status == 206:
+                    span = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)", src.headers.get("Content-Range", ""))
+                    if not span or int(span[1]) != offset or int(span[2]) >= int(span[3]):
+                        raise OSError("Unexpected download range")
+                    total = int(span[3])
+                elif src.status == 200:
+                    offset = 0
+                    total = int(src.headers.get("Content-Length", 0))
+                else:
+                    raise OSError(f"Unexpected HTTP status {src.status}")
+                with target.open("ab" if offset else "wb") as out:
+                    shutil.copyfileobj(src, out)
+            if total and target.stat().st_size != total:
+                raise OSError("Incomplete download")
+            if expected and sha(target) != expected:
+                # This file belongs to the private temporary staging directory.
+                target.unlink()
+                raise OSError("Downloaded archive checksum mismatch")
             return
-        except OSError:
+        except (OSError, HTTPException):
             if attempt == 2:
                 raise
             time.sleep(2 ** attempt)
@@ -68,7 +92,7 @@ def install(name, spec, args):
             archive = (args.local or stage) / file
             if not args.local:
                 print(f"Downloading {file} ...", flush=True)
-                fetch(BASE + file, archive)
+                fetch(BASE + file, archive, spec["sha256"])
             if sha(archive) != spec["sha256"]:
                 raise SystemExit(f"Archive checksum mismatch for {file}")
             unpack(archive, stage, spec["path"])

@@ -2,7 +2,7 @@
 
 Generate a glyph component once, then test whether it preserves the specified visual encodings as its input changes. Each task pairs a public example with a drawing specification, a typed interface and an executable reference.
 
-[**Browse 571 tasks**](benchmark/) · [All 612 designs](dataset/) · [SmartAdP walkthrough](examples/smartadp/) · [中文说明](README.zh-CN.md) · [Download code and data](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip)
+[**Browse 571 tasks**](benchmark/) · [All 612 designs](dataset/) · [SmartAdP walkthrough](examples/smartadp/) · [中文说明](README.zh-CN.md) · [Archived v1.2.0 code and data](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip)
 
 <p>
   <a href="dataset/designs/C/"><img src="dataset/designs/C/example.png" width="113" alt="C"></a>
@@ -33,7 +33,7 @@ For example, [task C](benchmark/tasks.json) selects [design C](dataset/designs/C
 
 ## Reproduce the results
 
-Use Python 3.11 in a clean environment and run commands from the repository root. For a single download, unpack the [offline edition](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip) and skip the first command. It includes the repository and all three data packs. Python, Node, their dependencies and a browser are installed separately. No model calls, original articles or API keys are needed to recompute the archived results.
+Use Python 3.11 in a clean environment and run commands from the repository root. For the historical checkout, unpack the [v1.2.0 offline edition](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip) and skip the first command. It contains the previous PNG evaluator and all three data packs. For direct RGBA, use this checkout and the setup command below. Python, Node, their dependencies and a browser are installed separately. No model calls, original articles or API keys are needed to recompute the archived results.
 
 ```sh
 python scripts/setup.py
@@ -59,21 +59,24 @@ For the main table alone, install NumPy and run `python scripts/setup.py --only 
 
 ## Render a component
 
-Install the runtime via `python scripts/setup.py --only runtime` if you skipped the full setup. The evaluator can reconstruct missing test inputs from the frozen sampler. Use Node 24 and installed Microsoft Edge. To use Playwright Chromium, run `python -m playwright install chromium` and append `--channel chromium` to evaluation commands. Browser versions and fonts may alter pixels.
+Install the runtime via `python scripts/setup.py --only runtime` if you skipped the full setup. The evaluator can reconstruct missing test inputs from the frozen sampler. Use Node 24, a C++17 compiler and a recent Microsoft Edge (tested on Windows with 159.0.4402.78). Run the kernel build in an x64 Visual Studio Developer Command Prompt on Windows. On Linux, use `c++` or set `CXX`. To use Playwright Chromium, run `python -m playwright install chromium` and append `--channel chromium` to evaluation commands. Browser versions and fonts may alter pixels.
 
 ```sh
 python -m pip install -r requirements.txt
 npm ci --ignore-scripts
+python evaluation/scoring/metric.py
 python evaluation/test_evaluation.py
+python evaluation/test_direct.py
 python evaluation/evaluate.py C --example public.png
 python evaluation/evaluate.py C --reference target.png --index 0
-python evaluation/evaluate.py C --vue examples/smartadp/Complete.vue
-python evaluation/evaluate.py C --vue examples/smartadp/Incomplete.vue
+python evaluation/evaluate.py C --vue examples/smartadp/Complete.vue --vue examples/smartadp/Incomplete.vue
 ```
 
 Use `--piccl factory.js` for a PiCCL factory. Run only reviewed submissions in an isolated environment. The browser host does not safely sandbox arbitrary code.
 
-The sampler and scoring CLI use up to four workers by default. Set `--workers 1` for serial runs. Browser workers operate on whole groups of 16, with fresh contexts and the original software rasterizer. The three data packs are reused unchanged from v1.1.0.
+Repeat `--vue` or `--piccl` for submissions of the same kind. A single submission returns a JSON object. Multiple submissions return an ordered array. The CLI defaults to four browser workers. Use `--workers 1` for serial scoring. Each worker reuses a browser with fresh offline contexts. The session caches up to 128 reference frames for one task (512 MiB of pixel data). The three data packs are unchanged.
+
+The kernel build selects AVX2 when available. Rebuild after a source or CPU change. Set `GLYPH_RENDER_TEST=1` to include a real browser test in `evaluation/test_direct.py`. The direct renderer requires `drawElementImage`, `requestPaint` and `Uint8Array.toBase64`. See the [protocol](PROTOCOL.md) for compatibility with archived results.
 
 ## Reproduction scope
 

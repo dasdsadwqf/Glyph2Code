@@ -1,20 +1,10 @@
 """Native factory host with the two standard PiCCL canvas rectangles removed."""
 from contextlib import contextmanager
 from assets import ROOT
-from playwright.sync_api import TimeoutError as RenderTimeout
-from policy import EXTRA, PLATE, SEMANTIC, EXTRACT, JS, REMOVE, rule
-import numpy as np
-from types import SimpleNamespace
-from pathlib import Path
-import cv2
+from rgba import direct
 BASE=ROOT/'evaluation/rendering'
 HTML=(BASE/'render-host.html').read_text(encoding='utf8')
 HOST=(BASE/'piccl/host.js').read_text(encoding='utf8')
-def rgba(raw):
-    im=cv2.imdecode(np.frombuffer(raw,np.uint8),cv2.IMREAD_UNCHANGED)
-    if im.shape[:2]!=(1024,1024):raise ValueError('Unexpected image size')
-    return cv2.cvtColor(im,cv2.COLOR_BGRA2RGBA if im.shape[-1]==4 else cv2.COLOR_BGR2RGBA)
-
 @contextmanager
 def open_piccl(browser, bundle, source):
     with browser.new_context(viewport={'width': 256, 'height': 256}, device_scale_factor=4,
@@ -43,4 +33,4 @@ def picframe(page,rec):
  library.remove();host.remove();return null
  }""")
  if e:raise ValueError(e)
- return rgba(page.screenshot(omit_background=True,animations='disabled'))
+ return direct(page)

@@ -2,7 +2,7 @@
 
 给定一个公开示例、绘制要求和数据接口，生成一份组件代码。固定这份代码，依次换入 128 条留出记录，与参考组件在同一输入下的渲染结果配对比较。
 
-[**571 项任务**](benchmark/) · [612 个设计](dataset/) · [SmartAdP 示例](examples/smartadp/) · [完整离线数据包](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip) · [英文主页](README.md)
+[**571 项任务**](benchmark/) · [612 个设计](dataset/) · [SmartAdP 示例](examples/smartadp/) · [v1.2.0 离线归档](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip) · [英文主页](README.md)
 
 <p>
   <a href="dataset/designs/C/"><img src="dataset/designs/C/example.png" width="113" alt="C"></a>
@@ -27,7 +27,7 @@
 
 ## 复算四个模型和七种方法
 
-在项目根目录使用 Python 3.11。解压[完整离线包](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip)后可跳过第一行。若按需下载，`--only results` 只取数值归档，`--only runtime` 只取参考程序，`--only inputs --generate` 可在本地重新生成输入。安装程序会核对压缩包和解压内容的 SHA-256，遇到不一致的现有文件会停止。
+在项目根目录使用 Python 3.11。历史版可解压[v1.2.0 离线包](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip)，跳过第一行。该包使用旧版 PNG 评分程序。直接读取 RGBA 需使用本版源码，三个数据分包可复用。若按需下载，`--only results` 只取数值归档，`--only runtime` 只取参考程序，`--only inputs --generate` 可在本地重新生成输入。安装程序会核对压缩包和解压内容的 SHA-256，遇到不一致的现有文件会停止。
 
 ```sh
 python scripts/setup.py
@@ -45,18 +45,21 @@ python evaluation/test_protocol.py
 
 ## 渲染和评分
 
-完成数据安装后另装 Node 24、Edge 及以下依赖。仅在隔离环境中运行审查过的代码。
+使用 Node 24、C++17 编译器及近期版本的 Edge。Windows 请在 Visual Studio 的 x64 开发者命令提示符下编译评分库。仅在隔离环境中运行审查过的代码。
 
 ```sh
 python -m pip install -r requirements.txt
 npm ci --ignore-scripts
+python evaluation/scoring/metric.py
 python evaluation/test_evaluation.py
+python evaluation/test_direct.py
 python evaluation/evaluate.py C --reference target.png --index 0
-python evaluation/evaluate.py C --vue examples/smartadp/Complete.vue
-python evaluation/evaluate.py C --vue examples/smartadp/Incomplete.vue
+python evaluation/evaluate.py C --vue examples/smartadp/Complete.vue --vue examples/smartadp/Incomplete.vue
 ```
 
-批量生成或校验输入和完整组件评分默认最多使用 4 个工作进程或浏览器。用 `--workers 1` 切回串行。三个数据分包沿用 v1.1.0，已安装的内容可直接复用。
+同一任务中可重复传入 `--vue` 或 `--piccl`，单份输出 JSON 对象，多份按传入顺序输出数组。默认最多 4 个浏览器，`--workers 1` 切回串行。每个线程复用自己的浏览器，使用独立离线上下文。会话仅缓存当前任务的参考帧，最多 128 张，像素占用上限为 512 MiB。
+
+编译时自动检测 AVX2。更换 CPU 或更新内核后需重新编译。设置环境变量 `GLYPH_RENDER_TEST=1` 可在 `evaluation/test_direct.py` 中加跑真实浏览器测试。直接读取 RGBA 已在 Windows Edge 159.0.4402.78 上验证。细线边缘的透明度可能与旧截图有差异。同一比较请统一渲染版本，历史表格仍从原始误差归档复算。
 
 每条输入按 1024 × 1024 透明底渲染，比较前景覆盖和重叠部分的颜色。失败位置误差记为 1。每项先对 128 条误差做指数聚合，再对 571 项等权平均。详见[复现协议](PROTOCOL.md)。
 

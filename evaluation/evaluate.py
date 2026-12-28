@@ -1,6 +1,7 @@
 """Offline Vue scoring entry point. Only run reviewed code in a disposable environment."""
-from contextlib import contextmanager
-from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager, ExitStack
+from threading import Lock
+from concurrent.futures import ThreadPoolExecutor,wait
 from collections.abc import Mapping
 from functools import lru_cache
 if __package__:
@@ -18,6 +19,8 @@ sys.path[:0]=[str(HERE/d) for d in ('rendering','scoring','sampling')]
 from assets import ROOT, resolve
 import policy as p
 import native
+from rgba import direct as snap
+from metric import BACKEND
 if __package__:
     from .sampling.regenerate import draw, records as frozen_draws
 else:
@@ -137,12 +140,6 @@ def preview(driver,n,directory=None):
         mount(tab,{**payload,'record':domains[n]['published_record']},True)
         return tab.screenshot(animations='disabled')
 
-def snap(tab):
-    data=tab.screenshot(animations='disabled',omit_background=True,scale='device')
-    raw=cv2.imdecode(np.frombuffer(data,np.uint8),cv2.IMREAD_UNCHANGED)
-    if raw is None or raw.shape[:2]!=(1024,1024):raise RuntimeError('Unexpected render dimensions')
-    return cv2.cvtColor(raw,cv2.COLOR_BGRA2RGBA if raw.shape[-1]==4 else cv2.COLOR_BGR2RGBA)
-
 def ref_batch(driver,n,items,directory,*,prepared=None):
     payload,code=prepared if prepared is not None else reference(n,directory)
     if n=='tensor-base-plane':code=p.tensor_code(code)
@@ -217,65 +214,130 @@ def combine(n, count, chunks):
     return dict(task=n,count=count,score=aggregate(losses),loss=losses,failed=failed)
 
 
-def parallel_evaluate(channel,n,path,count,directory=None,piccl=False,workers=4):
-    result = evaluate(None,n,path,count,directory,piccl,channel=channel,workers=workers)
-    # Compilation can fail before a browser is launched.
-    result.setdefault('browser',None)
-    return result
+class _Lane:
+    """Own one Playwright instance on a single thread for the whole session."""
+    def __init__(self,channel,driver=None):
+        self.channel=channel
+        self.driver=driver
+        self.handles=ExitStack()
+        self.executor=None if driver is not None else ThreadPoolExecutor(max_workers=1)
+        self.refs={}
+        self.hits=0
 
-
-def evaluate(driver,n,path,count,directory=None,piccl=False,*,channel='msedge',workers=1):
-    if not 1 <= count <= SAMPLES or not 1 <= workers <= 8:
-        raise ValueError('Invalid input count or worker count')
-    xs=records(n)[:count]
-    def failure(**reason):
-        return dict(task=n,count=count,score=FAILURE,loss=[FAILURE]*count,
-                    failed=list(range(count)),**reason)
-    try:
-        if piccl:src,js=path.read_text(encoding='utf-8-sig'),None
-        else:src,js=compile_submission(path)
-    except ValueError as exc:
-        return failure(compile_error=str(exc))
-
-    # Resolve once on the caller. In particular, never pass PDF document handles
-    # to worker threads. The renderers only consume strings and JSON values.
-    prepared = reference(n,directory)
-
-    def run(b, starts):
-        parts = []
+    def run(self,task,starts,xs,src,js,piccl,prepared,key):
+        if self.driver is None:
+            self.driver=self.handles.enter_context(browser(self.channel))
+        b=self.driver
+        parts=[]
         for start in starts:
             batch=xs[start:start+GROUP]
-            ref=ref_batch(b,n,batch,directory,prepared=prepared)
-            pred, errors=pred_batch(b,n,batch,src,js,piccl)
-            failed=[i for i in range(len(batch)) if i in errors]
-            losses=[FAILURE if i in errors else p.loss(target,pred[i])
-                    for i,target in enumerate(ref)]
-            parts.append((start,losses,failed))
-            del ref,pred
-        return parts
+            stamp=(key,digest(json.dumps(batch,ensure_ascii=False,allow_nan=False).encode()))
+            saved=self.refs.get(start)
+            if saved is not None and saved[0]==stamp:
+                ref=saved[1]
+                self.hits+=len(ref)
+            else:
+                ref=ref_batch(b,task,batch,None,prepared=prepared)
+                for image in ref:
+                    image.setflags(write=False)
+                self.refs[start]=(stamp,ref)
+            pred,errors=pred_batch(b,task,batch,src,js,piccl)
+            bad=[i for i in range(len(batch)) if i in errors]
+            values=[FAILURE if i in errors else p.loss(a,pred[i]) for i,a in enumerate(ref)]
+            del pred
+            parts.append((start,values,bad))
+        return b.version,parts
 
-    def isolated(starts):
-        # A Playwright instance never crosses threads. Each original group still
-        # gets fresh, separate contexts for reference, public and held-out input.
-        with browser(channel) as b:
-            return b.version, run(b,starts)
+    def close(self):
+        self.refs.clear()
+        if self.executor:
+            try:
+                self.executor.submit(self.handles.close).result()
+            finally:
+                self.executor.shutdown(wait=True)
 
-    starts = range(0,count,GROUP)
-    workers = min(workers,len(starts))
-    try:
-        if workers == 1 and driver is not None:
-            return combine(n,count,run(driver,starts))
-        groups = [starts[i::workers] for i in range(workers)]
-        with ThreadPoolExecutor(max_workers=workers) as pool:
-            parts = list(pool.map(isolated,groups))
-    except BrowserTimeout as exc:
-        if not piccl or 'wait_for_function' not in str(exc):raise
-        return failure(factory_error=str(exc)[:150])
-    if len({version for version,_ in parts}) != 1:
-        raise RuntimeError("Browser versions changed during evaluation")
-    chunks = [chunk for _,part in parts for chunk in part]
-    return dict(combine(n,count,chunks), browser=parts[0][0])
+class EvaluationSession:
+    """Score submissions sequentially. Group by task to reuse immutable targets.
 
+    Each worker owns its driver. References are held for one task only. Submitted
+    code always gets fresh, offline contexts for public and held-out records.
+    """
+    def __init__(self,channel='msedge',workers=4,*,driver=None):
+        if not 1<=workers<=8 or (driver is not None and workers!=1):
+            raise ValueError('Expected 1..8 workers, or one external driver')
+        self.lanes=[_Lane(channel,driver) for _ in range(workers)]
+        self.key=None
+        self.closed=False
+        self.lock=Lock()
+
+    def __enter__(self):
+        if self.closed:raise RuntimeError('Closed evaluation session')
+        return self
+
+    def __exit__(self,*args):
+        self.close()
+
+    def close(self):
+        with self.lock:
+            if not self.closed:
+                self.closed=True
+                with ExitStack() as stack:
+                    for lane in self.lanes:stack.callback(lane.close)
+
+    @property
+    def cache_hits(self):
+        return sum(l.hits for l in self.lanes)
+
+    def score(self,n,path,count=SAMPLES,directory=None,piccl=False):
+        with self.lock:
+            if self.closed:raise RuntimeError('Closed evaluation session')
+            if not 1<=count<=SAMPLES:raise ValueError('Invalid input count')
+            xs=records(n)[:count]
+            backend=dict(renderer='direct-rgba-v1',kernel=BACKEND)
+            def failure(**why):
+                return dict(task=n,count=count,score=FAILURE,loss=[FAILURE]*count,
+                            failed=list(range(count)),browser=None,**backend,**why)
+            try:
+                if piccl:src,js=path.read_text(encoding='utf-8-sig'),None
+                else:src,js=compile_submission(path)
+            except ValueError as exc:
+                return failure(compile_error=str(exc))
+
+            # Revalidate bundle and local artwork on caller. Do not share PDF handles.
+            prepared=reference(n,directory)
+            payload,code=prepared
+            key=(n,digest(code.encode()),digest(json.dumps(payload,ensure_ascii=False).encode()))
+            if self.key!=key:
+                for lane in self.lanes:lane.refs.clear()
+                self.key=key
+            starts=range(0,count,GROUP)
+            jobs=[]
+            for i,lane in enumerate(self.lanes[:len(starts)]):
+                args=(n,starts[i::len(self.lanes)],xs,src,js,piccl,prepared,key)
+                jobs.append((lane,args))
+            try:
+                if jobs[0][0].executor is None:
+                    lane,args=jobs[0]
+                    parts=[lane.run(*args)]
+                else:
+                    futures=[lane.executor.submit(lane.run,*args) for lane,args in jobs]
+                    wait(futures)
+                    parts=[f.result() for f in futures]
+            except BrowserTimeout as exc:
+                if not piccl or 'wait_for_function' not in str(exc):raise
+                return failure(factory_error=str(exc)[:150])
+            versions={v for v,_ in parts}
+            if len(versions)!=1:raise RuntimeError('Browser versions changed during evaluation')
+            result=combine(n,count,[c for _,chunks in parts for c in chunks])
+            return dict(result,browser=parts[0][0],**backend)
+
+def parallel_evaluate(channel,n,path,count,directory=None,piccl=False,workers=4):
+    with EvaluationSession(channel,workers) as session:
+        return session.score(n,path,count,directory,piccl)
+
+def evaluate(driver,n,path,count,directory=None,piccl=False,*,channel='msedge',workers=1):
+    with EvaluationSession(channel,workers,driver=driver if workers==1 else None) as session:
+        return session.score(n,path,count,directory,piccl)
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
@@ -283,8 +345,8 @@ def main():
     cli.add_argument('--channel',default='msedge',choices=['msedge','chromium'])
     cli.add_argument('--papers',type=Path,help='Local directory containing the two optional PDFs named by digest')
     act=cli.add_mutually_exclusive_group(required=True)
-    act.add_argument('--vue',type=Path,help='Score a trusted Vue SFC')
-    act.add_argument('--piccl',type=Path,help='Score a trusted PiCCL JavaScript factory')
+    act.add_argument('--vue',action='append',type=Path,help='Score a trusted Vue SFC')
+    act.add_argument('--piccl',action='append',type=Path,help='Score a trusted PiCCL JavaScript factory')
     act.add_argument('--example',type=Path,help='Write white-background example PNG')
     act.add_argument('--draws',action='store_true',help='Write all held-out inputs as JSON to stdout')
     act.add_argument('--reference',type=Path,help='Write transparent reference PNG for --index')
@@ -296,16 +358,15 @@ def main():
         cli.error(f'Unknown task, index outside 0..{SAMPLES-1}, or count outside 1..{SAMPLES}')
     if args.draws:
         print(json.dumps([to_public(n,x) for x in records(n)]));return
-    if (args.vue or args.piccl) and args.workers>1 and args.count>GROUP:
-        info=parallel_evaluate(args.channel,n,args.vue or args.piccl,args.count,args.papers,
-                               bool(args.piccl),args.workers)
-        print(json.dumps(info,indent=2))
+    if args.vue or args.piccl:
+        paths=args.vue or args.piccl
+        with EvaluationSession(args.channel,args.workers) as session:
+            rows=[session.score(n,p,args.count,args.papers,bool(args.piccl)) for p in paths]
+        for p,row in zip(paths,rows):row['submission']=p.name
+        print(json.dumps(rows if len(rows)>1 else rows[0],indent=2))
         return
     with browser(args.channel) as driver:
-        if args.vue or args.piccl:
-            info=evaluate(driver,n,args.vue or args.piccl,args.count,args.papers,bool(args.piccl))
-            print(json.dumps(dict(info,browser=driver.version),indent=2))
-        elif args.example:
+        if args.example:
             args.example.write_bytes(preview(driver,n,args.papers))
         else:
             a=ref_batch(driver,n,[records(n)[args.index]],args.papers)[0]

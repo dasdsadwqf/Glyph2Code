@@ -11,6 +11,5 @@ The three designs share [the Vue component](../../dataset/glyphs/smartadp/SmartA
 After [installing the evaluator](../../README.md#render-a-component), run both on the same inputs from the repository root.
 
 ~~~sh
-python evaluation/evaluate.py C --vue examples/smartadp/Complete.vue
-python evaluation/evaluate.py C --vue examples/smartadp/Incomplete.vue
+python evaluation/evaluate.py C --vue examples/smartadp/Complete.vue --vue examples/smartadp/Incomplete.vue
 ~~~

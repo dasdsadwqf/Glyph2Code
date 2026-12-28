@@ -1,5 +1,9 @@
-import numpy as np, cv2
-from math import fsum
+import cv2
+if __package__:
+    from .metric import has_white_edge, loss
+else:
+    from metric import has_white_edge, loss
+
 def exterior(im):
     """White canvas convention. Remove only solid pure-white pixels reachable from the border."""
     white=cv2.inRange(im,(255,255,255,255),(255,255,255,255))
@@ -10,30 +14,13 @@ def exterior(im):
     return padded[1:-1,1:-1]==127
 
 def foreground(im):
-    if im.dtype!=np.uint8 or im.ndim!=3 or im.shape[2]!=4:
-        raise ValueError('Expected an 8-bit RGBA image')
+    if not has_white_edge(im):return im
     bg=exterior(im)
     if bg is None:return im
     a=im.copy()
     a[bg,3]=0
     return a
 
-def parts(ref,pred):
-    if ref.shape!=pred.shape or ref.ndim!=3 or ref.shape[2]!=4 or ref.dtype!=np.uint8 or pred.dtype!=np.uint8:
-        raise ValueError('Expected matching 8-bit RGBA images')
-    a,b=cv2.extractChannel(ref,3),cv2.extractChannel(pred,3)
-    both=cv2.min(a,b)
-    union=cv2.sumElems(cv2.max(a,b))[0]
-    if not union:return 0.,0.
-    geometry=1-cv2.sumElems(both)[0]/union
-    rgbdiff=cv2.absdiff(ref,pred)
-    channel_error=fsum(cv2.sumElems(cv2.multiply(u,both,dtype=cv2.CV_32F))[0] for u in cv2.split(rgbdiff)[:3])
-    color=channel_error/(3*255*union)
-    return geometry,color
-
-def loss(ref,pred):
-    """Input is foreground RGBA. Missing or excess alpha costs its mass, overlap costs normalized RGB MAE."""
-    return min(1.,sum(parts(ref,pred)))
 RINGS={'ring-motif-clique','ring-motif-biclique'}
 SEMANTIC={'texture-line','tonal-harmony'}
 def tensor_code(code):

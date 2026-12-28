@@ -1,6 +1,6 @@
 import { parentPort, workerData } from 'node:worker_threads'
 import { chromium } from 'playwright-core'
-import { native, decode } from '../scoring/kernel.mjs'
+import { kernel, decode } from '../scoring/kernel.mjs'
 import { sha,read,group,failure } from '../inputs.mjs'
 import { useEdits } from './groups.mjs'
 
@@ -12,9 +12,7 @@ const support=['backing.js','camera.js','batch.js'].map(file).join('\n;\n')
 const piHost=file('piccl/host.js')
 let piBundle
 const {channel,batch,trace}=workerData
-let browser,cacheKey,stats,refs,gens
-const cache=new Map()
-
+let browser,stats,refs,gens
 async function open(mode,code,options,fn) {
   const ctx=await browser.newContext({viewport:{width:256,height:256},deviceScaleFactor:options.example?1:4,
     offline:true,serviceWorkers:'block',acceptDownloads:false})
@@ -84,7 +82,7 @@ async function frames(mode,code,options,inputs,hashes){
           hashes.push(sha(raw))
           if(edited)hashes.push(sha(edited))
         }
-        const signal=!!edited && !mode.structural && !mode.piccl && native.probable(raw)
+        const signal=!!edited && !mode.structural && !mode.piccl && kernel.probable(raw)
         out.push({raw,edited,edit:!!edited,signal,sign:row.sign})
       }
     }
@@ -93,7 +91,7 @@ async function frames(mode,code,options,inputs,hashes){
 }
 
 function foreground(mode,pixels){
-  return mode.spec||mode.semantic?pixels:native.exterior(pixels)
+  return mode.spec||mode.semantic?pixels:kernel.exterior(pixels)
 }
 function evidence({error,timedOut,sign,edit,signal}){
   return {error,timedOut,sign,edit,signal}
@@ -116,16 +114,17 @@ async function reference(job,inputs){
 
 async function scoreGroup(job,part) {
   const {start,records,submitted}=part
-  const cached=cache.get(start)
-  let target
-  const pin=sha(JSON.stringify(records))
-  if(cached?.pin===pin){
-    target=cached.images
-    stats.hits+=target.length
-  } else {
-    cache.delete(start)
-    target=await reference(job,records.map(record=>({...job.payload,record})))
-    cache.set(start,{pin,images:target})
+  const bytes=4194304
+  let target=job.target
+  if(target){
+    if(target.byteLength!==records.length*bytes)throw Error('Invalid shared cache entry')
+    stats.hits+=records.length
+  }else{
+    const images=await reference(job,records.map(record=>({...job.payload,record})))
+    target=new SharedArrayBuffer(bytes*records.length)
+    const dst=new Uint8Array(target)
+    images.forEach((frame,i)=>dst.set(frame,i*bytes))
+    job.created=target
   }
   const pub=part.probe??job.publicProbe??await publicCheck(job)
   const hashes=pub.hashes.slice()
@@ -141,20 +140,17 @@ async function scoreGroup(job,part) {
     }
     const pixels=foreground(job.mode,edit&&row.edited?row.edited:row.raw)
     if(trace)final.push(sha(pixels))
-    return native.loss(target[i],pixels)
+    return kernel.loss(Buffer.from(target,i*bytes,bytes),pixels)
   })
   if(trace)gens.push([hashes,final])
   return {start,loss,failed}
 }
 async function run(job){
   if(job.kind==='close'){
-    cache.clear()
     await browser?.close()
     return {}
   }
-  if(browser&&!browser.isConnected()){browser=null;cache.clear()}
-  if(cacheKey!==job.key){cache.clear();cacheKey=job.key}
-  if(job.kind==='evict')return {}
+  if(browser&&!browser.isConnected())browser=null
   browser??=await chromium.launch({channel:channel==='chromium'?undefined:channel,
     args:['--disable-gpu','--disable-background-networking']})
   stats={referencePages:0,submissionPages:0,publicPages:0,transfers:0,hits:0}
@@ -178,6 +174,7 @@ async function run(job){
       result.parts.push(await scoreGroup(job,part))
     }
   }
+  if(job.created)result.target=job.created
   if(browser.contexts().length)throw Error('Leaked browser context')
   return result
 }

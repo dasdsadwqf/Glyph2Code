@@ -1,0 +1,155 @@
+{
+  "fields": {
+    "record": {
+      "type": "object",
+      "fields": {
+        "id": {
+          "type": "enum",
+          "values": [
+            "测试主题"
+          ]
+        },
+        "corpora": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 3,
+          "items": {
+            "type": "enum",
+            "values": [
+              "甲",
+              "乙",
+              "丙"
+            ]
+          },
+          "nullable": true,
+          "uniqueItems": true
+        },
+        "uncertaintyCost": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "nullable": true
+        }
+      },
+      "nullable": true
+    },
+    "options": {
+      "type": "object",
+      "fields": {
+        "corpora": {
+          "type": "tuple",
+          "items": [
+            {
+              "type": "object",
+              "fields": {
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "甲"
+                  ]
+                },
+                "color": {
+                  "type": "enum",
+                  "values": [
+                    "#99ca3b"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "fields": {
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "乙"
+                  ]
+                },
+                "color": {
+                  "type": "enum",
+                  "values": [
+                    "#f8a362"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "fields": {
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "丙"
+                  ]
+                },
+                "color": {
+                  "type": "enum",
+                  "values": [
+                    "#6da5d4"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "costDomain": {
+          "type": "tuple",
+          "items": [
+            {
+              "type": "enum",
+              "values": [
+                0
+              ]
+            },
+            {
+              "type": "enum",
+              "values": [
+                1
+              ]
+            }
+          ]
+        },
+        "angleRange": {
+          "type": "tuple",
+          "items": [
+            {
+              "type": "enum",
+              "values": [
+                0
+              ]
+            },
+            {
+              "type": "integer",
+              "min": 90,
+              "max": 180
+            }
+          ]
+        },
+        "startAngle": {
+          "type": "number",
+          "min": -180,
+          "max": 180
+        },
+        "uncertaintyCenter": {
+          "type": "number",
+          "min": 230,
+          "max": 300
+        },
+        "showUncertainty": {
+          "type": "enum",
+          "values": [
+            false,
+            true
+          ]
+        }
+      }
+    }
+  },
+  "constraints": "语料库标识不得重复且必须在颜色表内。使用 0–1 合成成本及派生标定验证，保留原图可读的独立角度和颜色作为视觉出处。",
+  "states": {
+    "zero": "成本零取最小夹角。",
+    "null": "未知语料或成本使用自身通道的问号。",
+    "missing": "可选字段按组件默认行为处理，必填字段缺失为无效输入。",
+    "empty": "零匹配成员以空集符号显示，并隐藏成本弧。"
+  }
+}

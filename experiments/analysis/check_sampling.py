@@ -1,7 +1,12 @@
 # Numerical check of Appendix D on archived record losses.
 from pathlib import Path
 import json, math, numpy as np
-ALPHA, EPS, LAMBDA, N0 = .05,.01,8.0,32
+base=Path(__file__).resolve().parents[2]/'benchmark'
+sampling=json.loads((base/'sampling.json').read_bytes())
+diag=sampling['precisionDiagnostic']
+assert not diag['earlyStopping'] and diag['checkpoints'][-1]==sampling['samples']
+ALPHA, EPS, N0=diag['alpha'],diag['tolerance'],diag['pilot']
+LAMBDA=json.loads((base/'scoring.json').read_bytes())['lambda']
 SCALE=math.expm1(LAMBDA)
 FRACTIONS=np.array([.99,.9,.75,.5,.25,.125,.0625,.03125,.015625,.0078125])
 TAIL={'T90':(.99,.1)}
@@ -105,10 +110,10 @@ root=Path(__file__).resolve().parents[1]/'data'
 ms=np.load(root/'measurements.npz',allow_pickle=False)
 test=np.load(root/'diagnostics.npz',allow_pickle=False)
 x=ms['loss']
-s=x.reshape(-1,128)
+s=x.reshape(-1,sampling['samples'])
 ok=~ms['failed'].any(-1).ravel()
 none=ms['failed'].all(-1).ravel()
-y=np.log(np.exp(8*s).mean(1))/8
+y=np.log(np.exp(LAMBDA*s).mean(1))/LAMBDA
 z=unit(s)
 T=choose(z)
 assert T.sum()==9912 and ms['fixed'].sum()==1912 and not T[ms['fixed'].ravel()].any()
@@ -117,11 +122,11 @@ for i in range(0,len(z),256):
     p=Paths(z[i:i+256])
     l,h=p.bounds()
     lows.extend(l);highs.extend(h)
-    hits.append(np.stack([p.candidates(n) for n in range(48,129,16)],axis=1))
+    hits.append(np.stack([p.candidates(n) for n in diag['checkpoints']],axis=1))
 L=np.array(lows);U=np.array(highs)
 drift=max(abs(L-test['low'].ravel()).max(),abs(U-test['high'].ravel()).max())
 assert drift<1e-10 and (L<=U).all()
-met=(np.maximum(y-L,U-y)<=.01)
+met=(np.maximum(y-L,U-y)<=EPS)
 # Since all final intersections are nonempty, every earlier one is nonempty too.
 hits=np.vstack(hits)
 assert np.array_equal(met,hits[:,-1]) and hits.any(1).sum()==4777
@@ -133,7 +138,7 @@ assert round(y[met&ok].min(),4)==.8320
 def means(lam):
     scores=np.log(np.exp(lam*x).mean(-1))/lam if lam else x.mean(-1)
     return scores.mean(0)
-base=means(8); r=np.triu_indices(28,1)
+base=means(LAMBDA); r=np.triu_indices(28,1)
 def order(a):
     assert len(np.unique(a))==28
     return np.subtract.outer(a.ravel(),a.ravel())[r]>0

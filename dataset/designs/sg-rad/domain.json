@@ -1,0 +1,105 @@
+{
+  "fields": {
+    "attributes": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "fields": {
+          "name": {
+            "type": "enum",
+            "values": [
+              "Attribute 1",
+              "Attribute 2",
+              "Attribute 3"
+            ]
+          },
+          "category": {
+            "type": "enum",
+            "values": [
+              "Present"
+            ]
+          },
+          "counts": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "min": 0,
+              "max": 100
+            }
+          },
+          "groupSizes": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "enum",
+                "values": [
+                  100
+                ]
+              },
+              {
+                "type": "enum",
+                "values": [
+                  100
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "combination": {
+      "type": "object",
+      "fields": {
+        "counts": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "min": 0,
+            "max": 100
+          }
+        },
+        "groupSizes": {
+          "type": "tuple",
+          "items": [
+            {
+              "type": "enum",
+              "values": [
+                100
+              ]
+            },
+            {
+              "type": "enum",
+              "values": [
+                100
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "population": {
+      "type": "enum",
+      "values": [
+        200
+      ]
+    }
+  },
+  "constraints": "两组大小在基准均为 100；各计数不能超过组大小。每组组合计数不得超过任一组成属性计数，也不得低于由组成频数强制的交集下界 max(0, Σ人数 − (属性数−1)×组人数)。总体为独立分母，至少等于较大组大小并覆盖组合计数之和。",
+  "states": {
+    "zero": "两组率均零显示灰色斜纹；单组零率、另一组非零得无界增长，显示蓝色和 ∞。",
+    "null": "契约拒绝空计数或组大小。",
+    "missing": "拒绝省略必要字段；未知使用契约允许的显式状态。",
+    "empty": "允许 attributes=[]，无扇区且不绘数量中心。空记录拒绝。"
+  },
+  "intersectionBounds": {
+    "members": "attributes",
+    "joint": "combination",
+    "population": "population"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "fields": {
+    "inputKind": {
+      "type": "enum",
+      "values": [
+        "display-proxy",
+        "record"
+      ]
+    },
+    "entityType": {
+      "type": "enum",
+      "values": [
+        "investor",
+        "taxpayer"
+      ]
+    },
+    "displayFill": {
+      "type": "enum",
+      "values": [
+        "#ffffff",
+        "#76c4b8",
+        "#d4b680",
+        "#dedede"
+      ]
+    },
+    "crimeRecord": {
+      "type": "enum",
+      "values": [
+        false,
+        true
+      ]
+    },
+    "record": {
+      "type": "object",
+      "fields": {
+        "entityId": {
+          "type": "enum",
+          "values": [
+            "7278",
+            "test-investor",
+            "test-taxpayer"
+          ]
+        },
+        "entityType": {
+          "type": "enum",
+          "values": [
+            "investor",
+            "taxpayer"
+          ]
+        },
+        "profit": {
+          "type": "union",
+          "variants": [
+            {
+              "type": "object",
+              "fields": {
+                "status": {
+                  "type": "enum",
+                  "values": [
+                    "known"
+                  ]
+                },
+                "value": {
+                  "type": "number",
+                  "min": -5000,
+                  "max": 5000,
+                  "nullable": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "fields": {
+                "status": {
+                  "type": "enum",
+                  "values": [
+                    "unknown",
+                    "not-applicable"
+                  ]
+                },
+                "value": {
+                  "type": "enum",
+                  "values": [
+                    null
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "crimeRecord": {
+          "type": "enum",
+          "values": [
+            false,
+            true
+          ]
+        }
+      },
+      "nullable": true
+    }
+  },
+  "constraints": "display-proxy 原窗使用无 record 输入。record 模式必须有完整对象：known 数值有限，unknown 或 not-applicable 数值为 null。显式探针验证这两个分支。 显式观测模式的一个对照探针带有忽略的记录，用于验证两种模式互不混用。",
+  "states": {
+    "zero": "已知利润零选择零类填色。",
+    "null": "显示代理的 record 可为 null；记录模式的未知/不适用利润数值必须为 null。",
+    "missing": "可选字段按组件默认行为处理，必填字段缺失为无效输入。",
+    "empty": "必填对象不可为空；数组仅在合法域允许时可空。"
+  },
+  "referenceGuard": "tax-node"
+}

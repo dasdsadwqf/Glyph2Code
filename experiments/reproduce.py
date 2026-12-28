@@ -12,7 +12,14 @@ x,f,p,g,u,old=(d[k] for k in ['loss','failed','public','groups','units','old'])
 assert x.shape==f.shape==(571,4,7,128) and (x>=0).all() and (x<=1).all() and (x[f]==1).all()
 assert (int(d['distinct'].sum()),int(d['seen'].sum()))==(65444,5671)
 assert np.all(f[d['fixed']]) and (d['fixed'].sum()*128, f.sum(), (~f).sum())==(244736,354527,1691937)
-def score(v):return np.log(np.exp(8*v).mean(-1))/8
+benchmark=root.parents[1]/'benchmark'
+scoring=json.loads((benchmark/'scoring.json').read_bytes())
+assert set(d['task'])==set(json.loads((benchmark/'tasks.json').read_bytes()))
+assert json.loads((benchmark/'sampling.json').read_bytes())['samples']==x.shape[-1]
+assert scoring['failureLoss']==1 and scoring['metric']=='foreground-alpha-rgb-v1'
+assert scoring['taskAggregation']=='log-mean-exp' and scoring['benchmarkAggregation']=='mean-of-tasks'
+lam=scoring['lambda']
+def score(v):return np.log(np.exp(lam*v).mean(-1))/lam
 y=score(x)
 ok=~f.any(-1)
 match=ok&(p==0)

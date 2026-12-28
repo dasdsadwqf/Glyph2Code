@@ -1,0 +1,93 @@
+{
+  "fields": {
+    "record": {
+      "type": "object",
+      "fields": {
+        "kind": {
+          "type": "enum",
+          "values": [
+            "trial"
+          ]
+        },
+        "id": {
+          "type": "enum",
+          "values": [
+            "测试执行"
+          ]
+        },
+        "label": {
+          "type": "enum",
+          "values": [
+            "R1-2",
+            "Trial B"
+          ]
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "running",
+            "completed",
+            "paused"
+          ]
+        },
+        "metric": {
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "nullable": true
+        },
+        "improver": {
+          "type": "enum",
+          "values": [
+            false,
+            true,
+            null
+          ]
+        },
+        "user": {
+          "type": "enum",
+          "values": [
+            false,
+            true
+          ]
+        },
+        "progress": {
+          "type": "object",
+          "fields": {
+            "done": {
+              "type": "integer",
+              "min": 0,
+              "max": 100
+            },
+            "total": {
+              "type": "integer",
+              "min": 1,
+              "max": 100
+            }
+          },
+          "nullable": true,
+          "relativeCaps": [
+            {
+              "paths": [
+                [
+                  "done"
+                ]
+              ],
+              "maxFrom": [
+                "total"
+              ]
+            }
+          ]
+        }
+      },
+      "nullable": true
+    }
+  },
+  "constraints": "限定 trial 分支。完成数不可超过正的总预算，0–100 的指标域为测试范围。原样例可读 R1-2 与 2/9 作为屏幕进度，源数据和指标保持未知。",
+  "states": {
+    "zero": "已完成次数 0 表示尚未发生试验步。",
+    "null": "指标、改善标志、进度或整记录可未知并区分显示。",
+    "missing": "可选字段按组件默认行为处理，必填字段缺失为无效输入。",
+    "empty": "必填对象不可为空；数组仅在合法域允许时可空。"
+  }
+}

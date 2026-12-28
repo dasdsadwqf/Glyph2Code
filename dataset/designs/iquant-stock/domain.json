@@ -1,0 +1,148 @@
+{
+  "fields": {
+    "rise": {
+      "type": "number",
+      "min": -0.3,
+      "max": 0.3
+    },
+    "relativeError": {
+      "type": "number",
+      "min": 0,
+      "max": 1
+    },
+    "priceScale": {
+      "type": "number",
+      "min": 400,
+      "max": 1500
+    },
+    "errorScale": {
+      "type": "number",
+      "min": 50,
+      "max": 150
+    },
+    "radialScale": {
+      "type": "number",
+      "min": 130,
+      "max": 310
+    },
+    "rings": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "fields": {
+          "x": {
+            "type": "number",
+            "min": 0,
+            "max": 454
+          },
+          "y": {
+            "type": "number",
+            "min": 0,
+            "max": 708
+          },
+          "bias": {
+            "type": "number",
+            "min": 0,
+            "max": 0.9
+          },
+          "sectors": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "fields": {
+                "type": {
+                  "type": "enum",
+                  "values": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "colored": {
+                  "type": "object",
+                  "fields": {
+                    "inner": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 0.8
+                    },
+                    "area": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1.2
+                    }
+                  },
+                  "nullable": true
+                },
+                "other": {
+                  "type": "object",
+                  "fields": {
+                    "inner": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 0.8
+                    },
+                    "area": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1.2
+                    }
+                  },
+                  "nullable": true
+                },
+                "dividers": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 10,
+                  "items": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": -1,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": -1,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": -1,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": -1,
+                        "max": 1
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "uniqueBy": [
+              "type"
+            ],
+            "sampleWithoutReplacement": true
+          }
+        }
+      }
+    }
+  },
+  "constraints": "单环同一 type 只出现一次，保留 0–5 类型，双色环可各自为 null；允许无分界线。显式采用现有原图输入和独立变化后的成对探针。",
+  "states": {
+    "zero": "零误差或零涨跌使中央柱退化；零面积不画对应区段。",
+    "null": "单一扇区的主因子带和其他因子带可为 null。",
+    "missing": "可选字段按组件默认行为处理，必填字段缺失为无效输入。",
+    "empty": "无因子环时仅绘中央涨跌条。"
+  }
+}

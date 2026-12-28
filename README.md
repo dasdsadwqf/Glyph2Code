@@ -2,26 +2,26 @@
 
 Generate a glyph component once, then test whether it preserves the specified visual encodings as its input changes. Each task pairs a public example with a drawing specification, a typed interface and an executable reference.
 
-[**Browse 571 tasks**](benchmark/) · [All 612 designs](dataset/) · [SmartAdP walkthrough](examples/smartadp/) · [中文说明](README.zh-CN.md) · [Download code and data](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.1.0/Glyph2Code-v1.1.0-offline.zip)
+[**Browse 571 tasks**](benchmark/) · [All 612 designs](dataset/) · [SmartAdP walkthrough](examples/smartadp/) · [中文说明](README.zh-CN.md) · [Download code and data](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip)
 
 <p>
-  <a href="benchmark/tasks/C/"><img src="benchmark/tasks/C/example.png" width="113" alt="C"></a>
-  <a href="benchmark/tasks/D/"><img src="benchmark/tasks/D/example.png" width="113" alt="D"></a>
-  <a href="benchmark/tasks/E/"><img src="benchmark/tasks/E/example.png" width="113" alt="E"></a>
-  <a href="benchmark/tasks/agent-pie/"><img src="benchmark/tasks/agent-pie/example.png" width="113" alt="agent-pie"></a>
-  <a href="benchmark/tasks/tangram-duration/"><img src="benchmark/tasks/tangram-duration/example.png" width="113" alt="tangram-duration"></a>
-  <a href="benchmark/tasks/ovis-sea-level-threshold/"><img src="benchmark/tasks/ovis-sea-level-threshold/example.png" width="113" alt="ovis-sea-level-threshold"></a>
-  <a href="benchmark/tasks/maico-flower/"><img src="benchmark/tasks/maico-flower/example.png" width="113" alt="maico-flower"></a>
+  <a href="dataset/designs/C/"><img src="dataset/designs/C/example.png" width="113" alt="C"></a>
+  <a href="dataset/designs/D/"><img src="dataset/designs/D/example.png" width="113" alt="D"></a>
+  <a href="dataset/designs/E/"><img src="dataset/designs/E/example.png" width="113" alt="E"></a>
+  <a href="dataset/designs/agent-pie/"><img src="dataset/designs/agent-pie/example.png" width="113" alt="agent-pie"></a>
+  <a href="dataset/designs/tangram-duration/"><img src="dataset/designs/tangram-duration/example.png" width="113" alt="tangram-duration"></a>
+  <a href="dataset/designs/ovis/sea-level-threshold/"><img src="dataset/designs/ovis/sea-level-threshold/example.png" width="113" alt="ovis-sea-level-threshold"></a>
+  <a href="dataset/designs/maico-flower/"><img src="dataset/designs/maico-flower/example.png" width="113" alt="maico-flower"></a>
 </p>
 
-Click an example to open its **input, drawing code and source location**. SmartAdP [C](benchmark/tasks/C/), [D](benchmark/tasks/D/) and [E](benchmark/tasks/E/) share [one Vue component](dataset/glyphs/smartadp/SmartAdpGlyph.vue). A layout setting selects the design. [Geometry functions](dataset/glyphs/_shared/smartadp.ts) map the input fields to marks.
+Click an example to open its **input, drawing code and source location**. SmartAdP [C](dataset/designs/C/), [D](dataset/designs/D/) and [E](dataset/designs/E/) share [one Vue component](dataset/glyphs/smartadp/SmartAdpGlyph.vue). A layout setting selects the design. [Geometry functions](dataset/glyphs/_shared/smartadp.ts) map the input fields to marks.
 
 ## Repository map
 
 | Start here | What you can do |
 | --- | --- |
 | [dataset](dataset/) | Find 14,826 instance annotations, 612 designs, 1,724 encoding entries and readable components. Join data by design ID using [index.json](dataset/index.json). |
-| [benchmark](benchmark/) | Inspect 571 task pages from 569 designs. Each links to its contract and code. 568 examples are included and three can be reconstructed locally. |
+| [benchmark](benchmark/) | Select 571 tasks from 569 designs. Define the generation inputs, sampling policy and scoring parameters. |
 | [evaluation](evaluation/) | Regenerate 73,088 test inputs, render Vue or PiCCL programs, and measure foreground error. |
 | [experiments](experiments/) | Recompute the comparison of four models and seven methods from per-draw losses and failure flags. |
 | [examples](examples/smartadp/) | Compare a complete submission with one missing two reach rulers. |
@@ -29,9 +29,11 @@ Click an example to open its **input, drawing code and source location**. SmartA
 
 Only the chosen task's `contract.json`, `example.png` and method instructions go to the generation model. Keep the evaluation records, reference code and results separate. Historical test records are public for reproduction.
 
+For example, [task C](benchmark/tasks.json) selects [design C](dataset/designs/C/). Its [contract](dataset/designs/C/contract.json), [example](dataset/designs/C/example.png), [legal domain](dataset/designs/C/domain.json) and [reference settings](dataset/designs/C/reference.json) live together. Run `python evaluation/protocol.py C output/C` to export just the two public inputs. Three examples require [local artwork](PROTOCOL.md#local-artwork).
+
 ## Reproduce the results
 
-Use Python 3.11 in a clean environment and run commands from the repository root. For a single download, unpack the [offline edition](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.1.0/Glyph2Code-v1.1.0-offline.zip) and skip the first command. It includes the repository and all three data packs. Python, Node, their dependencies and a browser are installed separately. No model calls, original articles or API keys are needed to recompute the archived results.
+Use Python 3.11 in a clean environment and run commands from the repository root. For a single download, unpack the [offline edition](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip) and skip the first command. It includes the repository and all three data packs. Python, Node, their dependencies and a browser are installed separately. No model calls, original articles or API keys are needed to recompute the archived results.
 
 ```sh
 python scripts/setup.py
@@ -42,6 +44,7 @@ python experiments/analysis/check_sampling.py
 python experiments/analysis/check_cases.py
 python evaluation/sampling/materialize.py --check
 python scripts/test_release.py
+python evaluation/test_protocol.py
 ```
 
 For the main table alone, install NumPy and run `python scripts/setup.py --only results` followed by `python experiments/reproduce.py`. This validates [the published numbers](experiments/results.json) and writes fresh files to `experiments/generated/`. See [the protocol](PROTOCOL.md) for the scoring equations, confidence checks and model settings.
@@ -49,7 +52,7 @@ For the main table alone, install NumPy and run `python scripts/setup.py --only 
 | Pack | Installed location | Contents |
 |---|---|---|
 | `inputs` | `benchmark/heldout/` | 571 ordered JSON files with 128 draws each |
-| `runtime` | `evaluation/rendering/bundles/` | 264 frozen JavaScript programs selected by [tasks.json](benchmark/tasks.json) |
+| `runtime` | `evaluation/rendering/bundles/` | 264 frozen JavaScript programs linked from the [dataset](dataset/) |
 | `results` | `experiments/data/` | Two NumPy archives covering 15,988 submissions and 2,046,464 scored positions, including failures |
 
 `python scripts/setup.py --local /path/to/zips` uses local packs. `python scripts/setup.py --only inputs --generate` regenerates the inputs without a download. Checksums for each ZIP and its extracted tree are pinned in [assets.json](scripts/assets.json). Existing files that differ are never overwritten by the installer.
@@ -69,6 +72,8 @@ python evaluation/evaluate.py C --vue examples/smartadp/Incomplete.vue
 ```
 
 Use `--piccl factory.js` for a PiCCL factory. Run only reviewed submissions in an isolated environment. The browser host does not safely sandbox arbitrary code.
+
+The sampler and scoring CLI use up to four workers by default. Set `--workers 1` for serial runs. Browser workers operate on whole groups of 16, with fresh contexts and the original software rasterizer. The three data packs are reused unchanged from v1.1.0.
 
 ## Reproduction scope
 

@@ -1,0 +1,31 @@
+# bivariate-b1
+
+[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+
+![Reference rendering](example.png)
+
+**Design** `bivariate-b1` · **Catalog anchor** `f808b556a873-p006-4729dadecb:26`
+
+Multi-Criteria Decision Analysis for Aiding Glyph Design, p. 6, Fig. 4, panel b1，第 1 行第 1 列
+
+**Drawing source**  [BivariateGlyph.vue](../../glyphs/bivariate/BivariateGlyph.vue)
+
+**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+
+~~~json
+{
+  "d1": 0,
+  "d2": 4
+}
+~~~
+
+[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+
+### Run from the repository root
+
+Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
+
+~~~sh
+python evaluation/evaluate.py bivariate-b1 --example public.png
+python evaluation/evaluate.py bivariate-b1 --reference target.png --index 0
+~~~

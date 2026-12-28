@@ -1,0 +1,105 @@
+{
+  "fields": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "nested-pie",
+        "split-rose",
+        "split-arcs"
+      ]
+    },
+    "record": {
+      "type": "object",
+      "fields": {
+        "counts": {
+          "type": "object",
+          "fields": {
+            "holder": {
+              "type": "integer",
+              "min": 0,
+              "max": 900,
+              "nullable": true
+            },
+            "buyer": {
+              "type": "integer",
+              "min": 0,
+              "max": 900,
+              "nullable": true
+            },
+            "seller": {
+              "type": "integer",
+              "min": 0,
+              "max": 900,
+              "nullable": true
+            }
+          }
+        },
+        "correlations": {
+          "type": "object",
+          "fields": {
+            "holder": {
+              "type": "number",
+              "min": -1,
+              "max": 1,
+              "nullable": true
+            },
+            "buyer": {
+              "type": "number",
+              "min": -1,
+              "max": 1,
+              "nullable": true
+            },
+            "seller": {
+              "type": "number",
+              "min": -1,
+              "max": 1,
+              "nullable": true
+            }
+          }
+        }
+      },
+      "nullable": true
+    },
+    "options": {
+      "type": "object",
+      "fields": {
+        "countAtFullRadius": {
+          "type": "integer",
+          "min": 1300,
+          "max": 2300
+        },
+        "sizeScaling": {
+          "type": "enum",
+          "values": [
+            "area",
+            "radius"
+          ]
+        }
+      }
+    }
+  },
+  "constraints": "三个已知相关值落在 −1–1。可选范式、规模参考及原图视框独立；使用原有库存正文例而不是把已拟合外观当成计数。 当三类数值均已知，合计不超过正的整数尺度；数值局部未知时不推断总人数。",
+  "states": {
+    "zero": "零相关不绘其弧；零规模没有人员编码。",
+    "null": "整记录和单项可明确未知。",
+    "missing": "可选字段按组件默认行为处理，必填字段缺失为无效输入。",
+    "empty": "必填对象不可为空；数组仅在合法域允许时可空。"
+  },
+  "relativeCaps": [
+    {
+      "paths": [
+        [
+          "record",
+          "counts",
+          "*"
+        ]
+      ],
+      "maxFrom": [
+        "options",
+        "countAtFullRadius"
+      ],
+      "sum": true,
+      "skipUnknown": true
+    }
+  ]
+}

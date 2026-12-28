@@ -1,0 +1,31 @@
+# distance-cartographic
+
+[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+
+![Reference rendering](example.png)
+
+**Design** `distance-cartographic` · **Catalog anchor** `8a7e9a7a8982-p007-b0702ce436:7`
+
+Visual Encoding of Dissimilarity Data via Topology-Preserving Map Deformation, p. 7, Fig. 8, panel c
+
+**Drawing source**  [DistanceAdjustmentGlyph.vue](../../glyphs/distance-adjustment/DistanceAdjustmentGlyph.vue)
+
+**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+
+~~~json
+{
+  "error": 0.86,
+  "angle": 0
+}
+~~~
+
+[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+
+### Run from the repository root
+
+Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
+
+~~~sh
+python evaluation/evaluate.py distance-cartographic --example public.png
+python evaluation/evaluate.py distance-cartographic --reference target.png --index 0
+~~~

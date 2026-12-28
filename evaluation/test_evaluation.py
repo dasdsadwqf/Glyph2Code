@@ -13,6 +13,15 @@ class Evaluation(unittest.TestCase):
         self.assertAlmostEqual(loss(red,b),2/3)
         self.assertAlmostEqual(e.aggregate([0.]*127+[1.]),0.3987,places=4)
         self.assertEqual(e.aggregate([1.]*128),1.)
+    def test_ordered_groups(self):
+        # The last group can be partial. Its failure index is relative to that group.
+        result=e.combine("C", 19, [(16,[0.,1.,0.],[1]),(0,[0.]*16,[])])
+        self.assertEqual(result['failed'],[17])
+        self.assertEqual(result['loss'],[0.]*17+[1.,0.])
+        with self.assertRaises(ValueError):
+            e.combine("C", 19, [(0,[0.]*16,[]),(0,[0.]*3,[])])
+        with self.assertRaises(ValueError):
+            e.combine("C", 19, [(0,[0.]*16,[])])
     def test_tasks(self):
         self.assertEqual(len(e.tasks),571)
         self.assertEqual(sum(d['nested'] for d in e.domains.values()),56)

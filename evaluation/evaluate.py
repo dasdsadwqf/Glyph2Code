@@ -1,5 +1,10 @@
 """Offline Vue scoring entry point. Only run reviewed code in a disposable environment."""
 from contextlib import contextmanager
+from concurrent.futures import ThreadPoolExecutor
+from collections.abc import Mapping
+from functools import lru_cache
+import protocol
+from protocol import contract, scoring, public_value
 from pathlib import Path
 import argparse, json, hashlib, math, re, subprocess, sys, tempfile
 import cv2
@@ -10,8 +15,7 @@ sys.path[:0]=[str(HERE/d) for d in ('rendering','scoring','sampling')]
 from assets import ROOT, resolve
 import policy as p
 import native
-from regenerate import draw
-from materialize import public_value, records as frozen_draws
+from regenerate import draw, records as frozen_draws
 
 def load(name):
     return json.loads((ROOT/name).read_bytes())
@@ -19,8 +23,34 @@ def load(name):
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
-tasks=load('benchmark/tasks.json')
-domains=load('benchmark/domains.json')
+class TaskView(Mapping):
+    """Load only the selected design for single-task runs."""
+    def __init__(self, resolve):
+        self.resolve = lru_cache(maxsize=None)(resolve)
+    def __getitem__(self, key):
+        return self.resolve(key)
+    def __iter__(self):
+        return iter(protocol.tasks)
+    def __len__(self):
+        return len(protocol.tasks)
+
+
+tasks = TaskView(protocol.reference)
+domains = TaskView(protocol.domain)
+SAMPLES = protocol.sampling['samples']
+GROUP = scoring['groupSize']
+FAILURE = scoring['failureLoss']
+LAMBDA = scoring['lambda']
+if (scoring['metric'], scoring['background'], scoring['backingPolicy'],
+    scoring['viewport'], scoring['deviceScale'], scoring['taskAggregation'],
+    scoring['benchmarkAggregation']) != (
+    'foreground-alpha-rgb-v1', 'transparent', 'structural-and-semantic-v3',
+    256, 4, 'log-mean-exp', 'mean-of-tasks'):
+    raise ValueError('Unsupported renderer or score protocol')
+if (type(GROUP) is not int or not 1 <= GROUP <= SAMPLES or
+        not 0 <= FAILURE <= 1 or not 0 < LAMBDA <= 700):
+    raise ValueError('Invalid scoring settings')
+
 spec=load('evaluation/rendering/backings.json')
 runtime=ROOT/'evaluation/rendering'
 cv2.setNumThreads(1)
@@ -28,12 +58,7 @@ cv2.setNumThreads(1)
 def aggregate(values):
     if not len(values) or not all(0<=v<=1 for v in values):
         raise ValueError('Expected nonempty losses in [0,1]')
-    return math.log(math.fsum(math.exp(8*v) for v in values)/len(values))/8
-
-def contract(n):
-    raw=(ROOT/'benchmark'/'tasks'/n/'contract.json').read_bytes()
-    if digest(raw)!=tasks[n]['contractSHA256']:raise ValueError('Changed contract: '+n)
-    return json.loads(raw)
+    return math.log(math.fsum(math.exp(LAMBDA*v) for v in values)/len(values))/LAMBDA
 
 def to_public(n,record):
     return public_value(domains[n]['nested'],record)
@@ -174,25 +199,75 @@ def pred_batch(driver,n,items,src,js,piccl=False):
         result[i]=im if n in p.EXTRA or n in p.SEMANTIC else p.foreground(im)
     return result,errors
 
-def evaluate(driver,n,path,count,directory=None,piccl=False):
+def combine(n, count, chunks):
+    losses, failed = [], []
+    for start, values, errors in sorted(chunks, key=lambda c:c[0]):
+        if start != len(losses) or len(values) != min(GROUP,count-start):
+            raise ValueError('Missing or duplicate render group')
+        losses.extend(values)
+        failed.extend(start+i for i in errors)
+    if len(losses) != count:
+        raise ValueError('Incomplete render groups')
+    return dict(task=n,count=count,score=aggregate(losses),loss=losses,failed=failed)
+
+
+def parallel_evaluate(channel,n,path,count,directory=None,piccl=False,workers=4):
+    return evaluate(None,n,path,count,directory,piccl,channel=channel,workers=workers)
+
+
+def evaluate(driver,n,path,count,directory=None,piccl=False,*,channel='msedge',workers=1):
+    if not 1 <= count <= SAMPLES or not 1 <= workers <= 8:
+        raise ValueError('Invalid input count or worker count')
     xs=records(n)[:count]
+    def failure(**reason):
+        return dict(task=n,count=count,score=FAILURE,loss=[FAILURE]*count,
+                    failed=list(range(count)),**reason)
     try:
         if piccl:src,js=path.read_text(encoding='utf-8-sig'),None
         else:src,js=compile_submission(path)
     except ValueError as exc:
-        return dict(task=n,count=count,score=1.,loss=[1.]*count,failed=list(range(count)),compile_error=str(exc))
-    losses=[];failed=[]
-    for start in range(0,count,16):
-        batch=xs[start:start+16]
-        ref=ref_batch(driver,n,batch,directory)
-        try:pred,errors=pred_batch(driver,n,batch,src,js,piccl)
-        except BrowserTimeout as exc:
-            if not piccl or 'wait_for_function' not in str(exc):raise
-            return dict(task=n,count=count,score=1.,loss=[1.]*count,failed=list(range(count)),factory_error=str(exc)[:150])
-        for i,target in enumerate(ref):
-            if i in errors:failed.append(start+i)
-            losses.append(1. if i in errors else p.loss(target,pred[i]))
-    return dict(task=n,count=count,score=aggregate(losses),loss=losses,failed=failed)
+        return failure(compile_error=str(exc))
+
+    def run(b, starts):
+        parts = []
+        for start in starts:
+            batch=xs[start:start+GROUP]
+            ref=ref_batch(b,n,batch,directory)
+            pred, errors=pred_batch(b,n,batch,src,js,piccl)
+            failed=[i for i in range(len(batch)) if i in errors]
+            losses=[FAILURE if i in errors else p.loss(target,pred[i])
+                    for i,target in enumerate(ref)]
+            parts.append((start,losses,failed))
+            del ref,pred
+        return parts
+
+    versions = set()
+    def isolated(starts):
+        # A Playwright instance never crosses threads. Each original group still
+        # gets fresh, separate contexts for reference, public and held-out input.
+        with browser(channel) as b:
+            versions.add(b.version)
+            return run(b,starts)
+
+    starts = range(0,count,GROUP)
+    workers = min(workers,len(starts))
+    try:
+        if workers == 1:
+            chunks = run(driver,starts) if driver is not None else isolated(starts)
+        else:
+            groups = [starts[i::workers] for i in range(workers)]
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                chunks = [chunk for part in pool.map(isolated,groups) for chunk in part]
+    except BrowserTimeout as exc:
+        if not piccl or 'wait_for_function' not in str(exc):raise
+        return failure(factory_error=str(exc)[:150])
+    result = combine(n,count,chunks)
+    if versions:
+        if len(versions) != 1:
+            raise RuntimeError("Browser versions changed during evaluation")
+        result["browser"] = versions.pop()
+    return result
+
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
@@ -206,12 +281,18 @@ def main():
     act.add_argument('--draws',action='store_true',help='Write all held-out inputs as JSON to stdout')
     act.add_argument('--reference',type=Path,help='Write transparent reference PNG for --index')
     cli.add_argument('--index',type=int,default=0)
-    cli.add_argument('--count',type=int,default=128,help='Use 128 for the complete protocol. Short runs are diagnostics.')
+    cli.add_argument('--count',type=int,default=SAMPLES,help='Short runs are diagnostics.')
+    cli.add_argument('--workers',type=int,default=4,choices=range(1,9),help='Independent browser workers for scoring')
     args=cli.parse_args();n=args.task
-    if n not in tasks or not 0<=args.index<128 or not 1<=args.count<=128:
-        cli.error('Unknown task, index outside 0..127, or count outside 1..128')
+    if n not in tasks or not 0<=args.index<SAMPLES or not 1<=args.count<=SAMPLES:
+        cli.error(f'Unknown task, index outside 0..{SAMPLES-1}, or count outside 1..{SAMPLES}')
     if args.draws:
         print(json.dumps([to_public(n,x) for x in records(n)]));return
+    if (args.vue or args.piccl) and args.workers>1 and args.count>GROUP:
+        info=parallel_evaluate(args.channel,n,args.vue or args.piccl,args.count,args.papers,
+                               bool(args.piccl),args.workers)
+        print(json.dumps(info,indent=2))
+        return
     with browser(args.channel) as driver:
         if args.vue or args.piccl:
             info=evaluate(driver,n,args.vue or args.piccl,args.count,args.papers,bool(args.piccl))

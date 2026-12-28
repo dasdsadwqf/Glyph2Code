@@ -41,9 +41,9 @@ class ReleaseTests(unittest.TestCase):
         instances = read("dataset/instances.json")
         self.assertEqual(len(instances), 14826)
         self.assertEqual(set(v["designId"] for v in instances.values()), set(index))
-        self.assertEqual(sum(not x["tasks"] for x in index.values()), 43)
+        self.assertEqual(sum(not x["variants"] for x in index.values()), 43)
         for design, entry in index.items():
-            if not entry["tasks"]:
+            if not entry["variants"]:
                 self.assertEqual(read(entry["input"])["design"], design)
                 self.assertEqual(instances[entry["instance"]]["designId"],design)
                 if entry["example"]:
@@ -51,13 +51,18 @@ class ReleaseTests(unittest.TestCase):
                 else:
                     self.assertIn(design, ("matchpad-metaphor", "chung-rugby-sorting"))
                 self.assertTrue((ROOT / entry["source"]).is_file())
-        self.assertEqual(sorted(k for entry in index.values() for k in entry["tasks"]), sorted(tasks))
-        for key, task in tasks.items():
-            obj = index[task["designId"]]["tasks"][key]
-            self.assertEqual(obj["anchor"], task["frozenAnchor"])
-            self.assertEqual(instances[obj["anchor"]]["designId"],task["designId"])
-            self.assertEqual(obj["runtime"], "evaluation/rendering/" + task["bundle"])
-            self.assertEqual(obj["heldout"], "benchmark/heldout/" + key + ".json")
+        variants = {(d,v) for d,obj in index.items() for v in obj["variants"]}
+        self.assertEqual({(row["designId"],row.get("variant","default")) for row in tasks.values()}, variants)
+        self.assertEqual(len(variants), len(tasks))
+        self.assertEqual(set(tasks),set(read("experiments/input-digests.json")))
+        for key, selector in tasks.items():
+            self.assertLessEqual(set(selector),{"designId","variant"})
+            design = selector["designId"]
+            obj = index[design]["variants"][selector.get("variant","default")]
+            task = read(obj["reference"])
+            self.assertEqual(instances[task["frozenAnchor"]]["designId"],design)
+            self.assertIn("fields", read(obj["domain"]))
+            self.assertRegex(task["bundle"], r"^bundles/[a-f0-9]{64}\.js$")
             for path in obj["related"]:
                 self.assertTrue((ROOT / path).is_file())
             self.assertTrue((ROOT / obj["source"]).is_file())
@@ -71,6 +76,9 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn(Path(obj["source"]).name, page)
             self.assertIn("contract.json", page)
             self.assertIn(key, page)
+            self.assertIn("](contract.json)", page)
+            if obj["example"]:
+                self.assertIn("](example.png)", page)
 
     def test_archive_boundaries(self):
         with tempfile.TemporaryDirectory() as tmp:

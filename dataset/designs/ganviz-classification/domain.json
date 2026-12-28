@@ -1,0 +1,133 @@
+{
+  "fields": {
+    "mode": {
+      "type": "enum",
+      "values": [
+        "legend"
+      ]
+    },
+    "record": {
+      "type": "object",
+      "fields": {
+        "groupId": {
+          "type": "enum",
+          "values": [
+            "synthetic"
+          ]
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "a",
+                  "b",
+                  "c",
+                  "d"
+                ]
+              },
+              "truth": {
+                "type": "enum",
+                "values": [
+                  "real",
+                  "fake"
+                ]
+              },
+              "prediction": {
+                "type": "enum",
+                "values": [
+                  null
+                ]
+              },
+              "realProbability": {
+                "type": "number",
+                "min": 0,
+                "max": 1,
+                "nullable": true
+              },
+              "pixels": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    ]
+                  }
+                ],
+                "nullable": true
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 4,
+          "nullable": true,
+          "uniqueBy": [
+            "id"
+          ],
+          "sampleWithoutReplacement": true
+        }
+      }
+    },
+    "options": {
+      "type": "object",
+      "fields": {
+        "predictionMode": {
+          "type": "enum",
+          "values": [
+            "score"
+          ]
+        },
+        "threshold": {
+          "type": "number",
+          "min": 0,
+          "max": 1
+        },
+        "category": {
+          "type": "enum",
+          "values": [
+            "TP",
+            "TN",
+            "FP",
+            "FN"
+          ]
+        }
+      }
+    }
+  },
+  "states": {
+    "zero": "灰度和概率的零有效；零计数表示已知无对应样本。",
+    "null": "整个样本集、概率或图像无法提供时允许显式 null；prediction 固定为 null。",
+    "missing": "声明的身份、类别与概率等键须存在。",
+    "empty": "空样本集表示已知没有样本，与未知不同。"
+  },
+  "constraints": "ID 唯一。真实概率达到阈值时判为真实。源图的印刷计数保留在原图，评测输入单独合成。",
+  "referenceGuard": "ganviz-classification"
+}

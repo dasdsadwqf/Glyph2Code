@@ -1,0 +1,110 @@
+{
+  "fields": {
+    "values": {
+      "type": "union",
+      "variants": [
+        {
+          "type": "object",
+          "fields": {
+            "mode": {
+              "type": "enum",
+              "values": [
+                "display"
+              ]
+            },
+            "count": {
+              "type": "integer",
+              "min": 1,
+              "max": 25
+            },
+            "grades": {
+              "type": "object",
+              "fields": {
+                "sire": {
+                  "type": "enum",
+                  "values": [
+                    "zero",
+                    "few",
+                    "moderate",
+                    "many"
+                  ]
+                },
+                "novel": {
+                  "type": "enum",
+                  "values": [
+                    "zero",
+                    "few",
+                    "moderate",
+                    "many"
+                  ]
+                },
+                "dam": {
+                  "type": "enum",
+                  "values": [
+                    "zero",
+                    "few",
+                    "moderate",
+                    "many"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "fields": {
+            "mode": {
+              "type": "enum",
+              "values": [
+                "aggregate"
+              ]
+            },
+            "aggregate": {
+              "type": "enum",
+              "values": [
+                "mean",
+                "max"
+              ]
+            },
+            "offspring": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 15,
+              "items": {
+                "type": "object",
+                "fields": {
+                  "sire": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  },
+                  "novel": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  },
+                  "dam": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "constraints": "显示模式提供印刷数量与三项颜色档。聚合模式为 1–15 个后代且每项错误率在 [0,1]，未知项可空。",
+  "states": {
+    "zero": "零错误为 zero 灰白。",
+    "null": "单项未知将使该通道聚合未知。",
+    "missing": "拒绝。",
+    "empty": "拒绝。"
+  }
+}

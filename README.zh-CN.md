@@ -2,19 +2,19 @@
 
 给定一个公开示例、绘制要求和数据接口，生成一份组件代码。固定这份代码，依次换入 128 条留出记录，与参考组件在同一输入下的渲染结果配对比较。
 
-[**571 项任务**](benchmark/) · [612 个设计](dataset/) · [SmartAdP 示例](examples/smartadp/) · [完整离线数据包](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.1.0/Glyph2Code-v1.1.0-offline.zip) · [英文主页](README.md)
+[**571 项任务**](benchmark/) · [612 个设计](dataset/) · [SmartAdP 示例](examples/smartadp/) · [完整离线数据包](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip) · [英文主页](README.md)
 
 <p>
-  <a href="benchmark/tasks/C/"><img src="benchmark/tasks/C/example.png" width="113" alt="C"></a>
-  <a href="benchmark/tasks/D/"><img src="benchmark/tasks/D/example.png" width="113" alt="D"></a>
-  <a href="benchmark/tasks/E/"><img src="benchmark/tasks/E/example.png" width="113" alt="E"></a>
-  <a href="benchmark/tasks/agent-pie/"><img src="benchmark/tasks/agent-pie/example.png" width="113" alt="agent-pie"></a>
-  <a href="benchmark/tasks/tangram-duration/"><img src="benchmark/tasks/tangram-duration/example.png" width="113" alt="tangram-duration"></a>
-  <a href="benchmark/tasks/ovis-sea-level-threshold/"><img src="benchmark/tasks/ovis-sea-level-threshold/example.png" width="113" alt="ovis-sea-level-threshold"></a>
-  <a href="benchmark/tasks/maico-flower/"><img src="benchmark/tasks/maico-flower/example.png" width="113" alt="maico-flower"></a>
+  <a href="dataset/designs/C/"><img src="dataset/designs/C/example.png" width="113" alt="C"></a>
+  <a href="dataset/designs/D/"><img src="dataset/designs/D/example.png" width="113" alt="D"></a>
+  <a href="dataset/designs/E/"><img src="dataset/designs/E/example.png" width="113" alt="E"></a>
+  <a href="dataset/designs/agent-pie/"><img src="dataset/designs/agent-pie/example.png" width="113" alt="agent-pie"></a>
+  <a href="dataset/designs/tangram-duration/"><img src="dataset/designs/tangram-duration/example.png" width="113" alt="tangram-duration"></a>
+  <a href="dataset/designs/ovis/sea-level-threshold/"><img src="dataset/designs/ovis/sea-level-threshold/example.png" width="113" alt="ovis-sea-level-threshold"></a>
+  <a href="dataset/designs/maico-flower/"><img src="dataset/designs/maico-flower/example.png" width="113" alt="maico-flower"></a>
 </p>
 
-点击图形即可查看公开输入、对应源码、论文页图定位和运行命令。以 SmartAdP 为例，[C](benchmark/tasks/C/)、[D](benchmark/tasks/D/) 和 [E](benchmark/tasks/E/) 共用[绘图组件](dataset/glyphs/smartadp/SmartAdpGlyph.vue)。布局由配置选择，[几何函数](dataset/glyphs/_shared/smartadp.ts)负责将输入转成视觉标记。
+点击图形即可查看公开输入、对应源码、论文页图定位和运行命令。以 SmartAdP 为例，[C](dataset/designs/C/)、[D](dataset/designs/D/) 和 [E](dataset/designs/E/) 共用[绘图组件](dataset/glyphs/smartadp/SmartAdpGlyph.vue)。布局由配置选择，[几何函数](dataset/glyphs/_shared/smartadp.ts)负责将输入转成视觉标记。
 
 ## 从实例找到代码
 
@@ -23,9 +23,11 @@
 3. 打开任务页，`contract.json` 包含公开输入、接口和绘制规范。`source` 指向可阅读的绘制入口，`related` 列出相关实现。需要精确复现时，评测程序按 [任务清单](benchmark/tasks.json) 加载冻结程序和对应设置。一个组件可服务多个任务。
 4. 生成时仅使用当项题面、示例图和方法指令。参考代码、留出输入与得分只供评测。公开后的历史留出输入已无法作为保密测试集。
 
+运行 `python evaluation/protocol.py C output/C` 可单独导出题面和示例图。Benchmark 指定[生成要求](benchmark/generation.json)、[采样策略](benchmark/sampling.json)与[评分参数](benchmark/scoring.json)，执行程序放在 [evaluation](evaluation/)。
+
 ## 复算四个模型和七种方法
 
-在项目根目录使用 Python 3.11。解压[完整离线包](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.1.0/Glyph2Code-v1.1.0-offline.zip)后可跳过第一行。若按需下载，`--only results` 只取数值归档，`--only runtime` 只取参考程序，`--only inputs --generate` 可在本地重新生成输入。安装程序会核对压缩包和解压内容的 SHA-256，遇到不一致的现有文件会停止。
+在项目根目录使用 Python 3.11。解压[完整离线包](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip)后可跳过第一行。若按需下载，`--only results` 只取数值归档，`--only runtime` 只取参考程序，`--only inputs --generate` 可在本地重新生成输入。安装程序会核对压缩包和解压内容的 SHA-256，遇到不一致的现有文件会停止。
 
 ```sh
 python scripts/setup.py
@@ -36,6 +38,7 @@ python experiments/analysis/check_sampling.py
 python experiments/analysis/check_cases.py
 python evaluation/sampling/materialize.py --check
 python scripts/test_release.py
+python evaluation/test_protocol.py
 ```
 
 复算覆盖 15,988 份提交、2,046,464 个评分位置，含失败项。脚本将结果与[发布数据](experiments/results.json)核对，新表格写入 `experiments/generated/`。复算无需原始文献和模型 API。归档保留逐条误差和失败标记，未收录历史模型回复和全部生成代码，无法仅凭该包重绘每份历史提交。
@@ -52,6 +55,8 @@ python evaluation/evaluate.py C --reference target.png --index 0
 python evaluation/evaluate.py C --vue examples/smartadp/Complete.vue
 python evaluation/evaluate.py C --vue examples/smartadp/Incomplete.vue
 ```
+
+批量生成或校验输入和完整组件评分默认最多使用 4 个工作进程或浏览器。用 `--workers 1` 切回串行。三个数据分包沿用 v1.1.0，已安装的内容可直接复用。
 
 每条输入按 1024 × 1024 透明底渲染，比较前景覆盖和重叠部分的颜色。失败位置误差记为 1。每项先对 128 条误差做指数聚合，再对 571 项等权平均。详见[复现协议](PROTOCOL.md)。
 

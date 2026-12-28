@@ -1,0 +1,38 @@
+{
+  "fields": {
+    "samples": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 5,
+      "nullable": true,
+      "increasingKey": "t",
+      "items": {
+        "type": "object",
+        "fields": {
+          "t": {
+            "type": "number",
+            "min": 0,
+            "max": 4
+          },
+          "x": {
+            "type": "number",
+            "min": 0,
+            "max": 150
+          },
+          "y": {
+            "type": "number",
+            "min": 0,
+            "max": 130
+          }
+        }
+      }
+    }
+  },
+  "constraints": "已知样本的 t 必须严格递增，组件校验次序而不重新排序。允许相邻点位置重合，几何阶段仅去掉连续重复位置。",
+  "states": {
+    "zero": "t=0 是合法时刻，坐标零是合法坐标。全轨迹只有一个不同的位置时画定点。",
+    "null": "samples=null 保留采样未知状态，只画底面。",
+    "missing": "省略 samples 或任一采样分量均拒绝。",
+    "empty": "samples=[] 表示已知没有采样，只画底面。空记录仍拒绝。"
+  }
+}

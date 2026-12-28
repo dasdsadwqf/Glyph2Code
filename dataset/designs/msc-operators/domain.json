@@ -1,0 +1,149 @@
+{
+  "fields": {
+    "record": {
+      "type": "object",
+      "fields": {
+        "id": {
+          "type": "enum",
+          "values": [
+            "categories-demo"
+          ]
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "a",
+                  "b",
+                  "c",
+                  "d",
+                  "e"
+                ]
+              },
+              "key": {
+                "type": "enum",
+                "values": [
+                  "A",
+                  "B",
+                  "C",
+                  "D",
+                  null
+                ]
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 5,
+          "uniqueBy": [
+            "id"
+          ],
+          "sampleWithoutReplacement": true
+        }
+      }
+    },
+    "operator": {
+      "type": "union",
+      "variants": [
+        {
+          "type": "object",
+          "fields": {
+            "kind": {
+              "type": "enum",
+              "values": [
+                "input"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "fields": {
+            "kind": {
+              "type": "enum",
+              "values": [
+                "repeat"
+              ]
+            },
+            "step": {
+              "type": "tuple",
+              "items": [
+                {
+                  "type": "number",
+                  "min": 4,
+                  "max": 35
+                },
+                {
+                  "type": "number",
+                  "min": -10,
+                  "max": 10
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "fields": {
+            "kind": {
+              "type": "enum",
+              "values": [
+                "divide"
+              ]
+            },
+            "orientation": {
+              "type": "enum",
+              "values": [
+                "length"
+              ]
+            },
+            "gapRatio": {
+              "type": "number",
+              "min": 0,
+              "max": 0.6
+            }
+          }
+        },
+        {
+          "type": "object",
+          "fields": {
+            "kind": {
+              "type": "enum",
+              "values": [
+                "densify"
+              ]
+            },
+            "orientation": {
+              "type": "enum",
+              "values": [
+                "length"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "options": {
+      "type": "object",
+      "fields": {
+        "missing": {
+          "type": "enum",
+          "values": [
+            "exclude",
+            "separate"
+          ]
+        }
+      }
+    }
+  },
+  "states": {
+    "zero": "零间隔允许相邻子段连续。",
+    "null": "类别键可为 null，依选定策略处理。",
+    "missing": "对各算子提供专有参数，记录与策略必填。",
+    "empty": "空数据行代表无类别可绑定。"
+  },
+  "constraints": "ID 唯一。repeat 需要非零 step；divide 需要 length 和 gapRatio；densify 只提供 length；input 无额外参数。"
+}

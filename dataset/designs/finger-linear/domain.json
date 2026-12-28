@@ -1,0 +1,178 @@
+{
+  "fields": {
+    "branches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "fields": {
+          "id": {
+            "type": "enum",
+            "values": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9"
+            ]
+          },
+          "root": {
+            "type": "number",
+            "min": -20,
+            "max": 1300
+          },
+          "tip": {
+            "type": "number",
+            "min": -20,
+            "max": 1400
+          },
+          "width": {
+            "type": "number",
+            "min": 0.1,
+            "max": 80
+          },
+          "density": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "fields": {
+                "offset": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                },
+                "value": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                }
+              }
+            },
+            "minItems": 2,
+            "maxItems": 20,
+            "increasingKey": "offset",
+            "nullable": true
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 9,
+      "uniqueBy": [
+        "id"
+      ],
+      "sampleWithoutReplacement": true
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "fields": {
+          "from": {
+            "type": "enum",
+            "values": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9"
+            ]
+          },
+          "to": {
+            "type": "enum",
+            "values": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9"
+            ]
+          },
+          "fromDepth": {
+            "type": "number",
+            "min": -20,
+            "max": 1400
+          },
+          "toDepth": {
+            "type": "number",
+            "min": -20,
+            "max": 1400
+          },
+          "highlighted": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ],
+            "optional": true
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 32
+    },
+    "positions": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "min": -10,
+        "max": 2400
+      },
+      "minItems": 0,
+      "maxItems": 32,
+      "nullable": true
+    },
+    "connection": {
+      "type": "enum",
+      "values": [
+        "horizontal",
+        "arcs"
+      ]
+    },
+    "selected": {
+      "type": "array",
+      "items": {
+        "type": "enum",
+        "values": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 9,
+      "uniqueItems": true
+    }
+  },
+  "constraints": "分枝 ID 唯一；尖端深度不小于根深度；连接深度必须在两端分枝范围内。连边形成无环森林；位置唯一且与分枝一一对应。密度采样从 0 至 1 严格递增。",
+  "states": {
+    "zero": "同一根尖深度产生零长分枝；深度零和密度零均可给出。",
+    "null": "密度数组为 null 表示未知；位置数组为 null 启用默认排布。",
+    "missing": "各主要字段显式提交；单条线的高亮可省略。",
+    "empty": "如果没有分枝，也应提交空连边、空选项和无显式位置。"
+  },
+  "referenceGuard": "finger-linear",
+  "subsetOfKeys": [
+    {
+      "source": "branches",
+      "target": "selected",
+      "key": "id"
+    }
+  ]
+}

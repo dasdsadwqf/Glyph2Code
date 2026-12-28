@@ -4,9 +4,9 @@ from pathlib import Path
 import numpy as np
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root.parents[1]/'evaluation/sampling'))
-from regenerate import draw
+from regenerate import draw, protocol
 def read(path):return json.loads((root/path).read_bytes())
-t=read('../../benchmark/domains.json')
+t={n:protocol.domain(n) for n in protocol.tasks}
 a=read('example/diagnostic-cases.json')
 q=read('example/quality-sample.json')
 p=q['problems']
@@ -67,7 +67,7 @@ for mask in [d['units']>0,d['units']==0]:
 assert (d['units']>0).sum()==270
 assert np.array_equal(y[d['units']>0].mean(0).argmin(0),[1,0,0,1,0,0,0])
 assert not y[d['units']==0].mean(0).argmin(0).any()
-assert sum(len(set(json.dumps(r,sort_keys=True)for r in [z['published_record']]+[v['record']for v in z['records']]))==2 for z in t.values())==5
+assert sum(len(set(json.dumps(r,sort_keys=True)for r in [z['published_record']]+z['extraPublic']))==2 for z in t.values())==5
 nr=0;changes=[]
 items=list(d['task']);i=items.index
 obs={c:d[c] for c in ['loss','failed']}

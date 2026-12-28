@@ -1,0 +1,36 @@
+# merge-consistency-quantiles
+
+[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+
+![Reference rendering](example.png)
+
+**Design** `merge-consistency-quantiles` · **Catalog anchor** `bda1f706a44e-p007-e928c525d6:15`
+
+A Structural Average of Labeled Merge Trees for Uncertainty Visualization, p. 7, Fig. 9, panel 右栏
+
+**Drawing source**  [MergeConsistencyGlyph.vue](../../glyphs/merge-consistency/MergeConsistencyGlyph.vue)
+
+**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+
+~~~json
+{
+  "values": [
+    0.388383,
+    0.528456,
+    0.585758,
+    0.681262,
+    0.776766
+  ]
+}
+~~~
+
+[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+
+### Run from the repository root
+
+Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
+
+~~~sh
+python evaluation/evaluate.py merge-consistency-quantiles --example public.png
+python evaluation/evaluate.py merge-consistency-quantiles --reference target.png --index 0
+~~~

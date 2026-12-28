@@ -1,0 +1,35 @@
+# D
+
+[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+
+![Reference rendering](example.png)
+
+**Design** `D` · **Catalog anchor** `4151f1421203-p006-1ff30d0e74:4`
+
+SmartAdP: Visual Analytics of Large-scale Taxi Trajectories for Selecting Billboard Locations, p. 6, Fig. 3, panel D
+
+Shared layouts · [C](../C/) · [D](./) · [E](../E/) · [Run the SmartAdP example](../../../examples/smartadp/)
+
+**Drawing source**  [SmartAdpGlyph.vue](../../glyphs/smartadp/SmartAdpGlyph.vue) · [smartadp.ts](../../glyphs/_shared/smartadp.ts)
+
+**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+
+~~~json
+{
+  "weekdayReach": 0.3333333333333333,
+  "weekendReach": 0.4,
+  "speed": 0.667,
+  "relativeCost": 1
+}
+~~~
+
+[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+
+### Run from the repository root
+
+Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
+
+~~~sh
+python evaluation/evaluate.py D --example public.png
+python evaluation/evaluate.py D --reference target.png --index 0
+~~~

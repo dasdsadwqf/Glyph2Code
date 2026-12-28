@@ -1,0 +1,111 @@
+{
+  "fields": {
+    "bins": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "fields": {
+          "low": {
+            "type": "number",
+            "min": 0.026,
+            "max": 0.592
+          },
+          "high": {
+            "type": "number",
+            "min": 0.026,
+            "max": 0.592
+          },
+          "density": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        }
+      },
+      "nonOverlapping": {
+        "start": "low",
+        "end": "high",
+        "tolerance": 1e-09
+      }
+    },
+    "statistics": {
+      "type": "object",
+      "fields": {
+        "low": {
+          "type": "number",
+          "min": 0.026,
+          "max": 0.592,
+          "nullable": true
+        },
+        "q1": {
+          "type": "number",
+          "min": 0.026,
+          "max": 0.592,
+          "nullable": true
+        },
+        "median": {
+          "type": "number",
+          "min": 0.026,
+          "max": 0.592
+        },
+        "q3": {
+          "type": "number",
+          "min": 0.026,
+          "max": 0.592,
+          "nullable": true
+        },
+        "high": {
+          "type": "number",
+          "min": 0.026,
+          "max": 0.592,
+          "nullable": true
+        },
+        "mean": {
+          "type": "number",
+          "min": 0.12,
+          "max": 0.51
+        },
+        "sigma": {
+          "type": "enum",
+          "values": [
+            null
+          ]
+        },
+        "skew": {
+          "type": "number",
+          "min": -1.05,
+          "max": 1.05,
+          "nullable": true
+        },
+        "kurtosis": {
+          "type": "enum",
+          "values": [
+            null
+          ]
+        },
+        "tailing": {
+          "type": "enum",
+          "values": [
+            null
+          ]
+        }
+      },
+      "orderedKeys": [
+        "low",
+        "q1",
+        "median",
+        "q3",
+        "high"
+      ]
+    }
+  },
+  "constraints": "每个密度箱的下界小于上界，按原顺序检查前箱上界不越过后箱下界 （保留渲染器 1e-9 舍入容差）。五数概括忽略缺失项后必须非降；均值和中位数必须显式提供。",
+  "states": {
+    "zero": "密度零产生零宽层。标准化矩零省略对应三角或帽。",
+    "null": "均值、中位数和密度字段拒绝 null；其余按变体仅在合法未知状态允许。",
+    "missing": "拒绝",
+    "empty": "空 bins 可省略背景直方图，统计标记仍绘制。"
+  }
+}

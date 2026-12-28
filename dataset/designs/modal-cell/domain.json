@@ -1,0 +1,118 @@
+{
+  "fields": {
+    "mode": {
+      "type": "enum",
+      "values": [
+        "embedded",
+        "circles",
+        "bars"
+      ]
+    },
+    "record": {
+      "type": "object",
+      "fields": {
+        "id": {
+          "type": "enum",
+          "values": [
+            "input"
+          ]
+        },
+        "flows": {
+          "type": "union",
+          "variants": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "min": 0,
+                "max": 20
+              },
+              "minItems": 0,
+              "maxItems": 0
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 20
+                      },
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 20
+                      },
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 20
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 20
+                      },
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 20
+                      },
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 20
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 20
+                      },
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 20
+                      },
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 20
+                      }
+                    ]
+                  }
+                ]
+              },
+              "minItems": 12,
+              "maxItems": 12,
+              "nullable": true
+            }
+          ],
+          "nullable": true
+        }
+      },
+      "nullable": true
+    }
+  },
+  "constraints": "流量数组只接受长度 0 或 12，方向下依次三距离档、每档三交通方式，数量为非负整数且不超过共同总量。方向槽顺序固定。",
+  "states": {
+    "zero": "所有计数为 0 时出现零流量状态。",
+    "null": "整环流量可用 null 声明未知。",
+    "missing": "计数明确提交；部分张量不合法。",
+    "empty": "没有记录的格网可给空流量数组。"
+  }
+}

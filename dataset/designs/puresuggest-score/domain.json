@@ -1,0 +1,89 @@
+{
+  "fields": {
+    "record": {
+      "type": "object",
+      "fields": {
+        "kind": {
+          "type": "enum",
+          "values": [
+            "author"
+          ]
+        },
+        "initials": {
+          "type": "enum",
+          "values": [
+            "AB",
+            "ZX",
+            "CM"
+          ]
+        },
+        "selectedPublications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "fields": {
+              "score": {
+                "type": "integer",
+                "min": 0,
+                "max": 40,
+                "nullable": true
+              },
+              "firstAuthor": {
+                "type": "enum",
+                "values": [
+                  false,
+                  true,
+                  null
+                ]
+              },
+              "recent": {
+                "type": "enum",
+                "values": [
+                  false,
+                  true,
+                  null
+                ]
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 8,
+          "nullable": true
+        },
+        "weighting": {
+          "type": "object",
+          "fields": {
+            "considerPublicationScore": {
+              "type": "enum",
+              "values": [
+                false,
+                true
+              ]
+            },
+            "boostFirstAuthors": {
+              "type": "enum",
+              "values": [
+                false,
+                true
+              ]
+            },
+            "boostRecentPublications": {
+              "type": "enum",
+              "values": [
+                false,
+                true
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "states": {
+    "zero": "分数零或统计零是已知值。",
+    "null": "论文集和属性未知可用 null。",
+    "missing": "作者字段、论文数组和权重设置必填。",
+    "empty": "已知空论文集是零分与零计数。"
+  },
+  "constraints": "此契约采用作者记分支路。启用第一作者和近期加权时，对应项各乘二。"
+}

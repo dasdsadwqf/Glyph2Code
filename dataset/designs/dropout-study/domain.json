@@ -1,0 +1,123 @@
+{
+  "fields": {
+    "watched": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "fields": {
+          "from": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "to": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        }
+      },
+      "nonOverlapping": {
+        "start": "from",
+        "end": "to"
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 12,
+      "items": {
+        "type": "union",
+        "variants": [
+          {
+            "type": "object",
+            "fields": {
+              "kind": {
+                "type": "enum",
+                "values": [
+                  "pause"
+                ]
+              },
+              "at": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "fields": {
+              "kind": {
+                "type": "enum",
+                "values": [
+                  "rewatch"
+                ]
+              },
+              "at": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              "target": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            },
+            "orderedKeys": [
+              "target",
+              "at"
+            ],
+            "different": [
+              [
+                "at",
+                "target"
+              ]
+            ]
+          },
+          {
+            "type": "object",
+            "fields": {
+              "kind": {
+                "type": "enum",
+                "values": [
+                  "skip"
+                ]
+              },
+              "at": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              "target": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            },
+            "orderedKeys": [
+              "at",
+              "target"
+            ],
+            "different": [
+              [
+                "at",
+                "target"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "constraints": "同一段视频的 [0,1] 时间轴。观看段正长、由左至右且不重叠。暂停只有时刻，重看跳向早时刻，跳过跳向晚时刻。",
+  "states": {
+    "zero": "t=0 是原点。",
+    "null": "不接受。",
+    "missing": "仅暂停无 target。",
+    "empty": "观看段或点击列表可独立为空。"
+  }
+}

@@ -1,0 +1,34 @@
+# havior-target
+
+[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+
+![Reference rendering](example.png)
+
+**Design** `havior-target` · **Catalog anchor** `dedf5b86fff8-p008-404ea097b2:3`
+
+Save It for the “Hot” Day: An LLM-Empowered Visual Analytics System for Heat Risk Management, p. 8, Fig. 5
+
+**Drawing source**  [HaviorCasualtyGlyph.vue](../../glyphs/havior-casualty/HaviorCasualtyGlyph.vue)
+
+**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+
+~~~json
+{
+  "values": [
+    1,
+    3,
+    4
+  ]
+}
+~~~
+
+[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+
+### Run from the repository root
+
+Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
+
+~~~sh
+python evaluation/evaluate.py havior-target --example public.png
+python evaluation/evaluate.py havior-target --reference target.png --index 0
+~~~

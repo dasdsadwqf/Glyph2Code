@@ -1,0 +1,192 @@
+{
+  "fields": {
+    "record": {
+      "type": "object",
+      "fields": {
+        "groupId": {
+          "type": "enum",
+          "values": [
+            "测试群组"
+          ]
+        },
+        "records": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "测试1",
+                  "测试2",
+                  "测试3",
+                  "测试4"
+                ]
+              },
+              "probabilities": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "event": {
+                        "type": "enum",
+                        "values": [
+                          "read-email"
+                        ]
+                      },
+                      "probability": {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "event": {
+                        "type": "enum",
+                        "values": [
+                          "meeting"
+                        ]
+                      },
+                      "probability": {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "event": {
+                        "type": "enum",
+                        "values": [
+                          "view-task"
+                        ]
+                      },
+                      "probability": {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "nullable": false,
+          "uniqueBy": [
+            "id"
+          ],
+          "sampleWithoutReplacement": true
+        }
+      }
+    },
+    "options": {
+      "type": "object",
+      "fields": {
+        "categoryOrder": {
+          "type": "tuple",
+          "items": [
+            {
+              "type": "enum",
+              "values": [
+                "read-email"
+              ]
+            },
+            {
+              "type": "enum",
+              "values": [
+                "meeting"
+              ]
+            },
+            {
+              "type": "enum",
+              "values": [
+                "view-task"
+              ]
+            }
+          ]
+        },
+        "categoryColors": {
+          "type": "object",
+          "fields": {
+            "read-email": {
+              "type": "enum",
+              "values": [
+                "#4393c3"
+              ]
+            },
+            "meeting": {
+              "type": "enum",
+              "values": [
+                "#d97f51"
+              ]
+            },
+            "view-task": {
+              "type": "enum",
+              "values": [
+                "#8ba765"
+              ]
+            }
+          }
+        },
+        "maxAlternativeLevels": {
+          "type": "integer",
+          "min": 0,
+          "max": 2
+        },
+        "probabilityThreshold": {
+          "type": "number",
+          "min": 0,
+          "max": 1
+        },
+        "grayRange": {
+          "type": "tuple",
+          "items": [
+            {
+              "type": "enum",
+              "values": [
+                "#f1f1f1"
+              ]
+            },
+            {
+              "type": "enum",
+              "values": [
+                "#303030"
+              ]
+            }
+          ]
+        },
+        "selectedPath": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 3,
+          "items": {
+            "type": "enum",
+            "values": [
+              "read-email",
+              "meeting",
+              "view-task"
+            ]
+          },
+          "optional": true
+        }
+      }
+    }
+  },
+  "constraints": "同群的已知记录共享首选事件。各行概率完整且总和为 1。记录 ID 唯一；同概率按既定类别顺序处理。路径必须可见并与已提供概率对应。",
+  "states": {
+    "zero": "单事件概率可为零，在合法归一分布中仍保留类别。",
+    "null": "本版评测只覆盖已知且非空的预测组；未知状态另保留。",
+    "missing": "可选字段按组件默认行为处理，必填字段缺失为无效输入。",
+    "empty": "本版的可见概率与人数比较需要至少一条记录。"
+  },
+  "referenceGuard": "prediction-rings"
+}

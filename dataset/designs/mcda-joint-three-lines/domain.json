@@ -1,0 +1,68 @@
+{
+  "fields": {
+    "readings": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "fields": {
+          "range": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -0.6,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": -0.6,
+                "max": 1
+              }
+            ],
+            "orderedSpan": {
+              "min": 0.0001
+            }
+          },
+          "normal": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -0.6,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": -0.6,
+                "max": 1
+              }
+            ],
+            "orderedSpan": {
+              "min": 0.0001
+            }
+          },
+          "sample": {
+            "type": "number",
+            "min": -0.515,
+            "max": 0.98,
+            "nullable": true
+          }
+        }
+      }
+    },
+    "jointSlot": {
+      "type": "integer",
+      "min": 0,
+      "max": 5
+    }
+  },
+  "constraints": "六个方向保持固定顺序。range、normal 端点必须升序且至少相差 .0001，合法范围 [-0.6, 1]。sample 取 [-0.515, 0.98] 内的位置或 null，正常区间、最大区间与个体标记分别提供。",
+  "states": {
+    "zero": "零读数位于图面的零位。jointSlot 为 0 时选择左上定位点。",
+    "null": "各方向的 sample 可显式为 null，此时无个体标记，其他图层照常显示。",
+    "missing": "拒绝",
+    "empty": "拒绝"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "fields": {
+    "hull": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "items": {
+        "type": "tuple",
+        "items": [
+          {
+            "type": "number",
+            "min": 0,
+            "max": 475
+          },
+          {
+            "type": "number",
+            "min": 0,
+            "max": 410
+          }
+        ]
+      }
+    },
+    "sites": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "fields": {
+          "id": {
+            "type": "enum",
+            "values": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "x": {
+            "type": "number",
+            "min": 0,
+            "max": 475
+          },
+          "y": {
+            "type": "number",
+            "min": 0,
+            "max": 410
+          },
+          "power": {
+            "type": "number",
+            "min": -14000,
+            "max": 6000
+          },
+          "shade": {
+            "type": "number",
+            "min": 0,
+            "max": 1,
+            "nullable": true
+          }
+        }
+      },
+      "uniqueFields": [
+        "id"
+      ]
+    },
+    "selected": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 4,
+      "items": {
+        "type": "enum",
+        "values": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "strokeWidth": {
+      "type": "number",
+      "min": 1,
+      "max": 9
+    }
+  },
+  "constraints": "凸包以顺时针或逆时针记录，允许共线段上的不同顶点，排除重复顶点和退化边界。最多 4 个站点（四个示例 ID），ID 和坐标二元组须分别唯一。选中 ID 无重复，且来自本记录现有站点。无站点时保留空单元。",
+  "states": {
+    "zero": "零 power 为合法基准权重；灰度零为黑。",
+    "null": "shade=null 使用中性色。",
+    "missing": "可选字段按组件默认行为处理，必填字段缺失为无效输入。",
+    "empty": "无站点时不生成单元。"
+  },
+  "subsetOfKeys": [
+    {
+      "source": "sites",
+      "target": "selected",
+      "key": "id"
+    }
+  ],
+  "referenceGuard": "finger-voronoi"
+}

@@ -1,0 +1,89 @@
+{
+  "fields": {
+    "record": {
+      "type": "union",
+      "variants": [
+        {
+          "type": "object",
+          "fields": {
+            "mode": {
+              "type": "enum",
+              "values": [
+                "published"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "fields": {
+            "mode": {
+              "type": "enum",
+              "values": [
+                "display"
+              ]
+            },
+            "ribbon": {
+              "type": "array",
+              "items": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 120,
+                    "max": 225
+                  },
+                  {
+                    "type": "number",
+                    "min": 93,
+                    "max": 487
+                  }
+                ]
+              },
+              "minItems": 2,
+              "maxItems": 5,
+              "distinctConsecutive": true
+            },
+            "direction": {
+              "type": "enum",
+              "values": [
+                "forward",
+                "reverse"
+              ]
+            },
+            "span": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            },
+            "fitBars": {
+              "type": "enum",
+              "values": [
+                "none",
+                "compact",
+                "wide",
+                "unknown"
+              ]
+            },
+            "stripes": {
+              "type": "enum",
+              "values": [
+                "solid",
+                "dense",
+                "coarse",
+                "unknown"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "constraints": "published 使用图 6 右侧的固定画法。display 的二维折线连续点不同。",
+  "states": {
+    "zero": "显示跨度为零则不画箭头、纹理或误差条。",
+    "null": "未知外观采用明确的 unknown 状态。",
+    "missing": "根据 mode 提供该状态的必需字段。",
+    "empty": "不能提供空折线。"
+  }
+}

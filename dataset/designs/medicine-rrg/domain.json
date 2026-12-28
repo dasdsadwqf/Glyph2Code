@@ -1,0 +1,163 @@
+{
+  "fields": {
+    "record": {
+      "type": "object",
+      "fields": {
+        "id": {
+          "type": "enum",
+          "values": [
+            "f2659782a724-p004-19666c5a21:1"
+          ]
+        },
+        "focus": {
+          "type": "union",
+          "variants": [
+            {
+              "type": "object",
+              "fields": {
+                "role": {
+                  "type": "enum",
+                  "values": [
+                    "physician"
+                  ]
+                },
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "d1",
+                    "d2"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "fields": {
+                "role": {
+                  "type": "enum",
+                  "values": [
+                    "patient"
+                  ]
+                },
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "p1",
+                    "p2"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "fields": {
+                "role": {
+                  "type": "enum",
+                  "values": [
+                    "medicine"
+                  ]
+                },
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "m1",
+                    "m2"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "prescriptions": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "fields": {
+              "physician": {
+                "type": "enum",
+                "values": [
+                  "d1",
+                  "d2",
+                  "d3"
+                ]
+              },
+              "patient": {
+                "type": "enum",
+                "values": [
+                  "p1",
+                  "p2",
+                  "p3"
+                ]
+              },
+              "medicine": {
+                "type": "enum",
+                "values": [
+                  "m1",
+                  "m2",
+                  "m3"
+                ]
+              }
+            }
+          },
+          "nullable": true
+        },
+        "selections": {
+          "type": "object",
+          "fields": {
+            "physician": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 3,
+              "items": {
+                "type": "enum",
+                "values": [
+                  "d1",
+                  "d2",
+                  "d3"
+                ]
+              },
+              "nullable": true
+            },
+            "patient": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 3,
+              "items": {
+                "type": "enum",
+                "values": [
+                  "p1",
+                  "p2",
+                  "p3"
+                ]
+              },
+              "nullable": true
+            },
+            "medicine": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 3,
+              "items": {
+                "type": "enum",
+                "values": [
+                  "m1",
+                  "m2",
+                  "m3"
+                ]
+              },
+              "nullable": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "constraints": "各选择 ID 归属对应表，焦点 ID 要与角色匹配，探针使用来源示例的角色和 ID。处方三元组只计算关系，不推断病人身份。",
+  "states": {
+    "zero": "零相关比例的槽不画色块；小的正比例保留可见高度。只有两张非焦点表的所有选中行配对均与焦点有处方共现时才画粗边框。",
+    "null": "prescriptions 或选择为 null 表示信息未知。",
+    "missing": "可选字段按组件默认行为处理，必填字段缺失为无效输入。",
+    "empty": "空选择显示没有当前选择。"
+  }
+}

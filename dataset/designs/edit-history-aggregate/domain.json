@@ -1,0 +1,142 @@
+{
+  "fields": {
+    "record": {
+      "type": "object",
+      "fields": {
+        "id": {
+          "type": "enum",
+          "values": [
+            "caller-edit-aggregate-4"
+          ]
+        },
+        "editors": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "example-editor-insert",
+                  "example-editor-delete",
+                  "example-editor-move"
+                ]
+              },
+              "revisionCount": {
+                "type": "integer",
+                "min": 0,
+                "max": 20,
+                "nullable": true
+              },
+              "representative": {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "type": {
+                        "type": "enum",
+                        "values": [
+                          "insert"
+                        ]
+                      },
+                      "byteDelta": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 800,
+                        "nullable": true
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "type": {
+                        "type": "enum",
+                        "values": [
+                          "delete"
+                        ]
+                      },
+                      "byteDelta": {
+                        "type": "integer",
+                        "min": -800,
+                        "max": 0,
+                        "nullable": true
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "type": {
+                        "type": "enum",
+                        "values": [
+                          "modify",
+                          "move",
+                          null
+                        ]
+                      },
+                      "byteDelta": {
+                        "type": "integer",
+                        "min": -800,
+                        "max": 800,
+                        "nullable": true
+                      }
+                    }
+                  }
+                ],
+                "nullable": true
+              }
+            }
+          },
+          "nullable": true,
+          "uniqueBy": [
+            "id"
+          ],
+          "sampleWithoutReplacement": true
+        }
+      },
+      "nullable": true
+    },
+    "options": {
+      "type": "object",
+      "fields": {
+        "byteArea": {
+          "type": "number",
+          "min": 0.8,
+          "max": 4
+        },
+        "revisionArea": {
+          "type": "number",
+          "min": 10,
+          "max": 75
+        },
+        "minMarkRadius": {
+          "type": "number",
+          "min": 1,
+          "max": 4
+        },
+        "gap": {
+          "type": "number",
+          "min": 1,
+          "max": 6
+        },
+        "padding": {
+          "type": "number",
+          "min": 2,
+          "max": 8
+        }
+      }
+    }
+  },
+  "constraints": "编辑者 ID 唯一。插入为非负变化，删除为非正，移动保留零字节例；样例保持原展示分组。不能把作者图中的代表动作当作所有详细修订。",
+  "states": {
+    "zero": "零变化不表示有新增/删除字节；移动仍有类别色。",
+    "null": "次数、代表修订或整条记录可未知。",
+    "missing": "可选字段按组件默认行为处理，必填字段缺失为无效输入。",
+    "empty": "无编辑者时显示空集状态。"
+  },
+  "referenceGuard": "edit-history-aggregate"
+}

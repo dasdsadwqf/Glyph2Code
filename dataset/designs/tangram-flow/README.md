@@ -1,0 +1,40 @@
+# tangram-flow
+
+[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+
+![Reference rendering](example.png)
+
+**Design** `tangram-flow` · **Reference source** `f743a0db62a8-p006-6d69272ad5:3` · **Catalog anchor** `f743a0db62a8-p006-6d69272ad5:1`
+
+Visualizing Proximity-Based Spatiotemporal Behavior of Museum Visitors using Tangram Diagrams, p. 6, Fig. 5, panel 5(b)
+
+**Drawing source**  [TangramGlyph.vue](../../glyphs/tangram/TangramGlyph.vue)
+
+**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+
+~~~json
+{
+  "angle": 0,
+  "sides": [
+    {
+      "size": 0.92517,
+      "share": 0.3981364821386203
+    },
+    {
+      "size": 0,
+      "share": 0
+    }
+  ]
+}
+~~~
+
+[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+
+### Run from the repository root
+
+Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
+
+~~~sh
+python evaluation/evaluate.py tangram-flow --example public.png
+python evaluation/evaluate.py tangram-flow --reference target.png --index 0
+~~~

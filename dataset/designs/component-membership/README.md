@@ -34,6 +34,6 @@ Pie Chart Glyph Visualization of Uncertain Connected Components, p. 2, Fig. 1, p
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py component-membership --example public.png
-python evaluation/evaluate.py component-membership --reference target.png --index 0
+node evaluation/evaluate.mjs component-membership --example public.png
+node evaluation/evaluate.mjs component-membership --reference target.png --index 0
 ~~~

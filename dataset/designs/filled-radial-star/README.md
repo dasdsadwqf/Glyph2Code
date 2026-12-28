@@ -23,6 +23,6 @@ An interactive 3D integration of parallel coordinates and star glyphs, p. 2, Fig
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py filled-radial-star --example public.png
-python evaluation/evaluate.py filled-radial-star --reference target.png --index 0
+node evaluation/evaluate.mjs filled-radial-star --example public.png
+node evaluation/evaluate.mjs filled-radial-star --reference target.png --index 0
 ~~~

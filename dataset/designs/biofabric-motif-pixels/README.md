@@ -23,6 +23,6 @@ Motif Simplification for BioFabric Network Visualizations: Improving Pattern Rec
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py biofabric-motif-pixels --example public.png
-python evaluation/evaluate.py biofabric-motif-pixels --reference target.png --index 0
+node evaluation/evaluate.mjs biofabric-motif-pixels --example public.png
+node evaluation/evaluate.mjs biofabric-motif-pixels --reference target.png --index 0
 ~~~

@@ -23,6 +23,6 @@ Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty, p. 3
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py flow-detail --example public.png
-python evaluation/evaluate.py flow-detail --reference target.png --index 0
+node evaluation/evaluate.mjs flow-detail --example public.png
+node evaluation/evaluate.mjs flow-detail --reference target.png --index 0
 ~~~

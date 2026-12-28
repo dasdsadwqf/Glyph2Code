@@ -34,6 +34,6 @@ Visual Analysis of Class Separations With Locally Linear Segments, p. 6, Fig. 4
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py linear-segment --example public.png
-python evaluation/evaluate.py linear-segment --reference target.png --index 0
+node evaluation/evaluate.mjs linear-segment --example public.png
+node evaluation/evaluate.mjs linear-segment --reference target.png --index 0
 ~~~

@@ -26,6 +26,6 @@ Structure-Based Suggestive Exploration: A New Approach for Effective Exploration
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py suggestive-neighbors --example public.png
-python evaluation/evaluate.py suggestive-neighbors --reference target.png --index 0
+node evaluation/evaluate.mjs suggestive-neighbors --example public.png
+node evaluation/evaluate.mjs suggestive-neighbors --reference target.png --index 0
 ~~~

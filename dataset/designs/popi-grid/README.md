@@ -46,6 +46,6 @@ PoPI: Glyph Designs for Collaborative Filtering on Interactive Tabletops, p. 2, 
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py popi-grid --example public.png
-python evaluation/evaluate.py popi-grid --reference target.png --index 0
+node evaluation/evaluate.mjs popi-grid --example public.png
+node evaluation/evaluate.mjs popi-grid --reference target.png --index 0
 ~~~

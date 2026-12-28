@@ -39,6 +39,6 @@ HoopInSight: Analyzing and Comparing Basketball Shooting Performance Through Vis
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py hoopinsight-shot --example public.png
-python evaluation/evaluate.py hoopinsight-shot --reference target.png --index 0
+node evaluation/evaluate.mjs hoopinsight-shot --example public.png
+node evaluation/evaluate.mjs hoopinsight-shot --reference target.png --index 0
 ~~~

@@ -29,6 +29,6 @@ Visualizing Tensor Normal Distributions at Multiple Levels of Detail, p. 1, Fig.
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py tensor-normal --example public.png
-python evaluation/evaluate.py tensor-normal --reference target.png --index 0
+node evaluation/evaluate.mjs tensor-normal --example public.png
+node evaluation/evaluate.mjs tensor-normal --reference target.png --index 0
 ~~~

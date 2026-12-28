@@ -66,6 +66,6 @@ Survey on Visual Analysis of Event Sequence Data, p. 8, Fig. 4, panel a
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py prediction-rings --example public.png
-python evaluation/evaluate.py prediction-rings --reference target.png --index 0
+node evaluation/evaluate.mjs prediction-rings --example public.png
+node evaluation/evaluate.mjs prediction-rings --reference target.png --index 0
 ~~~

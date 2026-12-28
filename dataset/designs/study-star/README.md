@@ -30,6 +30,6 @@ Out of the Plane: Flower versus Star Glyphs to Support High-Dimensional Explorat
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py study-star --example public.png
-python evaluation/evaluate.py study-star --reference target.png --index 0
+node evaluation/evaluate.mjs study-star --example public.png
+node evaluation/evaluate.mjs study-star --reference target.png --index 0
 ~~~

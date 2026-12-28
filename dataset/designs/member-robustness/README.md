@@ -32,6 +32,6 @@ Visualizing Confidence in Cluster-Based Ensemble Weather Forecast Analyses, p. 6
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py member-robustness --example public.png
-python evaluation/evaluate.py member-robustness --reference target.png --index 0
+node evaluation/evaluate.mjs member-robustness --example public.png
+node evaluation/evaluate.mjs member-robustness --reference target.png --index 0
 ~~~

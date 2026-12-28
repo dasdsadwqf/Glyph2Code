@@ -42,6 +42,6 @@ Comparing Personal Image Collections with PICTuReVis, p. 6, Fig. 6, panel b
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py picturevis-score --example public.png
-python evaluation/evaluate.py picturevis-score --reference target.png --index 0
+node evaluation/evaluate.mjs picturevis-score --example public.png
+node evaluation/evaluate.mjs picturevis-score --reference target.png --index 0
 ~~~

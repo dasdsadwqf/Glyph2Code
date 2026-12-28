@@ -71,6 +71,6 @@ ThreadStates: State-based Visual Analysis of Disease Progression, p. 4, Fig. 5, 
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py thread-states-numeric --example public.png
-python evaluation/evaluate.py thread-states-numeric --reference target.png --index 0
+node evaluation/evaluate.mjs thread-states-numeric --example public.png
+node evaluation/evaluate.mjs thread-states-numeric --reference target.png --index 0
 ~~~

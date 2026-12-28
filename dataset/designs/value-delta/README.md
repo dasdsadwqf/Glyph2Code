@@ -29,6 +29,6 @@ Measures of the Benefit of Direct Encoding of Data Deltas for Data Pair Relation
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py value-delta --example public.png
-python evaluation/evaluate.py value-delta --reference target.png --index 0
+node evaluation/evaluate.mjs value-delta --example public.png
+node evaluation/evaluate.mjs value-delta --reference target.png --index 0
 ~~~

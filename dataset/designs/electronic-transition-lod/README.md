@@ -30,6 +30,6 @@ Level of Detail Exploration of Electronic Transition Ensembles using Hierarchica
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py electronic-transition-lod --example public.png
-python evaluation/evaluate.py electronic-transition-lod --reference target.png --index 0
+node evaluation/evaluate.mjs electronic-transition-lod --example public.png
+node evaluation/evaluate.mjs electronic-transition-lod --reference target.png --index 0
 ~~~

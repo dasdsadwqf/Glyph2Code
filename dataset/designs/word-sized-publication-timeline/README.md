@@ -23,6 +23,6 @@ Word-Sized Graphics for Scientific Texts, p. 2, Fig. Figure 1b, panel b
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py word-sized-publication-timeline --example public.png
-python evaluation/evaluate.py word-sized-publication-timeline --reference target.png --index 0
+node evaluation/evaluate.mjs word-sized-publication-timeline --example public.png
+node evaluation/evaluate.mjs word-sized-publication-timeline --reference target.png --index 0
 ~~~

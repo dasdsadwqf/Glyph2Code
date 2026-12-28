@@ -29,6 +29,6 @@ KeywordMap: Attention-based Visual Exploration for Keyword Analysis, p. 8, Fig. 
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py keywordmap-rank --example public.png
-python evaluation/evaluate.py keywordmap-rank --reference target.png --index 0
+node evaluation/evaluate.mjs keywordmap-rank --example public.png
+node evaluation/evaluate.mjs keywordmap-rank --reference target.png --index 0
 ~~~

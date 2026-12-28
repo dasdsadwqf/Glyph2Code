@@ -50,6 +50,6 @@ Superellipsoid-based, Real Symmetric Traceless Tensor Glyphs Motivated by Nemati
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py nlc-comparison --example public.png
-python evaluation/evaluate.py nlc-comparison --reference target.png --index 0
+node evaluation/evaluate.mjs nlc-comparison --example public.png
+node evaluation/evaluate.mjs nlc-comparison --reference target.png --index 0
 ~~~

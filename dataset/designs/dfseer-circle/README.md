@@ -73,6 +73,6 @@ DFSeer: A Visual Analytics Approach to Facilitate Model Selection for Demand For
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py dfseer-circle --example public.png
-python evaluation/evaluate.py dfseer-circle --reference target.png --index 0
+node evaluation/evaluate.mjs dfseer-circle --example public.png
+node evaluation/evaluate.mjs dfseer-circle --reference target.png --index 0
 ~~~

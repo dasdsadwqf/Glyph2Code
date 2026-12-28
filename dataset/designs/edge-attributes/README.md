@@ -28,6 +28,6 @@ Representing Uncertainty in Graph Edges: An Evaluation of Paired Visual Variable
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py edge-attributes --example public.png
-python evaluation/evaluate.py edge-attributes --reference target.png --index 0
+node evaluation/evaluate.mjs edge-attributes --example public.png
+node evaluation/evaluate.mjs edge-attributes --reference target.png --index 0
 ~~~

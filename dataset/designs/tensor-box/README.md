@@ -27,6 +27,6 @@ An Evaluation of Glyph Perception for Real Symmetric Traceless Tensor Properties
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py tensor-box --example public.png
-python evaluation/evaluate.py tensor-box --reference target.png --index 0
+node evaluation/evaluate.mjs tensor-box --example public.png
+node evaluation/evaluate.mjs tensor-box --reference target.png --index 0
 ~~~

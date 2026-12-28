@@ -30,6 +30,6 @@ Generative Design Inspiration for Glyphs with Diatoms, p. 1, Fig. 1
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py diatom-city-stars --example public.png
-python evaluation/evaluate.py diatom-city-stars --reference target.png --index 0
+node evaluation/evaluate.mjs diatom-city-stars --example public.png
+node evaluation/evaluate.mjs diatom-city-stars --reference target.png --index 0
 ~~~

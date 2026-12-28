@@ -26,6 +26,6 @@ Superquadric Glyphs for Symmetric Second-Order Tensors, p. 4, Fig. 2, panel a，
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py symmetric-exponential --example public.png
-python evaluation/evaluate.py symmetric-exponential --reference target.png --index 0
+node evaluation/evaluate.mjs symmetric-exponential --example public.png
+node evaluation/evaluate.mjs symmetric-exponential --reference target.png --index 0
 ~~~

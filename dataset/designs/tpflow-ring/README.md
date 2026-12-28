@@ -54,6 +54,6 @@ TPFlow: Progressive Partition and Multidimensional Pattern Extraction for Large-
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py tpflow-ring --example public.png
-python evaluation/evaluate.py tpflow-ring --reference target.png --index 0
+node evaluation/evaluate.mjs tpflow-ring --example public.png
+node evaluation/evaluate.mjs tpflow-ring --reference target.png --index 0
 ~~~

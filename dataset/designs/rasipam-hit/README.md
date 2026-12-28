@@ -39,6 +39,6 @@ RASIPAM: Interactive Pattern Mining of Multivariate Event Sequences in Racket Sp
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py rasipam-hit --example public.png
-python evaluation/evaluate.py rasipam-hit --reference target.png --index 0
+node evaluation/evaluate.mjs rasipam-hit --example public.png
+node evaluation/evaluate.mjs rasipam-hit --reference target.png --index 0
 ~~~

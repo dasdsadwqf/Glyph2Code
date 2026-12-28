@@ -31,6 +31,6 @@ Tac-Miner: Visual Tactic Mining for Multiple Table Tennis Matches, p. 7, Fig. 5
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py tac-miner --example public.png
-python evaluation/evaluate.py tac-miner --reference target.png --index 0
+node evaluation/evaluate.mjs tac-miner --example public.png
+node evaluation/evaluate.mjs tac-miner --reference target.png --index 0
 ~~~

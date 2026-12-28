@@ -71,6 +71,6 @@ MAICO: A Visualization Design Study on AI-Assisted Music Composition, p. 5, Fig.
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py maico-pitch-strip --example public.png
-python evaluation/evaluate.py maico-pitch-strip --reference target.png --index 0
+node evaluation/evaluate.mjs maico-pitch-strip --example public.png
+node evaluation/evaluate.mjs maico-pitch-strip --reference target.png --index 0
 ~~~

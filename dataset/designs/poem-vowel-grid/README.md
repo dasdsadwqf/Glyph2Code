@@ -33,6 +33,6 @@ Rule-based Visual Mappings - with a Case Study on Poetry Visualization, p. 5, Fi
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py poem-vowel-grid --example public.png
-python evaluation/evaluate.py poem-vowel-grid --reference target.png --index 0
+node evaluation/evaluate.mjs poem-vowel-grid --example public.png
+node evaluation/evaluate.mjs poem-vowel-grid --reference target.png --index 0
 ~~~

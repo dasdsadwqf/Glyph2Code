@@ -43,6 +43,6 @@ Overview + Detail Visualization for Ensembles of Diffusion Tensors, p. 4, Fig. 4
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py tensor-ensemble --example public.png
-python evaluation/evaluate.py tensor-ensemble --reference target.png --index 0
+node evaluation/evaluate.mjs tensor-ensemble --example public.png
+node evaluation/evaluate.mjs tensor-ensemble --reference target.png --index 0
 ~~~

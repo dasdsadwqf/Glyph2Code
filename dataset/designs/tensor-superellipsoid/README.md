@@ -27,6 +27,6 @@ An Evaluation of Glyph Perception for Real Symmetric Traceless Tensor Properties
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py tensor-superellipsoid --example public.png
-python evaluation/evaluate.py tensor-superellipsoid --reference target.png --index 0
+node evaluation/evaluate.mjs tensor-superellipsoid --example public.png
+node evaluation/evaluate.mjs tensor-superellipsoid --reference target.png --index 0
 ~~~

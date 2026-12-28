@@ -8,7 +8,7 @@ SPECS=json.loads((ROOT/'evaluation/rendering/external.json').read_bytes())
 def source(directory,pin):
     import pymupdf
     path=Path(directory)/(pin+'.pdf')
-    if not path.is_file():raise FileNotFoundError('Supply your own local PDF named '+pin+'.pdf via --papers')
+    if not path.is_file():raise FileNotFoundError('Supply your own local PDF named '+pin+'.pdf in the supplied directory')
     if hashlib.sha256(path.read_bytes()).hexdigest()!=pin:raise ValueError('Source edition mismatch')
     return pymupdf.open(path)
 @lru_cache(maxsize=10)
@@ -32,19 +32,17 @@ def uri(directory,key):
     if hashlib.sha256(data).hexdigest()!=s['sha256']:
         raise ValueError('Artwork hash differs for '+key)
     return 'data:image/'+mime+';base64,'+base64.b64encode(data).decode()
-def resolve(task,bundle,directory):
-    if not task['localAssets']:return task['payload'],bundle
-    if not directory: raise ValueError('Read the local artwork instructions and pass --papers')
-    payload=json.dumps(task['payload'])
-    for key in task['localAssets']:
-        data=uri(directory,key)
-        marker='__LOCAL__'+key+'__'
-        if marker not in payload+bundle: raise ValueError('Missing asset token '+key)
-        payload=payload.replace(marker,data)
-        bundle=bundle.replace(marker,data)
-    return json.loads(payload),bundle
 if __name__=='__main__':
-    import sys
-    for key in SPECS:
-        uri(sys.argv[1],key)
-        print('verified',key)
+    import argparse
+    parser=argparse.ArgumentParser(description='Verify local artwork, or pipe selected verified assets to Node.')
+    parser.add_argument('directory',type=Path)
+    parser.add_argument('--stream',nargs='+',choices=sorted({s['task'] for s in SPECS.values()}))
+    args=parser.parse_args()
+    if args.stream:
+        import sys
+        if sys.stdout.isatty(): parser.error('Pipe the private assets directly to the scoring process.')
+        print(json.dumps({k:uri(args.directory,k) for k,v in SPECS.items() if v['task'] in args.stream}))
+    else:
+        for key in SPECS:
+            uri(args.directory,key)
+            print('verified',key)

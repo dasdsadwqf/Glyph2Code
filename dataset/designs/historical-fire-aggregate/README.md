@@ -28,6 +28,6 @@ An Interactive System for Exploring Historical Fire Data, p. 3, Fig. 2, panel A
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py historical-fire-aggregate --example public.png
-python evaluation/evaluate.py historical-fire-aggregate --reference target.png --index 0
+node evaluation/evaluate.mjs historical-fire-aggregate --example public.png
+node evaluation/evaluate.mjs historical-fire-aggregate --reference target.png --index 0
 ~~~

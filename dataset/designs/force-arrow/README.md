@@ -26,6 +26,6 @@ Sketching Uncertainty into Simulations, p. 5, Fig. 7, panel 局部力场箭图
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py force-arrow --example public.png
-python evaluation/evaluate.py force-arrow --reference target.png --index 0
+node evaluation/evaluate.mjs force-arrow --example public.png
+node evaluation/evaluate.mjs force-arrow --reference target.png --index 0
 ~~~

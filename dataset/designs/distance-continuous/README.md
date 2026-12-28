@@ -26,6 +26,6 @@ Visual Encoding of Dissimilarity Data via Topology-Preserving Map Deformation, p
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py distance-continuous --example public.png
-python evaluation/evaluate.py distance-continuous --reference target.png --index 0
+node evaluation/evaluate.mjs distance-continuous --example public.png
+node evaluation/evaluate.mjs distance-continuous --reference target.png --index 0
 ~~~

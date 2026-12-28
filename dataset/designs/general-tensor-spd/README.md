@@ -33,6 +33,6 @@ Glyphs for General Second-Order 2D and 3D Tensors, p. 1, Fig. 1
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py general-tensor-spd --example public.png
-python evaluation/evaluate.py general-tensor-spd --reference target.png --index 0
+node evaluation/evaluate.mjs general-tensor-spd --example public.png
+node evaluation/evaluate.mjs general-tensor-spd --reference target.png --index 0
 ~~~

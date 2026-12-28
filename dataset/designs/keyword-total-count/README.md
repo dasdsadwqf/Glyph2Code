@@ -25,6 +25,6 @@ Visualization as Seen through its Research Paper Keywords, p. 7, Fig. Table 6
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py keyword-total-count --example public.png
-python evaluation/evaluate.py keyword-total-count --reference target.png --index 0
+node evaluation/evaluate.mjs keyword-total-count --example public.png
+node evaluation/evaluate.mjs keyword-total-count --reference target.png --index 0
 ~~~

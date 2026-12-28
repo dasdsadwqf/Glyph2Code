@@ -25,6 +25,6 @@ How Ordered Is It? On the Perceptual Orderability of Visual Channels, p. 3, Fig.
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py orderability-value --example public.png
-python evaluation/evaluate.py orderability-value --reference target.png --index 0
+node evaluation/evaluate.mjs orderability-value --example public.png
+node evaluation/evaluate.mjs orderability-value --reference target.png --index 0
 ~~~

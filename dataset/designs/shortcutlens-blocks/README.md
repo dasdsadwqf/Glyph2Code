@@ -27,6 +27,6 @@ ShortcutLens: A Visual Analytics Approach for Exploring Shortcuts in Natural Lan
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py shortcutlens-blocks --example public.png
-python evaluation/evaluate.py shortcutlens-blocks --reference target.png --index 0
+node evaluation/evaluate.mjs shortcutlens-blocks --example public.png
+node evaluation/evaluate.mjs shortcutlens-blocks --reference target.png --index 0
 ~~~

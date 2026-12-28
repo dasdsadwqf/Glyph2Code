@@ -40,6 +40,6 @@ Visualization of Particle-based Data with Transparency and Ambient Occlusion, p.
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py particle-density-sphere --example public.png
-python evaluation/evaluate.py particle-density-sphere --reference target.png --index 0
+node evaluation/evaluate.mjs particle-density-sphere --example public.png
+node evaluation/evaluate.mjs particle-density-sphere --reference target.png --index 0
 ~~~

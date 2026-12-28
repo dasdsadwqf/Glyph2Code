@@ -27,6 +27,6 @@ Vessel Maps: A Survey of Map-Like Visualizations of the Cardiovascular System, p
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py cowradar --example public.png
-python evaluation/evaluate.py cowradar --reference target.png --index 0
+node evaluation/evaluate.mjs cowradar --example public.png
+node evaluation/evaluate.mjs cowradar --reference target.png --index 0
 ~~~

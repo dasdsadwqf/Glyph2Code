@@ -49,6 +49,6 @@ Manipulable Semantic Components: a Computational Representation of Data Visualiz
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py msc-operators --example public.png
-python evaluation/evaluate.py msc-operators --reference target.png --index 0
+node evaluation/evaluate.mjs msc-operators --example public.png
+node evaluation/evaluate.mjs msc-operators --reference target.png --index 0
 ~~~

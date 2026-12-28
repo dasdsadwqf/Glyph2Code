@@ -38,6 +38,6 @@ Tasks and Visual Abstractions for 3D Chromatin Representation, p. 6, Fig. 2, pan
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py chromatin-sphere --example public.png
-python evaluation/evaluate.py chromatin-sphere --reference target.png --index 0
+node evaluation/evaluate.mjs chromatin-sphere --example public.png
+node evaluation/evaluate.mjs chromatin-sphere --reference target.png --index 0
 ~~~

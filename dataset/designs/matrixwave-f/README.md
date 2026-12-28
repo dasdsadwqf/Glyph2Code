@@ -26,6 +26,6 @@ MatrixWave: Visual Comparison of Event Sequence Data, p. 4, Fig. 4, panel f
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py matrixwave-f --example public.png
-python evaluation/evaluate.py matrixwave-f --reference target.png --index 0
+node evaluation/evaluate.mjs matrixwave-f --example public.png
+node evaluation/evaluate.mjs matrixwave-f --reference target.png --index 0
 ~~~

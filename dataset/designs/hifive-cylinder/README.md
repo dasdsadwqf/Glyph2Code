@@ -43,6 +43,6 @@ HiFiVE: A Hilbert Space Embedding of Fiber Variability Estimates for Uncertainty
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py hifive-cylinder --example public.png
-python evaluation/evaluate.py hifive-cylinder --reference target.png --index 0
+node evaluation/evaluate.mjs hifive-cylinder --example public.png
+node evaluation/evaluate.mjs hifive-cylinder --reference target.png --index 0
 ~~~

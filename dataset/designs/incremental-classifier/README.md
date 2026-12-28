@@ -59,6 +59,6 @@ An Interactive Visual Analytics System for Incremental Classification Based on S
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py incremental-classifier --example public.png
-python evaluation/evaluate.py incremental-classifier --reference target.png --index 0
+node evaluation/evaluate.mjs incremental-classifier --example public.png
+node evaluation/evaluate.mjs incremental-classifier --reference target.png --index 0
 ~~~

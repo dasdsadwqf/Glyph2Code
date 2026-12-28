@@ -36,6 +36,6 @@ Visualization of graphs with associated timeseries data, p. 3, Fig. 6, panel A
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py network-timeseries-line --example public.png
-python evaluation/evaluate.py network-timeseries-line --reference target.png --index 0
+node evaluation/evaluate.mjs network-timeseries-line --example public.png
+node evaluation/evaluate.mjs network-timeseries-line --reference target.png --index 0
 ~~~

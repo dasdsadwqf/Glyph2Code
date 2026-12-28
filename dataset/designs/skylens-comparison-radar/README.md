@@ -45,6 +45,6 @@ SkyLens: Visual Analysis of Skyline on Multi-Dimensional Data, p. 6, Fig. 6, pan
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py skylens-comparison-radar --example public.png
-python evaluation/evaluate.py skylens-comparison-radar --reference target.png --index 0
+node evaluation/evaluate.mjs skylens-comparison-radar --example public.png
+node evaluation/evaluate.mjs skylens-comparison-radar --reference target.png --index 0
 ~~~

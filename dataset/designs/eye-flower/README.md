@@ -38,6 +38,6 @@ Active Gaze Labeling: Visualization for Trust Building, p. 2, Fig. 1
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py eye-flower --papers /path/to/private-copies --example public.png
-python evaluation/evaluate.py eye-flower --papers /path/to/private-copies --reference target.png --index 0
+python evaluation/rendering/assets.py /path/to/private-copies --stream eye-flower | node evaluation/evaluate.mjs eye-flower --artwork-stdin --example public.png
+python evaluation/rendering/assets.py /path/to/private-copies --stream eye-flower | node evaluation/evaluate.mjs eye-flower --artwork-stdin --reference target.png --index 0
 ~~~

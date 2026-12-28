@@ -27,6 +27,6 @@ Invariant Crease Lines for Topological and Structural Analysis of Tensor fields,
 Follow the [setup instructions](../../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py eigenvalue-wheel-surface --example public.png
-python evaluation/evaluate.py eigenvalue-wheel-surface --reference target.png --index 0
+node evaluation/evaluate.mjs eigenvalue-wheel-surface --example public.png
+node evaluation/evaluate.mjs eigenvalue-wheel-surface --reference target.png --index 0
 ~~~

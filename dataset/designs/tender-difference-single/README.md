@@ -36,6 +36,6 @@ Glyph-Based Comparative Visualization for Diffusion Tensor Fields, p. 4, Fig. 4,
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py tender-difference-single --example public.png
-python evaluation/evaluate.py tender-difference-single --reference target.png --index 0
+node evaluation/evaluate.mjs tender-difference-single --example public.png
+node evaluation/evaluate.mjs tender-difference-single --reference target.png --index 0
 ~~~

@@ -30,6 +30,6 @@ Visual Analytics for Correlation-Based Comparison of Time Series Ensembles, p. 6
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py correlation-uncertainty --example public.png
-python evaluation/evaluate.py correlation-uncertainty --reference target.png --index 0
+node evaluation/evaluate.mjs correlation-uncertainty --example public.png
+node evaluation/evaluate.mjs correlation-uncertainty --reference target.png --index 0
 ~~~

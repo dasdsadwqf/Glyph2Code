@@ -26,6 +26,6 @@ Visual Assessment of Alleged Plagiarism Cases, p. 8, Fig. 5, panel c
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py diffline-condensed --example public.png
-python evaluation/evaluate.py diffline-condensed --reference target.png --index 0
+node evaluation/evaluate.mjs diffline-condensed --example public.png
+node evaluation/evaluate.mjs diffline-condensed --reference target.png --index 0
 ~~~

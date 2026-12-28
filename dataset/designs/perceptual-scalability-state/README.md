@@ -35,6 +35,6 @@ The Perceptual Scalability of Visualization, p. 3, Fig. 6, panel bars-3x3
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py perceptual-scalability-state --example public.png
-python evaluation/evaluate.py perceptual-scalability-state --reference target.png --index 0
+node evaluation/evaluate.mjs perceptual-scalability-state --example public.png
+node evaluation/evaluate.mjs perceptual-scalability-state --reference target.png --index 0
 ~~~

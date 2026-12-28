@@ -62,6 +62,6 @@ TopicPanorama: A Full Picture of Relevant Topics, p. 6, Fig. 9, panel 不确定�
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py topic-uncertainty --example public.png
-python evaluation/evaluate.py topic-uncertainty --reference target.png --index 0
+node evaluation/evaluate.mjs topic-uncertainty --example public.png
+node evaluation/evaluate.mjs topic-uncertainty --reference target.png --index 0
 ~~~

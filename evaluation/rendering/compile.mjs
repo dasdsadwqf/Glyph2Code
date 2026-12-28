@@ -1,8 +1,8 @@
-import fs from 'node:fs/promises'
+import { parentPort } from 'node:worker_threads'
 import { parse, compileScript, compileTemplate } from '@vue/compiler-sfc'
 import ts from 'typescript'
 
-const [mode, input, output] = process.argv.slice(2)
+
 
 function checkSource(source, filename, native = false) {
   const { descriptor, errors } = parse(source, { filename })
@@ -47,5 +47,7 @@ function checkSource(source, filename, native = false) {
     + result.outputText + '\n' + mount + '})()'
 }
 
-if (mode !== 'submission' || !output) throw Error('Expected submission input.vue output.js')
-await fs.writeFile(output,checkSource(await fs.readFile(input,'utf8'),input))
+parentPort.on('message', source=>{
+  try { parentPort.postMessage({code:checkSource(source,'Submission.vue')}) }
+  catch (error) { parentPort.postMessage({compile_error:String(error).slice(0,500)}) }
+})

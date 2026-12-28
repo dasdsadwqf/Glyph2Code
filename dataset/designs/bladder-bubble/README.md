@@ -26,6 +26,6 @@ Bladder Runner: Visual Analytics for the Exploration of RT-Induced Bladder Toxic
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py bladder-bubble --example public.png
-python evaluation/evaluate.py bladder-bubble --reference target.png --index 0
+node evaluation/evaluate.mjs bladder-bubble --example public.png
+node evaluation/evaluate.mjs bladder-bubble --reference target.png --index 0
 ~~~

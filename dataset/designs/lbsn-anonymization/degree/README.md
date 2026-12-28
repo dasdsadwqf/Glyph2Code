@@ -32,6 +32,6 @@ Using Visualization to Explore Original and Anonymized LBSN Data, p. 6, Fig. 5, 
 Follow the [setup instructions](../../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py lbsn-anonymization-degree --example public.png
-python evaluation/evaluate.py lbsn-anonymization-degree --reference target.png --index 0
+node evaluation/evaluate.mjs lbsn-anonymization-degree --example public.png
+node evaluation/evaluate.mjs lbsn-anonymization-degree --reference target.png --index 0
 ~~~

@@ -57,6 +57,6 @@ SemiConLens: Visual Analytics for 2D Semiconductor Discovery, p. 6, Fig. 3
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py semiconlens-compound --example public.png
-python evaluation/evaluate.py semiconlens-compound --reference target.png --index 0
+node evaluation/evaluate.mjs semiconlens-compound --example public.png
+node evaluation/evaluate.mjs semiconlens-compound --reference target.png --index 0
 ~~~

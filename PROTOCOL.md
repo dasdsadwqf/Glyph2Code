@@ -26,7 +26,24 @@ The scoring path `direct-rgba-v1` reads both sides through Canvas. SVG uses Chro
 
 The v1.2.0 evaluator used transparent PNG screenshots. Direct readout can change edge coverage, particularly for thin strokes. Compare submissions using the same renderer, browser and fonts. To reproduce archived tables use the stored losses. To inspect the older rendering code check out tag `v1.2.0`.
 
-In Python, use `with EvaluationSession('msedge', workers=4) as session:` and call `session.score(task, path)` for each trusted submission in order. The cache is local to this session and checks task, reference bundle, payload and ordered input group. Only reference pixels are reused.
+The scoring entry point uses a persistent Node.js compiler and a pool of Node worker threads. Each worker owns a browser. Use the CLI or import the session in an ES module at the repository root.
+
+```js
+import { EvaluationSession } from './evaluation/evaluate.mjs'
+const session = new EvaluationSession({ workers: 4 })
+try {
+  for (const file of ['Complete.vue', 'Incomplete.vue']) {
+    const result = await session.score('C', 'examples/smartadp/' + file)
+    console.log(file, result.score, result.failed)
+  }
+} finally {
+  await session.close()
+}
+```
+
+Submit a PiCCL factory with `session.score(task, path, {piccl:true})`. The session checks the frozen input pack, contract and program hashes. It caches only the current task's reference frames by task, payload, bundle, group position and ordered records. The public submission page provides immutable evidence for that submission only. Each group decides independently whether to remove the background. The evaluator repeats the probe for common time and random APIs. This source check cannot prove determinism. Use `--repeat-public` or `{reusePublic:false}` for any other stateful code.
+
+Each page receives at most 16 inputs at once. It processes them in order with the original per-record unmount, mount, font and paint barriers. Responses carry local indices and return at most four frames at a time, with an earlier flush for large transfers. A failed render keeps its position. Invalid transfers stop the evaluation.
 
 The reference and submission are rendered separately on a transparent 256 CSS pixel square at device scale 4. White-background examples are for generation only. The foreground policy distinguishes border-connected white backing, recognized structural backing and semantic paint. Backing checks involving the submission use the public example and groups of 16 draws, matching the comparison protocol. Frames are matched by task ID and draw index. Both failure penalties and repeated records contribute to the task error.
 
@@ -36,7 +53,7 @@ $$
 \ell=\frac{\sum_p (u_p-m_p)+\sum_p m_p\lVert R_p-G_p\rVert_1/3}{\sum_p u_p}.
 $$
 
-If both foregrounds are empty the error is zero. A failed frame receives 1. An invalid submission receives 1 at every position. A reference or infrastructure error should be investigated separately. See [policy.py](evaluation/scoring/policy.py).
+If both foregrounds are empty the error is zero. A failed frame receives 1. An invalid submission receives 1 at every position. A reference or infrastructure error should be investigated separately. See [native metric](evaluation/scoring/metric.cpp) and [group policy](evaluation/rendering/groups.mjs).
 
 $$
 E_d=\frac{1}{8}\log\!\left(\frac{1}{128}\sum_{i=1}^{128}\exp(8\ell_{d,i})\right),\qquad
@@ -56,11 +73,11 @@ No document is fetched or sent to an external service. For the three tasks below
 
 ```sh
 python evaluation/rendering/assets.py /path/to/private-copies
-python evaluation/evaluate.py eye-flower --papers /path/to/private-copies --example private-example.png
-python evaluation/evaluate.py dataquilt-coffee --papers /path/to/private-copies --reference private-target.png
+python evaluation/rendering/assets.py /path/to/private-copies --stream eye-flower | node evaluation/evaluate.mjs eye-flower --artwork-stdin --example private-example.png
+python evaluation/rendering/assets.py /path/to/private-copies --stream dataquilt-coffee | node evaluation/evaluate.mjs dataquilt-coffee --artwork-stdin --reference private-target.png
 ```
 
-The first command checks both documents. The loader renders the specified areas in memory and verifies every asset before supplying it to a component. Never commit locally restored images. Standalone numerical reproduction works without either document.
+Install the optional Python packages in requirements.txt for private asset preparation. The first command checks both documents. During the two example runs, the extractor pipes verified data URIs to Node. A caller with its own verified assets can supply the same key-to-URI map through the session’s artwork option. No PDF is read by the scorer. The loader renders the specified areas in memory and verifies every asset before supplying it to a component. Never commit locally restored images. Standalone numerical reproduction works without either document.
 
 ## Archived results
 

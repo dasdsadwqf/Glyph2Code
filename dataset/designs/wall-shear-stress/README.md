@@ -26,6 +26,6 @@ Comparative Blood Flow Visualization for Cerebral Aneurysm Treatment Assessment,
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py wall-shear-stress --example public.png
-python evaluation/evaluate.py wall-shear-stress --reference target.png --index 0
+node evaluation/evaluate.mjs wall-shear-stress --example public.png
+node evaluation/evaluate.mjs wall-shear-stress --reference target.png --index 0
 ~~~

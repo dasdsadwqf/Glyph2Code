@@ -23,6 +23,6 @@ Sparse q-ball imaging towards efficient visual exploration of HARDI data, p. 8, 
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py qball-raw --example public.png
-python evaluation/evaluate.py qball-raw --reference target.png --index 0
+node evaluation/evaluate.mjs qball-raw --example public.png
+node evaluation/evaluate.mjs qball-raw --reference target.png --index 0
 ~~~

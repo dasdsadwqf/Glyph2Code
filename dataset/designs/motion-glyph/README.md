@@ -76,6 +76,6 @@ MotionGlyphs: Visual Abstraction of Spatio-Temporal Networks in Collective Anima
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py motion-glyph --example public.png
-python evaluation/evaluate.py motion-glyph --reference target.png --index 0
+node evaluation/evaluate.mjs motion-glyph --example public.png
+node evaluation/evaluate.mjs motion-glyph --reference target.png --index 0
 ~~~

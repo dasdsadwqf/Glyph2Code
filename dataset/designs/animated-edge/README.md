@@ -33,6 +33,6 @@ Animated Edge Textures in Node-Link Diagrams: a Design Space and Initial Evaluat
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py animated-edge --example public.png
-python evaluation/evaluate.py animated-edge --reference target.png --index 0
+node evaluation/evaluate.mjs animated-edge --example public.png
+node evaluation/evaluate.mjs animated-edge --reference target.png --index 0
 ~~~

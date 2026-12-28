@@ -29,6 +29,6 @@ Bombalytics: Visualization of Competition and Collaboration Strategies of Player
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py bombalytics-summary --example public.png
-python evaluation/evaluate.py bombalytics-summary --reference target.png --index 0
+node evaluation/evaluate.mjs bombalytics-summary --example public.png
+node evaluation/evaluate.mjs bombalytics-summary --reference target.png --index 0
 ~~~

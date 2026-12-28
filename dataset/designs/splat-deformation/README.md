@@ -58,6 +58,6 @@ Analysis of the Near-Wall Flow in a Turbine Cascade by Splat Visualization, p. 3
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py splat-deformation --example public.png
-python evaluation/evaluate.py splat-deformation --reference target.png --index 0
+node evaluation/evaluate.mjs splat-deformation --example public.png
+node evaluation/evaluate.mjs splat-deformation --reference target.png --index 0
 ~~~

@@ -28,6 +28,6 @@ RuleMatrix: Visualizing and Understanding Classifiers with Rules, p. 7, Fig. 5
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py rulematrix-fidelity --example public.png
-python evaluation/evaluate.py rulematrix-fidelity --reference target.png --index 0
+node evaluation/evaluate.mjs rulematrix-fidelity --example public.png
+node evaluation/evaluate.mjs rulematrix-fidelity --reference target.png --index 0
 ~~~

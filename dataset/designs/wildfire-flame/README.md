@@ -25,6 +25,6 @@ The Language of Infographics: Toward Understanding Conceptual Metaphor Use in Sc
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py wildfire-flame --example public.png
-python evaluation/evaluate.py wildfire-flame --reference target.png --index 0
+node evaluation/evaluate.mjs wildfire-flame --example public.png
+node evaluation/evaluate.mjs wildfire-flame --reference target.png --index 0
 ~~~

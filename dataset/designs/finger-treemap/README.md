@@ -33,6 +33,6 @@ Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitati
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py finger-treemap --example public.png
-python evaluation/evaluate.py finger-treemap --reference target.png --index 0
+node evaluation/evaluate.mjs finger-treemap --example public.png
+node evaluation/evaluate.mjs finger-treemap --reference target.png --index 0
 ~~~

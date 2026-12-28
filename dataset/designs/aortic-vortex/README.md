@@ -19,6 +19,6 @@ A Survey of Flattening-Based Medical Visualization Techniques, p. 6, Fig. 6, pan
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py aortic-vortex --example public.png
-python evaluation/evaluate.py aortic-vortex --reference target.png --index 0
+node evaluation/evaluate.mjs aortic-vortex --example public.png
+node evaluation/evaluate.mjs aortic-vortex --reference target.png --index 0
 ~~~

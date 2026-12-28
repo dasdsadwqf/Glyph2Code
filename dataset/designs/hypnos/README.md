@@ -31,6 +31,6 @@ HYPNOS: Interactive Data Lineage Tracing for Data Transformation Scripts, p. 6, 
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py hypnos --example public.png
-python evaluation/evaluate.py hypnos --reference target.png --index 0
+node evaluation/evaluate.mjs hypnos --example public.png
+node evaluation/evaluate.mjs hypnos --reference target.png --index 0
 ~~~

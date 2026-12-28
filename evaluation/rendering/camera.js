@@ -1,9 +1,5 @@
-"""Read transparent RGBA directly from Chromium. Preserve the device-scale viewport."""
-import base64
-import binascii
-import numpy as np
-
-SETUP="""()=>{
+// In-page readback. Canvas and SVG share the same RGBA transfer format.
+window.createCamera=()=>{
   const host=document.querySelector('#render');
   const canvas=document.createElement('canvas');
   canvas.width=canvas.height=1024;
@@ -67,28 +63,4 @@ SETUP="""()=>{
     });
     return capture();
   }
-}"""
-
-PIXELS=1024*1024
-
-def decode(data):
-    """Bad frame data is a transport fault, never a failed submission."""
-    if not isinstance(data,str) or not data or len(data)>1+4*((PIXELS*4+2)//3):
-        raise RuntimeError('Invalid direct RGBA frame')
-    try:
-        values=np.frombuffer(base64.b64decode(data[1:],validate=True),'<u4')
-    except (ValueError,binascii.Error) as exc:
-        raise RuntimeError('Broken RGBA transfer') from exc
-    if data[0]=='R':
-        counts=values[::2]
-        if len(values)%2 or counts.sum()!=PIXELS or not counts.all():
-            raise RuntimeError('Invalid RGBA run lengths')
-        values=np.repeat(values[1::2],counts)
-    elif data[0]!='L' or len(values)!=PIXELS:
-        raise RuntimeError('Invalid raw RGBA length')
-    return values.view(np.uint8).reshape(1024,1024,4)
-
-def direct(tab):
-    if not hasattr(tab,'_glyph_camera'):
-        tab._glyph_camera=tab.evaluate_handle(SETUP)
-    return decode(tab._glyph_camera.evaluate('capture=>capture()'))
+}

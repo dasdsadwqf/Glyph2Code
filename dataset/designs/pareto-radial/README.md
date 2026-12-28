@@ -31,6 +31,6 @@ Self-organizing maps for multi-objective pareto frontiers, p. 4, Fig. 1, panel p
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py pareto-radial --example public.png
-python evaluation/evaluate.py pareto-radial --reference target.png --index 0
+node evaluation/evaluate.mjs pareto-radial --example public.png
+node evaluation/evaluate.mjs pareto-radial --reference target.png --index 0
 ~~~

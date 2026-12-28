@@ -46,6 +46,6 @@ Automated Illustration of Molecular Flexibility, p. 9, Fig. 6, panel right
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py molecular-motion-reliability --example public.png
-python evaluation/evaluate.py molecular-motion-reliability --reference target.png --index 0
+node evaluation/evaluate.mjs molecular-motion-reliability --example public.png
+node evaluation/evaluate.mjs molecular-motion-reliability --reference target.png --index 0
 ~~~

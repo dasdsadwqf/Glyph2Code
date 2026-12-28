@@ -52,6 +52,6 @@ Perception-Aware Uncertainty Glyphs in the 3D Vector Fields, p. 2, Fig. 1
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py disk-arrow --example public.png
-python evaluation/evaluate.py disk-arrow --reference target.png --index 0
+node evaluation/evaluate.mjs disk-arrow --example public.png
+node evaluation/evaluate.mjs disk-arrow --reference target.png --index 0
 ~~~

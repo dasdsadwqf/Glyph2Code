@@ -35,6 +35,6 @@ PrismBreak: Exploration of Multi-Dimensional Mixture Models, p. 5, Fig. 4
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py prism-attribution --example public.png
-python evaluation/evaluate.py prism-attribution --reference target.png --index 0
+node evaluation/evaluate.mjs prism-attribution --example public.png
+node evaluation/evaluate.mjs prism-attribution --reference target.png --index 0
 ~~~

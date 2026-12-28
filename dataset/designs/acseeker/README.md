@@ -52,6 +52,6 @@ Seek for Success: A Visualization Approach for Understanding the Dynamics of Aca
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py acseeker --example public.png
-python evaluation/evaluate.py acseeker --reference target.png --index 0
+node evaluation/evaluate.mjs acseeker --example public.png
+node evaluation/evaluate.mjs acseeker --reference target.png --index 0
 ~~~

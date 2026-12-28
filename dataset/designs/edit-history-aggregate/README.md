@@ -62,6 +62,6 @@ Edit-History Vis: An Interactive Visual Exploration and Analysis on Wikipedia Ed
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py edit-history-aggregate --example public.png
-python evaluation/evaluate.py edit-history-aggregate --reference target.png --index 0
+node evaluation/evaluate.mjs edit-history-aggregate --example public.png
+node evaluation/evaluate.mjs edit-history-aggregate --reference target.png --index 0
 ~~~

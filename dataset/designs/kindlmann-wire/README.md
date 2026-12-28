@@ -26,6 +26,6 @@ Superquadric tensor glyphs, p. 4, Fig. 6, panel 第 1 行第 1 列
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py kindlmann-wire --example public.png
-python evaluation/evaluate.py kindlmann-wire --reference target.png --index 0
+node evaluation/evaluate.mjs kindlmann-wire --example public.png
+node evaluation/evaluate.mjs kindlmann-wire --reference target.png --index 0
 ~~~

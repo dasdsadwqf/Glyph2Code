@@ -30,6 +30,6 @@ SilkViser: A Visual Explorer of Blockchain-based Cryptocurrency Transaction Data
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py silk-rose --example public.png
-python evaluation/evaluate.py silk-rose --reference target.png --index 0
+node evaluation/evaluate.mjs silk-rose --example public.png
+node evaluation/evaluate.mjs silk-rose --reference target.png --index 0
 ~~~

@@ -33,6 +33,6 @@ FS/DS: A Theoretical Framework for the Dual Analysis of Feature Space and Data S
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py fsds-membership --example public.png
-python evaluation/evaluate.py fsds-membership --reference target.png --index 0
+node evaluation/evaluate.mjs fsds-membership --example public.png
+node evaluation/evaluate.mjs fsds-membership --reference target.png --index 0
 ~~~

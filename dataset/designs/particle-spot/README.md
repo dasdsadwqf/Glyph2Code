@@ -26,6 +26,6 @@ Pointillist and Glyph-based Visualization of Nanoparticles in Formation, p. 4, F
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py particle-spot --example public.png
-python evaluation/evaluate.py particle-spot --reference target.png --index 0
+node evaluation/evaluate.mjs particle-spot --example public.png
+node evaluation/evaluate.mjs particle-spot --reference target.png --index 0
 ~~~

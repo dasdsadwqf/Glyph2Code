@@ -19,6 +19,6 @@ Value and Relation Display: Interactive Visual Exploration of Large Data Sets wi
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py var-pixel --example public.png
-python evaluation/evaluate.py var-pixel --reference target.png --index 0
+node evaluation/evaluate.mjs var-pixel --example public.png
+node evaluation/evaluate.mjs var-pixel --reference target.png --index 0
 ~~~

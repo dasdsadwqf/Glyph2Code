@@ -30,6 +30,6 @@ Selection Bias Tracking and Detailed Subset Comparison for High-Dimensional Data
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py cohort-filter --example public.png
-python evaluation/evaluate.py cohort-filter --reference target.png --index 0
+node evaluation/evaluate.mjs cohort-filter --example public.png
+node evaluation/evaluate.mjs cohort-filter --reference target.png --index 0
 ~~~

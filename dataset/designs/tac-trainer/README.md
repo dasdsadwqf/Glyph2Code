@@ -27,6 +27,6 @@ Tac-Trainer: A Visual Analytics System for IoT-based Racket Sports Training, p. 
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py tac-trainer --example public.png
-python evaluation/evaluate.py tac-trainer --reference target.png --index 0
+node evaluation/evaluate.mjs tac-trainer --example public.png
+node evaluation/evaluate.mjs tac-trainer --reference target.png --index 0
 ~~~

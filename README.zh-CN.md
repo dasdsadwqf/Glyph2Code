@@ -45,21 +45,23 @@ python evaluation/test_protocol.py
 
 ## 渲染和评分
 
-使用 Node 24、C++17 编译器及近期版本的 Edge。Windows 请在 Visual Studio 的 x64 开发者命令提示符下编译评分库。仅在隔离环境中运行审查过的代码。
+评分入口为 Node.js 24.14+，使用 Playwright Core 和 C++17 原生扩展。已在 Windows Edge 159.0.4402.78 验证。评分所需的 `runtime` 和 `inputs` 分包可以按上文安装，也可以核对[压缩包校验值](scripts/assets.json)后直接解压到仓库根目录。评分进程直接读取冻结输入，不启动 Python。
+
+Windows 在 Visual Studio x64 开发者命令提示符下编译。编译脚本查找本机头文件与 node-gyp 缓存，找不到时将 `NODE_SDK` 设为含 `include/node/node_api.h` 和 `x64/node.lib` 的对应版本 SDK 目录。仅在隔离环境运行审查过的提交。
 
 ```sh
-python -m pip install -r requirements.txt
 npm ci --ignore-scripts
-python evaluation/scoring/metric.py
-python evaluation/test_evaluation.py
-python evaluation/test_direct.py
-python evaluation/evaluate.py C --reference target.png --index 0
-python evaluation/evaluate.py C --vue examples/smartadp/Complete.vue --vue examples/smartadp/Incomplete.vue
+npm run build:metric
+npm test
+node evaluation/evaluate.mjs C --reference target.png --index 0
+node evaluation/evaluate.mjs C --vue examples/smartadp/Complete.vue --vue examples/smartadp/Incomplete.vue
 ```
 
-同一任务中可重复传入 `--vue` 或 `--piccl`，单份输出 JSON 对象，多份按传入顺序输出数组。默认最多 4 个浏览器，`--workers 1` 切回串行。每个线程复用自己的浏览器，使用独立离线上下文。会话仅缓存当前任务的参考帧，最多 128 张，像素占用上限为 512 MiB。
+同一任务下可重复传入 `--vue` 或 `--piccl`，单份输出对象，多份按顺序输出数组。默认最多 4 个浏览器，`--workers 1` 切回串行。多次调用可共用 [EvaluationSession](PROTOCOL.md)，按任务连续运行。最多缓存当前任务的 128 张参考图，像素占用上限 512 MiB。
 
-编译时自动检测 AVX2。更换 CPU 或更新内核后需重新编译。设置环境变量 `GLYPH_RENDER_TEST=1` 可在 `evaluation/test_direct.py` 中加跑真实浏览器测试。直接读取 RGBA 已在 Windows Edge 159.0.4402.78 上验证。细线边缘的透明度可能与旧截图有差异。同一比较请统一渲染版本，历史表格仍从原始误差归档复算。
+每份确定性提交单独检查一次公开样例。对含随机数或时间等信号的提交保留逐组检查，其他有状态组件可显式加 `--repeat-public`。每组最多 16 条，在浏览器内依次重新挂载，分小批回传，保留逐组背景判断及失败编号。
+
+扩展自动选择 AVX2，源码或平台变化后需重编。设置 `GLYPH_RENDER_TEST=1` 后运行 `npm test` 可加测真实浏览器。比较时请统一渲染版本。历史表格仍从原始误差归档复算。三个依赖原刊素材的任务可按[操作说明](PROTOCOL.md#local-artwork)用独立工具在内存中准备素材。
 
 每条输入按 1024 × 1024 透明底渲染，比较前景覆盖和重叠部分的颜色。失败位置误差记为 1。每项先对 128 条误差做指数聚合，再对 571 项等权平均。详见[复现协议](PROTOCOL.md)。
 

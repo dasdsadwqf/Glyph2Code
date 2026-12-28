@@ -31,6 +31,6 @@ Manipulable Semantic Components: a Computational Representation of Data Visualiz
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py statistical-summary --example public.png
-python evaluation/evaluate.py statistical-summary --reference target.png --index 0
+node evaluation/evaluate.mjs statistical-summary --example public.png
+node evaluation/evaluate.mjs statistical-summary --reference target.png --index 0
 ~~~

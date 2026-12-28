@@ -38,6 +38,6 @@ Visual Cascade Analytics of Large-Scale Spatiotemporal Data, p. 10, Fig. 8
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py viscas-location --example public.png
-python evaluation/evaluate.py viscas-location --reference target.png --index 0
+node evaluation/evaluate.mjs viscas-location --example public.png
+node evaluation/evaluate.mjs viscas-location --reference target.png --index 0
 ~~~

@@ -31,6 +31,6 @@ Comparison of Projective Augmented Reality Concepts to Support Medical Needle In
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py projective-needle --example public.png
-python evaluation/evaluate.py projective-needle --reference target.png --index 0
+node evaluation/evaluate.mjs projective-needle --example public.png
+node evaluation/evaluate.mjs projective-needle --reference target.png --index 0
 ~~~

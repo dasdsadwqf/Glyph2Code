@@ -33,6 +33,6 @@ SynthLens: Visual Analytics for Facilitating Multi-Step Synthetic Route Design, 
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py reaction --example public.png
-python evaluation/evaluate.py reaction --reference target.png --index 0
+node evaluation/evaluate.mjs reaction --example public.png
+node evaluation/evaluate.mjs reaction --reference target.png --index 0
 ~~~

@@ -36,6 +36,6 @@ PlanningVis: A Visual Analytics Approach to Production Planning in Smart Factori
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py planning-plan --example public.png
-python evaluation/evaluate.py planning-plan --reference target.png --index 0
+node evaluation/evaluate.mjs planning-plan --example public.png
+node evaluation/evaluate.mjs planning-plan --reference target.png --index 0
 ~~~

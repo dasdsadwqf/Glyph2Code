@@ -30,6 +30,6 @@ VEHICLE: Validation and Exploration of the Hierarchical Integration of Conflict 
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py vehicle-match --example public.png
-python evaluation/evaluate.py vehicle-match --reference target.png --index 0
+node evaluation/evaluate.mjs vehicle-match --example public.png
+node evaluation/evaluate.mjs vehicle-match --reference target.png --index 0
 ~~~

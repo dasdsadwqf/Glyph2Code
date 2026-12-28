@@ -30,6 +30,6 @@ Serendip: Topic Model-Driven Visual Exploration of Text Corpora, p. 5, Fig. 3
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py serendip-aggregate --example public.png
-python evaluation/evaluate.py serendip-aggregate --reference target.png --index 0
+node evaluation/evaluate.mjs serendip-aggregate --example public.png
+node evaluation/evaluate.mjs serendip-aggregate --reference target.png --index 0
 ~~~

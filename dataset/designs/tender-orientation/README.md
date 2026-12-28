@@ -27,6 +27,6 @@ Glyph-Based Comparative Visualization for Diffusion Tensor Fields, p. 5, Fig. 7,
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py tender-orientation --example public.png
-python evaluation/evaluate.py tender-orientation --reference target.png --index 0
+node evaluation/evaluate.mjs tender-orientation --example public.png
+node evaluation/evaluate.mjs tender-orientation --reference target.png --index 0
 ~~~

@@ -39,6 +39,6 @@ Constructing Spaces and Times for Tactical Analysis in Football, p. 9, Fig. 4
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py football-position --example public.png
-python evaluation/evaluate.py football-position --reference target.png --index 0
+node evaluation/evaluate.mjs football-position --example public.png
+node evaluation/evaluate.mjs football-position --reference target.png --index 0
 ~~~

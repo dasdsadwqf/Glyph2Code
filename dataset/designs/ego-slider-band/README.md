@@ -26,6 +26,6 @@ egoSlider: Visual Analysis of Egocentric Network Evolution, p. 5, Fig. 4, panel 
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py ego-slider-band --example public.png
-python evaluation/evaluate.py ego-slider-band --reference target.png --index 0
+node evaluation/evaluate.mjs ego-slider-band --example public.png
+node evaluation/evaluate.mjs ego-slider-band --reference target.png --index 0
 ~~~

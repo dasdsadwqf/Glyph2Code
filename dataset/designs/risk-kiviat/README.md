@@ -35,6 +35,6 @@ Precision Risk Analysis of Cancer Therapy with Interactive Nomograms and Surviva
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py risk-kiviat --example public.png
-python evaluation/evaluate.py risk-kiviat --reference target.png --index 0
+node evaluation/evaluate.mjs risk-kiviat --example public.png
+node evaluation/evaluate.mjs risk-kiviat --reference target.png --index 0
 ~~~

@@ -36,6 +36,6 @@ Exploring Effects of Ecological Visual Analytics Interfaces on Experts' and Novi
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py air-traffic --example public.png
-python evaluation/evaluate.py air-traffic --reference target.png --index 0
+node evaluation/evaluate.mjs air-traffic --example public.png
+node evaluation/evaluate.mjs air-traffic --reference target.png --index 0
 ~~~

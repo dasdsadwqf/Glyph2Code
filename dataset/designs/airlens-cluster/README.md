@@ -23,6 +23,6 @@ AirLens: Multi-Level Visual Exploration of Air Quality Evolution in Urban Agglom
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py airlens-cluster --example public.png
-python evaluation/evaluate.py airlens-cluster --reference target.png --index 0
+node evaluation/evaluate.mjs airlens-cluster --example public.png
+node evaluation/evaluate.mjs airlens-cluster --reference target.png --index 0
 ~~~

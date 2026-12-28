@@ -23,6 +23,6 @@ Understanding Hidden Memories of Recurrent Neural Networks, p. 1, Fig. 1
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py rnnvis-sequence --example public.png
-python evaluation/evaluate.py rnnvis-sequence --reference target.png --index 0
+node evaluation/evaluate.mjs rnnvis-sequence --example public.png
+node evaluation/evaluate.mjs rnnvis-sequence --reference target.png --index 0
 ~~~

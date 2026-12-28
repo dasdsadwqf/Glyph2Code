@@ -43,6 +43,6 @@ Multi-Criteria Decision Analysis for Aiding Glyph Design, p. 8, Fig. 6, panel a
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py mcda-attention-color --example public.png
-python evaluation/evaluate.py mcda-attention-color --reference target.png --index 0
+node evaluation/evaluate.mjs mcda-attention-color --example public.png
+node evaluation/evaluate.mjs mcda-attention-color --reference target.png --index 0
 ~~~

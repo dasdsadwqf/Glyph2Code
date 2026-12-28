@@ -40,6 +40,6 @@ The Generalized Sensitivity Scatterplot, p. 9, Fig. 10
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py sensitivity-projection --example public.png
-python evaluation/evaluate.py sensitivity-projection --reference target.png --index 0
+node evaluation/evaluate.mjs sensitivity-projection --example public.png
+node evaluation/evaluate.mjs sensitivity-projection --reference target.png --index 0
 ~~~

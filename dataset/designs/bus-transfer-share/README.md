@@ -33,6 +33,6 @@ Towards Better Bus Networks: A Visual Analytics Approach, p. 6, Fig. 4, panel E
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py bus-transfer-share --example public.png
-python evaluation/evaluate.py bus-transfer-share --reference target.png --index 0
+node evaluation/evaluate.mjs bus-transfer-share --example public.png
+node evaluation/evaluate.mjs bus-transfer-share --reference target.png --index 0
 ~~~

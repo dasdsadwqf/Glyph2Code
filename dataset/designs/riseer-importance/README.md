@@ -38,6 +38,6 @@ RISeer: Inspecting the Status and Dynamics of Regional Industrial Structure via 
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py riseer-importance --example public.png
-python evaluation/evaluate.py riseer-importance --reference target.png --index 0
+node evaluation/evaluate.mjs riseer-importance --example public.png
+node evaluation/evaluate.mjs riseer-importance --reference target.png --index 0
 ~~~

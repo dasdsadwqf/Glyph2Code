@@ -38,6 +38,6 @@ PrompTHis: Visualizing the Process and Influence of Prompt Editing During Text-t
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py prompt-edit-glyph --example public.png
-python evaluation/evaluate.py prompt-edit-glyph --reference target.png --index 0
+node evaluation/evaluate.mjs prompt-edit-glyph --example public.png
+node evaluation/evaluate.mjs prompt-edit-glyph --reference target.png --index 0
 ~~~

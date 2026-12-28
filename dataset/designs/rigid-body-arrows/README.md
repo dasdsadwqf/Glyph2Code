@@ -32,6 +32,6 @@ Interactive 3D visualization of rigid body systems, p. 4, Fig. 6, panel a
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py rigid-body-arrows --example public.png
-python evaluation/evaluate.py rigid-body-arrows --reference target.png --index 0
+node evaluation/evaluate.mjs rigid-body-arrows --example public.png
+node evaluation/evaluate.mjs rigid-body-arrows --reference target.png --index 0
 ~~~

@@ -55,6 +55,6 @@ ParetoTracker: Understanding Population Dynamics in Multi-objective Evolutionary
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py pareto-tracker-mutation --example public.png
-python evaluation/evaluate.py pareto-tracker-mutation --reference target.png --index 0
+node evaluation/evaluate.mjs pareto-tracker-mutation --example public.png
+node evaluation/evaluate.mjs pareto-tracker-mutation --reference target.png --index 0
 ~~~

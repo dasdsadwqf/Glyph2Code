@@ -36,6 +36,6 @@ Comparative visual analysis of vector field ensembles, p. 2, Fig. 1
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py ensemble-modes --example public.png
-python evaluation/evaluate.py ensemble-modes --reference target.png --index 0
+node evaluation/evaluate.mjs ensemble-modes --example public.png
+node evaluation/evaluate.mjs ensemble-modes --reference target.png --index 0
 ~~~

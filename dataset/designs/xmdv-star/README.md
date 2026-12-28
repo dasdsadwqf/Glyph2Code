@@ -33,6 +33,6 @@ XmdvTool: integrating multiple methods for visualizing multivariate data, p. 7, 
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py xmdv-star --example public.png
-python evaluation/evaluate.py xmdv-star --reference target.png --index 0
+node evaluation/evaluate.mjs xmdv-star --example public.png
+node evaluation/evaluate.mjs xmdv-star --reference target.png --index 0
 ~~~

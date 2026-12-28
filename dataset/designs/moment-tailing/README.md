@@ -19,6 +19,6 @@ Visualizing Summary Statistics and Uncertainty, p. 4, Fig. 5, panel c
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py moment-tailing --example public.png
-python evaluation/evaluate.py moment-tailing --reference target.png --index 0
+node evaluation/evaluate.mjs moment-tailing --example public.png
+node evaluation/evaluate.mjs moment-tailing --reference target.png --index 0
 ~~~

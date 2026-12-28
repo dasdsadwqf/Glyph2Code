@@ -36,6 +36,6 @@ Multi-Criteria Decision Analysis for Aiding Glyph Design, p. 8, Fig. 7, panel e
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py mcda-grouped-bars --example public.png
-python evaluation/evaluate.py mcda-grouped-bars --reference target.png --index 0
+node evaluation/evaluate.mjs mcda-grouped-bars --example public.png
+node evaluation/evaluate.mjs mcda-grouped-bars --reference target.png --index 0
 ~~~

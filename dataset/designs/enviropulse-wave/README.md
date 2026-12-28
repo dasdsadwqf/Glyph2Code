@@ -25,6 +25,6 @@ EnviroPulse: Providing Feedback about the Expected Affective Valence of the Envi
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py enviropulse-wave --example public.png
-python evaluation/evaluate.py enviropulse-wave --reference target.png --index 0
+node evaluation/evaluate.mjs enviropulse-wave --example public.png
+node evaluation/evaluate.mjs enviropulse-wave --reference target.png --index 0
 ~~~

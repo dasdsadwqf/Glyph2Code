@@ -70,6 +70,6 @@ To Explore What Isn't There—Glyph-Based Visualization for Analysis of Missing 
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py missig-full-block --example public.png
-python evaluation/evaluate.py missig-full-block --reference target.png --index 0
+node evaluation/evaluate.mjs missig-full-block --example public.png
+node evaluation/evaluate.mjs missig-full-block --reference target.png --index 0
 ~~~

@@ -48,6 +48,6 @@ Comparing Three Designs of Macro-Glyphs for Poetry Visualization, p. 3, Fig. 2, 
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py poetry-transition --example public.png
-python evaluation/evaluate.py poetry-transition --reference target.png --index 0
+node evaluation/evaluate.mjs poetry-transition --example public.png
+node evaluation/evaluate.mjs poetry-transition --reference target.png --index 0
 ~~~

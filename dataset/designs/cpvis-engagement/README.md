@@ -38,6 +38,6 @@ CPVis: Evidence-based Multimodal Learning Analytics for Evaluation in Collaborat
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py cpvis-engagement --example public.png
-python evaluation/evaluate.py cpvis-engagement --reference target.png --index 0
+node evaluation/evaluate.mjs cpvis-engagement --example public.png
+node evaluation/evaluate.mjs cpvis-engagement --reference target.png --index 0
 ~~~

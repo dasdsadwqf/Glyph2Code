@@ -49,6 +49,6 @@ SG-RAD: A Visual Analytics System in Subgroup and Risk Factors Analysis and Disc
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py sg-rad --example public.png
-python evaluation/evaluate.py sg-rad --reference target.png --index 0
+node evaluation/evaluate.mjs sg-rad --example public.png
+node evaluation/evaluate.mjs sg-rad --reference target.png --index 0
 ~~~

@@ -37,6 +37,6 @@ SkyLens: Visual Analysis of Skyline on Multi-Dimensional Data, p. 5, Fig. 4, pan
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py sky-color --example public.png
-python evaluation/evaluate.py sky-color --reference target.png --index 0
+node evaluation/evaluate.mjs sky-color --example public.png
+node evaluation/evaluate.mjs sky-color --reference target.png --index 0
 ~~~

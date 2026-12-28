@@ -47,6 +47,6 @@ ProtEGOnist: Visual Analysis of Interactions in Small World Networks Using Ego-g
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py protego-segments --example public.png
-python evaluation/evaluate.py protego-segments --reference target.png --index 0
+node evaluation/evaluate.mjs protego-segments --example public.png
+node evaluation/evaluate.mjs protego-segments --reference target.png --index 0
 ~~~

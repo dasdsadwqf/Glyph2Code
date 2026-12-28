@@ -29,6 +29,6 @@ A Modular Degree-of-Interest Specification for the Visual Analysis of Large Dyna
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py doi-metanode --example public.png
-python evaluation/evaluate.py doi-metanode --reference target.png --index 0
+node evaluation/evaluate.mjs doi-metanode --example public.png
+node evaluation/evaluate.mjs doi-metanode --reference target.png --index 0
 ~~~

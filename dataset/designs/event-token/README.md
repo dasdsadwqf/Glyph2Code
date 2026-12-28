@@ -25,6 +25,6 @@ Exploring Multivariate Event Sequences Using Rules, Aggregations, and Selections
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py event-token --example public.png
-python evaluation/evaluate.py event-token --reference target.png --index 0
+node evaluation/evaluate.mjs event-token --example public.png
+node evaluation/evaluate.mjs event-token --reference target.png --index 0
 ~~~

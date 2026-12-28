@@ -34,6 +34,6 @@ Cluster-Based Visual Abstraction for Multivariate Scatterplots, p. 5, Fig. 3, pa
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py cluster-scatter-z --example public.png
-python evaluation/evaluate.py cluster-scatter-z --reference target.png --index 0
+node evaluation/evaluate.mjs cluster-scatter-z --example public.png
+node evaluation/evaluate.mjs cluster-scatter-z --reference target.png --index 0
 ~~~

@@ -77,6 +77,6 @@ Discussion Flows: An Interactive Visualization for Analyzing Engagement in Multi
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py discussion-flows --example public.png
-python evaluation/evaluate.py discussion-flows --reference target.png --index 0
+node evaluation/evaluate.mjs discussion-flows --example public.png
+node evaluation/evaluate.mjs discussion-flows --reference target.png --index 0
 ~~~

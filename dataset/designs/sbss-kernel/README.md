@@ -30,6 +30,6 @@ Data Type Agnostic Visual Sensitivity Analysis, p. 8, Fig. 10
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py sbss-kernel --example public.png
-python evaluation/evaluate.py sbss-kernel --reference target.png --index 0
+node evaluation/evaluate.mjs sbss-kernel --example public.png
+node evaluation/evaluate.mjs sbss-kernel --reference target.png --index 0
 ~~~

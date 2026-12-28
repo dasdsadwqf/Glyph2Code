@@ -27,6 +27,6 @@ Visualizing Multidimensional Data with Glyph SPLOMs, p. 2, Fig. 2
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py splom --example public.png
-python evaluation/evaluate.py splom --reference target.png --index 0
+node evaluation/evaluate.mjs splom --example public.png
+node evaluation/evaluate.mjs splom --reference target.png --index 0
 ~~~

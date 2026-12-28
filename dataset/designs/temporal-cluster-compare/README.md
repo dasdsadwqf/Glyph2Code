@@ -23,6 +23,6 @@ Supporting the Visual Analysis of Dynamic Networks by Clustering associated Temp
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py temporal-cluster-compare --example public.png
-python evaluation/evaluate.py temporal-cluster-compare --reference target.png --index 0
+node evaluation/evaluate.mjs temporal-cluster-compare --example public.png
+node evaluation/evaluate.mjs temporal-cluster-compare --reference target.png --index 0
 ~~~

@@ -39,6 +39,6 @@ A tool for visualizing the topology of three-dimensional vector fields, p. 3, Fi
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py top0-critical-point --example public.png
-python evaluation/evaluate.py top0-critical-point --reference target.png --index 0
+node evaluation/evaluate.mjs top0-critical-point --example public.png
+node evaluation/evaluate.mjs top0-critical-point --reference target.png --index 0
 ~~~

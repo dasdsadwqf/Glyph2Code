@@ -33,6 +33,6 @@ ECoalVis: Visual Analysis of Control Strategies in Coal-fired Power Plants, p. 6
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py ecoal-event --example public.png
-python evaluation/evaluate.py ecoal-event --reference target.png --index 0
+node evaluation/evaluate.mjs ecoal-event --example public.png
+node evaluation/evaluate.mjs ecoal-event --reference target.png --index 0
 ~~~

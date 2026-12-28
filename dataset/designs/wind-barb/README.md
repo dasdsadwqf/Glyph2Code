@@ -30,6 +30,6 @@ Glyphs for visualizing uncertainty in vector fields, p. 19, Fig. 17, panel æ—¶é«
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py wind-barb --example public.png
-python evaluation/evaluate.py wind-barb --reference target.png --index 0
+node evaluation/evaluate.mjs wind-barb --example public.png
+node evaluation/evaluate.mjs wind-barb --reference target.png --index 0
 ~~~

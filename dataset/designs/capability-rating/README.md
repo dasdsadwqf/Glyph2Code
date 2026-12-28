@@ -25,6 +25,6 @@ Active Gaze Labeling: Visualization for Trust Building, p. 12, Fig. Table 1
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py capability-rating --example public.png
-python evaluation/evaluate.py capability-rating --reference target.png --index 0
+node evaluation/evaluate.mjs capability-rating --example public.png
+node evaluation/evaluate.mjs capability-rating --reference target.png --index 0
 ~~~

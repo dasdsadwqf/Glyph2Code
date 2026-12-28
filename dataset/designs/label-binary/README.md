@@ -45,6 +45,6 @@ Instance-Centric Visualization of Probabilistic Multi-Label Data, p. 1, Fig. 1, 
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py label-binary --example public.png
-python evaluation/evaluate.py label-binary --reference target.png --index 0
+node evaluation/evaluate.mjs label-binary --example public.png
+node evaluation/evaluate.mjs label-binary --reference target.png --index 0
 ~~~

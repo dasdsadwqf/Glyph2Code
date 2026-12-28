@@ -45,6 +45,6 @@ Visualization of 4D Vector Field Topology, p. 5, Fig. Table 4, panel p (restored
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py critical-point-4d --example public.png
-python evaluation/evaluate.py critical-point-4d --reference target.png --index 0
+node evaluation/evaluate.mjs critical-point-4d --example public.png
+node evaluation/evaluate.mjs critical-point-4d --reference target.png --index 0
 ~~~

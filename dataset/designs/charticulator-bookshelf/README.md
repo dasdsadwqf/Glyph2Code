@@ -29,6 +29,6 @@ Charticulator: Interactive Construction of Bespoke Chart Layouts, p. 4, Fig. 3, 
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py charticulator-bookshelf --example public.png
-python evaluation/evaluate.py charticulator-bookshelf --reference target.png --index 0
+node evaluation/evaluate.mjs charticulator-bookshelf --example public.png
+node evaluation/evaluate.mjs charticulator-bookshelf --reference target.png --index 0
 ~~~

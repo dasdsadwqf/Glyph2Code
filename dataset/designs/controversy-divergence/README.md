@@ -23,6 +23,6 @@ Exploring controversy via sentiment divergences of aspects in reviews, p. 6, Fig
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py controversy-divergence --example public.png
-python evaluation/evaluate.py controversy-divergence --reference target.png --index 0
+node evaluation/evaluate.mjs controversy-divergence --example public.png
+node evaluation/evaluate.mjs controversy-divergence --reference target.png --index 0
 ~~~

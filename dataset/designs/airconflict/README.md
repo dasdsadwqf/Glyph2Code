@@ -34,6 +34,6 @@ Design of a Real Time Visual Analytics Support Tool for Conflict Detection and R
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py airconflict --example public.png
-python evaluation/evaluate.py airconflict --reference target.png --index 0
+node evaluation/evaluate.mjs airconflict --example public.png
+node evaluation/evaluate.mjs airconflict --reference target.png --index 0
 ~~~

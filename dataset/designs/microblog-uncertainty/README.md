@@ -54,6 +54,6 @@ An Uncertainty-Aware Approach for Exploratory Microblog Retrieval, p. 1, Fig. 1
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py microblog-uncertainty --example public.png
-python evaluation/evaluate.py microblog-uncertainty --reference target.png --index 0
+node evaluation/evaluate.mjs microblog-uncertainty --example public.png
+node evaluation/evaluate.mjs microblog-uncertainty --reference target.png --index 0
 ~~~

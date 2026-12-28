@@ -27,6 +27,6 @@ Tensorlines: Advection-Diffusion based Propagation through Diffusion Tensor Fiel
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py tensorline-ellipse --example public.png
-python evaluation/evaluate.py tensorline-ellipse --reference target.png --index 0
+node evaluation/evaluate.mjs tensorline-ellipse --example public.png
+node evaluation/evaluate.mjs tensorline-ellipse --reference target.png --index 0
 ~~~

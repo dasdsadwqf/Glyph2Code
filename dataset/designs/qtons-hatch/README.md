@@ -25,6 +25,6 @@ Quantitative Texton Sequences for Legible Bivariate Maps, p. 2, Fig. 1, panel a
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py qtons-hatch --example public.png
-python evaluation/evaluate.py qtons-hatch --reference target.png --index 0
+node evaluation/evaluate.mjs qtons-hatch --example public.png
+node evaluation/evaluate.mjs qtons-hatch --reference target.png --index 0
 ~~~

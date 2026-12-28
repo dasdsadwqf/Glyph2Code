@@ -26,6 +26,6 @@ MedChemLens: An Interactive Visual Tool to Support Direction Selection in Interd
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py medchem --example public.png
-python evaluation/evaluate.py medchem --reference target.png --index 0
+node evaluation/evaluate.mjs medchem --example public.png
+node evaluation/evaluate.mjs medchem --reference target.png --index 0
 ~~~

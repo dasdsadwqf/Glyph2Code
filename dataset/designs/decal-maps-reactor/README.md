@@ -25,6 +25,6 @@ Decal-Maps: Real-Time Layering of Decals on Surfaces for Multivariate Visualizat
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py decal-maps-reactor --example public.png
-python evaluation/evaluate.py decal-maps-reactor --reference target.png --index 0
+node evaluation/evaluate.mjs decal-maps-reactor --example public.png
+node evaluation/evaluate.mjs decal-maps-reactor --reference target.png --index 0
 ~~~

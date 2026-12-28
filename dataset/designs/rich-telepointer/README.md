@@ -42,6 +42,6 @@ Improving recognition and characterization in groupware with rich embodiments, p
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py rich-telepointer --example public.png
-python evaluation/evaluate.py rich-telepointer --reference target.png --index 0
+node evaluation/evaluate.mjs rich-telepointer --example public.png
+node evaluation/evaluate.mjs rich-telepointer --reference target.png --index 0
 ~~~

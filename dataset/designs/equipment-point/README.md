@@ -26,6 +26,6 @@ A Visual Analytics Approach for Equipment Condition Monitoring in Smart Factorie
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py equipment-point --example public.png
-python evaluation/evaluate.py equipment-point --reference target.png --index 0
+node evaluation/evaluate.mjs equipment-point --example public.png
+node evaluation/evaluate.mjs equipment-point --reference target.png --index 0
 ~~~

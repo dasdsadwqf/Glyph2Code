@@ -64,6 +64,6 @@ ConnectedCharts: Explicit Visualization of Relationships between Data Graphics, 
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py connectedcharts-rectangle --example public.png
-python evaluation/evaluate.py connectedcharts-rectangle --reference target.png --index 0
+node evaluation/evaluate.mjs connectedcharts-rectangle --example public.png
+node evaluation/evaluate.mjs connectedcharts-rectangle --reference target.png --index 0
 ~~~

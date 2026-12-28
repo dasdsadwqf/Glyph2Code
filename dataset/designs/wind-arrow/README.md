@@ -29,6 +29,6 @@ Glyphs for visualizing uncertainty in vector fields, p. 20, Fig. 19, panel ÂõæÊù
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py wind-arrow --example public.png
-python evaluation/evaluate.py wind-arrow --reference target.png --index 0
+node evaluation/evaluate.mjs wind-arrow --example public.png
+node evaluation/evaluate.mjs wind-arrow --reference target.png --index 0
 ~~~

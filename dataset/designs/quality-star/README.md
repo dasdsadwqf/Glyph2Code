@@ -35,6 +35,6 @@ Exploratory Visualization of Multivariate Data with Variable Quality, p. 6, Fig.
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py quality-star --example public.png
-python evaluation/evaluate.py quality-star --reference target.png --index 0
+node evaluation/evaluate.mjs quality-star --example public.png
+node evaluation/evaluate.mjs quality-star --reference target.png --index 0
 ~~~

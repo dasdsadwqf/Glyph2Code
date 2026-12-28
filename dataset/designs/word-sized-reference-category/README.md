@@ -29,6 +29,6 @@ Word-Sized Graphics for Scientific Texts, p. 2, Fig. Figure 1a, panel a
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py word-sized-reference-category --example public.png
-python evaluation/evaluate.py word-sized-reference-category --reference target.png --index 0
+node evaluation/evaluate.mjs word-sized-reference-category --example public.png
+node evaluation/evaluate.mjs word-sized-reference-category --reference target.png --index 0
 ~~~

@@ -71,6 +71,6 @@ DropoutSeer: Visualizing learning patterns in Massive Open Online Courses for dr
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py dropout-study --example public.png
-python evaluation/evaluate.py dropout-study --reference target.png --index 0
+node evaluation/evaluate.mjs dropout-study --example public.png
+node evaluation/evaluate.mjs dropout-study --reference target.png --index 0
 ~~~

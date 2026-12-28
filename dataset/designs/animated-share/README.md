@@ -25,6 +25,6 @@ Investigating the Role and Interplay of Narrations and Animations in Data Videos
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py animated-share --example public.png
-python evaluation/evaluate.py animated-share --reference target.png --index 0
+node evaluation/evaluate.mjs animated-share --example public.png
+node evaluation/evaluate.mjs animated-share --reference target.png --index 0
 ~~~

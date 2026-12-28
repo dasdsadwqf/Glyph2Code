@@ -27,6 +27,6 @@ GO-Compass: Visual Navigation of Multiple Lists of GO terms, p. 5, Fig. 1
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py go-compass --example public.png
-python evaluation/evaluate.py go-compass --reference target.png --index 0
+node evaluation/evaluate.mjs go-compass --example public.png
+node evaluation/evaluate.mjs go-compass --reference target.png --index 0
 ~~~

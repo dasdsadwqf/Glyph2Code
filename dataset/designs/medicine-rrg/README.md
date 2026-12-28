@@ -56,6 +56,6 @@ Visualization of Medicine Prescription Behavior, p. 4, Fig. 4
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py medicine-rrg --example public.png
-python evaluation/evaluate.py medicine-rrg --reference target.png --index 0
+node evaluation/evaluate.mjs medicine-rrg --example public.png
+node evaluation/evaluate.mjs medicine-rrg --reference target.png --index 0
 ~~~

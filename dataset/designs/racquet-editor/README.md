@@ -30,6 +30,6 @@ Visual Analytics of Multivariate Event Sequence Data in Racquet Sports, p. 6, Fi
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py racquet-editor --example public.png
-python evaluation/evaluate.py racquet-editor --reference target.png --index 0
+node evaluation/evaluate.mjs racquet-editor --example public.png
+node evaluation/evaluate.mjs racquet-editor --reference target.png --index 0
 ~~~

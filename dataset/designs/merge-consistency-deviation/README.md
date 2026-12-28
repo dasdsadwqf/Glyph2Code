@@ -35,6 +35,6 @@ A Structural Average of Labeled Merge Trees for Uncertainty Visualization, p. 7,
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py merge-consistency-deviation --example public.png
-python evaluation/evaluate.py merge-consistency-deviation --reference target.png --index 0
+node evaluation/evaluate.mjs merge-consistency-deviation --example public.png
+node evaluation/evaluate.mjs merge-consistency-deviation --reference target.png --index 0
 ~~~

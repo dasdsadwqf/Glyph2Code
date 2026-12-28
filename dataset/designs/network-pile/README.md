@@ -31,6 +31,6 @@ Towards Efficient Visual Simplification of Computational Graphs in Deep Neural N
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py network-pile --example public.png
-python evaluation/evaluate.py network-pile --reference target.png --index 0
+node evaluation/evaluate.mjs network-pile --example public.png
+node evaluation/evaluate.mjs network-pile --reference target.png --index 0
 ~~~

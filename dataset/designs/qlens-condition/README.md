@@ -31,6 +31,6 @@ QLens: Visual Analytics of MUlti-step Problem-solving Behaviors for Improving Qu
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/evaluate.py qlens-condition --example public.png
-python evaluation/evaluate.py qlens-condition --reference target.png --index 0
+node evaluation/evaluate.mjs qlens-condition --example public.png
+node evaluation/evaluate.mjs qlens-condition --reference target.png --index 0
 ~~~

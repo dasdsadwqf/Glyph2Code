@@ -2,7 +2,7 @@
 
 给定一个公开示例、绘制要求和数据接口，生成一份组件代码。固定这份代码，依次换入 128 条留出记录，与参考组件在同一输入下的渲染结果配对比较。
 
-[**571 项任务**](benchmark/) · [612 个设计](dataset/) · [SmartAdP 示例](examples/smartadp/) · [v1.2.0 离线归档](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip) · [英文主页](README.md)
+[**用 npm 启动评分**](#渲染和评分) · [**571 项任务**](benchmark/) · [612 个设计](dataset/) · [SmartAdP 示例](examples/smartadp/) · [v1.2.0 离线归档](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip) · [英文主页](README.md)
 
 <p>
   <a href="dataset/designs/C/"><img src="dataset/designs/C/example.png" width="113" alt="C"></a>

@@ -1,6 +1,6 @@
 # home-tensor
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 A Maximum Enhancing Higher-Order Tensor Glyph, p. 1, Fig. 1, panel a，第 1 列
 
-**Drawing source**  [HomeTensorGlyph.vue](../../glyphs/home-tensor/HomeTensorGlyph.vue)
+**Drawing source**  [HomeTensorGlyph.vue](HomeTensorGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

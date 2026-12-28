@@ -1,6 +1,6 @@
 # diffusion-variation
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Overview + Detail Visualization for Ensembles of Diffusion Tensors, p. 6, Fig. 5, panel b
 
-**Drawing source**  [DiffusionVariationGlyph.vue](../../glyphs/diffusion-variation/DiffusionVariationGlyph.vue)
+**Drawing source**  [DiffusionVariationGlyph.vue](DiffusionVariationGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

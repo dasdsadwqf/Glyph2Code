@@ -1,6 +1,6 @@
 # pose-coach
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 PoseCoach: A Customizable Analysis and Visualization System for Video-Based Running Coaching, p. 3, Fig. 2, panel b
 
-**Drawing source**  [PoseCoachGlyph.vue](../../glyphs/pose-coach/PoseCoachGlyph.vue)
+**Drawing source**  [PoseCoachGlyph.vue](PoseCoachGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

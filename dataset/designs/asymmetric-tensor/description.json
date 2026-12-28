@@ -1,0 +1,192 @@
+{
+  "label": "非对称二维张量",
+  "checkedComponent": "AsymmetricTensorGlyph.vue",
+  "verifiedInstances": 114,
+  "semantics": {
+    "summary": "以超二次轮廓、色相和明暗扇区表现非对称二维张量的膨胀、伸展和旋转。设计空间试样与 Sullivan 场图采用同一张量分解。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个 2×2 实矩阵所表示的局部线性变换。图 3–7 对照单位 Frobenius 范数的设计空间试样，图 8 表示 Sullivan 涡场中的局部水平速度雅可比。"
+    },
+    "fields": {
+      "displayScale": {
+        "evidence": "inferred",
+        "meaning": "由原窗可见外包络拟合的布局倍数，适配裁框。",
+        "unit": "倍"
+      },
+      "fieldData.center": {
+        "evidence": "observed",
+        "meaning": "裁框内的拟合中心。",
+        "unit": "布局像素"
+      },
+      "fieldData.frame": {
+        "evidence": "observed",
+        "meaning": "场图代理的显示画布宽高。",
+        "unit": "布局像素"
+      },
+      "fieldData.matrix[]": {
+        "evidence": "inferred",
+        "meaning": "按行序保存的实际渲染矩阵 [a,b,c,d]。图 8 的默认矩阵由轮廓和颜色反演，仅代表显示；接受新记录矩阵后重新计算 D/S/R、α 及 Frobenius 范数。",
+        "unit": null
+      },
+      "fieldData.normPower": {
+        "evidence": "paper",
+        "meaning": "场图使用的 Frobenius 范数缩放指数。图 8 论文设为 1/4。",
+        "unit": "无量纲"
+      },
+      "fieldData.pixelScale": {
+        "evidence": "implementation",
+        "meaning": "把场图的范数缩放量映射到布局尺寸的公用尺度。原图模式为显示标定。",
+        "unit": "布局像素"
+      },
+      "fieldData.rampGain": {
+        "evidence": "implementation",
+        "meaning": "场图代理共用的扇区亮度校准倍数。",
+        "unit": "倍"
+      },
+      "values.dilation": {
+        "evidence": "paper",
+        "meaning": "各向同性膨胀分量 D=(a+d)/√2，正为膨胀，负为收缩。",
+        "unit": "归一化幅值"
+      },
+      "values.orientation": {
+        "evidence": "paper",
+        "meaning": "伸展方向 α，等于 atan2(b+c,a−d) 的半角。论文的单位设计空间示例固定 α=0；在 S=0 边伸展朝向任意。",
+        "unit": "°"
+      },
+      "values.rotation": {
+        "evidence": "paper",
+        "meaning": "反对称旋转分量 R=(c−b)/√2，符号决定旋转方向。",
+        "unit": "归一化幅值"
+      },
+      "values.stretch": {
+        "evidence": "paper",
+        "meaning": "非负的各向异性伸展幅值 S=√[(a−d)²+(b+c)²]/√2。",
+        "unit": "归一化幅值"
+      },
+      "values.style": {
+        "evidence": "implementation",
+        "meaning": "图 3 的形状示意、图 4 的旋转示意、图 5 的 raw 或 quasi 特征向量对照。省略时使用完整图元。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "轮廓及朝向",
+        "evidence": "paper",
+        "fields": [
+          "values.dilation",
+          "values.stretch",
+          "values.rotation",
+          "values.orientation",
+          "values.style",
+          "fieldData.matrix[]"
+        ],
+        "mapping": "D、S、R 决定所用超二次基形，配合特征向量、伪特征向量或准特征向量及相对特征值，形成局部流线形态。非圆轮廓与方位呈现各向异性；S=0 时轮廓为圆形。"
+      },
+      {
+        "channel": "色相",
+        "evidence": "paper",
+        "fields": [
+          "values.dilation",
+          "values.stretch",
+          "values.rotation",
+          "values.orientation",
+          "fieldData.matrix[]"
+        ],
+        "mapping": "纸面单位张量径向二次型 x·T₁x 为正时偏橙，为负时偏蓝，接近零趋灰。色相体现各向同性成分与伸展方向的拉伸和收缩；纯反对称旋转为中性灰。"
+      },
+      {
+        "channel": "扇区明暗梯度与晕圈",
+        "evidence": "paper",
+        "fields": [
+          "values.rotation",
+          "values.stretch",
+          "values.orientation",
+          "fieldData.matrix[]"
+        ],
+        "mapping": "随旋转方向增亮，反转 R 时明暗方向反转。晕圈使行列式近零而内部退化的轮廓保持可见，并携带张量方向信息。"
+      },
+      {
+        "channel": "场图尺寸",
+        "evidence": "paper",
+        "fields": [
+          "fieldData.matrix[]",
+          "fieldData.normPower",
+          "fieldData.pixelScale"
+        ],
+        "mapping": "从矩阵计算 Frobenius 范数后按范数的 1/4 次幂缩放，显示尺度作为公用倍数。"
+      },
+      {
+        "channel": "显示标定",
+        "evidence": "implementation",
+        "fields": [
+          "displayScale",
+          "fieldData.center",
+          "fieldData.frame",
+          "fieldData.rampGain"
+        ],
+        "mapping": "布局比例、中心、画布和亮度增益适配固定裁框与当前光栅；这些值用于复现可见外观。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "在各图元下方提供 T₁x 方向参照。",
+        "role": "图 6 的淡流线"
+      },
+      {
+        "evidence": "paper",
+        "meaning": "LIC 是整片速度场背景，箭头和圆圈分别标注场流向和临界点。白色图元外描边是作者对近零行列式位置的附加标记。",
+        "role": "图 8 的 LIC、白色箭头及黄色圆圈"
+      },
+      {
+        "evidence": "implementation",
+        "meaning": "三角设计空间位置帮助读出归一分量。当前转换采用在同一色义下拟合的 sRGB、亮度和像素处理。",
+        "role": "面板位置和显示近似色"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Glyphs for Asymmetric Second-Order 2D Tensors",
+        "page": 3,
+        "figure": 1
+      },
+      {
+        "paper": "Glyphs for Asymmetric Second-Order 2D Tensors",
+        "page": 5,
+        "figure": 1
+      },
+      {
+        "paper": "Glyphs for Asymmetric Second-Order 2D Tensors",
+        "page": 6,
+        "figure": 3
+      },
+      {
+        "paper": "Glyphs for Asymmetric Second-Order 2D Tensors",
+        "page": 6,
+        "figure": 4
+      },
+      {
+        "paper": "Glyphs for Asymmetric Second-Order 2D Tensors",
+        "page": 6,
+        "figure": 5
+      },
+      {
+        "paper": "Glyphs for Asymmetric Second-Order 2D Tensors",
+        "page": 7,
+        "figure": 6
+      },
+      {
+        "paper": "Glyphs for Asymmetric Second-Order 2D Tensors",
+        "page": 7,
+        "figure": 7
+      },
+      {
+        "paper": "Glyphs for Asymmetric Second-Order 2D Tensors",
+        "page": 8,
+        "figure": 8
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # toptom-calendar
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Topic Tomographies (TopTom): a visual approach to distill information from media streams, p. 9, Fig. 9, panel Glyph
 
-**Drawing source**  [TopTomCalendarScoped.vue](../../glyphs/toptom-calendar/TopTomCalendarScoped.vue)
+**Drawing source**  [TopTomCalendarScoped.vue](TopTomCalendarScoped.vue)
 
 **Public record**  Open the full example field in [contract.json](contract.json). The record is too long to display here.
 

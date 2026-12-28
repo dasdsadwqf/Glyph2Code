@@ -1,6 +1,6 @@
 # targetvue-thread
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Survey on Visual Analysis of Event Sequence Data, p. 15, Fig. 9
 
-**Drawing source**  [TargetVueThreadGlyph.vue](../../glyphs/target-vue-thread/TargetVueThreadGlyph.vue)
+**Drawing source**  [TargetVueThreadGlyph.vue](TargetVueThreadGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

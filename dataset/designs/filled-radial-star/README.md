@@ -1,6 +1,6 @@
 # filled-radial-star
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 An interactive 3D integration of parallel coordinates and star glyphs, p. 2, Fig. 1, panel 5
 
-**Drawing source**  [FilledRadialStarGlyph.vue](../../glyphs/filled-radial-star/FilledRadialStarGlyph.vue)
+**Drawing source**  [FilledRadialStarGlyph.vue](FilledRadialStarGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

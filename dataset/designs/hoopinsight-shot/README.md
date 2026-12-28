@@ -1,6 +1,6 @@
 # hoopinsight-shot
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 HoopInSight: Analyzing and Comparing Basketball Shooting Performance Through Visualization, p. 5, Fig. 4, panel a
 
-**Drawing source**  [HoopInsightShotGlyph.vue](../../glyphs/hoop-insight-shot/HoopInsightShotGlyph.vue)
+**Drawing source**  [HoopInsightShotGlyph.vue](HoopInsightShotGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

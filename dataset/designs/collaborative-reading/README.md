@@ -1,6 +1,6 @@
 # collaborative-reading
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Collaborative Brushing and Linking for Co-located Visual Analytics of Document Collections, p. 6, Fig. 11, panel a
 
-**Drawing source**  [CollaborativeReadingGlyph.vue](../../glyphs/collaborative-reading/CollaborativeReadingGlyph.vue)
+**Drawing source**  [CollaborativeReadingGlyph.vue](CollaborativeReadingGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

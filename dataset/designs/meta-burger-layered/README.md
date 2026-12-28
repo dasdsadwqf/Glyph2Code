@@ -1,6 +1,6 @@
 # meta-burger-layered
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 MetaGlyph: Automatic Generation of Metaphoric Glyph-based Visualization, p. 7, Fig. 5, panel Figure 5(d), gallery 2, row 1 column 2
 
-**Drawing source**  [MetaBurgerLayeredFigure5Glyph.vue](../../glyphs/meta-burger-layered-figure5/MetaBurgerLayeredFigure5Glyph.vue)
+**Drawing source**  [MetaBurgerLayeredFigure5Glyph.vue](MetaBurgerLayeredFigure5Glyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

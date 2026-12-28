@@ -1,6 +1,6 @@
 # statistical-summary
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Manipulable Semantic Components: a Computational Representation of Data Visualization Scenes, p. 3, Fig. 4, panel d
 
-**Drawing source**  [StatisticalSummaryGlyph.vue](../../glyphs/statistical-summary/StatisticalSummaryGlyph.vue)
+**Drawing source**  [StatisticalSummaryGlyph.vue](StatisticalSummaryGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

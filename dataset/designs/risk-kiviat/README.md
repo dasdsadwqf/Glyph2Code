@@ -1,6 +1,6 @@
 # risk-kiviat
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Precision Risk Analysis of Cancer Therapy with Interactive Nomograms and Survival Plots, p. 2, Fig. 1
 
-**Drawing source**  [RiskKiviatGlyph.vue](../../glyphs/risk-kiviat/RiskKiviatGlyph.vue)
+**Drawing source**  [RiskKiviatGlyph.vue](RiskKiviatGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

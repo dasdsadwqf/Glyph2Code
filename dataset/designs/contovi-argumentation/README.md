@@ -1,6 +1,6 @@
 # contovi-argumentation
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 ConToVi: Multi-Party Conversation Exploration using Topic-Space Views, p. 7, Fig. 6
 
-**Drawing source**  [ConToViGlyph.vue](../../glyphs/con-to-vi/ConToViGlyph.vue)
+**Drawing source**  [ConToViGlyph.vue](ConToViGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

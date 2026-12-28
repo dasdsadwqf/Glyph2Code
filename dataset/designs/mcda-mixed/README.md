@@ -1,6 +1,6 @@
 # mcda-mixed
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Multi-Criteria Decision Analysis for Aiding Glyph Design, p. 8, Fig. 7, panel d
 
-**Drawing source**  [McdaGlyph.vue](../../glyphs/mcda/McdaGlyph.vue)
+**Drawing source**  [McdaGlyph.vue](../_shared/mcda/McdaGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

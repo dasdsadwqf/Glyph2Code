@@ -1,0 +1,188 @@
+{
+  "label": "GroupTrackVis · 小组讨论",
+  "checkedComponent": "GroupTrackDiscussionGlyph.vue",
+  "verifiedInstances": 2,
+  "semantics": {
+    "summary": "三种小组讨论图元显示参与时间、发言分布、主题构成和互动情况。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个讨论组、一个讨论组的有序发言摘要，或一个成员在选定时段的主题摘要。"
+    },
+    "fields": {
+      "data.display.arcs[]": {
+        "evidence": "inferred",
+        "meaning": "从原图测得的主题及外围弧角和径向位置。",
+        "unit": "度或固定窗像素"
+      },
+      "data.display.bars[]": {
+        "evidence": "inferred",
+        "meaning": "从色块辨认的径向显示位置、粗细、高度与类别。",
+        "unit": "固定窗像素"
+      },
+      "data.display.innerDisc": {
+        "evidence": "inferred",
+        "meaning": "从主题窗测得的灰色互动圆投影半径。",
+        "unit": "固定窗像素"
+      },
+      "data.display.radar[]": {
+        "evidence": "observed",
+        "meaning": "A–D 字母与测得的对应雷达点，实际计数未知。",
+        "unit": "固定窗像素"
+      },
+      "data.options.interactionReference": {
+        "evidence": "implementation",
+        "meaning": "调用方提供的互动次数标度。",
+        "unit": "次数"
+      },
+      "data.options.speechReference": {
+        "evidence": "implementation",
+        "meaning": "调用方提供的语量或发言次数显示标度。",
+        "unit": null
+      },
+      "data.record.durationSeconds": {
+        "evidence": "paper",
+        "meaning": "讨论时长；螺旋和组级摘要分别用不同通道表示。",
+        "unit": "秒"
+      },
+      "data.record.interactions": {
+        "evidence": "paper",
+        "meaning": "组内交互次数，或个人与他人的交互次数。",
+        "unit": "次数"
+      },
+      "data.record.intervals[].seconds": {
+        "evidence": "paper",
+        "meaning": "分箱在讨论中的时点。",
+        "unit": "秒"
+      },
+      "data.record.intervals[].speech[].amount": {
+        "evidence": "paper",
+        "meaning": "对应时间箱中该成员的语量。原作者原图的精确计量未知。",
+        "unit": null
+      },
+      "data.record.intervals[].speech[].color": {
+        "evidence": "paper",
+        "meaning": "用颜色区分成员。",
+        "unit": null
+      },
+      "data.record.intervals[].speech[].id": {
+        "evidence": "paper",
+        "meaning": "发言成员标识。旧图只用颜色区分，身份未知。",
+        "unit": null
+      },
+      "data.record.speakers[].count": {
+        "evidence": "paper",
+        "meaning": "组级雷达中该成员说过的发言次数。",
+        "unit": "次数"
+      },
+      "data.record.speakers[].id": {
+        "evidence": "paper",
+        "meaning": "组级雷达的成员或例图中的字母标识。",
+        "unit": null
+      },
+      "data.record.speechVolume": {
+        "evidence": "paper",
+        "meaning": "个人主题窗中该成员的总语量。原数据标度未知。",
+        "unit": null
+      },
+      "data.record.topics[].color": {
+        "evidence": "paper",
+        "meaning": "主题的类别配色。",
+        "unit": null
+      },
+      "data.record.topics[].id": {
+        "evidence": "paper",
+        "meaning": "主题类别。例如原图图例中的食品、防寒、求生工具、杂物、离题。",
+        "unit": null
+      },
+      "data.record.topics[].weight": {
+        "evidence": "paper",
+        "meaning": "组成主题比例的权重。个人主题窗使用主题话语时间。",
+        "unit": null
+      },
+      "data.record.variant": {
+        "evidence": "paper",
+        "meaning": "螺旋时序、组级投影摘要或成员主题窗。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "时序螺旋和径向叠条",
+        "evidence": "paper",
+        "fields": [
+          "data.record.durationSeconds",
+          "data.record.intervals[].seconds",
+          "data.record.intervals[].speech[].id",
+          "data.record.intervals[].speech[].amount",
+          "data.record.intervals[].speech[].color",
+          "data.display.bars[]"
+        ],
+        "mapping": "螺旋长度随讨论时长，沿线位置标记时点，叠条高度表示成员语量，颜色区分成员。"
+      },
+      {
+        "channel": "主题环",
+        "evidence": "paper",
+        "fields": [
+          "data.record.topics[].id",
+          "data.record.topics[].weight",
+          "data.record.topics[].color",
+          "data.display.arcs[]"
+        ],
+        "mapping": "扇区占比与主题份额对应，配色区分主题类别。"
+      },
+      {
+        "channel": "组级中心雷达",
+        "evidence": "paper",
+        "fields": [
+          "data.record.speakers[].id",
+          "data.record.speakers[].count",
+          "data.display.radar[]"
+        ],
+        "mapping": "每个字母对应一名成员的轴，点到中心的距离表示发言次数。"
+      },
+      {
+        "channel": "组级外围弧",
+        "evidence": "paper",
+        "fields": [
+          "data.record.interactions",
+          "data.record.durationSeconds"
+        ],
+        "mapping": "蓝色内弧表示互动次数，黄色外弧表示讨论时长。"
+      },
+      {
+        "channel": "个人主题窗的圆面积",
+        "evidence": "implementation",
+        "fields": [
+          "data.record.speechVolume",
+          "data.record.interactions",
+          "data.display.innerDisc"
+        ],
+        "mapping": "论文以外环总尺寸表示语量、以内圆表示互动。新输入采用显式调用方标定的面积换算。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "例图标记提供对应关系，未识别真实学生。",
+        "role": "成员的A–D字母"
+      },
+      {
+        "evidence": "unknown",
+        "meaning": "原会话、具体单位、语量/互动计数、原时长和比例尺未经公布。",
+        "role": "原会话和计数"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "GroupTrackVis: A Visual Analytics Approach for Online Group Discussion-Based Teaching",
+        "page": 7,
+        "figure": 3
+      },
+      {
+        "paper": "GroupTrackVis: A Visual Analytics Approach for Online Group Discussion-Based Teaching",
+        "page": 9,
+        "figure": 5
+      }
+    ]
+  }
+}

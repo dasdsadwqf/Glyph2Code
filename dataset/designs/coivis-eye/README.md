@@ -1,6 +1,6 @@
 # coivis-eye
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 <i>COIVis</i>                     : Eye-Tracking-Based Visual Exploration of Concept Learning in MOOC Videos, p. 11, Fig. 5, panel a
 
-**Drawing source**  [CoiVisGlyph.vue](../../glyphs/coi-vis/CoiVisGlyph.vue)
+**Drawing source**  [CoiVisGlyph.vue](../_shared/coi-vis/CoiVisGlyph.vue)
 
 **Public record**  Open the full example field in [contract.json](contract.json). The record is too long to display here.
 

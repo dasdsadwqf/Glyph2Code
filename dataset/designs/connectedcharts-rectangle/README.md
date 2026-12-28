@@ -1,6 +1,6 @@
 # connectedcharts-rectangle
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 ConnectedCharts: Explicit Visualization of Relationships between Data Graphics, p. 6, Fig. 7, panel 底排中间
 
-**Drawing source**  [ConnectedChartsRectangleGlyph.vue](../../glyphs/connected-charts-rectangle/ConnectedChartsRectangleGlyph.vue)
+**Drawing source**  [ConnectedChartsRectangleGlyph.vue](ConnectedChartsRectangleGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

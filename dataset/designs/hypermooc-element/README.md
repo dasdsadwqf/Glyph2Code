@@ -1,6 +1,6 @@
 # hypermooc-element
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 HyperMOOC: Augmenting MOOC Videos with Concept-based Embedded Visualizations, p. 10, Fig. 7
 
-**Drawing source**  [HyperMoocElementGlyph.vue](../../glyphs/hyper-mooc-element/HyperMoocElementGlyph.vue)
+**Drawing source**  [HyperMoocElementGlyph.vue](HyperMoocElementGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

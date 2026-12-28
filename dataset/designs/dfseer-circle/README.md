@@ -1,6 +1,6 @@
 # dfseer-circle
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 DFSeer: A Visual Analytics Approach to Facilitate Model Selection for Demand Forecasting, p. 5, Fig. 2, panel c2
 
-**Drawing source**  [DFSeerGlyph.vue](../../glyphs/df-seer/DFSeerGlyph.vue) · [fixed-density-reference.js](../../glyphs/dfseer-bars/fixed-density-reference.js)
+**Drawing source**  [DFSeerGlyph.vue](../_shared/df-seer/DFSeerGlyph.vue) · [fixed-density-reference.js](../_shared/df-seer/fixed-density-reference.js)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

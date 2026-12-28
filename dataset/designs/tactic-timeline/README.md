@@ -1,6 +1,6 @@
 # tactic-timeline
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 TacticFlow: Visual Analytics of Ever-Changing Tactics in Racket Sports, p. 1, Fig. 1
 
-**Drawing source**  [TacticFlowGlyph.vue](../../glyphs/tactic-flow/TacticFlowGlyph.vue)
+**Drawing source**  [TacticFlowGlyph.vue](../_shared/tactic-flow/TacticFlowGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

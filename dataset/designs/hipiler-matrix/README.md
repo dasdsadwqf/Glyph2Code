@@ -1,6 +1,6 @@
 # hipiler-matrix
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 HiPiler: Visual Exploration of Large Genome Interaction Matrices with Interactive Small Multiples, p. 3, Fig. 4
 
-**Drawing source**  [HiPilerMatrixGlyph.vue](../../glyphs/hi-piler-matrix/HiPilerMatrixGlyph.vue)
+**Drawing source**  [HiPilerMatrixGlyph.vue](HiPilerMatrixGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

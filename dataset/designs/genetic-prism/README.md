@@ -1,10 +1,10 @@
 # genetic-prism
 
-[Design index](../../) · Catalog only · No scored task
+[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
 
 ![Component rendering](example.png)
 
-**Component**  [PrismGlyph.vue](../../../dataset/glyphs/prism/PrismGlyph.vue)
+**Component**  [PrismGlyph.vue](PrismGlyph.vue)
 
 **Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
@@ -50,6 +50,6 @@
 }
 ~~~
 
-**Instance**  `f87529fb86b9-p007-fcd64a9cca:1` · [Instance metadata](../../instances.json)
+**Instance**  `f87529fb86b9-p007-fcd64a9cca:1` · [Instance metadata](../../glyphs/index.json)
 
 GeneticPrism: Multifaceted Visualization of Citation-Based Scholarly Research Evolution, p. 7, Fig. 4

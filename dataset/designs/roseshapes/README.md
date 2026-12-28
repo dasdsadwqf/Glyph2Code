@@ -1,6 +1,6 @@
 # roseshapes
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Applying feature integration theory to glyph-based information visualization, p. 3, Fig. 6, panel 第1行第1列
 
-**Drawing source**  [RoseShapeGlyph.vue](../../glyphs/rose-shape/RoseShapeGlyph.vue)
+**Drawing source**  [RoseShapeGlyph.vue](../_shared/rose-shape/RoseShapeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

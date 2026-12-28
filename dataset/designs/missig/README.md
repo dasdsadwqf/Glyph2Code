@@ -1,6 +1,6 @@
 # missig
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 To Explore What Isn't There—Glyph-Based Visualization for Analysis of Missing Values, p. 4, Fig. 1, panel a
 
-**Drawing source**  [MissiGlyph.vue](../../glyphs/missi/MissiGlyph.vue)
+**Drawing source**  [MissiGlyph.vue](../_shared/missi/MissiGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

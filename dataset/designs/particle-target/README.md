@@ -1,6 +1,6 @@
 # particle-target
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Pointillist and Glyph-based Visualization of Nanoparticles in Formation, p. 7, Fig. 10
 
-**Drawing source**  [ParticleTargetGlyph.vue](../../glyphs/particle-target/ParticleTargetGlyph.vue)
+**Drawing source**  [ParticleTargetGlyph.vue](ParticleTargetGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,0 +1,118 @@
+{
+  "label": "日历逐小时异常",
+  "checkedComponent": "TopTomCalendarGlyph.vue",
+  "verifiedInstances": 1,
+  "semantics": {
+    "summary": "把 Twitter、Reddit 与 GDELT 三个来源的一天逐小时异常叠在日期周围。",
+    "entity": {
+      "evidence": "paper",
+      "text": "日历中的一天，显示选中媒体来源的异常在一天内如何分布。"
+    },
+    "fields": {
+      "data.display.sources[*].peaks": {
+        "evidence": "observed",
+        "meaning": "由出版物矢量图量测的可见峰角度、投影高度及左右带宽。",
+        "unit": null
+      },
+      "data.layout.anomalyHeight": {
+        "evidence": "implementation",
+        "meaning": "异常大小达到上界时从基准圆向外移动的像素距离。",
+        "unit": "像素"
+      },
+      "data.record.dayOfMonth": {
+        "evidence": "paper",
+        "meaning": "日历日期中的日。月份和年份由宿主日历提供。",
+        "unit": "日"
+      },
+      "data.record.hourly": {
+        "evidence": "paper",
+        "meaning": "按来源保存的 24 个异常大小。每个数组从午夜起按小时递增。null 表示该箱未知。",
+        "unit": null
+      },
+      "data.record.maxAnomalySize": {
+        "evidence": "implementation",
+        "meaning": "由调用方指定、跨来源通用的异常幅度上界。",
+        "unit": null
+      },
+      "data.sourceEvidence.originalAnomalyValues": {
+        "evidence": "unknown",
+        "meaning": "出版实例的逐小时真实异常大小及其单位。",
+        "unit": null
+      },
+      "data.sourceEvidence.originalCalendarMonthYear": {
+        "evidence": "unknown",
+        "meaning": "印出的 13 日具体属于哪个月和哪一年。",
+        "unit": null
+      },
+      "data.sourceEvidence.originalNormalization": {
+        "evidence": "unknown",
+        "meaning": "作者从异常量映射到径向距离的精确函数及平滑幅宽。",
+        "unit": null
+      },
+      "data.sourceEvidence.originalTimestamps": {
+        "evidence": "unknown",
+        "meaning": "出版实例中各源异常对应的原始时间戳与时区。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "中心文字",
+        "evidence": "observed",
+        "fields": [
+          "data.record.dayOfMonth"
+        ],
+        "mapping": "中心显示日数字及其英文序数后缀。"
+      },
+      {
+        "channel": "角度与颜色",
+        "evidence": "paper",
+        "fields": [
+          "data.record.hourly"
+        ],
+        "mapping": "午夜标在圆顶，顺时针每小时 15 度。浅蓝为 Twitter、金色为 Reddit、深蓝为 GDELT。"
+      },
+      {
+        "channel": "径向高度",
+        "evidence": "observed",
+        "fields": [
+          "data.record.hourly"
+        ],
+        "mapping": "异常大小由来源轮廓超出基准圆的高度表示。"
+      },
+      {
+        "channel": "径向幅度与平滑",
+        "evidence": "implementation",
+        "fields": [
+          "data.record.hourly",
+          "data.record.maxAnomalySize",
+          "data.layout.anomalyHeight"
+        ],
+        "mapping": "新数据以共用上界归一化。每小时中心峰高线性映射，向两侧以余弦形回落；未知小时中断曲线。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "淡灰线辅助读取位置，原图没有标注其径向定量刻度。",
+        "role": "同心网格"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "右侧异常幅度、小时和来源图例属于说明，独立组件保留左侧日期圆。",
+        "role": "出版图例"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Topic Tomographies (TopTom): a visual approach to distill information from media streams",
+        "page": 8
+      },
+      {
+        "paper": "Topic Tomographies (TopTom): a visual approach to distill information from media streams",
+        "page": 9,
+        "figure": 9
+      }
+    ]
+  }
+}

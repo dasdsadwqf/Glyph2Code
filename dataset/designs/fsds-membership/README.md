@@ -1,6 +1,6 @@
 # fsds-membership
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 FS/DS: A Theoretical Framework for the Dual Analysis of Feature Space and Data Space, p. 5, Fig. 4
 
-**Drawing source**  [FsdsMembershipGlyph.vue](../../glyphs/fsds-membership/FsdsMembershipGlyph.vue)
+**Drawing source**  [FsdsMembershipGlyph.vue](FsdsMembershipGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

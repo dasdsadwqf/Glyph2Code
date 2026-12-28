@@ -1,6 +1,6 @@
 # eye-flower
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 This example uses source artwork. [Restore it locally](../../../PROTOCOL.md#local-artwork) with your own document.
 
@@ -8,7 +8,7 @@ This example uses source artwork. [Restore it locally](../../../PROTOCOL.md#loca
 
 Active Gaze Labeling: Visualization for Trust Building, p. 2, Fig. 1
 
-**Drawing source**  [EyeFlowerGlyph.vue](../../glyphs/eye-flower/EyeFlowerGlyph.vue)
+**Drawing source**  [EyeFlowerGlyph.vue](EyeFlowerGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

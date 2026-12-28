@@ -1,0 +1,170 @@
+{
+  "label": "ProtEGOnist · 环带邻居",
+  "checkedComponent": "ProtegoGlyph.vue",
+  "verifiedInstances": 11,
+  "semantics": {
+    "summary": "用两跳邻居环段、连接度配色和共享区间展示一个自我网络。",
+    "entity": {
+      "evidence": "paper",
+      "text": "自我网络细节视图或组内的一个自我网络。"
+    },
+    "fields": {
+      "bands[].shared": {
+        "evidence": "paper",
+        "meaning": "浅蓝表示两网共享，深蓝表示三网共享。",
+        "unit": null
+      },
+      "bands[].span": {
+        "evidence": "observed",
+        "meaning": "各共享带的印刷角长。",
+        "unit": "度"
+      },
+      "bands[].start": {
+        "evidence": "observed",
+        "meaning": "共享标记在外围弧线上的起始角。",
+        "unit": "度"
+      },
+      "edges[]": {
+        "evidence": "observed",
+        "meaning": "图中悬停时在单个 glyph 内显示的可见边，按邻居标记序号记录。",
+        "unit": null
+      },
+      "egoColor": {
+        "evidence": "observed",
+        "meaning": "中央自我节点颜色。原方法以色阶表示连接度。",
+        "unit": "sRGB"
+      },
+      "mode": {
+        "evidence": "implementation",
+        "meaning": "选择环带样式。",
+        "unit": null
+      },
+      "nodes[].angle": {
+        "evidence": "observed",
+        "meaning": "印刷标记中心角度。",
+        "unit": "度"
+      },
+      "nodes[].degree": {
+        "evidence": "observed",
+        "meaning": "连接度颜色在当前顺序色标上的位置。实际度数未恢复。",
+        "unit": "0–1 色阶位置"
+      },
+      "nodes[].hop": {
+        "evidence": "paper",
+        "meaning": "到自我节点的一跳或两跳。",
+        "unit": "跳数"
+      },
+      "nodes[].span": {
+        "evidence": "observed",
+        "meaning": "印刷单邻居标记覆盖的角度。",
+        "unit": "度"
+      },
+      "relativeSize": {
+        "evidence": "observed",
+        "meaning": "从原图外轮廓拟合的相对面积，原图用于比较网络基数。",
+        "unit": "相对面积"
+      },
+      "sourceEvidence.originalGraph": {
+        "evidence": "unknown",
+        "meaning": "原始节点身份、度数、完整边集、交集成员及总节点数。",
+        "unit": null
+      },
+      "countRecord.firstHop": {
+        "evidence": "paper",
+        "meaning": "一跳共著邻居数。",
+        "unit": "人"
+      },
+      "countRecord.secondHop": {
+        "evidence": "paper",
+        "meaning": "恰为二跳的共著邻居数。",
+        "unit": "人"
+      },
+      "countRecord.edges": {
+        "evidence": "paper",
+        "meaning": "作者补件中的诱导网络边数。",
+        "unit": "边"
+      },
+      "radiusPerNode": {
+        "evidence": "observed",
+        "meaning": "图 8 同画面两窗在作者线性分支共用的显示半径标尺。",
+        "unit": "4× 原框像素／节点"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "内外两圈的位置及相对面积",
+        "evidence": "paper",
+        "fields": [
+          "nodes[].hop",
+          "nodes[].angle",
+          "nodes[].span",
+          "relativeSize"
+        ],
+        "mapping": "一跳邻居在内圈，两跳邻居在外圈。图元面积辅助比较网络大小。"
+      },
+      {
+        "channel": "环段和中心的粉红至深红配色",
+        "evidence": "paper",
+        "fields": [
+          "nodes[].degree",
+          "egoColor"
+        ],
+        "mapping": "深色对应更高连接度，原窗的颜色量是相对显示位置。"
+      },
+      {
+        "channel": "共享外缘带的范围和蓝色深度",
+        "evidence": "paper",
+        "fields": [
+          "bands[].shared",
+          "bands[].start",
+          "bands[].span"
+        ],
+        "mapping": "共享标记覆盖对应邻居角区间，浅蓝为两方、深蓝为三方。"
+      },
+      {
+        "channel": "悬停时可见邻居连接",
+        "evidence": "paper",
+        "fields": [
+          "edges[]"
+        ],
+        "mapping": "悬停示意展示关联的内部节点序号与边。"
+      },
+      {
+        "channel": "图 8 详细组的中心圆半径",
+        "evidence": "inferred",
+        "fields": [
+          "countRecord.firstHop",
+          "countRecord.secondHop",
+          "radiusPerNode"
+        ],
+        "mapping": "一跳和二跳邻居数加上自我，乘以共同标尺得到布局半径，中心圆为其十分之一。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "外部连带关联多枚图元。单窗保留源图本枚环片及自己的共享轮廓。",
+        "role": "跨图元的身份连带和相似度连线"
+      },
+      {
+        "role": "补件边数",
+        "evidence": "paper",
+        "meaning": "保留用于核对共著网络记录。中心圆不使用该值。"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "ProtEGOnist: Visual Analysis of Interactions in Small World Networks Using Ego-graphs",
+        "page": 4,
+        "figure": 2,
+        "pdfSha256": "cfd88a92cfce8de54793c68f84051381509ad5e7f339a2c4f798defdfd316ee9"
+      },
+      {
+        "paper": "ProtEGOnist: Visual Analysis of Interactions in Small World Networks Using Ego-graphs",
+        "page": 5,
+        "figure": 3,
+        "pdfSha256": "cfd88a92cfce8de54793c68f84051381509ad5e7f339a2c4f798defdfd316ee9"
+      }
+    ]
+  }
+}

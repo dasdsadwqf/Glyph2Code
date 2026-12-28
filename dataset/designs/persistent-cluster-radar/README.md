@@ -1,6 +1,6 @@
 # persistent-cluster-radar
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Exploring and Comparing Clusterings of Multivariate Data Sets Using Persistent Homology, p. 7, Fig. 4
 
-**Drawing source**  [PersistentRadarGlyph.vue](../../glyphs/persistent-radar/PersistentRadarGlyph.vue)
+**Drawing source**  [PersistentRadarGlyph.vue](PersistentRadarGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # staging-prediction
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visual Verification of Cancer Staging for Therapy Decision Support, p. 7, Fig. 5
 
-**Drawing source**  [StagingGlyph.vue](../../glyphs/staging/StagingGlyph.vue)
+**Drawing source**  [StagingGlyph.vue](../_shared/staging/StagingGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

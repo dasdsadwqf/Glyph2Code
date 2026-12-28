@@ -1,6 +1,6 @@
 # medchem
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 MedChemLens: An Interactive Visual Tool to Support Direction Selection in Interdisciplinary Experimental Research of Medicinal Chemistry, p. 5, Fig. 3, panel 3(A)
 
-**Drawing source**  [MedChemGlyph.vue](../../glyphs/med-chem/MedChemGlyph.vue)
+**Drawing source**  [MedChemGlyph.vue](MedChemGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,0 +1,121 @@
+{
+  "label": "粒子密度球",
+  "checkedComponent": "ParticleDensitySphereGlyph.vue",
+  "verifiedInstances": 4,
+  "semantics": {
+    "summary": "用投影球表达粒子，并用径向光线积分显示粒子的颜色与透明度。论文展示四种光学密度模式。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个粒子球。图 3 是四种光学模型的显示对照，未给出逐个真实粒子记录。"
+    },
+    "fields": {
+      "data.display.color": {
+        "evidence": "inferred",
+        "meaning": "由相邻三个曲线强度联合复核的共同蓝色发射颜色。",
+        "unit": "RGB 0–255"
+      },
+      "data.display.density": {
+        "evidence": "inferred",
+        "meaning": "刊出示意图采用的显示模型与推定内腔。d 的印刷图注写常密度，刊出像素与距离平方空心曲线吻合。",
+        "unit": null
+      },
+      "data.display.matte": {
+        "evidence": "observed",
+        "meaning": "原印刷图的黑色方形底。",
+        "unit": "四倍 PDF 像素"
+      },
+      "data.display.opacityReference": {
+        "evidence": "inferred",
+        "meaning": "从原图 RGB 和共同调色的解析曲线推得的不透明度参考值。原着色器参数未刊。",
+        "unit": "0–1"
+      },
+      "data.display.radii": {
+        "evidence": "observed",
+        "meaning": "刊出图块在固定窗中的投影半径，可由图像变换和边界核对。",
+        "unit": "四倍 PDF 像素"
+      },
+      "data.record.color": {
+        "evidence": "paper",
+        "meaning": "发射颜色，按光线积分的不透明度合成。",
+        "unit": "RGB 0–255"
+      },
+      "data.record.density.base": {
+        "evidence": "paper",
+        "meaning": "空心球外壳区域采用的常密度或距离平方密度。",
+        "unit": null
+      },
+      "data.record.density.cavityRatio": {
+        "evidence": "paper",
+        "meaning": "内腔半径除以外半径，值 0.9 对应外厚度为半径的十分之一。",
+        "unit": "0–1"
+      },
+      "data.record.density.kind": {
+        "evidence": "paper",
+        "meaning": "密度模式，含朴素平面光学、常密度、距球心距离平方和内腔空心。",
+        "unit": null
+      },
+      "data.record.density.normalization": {
+        "evidence": "implementation",
+        "meaning": "允许空心模型选用对应实心体的参考峰值，或把指定不透明度参考值定义为空心球实际峰值。",
+        "unit": null
+      },
+      "data.record.maximumOpacity": {
+        "evidence": "paper",
+        "meaning": "单粒子光学密度的不透明度参考值。空心球可选择以同基底的实心球或可见空心球峰值归一化。",
+        "unit": "0–1"
+      },
+      "data.record.projectedRadius": {
+        "evidence": "paper",
+        "meaning": "粒子球在正投影视图中的半径。原图无法反推场景中的物理半径。",
+        "unit": "本地绘图单位"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "球体外半径",
+        "evidence": "paper",
+        "fields": [
+          "data.record.projectedRadius",
+          "data.display.radii"
+        ],
+        "mapping": "正投影下的圆形范围由粒子半径及投影缩放决定。"
+      },
+      {
+        "channel": "从圆心到边缘的发射颜色与不透明度",
+        "evidence": "paper",
+        "fields": [
+          "data.record.maximumOpacity",
+          "data.record.color",
+          "data.record.density.kind",
+          "data.record.density.base",
+          "data.record.density.cavityRatio",
+          "data.record.density.normalization"
+        ],
+        "mapping": "除朴素平面模型，沿经过球体的光线积分其密度，对密度取指数透射，空心体扣除内区间的积分。不透明度与粒子颜色合成示意色。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "原印刷示意图的环境和固定裁框边界。",
+        "role": "黑色图底与白色纸边"
+      },
+      {
+        "evidence": "unknown",
+        "meaning": "四个示意固定窗独立显示单粒子的体积分。原模型文件和环境光参数没有证据。",
+        "role": "场景相机、粒子坐标及环境光"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Visualization of Particle-based Data with Transparency and Ambient Occlusion",
+        "page": 5,
+        "figure": "Figure 3"
+      },
+      {
+        "paper": "Visualization of Particle-based Data with Transparency and Ambient Occlusion",
+        "page": 6
+      }
+    ]
+  }
+}

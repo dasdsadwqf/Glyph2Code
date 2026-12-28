@@ -1,6 +1,6 @@
 # meta-burger-block
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 MetaGlyph: Automatic Generation of Metaphoric Glyph-based Visualization, p. 7, Fig. 5, panel Fig. 5(d) Gallery option 3, row 1 column 1
 
-**Drawing source**  [MetaBurgerBlockFigure5Glyph.vue](../../glyphs/meta-burger-block-figure5/MetaBurgerBlockFigure5Glyph.vue)
+**Drawing source**  [MetaBurgerBlockFigure5Glyph.vue](MetaBurgerBlockFigure5Glyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

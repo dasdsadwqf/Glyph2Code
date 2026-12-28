@@ -1,6 +1,6 @@
 # tensor-ensemble
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Overview + Detail Visualization for Ensembles of Diffusion Tensors, p. 4, Fig. 4, panel a
 
-**Drawing source**  [TensorEnsembleGlyph.vue](../../glyphs/tensor-ensemble/TensorEnsembleGlyph.vue)
+**Drawing source**  [TensorEnsembleGlyph.vue](TensorEnsembleGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

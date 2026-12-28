@@ -1,6 +1,6 @@
 # cohort-raincloud
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visual cohort comparison for spatial single-cell omics-data, p. 5, Fig. 5, panel a
 
-**Drawing source**  [CohortRaincloudGlyph.vue](../../glyphs/cohort-raincloud/CohortRaincloudGlyph.vue)
+**Drawing source**  [CohortRaincloudGlyph.vue](CohortRaincloudGlyph.vue)
 
 **Public record**  Open the full example field in [contract.json](contract.json). The record is too long to display here.
 

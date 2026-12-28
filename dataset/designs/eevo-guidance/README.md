@@ -1,6 +1,6 @@
 # eevo-guidance
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visually Guided Network Reconstruction Using Multiple Embeddings, p. 4, Fig. 5
 
-**Drawing source**  [EevoGuidanceGlyph.vue](../../glyphs/eevo-guidance/EevoGuidanceGlyph.vue)
+**Drawing source**  [EevoGuidanceGlyph.vue](EevoGuidanceGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

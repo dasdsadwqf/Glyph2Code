@@ -1,0 +1,129 @@
+{
+  "label": "流线播种模板",
+  "checkedComponent": "StreamlineSeedingTemplateGlyph.vue",
+  "verifiedInstances": 2,
+  "semantics": {
+    "summary": "用球体、相背双锥和相对双锥表达流场临界点的播种模板。锥轴对应局部特征平面的法向，模板尺度随特征值实部幅值调整。",
+    "entity": {
+      "evidence": "paper",
+      "text": "三维流场的一个临界点及其播种固体模板。"
+    },
+    "fields": {
+      "data.display.angle": {
+        "evidence": "observed",
+        "meaning": "出版窗的锥轴画面方向。",
+        "unit": "度"
+      },
+      "data.display.center": {
+        "evidence": "observed",
+        "meaning": "出版窗中量测的模板局部中心。",
+        "unit": "四倍 PDF 像素"
+      },
+      "data.display.classification": {
+        "evidence": "paper",
+        "meaning": "论文图 4 子图的模板类别。b 型轮廓可用于节点鞍点及螺旋鞍点。",
+        "unit": "类别"
+      },
+      "data.display.cones[]": {
+        "evidence": "inferred",
+        "meaning": "出版锥面的局部尖端、底面位置、宽度和端面椭圆半高。",
+        "unit": "四倍 PDF 像素"
+      },
+      "data.display.sphereRadius": {
+        "evidence": "inferred",
+        "meaning": "出版球体的投影半径。",
+        "unit": "四倍 PDF 像素"
+      },
+      "data.frame": {
+        "evidence": "implementation",
+        "meaning": "原审阅窗口的宽高，或新记录画布大小。",
+        "unit": "显示坐标单位"
+      },
+      "data.record.classification": {
+        "evidence": "paper",
+        "meaning": "调用者给出的临界点类别，包含节点、节点鞍点、螺旋鞍点和螺旋。",
+        "unit": "类别"
+      },
+      "data.record.eigenAxisDegrees": {
+        "evidence": "implementation",
+        "meaning": "锥轴在画布上的投影方向，从向上开始顺时针增加。方向未知时无定向双锥。",
+        "unit": "度"
+      },
+      "data.record.realEigenvalue": {
+        "evidence": "implementation",
+        "meaning": "调用者选择的特征值实部。尺寸以幅值计算，null 表示没有原谱值。",
+        "unit": null
+      },
+      "data.record.unitsPerMagnitude": {
+        "evidence": "implementation",
+        "meaning": "新记录为特征值实部的单位幅值指定的显示尺度。",
+        "unit": "显示坐标单位／幅值"
+      },
+      "source.originalCameraAndScale": {
+        "evidence": "unknown",
+        "meaning": "原三维相机和尺寸标定。",
+        "unit": null
+      },
+      "source.originalJacobianAndPhysicalUnits": {
+        "evidence": "unknown",
+        "meaning": "原 Jacobian、使用的特征值及特征向量精确值与量纲。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "体形及两尖端相对位置",
+        "evidence": "paper",
+        "fields": [
+          "data.record.classification",
+          "data.display.classification"
+        ],
+        "mapping": "节点使用球体，节点鞍点和螺旋鞍点的锥尖相背，螺旋的两锥尖相对。吸引与排斥节点共享球形模板。"
+      },
+      {
+        "channel": "双锥轴向",
+        "evidence": "paper",
+        "fields": [
+          "data.record.eigenAxisDegrees",
+          "data.display.angle"
+        ],
+        "mapping": "双锥沿局部特征平面的法向放置。当前接口由调用者提供该方向在画布上的角度。"
+      },
+      {
+        "channel": "球半径、锥半径和高度",
+        "evidence": "paper",
+        "fields": [
+          "data.record.realEigenvalue",
+          "data.record.unitsPerMagnitude",
+          "data.display.sphereRadius",
+          "data.display.cones[]"
+        ],
+        "mapping": "论文按特征值实部缩放模板。新记录使用指定实部幅值和比例，出版窗使用独立量测的投影尺寸。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "用于解释邻域流动与播种几何，留在出版对照图。",
+        "role": "坐标轴、特征平面和流线"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "呈现体面、端盖和立体光照。已有资料未提供色值对应的独立科学量。",
+        "role": "紫红渐变与阴影"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Image-based streamline generation and rendering",
+        "page": 5,
+        "figure": 4
+      },
+      {
+        "paper": "Image-Based Streamline Generation and Rendering",
+        "page": 5,
+        "figure": 4
+      }
+    ]
+  }
+}

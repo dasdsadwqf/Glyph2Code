@@ -1,6 +1,6 @@
 # eigenvalue-wheel-surface
 
-[All tasks](../../../../benchmark/) · [Design index](../../../) · [Protocol](../../../../PROTOCOL.md)
+[All tasks](../../../../benchmark/) · [Design index](../../) · [Semantics](../description.json) · [Protocol](../../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Invariant Crease Lines for Topological and Structural Analysis of Tensor fields, p. 3, Fig. 1, panel Fig.1，曲面独立框
 
-**Drawing source**  [EigenvalueWheelGlyph.vue](../../../glyphs/eigenvalue-wheel/EigenvalueWheelGlyph.vue) · [surface.js](../../../glyphs/eigenvalue-wheel/surface.js)
+**Drawing source**  [EigenvalueWheelGlyph.vue](../EigenvalueWheelGlyph.vue) · [surface.js](../surface.js)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

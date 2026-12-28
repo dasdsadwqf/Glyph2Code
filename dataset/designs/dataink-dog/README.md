@@ -1,6 +1,6 @@
 # dataink-dog
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 DataInk: Direct and Creative Data-Oriented Drawing, p. 7, Fig. 10, panel 项目窗 :1，原生锚点 (469, 392)
 
-**Drawing source**  [DataInkDogGlyph.vue](../../glyphs/data-ink-dog/DataInkDogGlyph.vue)
+**Drawing source**  [DataInkDogGlyph.vue](DataInkDogGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

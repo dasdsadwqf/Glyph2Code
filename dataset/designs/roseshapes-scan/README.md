@@ -1,10 +1,10 @@
 # roseshapes-scan
 
-[Design index](../../) · Catalog only · No scored task
+[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
 
 ![Component rendering](example.png)
 
-**Component**  [RoseShapeGlyph.vue](../../../dataset/glyphs/rose-shape/RoseShapeGlyph.vue)
+**Component**  [RoseShapeGlyph.vue](../_shared/rose-shape/RoseShapeGlyph.vue)
 
 **Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
@@ -32,6 +32,6 @@
 }
 ~~~
 
-**Instance**  `5b85589a09de-p003-06fed100e6:1` · [Instance metadata](../../instances.json)
+**Instance**  `5b85589a09de-p003-06fed100e6:1` · [Instance metadata](../../glyphs/index.json)
 
 Applying feature integration theory to glyph-based information visualization, p. 3, Fig. 5

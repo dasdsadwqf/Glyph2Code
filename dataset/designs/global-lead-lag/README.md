@@ -1,6 +1,6 @@
 # global-lead-lag
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 How ideas flow across multiple social groups, p. 5, Fig. 5
 
-**Drawing source**  [GlobalLeadLagGlyph.vue](../../glyphs/global-lead-lag/GlobalLeadLagGlyph.vue)
+**Drawing source**  [GlobalLeadLagGlyph.vue](GlobalLeadLagGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

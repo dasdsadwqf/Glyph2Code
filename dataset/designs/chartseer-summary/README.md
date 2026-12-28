@@ -1,6 +1,6 @@
 # chartseer-summary
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 ChartSeer: Interactive Steering Exploratory Visual Analysis With Machine Intelligence, p. 8, Fig. 8, panel Summarization View
 
-**Drawing source**  [ChartSeerGlyph.vue](../../glyphs/chart-seer/ChartSeerGlyph.vue)
+**Drawing source**  [ChartSeerGlyph.vue](ChartSeerGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

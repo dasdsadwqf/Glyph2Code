@@ -1,6 +1,6 @@
 # iquant-stock
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 iQUANT: Interactive Quantitative Investment Using Sparse Regression Factors, p. 10, Fig. 6
 
-**Drawing source**  [IquantStockGlyph.vue](../../glyphs/iquant-stock/IquantStockGlyph.vue)
+**Drawing source**  [IquantStockGlyph.vue](IquantStockGlyph.vue)
 
 **Public record**  Open the full example field in [contract.json](contract.json). The record is too long to display here.
 

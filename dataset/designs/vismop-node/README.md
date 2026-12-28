@@ -1,6 +1,6 @@
 # vismop-node
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 visMOP - A Visual Analytics Approach for Multi-omics Pathways, p. 8, Fig. 8
 
-**Drawing source**  [VisMopNodeGlyph.vue](../../glyphs/vis-mop-node/VisMopNodeGlyph.vue)
+**Drawing source**  [VisMopNodeGlyph.vue](VisMopNodeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

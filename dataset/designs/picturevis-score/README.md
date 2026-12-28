@@ -1,6 +1,6 @@
 # picturevis-score
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Comparing Personal Image Collections with PICTuReVis, p. 6, Fig. 6, panel b
 
-**Drawing source**  [PicturevisScoreGlyph.vue](../../glyphs/picturevis-score/PicturevisScoreGlyph.vue)
+**Drawing source**  [PicturevisScoreGlyph.vue](PicturevisScoreGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

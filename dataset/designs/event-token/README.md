@@ -1,6 +1,6 @@
 # event-token
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Exploring Multivariate Event Sequences Using Rules, Aggregations, and Selections, p. 7, Fig. 10
 
-**Drawing source**  [PublishedEventSequenceTile.vue](../../glyphs/published-event-sequence-tile/PublishedEventSequenceTile.vue)
+**Drawing source**  [PublishedEventSequenceTile.vue](PublishedEventSequenceTile.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

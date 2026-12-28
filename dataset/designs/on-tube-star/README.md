@@ -1,6 +1,6 @@
 # on-tube-star
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 On-Tube Attribute Visualization for Multivariate Trajectory Data, p. 3, Fig. 2
 
-**Drawing source**  [OnTubeGlyph.vue](../../glyphs/on-tube/OnTubeGlyph.vue)
+**Drawing source**  [OnTubeGlyph.vue](../_shared/on-tube/OnTubeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

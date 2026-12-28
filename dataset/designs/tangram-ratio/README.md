@@ -1,6 +1,6 @@
 # tangram-ratio
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualizing Proximity-Based Spatiotemporal Behavior of Museum Visitors using Tangram Diagrams, p. 4, Fig. 2, panel a
 
-**Drawing source**  [TangramGlyph.vue](../../glyphs/tangram/TangramGlyph.vue)
+**Drawing source**  [TangramGlyph.vue](../_shared/tangram/TangramGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

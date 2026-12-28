@@ -1,6 +1,6 @@
 # airlens-spatial-node
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 AirLens: Multi-Level Visual Exploration of Air Quality Evolution in Urban Agglomerations, p. 7, Fig. 7, panel C
 
-**Drawing source**  [AirLensGlyph.vue](../../glyphs/air-lens/AirLensGlyph.vue)
+**Drawing source**  [AirLensGlyph.vue](../_shared/air-lens/AirLensGlyph.vue)
 
 **Public record**  Open the full example field in [contract.json](contract.json). The record is too long to display here.
 

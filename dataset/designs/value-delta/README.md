@@ -1,6 +1,6 @@
 # value-delta
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Measures of the Benefit of Direct Encoding of Data Deltas for Data Pair Relation Perception, p. 3, Fig. Table 1, panel bar/difference
 
-**Drawing source**  [DirectDeltaReference.ts](../../glyphs/value-delta/DirectDeltaReference.ts)
+**Drawing source**  [DirectDeltaReference.ts](DirectDeltaReference.ts)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

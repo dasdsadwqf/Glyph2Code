@@ -1,6 +1,6 @@
 # ego-slider-parallel
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 egoSlider: Visual Analysis of Egocentric Network Evolution, p. 6, Fig. 5, panel b
 
-**Drawing source**  [EgoSliderDesignGlyph.vue](../../glyphs/ego-slider-design/EgoSliderDesignGlyph.vue)
+**Drawing source**  [EgoSliderDesignGlyph.vue](../_shared/ego-slider-design/EgoSliderDesignGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # ensemble-ranking-width
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 EnsembleLens: Ensemble-based Visual Exploration of Anomaly Detection Algorithms with Multidimensional Data, p. 7, Fig. 6, panel c
 
-**Drawing source**  [EnsembleRankingGlyph.vue](../../glyphs/ensemble-ranking/EnsembleRankingGlyph.vue)
+**Drawing source**  [EnsembleRankingGlyph.vue](../_shared/ensemble-ranking/EnsembleRankingGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

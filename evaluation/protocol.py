@@ -13,7 +13,7 @@ def read(path):
 
 
 tasks = read('benchmark/tasks.json')
-index = read('dataset/index.json')
+index = read('dataset/designs/index.json')
 generation = read('benchmark/generation.json')
 sampling = read('benchmark/sampling.json')
 scoring = read('benchmark/scoring.json')

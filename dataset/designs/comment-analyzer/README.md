@@ -1,6 +1,6 @@
 # comment-analyzer
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Comment Analyzer: A Tool for Analyzing Comment Sets and Thread Structures of News Articles, p. 2, Fig. 1, panel 系统截图的聚合与单评实例
 
-**Drawing source**  [CommentGlyph.vue](../../glyphs/comment/CommentGlyph.vue)
+**Drawing source**  [CommentGlyph.vue](CommentGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

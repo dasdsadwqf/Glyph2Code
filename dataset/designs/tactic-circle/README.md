@@ -1,10 +1,10 @@
 # tactic-circle
 
-[Design index](../../) · Catalog only · No scored task
+[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
 
 ![Component rendering](example.png)
 
-**Component**  [TacticFlowGlyph.vue](../../../dataset/glyphs/tactic-flow/TacticFlowGlyph.vue)
+**Component**  [TacticFlowGlyph.vue](../_shared/tactic-flow/TacticFlowGlyph.vue)
 
 **Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
@@ -38,6 +38,6 @@
 }
 ~~~
 
-**Instance**  `f7e5f1a3bffe-p005-16b047bcc7:2` · [Instance metadata](../../instances.json)
+**Instance**  `f7e5f1a3bffe-p005-16b047bcc7:2` · [Instance metadata](../../glyphs/index.json)
 
 TacticFlow: Visual Analytics of Ever-Changing Tactics in Racket Sports, p. 5, Fig. 6, panel B

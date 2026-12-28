@@ -1,6 +1,6 @@
 # tender-flat-diagram
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Glyph-Based Comparative Visualization for Diffusion Tensor Fields, p. 4, Fig. 3, panel a
 
-**Drawing source**  [TenderDiagramGlyph.vue](../../glyphs/tender-diagram/TenderDiagramGlyph.vue)
+**Drawing source**  [TenderDiagramGlyph.vue](../_shared/tender-diagram/TenderDiagramGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

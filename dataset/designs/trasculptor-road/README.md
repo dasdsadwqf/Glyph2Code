@@ -1,6 +1,6 @@
 # trasculptor-road
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 TraSculptor: Visual Analytics for Enhanced Decision-Making in Road Traffic Planning, p. 9, Fig. 4, panel C
 
-**Drawing source**  [TraSculptorGlyph.vue](../../glyphs/tra-sculptor/TraSculptorGlyph.vue)
+**Drawing source**  [TraSculptorGlyph.vue](TraSculptorGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

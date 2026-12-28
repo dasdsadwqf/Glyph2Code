@@ -1,0 +1,175 @@
+{
+  "label": "Dataopsy · 聚合计数与类别分布圆",
+  "checkedComponent": "DataopsyGlyph.vue",
+  "verifiedInstances": 9,
+  "semantics": {
+    "summary": "用计数圆或类别饼概括一个数据查询子集。",
+    "entity": {
+      "evidence": "paper",
+      "text": "数据切分、窥视或剪枝后的一个汽车记录子集。"
+    },
+    "fields": {
+      "displayColor": {
+        "evidence": "observed",
+        "meaning": "计数模式采集的原图填色。",
+        "unit": "sRGB"
+      },
+      "displayCount": {
+        "evidence": "observed",
+        "meaning": "圆内的印刷总量。",
+        "unit": "条记录"
+      },
+      "displaySlices[].color": {
+        "evidence": "observed",
+        "meaning": "产地对应原图颜色，欧洲黄、美国深橄榄、亚洲灰。",
+        "unit": "sRGB"
+      },
+      "displaySlices[].key": {
+        "evidence": "paper",
+        "meaning": "切片对应的汽车产地类别，由图例确认。",
+        "unit": null
+      },
+      "displaySlices[].weight": {
+        "evidence": "observed",
+        "meaning": "按印刷扇形边界量取的相对显示量。",
+        "unit": "相对权重"
+      },
+      "displayStartAngle": {
+        "evidence": "observed",
+        "meaning": "用于重现图面方向的饼图起始角。",
+        "unit": "度"
+      },
+      "inputKind": {
+        "evidence": "implementation",
+        "meaning": "表示图面输入或由逐记录重新计算的输入。",
+        "unit": null
+      },
+      "mode": {
+        "evidence": "paper",
+        "meaning": "计数圆或类别饼。",
+        "unit": null
+      },
+      "options.categoryColors": {
+        "evidence": "implementation",
+        "meaning": "调用方显式指定的类别颜色。",
+        "unit": "sRGB"
+      },
+      "options.categoryOrder": {
+        "evidence": "implementation",
+        "meaning": "调用方指定的类别顺序。",
+        "unit": null
+      },
+      "options.countStops": {
+        "evidence": "implementation",
+        "meaning": "重绘共用的分段计数色标。",
+        "unit": null
+      },
+      "options.missingCategory": {
+        "evidence": "implementation",
+        "meaning": "分类缺失时拒绝或放入显式缺失类别。",
+        "unit": null
+      },
+      "options.overflow": {
+        "evidence": "implementation",
+        "meaning": "计数超出色标范围时拒绝或截取色标端点。",
+        "unit": null
+      },
+      "radius": {
+        "evidence": "observed",
+        "meaning": "显示布局中的圆半径。",
+        "unit": "图像像素"
+      },
+      "record.rows[]": {
+        "evidence": "implementation",
+        "meaning": "可编辑的唯一 ID 数据行，显式区分空集与未知。",
+        "unit": "条记录"
+      },
+      "record.rows[].category": {
+        "evidence": "implementation",
+        "meaning": "分类记录的产地或调用方指定类别。",
+        "unit": null
+      },
+      "sourceEvidence.originalCategoryCounts": {
+        "evidence": "unknown",
+        "meaning": "各饼扇区的原始样本计数。",
+        "unit": null
+      },
+      "sourceEvidence.originalCountColorFunction": {
+        "evidence": "unknown",
+        "meaning": "原系统精确的计数色标及范围。",
+        "unit": null
+      },
+      "sourceEvidence.originalRows": {
+        "evidence": "unknown",
+        "meaning": "源行级记录和用于导出本图的完整筛选状态。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "中央数字",
+        "evidence": "implementation",
+        "fields": [
+          "displayCount",
+          "record.rows[]"
+        ],
+        "mapping": "印刷数字直接保留。由新记录生成时对行计数，未知用空白。"
+      },
+      {
+        "channel": "圆填色",
+        "evidence": "implementation",
+        "fields": [
+          "mode",
+          "displayColor",
+          "record.rows[]",
+          "options.countStops",
+          "options.overflow"
+        ],
+        "mapping": "计数模式以颜色编码子集大小，重绘新数据按显式色标插值。"
+      },
+      {
+        "channel": "饼片角长和类别颜色",
+        "evidence": "paper",
+        "fields": [
+          "mode",
+          "displaySlices[].key",
+          "displaySlices[].weight",
+          "displaySlices[].color",
+          "displayStartAngle",
+          "record.rows[].category",
+          "options.categoryOrder",
+          "options.categoryColors",
+          "options.missingCategory"
+        ],
+        "mapping": "角长由各产地份额决定。新数据从明确分组的逐记录类别计算频数，包括显式处理缺失。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "原示意的圆半径按布局读入。外层分区文字、选择指针及操作说明提供图面语境。",
+        "role": "布局半径、容量框、手形指针和剪切指示"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Dataopsy: Scalable and Fluid Visual Exploration using Aggregate Query Sculpting",
+        "page": 4,
+        "figure": 5,
+        "pdfSha256": "e04346eef3b20aa15c901251dd4774343ad5abd63dd9164533839d3b949a1666"
+      },
+      {
+        "paper": "Dataopsy: Scalable and Fluid Visual Exploration using Aggregate Query Sculpting",
+        "page": 4,
+        "figure": 8,
+        "pdfSha256": "e04346eef3b20aa15c901251dd4774343ad5abd63dd9164533839d3b949a1666"
+      },
+      {
+        "paper": "Dataopsy: Scalable and Fluid Visual Exploration using Aggregate Query Sculpting",
+        "page": 4,
+        "figure": 3,
+        "pdfSha256": "e04346eef3b20aa15c901251dd4774343ad5abd63dd9164533839d3b949a1666"
+      }
+    ]
+  }
+}

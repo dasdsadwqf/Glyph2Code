@@ -1,6 +1,6 @@
 # thread-states-numeric
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 ThreadStates: State-based Visual Analysis of Disease Progression, p. 4, Fig. 5, panel c，设计迭代矩阵，Feature 1 × A
 
-**Drawing source**  [source-guides.js](../../glyphs/thread-states-histogram/source-guides.js) · [ThreadStatesGlyph.vue](../../glyphs/thread-states-histogram/ThreadStatesGlyph.vue)
+**Drawing source**  [source-guides.js](../_shared/thread-states-histogram/source-guides.js) · [ThreadStatesGlyph.vue](../_shared/thread-states-histogram/ThreadStatesGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

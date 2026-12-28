@@ -1,6 +1,6 @@
 # split-vectors
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Validation of SplitVectors Encoding for Quantitative Visualization of Large-Magnitude-Range Vector Fields, p. 5, Fig. 3
 
-**Drawing source**  [SplitVectorsGlyph.vue](../../glyphs/split-vectors/SplitVectorsGlyph.vue)
+**Drawing source**  [SplitVectorsGlyph.vue](SplitVectorsGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

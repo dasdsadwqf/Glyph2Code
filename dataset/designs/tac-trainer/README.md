@@ -1,6 +1,6 @@
 # tac-trainer
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Tac-Trainer: A Visual Analytics System for IoT-based Racket Sports Training, p. 7, Fig. 6
 
-**Drawing source**  [TacTrainerGlyph.vue](../../glyphs/tac-trainer/TacTrainerGlyph.vue)
+**Drawing source**  [TacTrainerGlyph.vue](TacTrainerGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

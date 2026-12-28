@@ -1,0 +1,98 @@
+{
+  "label": "GeneticPrism · 论文影响力",
+  "checkedComponent": "PrismGlyph.vue",
+  "verifiedInstances": 38,
+  "semantics": {
+    "summary": "嵌套六边形表示论文引用量档位及流入、焦点与流出主题。",
+    "entity": {
+      "evidence": "paper",
+      "text": "引用影响图中的一篇论文节点，或该节点设计的放大示意。"
+    },
+    "fields": {
+      "data.label": {
+        "evidence": "observed",
+        "meaning": "出版节点中心可读的数字文本，或调用者提供的标签。",
+        "unit": "文本"
+      },
+      "data.layers[].extent": {
+        "evidence": "inferred",
+        "meaning": "相对最大半径的缩放比例。论文以主题相似度控制，固定窗由出版图近似。",
+        "unit": "比例"
+      },
+      "data.layers[].role": {
+        "evidence": "paper",
+        "meaning": "由外至内为流入影响、焦点主题、流出影响。",
+        "unit": "类别"
+      },
+      "data.layers[].topic": {
+        "evidence": "paper",
+        "meaning": "主题类别。图中包括焦点 DNN、unlabeled、semantic、language、speech。",
+        "unit": "类别"
+      },
+      "data.scale": {
+        "evidence": "implementation",
+        "meaning": "固定出版窗的局部投影缩放，或调用者给出的视图比例。",
+        "unit": "比例"
+      },
+      "data.tier": {
+        "evidence": "paper",
+        "meaning": "引用数离散档位 high、medium、low。",
+        "unit": "类别"
+      },
+      "source.originalCitationAndSimilarity": {
+        "evidence": "unknown",
+        "meaning": "节点引用原表、档位阈值以及精确主题相似度。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "最外六边形大小",
+        "evidence": "paper",
+        "fields": [
+          "data.tier"
+        ],
+        "mapping": "总体大小按低、中、高引用量三个等级离散变化。"
+      },
+      {
+        "channel": "嵌套顺序和填色",
+        "evidence": "paper",
+        "fields": [
+          "data.layers[].role",
+          "data.layers[].topic"
+        ],
+        "mapping": "焦点主题层总是存在。外层是主要流入影响主题，内层是流出的主题，主题颜色在全图一致。"
+      },
+      {
+        "channel": "各层相对大小",
+        "evidence": "implementation",
+        "fields": [
+          "data.layers[].extent"
+        ],
+        "mapping": "层越大表示相关主题相似度越高。固定渲染按可见大小近似，并保持层层内嵌。"
+      },
+      {
+        "channel": "中心文本",
+        "evidence": "observed",
+        "fields": [
+          "data.label"
+        ],
+        "mapping": "显示来源保留或用户提供的文字。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "这些属于 GeneticScroll 层级布局和解释上下文。",
+        "role": "图中引文流连线及放大注释"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "GeneticPrism: Multifaceted Visualization of Citation-Based Scholarly Research Evolution",
+        "page": 7,
+        "figure": 4
+      }
+    ]
+  }
+}

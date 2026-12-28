@@ -1,6 +1,6 @@
 # bus-transfer-share
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Towards Better Bus Networks: A Visual Analytics Approach, p. 6, Fig. 4, panel E
 
-**Drawing source**  [BusTransferShareGlyph.vue](../../glyphs/bus-transfer-share/BusTransferShareGlyph.vue)
+**Drawing source**  [BusTransferShareGlyph.vue](BusTransferShareGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

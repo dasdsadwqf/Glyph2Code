@@ -1,6 +1,6 @@
 # agent-pie
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Illuminating LLM Coding Agents: Visual Analytics for Deeper Understanding and Enhancement, p. 4, Fig. 4, panel 第 1 行第 1 棵解树
 
-**Drawing source**  [AgentPieGlyph.vue](../../glyphs/agent-pie/AgentPieGlyph.vue)
+**Drawing source**  [AgentPieGlyph.vue](AgentPieGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

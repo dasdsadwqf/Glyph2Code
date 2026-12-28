@@ -1,6 +1,6 @@
 # pareto-tracker-mutation
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 ParetoTracker: Understanding Population Dynamics in Multi-objective Evolutionary Algorithms through Visual Analytics, p. 6, Fig. 4, panel b
 
-**Drawing source**  [ParetoTrackerOperationGlyph.vue](../../glyphs/pareto-tracker-operation/ParetoTrackerOperationGlyph.vue)
+**Drawing source**  [ParetoTrackerOperationGlyph.vue](ParetoTrackerOperationGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

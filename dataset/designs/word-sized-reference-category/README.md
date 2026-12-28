@@ -1,6 +1,6 @@
 # word-sized-reference-category
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Word-Sized Graphics for Scientific Texts, p. 2, Fig. Figure 1a, panel a
 
-**Drawing source**  [WordSizedReferenceCategoryGlyph.vue](../../glyphs/word-sized-reference-category/WordSizedReferenceCategoryGlyph.vue)
+**Drawing source**  [WordSizedReferenceCategoryGlyph.vue](WordSizedReferenceCategoryGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

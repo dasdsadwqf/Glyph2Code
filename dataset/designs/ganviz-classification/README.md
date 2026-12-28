@@ -1,6 +1,6 @@
 # ganviz-classification
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 &lt;italic&gt;GANViz&lt;/italic&gt;: A Visual Analytics Approach to Understand the Adversarial Game, p. 6, Fig. 7, panel left
 
-**Drawing source**  [GanvizGlyph.vue](../../glyphs/ganviz/GanvizGlyph.vue)
+**Drawing source**  [GanvizGlyph.vue](GanvizGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

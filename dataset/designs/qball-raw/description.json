@@ -1,0 +1,106 @@
+{
+  "label": "Q-ball · 扩散方向字典",
+  "checkedComponent": "QBallRawGlyph.vue",
+  "verifiedInstances": 128,
+  "semantics": {
+    "summary": "球面 Voronoi 单元的长度与色阶重复编码字典原子在各采样扩散方向上的相对信号幅值。",
+    "entity": {
+      "evidence": "paper",
+      "text": "在完整 HARDI 数据上训练的原信号字典 D 中的一个原子。图 9 有 128 个原子，每个原子有 64 个采样扩散方向通道。"
+    },
+    "fields": {
+      "data.center": {
+        "evidence": "observed",
+        "meaning": "原窗内拟合的显示中心。",
+        "unit": "布局像素"
+      },
+      "data.colorRange": {
+        "evidence": "observed",
+        "meaning": "显示代理的色阶输入范围，和本地颜色停点一起使用。",
+        "unit": "归一化显示幅值"
+      },
+      "data.frame": {
+        "evidence": "observed",
+        "meaning": "固定原窗的显示宽高。",
+        "unit": "布局像素"
+      },
+      "data.gain": {
+        "evidence": "implementation",
+        "meaning": "图元整体半径的显示倍数。",
+        "unit": "倍"
+      },
+      "data.radii[]": {
+        "evidence": "inferred",
+        "meaning": "64 个替代采样方向的相对信号幅值。可见方向根据投影估计，遮挡方向利用相邻方向先验。",
+        "unit": "归一化显示幅值"
+      },
+      "data.scale": {
+        "evidence": "observed",
+        "meaning": "把本地相对半径映射到显示尺寸的整体缩放。",
+        "unit": "布局像素/显示幅值"
+      },
+      "data.support[]": {
+        "evidence": "observed",
+        "meaning": "单视角拟合时，各替代方向的可见像素计数。0 表示没有可见样本，遮挡方向仍可能有估计幅值。",
+        "unit": "像素"
+      },
+      "data.view": {
+        "evidence": "inferred",
+        "meaning": "两套与图 9 投影拟合的本地相机编号。",
+        "unit": "索引"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "球面单元位置、径向长度与颜色",
+        "evidence": "paper",
+        "fields": [
+          "data.radii[]"
+        ],
+        "mapping": "论文用采样扩散方向确定球面 Voronoi 单元，用该方向的信号值控制径向长度，并以同一值赋色。蓝色表示低值，红色表示高值。"
+      },
+      {
+        "channel": "本地三维投影",
+        "evidence": "implementation",
+        "fields": [
+          "data.radii[]",
+          "data.colorRange",
+          "data.view",
+          "data.center",
+          "data.scale",
+          "data.gain"
+        ],
+        "mapping": "每个单元按替代方向上的幅值缩放并映射到本地色阶，再按所选拟合相机投影。整体尺寸与色阶值域为显示设置。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "implementation",
+        "meaning": "固定基底来自 DSI Studio SRC 头的 64 个 b=1000 扩散梯度方向，用于重建球面分区。原图实际使用的梯度方向表未取回。",
+        "role": "MGH 1001 替代采样基底"
+      },
+      {
+        "evidence": "implementation",
+        "meaning": "像素计数描述投影拟合的可见性。线框和光照帮助辨认单元边界。",
+        "role": "可见像素计数、线框与光照"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "多个字典原子并列显示，项目窗编号用于定位出版物裁窗。",
+        "role": "原子图板排列"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Sparse q-ball imaging towards efficient visual exploration of HARDI data",
+        "page": 3,
+        "figure": 9
+      },
+      {
+        "paper": "Sparse q-ball imaging towards efficient visual exploration of HARDI data",
+        "page": 8,
+        "figure": 9
+      }
+    ]
+  }
+}

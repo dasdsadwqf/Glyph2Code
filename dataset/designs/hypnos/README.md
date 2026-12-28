@@ -1,6 +1,6 @@
 # hypnos
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 HYPNOS: Interactive Data Lineage Tracing for Data Transformation Scripts, p. 6, Fig. 3, panel b
 
-**Drawing source**  [HypnosGlyph.vue](../../glyphs/hypnos/HypnosGlyph.vue)
+**Drawing source**  [HypnosGlyph.vue](HypnosGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

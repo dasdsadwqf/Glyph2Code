@@ -1,0 +1,134 @@
+{
+  "label": "MetricsVis · 蒲公英与成员贡献",
+  "checkedComponent": "MetricsVisGlyph.vue",
+  "verifiedInstances": 10,
+  "semantics": {
+    "summary": "以蒲公英概要和堆叠雷达细节显示警务班组的类别工作量和成员贡献。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个警务班组及其类别总量，或该班组内部成员贡献概览。"
+    },
+    "fields": {
+      "bands[].fractions": {
+        "evidence": "observed",
+        "meaning": "各成员堆叠边界在各类别轴的累积分数。旧截图为显示估计。",
+        "unit": "0–1"
+      },
+      "categories": {
+        "evidence": "paper",
+        "meaning": "由各组前五类并集构成的轴类别并按总量排序。固定示意也可使用字母占位。",
+        "unit": null
+      },
+      "contextProfiles": {
+        "evidence": "observed",
+        "meaning": "冻结雷达图中次层背景参考轮廓。",
+        "unit": "相对显示量"
+      },
+      "groupID": {
+        "evidence": "paper",
+        "meaning": "班组缩写。A/B 表示两套交替日期班组，D/N 表示日夜班。",
+        "unit": null
+      },
+      "mode": {
+        "evidence": "implementation",
+        "meaning": "蒲公英概要或堆叠雷达。",
+        "unit": null
+      },
+      "options.transform/domain": {
+        "evidence": "implementation",
+        "meaning": "将计数变换并映射至统一径向域。论文示意采用对数变化，输入接口接受明确的域。",
+        "unit": null
+      },
+      "record.level": {
+        "evidence": "implementation",
+        "meaning": "指定输入是已聚合总量还是逐成员计数。",
+        "unit": null
+      },
+      "record.members[].counts": {
+        "evidence": "implementation",
+        "meaning": "逐人分类数或论文公布的班组总量。由 record.level 区分。",
+        "unit": "件"
+      },
+      "record.referenceTotals": {
+        "evidence": "implementation",
+        "meaning": "可选上层班组参考总量。",
+        "unit": "件"
+      },
+      "sourceEvidence.originalMemberData": {
+        "evidence": "unknown",
+        "meaning": "冻结截图中每名成员的身份和各类原始计数，及其精确图形映射域。",
+        "unit": null
+      },
+      "sourceEvidence.unpublishedGroupTotals": {
+        "evidence": "unknown",
+        "meaning": "图 8 和图 11 的实际班组类别计数。图 7 B 夜班印出完整计数。",
+        "unit": null
+      },
+      "values": {
+        "evidence": "observed",
+        "meaning": "冻结原图各类别在径向的显示端点。",
+        "unit": "相对显示量"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "类别轴和辐向位置",
+        "evidence": "paper",
+        "fields": [
+          "categories",
+          "record.members[].counts",
+          "options.transform/domain",
+          "values"
+        ],
+        "mapping": "共同的类别轴便于比较。蒲公英以辐条长度表示变换后的类别总量，堆叠雷达保留同类外轮廓。"
+      },
+      {
+        "channel": "彩带的累计径向厚度",
+        "evidence": "paper",
+        "fields": [
+          "bands[].fractions",
+          "record.level",
+          "record.members[].counts",
+          "mode"
+        ],
+        "mapping": "堆叠雷达每条彩带沿轴的厚度比例对应一名成员在该组该类总量中的占比。"
+      },
+      {
+        "channel": "轮廓背景参考",
+        "evidence": "implementation",
+        "fields": [
+          "record.referenceTotals",
+          "contextProfiles"
+        ],
+        "mapping": "原图小窗保留可见灰色轮廓。新输入可以显式给出比当前班组更上层的计数。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "中心缩写提示班组。端点双色形状用于辨识类别轴位置，当前冻结对象未给它独立计数含义。",
+        "role": "中心文本和外缘双色端点"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "MetricsVis: A Visual Analytics System for Evaluating Employee Performance in Public Safety Agencies",
+        "page": 6,
+        "figure": 7,
+        "pdfSha256": "1393b13125c9914b1f1edafd471dbf5cdbcf91d57e7e5a42d5635513a9db04a1"
+      },
+      {
+        "paper": "MetricsVis: A Visual Analytics System for Evaluating Employee Performance in Public Safety Agencies",
+        "page": 6,
+        "figure": 8,
+        "pdfSha256": "1393b13125c9914b1f1edafd471dbf5cdbcf91d57e7e5a42d5635513a9db04a1"
+      },
+      {
+        "paper": "MetricsVis: A Visual Analytics System for Evaluating Employee Performance in Public Safety Agencies",
+        "page": 8,
+        "figure": 11,
+        "pdfSha256": "1393b13125c9914b1f1edafd471dbf5cdbcf91d57e7e5a42d5635513a9db04a1"
+      }
+    ]
+  }
+}

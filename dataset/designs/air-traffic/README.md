@@ -1,6 +1,6 @@
 # air-traffic
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Exploring Effects of Ecological Visual Analytics Interfaces on Experts' and Novices' Decision-Making Processes: A Case Study in Air Traffic Control, p. 4, Fig. 3
 
-**Drawing source**  [SelectedMAirTraffic.vue](../../glyphs/air-traffic/SelectedMAirTraffic.vue)
+**Drawing source**  [SelectedMAirTraffic.vue](SelectedMAirTraffic.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

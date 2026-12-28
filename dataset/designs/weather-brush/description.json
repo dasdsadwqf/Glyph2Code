@@ -1,0 +1,108 @@
+{
+  "label": "天气 · 四通道笔触",
+  "checkedComponent": "WeatherBrushGlyph.vue",
+  "verifiedInstances": 18,
+  "semantics": {
+    "summary": "用仿绘画笔触的颜色、密度、覆盖与方向同时表现四个气象属性。",
+    "entity": {
+      "evidence": "paper",
+      "text": "待绘区域内的一个气象观测单元，或图例中的单一变量控制示例。"
+    },
+    "fields": {
+      "centerPalette": {
+        "evidence": "implementation",
+        "meaning": "与边缘色配合的笔触内部颜色锚点。",
+        "unit": "sRGB"
+      },
+      "observation.domains": {
+        "evidence": "implementation",
+        "meaning": "新输入每一气象变量的归一边界，由调用方提供。",
+        "unit": null
+      },
+      "palette": {
+        "evidence": "implementation",
+        "meaning": "温度控制的笔触主色锚点。",
+        "unit": "sRGB"
+      },
+      "sourceEvidence.originalWeather": {
+        "evidence": "unknown",
+        "meaning": "真实气象记录及其单位、原归一范围、原颜料纹理和地理投影。",
+        "unit": null
+      },
+      "style.angleRange": {
+        "evidence": "implementation",
+        "meaning": "从竖向到横向的旋转范围。",
+        "unit": "度"
+      },
+      "style.densitySteps": {
+        "evidence": "implementation",
+        "meaning": "每边允许的密度档数。",
+        "unit": null
+      },
+      "style.minCoverage": {
+        "evidence": "implementation",
+        "meaning": "显示的最小覆盖份额。",
+        "unit": "0–1 面积比"
+      },
+      "values": {
+        "evidence": "observed",
+        "meaning": "按温度、蒸气压、风速、降水顺序给出图例的归一代理。",
+        "unit": "0–1 显示比"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "笔触颜色",
+        "evidence": "paper",
+        "fields": [
+          "values",
+          "palette",
+          "centerPalette"
+        ],
+        "mapping": "温度从冷的深蓝到热的亮粉，印刷预览可改用明暗。"
+      },
+      {
+        "channel": "单位面积笔触密度",
+        "evidence": "paper",
+        "fields": [
+          "values",
+          "style.densitySteps"
+        ],
+        "mapping": "蒸气压越高，区域内笔触越密。"
+      },
+      {
+        "channel": "面积覆盖份额",
+        "evidence": "paper",
+        "fields": [
+          "values",
+          "style.minCoverage"
+        ],
+        "mapping": "风越强，区域内被笔触覆盖的比例越大。"
+      },
+      {
+        "channel": "笔触方向",
+        "evidence": "paper",
+        "fields": [
+          "values",
+          "style.angleRange"
+        ],
+        "mapping": "轻降水的笔触趋向竖直，重降水的笔触趋向水平。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "implementation",
+        "meaning": "由组件的确定性种子和样式生成。固定裁框边缘的相邻笔触不属于同一观测单元。",
+        "role": "笔刷细纹、边缘扰动与示意版面"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Attribute preserving dataset simplification",
+        "page": 7,
+        "figure": 4,
+        "pdfSha256": "1d286c6228c9697c859ff956aac4696734ae177d7bd915277f4ab99d4e1e702c"
+      }
+    ]
+  }
+}

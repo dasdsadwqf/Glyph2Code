@@ -1,6 +1,6 @@
 # alignment-rectangle
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 A Topologically-Informed Hyperstreamline Seeding Method for Alignment Tensor Fields, p. 2, Fig. 1, panel 1(b), existing component 99
 
-**Drawing source**  [AlignmentProjectedPrismGlyph.vue](../../glyphs/alignment-projected-prism/AlignmentProjectedPrismGlyph.vue)
+**Drawing source**  [AlignmentProjectedPrismGlyph.vue](AlignmentProjectedPrismGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

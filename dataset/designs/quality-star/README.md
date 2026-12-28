@@ -1,6 +1,6 @@
 # quality-star
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Exploratory Visualization of Multivariate Data with Variable Quality, p. 6, Fig. 10
 
-**Drawing source**  [QualityStarGlyph.vue](../../glyphs/quality-star/QualityStarGlyph.vue)
+**Drawing source**  [QualityStarGlyph.vue](QualityStarGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

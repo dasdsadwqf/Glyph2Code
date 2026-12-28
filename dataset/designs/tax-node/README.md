@@ -1,6 +1,6 @@
 # tax-node
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 TaxThemis: Interactive Mining and Exploration of Suspicious Tax Evasion Groups, p. 6, Fig. 4
 
-**Drawing source**  [TaxNodeGlyph.vue](../../glyphs/tax-node/TaxNodeGlyph.vue)
+**Drawing source**  [TaxNodeGlyph.vue](TaxNodeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

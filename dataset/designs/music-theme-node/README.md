@@ -1,10 +1,10 @@
 # music-theme-node
 
-[Design index](../../) · Catalog only · No scored task
+[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
 
 ![Component rendering](example.png)
 
-**Component**  [MusicThemeGlyph.vue](../../../dataset/glyphs/music-theme/MusicThemeGlyph.vue)
+**Component**  [MusicThemeGlyph.vue](MusicThemeGlyph.vue)
 
 **Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
@@ -54,6 +54,6 @@
 }
 ~~~
 
-**Instance**  `75c58c7c0f2e-p008-854180b677:1` · [Instance metadata](../../instances.json)
+**Instance**  `75c58c7c0f2e-p008-854180b677:1` · [Instance metadata](../../glyphs/index.json)
 
 Visualizing the Semantic Structure in Classical Music Works, p. 8, Fig. 14

@@ -1,6 +1,6 @@
 # material-hue
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Multi-Criteria Decision Analysis for Aiding Glyph Design, p. 4, Fig. 2
 
-**Drawing source**  [MaterialGranularityGlyph.vue](../../glyphs/material-granularity/MaterialGranularityGlyph.vue)
+**Drawing source**  [MaterialGranularityGlyph.vue](../_shared/material-granularity/MaterialGranularityGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

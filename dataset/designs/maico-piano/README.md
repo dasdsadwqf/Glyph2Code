@@ -1,6 +1,6 @@
 # maico-piano
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 MAICO: A Visualization Design Study on AI-Assisted Music Composition, p. 10, Fig. 9, panel F♯ 参照音列
 
-**Drawing source**  [PianoRollGlyph.vue](../../glyphs/piano-roll/PianoRollGlyph.vue)
+**Drawing source**  [PianoRollGlyph.vue](PianoRollGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

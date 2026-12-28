@@ -1,6 +1,6 @@
 # biofabric-edge-bars
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Exploring the Design Space of BioFabric Visualization for Multivariate Network Analysis, p. 3, Fig. 2
 
-**Drawing source**  [BioFabricBarsGlyph.vue](../../glyphs/bio-fabric-bars/BioFabricBarsGlyph.vue)
+**Drawing source**  [BioFabricBarsGlyph.vue](BioFabricBarsGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

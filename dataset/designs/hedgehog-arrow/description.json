@@ -1,0 +1,100 @@
+{
+  "label": "Hedgehog 矢量箭头",
+  "checkedComponent": "WindGlyph.vue",
+  "verifiedInstances": 81,
+  "semantics": {
+    "summary": "Hedgehog 从二维矢量场选取采样位置，每个黑色箭头表示该处的一个有向矢量。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个二维矢量场的采样位置及其局部矢量。"
+    },
+    "fields": {
+      "bearing": {
+        "evidence": "observed",
+        "meaning": "相对于图面正上方顺时针增加的矢量方向。历史值根据箭身主轴和箭头端估计，不代表地理方位。",
+        "unit": "度"
+      },
+      "hedgehog.sourceEvidence.angleDeltaDeg": {
+        "evidence": "implementation",
+        "meaning": "用两个原图灰度阈值估计方向时的差值，属于读图稳定性证据。",
+        "unit": "度"
+      },
+      "hedgehog.sourceEvidence.center": {
+        "evidence": "observed",
+        "meaning": "分离后的源箭头连通墨迹中心，位于 735×735 嵌入图内，供原窗定位。",
+        "unit": "原嵌入图像素"
+      },
+      "hedgehog.sourceEvidence.lengthDelta": {
+        "evidence": "implementation",
+        "meaning": "用两个原图灰度阈值估计箭长时的差值，属于读图稳定性证据。",
+        "unit": "原嵌入图像素"
+      },
+      "kind": {
+        "evidence": "implementation",
+        "meaning": "固定 hedgehog 模式，使用中心对称安置的黑色矢量箭头。",
+        "unit": null
+      },
+      "magnitude": {
+        "evidence": "observed",
+        "meaning": "控制箭尾到箭尖的显示长度。历史值由原嵌入图中的箭头轮廓测得，作者原矢量单位与长度比例未知。",
+        "unit": "原嵌入图显示像素"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "箭头朝向",
+        "evidence": "implementation",
+        "fields": [
+          "bearing"
+        ],
+        "mapping": "朝向对应局部矢量方向。组件把图面正上方设为 0°、正右方设为 90°，箭头端用于区分正反。"
+      },
+      {
+        "channel": "箭身长度",
+        "evidence": "implementation",
+        "fields": [
+          "magnitude"
+        ],
+        "mapping": "箭长显示局部矢量大小。新显示输入线性控制尾到尖的距离，出版图的物理值及比例关系保持未知。"
+      },
+      {
+        "channel": "箭头在全图中的位置",
+        "evidence": "paper",
+        "fields": [
+          "hedgehog.sourceEvidence.center"
+        ],
+        "mapping": "原始 Hedgehog 在二维场中按采样位置放置箭头，历史窗只保留每个箭头的嵌入图定位。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "implementation",
+        "meaning": "同型箭头的颜色和笔宽属于统一图形样式。箭头的头长和半宽由显示长度确定并设有上限。",
+        "role": "黑色及固定笔宽"
+      },
+      {
+        "evidence": "paper",
+        "meaning": "Contraction、Streamlines 和 LIC 是同一场的比较视图，均在 Hedgehog 记录之外。",
+        "role": "其他三个面板"
+      },
+      {
+        "evidence": "implementation",
+        "meaning": "方向和长度差值用来核对读图稳定性，不能作为原矢量的不确定度。",
+        "role": "读图阈值差"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Vector Field Analysis and Visualization through Variational Clustering",
+        "page": 1,
+        "figure": null
+      },
+      {
+        "paper": "Vector Field Analysis and Visualization through Variational Clustering",
+        "page": 2,
+        "figure": 2,
+        "panel": "a"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # metricsvis
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 MetricsVis: A Visual Analytics System for Evaluating Employee Performance in Public Safety Agencies, p. 6, Fig. 7
 
-**Drawing source**  [MetricsVisGlyph.vue](../../glyphs/metrics-vis/MetricsVisGlyph.vue)
+**Drawing source**  [MetricsVisGlyph.vue](MetricsVisGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # relmap
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 RelMap: Reliable Spatiotemporal Sensor Data Visualization via Imputative Spatial Interpolation, p. 6, Fig. 8
 
-**Drawing source**  [RelMapGlyph.vue](../../glyphs/rel-map/RelMapGlyph.vue)
+**Drawing source**  [RelMapGlyph.vue](RelMapGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

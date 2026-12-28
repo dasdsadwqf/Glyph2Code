@@ -1,6 +1,6 @@
 # cope-cooccurrence
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 COPE: Interactive Exploration of Co-Occurrence Patterns in Spatial Time Series, p. 7, Fig. 7, panel 编码示意
 
-**Drawing source**  [CopeGlyph.vue](../../glyphs/cope/CopeGlyph.vue)
+**Drawing source**  [CopeGlyph.vue](CopeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

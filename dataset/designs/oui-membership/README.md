@@ -1,6 +1,6 @@
 # oui-membership
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Oui! Outlier Interpretation on Multi-dimensional Data via Visual Analytics, p. 5, Fig. 2, panel a
 
-**Drawing source**  [OuiMembershipGlyph.vue](../../glyphs/oui-membership/OuiMembershipGlyph.vue)
+**Drawing source**  [OuiMembershipGlyph.vue](OuiMembershipGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

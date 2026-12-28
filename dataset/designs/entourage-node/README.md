@@ -1,6 +1,6 @@
 # entourage-node
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Entourage: Visualizing Relationships between Biological Pathways using Contextual Subsets, p. 7, Fig. 5, panel a
 
-**Drawing source**  [EntourageNodeGlyph.vue](../../glyphs/entourage-node/EntourageNodeGlyph.vue)
+**Drawing source**  [EntourageNodeGlyph.vue](EntourageNodeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

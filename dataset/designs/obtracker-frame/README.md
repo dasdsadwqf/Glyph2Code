@@ -1,6 +1,6 @@
 # obtracker-frame
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 OBTracker: Visual Analytics of Off-ball Movements in Basketball, p. 7, Fig. 7, panel B
 
-**Drawing source**  [ObTrackerFrameGlyph.vue](../../glyphs/ob-tracker-frame/ObTrackerFrameGlyph.vue)
+**Drawing source**  [ObTrackerFrameGlyph.vue](ObTrackerFrameGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

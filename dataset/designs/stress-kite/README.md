@@ -1,6 +1,6 @@
 # stress-kite
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Glyph-Based Comparative Stress Tensor Visualization in Cerebral Aneurysms, p. 2, Fig. 1, panel c
 
-**Drawing source**  [StressKiteGlyph.vue](../../glyphs/stress-kite/StressKiteGlyph.vue)
+**Drawing source**  [StressKiteGlyph.vue](StressKiteGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

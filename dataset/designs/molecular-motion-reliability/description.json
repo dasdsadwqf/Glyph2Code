@@ -1,0 +1,127 @@
+{
+  "label": "分子群组 · 运动可靠性",
+  "checkedComponent": "MolecularMotionReliabilityGlyph.vue",
+  "verifiedInstances": 4,
+  "semantics": {
+    "summary": "在运动轨迹带和方向箭上，分别显示拟合误差与非刚性运动能量。",
+    "entity": {
+      "evidence": "paper",
+      "text": "某个一起运动的分子群组的速度模型及其代表轨迹。"
+    },
+    "fields": {
+      "data.display.arrows[].stripes": {
+        "evidence": "observed",
+        "meaning": "原图箭身中连通绿色条的投影位置、粗细和颜色。",
+        "unit": "固定窗口像素"
+      },
+      "data.display.energyClass": {
+        "evidence": "paper",
+        "meaning": "作者图6明确展示的中等或较大非刚性能类别。",
+        "unit": null
+      },
+      "data.display.errorBars": {
+        "evidence": "inferred",
+        "meaning": "按原图黑色线条测得的误差条投影近似。",
+        "unit": "固定窗口像素"
+      },
+      "data.display.fitClass": {
+        "evidence": "paper",
+        "meaning": "作者图5明确展示的中等或高拟合误差类别。",
+        "unit": null
+      },
+      "data.options.energyThresholds": {
+        "evidence": "paper",
+        "meaning": "可调非刚性能分档阈值。论文默认25%和75%。",
+        "unit": "0–1 比例"
+      },
+      "data.options.fitBoundary70": {
+        "evidence": "implementation",
+        "meaning": "调用方可以明确恰70%采用哪档误差条。空值表示原文边界有歧义。",
+        "unit": null
+      },
+      "data.record.arrowTravelRatio": {
+        "evidence": "implementation",
+        "meaning": "公共示意时间内的位移与显示轨迹弧长之比。计算时间和跨群组的参考尺度由调用方提供。",
+        "unit": "0–1 比例"
+      },
+      "data.record.direction": {
+        "evidence": "paper",
+        "meaning": "沿轨迹点序的运动方向。",
+        "unit": null
+      },
+      "data.record.explainedVelocityFraction": {
+        "evidence": "paper",
+        "meaning": "该模型可解释的群组速度所占比例。",
+        "unit": "0–1 比例"
+      },
+      "data.record.nonRigidEnergyFraction": {
+        "evidence": "paper",
+        "meaning": "群组能量中源于非刚性运动的比例。",
+        "unit": "0–1 比例"
+      },
+      "data.record.ribbon": {
+        "evidence": "paper",
+        "meaning": "群组起点的运动轨迹在当前画面中的投影。",
+        "unit": "屏幕坐标"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "轨迹带与箭头",
+        "evidence": "paper",
+        "fields": [
+          "data.record.ribbon",
+          "data.record.direction",
+          "data.record.arrowTravelRatio"
+        ],
+        "mapping": "带给出轨迹走势，箭头显示方向和相对运动量，箭长随共同时间内的位移变化。"
+      },
+      {
+        "channel": "黑色误差条",
+        "evidence": "paper",
+        "fields": [
+          "data.record.explainedVelocityFraction",
+          "data.display.fitClass",
+          "data.display.errorBars",
+          "data.options.fitBoundary70"
+        ],
+        "mapping": "解释比例至少90%时免绘，70%至90%之间为小条，低于70%为大条。论文把恰70%写入两个档，组件保留歧义。"
+      },
+      {
+        "channel": "箭内透明留隙",
+        "evidence": "paper",
+        "fields": [
+          "data.record.nonRigidEnergyFraction",
+          "data.options.energyThresholds",
+          "data.display.energyClass",
+          "data.display.arrows[].stripes"
+        ],
+        "mapping": "默认达到25%使用带明显留隙的条纹，达到75%使用更稀疏的条纹。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "保留例图的箭头配色和边缘，论文没有为此处提供额外群组标识。",
+        "role": "原图绿色与灰边"
+      },
+      {
+        "evidence": "unknown",
+        "meaning": "图5和图6只确定示例类别，分子身份、原三维轨迹、投影相机和准确份额未知。",
+        "role": "原始文件及作者数值"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Automated Illustration of Molecular Flexibility",
+        "page": 9,
+        "figure": 5
+      },
+      {
+        "paper": "Automated Illustration of Molecular Flexibility",
+        "page": 9,
+        "figure": 6
+      }
+    ]
+  }
+}

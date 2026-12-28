@@ -1,6 +1,6 @@
 # acoustic-c50
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Listener-based Analysis of Surface Importance for Acoustic Metrics, p. 5, Fig. 5, panel 左侧阈值示例
 
-**Drawing source**  [ClarityGlyph.vue](../../glyphs/clarity/ClarityGlyph.vue)
+**Drawing source**  [ClarityGlyph.vue](ClarityGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

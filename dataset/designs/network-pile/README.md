@@ -1,6 +1,6 @@
 # network-pile
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Towards Efficient Visual Simplification of Computational Graphs in Deep Neural Networks, p. 6, Fig. 8, panel a
 
-**Drawing source**  [NetworkPileGlyph.vue](../../glyphs/network-pile/NetworkPileGlyph.vue)
+**Drawing source**  [NetworkPileGlyph.vue](NetworkPileGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # agent-vis-radar
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 AgentVis: Visual Analysis of Agent Behavior With Hierarchical Glyphs, p. 8, Fig. 3
 
-**Drawing source**  [AgentVisGlyph.vue](../../glyphs/agent-vis/AgentVisGlyph.vue)
+**Drawing source**  [AgentVisGlyph.vue](../_shared/agent-vis/AgentVisGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

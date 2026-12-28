@@ -1,0 +1,113 @@
+{
+  "label": "地质渗透率张量",
+  "checkedComponent": "PermeabilityTensorGlyph.vue",
+  "verifiedInstances": 1,
+  "semantics": {
+    "summary": "用带有三组方向色带的三维椭球表示一个网格单元的渗透率。",
+    "entity": {
+      "evidence": "paper",
+      "text": "地质模型中一个网格单元及沿网格三个方向的渗透率。"
+    },
+    "fields": {
+      "data.display.axisRadii": {
+        "evidence": "inferred",
+        "meaning": "从矢量示意估计显示用半轴，包含无法从单视图独立观测的深度假设。",
+        "unit": "四倍 PDF 像素"
+      },
+      "data.options.camera": {
+        "evidence": "implementation",
+        "meaning": "该组件的正交观察角。",
+        "unit": "度"
+      },
+      "data.options.colors": {
+        "evidence": "paper",
+        "meaning": "网格三方向的类别色，允许调用者选择三种色值。",
+        "unit": "sRGB"
+      },
+      "data.options.epsilon": {
+        "evidence": "paper",
+        "meaning": "两侧的角度边距，原文实验取 0.3。",
+        "unit": "弧度"
+      },
+      "data.options.magnitudeFullScale": {
+        "evidence": "implementation",
+        "meaning": "多个新实例共享的显示缩放参考。输入单位和渗透率相同。",
+        "unit": null
+      },
+      "data.record.permeability": {
+        "evidence": "paper",
+        "meaning": "原文对角分量 kxx、kyy、kzz。三个分量使用共同渗透率单位。",
+        "unit": null
+      },
+      "source.originalTensor": {
+        "evidence": "unknown",
+        "meaning": "原刊示意与真实渲染中的三个渗透率分量、具体单位、原始单元位置与相机。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "椭球三个方向的相对轴长",
+        "evidence": "paper",
+        "fields": [
+          "data.record.permeability"
+        ],
+        "mapping": "对角比例为每个分量除以三个分量之和，轴与网格三方向对齐。"
+      },
+      {
+        "channel": "整体尺寸",
+        "evidence": "paper",
+        "fields": [
+          "data.record.permeability"
+        ],
+        "mapping": "用三个分量平方和的平方根控制整体大小。"
+      },
+      {
+        "channel": "曲面方向色带",
+        "evidence": "paper",
+        "fields": [
+          "data.record.permeability",
+          "data.options.epsilon",
+          "data.options.colors"
+        ],
+        "mapping": "对变形前球面按极角区间分带，并旋转至三个网格轴。随椭球变形，类别色区分方向，带的轮廓提示对应轴的变化。"
+      },
+      {
+        "channel": "屏幕布局",
+        "evidence": "implementation",
+        "fields": [
+          "data.options.magnitudeFullScale",
+          "data.options.camera",
+          "data.display.axisRadii"
+        ],
+        "mapping": "输入实例以共同量程线性缩放后作正交投影；出版示意以拟合半轴独立显示。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "该实现用作曲面材质。原文提到灰底色可以额外编码流体传导性，图 7(a) 未给出该映射或数据。",
+        "role": "白／灰底色及光照"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "图 7(a) 为解释角度变化而画出的示意层，不在真实渗透率输入中。",
+        "role": "箭头、虚线、方向文字和圆点"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Illustrative Multivariate Visualization for Geological Modelling",
+        "page": 6,
+        "figure": 7,
+        "panel": "a"
+      },
+      {
+        "paper": "Illustrative Multivariate Visualization for Geological Modelling",
+        "page": 6,
+        "figure": 7,
+        "panel": "b"
+      }
+    ]
+  }
+}

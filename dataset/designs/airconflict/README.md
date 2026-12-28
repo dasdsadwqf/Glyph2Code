@@ -1,6 +1,6 @@
 # airconflict
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Design of a Real Time Visual Analytics Support Tool for Conflict Detection and Resolution in Air Traffic Control, p. 3, Fig. 2, panel a
 
-**Drawing source**  [AirConflictGlyph.vue](../../glyphs/air-conflict/AirConflictGlyph.vue)
+**Drawing source**  [AirConflictGlyph.vue](AirConflictGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

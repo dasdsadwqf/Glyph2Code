@@ -1,0 +1,154 @@
+{
+  "label": "GSS · 敏感度投影",
+  "checkedComponent": "SensitivityProjectionGlyph.vue",
+  "verifiedInstances": 3,
+  "semantics": {
+    "summary": "把高维子空间的敏感度投影到同一二维散点。线和扇显示方向，星形显示各子空间梯度的模长。",
+    "entity": {
+      "evidence": "paper",
+      "text": "广义敏感度散点中的一个投影数据点及其一个或多个选定子空间的导数。"
+    },
+    "fields": {
+      "data.display.annotation": {
+        "evidence": "observed",
+        "meaning": "第三窗内部双箭尺和模长文字，作用是解释径向距离。",
+        "unit": null
+      },
+      "data.display.center": {
+        "evidence": "observed",
+        "meaning": "原示意中的落点圆心。",
+        "unit": "四倍 PDF 像素"
+      },
+      "data.display.radius": {
+        "evidence": "observed",
+        "meaning": "原点圆的显示半径。",
+        "unit": "四倍 PDF 像素"
+      },
+      "data.display.rays[]": {
+        "evidence": "observed",
+        "meaning": "原示意线或扇中各笔位置、颜色和线宽。",
+        "unit": "四倍 PDF 像素"
+      },
+      "data.display.vertices[]": {
+        "evidence": "observed",
+        "meaning": "原示意的扇面或星形顶点。几何示意中各角和长度不反算原导数。",
+        "unit": "四倍 PDF 像素"
+      },
+      "data.options.axisStart": {
+        "evidence": "implementation",
+        "meaning": "星形第一轴显示角。",
+        "unit": "度"
+      },
+      "data.options.directionRadius": {
+        "evidence": "implementation",
+        "meaning": "方向线半长或方向扇各射线的统一长度。",
+        "unit": "SVG 像素"
+      },
+      "data.options.magnitudeScale": {
+        "evidence": "implementation",
+        "meaning": "星形模长转为径向长度的共同比例。",
+        "unit": "SVG 像素每模长单位"
+      },
+      "data.options.xDomain": {
+        "evidence": "implementation",
+        "meaning": "投影横坐标的显示值域。",
+        "unit": null
+      },
+      "data.options.yDomain": {
+        "evidence": "implementation",
+        "meaning": "投影纵坐标的显示值域，较大的值落在画面更高处。",
+        "unit": null
+      },
+      "data.record.point": {
+        "evidence": "paper",
+        "meaning": "已投影成二维坐标的数据点。",
+        "unit": null
+      },
+      "data.record.sensitivities[].id": {
+        "evidence": "paper",
+        "meaning": "参与比较的子空间标识，Z 对应投影外的参考变量。",
+        "unit": null
+      },
+      "data.record.sensitivities[].vector": {
+        "evidence": "paper",
+        "meaning": "调用者预计算的二维敏感度导数 (u,v)。原窗无逐项数值。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "中心点位置",
+        "evidence": "paper",
+        "fields": [
+          "data.record.point",
+          "data.display.center"
+        ],
+        "mapping": "中心是二维散点数据的投影位置。"
+      },
+      {
+        "channel": "贯穿中心的线朝向",
+        "evidence": "paper",
+        "fields": [
+          "data.record.sensitivities[].vector",
+          "data.options.directionRadius",
+          "data.display.rays[]"
+        ],
+        "mapping": "单子空间投影导数的方向给出中心单位线的斜率。"
+      },
+      {
+        "channel": "扇的半射线方向",
+        "evidence": "paper",
+        "fields": [
+          "data.record.sensitivities[].vector",
+          "data.options.directionRadius",
+          "data.display.rays[]"
+        ],
+        "mapping": "各投影导数决定一条从中心出发的半射线。原文的扇与星比较将扇线各自归一。"
+      },
+      {
+        "channel": "星形径向距离",
+        "evidence": "paper",
+        "fields": [
+          "data.record.sensitivities[].id",
+          "data.record.sensitivities[].vector",
+          "data.options.magnitudeScale",
+          "data.options.axisStart",
+          "data.display.vertices[]"
+        ],
+        "mapping": "均匀轴按子空间顺序，半径与对应二维导数的模长成正比。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "纸本公式字母、模长尺和左侧投影流程用于解释。新记录直接接收投影量。",
+        "role": "数学引注和加工流程"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "原示意用浅灰区帮助读扇或星边界。新记录使用论文允许的单色扇。",
+        "role": "灰面"
+      },
+      {
+        "evidence": "unknown",
+        "meaning": "图 10 的印刷位置和长度属于示意。原数据值、距离尺度和梯度未刊。",
+        "role": "原点观测与精确导数"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "The Generalized Sensitivity Scatterplot",
+        "page": 9,
+        "figure": 10
+      },
+      {
+        "paper": "The Generalized Sensitivity Scatterplot",
+        "page": 9
+      },
+      {
+        "paper": "The Generalized Sensitivity Scatterplot",
+        "page": 10
+      }
+    ]
+  }
+}

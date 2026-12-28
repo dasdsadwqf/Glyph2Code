@@ -1,6 +1,6 @@
 # forecast-feature
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visual Interpretation of Recurrent Neural Network on Multi-dimensional Time-series Forecast, p. 6, Fig. 6, panel C
 
-**Drawing source**  [ForecastFeatureGlyph.vue](../../glyphs/forecast-feature/ForecastFeatureGlyph.vue)
+**Drawing source**  [ForecastFeatureGlyph.vue](ForecastFeatureGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

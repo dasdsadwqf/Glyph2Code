@@ -1,6 +1,6 @@
 # flow-study-hedgehog
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 A 2D Flow Visualization User Study Using Explicit Flow Synthesis and Implicit Task Design, p. 4, Fig. Table 1
 
-**Drawing source**  [FlowStudyHedgehogGlyph.vue](../../glyphs/flow-study-hedgehog/FlowStudyHedgehogGlyph.vue)
+**Drawing source**  [FlowStudyHedgehogGlyph.vue](FlowStudyHedgehogGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

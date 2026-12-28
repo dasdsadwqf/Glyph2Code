@@ -1,6 +1,6 @@
 # weather-brush
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Attribute preserving dataset simplification, p. 7, Fig. 4
 
-**Drawing source**  [WeatherBrushGlyph.vue](../../glyphs/weather-brush/WeatherBrushGlyph.vue)
+**Drawing source**  [WeatherBrushGlyph.vue](WeatherBrushGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

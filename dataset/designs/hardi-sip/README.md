@@ -1,6 +1,6 @@
 # hardi-sip
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Uncertainty visualization in HARDI based on ensembles of ODFs, p. 1, Fig. 1, panel (a)
 
-**Drawing source**  [HardiSipGlyph.vue](../../glyphs/hardi-sip/HardiSipGlyph.vue)
+**Drawing source**  [HardiSipGlyph.vue](../_shared/hardi-sip/HardiSipGlyph.vue)
 
 **Public record**  Open the full example field in [contract.json](contract.json). The record is too long to display here.
 

@@ -1,6 +1,6 @@
 # touchcounters
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 TouchCounters: Designing Interactive Electronic Labels for Physical Containers, p. 3, Fig. 7
 
-**Drawing source**  [TouchCountersAppletGlyph.vue](../../glyphs/touch-counters-applet/TouchCountersAppletGlyph.vue)
+**Drawing source**  [TouchCountersAppletGlyph.vue](TouchCountersAppletGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

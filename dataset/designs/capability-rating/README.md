@@ -1,6 +1,6 @@
 # capability-rating
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Active Gaze Labeling: Visualization for Trust Building, p. 12, Fig. Table 1
 
-**Drawing source**  [CapabilityRatingGlyph.vue](../../glyphs/capability-rating/CapabilityRatingGlyph.vue)
+**Drawing source**  [CapabilityRatingGlyph.vue](CapabilityRatingGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

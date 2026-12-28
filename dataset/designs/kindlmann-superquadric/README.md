@@ -1,6 +1,6 @@
 # kindlmann-superquadric
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Superquadric tensor glyphs, p. 4, Fig. 7, panel a
 
-**Drawing source**  [KindlmannGlyph.vue](../../glyphs/kindlmann/KindlmannGlyph.vue)
+**Drawing source**  [KindlmannGlyph.vue](../_shared/kindlmann/KindlmannGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

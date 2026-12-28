@@ -1,0 +1,169 @@
+{
+  "label": "学校容量 · 空余与超额",
+  "checkedComponent": "SchoolCapacityGlyph.vue",
+  "verifiedInstances": 12,
+  "semantics": {
+    "summary": "校园分配地图中的学校容量圆，刻画空余比例和超额状态。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个地理分区方案中的一所高中。"
+    },
+    "fields": {
+      "capacityRadius": {
+        "evidence": "observed",
+        "meaning": "图面估计的目标容量半径，配合超额外环使用。",
+        "unit": "图像像素"
+      },
+      "color": {
+        "evidence": "paper",
+        "meaning": "与地图分区 hue 对应的学校颜色。",
+        "unit": "sRGB"
+      },
+      "inputKind": {
+        "evidence": "implementation",
+        "meaning": "区分印刷图面估计与新学校记录。",
+        "unit": null
+      },
+      "occupiedFraction": {
+        "evidence": "observed",
+        "meaning": "被占用的容量份额，显示填满时为 1。",
+        "unit": "0–1"
+      },
+      "options.referenceCapacity": {
+        "evidence": "implementation",
+        "meaning": "跨学校比较所用的容量基准。",
+        "unit": "人"
+      },
+      "options.referenceRadius": {
+        "evidence": "implementation",
+        "meaning": "参考容量的显示半径。",
+        "unit": "图像像素"
+      },
+      "options.sizeMapping": {
+        "evidence": "implementation",
+        "meaning": "调用方显式选择面积或半径正比于人数。",
+        "unit": null
+      },
+      "overflow": {
+        "evidence": "observed",
+        "meaning": "此图标是否绘制超额外圈。",
+        "unit": null
+      },
+      "radiusRatio": {
+        "evidence": "observed",
+        "meaning": "实际显示外半径与容量参考半径的比值。",
+        "unit": "倍"
+      },
+      "record.capacity": {
+        "evidence": "paper",
+        "meaning": "目标容量。",
+        "unit": "人"
+      },
+      "record.color": {
+        "evidence": "implementation",
+        "meaning": "为学校指定的类别颜色。",
+        "unit": "sRGB"
+      },
+      "record.enrolled": {
+        "evidence": "paper",
+        "meaning": "分配到学校的人数。",
+        "unit": "人"
+      },
+      "record.schoolId": {
+        "evidence": "implementation",
+        "meaning": "调用方给出的真实学校索引。",
+        "unit": null
+      },
+      "schoolId": {
+        "evidence": "implementation",
+        "meaning": "固定图的站点序号，用于稳定索引。",
+        "unit": null
+      },
+      "sourceEvidence.figure8ClosestPlan.enrolled": {
+        "evidence": "paper",
+        "meaning": "图 8 中按就近原则假设分配给该校的学生人数。",
+        "unit": "人"
+      },
+      "sourceEvidence.figure8ClosestPlan.targetCapacity": {
+        "evidence": "paper",
+        "meaning": "论文为该校报告的目标容量，用于比较近邻与当前分区方案。",
+        "unit": "人"
+      },
+      "sourceEvidence.originalSizeLaw": {
+        "evidence": "unknown",
+        "meaning": "原系统尺寸使用面积或半径以及共同参考参数。",
+        "unit": null
+      },
+      "sourceEvidence.schoolIdentity": {
+        "evidence": "observed",
+        "meaning": "由原刊图 1、图 8 同图例和地图位置核对出的学校名称。",
+        "unit": null
+      },
+      "startAngle": {
+        "evidence": "observed",
+        "meaning": "饼图启动位置，用于匹配图示。",
+        "unit": "度"
+      },
+      "schoolCapacityPublication.outerRatio": {
+        "evidence": "observed",
+        "unit": null,
+        "meaning": "原刊所见外圈半径与容量参考圈半径之比。"
+      },
+      "schoolCapacityPublication.outerRailSpacing": {
+        "evidence": "inferred",
+        "unit": "原生图像 px",
+        "meaning": "用于程序重绘原刊边缘的三条外圈采样迹线间距。"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "扇区角宽和分类色",
+        "evidence": "paper",
+        "fields": [
+          "color",
+          "occupiedFraction",
+          "startAngle",
+          "record.enrolled",
+          "record.capacity",
+          "record.color"
+        ],
+        "mapping": "学校色标出已用比例，黑色扇区标空位比例。占用角取人数除以目标容量并至多填满。"
+      },
+      {
+        "channel": "圆体尺寸和超额外轮廓",
+        "evidence": "implementation",
+        "fields": [
+          "capacityRadius",
+          "radiusRatio",
+          "overflow",
+          "record.enrolled",
+          "record.capacity",
+          "options.referenceCapacity",
+          "options.referenceRadius",
+          "options.sizeMapping"
+        ],
+        "mapping": "容量决定基础尺寸，超过目标容量时增加轮廓和尺寸。新记录按指定面积或半径标定重算。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "地图将单个 glyph 与学区定位相连。固定框未记录学校真实名。",
+        "role": "周边底图、规划区域边线、标签和邻近学校"
+      },
+      {
+        "evidence": "implementation",
+        "role": "外圈采样",
+        "meaning": "原刊外圈的印刷迹线和图像重采样设置用于匹配显示外观。"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Temporal visualization of planning polygons for efficient partitioning of geo-spatial data",
+        "page": 6,
+        "figure": 8,
+        "pdfSha256": "d27c5074120ead192f86786bc88a849e61133ac00fd881a956219ac7878a5e37"
+      }
+    ]
+  }
+}

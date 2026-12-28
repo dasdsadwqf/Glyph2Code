@@ -1,6 +1,6 @@
 # microblog-uncertainty
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 An Uncertainty-Aware Approach for Exploratory Microblog Retrieval, p. 1, Fig. 1
 
-**Drawing source**  [MicroblogUncertaintyGlyph.vue](../../glyphs/microblog-uncertainty/MicroblogUncertaintyGlyph.vue)
+**Drawing source**  [MicroblogUncertaintyGlyph.vue](MicroblogUncertaintyGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

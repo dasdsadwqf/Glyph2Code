@@ -1,6 +1,6 @@
 # net2vis
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Net2Vis – A Visual Grammar for Automatically Generating Publication-Tailored CNN Architecture Visualizations, p. 1, Fig. 1, panel U-Net 变体 · 从左至右第 1 个层／块
 
-**Drawing source**  [Net2VisGlyph.vue](../../glyphs/net2-vis/Net2VisGlyph.vue)
+**Drawing source**  [Net2VisGlyph.vue](Net2VisGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

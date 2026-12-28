@@ -1,6 +1,6 @@
 # gucci-hex
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 <i>GUCCI</i> - Guided Cardiac Cohort Investigation of Blood Flow Data, p. 7, Fig. 8, panel Old HV · 第 1 行、第 1 列
 
-**Drawing source**  [GucciPlaneGlyph.vue](../../glyphs/gucci-plane/GucciPlaneGlyph.vue)
+**Drawing source**  [GucciPlaneGlyph.vue](GucciPlaneGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

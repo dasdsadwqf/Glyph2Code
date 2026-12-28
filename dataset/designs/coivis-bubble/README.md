@@ -1,6 +1,6 @@
 # coivis-bubble
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 <i>COIVis</i>                     : Eye-Tracking-Based Visual Exploration of Concept Learning in MOOC Videos, p. 11, Fig. 5, panel c
 
-**Drawing source**  [CoiVisFinalBubbleGlyph.vue](../../glyphs/coi-vis-final-bubble/CoiVisFinalBubbleGlyph.vue)
+**Drawing source**  [CoiVisFinalBubbleGlyph.vue](CoiVisFinalBubbleGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

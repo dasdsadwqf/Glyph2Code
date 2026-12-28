@@ -1,6 +1,6 @@
 # contour-study
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 The Influence of Contour on Similarity Perception of Star Glyphs, p. 1, Fig. 1
 
-**Drawing source**  [ContourStudyGlyph.vue](../../glyphs/contour-study/ContourStudyGlyph.vue)
+**Drawing source**  [ContourStudyGlyph.vue](ContourStudyGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

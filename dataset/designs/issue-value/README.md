@@ -1,6 +1,6 @@
 # issue-value
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualization Support for Multi-criteria Decision Making in Software Issue Propagation, p. 2, Fig. 3, panel 左侧主卡片
 
-**Drawing source**  [IssueValueGlyph.vue](../../glyphs/issue-value/IssueValueGlyph.vue)
+**Drawing source**  [IssueValueGlyph.vue](IssueValueGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

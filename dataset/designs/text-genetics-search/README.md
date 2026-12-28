@@ -1,6 +1,6 @@
 # text-genetics-search
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualizing a Thinker's Life, p. 5, Fig. 3, panel a
 
-**Drawing source**  [TextGeneticsGlyph.vue](../../glyphs/text-genetics/TextGeneticsGlyph.vue)
+**Drawing source**  [TextGeneticsGlyph.vue](../_shared/text-genetics/TextGeneticsGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

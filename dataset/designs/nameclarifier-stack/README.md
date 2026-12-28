@@ -1,6 +1,6 @@
 # nameclarifier-stack
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 NameClarifier: A Visual Analytics System for Author Name Disambiguation, p. 6, Fig. 7
 
-**Drawing source**  [ScopedNameClarifier.vue](../../glyphs/nameclarifier-indirect/ScopedNameClarifier.vue)
+**Drawing source**  [ScopedNameClarifier.vue](../_shared/nameclarifier-indirect/ScopedNameClarifier.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

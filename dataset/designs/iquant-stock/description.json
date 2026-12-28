@@ -1,0 +1,116 @@
+{
+  "label": "iQUANT · 股票与因子",
+  "checkedComponent": "IquantStockGlyph.vue",
+  "verifiedInstances": 36,
+  "semantics": {
+    "summary": "股票涨跌条与上下因子图组合，突出预测误差、偏差以及不同因子的贡献。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一只股票在一个时间单元的实测价格变动及模型中正负贡献因子。"
+    },
+    "fields": {
+      "data.errorScale": {
+        "evidence": "implementation",
+        "meaning": "误差率到条宽的比例。",
+        "unit": "显示像素／输入单位"
+      },
+      "data.priceScale": {
+        "evidence": "implementation",
+        "meaning": "涨跌幅到条高的比例。",
+        "unit": "显示像素／输入单位"
+      },
+      "data.radialScale": {
+        "evidence": "implementation",
+        "meaning": "归一化因子半径到图上长度的比例。",
+        "unit": "显示像素／输入单位"
+      },
+      "data.relativeError": {
+        "evidence": "inferred",
+        "meaning": "价格变动预测误差率，固定窗从条宽近似。",
+        "unit": "相对比率"
+      },
+      "data.rings[].bias": {
+        "evidence": "inferred",
+        "meaning": "对应环内圆的模型偏差尺度。",
+        "unit": null
+      },
+      "data.rings[].sectors[].colored.area": {
+        "evidence": "inferred",
+        "meaning": "重要因子已显示区域的相对面积代理。",
+        "unit": "显示面积代理"
+      },
+      "data.rings[].sectors[].dividers": {
+        "evidence": "inferred",
+        "meaning": "同一类型内多个主要因子的可见分界线拟合。",
+        "unit": "归一化显示坐标"
+      },
+      "data.rings[].sectors[].other.area": {
+        "evidence": "inferred",
+        "meaning": "未列出的其他因子合计面积代理。",
+        "unit": "显示面积代理"
+      },
+      "data.rings[].sectors[].type": {
+        "evidence": "paper",
+        "meaning": "六种因子类型之一，决定所在扇区和固定类别色。",
+        "unit": "类别"
+      },
+      "data.rise": {
+        "evidence": "inferred",
+        "meaning": "股票价格涨跌；符号区分上涨和下跌，固定窗量值从条长校准。",
+        "unit": null
+      },
+      "source.originalModelAndStockInputs": {
+        "evidence": "unknown",
+        "meaning": "真实股票涨幅和误差率、逐因子值和权重、真实市场日期及未显示因子。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "中央条的颜色、高度与宽度",
+        "evidence": "paper",
+        "fields": [
+          "data.rise",
+          "data.priceScale",
+          "data.relativeError",
+          "data.errorScale"
+        ],
+        "mapping": "柱高编码波动量，柱宽编码预测误差率，红色表示上涨、绿色表示下跌。"
+      },
+      {
+        "channel": "内圆半径",
+        "evidence": "paper",
+        "fields": [
+          "data.rings[].bias",
+          "data.radialScale"
+        ],
+        "mapping": "中心圆半径表示模型偏差。"
+      },
+      {
+        "channel": "扇区角位置、颜色与面积",
+        "evidence": "paper",
+        "fields": [
+          "data.rings[].sectors[].type",
+          "data.rings[].sectors[].colored.area",
+          "data.rings[].sectors[].other.area",
+          "data.rings[].sectors[].dividers"
+        ],
+        "mapping": "六类因子各占一个扇区，重要程度映射面积。主要因子同类重叠时使用分区，余下因子汇总到靠中心的灰区。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "分隔线帮助读出因子区域，跨时连线和提示框属于交互上下文。",
+        "role": "白色分隔、交互连接和提示框"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "iQUANT: Interactive Quantitative Investment Using Sparse Regression Factors",
+        "page": 10,
+        "figure": 6
+      }
+    ]
+  }
+}

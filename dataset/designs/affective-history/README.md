@@ -1,6 +1,6 @@
 # affective-history
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Glyph-Based Visualization of Affective States, p. 3, Fig. 5
 
-**Drawing source**  [AffectiveHistoryGlyph.vue](../../glyphs/affective-history/AffectiveHistoryGlyph.vue)
+**Drawing source**  [AffectiveHistoryGlyph.vue](AffectiveHistoryGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

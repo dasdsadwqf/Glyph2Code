@@ -1,0 +1,169 @@
+{
+  "label": "FluxFlow · 转发线程",
+  "checkedComponent": "FluxFlowThreadGlyph.vue",
+  "verifiedInstances": 3,
+  "semantics": {
+    "summary": "转发线程的内圆色表示推文情感、外圆色表示线程异常分、外半径表示参与用户量，时钟扇区的两个角度表示线程起止。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个转发线程，或时间线比较中的一个线程聚合。"
+    },
+    "fields": {
+      "data.display.anomalyColor": {
+        "evidence": "observed",
+        "meaning": "外圆原始可见填色。",
+        "unit": null
+      },
+      "data.display.clockAngles": {
+        "evidence": "observed",
+        "meaning": "从原矢量扇形两侧读取的方向角。",
+        "unit": "度"
+      },
+      "data.display.outerRadius": {
+        "evidence": "observed",
+        "meaning": "历史源矢量外圆半径，保存为显示观察。",
+        "unit": "PDF 四倍视窗像素"
+      },
+      "data.display.sentimentColor": {
+        "evidence": "observed",
+        "meaning": "内圆原始可见填色。",
+        "unit": null
+      },
+      "data.display.sentimentRadius": {
+        "evidence": "observed",
+        "meaning": "内圆的来源显示半径，图 6 三个窗都约为 0.793 PDF 点。",
+        "unit": "PDF 四倍视窗像素"
+      },
+      "data.display.timeColor": {
+        "evidence": "observed",
+        "meaning": "时钟扇区的区分色样。",
+        "unit": null
+      },
+      "data.display.timeline": {
+        "evidence": "observed",
+        "meaning": "伸出左端线程 glyph 的外部正文时间线裁片。",
+        "unit": null
+      },
+      "data.options.anomalyDomain": {
+        "evidence": "implementation",
+        "meaning": "调用者给的新异常分下界与上界。",
+        "unit": null
+      },
+      "data.options.clockDomain": {
+        "evidence": "implementation",
+        "meaning": "新记录与同组线程共用的完整时钟时间域。",
+        "unit": null
+      },
+      "data.options.radiusRange": {
+        "evidence": "implementation",
+        "meaning": "新数据的线性外半径范围。",
+        "unit": "SVG 画幅单位"
+      },
+      "data.options.sentimentDomain": {
+        "evidence": "implementation",
+        "meaning": "调用者给的新情感分下界与上界。",
+        "unit": null
+      },
+      "data.options.usersDomain": {
+        "evidence": "implementation",
+        "meaning": "新数据映射人数至半径的显式范围。",
+        "unit": "人"
+      },
+      "data.record.anomalyScore": {
+        "evidence": "paper",
+        "meaning": "原论文 OCCRF 模型提供的线程异常分。组件消费分数。",
+        "unit": "依调用方评分量表"
+      },
+      "data.record.endTime": {
+        "evidence": "paper",
+        "meaning": "线程结束时间，采用调用方与共同时间域一致的单位。",
+        "unit": null
+      },
+      "data.record.participatingUsers": {
+        "evidence": "paper",
+        "meaning": "参与转发线程的用户数量。",
+        "unit": "人"
+      },
+      "data.record.sentimentScore": {
+        "evidence": "paper",
+        "meaning": "作者提取的推文情感分。",
+        "unit": "依调用方评分量表"
+      },
+      "data.record.startTime": {
+        "evidence": "paper",
+        "meaning": "线程开始时间，采用调用方与共同时间域一致的单位。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "内圆颜色",
+        "evidence": "paper",
+        "fields": [
+          "data.record.sentimentScore",
+          "data.display.sentimentColor"
+        ],
+        "mapping": "原文用红到绿表达从负向到正向的情感。"
+      },
+      {
+        "channel": "外圆颜色",
+        "evidence": "paper",
+        "fields": [
+          "data.record.anomalyScore",
+          "data.display.anomalyColor"
+        ],
+        "mapping": "原文用黄到紫表达从低到高的异常程度。历史初值保留各窗实际矢量颜色。"
+      },
+      {
+        "channel": "外圆半径",
+        "evidence": "paper",
+        "fields": [
+          "data.record.participatingUsers",
+          "data.display.outerRadius"
+        ],
+        "mapping": "参与人数越多，原设计中的外圆越大。新记录显式提供线性显示范围。"
+      },
+      {
+        "channel": "扇区起止角度",
+        "evidence": "paper",
+        "fields": [
+          "data.record.startTime",
+          "data.record.endTime",
+          "data.options.clockDomain",
+          "data.display.clockAngles"
+        ],
+        "mapping": "共同时间域对应完整一圈。线程的两端映射到圆周两处时刻。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "论文图 6 的黑描边说明形状与扇区边界。",
+        "role": "内外圆轮廓"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "第 1 和 3 窗右边保留可见时间线线段裁片。",
+        "role": "邻接时间线"
+      },
+      {
+        "evidence": "unknown",
+        "meaning": "推文、线程身份、源用户量、情感分、异常分和时间戳未刊在这三个图窗中。",
+        "role": "实际线程身份及数值"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "#FluxFlow: Visual Analysis of Anomalous Information Spreading on Social Media",
+        "page": 5,
+        "figure": 3,
+        "panel": "a"
+      },
+      {
+        "paper": "#FluxFlow: Visual Analysis of Anomalous Information Spreading on Social Media",
+        "page": 7,
+        "figure": 6
+      }
+    ]
+  }
+}

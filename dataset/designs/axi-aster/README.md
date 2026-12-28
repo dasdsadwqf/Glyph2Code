@@ -1,6 +1,6 @@
 # axi-aster
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 AxiSketcher: Interactive Nonlinear Axis Mapping of Visualizations through User Drawings, p. 6, Fig. 4
 
-**Drawing source**  [AxiAsterGlyph.vue](../../glyphs/axi-aster/AxiAsterGlyph.vue)
+**Drawing source**  [AxiAsterGlyph.vue](AxiAsterGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

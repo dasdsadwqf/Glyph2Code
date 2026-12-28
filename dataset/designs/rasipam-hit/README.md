@@ -1,6 +1,6 @@
 # rasipam-hit
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 RASIPAM: Interactive Pattern Mining of Multivariate Event Sequences in Racket Sports, p. 6, Fig. 8, panel left
 
-**Drawing source**  [RasipamHitGlyph.vue](../../glyphs/rasipam-hit/RasipamHitGlyph.vue)
+**Drawing source**  [RasipamHitGlyph.vue](RasipamHitGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

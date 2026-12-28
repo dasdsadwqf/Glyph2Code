@@ -1,6 +1,6 @@
 # class-probability
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Explaining Vulnerabilities to Adversarial Machine Learning through Visual Analytics, p. 6, Fig. 6
 
-**Drawing source**  [ClassProbabilityGlyph.vue](../../glyphs/class-probability/ClassProbabilityGlyph.vue)
+**Drawing source**  [ClassProbabilityGlyph.vue](ClassProbabilityGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

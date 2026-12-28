@@ -1,6 +1,6 @@
 # flow-arrow-outline
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty, p. 1, Fig. 1, panel 右侧，第 1 幅第 1 行
 
-**Drawing source**  [FlowArrowGlyph.vue](../../glyphs/flow-arrow/FlowArrowGlyph.vue)
+**Drawing source**  [FlowArrowGlyph.vue](../_shared/flow-arrow/FlowArrowGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

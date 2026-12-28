@@ -1,6 +1,6 @@
 # ovis
 
-[All tasks](../../../../benchmark/) · [Design index](../../../) · [Protocol](../../../../PROTOCOL.md)
+[All tasks](../../../../benchmark/) · [Design index](../../) · [Semantics](../description.json) · [Protocol](../../../../PROTOCOL.md)
 
 Other tasks for this design · [ovis-sea-level-threshold](../sea-level-threshold/)
 
@@ -10,7 +10,7 @@ Other tasks for this design · [ovis-sea-level-threshold](../sea-level-threshold
 
 Ovis: A Framework for Visual Analysisof Ocean Forecast Ensembles, p. 6, Fig. 5
 
-**Drawing source**  [OvisGlyph.vue](../../../glyphs/ovis/OvisGlyph.vue) · [ovis.ts](../../../glyphs/ovis/ovis.ts) · [adaptRiskRecord.mjs](../../../glyphs/ovis/adaptRiskRecord.mjs)
+**Drawing source**  [OvisGlyph.vue](../OvisGlyph.vue) · [ovis.ts](../ovis.ts) · [adaptRiskRecord.mjs](../adaptRiskRecord.mjs)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

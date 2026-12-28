@@ -1,6 +1,6 @@
 # flow-superquadric
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Minimally immersive flow visualization, p. 3, Fig. 1
 
-**Drawing source**  [FlowSuperquadricGlyph.vue](../../glyphs/flow-superquadric/FlowSuperquadricGlyph.vue)
+**Drawing source**  [FlowSuperquadricGlyph.vue](FlowSuperquadricGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

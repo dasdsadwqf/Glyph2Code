@@ -1,6 +1,6 @@
 # ftms-comet
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Analyzing Complex FTMS Simulations: a Case Study in High-Level Visualization of Ion Motions, p. 3, Fig. 4
 
-**Drawing source**  [FtmsCometGlyph.vue](../../glyphs/ftms-comet/FtmsCometGlyph.vue)
+**Drawing source**  [FtmsCometGlyph.vue](FtmsCometGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

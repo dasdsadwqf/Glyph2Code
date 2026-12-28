@@ -1,0 +1,172 @@
+{
+  "label": "气象风羽",
+  "checkedComponent": "WindGlyph.vue",
+  "verifiedInstances": 169,
+  "semantics": {
+    "summary": "有羽杆端朝向风的来向，羽片组合表示风速。旧风廓线和具名风速图例分别保留图像拟合值与原作者标注。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个水平风矢量的来向与速度。图 17 是 NOAA 风廓线仪的时高网格；Pilar 与 Ware 图 1 是标准风羽图例示例。"
+    },
+    "fields": {
+      "bearing": {
+        "evidence": "inferred",
+        "meaning": "旧风廓线图有羽杆端的来向角，页面正上为北、顺时针增加。",
+        "unit": "°"
+      },
+      "data.inputKind": {
+        "evidence": "implementation",
+        "meaning": "source-example 使用冻结页面姿态；record 使用记录的地理来向。",
+        "unit": null
+      },
+      "data.record.fromBearingDegrees": {
+        "evidence": "paper",
+        "meaning": "风的地理来向，以北为 0° 顺时针增加。图 1 只有东南示例明示地理方位，静风例没有方位。",
+        "unit": "°"
+      },
+      "data.record.id": {
+        "evidence": "implementation",
+        "meaning": "输入记录的标识。图例以项目 caseKey 标识。",
+        "unit": null
+      },
+      "data.record.speedKnots": {
+        "evidence": "paper",
+        "meaning": "来流速度；图 1 来自作者的图例标签，Calm 例的图例表示为 0。用户记录中的 null 表示未知风速。",
+        "unit": "节"
+      },
+      "data.sourcePose.fromPageBearingDegrees": {
+        "evidence": "observed",
+        "meaning": "图 1 中从无羽尖端指向有羽尾端的实测页面姿态，以纸面向上为 0°，顺时针增加。静风双圈没有姿态。",
+        "unit": "°"
+      },
+      "data.sourceViewport": {
+        "evidence": "observed",
+        "meaning": "图例原窗的坐标配准和裁切范围。",
+        "unit": "布局像素"
+      },
+      "data.style": {
+        "evidence": "observed",
+        "meaning": "杆、旗、羽、静风双圈与边缘灰化的显示样式。",
+        "unit": null
+      },
+      "kind": {
+        "evidence": "implementation",
+        "meaning": "旧扫描输入使用 barb；记录与图例输入使用 barb-record。",
+        "unit": null
+      },
+      "magnitude": {
+        "evidence": "inferred",
+        "meaning": "旧风廓线图按可见笔画匹配的羽片节数档。0 表示当前匹配无可辨羽片。",
+        "unit": "节"
+      },
+      "referenceMagnitude": {
+        "evidence": "implementation",
+        "meaning": "旧分支接收的默认参考值，风羽分支使用固定视窗。",
+        "unit": "节"
+      },
+      "windBarbPublication.nativeAnchor": {
+        "meaning": "固定窗在原刊二值网格上的测点位置，值为图版内部索引。",
+        "unit": "px",
+        "evidence": "observed"
+      },
+      "windBarbPublication.anchorDotRadius": {
+        "meaning": "无羽端的测点圆点半径，按相邻重复实例的单格测点标记复建。",
+        "unit": "px",
+        "evidence": "observed"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "有羽杆端的朝向",
+        "evidence": "paper",
+        "fields": [
+          "bearing",
+          "data.record.fromBearingDegrees",
+          "data.sourcePose.fromPageBearingDegrees"
+        ],
+        "mapping": "有羽端朝向来风方向。由有羽端指向无羽测点为气流去向。来向与去向在图板内相差 180°。"
+      },
+      {
+        "channel": "旧图 17 的短羽、长羽",
+        "evidence": "paper",
+        "fields": [
+          "magnitude"
+        ],
+        "mapping": "原文短羽每片 5 节、长羽每片 10 节。旧图扫描匹配保留羽片档位估计。"
+      },
+      {
+        "channel": "图 1 的旗、长羽、短羽及静风双圈",
+        "evidence": "paper",
+        "fields": [
+          "data.record.speedKnots"
+        ],
+        "mapping": "Pilar 与 Ware 图例以短羽 5 节、长羽 10 节、实心三角旗 50 节相加，Calm 画两同心圆。"
+      },
+      {
+        "channel": "可编辑风速与方位状态",
+        "evidence": "implementation",
+        "fields": [
+          "data.record.speedKnots",
+          "data.record.fromBearingDegrees",
+          "data.inputKind"
+        ],
+        "mapping": "记录模式读取地理来向，按 5 节最近档绘制，半档向上，保留提交的风速。未知速度、静风档、非静风的未知来向分别处理。"
+      },
+      {
+        "fields": [
+          "windBarbPublication.nativeAnchor",
+          "windBarbPublication.anchorDotRadius"
+        ],
+        "channel": "无羽端圆点位置",
+        "mapping": "圆点的位置标记时高图中的采样点，源图离散网格控制显示位置。",
+        "evidence": "observed"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "时高网格定位测量点；图例标签用于解释标准风羽约定并给出实例值。",
+        "role": "时高网格、作者图例文字"
+      },
+      {
+        "evidence": "implementation",
+        "meaning": "旧风廓线组件用固定杆长，通过羽片表达离散风速档。",
+        "role": "旧风羽的线宽与固定视窗"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "用来核对来源可见性。风速编码依据原文约定和可见羽片，版面姿态单独记录。",
+        "role": "原扫描边界及灰阶"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Glyphs for visualizing uncertainty in vector fields",
+        "page": 7,
+        "figure": 3
+      },
+      {
+        "paper": "Glyphs for visualizing uncertainty in vector fields",
+        "page": 19,
+        "figure": 17
+      },
+      {
+        "paper": "Representing Flow Patterns by Using Streamlines with Glyphs",
+        "page": 1,
+        "figure": 1
+      },
+      {
+        "paper": "Representing Flow Patterns by Using Streamlines with Glyphs",
+        "page": 2,
+        "figure": 1
+      },
+      {
+        "paper": "Representing Flow Patterns by Using Streamlines with Glyphs",
+        "page": 3,
+        "figure": 3,
+        "panel": "a",
+        "pdfSha256": "e0a866a454d0d804b6c08e49a858f77e6fd008e36e968d39f8644543a1015674"
+      }
+    ]
+  }
+}

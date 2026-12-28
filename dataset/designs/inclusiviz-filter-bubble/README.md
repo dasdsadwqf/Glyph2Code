@@ -1,6 +1,6 @@
 # inclusiviz-filter-bubble
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 <i>InclusiViz</i> : Visual Analytics of Human Mobility Data for Understanding and Mitigating Urban Segregation, p. 8, Fig. 5, panel a
 
-**Drawing source**  [InclusiVizFilterBubbleGlyph.vue](../../glyphs/inclusi-viz-filter-bubble/InclusiVizFilterBubbleGlyph.vue)
+**Drawing source**  [InclusiVizFilterBubbleGlyph.vue](InclusiVizFilterBubbleGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

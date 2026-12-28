@@ -1,10 +1,10 @@
 # semiconlens-paired-arcs
 
-[Design index](../../) · Catalog only · No scored task
+[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
 
 ![Component rendering](example.png)
 
-**Component**  [SemiConLensAlternativeGlyph.vue](../../../dataset/glyphs/semi-con-lens-alternative/SemiConLensAlternativeGlyph.vue)
+**Component**  [SemiConLensAlternativeGlyph.vue](../_shared/semi-con-lens-alternative/SemiConLensAlternativeGlyph.vue)
 
 **Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
@@ -47,6 +47,6 @@
 }
 ~~~
 
-**Instance**  `bf2ff82bfc5a-p007-f9b435aa29:2` · [Instance metadata](../../instances.json)
+**Instance**  `bf2ff82bfc5a-p007-f9b435aa29:2` · [Instance metadata](../../glyphs/index.json)
 
 SemiConLens: Visual Analytics for 2D Semiconductor Discovery, p. 7, Fig. 4, panel B

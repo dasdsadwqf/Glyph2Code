@@ -1,6 +1,6 @@
 # controversy-divergence
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Exploring controversy via sentiment divergences of aspects in reviews, p. 6, Fig. 3
 
-**Drawing source**  [ControversyGlyph.vue](../../glyphs/controversy/ControversyGlyph.vue)
+**Drawing source**  [ControversyGlyph.vue](../_shared/controversy/ControversyGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

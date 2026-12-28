@@ -1,6 +1,6 @@
 # poetry-transition
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Comparing Three Designs of Macro-Glyphs for Poetry Visualization, p. 3, Fig. 2, panel c
 
-**Drawing source**  [PoetryTransitionGlyph.vue](../../glyphs/poetry-transition/PoetryTransitionGlyph.vue)
+**Drawing source**  [PoetryTransitionGlyph.vue](PoetryTransitionGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

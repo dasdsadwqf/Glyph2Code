@@ -1,10 +1,10 @@
 # biofabric-motif-graph
 
-[Design index](../../) · Catalog only · No scored task
+[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
 
 ![Component rendering](example.png)
 
-**Component**  [BioFabricMotifGlyph.vue](../../../dataset/glyphs/bio-fabric-motif/BioFabricMotifGlyph.vue)
+**Component**  [BioFabricMotifGlyph.vue](../_shared/bio-fabric-motif/BioFabricMotifGlyph.vue)
 
 **Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
@@ -57,6 +57,6 @@
 }
 ~~~
 
-**Instance**  `6c6cebf05c99-p003-f61507d3d8:1` · [Instance metadata](../../instances.json)
+**Instance**  `6c6cebf05c99-p003-f61507d3d8:1` · [Instance metadata](../../glyphs/index.json)
 
 Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation, p. 3, Fig. 4, panel a

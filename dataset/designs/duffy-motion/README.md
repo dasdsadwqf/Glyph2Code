@@ -1,6 +1,6 @@
 # duffy-motion
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Glyph-Based Video Visualization for Semen Analysis, p. 7, Fig. 5
 
-**Drawing source**  [DuffyMotionGlyph.vue](../../glyphs/duffy-motion/DuffyMotionGlyph.vue)
+**Drawing source**  [DuffyMotionGlyph.vue](DuffyMotionGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

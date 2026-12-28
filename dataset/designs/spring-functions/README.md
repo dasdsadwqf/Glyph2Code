@@ -1,6 +1,6 @@
 # spring-functions
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Spring Level Sets: A Deformable Model Representation to Provide Interoperability between Meshes and Level Sets, p. 9, Fig. 11, panel 第 1 行，第 1 列
 
-**Drawing source**  [SpringFunctionGlyph.vue](../../glyphs/spring-function/SpringFunctionGlyph.vue)
+**Drawing source**  [SpringFunctionGlyph.vue](SpringFunctionGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

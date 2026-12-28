@@ -1,6 +1,6 @@
 # paired-occurrence-ribbons
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualizing Co-occurrence of Events in Populations of Viral Genome Sequences, p. 6, Fig. 3, panel 独立说明图
 
-**Drawing source**  [PairedOccurrenceGlyph.vue](../../glyphs/paired-occurrence/PairedOccurrenceGlyph.vue)
+**Drawing source**  [PairedOccurrenceGlyph.vue](PairedOccurrenceGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

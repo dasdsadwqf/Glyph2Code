@@ -1,0 +1,90 @@
+{
+  "label": "iQUANT · 月度因子",
+  "checkedComponent": "IquantFactorsGlyph.vue",
+  "verifiedInstances": 14,
+  "semantics": {
+    "summary": "用带符号位置和带颜色的圆表示一段时间内的财务因子重要性。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个月的一列因子显示，每个圆对应一个因子。"
+    },
+    "fields": {
+      "factors[].distance": {
+        "evidence": "observed",
+        "meaning": "圆心距对应月中线的图面距离。",
+        "unit": "显示坐标"
+      },
+      "factors[].importance": {
+        "evidence": "observed",
+        "meaning": "正负由圆相对轴线的位置读取，幅值由半径折算。",
+        "unit": "相对显示量"
+      },
+      "factors[].sensitivity": {
+        "evidence": "implementation",
+        "meaning": "颜色透明度可以表达因子敏感性。冻结图面输入用不透明度 1 保留可见色。",
+        "unit": "0–1 不透明度"
+      },
+      "factors[].type": {
+        "evidence": "observed",
+        "meaning": "从因子圆颜色读取的类型槽。",
+        "unit": null
+      },
+      "factors[].x": {
+        "evidence": "observed",
+        "meaning": "圆在时间分组内的布局位置。",
+        "unit": "显示坐标"
+      },
+      "month": {
+        "evidence": "observed",
+        "meaning": "横轴可见的年月标签。",
+        "unit": "年月"
+      },
+      "radiusScale": {
+        "evidence": "implementation",
+        "meaning": "重要性代理到半径的共用重绘尺度。",
+        "unit": "显示坐标"
+      },
+      "sourceEvidence.originalFactorRuns": {
+        "evidence": "unknown",
+        "meaning": "原因子身份、股票选择、因子原值、敏感度和观测期原数据。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "圆半径和时间线两侧的位置",
+        "evidence": "paper",
+        "fields": [
+          "month",
+          "factors[].importance",
+          "radiusScale"
+        ],
+        "mapping": "半径按聚合重要性幅值变化。正贡献在中线之上，负贡献在下。"
+      },
+      {
+        "channel": "圆的颜色类别和不透明度",
+        "evidence": "paper",
+        "fields": [
+          "factors[].type",
+          "factors[].sensitivity"
+        ],
+        "mapping": "色相区分因子类型，原设计用不透明度呈现模型敏感性。两种布局示例按图面色重绘。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "偏移用于避免重叠和对齐比较。同月内距轴线的距离并未单独绑定幅值。",
+        "role": "圆心的布局偏移及连接"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "iQUANT: Interactive Quantitative Investment Using Sparse Regression Factors",
+        "page": 6,
+        "figure": 3,
+        "pdfSha256": "2745c9bdcb3ac81f3e3775217d65ba735e80d920032eb0709c74dbda0bf281e8"
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "label": "Sketching Uncertainty · 局部力场",
+  "checkedComponent": "ForceArrowGlyph.vue",
+  "verifiedInstances": 49,
+  "semantics": {
+    "summary": "用箭头展示局部力场，将采样点的力向量画在三维模拟环境中，色彩表示力的大小。",
+    "entity": {
+      "evidence": "paper",
+      "text": "图 7 的局部力场箭图中一个局部力向量采样点。论文以局部力场测试障碍物稳定性。"
+    },
+    "fields": {
+      "data.bearing": {
+        "evidence": "inferred",
+        "meaning": "箭尾指向箭尖的屏幕投影方位角，零角朝右。原三维力向量未知。",
+        "unit": "度"
+      },
+      "data.endAspect": {
+        "evidence": "inferred",
+        "meaning": "绘制椭圆端面的轴比。",
+        "unit": "比例"
+      },
+      "data.forceLevel": {
+        "evidence": "inferred",
+        "meaning": "当前色带上 0–1 的相对位置。历史实例由可见色相估计，原力值、物理单位和作者传递函数均未知。",
+        "unit": "比例"
+      },
+      "data.frame": {
+        "evidence": "implementation",
+        "meaning": "局部裁图显示框。",
+        "unit": "显示坐标单位"
+      },
+      "data.headLength": {
+        "evidence": "inferred",
+        "meaning": "箭头在投影中的长度参数。",
+        "unit": "显示坐标单位"
+      },
+      "data.headRadius": {
+        "evidence": "inferred",
+        "meaning": "生成绘制用的箭头底部横向半径。",
+        "unit": "显示坐标单位"
+      },
+      "data.light": {
+        "evidence": "inferred",
+        "meaning": "渐变中暗部、中间与亮部的亮度设定。",
+        "unit": "比例"
+      },
+      "data.saturation": {
+        "evidence": "inferred",
+        "meaning": "渐变颜色的饱和度。",
+        "unit": "比例"
+      },
+      "data.shaftLength": {
+        "evidence": "inferred",
+        "meaning": "圆柱箭身在投影中的长度参数。",
+        "unit": "显示坐标单位"
+      },
+      "data.shaftRadius": {
+        "evidence": "inferred",
+        "meaning": "生成绘制用的箭身横向半径。",
+        "unit": "显示坐标单位"
+      },
+      "data.tail": {
+        "evidence": "observed",
+        "meaning": "箭尾在当前裁图坐标中的投影位置。论文场景中的原点坐标未知。",
+        "unit": "显示坐标单位"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "箭尾位置与箭头方位",
+        "evidence": "paper",
+        "fields": [
+          "data.tail",
+          "data.bearing"
+        ],
+        "mapping": "力场中一个点的力向量以箭头显示，箭尾标记采样投影位置，箭尖指示投影方向。"
+      },
+      {
+        "channel": "颜色",
+        "evidence": "paper",
+        "fields": [
+          "data.forceLevel"
+        ],
+        "mapping": "论文用传递函数将力的大小映射到颜色。复现由显示相对值设定色相，色相从 126° 减少 130° 并跨越色环零点。"
+      },
+      {
+        "channel": "三维箭头外形的屏幕投影",
+        "evidence": "inferred",
+        "fields": [
+          "data.shaftLength",
+          "data.headLength",
+          "data.shaftRadius",
+          "data.headRadius",
+          "data.endAspect"
+        ],
+        "mapping": "以圆柱身与圆锥头的屏幕近似生成可见轮廓。原文明确通过颜色表示力的大小，未公开投影长度与力值的标定。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "黑色箭头调节力场整体强度，粉色柄调节作用半径。它们属于交互控件。",
+        "role": "黑色箭头与粉色柄"
+      },
+      {
+        "evidence": "paper",
+        "meaning": "论文明确此标签表示整体作用半径。",
+        "role": "Radius 38.2 m 标签"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "提供位置、投影与遮挡语境。",
+        "role": "障碍物、地形及环境"
+      },
+      {
+        "evidence": "implementation",
+        "meaning": "用于近似投影箭头的高光、阴影和构图。",
+        "role": "亮暗、饱和度与画框"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Sketching Uncertainty into Simulations",
+        "page": 5,
+        "figure": 7
+      }
+    ]
+  }
+}

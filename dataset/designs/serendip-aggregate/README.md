@@ -1,6 +1,6 @@
 # serendip-aggregate
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Serendip: Topic Model-Driven Visual Exploration of Text Corpora, p. 5, Fig. 3
 
-**Drawing source**  [visible-radius-reference.js](../../glyphs/serendip-aggregate/visible-radius-reference.js) · [SerendipGlyph.vue](../../glyphs/serendip-aggregate/SerendipGlyph.vue)
+**Drawing source**  [visible-radius-reference.js](visible-radius-reference.js) · [SerendipGlyph.vue](SerendipGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

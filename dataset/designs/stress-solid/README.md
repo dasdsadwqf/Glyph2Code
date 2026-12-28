@@ -1,6 +1,6 @@
 # stress-solid
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Glyph-Based Comparative Stress Tensor Visualization in Cerebral Aneurysms, p. 2, Fig. 1
 
-**Drawing source**  [StressSolidGlyph.vue](../../glyphs/stress-solid/StressSolidGlyph.vue)
+**Drawing source**  [StressSolidGlyph.vue](StressSolidGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

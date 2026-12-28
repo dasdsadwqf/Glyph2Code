@@ -1,6 +1,6 @@
 # copycat-call
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualization for Diagnostic Review of Copy Number Variants in Complex DNA Sequencing Data, p. 5, Fig. 3
 
-**Drawing source**  [CopycatGlyph.vue](../../glyphs/copycat/CopycatGlyph.vue)
+**Drawing source**  [CopycatGlyph.vue](CopycatGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

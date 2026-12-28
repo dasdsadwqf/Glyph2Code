@@ -1,6 +1,6 @@
 # iris-scatter
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Interactive visual analysis and exploration of injection systems simulations, p. 3, Fig. 5
 
-**Drawing source**  [IrisScatterGlyph.vue](../../glyphs/iris-scatter/IrisScatterGlyph.vue)
+**Drawing source**  [IrisScatterGlyph.vue](IrisScatterGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -14,13 +14,13 @@
   <a href="dataset/designs/maico-flower/"><img src="dataset/designs/maico-flower/example.png" width="113" alt="maico-flower"></a>
 </p>
 
-点击图形即可查看公开输入、对应源码、论文页图定位和运行命令。以 SmartAdP 为例，[C](dataset/designs/C/)、[D](dataset/designs/D/) 和 [E](dataset/designs/E/) 共用[绘图组件](dataset/glyphs/smartadp/SmartAdpGlyph.vue)。布局由配置选择，[几何函数](dataset/glyphs/_shared/smartadp.ts)负责将输入转成视觉标记。
+点击图形即可查看公开输入、对应源码、论文页图定位和运行命令。以 SmartAdP 为例，[C](dataset/designs/C/)、[D](dataset/designs/D/) 和 [E](dataset/designs/E/) 共用[绘图组件](dataset/designs/_shared/smartadp/SmartAdpGlyph.vue)。布局由配置选择，[几何函数](dataset/designs/_shared/smartadp.ts)负责将输入转成视觉标记。
 
 ## 从实例找到代码
 
-1. 在 [instances.json](dataset/instances.json) 找到标注实例，读取 `designId`。14,826 个实例对应 612 个设计。
-2. 在 [设计索引](dataset/) 或 [index.json](dataset/index.json) 里定位该设计。569 个设计进入正式评测，Ovis 和 LBSN 各拆成两项，共 571 项任务。另有 43 个设计只有案例记录，没有正式得分。
-3. 打开任务页，`contract.json` 包含公开输入、接口和绘制规范。`source` 指向可阅读的绘制入口，`related` 列出相关实现。需要精确复现时，评测程序按 [任务清单](benchmark/tasks.json) 加载冻结程序和对应设置。一个组件可服务多个任务。
+1. 在 [glyphs/index.json](dataset/glyphs/index.json) 找到标注实例，读取 `designId`。14,826 个实例对应 612 个设计。`localImage` 指向本地审阅裁图，公开仓库只含标注和可分发的组件渲染示例。
+2. 在 [设计索引](dataset/designs/) 或 [index.json](dataset/designs/index.json) 里定位该设计。569 个设计进入正式评测，Ovis 和 LBSN 各拆成两项，共 571 项任务。另有 43 个设计只有案例记录，没有正式得分。
+3. 每个设计目录的 `description.json` 说明字段与视觉编码。`source` 指向本设计的绘图代码或 [共用组件](dataset/designs/_shared/)，`related` 列出相关实现。任务的 `contract.json` 包含公开输入、接口和绘制规范。精确复现时，评测程序按 [任务清单](benchmark/tasks.json) 加载冻结程序和对应设置。
 4. 生成时仅使用当项题面、示例图和方法指令。参考代码、留出输入与得分只供评测。公开后的历史留出输入已无法作为保密测试集。
 
 运行 `python evaluation/protocol.py C output/C` 可单独导出题面和示例图。Benchmark 指定[生成要求](benchmark/generation.json)、[采样策略](benchmark/sampling.json)与[评分参数](benchmark/scoring.json)，执行程序放在 [evaluation](evaluation/)。

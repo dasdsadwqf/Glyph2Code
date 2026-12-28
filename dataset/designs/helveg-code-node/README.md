@@ -1,6 +1,6 @@
 # helveg-code-node
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Helveg: Diagrams for Software Documentation, p. 6, Fig. 3, panel B
 
-**Drawing source**  [HelvegCodeNodeGlyph.vue](../../glyphs/helveg-code-node/HelvegCodeNodeGlyph.vue)
+**Drawing source**  [HelvegCodeNodeGlyph.vue](HelvegCodeNodeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

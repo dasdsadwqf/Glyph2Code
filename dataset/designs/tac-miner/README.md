@@ -1,6 +1,6 @@
 # tac-miner
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Tac-Miner: Visual Tactic Mining for Multiple Table Tennis Matches, p. 7, Fig. 5
 
-**Drawing source**  [TacMinerGlyph.vue](../../glyphs/tac-miner/TacMinerGlyph.vue)
+**Drawing source**  [TacMinerGlyph.vue](TacMinerGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

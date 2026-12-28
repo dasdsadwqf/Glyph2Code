@@ -1,0 +1,93 @@
+{
+  "label": "工业接触 · 方向过滤",
+  "checkedComponent": "ContactCueGlyph.vue",
+  "verifiedInstances": 8,
+  "semantics": {
+    "summary": "根据接触法线和对象运动方向调整方向箭头的可见度。",
+    "entity": {
+      "evidence": "paper",
+      "text": "虚拟装配对象上一个接触方向提示，随运动过滤而隐藏或显示。"
+    },
+    "fields": {
+      "angle": {
+        "evidence": "observed",
+        "meaning": "箭头投影朝向，固定窗对应可见接触方向。",
+        "unit": "度"
+      },
+      "filter": {
+        "evidence": "implementation",
+        "meaning": "应用方向过滤或全部显示。",
+        "unit": null
+      },
+      "idleSeconds": {
+        "evidence": "paper",
+        "meaning": "调用者提供的未移动时长。论文超过五秒后恢复全部。",
+        "unit": "s"
+      },
+      "normal": {
+        "evidence": "observed",
+        "meaning": "固定窗从方向示意读取的接触法线向量。",
+        "unit": "归一化二维方向"
+      },
+      "previousOpacity": {
+        "evidence": "implementation",
+        "meaning": "零运动且未超过五秒时，复用调用者提供的不透明度。",
+        "unit": "0–1 不透明度"
+      },
+      "showHidden": {
+        "evidence": "implementation",
+        "meaning": "是否用淡色保留应该隐藏的箭头，以展示论文示意中的隐藏态。",
+        "unit": null
+      },
+      "sourceEvidence.originalMotionRecord": {
+        "evidence": "unknown",
+        "meaning": "原模拟位置、时间序列、速度幅值、接触力和法线三维值。",
+        "unit": null
+      },
+      "velocity": {
+        "evidence": "observed",
+        "meaning": "固定窗从黑色动作箭头读取的运动方向。未保留速度幅值。",
+        "unit": "归一化二维方向"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "箭头的朝向",
+        "evidence": "paper",
+        "fields": [
+          "angle",
+          "normal"
+        ],
+        "mapping": "箭头显示接触方向，重绘用独立显示角度插入源图局部坐标。"
+      },
+      {
+        "channel": "透明度和隐藏／重新显示",
+        "evidence": "paper",
+        "fields": [
+          "normal",
+          "velocity",
+          "filter",
+          "idleSeconds",
+          "previousOpacity",
+          "showHidden"
+        ],
+        "mapping": "运动时按式 4 的 max(0, −cos) 计算不透明度。静止超过五秒恢复轮廓，示意可用淡箭头表示隐藏。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "用于解释方向和作用对象，组件只重绘这一枚接触提示。",
+        "role": "黑色运动箭头和装配物体轮廓"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Using Visual Cues of Contact to Improve Interactive Manipulation of Virtual Objects in Industrial Assembly/Maintenance Simulations",
+        "page": 5,
+        "figure": 7,
+        "pdfSha256": "67e8352988e2378b5116e69a7e44471505f350dd0b497053c876a5d5b47606ee"
+      }
+    ]
+  }
+}

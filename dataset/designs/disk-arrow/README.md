@@ -1,6 +1,6 @@
 # disk-arrow
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Perception-Aware Uncertainty Glyphs in the 3D Vector Fields, p. 2, Fig. 1
 
-**Drawing source**  [DiskArrowGlyph.vue](../../glyphs/disk-arrow/DiskArrowGlyph.vue)
+**Drawing source**  [DiskArrowGlyph.vue](DiskArrowGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

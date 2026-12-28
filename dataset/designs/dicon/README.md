@@ -1,6 +1,6 @@
 # dicon
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 DICON: Interactive Visual Analysis of Multidimensional Clusters, p. 3, Fig. 2
 
-**Drawing source**  [DiconFig2PrintPlate.vue](../../glyphs/dicon-fig2-print-plate/DiconFig2PrintPlate.vue)
+**Drawing source**  [DiconFig2PrintPlate.vue](DiconFig2PrintPlate.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

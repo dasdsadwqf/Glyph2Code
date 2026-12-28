@@ -1,6 +1,6 @@
 # tripadvisor-sight
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 TripAdvisor^{N-D}: A Tourism-Inspired High-Dimensional Space Exploration Framework with Overview and Detail, p. 5, Fig. 3
 
-**Drawing source**  [TripAdvisorGlyph.vue](../../glyphs/trip-advisor/TripAdvisorGlyph.vue)
+**Drawing source**  [TripAdvisorGlyph.vue](TripAdvisorGlyph.vue)
 
 **Public record**  Open the full example field in [contract.json](contract.json). The record is too long to display here.
 

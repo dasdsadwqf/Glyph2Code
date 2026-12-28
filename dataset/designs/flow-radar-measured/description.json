@@ -1,0 +1,103 @@
+{
+  "label": "Flow Radar 测量流向",
+  "checkedComponent": "FlowRadarGlyph.vue",
+  "verifiedInstances": 12,
+  "semantics": {
+    "summary": "在固定空间位置把流向时序画成按时间上色的极坐标曲线。",
+    "entity": {
+      "evidence": "paper",
+      "text": "同一空间位置在一段时间内的方向序列。"
+    },
+    "fields": {
+      "values.dark": {
+        "evidence": "observed",
+        "meaning": "选择图 1 的深色底或其他图的白底。",
+        "unit": null
+      },
+      "values.gain": {
+        "evidence": "implementation",
+        "meaning": "统一放缩重建半径的显示倍率。",
+        "unit": "无量纲倍率"
+      },
+      "values.paletteRange": {
+        "evidence": "observed",
+        "meaning": "复现选中时间窗沿用全时间色标时占据的颜色区段。图 5(b) 有按图估计的区段。",
+        "unit": "0–1 色标坐标"
+      },
+      "values.rotation": {
+        "evidence": "implementation",
+        "meaning": "重建绘制的全局旋转偏置。",
+        "unit": "度"
+      },
+      "values.samples[][0]": {
+        "evidence": "observed",
+        "meaning": "按出版图颜色及路径顺序登记的相对时间。",
+        "unit": "0–1 相对时间"
+      },
+      "values.samples[][1]": {
+        "evidence": "observed",
+        "meaning": "同一相对时点的标定半径。论文有等时半径和依速度累计距离两种方案。",
+        "unit": "归一化显示半径"
+      },
+      "values.samples[][2]": {
+        "evidence": "observed",
+        "meaning": "针对固定窗中心估读的流向。组件用向右为 0°、逆时针为正的角度。",
+        "unit": "度"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "半径与极角",
+        "evidence": "paper",
+        "fields": [
+          "values.samples[][1]",
+          "values.samples[][2]"
+        ],
+        "mapping": "以种子点为极坐标原点。角度编码瞬时方向。归一型半径表示相对时间，幅值型半径按速度累计。"
+      },
+      {
+        "channel": "时间颜色",
+        "evidence": "paper",
+        "fields": [
+          "values.samples[][0]",
+          "values.paletteRange"
+        ],
+        "mapping": "论文使用从较早的红色到较晚的蓝色的连续色标。局部时间窗可沿用全程部分色域或重新着色。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "中心、背景与图例辅助阅读时间及方向。相邻位置及箭头序列在栅格中都是独立图项。",
+        "role": "图面参照"
+      },
+      {
+        "evidence": "unknown",
+        "meaning": "原时钟、速度矢量、采样网格和单位未随出版窗提供。",
+        "role": "原始流场"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+        "page": 1,
+        "figure": 1
+      },
+      {
+        "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+        "page": 2,
+        "figure": 2
+      },
+      {
+        "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+        "page": 3,
+        "figure": 4
+      },
+      {
+        "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+        "page": 3,
+        "figure": 5
+      }
+    ]
+  }
+}

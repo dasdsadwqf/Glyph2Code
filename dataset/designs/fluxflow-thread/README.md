@@ -1,6 +1,6 @@
 # fluxflow-thread
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 #FluxFlow: Visual Analysis of Anomalous Information Spreading on Social Media, p. 7, Fig. 6, panel a
 
-**Drawing source**  [FluxFlowThreadGlyph.vue](../../glyphs/flux-flow-thread/FluxFlowThreadGlyph.vue)
+**Drawing source**  [FluxFlowThreadGlyph.vue](FluxFlowThreadGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

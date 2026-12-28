@@ -1,6 +1,6 @@
 # maico-pitch-strip
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 MAICO: A Visualization Design Study on AI-Assisted Music Composition, p. 5, Fig. 3, panel 流程示例中的时序色带
 
-**Drawing source**  [MaicoMusicGlyph.vue](../../glyphs/maico-music/MaicoMusicGlyph.vue)
+**Drawing source**  [MaicoMusicGlyph.vue](MaicoMusicGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

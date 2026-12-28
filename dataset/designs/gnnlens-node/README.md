@@ -1,6 +1,6 @@
 # gnnlens-node
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 <i>GNNLens</i>                     : A Visual Analytics Approach for Prediction Error Diagnosis of Graph Neural Networks, p. 17, Fig. 11
 
-**Drawing source**  [GnnLensGlyph.vue](../../glyphs/gnn-lens/GnnLensGlyph.vue)
+**Drawing source**  [GnnLensGlyph.vue](GnnLensGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

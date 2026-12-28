@@ -1,0 +1,187 @@
+{
+  "label": "LifeLines 日期事件",
+  "checkedComponent": "LifeLinesGlyph.vue",
+  "verifiedInstances": 5,
+  "semantics": {
+    "summary": "在横向日期轴上显示一个事件或共享一行的事件组。起止日期决定区间位置和宽度，显示颜色与线宽来自事件属性。",
+    "entity": {
+      "evidence": "observed",
+      "text": "LifeLines 演示病历中的一个事件或一组关联事件，位于 Notes、Hosps.、Tests 或 Meds. 分面。"
+    },
+    "fields": {
+      "data.display.rectangles": {
+        "evidence": "observed",
+        "meaning": "仅显示代理入口的原窗矩形观测。Tobacco 的源日期另有作者记录，其原显示位置由原图保留。",
+        "unit": null
+      },
+      "data.options.colors": {
+        "evidence": "observed",
+        "meaning": "显示颜色词到颜色值的映射。源截图中红色词 red 与 severe 可显示为同一红色。",
+        "unit": null
+      },
+      "data.options.minWidth": {
+        "evidence": "implementation",
+        "meaning": "区间或单日事件的最小可见宽度。",
+        "unit": "布局单位"
+      },
+      "data.options.pixelSnap": {
+        "evidence": "implementation",
+        "meaning": "调用者选择的坐标取整方式。历史 Java 取整方式未知。",
+        "unit": null
+      },
+      "data.options.pixelsPerDay": {
+        "evidence": "inferred",
+        "meaning": "相邻日历日之间的显示间距。后期源图使用作者日期和可见位置估计该量。",
+        "unit": "布局单位/日"
+      },
+      "data.options.referenceDate": {
+        "evidence": "implementation",
+        "meaning": "把日历日期换算成水平位置时使用的参考日期。源例中选取的参考日期是显示模型的锚点。",
+        "unit": null
+      },
+      "data.options.referenceX": {
+        "evidence": "implementation",
+        "meaning": "参考日期对应的横向布局位置。",
+        "unit": "布局单位"
+      },
+      "data.presentation.background": {
+        "evidence": "observed",
+        "meaning": "该原窗的分面背景色。",
+        "unit": null
+      },
+      "data.presentation.top": {
+        "evidence": "implementation",
+        "meaning": "当前分面行在画布上的显示顶边。",
+        "unit": "布局单位"
+      },
+      "data.record.events": {
+        "evidence": "paper",
+        "meaning": "可在同一行显示的有序事件列表，可包含单日事件和区间。",
+        "unit": null
+      },
+      "data.record.events[].colorToken": {
+        "evidence": "observed",
+        "meaning": "LLD 事件的显示颜色词，例如 black、blue、red、severe。",
+        "unit": null
+      },
+      "data.record.events[].end": {
+        "evidence": "paper",
+        "meaning": "事件结束的日历日期。与开始日相同时表示单日事件。",
+        "unit": null
+      },
+      "data.record.events[].id": {
+        "evidence": "implementation",
+        "meaning": "事件在输入中的唯一标识。论文配套的 c7.lld 没有独立事件 ID，此处使用源文件行号定位。",
+        "unit": null
+      },
+      "data.record.events[].label": {
+        "evidence": "paper",
+        "meaning": "事件名称，源图中的普通黑色文字来自 LifeLines 事件标签。",
+        "unit": null
+      },
+      "data.record.events[].start": {
+        "evidence": "paper",
+        "meaning": "事件开始的日历日期。",
+        "unit": null
+      },
+      "data.record.events[].thickness": {
+        "evidence": "paper",
+        "meaning": "事件线的显示厚度。作者 LLD 格式以像素指定线宽。",
+        "unit": "显示像素（作者 LLD）"
+      },
+      "data.record.id": {
+        "evidence": "implementation",
+        "meaning": "这一组事件记录的应用标识。",
+        "unit": null
+      },
+      "data.record.label": {
+        "evidence": "implementation",
+        "meaning": "整组记录的标题或可读描述。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "横向起止位置与区间宽度",
+        "evidence": "paper",
+        "fields": [
+          "data.record.events[].start",
+          "data.record.events[].end"
+        ],
+        "mapping": "起止日期决定事件在时间轴上的位置和跨度。同日事件显示为窄标记。"
+      },
+      {
+        "channel": "事件填色",
+        "evidence": "observed",
+        "fields": [
+          "data.record.events[].colorToken",
+          "data.options.colors"
+        ],
+        "mapping": "每个事件按颜色词着色。作者样本的颜色词没有给出可读的临床严重程度或剂量标尺。"
+      },
+      {
+        "channel": "纵向厚度",
+        "evidence": "paper",
+        "fields": [
+          "data.record.events[].thickness"
+        ],
+        "mapping": "LLD 线宽指定事件的纵向显示厚度。"
+      },
+      {
+        "channel": "事件名称",
+        "evidence": "observed",
+        "fields": [
+          "data.record.events[].label"
+        ],
+        "mapping": "源图的普通文字标注事件名称，组件可将事件名作为 SVG 标题。"
+      },
+      {
+        "channel": "共享一行与叠放",
+        "evidence": "implementation",
+        "fields": [
+          "data.record.events",
+          "data.presentation.top"
+        ],
+        "mapping": "在同一顶边按给定顺序绘制事件。相接日期使图形相邻，覆盖日期可使图形重叠。"
+      },
+      {
+        "channel": "新记录的日期换算",
+        "evidence": "implementation",
+        "fields": [
+          "data.record.events[].start",
+          "data.record.events[].end",
+          "data.options.referenceDate",
+          "data.options.referenceX",
+          "data.options.pixelsPerDay",
+          "data.options.minWidth",
+          "data.options.pixelSnap"
+        ],
+        "mapping": "按起止日距离参考日的日数换算水平位置，应用显式取整和最小宽度。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "Tests 面板的红框和黄色标签属于 Excentric Labeling 焦点交互。",
+        "role": "焦点矩形与黄色标注"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "面板底色、三角控件与右侧竖线属于 LifeLines 的时间线布局。",
+        "role": "分面背景和界面框线"
+      },
+      {
+        "evidence": "inferred",
+        "meaning": "后期日期的像素映射是拟合所得。原 Java 绘制取整和全图域仍未知，固定 PDF 采样只用于复现原始显示。",
+        "role": "定标与出版采样"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Excentric Labeling: Dynamic Neighborhood Labeling for Data Visualization",
+        "page": 5,
+        "figure": 8
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # riseer-importance
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 RISeer: Inspecting the Status and Dynamics of Regional Industrial Structure via Visual Analytics, p. 5, Fig. 2
 
-**Drawing source**  [RiSeerImportanceGlyph.vue](../../glyphs/ri-seer-importance/RiSeerImportanceGlyph.vue)
+**Drawing source**  [RiSeerImportanceGlyph.vue](RiSeerImportanceGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

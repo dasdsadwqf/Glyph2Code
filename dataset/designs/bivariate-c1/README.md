@@ -1,6 +1,6 @@
 # bivariate-c1
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Multi-Criteria Decision Analysis for Aiding Glyph Design, p. 6, Fig. 4, panel c1，第 1 行第 1 列
 
-**Drawing source**  [BivariateGlyph.vue](../../glyphs/bivariate/BivariateGlyph.vue)
+**Drawing source**  [BivariateGlyph.vue](../_shared/bivariate/BivariateGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

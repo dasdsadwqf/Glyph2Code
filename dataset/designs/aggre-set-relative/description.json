@@ -1,0 +1,124 @@
+{
+  "label": "AggreSet 相对交集圆",
+  "checkedComponent": "AggreSetGlyph.vue",
+  "verifiedInstances": 79,
+  "semantics": {
+    "summary": "相对模式用等大圆展示两集合的交集，紫色表示关系强度，橙色扇区显示当前选中比例，蓝边提示包含关系。",
+    "entity": {
+      "evidence": "paper",
+      "text": "集合矩阵中两个集合的一个非空交集。"
+    },
+    "fields": {
+      "aggreSet.sourceEvidence.center": {
+        "evidence": "observed",
+        "meaning": "来源图内相交圆的中心，用于和原窗口对应。",
+        "unit": "嵌入图像素"
+      },
+      "aggreSet.sourceEvidence.radius": {
+        "evidence": "observed",
+        "meaning": "从可见填充区域反算出的显示半径。",
+        "unit": "嵌入图像素"
+      },
+      "aggreSet.sourceEvidence.subsetBorderCoverage": {
+        "evidence": "observed",
+        "meaning": "采样得到的可辨蓝边所占圆周份额，用于确认边线类型。",
+        "unit": "0–1 比例"
+      },
+      "values.areaRatio": {
+        "evidence": "implementation",
+        "meaning": "相对模式将圆面积尺度固定，历史值为 1。复用组件只在 absolute 模式使用这一字段改变面积。",
+        "unit": "无量纲比例"
+      },
+      "values.figure": {
+        "evidence": "observed",
+        "meaning": "评审所引用的论文图号。",
+        "unit": null
+      },
+      "values.mode": {
+        "evidence": "observed",
+        "meaning": "历史 79 窗均用 relative 相对模式。",
+        "unit": null
+      },
+      "values.relation": {
+        "evidence": "observed",
+        "meaning": "历史来源上可辨的蓝描边类型，无边、上半边、右半边或整圈。",
+        "unit": null
+      },
+      "values.selectedRatio": {
+        "evidence": "observed",
+        "meaning": "当前选中对象在该交集中的份额，历史输入用橙色扇区的开角估计。",
+        "unit": "0–1 比例"
+      },
+      "values.strength": {
+        "evidence": "observed",
+        "meaning": "两集合的关系强度。历史值由可见紫色估计，圆全橙时底色不可辨，保留 null。",
+        "unit": "0–1 比例"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "固定圆面积",
+        "evidence": "paper",
+        "fields": [
+          "values.mode",
+          "values.areaRatio"
+        ],
+        "mapping": "相对模式将各非空交集扩为共同圆尺寸，不再用圆面积比较元素数量。"
+      },
+      {
+        "channel": "紫色明度",
+        "evidence": "paper",
+        "fields": [
+          "values.strength"
+        ],
+        "mapping": "作者定义强度为 |A∩B| 除以 min(|A|,|B|)，紫色越深关系越强。历史圆以观察到的色阶近似，当前组件按显式数值产生紫色渐变，不从截图重建集合或计数。"
+      },
+      {
+        "channel": "橙色扇区角度",
+        "evidence": "paper",
+        "fields": [
+          "values.selectedRatio"
+        ],
+        "mapping": "橙色占角表示交集内选中元素所占比例，从正上方顺时针展开。整橙圆对应整个交集被选中。"
+      },
+      {
+        "channel": "蓝色半边或整圈",
+        "evidence": "paper",
+        "fields": [
+          "values.relation"
+        ],
+        "mapping": "蓝半边表示真子集，上边或右边指向较大的集合。整圈表示两个集合相同。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "原交集圆的位置和周边集合名属于集合矩阵语境。当前 79 个裁窗没有可靠的逐圆集合身份。",
+        "role": "矩阵行列与文字"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "裁窗测量仅支持复现的图面几何和来源定位。数据集成员、交集计数和原作者确切色阶常量保持未知。",
+        "role": "历史半径与边线测量"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "AggreSet: Rich and Scalable Set Exploration using Visualizations of Element Aggregations",
+        "page": 2,
+        "figure": null
+      },
+      {
+        "paper": "AggreSet: Rich and Scalable Set Exploration using Visualizations of Element Aggregations",
+        "page": 4,
+        "figure": 5
+      },
+      {
+        "paper": "AggreSet: Rich and Scalable Set Exploration using Visualizations of Element Aggregations",
+        "page": 5,
+        "figure": 6,
+        "panel": "右侧"
+      }
+    ]
+  }
+}

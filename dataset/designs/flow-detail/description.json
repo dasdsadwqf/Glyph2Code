@@ -1,0 +1,252 @@
+{
+  "label": "Flow Radar · 完整时序与区间",
+  "checkedComponent": "FlowDetailGlyph.vue",
+  "verifiedInstances": 3,
+  "semantics": {
+    "summary": "生成极坐标时序、方向区间、平均方向和速度累计半径上下界。",
+    "entity": {
+      "evidence": "paper",
+      "text": "单个固定种子位置的速度序列或同地同刻多成员的方向区间。"
+    },
+    "fields": {
+      "data.adaptColors": {
+        "evidence": "paper",
+        "meaning": "将选中时段重新映射到整条颜色梯度。",
+        "unit": null
+      },
+      "data.boundsColor": {
+        "evidence": "observed",
+        "meaning": "幅值边界绘制颜色。图 9 用灰线。",
+        "unit": null
+      },
+      "data.center": {
+        "evidence": "observed",
+        "meaning": "标定的窗口原点。",
+        "unit": "显示像素"
+      },
+      "data.fill": {
+        "evidence": "paper",
+        "meaning": "是否以填色表达方向区间。",
+        "unit": null
+      },
+      "data.frame": {
+        "evidence": "observed",
+        "meaning": "固定窗视图尺寸。",
+        "unit": "显示像素"
+      },
+      "data.inputKind": {
+        "evidence": "implementation",
+        "meaning": "选择出版图估读轨迹或输入真实二维速度记录。",
+        "unit": null
+      },
+      "data.meanColor": {
+        "evidence": "observed",
+        "meaning": "平均线使用固定颜色或时间颜色。图 9 用白线。",
+        "unit": null
+      },
+      "data.outline": {
+        "evidence": "paper",
+        "meaning": "是否绘制区间外轮廓。",
+        "unit": null
+      },
+      "data.palette": {
+        "evidence": "implementation",
+        "meaning": "编排相对时点使用的颜色节点。",
+        "unit": "sRGB 和相对时间位置"
+      },
+      "data.radialReference": {
+        "evidence": "implementation",
+        "meaning": "反向绘制和时窗重标定使用的外半径。",
+        "unit": "相对半径"
+      },
+      "data.records[].time": {
+        "evidence": "implementation",
+        "meaning": "原始输入的各时点。历史出版窗保留原序列未知。",
+        "unit": "与调用方的时间域一致"
+      },
+      "data.records[].vectors": {
+        "evidence": "implementation",
+        "meaning": "该时点的同口径速度向量组。缺失以 null 表达，零向量是已知零速度。",
+        "unit": "调用方速度单位"
+      },
+      "data.rescaleWindow": {
+        "evidence": "implementation",
+        "meaning": "对选择时间段重新计算半径显示范围。",
+        "unit": null
+      },
+      "data.reverse": {
+        "evidence": "paper",
+        "meaning": "在共同参考半径内让时间向外或向内变化。",
+        "unit": null
+      },
+      "data.samples[].lower": {
+        "evidence": "observed",
+        "meaning": "角区间的起始角。",
+        "unit": "度"
+      },
+      "data.samples[].mean": {
+        "evidence": "observed",
+        "meaning": "平均方向或单曲线的显示角度。",
+        "unit": "度"
+      },
+      "data.samples[].r": {
+        "evidence": "observed",
+        "meaning": "图面中心曲线或角度区间使用的半径估计。",
+        "unit": "相对半径"
+      },
+      "data.samples[].rMax": {
+        "evidence": "observed",
+        "meaning": "最大速度累计半径的显示值。缺少可信的出版轮廓时为 null。",
+        "unit": "相对半径"
+      },
+      "data.samples[].rMin": {
+        "evidence": "observed",
+        "meaning": "最小速度累计半径的显示值。缺少可信的出版轮廓时为 null。",
+        "unit": "相对半径"
+      },
+      "data.samples[].span": {
+        "evidence": "observed",
+        "meaning": "最短覆盖区间或图面估读的角度跨度。",
+        "unit": "度"
+      },
+      "data.samples[].t": {
+        "evidence": "observed",
+        "meaning": "从图面重建的归一化时点。",
+        "unit": "0–1 相对时间"
+      },
+      "data.scale": {
+        "evidence": "observed",
+        "meaning": "将归一化半径映射到窗口的显示尺度。",
+        "unit": "显示像素／相对半径"
+      },
+      "data.showBounds": {
+        "evidence": "paper",
+        "meaning": "是否展示速度累计半径边界。",
+        "unit": null
+      },
+      "data.showMean": {
+        "evidence": "paper",
+        "meaning": "是否展示平均方向或单轨迹曲线。",
+        "unit": null
+      },
+      "data.velocityOptions.radiusMode": {
+        "evidence": "paper",
+        "meaning": "选择时间半径或依速度累计半径。",
+        "unit": null
+      },
+      "data.velocityOptions.speedReference": {
+        "evidence": "implementation",
+        "meaning": "真实数据累计半径的共同速度参照。",
+        "unit": "与输入速度一致"
+      },
+      "data.velocityOptions.timeDomain": {
+        "evidence": "implementation",
+        "meaning": "真实数据使用的共同起讫时间。",
+        "unit": "调用方时间单位"
+      },
+      "data.window": {
+        "evidence": "implementation",
+        "meaning": "当前显示的相对时段。",
+        "unit": "0–1 相对时间"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "时间半径与颜色",
+        "evidence": "paper",
+        "fields": [
+          "data.samples[].t",
+          "data.samples[].r",
+          "data.window",
+          "data.rescaleWindow",
+          "data.reverse",
+          "data.radialReference",
+          "data.adaptColors",
+          "data.palette"
+        ],
+        "mapping": "时间由半径和时间色标联合表达。论文分别显示全时段、选中时窗、重配色及反向半径。"
+      },
+      {
+        "channel": "速度积分和方向统计",
+        "evidence": "implementation",
+        "fields": [
+          "data.records[].time",
+          "data.records[].vectors",
+          "data.velocityOptions.timeDomain",
+          "data.velocityOptions.speedReference",
+          "data.velocityOptions.radiusMode"
+        ],
+        "mapping": "真实数据模式以平均向量求方向，并对速度积分得到可选半径。非零向量方向的最小覆盖弧给出角区间。"
+      },
+      {
+        "channel": "角区间边缘与平均线",
+        "evidence": "paper",
+        "fields": [
+          "data.samples[].lower",
+          "data.samples[].span",
+          "data.samples[].mean",
+          "data.fill",
+          "data.outline",
+          "data.showMean",
+          "data.meanColor"
+        ],
+        "mapping": "两个端角界定范围，可绘填色区。平均方向以中心线表达，图 9 中使用白线。"
+      },
+      {
+        "channel": "灰色幅值界线",
+        "evidence": "paper",
+        "fields": [
+          "data.samples[].rMin",
+          "data.samples[].rMax",
+          "data.showBounds",
+          "data.boundsColor"
+        ],
+        "mapping": "速度上下限分别累计成半径，灰线显示两条包络。原窗未恢复的边界保留未知。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "implementation",
+        "meaning": "问号、零向量圆标、颜色底和原点是界面状态与呈现。即使图面缺失，也保留未知成员与零向量的区别。",
+        "role": "状态符号及显示设置"
+      },
+      {
+        "evidence": "unknown",
+        "meaning": "原时点、速度记录和实验单位未恢复。现有记录为 PDF 方向及区间代理。",
+        "role": "出版窗的原始速度"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+        "page": 1,
+        "figure": 1
+      },
+      {
+        "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+        "page": 2,
+        "figure": 2
+      },
+      {
+        "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+        "page": 3,
+        "figure": 4
+      },
+      {
+        "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+        "page": 3,
+        "figure": 5
+      },
+      {
+        "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+        "page": 2,
+        "figure": 3
+      },
+      {
+        "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+        "page": 4,
+        "figure": 9
+      }
+    ]
+  }
+}

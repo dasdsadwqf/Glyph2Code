@@ -1,0 +1,163 @@
+{
+  "label": "AVP 主动脉涡流图",
+  "checkedComponent": "AorticVortexGlyph.vue",
+  "verifiedInstances": 5,
+  "semantics": {
+    "summary": "以极坐标展开一个心动周期中沿主动脉中心线的涡流强度。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一条主动脉的周期性涡流场，经中心线和周期相位汇总。"
+    },
+    "fields": {
+      "display.arclengthFractions": {
+        "evidence": "implementation",
+        "meaning": "从冻结图半径按既有坐标约定设置的采样节点。",
+        "unit": "相对弧长"
+      },
+      "display.cycleTurns": {
+        "evidence": "observed",
+        "meaning": "从冻结图导线间距重建的周期节点。",
+        "unit": "相对周期"
+      },
+      "display.normalizedVortexStrength": {
+        "evidence": "implementation",
+        "meaning": "冻结窗按原可见色相估算的标量场，遮挡点以相邻值估计。",
+        "unit": "无单位显示量"
+      },
+      "record.alpha": {
+        "evidence": "implementation",
+        "meaning": "新输入所用的负 λ₂ 阈值。达到阈值的负值在高端钳位。",
+        "unit": null
+      },
+      "record.arclengthFractions": {
+        "evidence": "implementation",
+        "meaning": "已经归一的中心线弧长分数。",
+        "unit": "0–1"
+      },
+      "record.arclengths": {
+        "evidence": "implementation",
+        "meaning": "从中心线起点量取的弧长位置。",
+        "unit": null
+      },
+      "record.cycleTurns": {
+        "evidence": "implementation",
+        "meaning": "已经归一的周期位置输入。",
+        "unit": "一圈中的相对位置"
+      },
+      "record.lambda2": {
+        "evidence": "paper",
+        "meaning": "调用者提供的时间 × 中心线位置 λ₂ 统计场。原方法在对应桶中汇总。",
+        "unit": null
+      },
+      "record.length": {
+        "evidence": "implementation",
+        "meaning": "与弧长同单位的主动脉中心线总长。",
+        "unit": null
+      },
+      "record.normalizedVortexStrength": {
+        "evidence": "implementation",
+        "meaning": "主动给出的归一涡流标量场。",
+        "unit": "0–1"
+      },
+      "record.period": {
+        "evidence": "implementation",
+        "meaning": "一个心动周期的时长，用来归一相位。",
+        "unit": null
+      },
+      "record.times": {
+        "evidence": "implementation",
+        "meaning": "调用者的周期采样时刻，与 period 使用同一时间单位。",
+        "unit": null
+      },
+      "sourceEvidence.originalClinicalField": {
+        "evidence": "unknown",
+        "meaning": "原 λ₂ 场、实际心动相位时间、患者中心线坐标及阈值、逐像素真实强度与具体身份。",
+        "unit": null
+      },
+      "sourceViewport.publicationSampling": {
+        "evidence": "observed",
+        "meaning": "原嵌图网格映射到综述固定框的横纵缩放和原点，用于出版预设重采样。",
+        "unit": "来源像素与固定框像素"
+      },
+      "style.palette": {
+        "evidence": "implementation",
+        "meaning": "将归一涡流强度映射到可见填色的色表。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "极角",
+        "evidence": "paper",
+        "fields": [
+          "record.times",
+          "record.period",
+          "record.cycleTurns",
+          "display.cycleTurns"
+        ],
+        "mapping": "十二点为周期起点，顺时针沿一个心动周期读时间。"
+      },
+      {
+        "channel": "距中心半径",
+        "evidence": "paper",
+        "fields": [
+          "record.arclengths",
+          "record.length",
+          "record.arclengthFractions",
+          "display.arclengthFractions"
+        ],
+        "mapping": "中心近主动脉瓣。越外对应中心线上越远处，半径正比于归一中心线弧长的平方根。"
+      },
+      {
+        "channel": "标量场颜色",
+        "evidence": "paper",
+        "fields": [
+          "record.lambda2",
+          "record.alpha",
+          "record.normalizedVortexStrength",
+          "display.normalizedVortexStrength",
+          "style.palette"
+        ],
+        "mapping": "颜色表示原方法的涡流强度。给定 λ₂ 时由负阈值归一，非负值为零。印刷色代理的单位和阈值未恢复。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "背景和导线区分周期及视窗。编号及相邻舒张、收缩的三维对照属于上层图注语境。",
+        "role": "辐线、灰底及图外对照图"
+      },
+      {
+        "evidence": "observed",
+        "role": "作者原图的独立色标",
+        "meaning": "作者原稿图 2(b) 的连续彩虹条供查阅显示色。颜色从低端紫色经蓝、绿、黄、橙过渡到高端红色。综述中的文字标注是图例元素。"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "A Survey of Flattening-Based Medical Visualization Techniques",
+        "page": 6,
+        "figure": 6,
+        "pdfSha256": "2fa186a6adc59859cb8edbc7c88aede1ebd686f30e6536f79a79a03a59dcfe1a"
+      },
+      {
+        "paper": "Guided Qualitative and Quantitative Analysis of Cardiac 4D PC-MRI Blood Flow Data",
+        "page": 118,
+        "figure": 77,
+        "pdfSha256": "fd8e62b1790db03aa82ebf215c3d7ffd30f4ded9eff6dd1a4b01e193004c3212"
+      },
+      {
+        "paper": "Guided Qualitative and Quantitative Analysis of Cardiac 4D PC-MRI Blood Flow Data",
+        "page": 119,
+        "figure": 79,
+        "pdfSha256": "fd8e62b1790db03aa82ebf215c3d7ffd30f4ded9eff6dd1a4b01e193004c3212"
+      },
+      {
+        "paper": "Two-Dimensional Plot Visualization of Aortic Vortex Flow in Cardiac 4D PC-MRI Data",
+        "page": 5,
+        "figure": "2(b)",
+        "pdfSha256": "b2378b31ef26e64abff965c4374e81293510a92fb50e97d4e901598cf7d88d0d"
+      }
+    ]
+  }
+}

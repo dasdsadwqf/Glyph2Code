@@ -1,0 +1,187 @@
+{
+  "label": "特征值流形 · 偏张量模式",
+  "checkedComponent": "EigenvalueManifoldGlyph.vue",
+  "verifiedInstances": 3,
+  "semantics": {
+    "summary": "一个三维图元呈现一个对称二阶张量的谱形态。图5上排展示既有超二次曲面子族，下排展示作者设计的偏张量模式形体与特征向量色带。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个对称二阶张量。图5每列在上、下两排对比同一张量类别的两种表达。"
+    },
+    "fields": {
+      "display.family": {
+        "evidence": "paper",
+        "meaning": "同一比较中，灰度超二次曲面和带颜色环的偏张量图元是两种显示方式。",
+        "unit": null
+      },
+      "display.material": {
+        "evidence": "inferred",
+        "meaning": "灰度图的可见明暗由模拟材质和光照显示。原图渲染材质未知。",
+        "unit": null
+      },
+      "display.radii": {
+        "evidence": "inferred",
+        "meaning": "由可见灰度轮廓约束的三轴显示半径估计，原张量大小和深度不由该半径确定。",
+        "unit": "显示坐标单位"
+      },
+      "display.shapeExponents": {
+        "evidence": "inferred",
+        "meaning": "灰度对照默认图的二维投影匹配所用两个显示指数。",
+        "unit": "无量纲"
+      },
+      "options.comparison.sharpness": {
+        "evidence": "implementation",
+        "meaning": "编辑新谱时调用者指定的超二次曲面圆角控制参数。示例值3用于展示可调行为。",
+        "unit": "无量纲"
+      },
+      "record.eigenbasis": {
+        "evidence": "implementation",
+        "meaning": "可选三条单位正交特征向量，顺序与三个特征值一致。",
+        "unit": "无量纲"
+      },
+      "record.mode": {
+        "evidence": "paper",
+        "meaning": "张量去迹后偏量的归一化三阶不变量，区分线性、平面和中性。原图两退化端点和中性的模式可从类别确定。",
+        "unit": "无量纲"
+      },
+      "record.openModeInterval": {
+        "evidence": "paper",
+        "meaning": "模式的已知开区间。图5第二列仅能确定处于 (0,1)。",
+        "unit": "无量纲"
+      },
+      "record.originalCamera": {
+        "evidence": "unknown",
+        "meaning": "论文图原始相机方向、位置与投影。",
+        "unit": null
+      },
+      "record.originalEigenbasis": {
+        "evidence": "unknown",
+        "meaning": "论文图计算所用原始特征向量。",
+        "unit": null
+      },
+      "record.originalMaterialAndLights": {
+        "evidence": "unknown",
+        "meaning": "论文图原始材质及光照。",
+        "unit": null
+      },
+      "record.originalSortedTensorEigenvalues": {
+        "evidence": "unknown",
+        "meaning": "论文图所用未归一的原始张量谱。",
+        "unit": null
+      },
+      "record.originalSuperquadricCoefficients": {
+        "evidence": "unknown",
+        "meaning": "论文图上排生成时实际使用的超二次曲面系数。",
+        "unit": null
+      },
+      "record.originalTensorEntries": {
+        "evidence": "unknown",
+        "meaning": "论文图所用原始张量矩阵。",
+        "unit": null
+      },
+      "record.sortedEigenvalues": {
+        "evidence": "paper",
+        "meaning": "按降序传入的三个特征值，决定主、中、次轴。真实输入无默认单位。",
+        "unit": null
+      },
+      "record.sortedUnitFrobeniusDeviatorEigenvalues": {
+        "evidence": "paper",
+        "meaning": "偏量谱单位 Frobenius 归一化后的三个特征值。仅从图注可确定的代数比例恢复。",
+        "unit": "无量纲"
+      },
+      "display.normalLighting": {
+        "evidence": "inferred",
+        "unit": null,
+        "meaning": "用作者稿亮度校准的六阶球谐系数。三维表面法线映射为灰度，用于图 5 上排对照外观。"
+      },
+      "display.normalLighting.printSamplingSigma": {
+        "evidence": "inferred",
+        "unit": "原刊固定框 px",
+        "meaning": "按嵌图单像素投影到固定框的宽度估计印刷采样，用于重现边缘灰阶。"
+      },
+      "display.normalLighting.printGrid": {
+        "evidence": "observed",
+        "unit": "原刊固定框 px",
+        "meaning": "原刊嵌图映射到固定框的点距与网格原点。保留印刷采样外观；张量字段不参与此步骤。"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "三维形状",
+        "evidence": "paper",
+        "fields": [
+          "display.family",
+          "record.mode",
+          "record.openModeInterval",
+          "record.sortedUnitFrobeniusDeviatorEigenvalues"
+        ],
+        "mapping": "论文图5以五列从线性退化到平面退化排列。两种设计均随张量模式改变形体，作者的偏量设计凸显线性和面状端点相对于中性的对称差异。"
+      },
+      {
+        "channel": "轴长与角部曲率",
+        "evidence": "implementation",
+        "fields": [
+          "record.sortedEigenvalues",
+          "options.comparison.sharpness"
+        ],
+        "mapping": "对可编辑的超二次曲面对照，正特征值按固定显示比例给三轴尺度。迹归一线性间隙与两倍平面间隙决定主轴或次轴分支及两个表面指数，控制表面圆角。"
+      },
+      {
+        "channel": "三维方向",
+        "evidence": "implementation",
+        "fields": [
+          "record.eigenbasis"
+        ],
+        "mapping": "输入特征基底将局部谱轴转入世界坐标后再投影。论文原图投影保留为来源观测。"
+      },
+      {
+        "channel": "底排颜色与色带朝向",
+        "evidence": "paper",
+        "fields": [
+          "display.family",
+          "record.mode",
+          "record.eigenbasis"
+        ],
+        "mapping": "底排绿色对应线性，红色对应平面。非退化线性及平面图元的色带法线对应其区分性的主轴及次轴，中性样例同时显示主、次方向的两环。"
+      },
+      {
+        "channel": "默认对照轮廓",
+        "evidence": "inferred",
+        "fields": [
+          "display.radii",
+          "display.shapeExponents"
+        ],
+        "mapping": "每个源窗使用独立的参数化形体投影近似发表稿可见轮廓。三个显示半径和两个指数不能从单一投影唯一恢复。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "上排灰度表现曲面光照及边缘过渡。图注没有给灰度值另行映射物理变量。",
+        "role": "灰度明暗"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "若源灰度体与作者嵌入图边缘接触，只保存框内可见支撑。边界不具有独立数据含义。",
+        "role": "嵌入图边界"
+      },
+      {
+        "evidence": "paper",
+        "meaning": "上、下排并置同一张量类型用于比较设计，列位置是固定示例编排。",
+        "role": "并列图版"
+      },
+      {
+        "role": "上排对照曲面的灰阶光照",
+        "evidence": "implementation",
+        "meaning": "先由三维形状和视角计算表面法线，再计算灰阶。亮暗只用于呈现表面，不增加新的张量数据字段。"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Feature Surfaces in Symmetric Tensor Fields Based on Eigenvalue Manifold",
+        "page": 7,
+        "figure": 5
+      }
+    ]
+  }
+}

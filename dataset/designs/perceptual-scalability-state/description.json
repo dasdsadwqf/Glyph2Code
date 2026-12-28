@@ -1,0 +1,85 @@
+{
+  "label": "感知可扩展性单州",
+  "checkedComponent": "PerceptualScalabilityStateGlyph.vue",
+  "verifiedInstances": 2,
+  "semantics": {
+    "summary": "每州嵌入一张人口组别时间矩阵。原研究比较按年份分列的柱矩阵和共用纵轴的折线组。",
+    "entity": {
+      "evidence": "paper",
+      "text": "同一个美国州在所选年份的各组凶杀受害者人口比例。"
+    },
+    "fields": {
+      "data.record.groups[].color": {
+        "evidence": "paper",
+        "meaning": "折线组的统一配色。各州同一人口组使用同色。",
+        "unit": null
+      },
+      "data.record.groups[].name": {
+        "evidence": "paper",
+        "meaning": "年龄、种族或性别人口组，组别之间可以重叠。",
+        "unit": null
+      },
+      "data.record.groups[].values[]": {
+        "evidence": "paper",
+        "meaning": "各年各组的占比。组件接收 0–100 的百分数和未知值。论文数据经过实验性修改。",
+        "unit": "%"
+      },
+      "data.record.years[]": {
+        "evidence": "paper",
+        "meaning": "统计年份。小条件为 1976–1978，大条件为 1976–1989。",
+        "unit": "年"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "柱矩阵的行列",
+        "evidence": "paper",
+        "fields": [
+          "data.record.years[]",
+          "data.record.groups[].name"
+        ],
+        "mapping": "行区分人口组，列按年份排列。"
+      },
+      {
+        "channel": "单槽柱的高度和颜色",
+        "evidence": "paper",
+        "fields": [
+          "data.record.groups[].values[]"
+        ],
+        "mapping": "每槽按同一 0–100 范围表现比例并使用值色标。组件为新输入使用黄色至红色范围。"
+      },
+      {
+        "channel": "折线点的横纵位置",
+        "evidence": "paper",
+        "fields": [
+          "data.record.years[]",
+          "data.record.groups[].values[]"
+        ],
+        "mapping": "同一横轴表示年份，共用纵轴表示比例。"
+      },
+      {
+        "channel": "折线颜色及局部图例顺序",
+        "evidence": "paper",
+        "fields": [
+          "data.record.groups[].color",
+          "data.record.groups[].values[]"
+        ],
+        "mapping": "颜色识别组，局部图例按末年比例排序。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "论文中排布单州样本的展示框。",
+        "role": "外围边框"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "The Perceptual Scalability of Visualization",
+        "page": 3,
+        "figure": 6
+      }
+    ]
+  }
+}

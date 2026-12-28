@@ -1,6 +1,6 @@
 # nameclarifier-venn
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 NameClarifier: A Visual Analytics System for Author Name Disambiguation, p. 6, Fig. 4
 
-**Drawing source**  [NameClarifierGlyph.vue](../../glyphs/name-clarifier/NameClarifierGlyph.vue)
+**Drawing source**  [NameClarifierGlyph.vue](NameClarifierGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

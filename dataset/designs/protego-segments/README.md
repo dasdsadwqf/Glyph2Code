@@ -1,6 +1,6 @@
 # protego-segments
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 ProtEGOnist: Visual Analysis of Interactions in Small World Networks Using Ego-graphs, p. 4, Fig. 2, panel a
 
-**Drawing source**  [ProtegoGlyph.vue](../../glyphs/protego/ProtegoGlyph.vue)
+**Drawing source**  [ProtegoGlyph.vue](../_shared/protego/ProtegoGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

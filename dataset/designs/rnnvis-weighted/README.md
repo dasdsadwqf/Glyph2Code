@@ -1,6 +1,6 @@
 # rnnvis-weighted
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Understanding Hidden Memories of Recurrent Neural Networks, p. 7, Fig. 6, panel b
 
-**Drawing source**  [RnnVisGlyph.vue](../../glyphs/rnn-vis/RnnVisGlyph.vue)
+**Drawing source**  [RnnVisGlyph.vue](../_shared/rnn-vis/RnnVisGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

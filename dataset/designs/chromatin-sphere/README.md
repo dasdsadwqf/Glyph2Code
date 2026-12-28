@@ -1,6 +1,6 @@
 # chromatin-sphere
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Tasks and Visual Abstractions for 3D Chromatin Representation, p. 6, Fig. 2, panel b
 
-**Drawing source**  [ChromatinGlyph.vue](../../glyphs/chromatin/ChromatinGlyph.vue)
+**Drawing source**  [ChromatinGlyph.vue](../_shared/chromatin/ChromatinGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

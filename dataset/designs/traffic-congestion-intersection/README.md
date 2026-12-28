@@ -1,6 +1,6 @@
 # traffic-congestion-intersection
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visual Cause Analytics for Traffic Congestion, p. 6, Fig. 5, panel c
 
-**Drawing source**  [TrafficCongestionIntersectionGlyph.vue](../../glyphs/traffic-congestion-intersection/TrafficCongestionIntersectionGlyph.vue)
+**Drawing source**  [TrafficCongestionIntersectionGlyph.vue](TrafficCongestionIntersectionGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

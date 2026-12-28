@@ -1,6 +1,6 @@
 # rank-explorer-changes
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 RankExplorer: Visualization of Ranking Changes in Large Time Series Data, p. 5, Fig. 6, panel a
 
-**Drawing source**  [RankExplorerGlyph.vue](../../glyphs/rank-explorer/RankExplorerGlyph.vue)
+**Drawing source**  [RankExplorerGlyph.vue](../_shared/rank-explorer/RankExplorerGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

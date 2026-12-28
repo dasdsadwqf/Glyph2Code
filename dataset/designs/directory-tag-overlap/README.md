@@ -1,6 +1,6 @@
 # directory-tag-overlap
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Analysis of large digital collections with interactive visualization, p. 8, Fig. 12
 
-**Drawing source**  [DirectoryTagOverlapGlyph.vue](../../glyphs/directory-tag-overlap/DirectoryTagOverlapGlyph.vue)
+**Drawing source**  [DirectoryTagOverlapGlyph.vue](DirectoryTagOverlapGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

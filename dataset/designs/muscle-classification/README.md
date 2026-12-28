@@ -1,6 +1,6 @@
 # muscle-classification
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Context-aware Volume Modeling of Skeletal Muscles, p. 4, Fig. 3, panel a，固定窗 1
 
-**Drawing source**  [MuscleClassificationGlyph.vue](../../glyphs/muscle-classification/MuscleClassificationGlyph.vue)
+**Drawing source**  [MuscleClassificationGlyph.vue](MuscleClassificationGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

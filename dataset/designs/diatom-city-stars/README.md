@@ -1,6 +1,6 @@
 # diatom-city-stars
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Generative Design Inspiration for Glyphs with Diatoms, p. 1, Fig. 1
 
-**Drawing source**  [DiatomCityGlyph.vue](../../glyphs/diatom-city/DiatomCityGlyph.vue)
+**Drawing source**  [DiatomCityGlyph.vue](DiatomCityGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

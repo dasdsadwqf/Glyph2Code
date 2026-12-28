@@ -1,0 +1,96 @@
+{
+  "label": "Discussion Flows · 会议议程",
+  "checkedComponent": "DiscussionFlowsGlyph.vue",
+  "verifiedInstances": 33,
+  "semantics": {
+    "summary": "把一场会议的各个议题画成相邻的堆叠柱，按发言时长和角色展现参与情况。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一场会议及其按讨论次序排列的议题。"
+    },
+    "fields": {
+      "data.durationUnit": {
+        "evidence": "implementation",
+        "meaning": "显示比例，从相对时长映射到画面高度。",
+        "unit": "显示像素／相对单位"
+      },
+      "data.panel": {
+        "evidence": "observed",
+        "meaning": "来源为每周总览或筛选单人后的时段窗。",
+        "unit": "类别"
+      },
+      "data.pitch": {
+        "evidence": "implementation",
+        "meaning": "相邻位置的画面间隔。",
+        "unit": "显示像素"
+      },
+      "data.topics[].segments[].duration": {
+        "evidence": "inferred",
+        "meaning": "发言人对该议题的时长。在冻结窗中从堆叠色带量测为相对值。",
+        "unit": "冻结时为相对显示值"
+      },
+      "data.topics[].segments[].role": {
+        "evidence": "paper",
+        "meaning": "当前冻结视图中的发言人角色分组。",
+        "unit": "类别"
+      },
+      "data.topics[].slot": {
+        "evidence": "paper",
+        "meaning": "议题从左到右的讨论次序。",
+        "unit": "序位"
+      },
+      "source.originalParticipantTimings": {
+        "evidence": "unknown",
+        "meaning": "原始发言人身份、绝对发言时长、议程边界及不可区分的同色叠段。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "水平位置",
+        "evidence": "paper",
+        "fields": [
+          "data.topics[].slot",
+          "data.pitch"
+        ],
+        "mapping": "每列是一个议题，按该场会议的讨论顺序从左到右排列。"
+      },
+      {
+        "channel": "堆叠段填色",
+        "evidence": "paper",
+        "fields": [
+          "data.topics[].segments[].role"
+        ],
+        "mapping": "当前角色模式以颜色标记发言人的角色，灰色保留为原图弱化或其他段。"
+      },
+      {
+        "channel": "段高和柱高",
+        "evidence": "paper",
+        "fields": [
+          "data.topics[].segments[].duration",
+          "data.durationUnit"
+        ],
+        "mapping": "段高编码该人在对应议题中的发言时长，柱高合计参与时长。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "决定会议在周历或时段视图的位置，属于会议图元之外的布局。",
+        "role": "周历、小时位置与筛选控件"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Discussion Flows: An Interactive Visualization for Analyzing Engagement in Multi-Party Meetings",
+        "page": 3,
+        "figure": 2
+      },
+      {
+        "paper": "Discussion Flows: An Interactive Visualization for Analyzing Engagement in Multi-Party Meetings",
+        "page": 3,
+        "figure": 3
+      }
+    ]
+  }
+}

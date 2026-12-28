@@ -1,6 +1,6 @@
 # tensor-superellipsoid
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 An Evaluation of Glyph Perception for Real Symmetric Traceless Tensor Properties, p. 2, Fig. 2, panel d，B-T 组，S 等级 ++，b 等级 −
 
-**Drawing source**  [PositiveTensorGlyph.vue](../../glyphs/tensor-superellipsoid/PositiveTensorGlyph.vue)
+**Drawing source**  [PositiveTensorGlyph.vue](PositiveTensorGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

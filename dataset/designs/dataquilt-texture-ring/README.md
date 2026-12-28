@@ -1,6 +1,6 @@
 # dataquilt-texture-ring
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 This example uses source artwork. [Restore it locally](../../../PROTOCOL.md#local-artwork) with your own document.
 
@@ -8,7 +8,7 @@ This example uses source artwork. [Restore it locally](../../../PROTOCOL.md#loca
 
 DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizations, p. 8, Fig. 10, panel middle
 
-**Drawing source**  [DataQuiltTextureRingGlyph.vue](../../glyphs/data-quilt-texture-ring/DataQuiltTextureRingGlyph.vue)
+**Drawing source**  [DataQuiltTextureRingGlyph.vue](DataQuiltTextureRingGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

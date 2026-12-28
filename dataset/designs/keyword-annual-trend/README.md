@@ -1,6 +1,6 @@
 # keyword-annual-trend
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualization as Seen through its Research Paper Keywords, p. 7, Fig. Table 6
 
-**Drawing source**  [KeywordTrendGlyph.vue](../../glyphs/keyword-trend/KeywordTrendGlyph.vue)
+**Drawing source**  [KeywordTrendGlyph.vue](../_shared/keyword-trend/KeywordTrendGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # asymmetric-dyad
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Asymmetric Relations in Longitudinal Social Networks, p. 3, Fig. 5
 
-**Drawing source**  [AsymmetricDyadGlyph.vue](../../glyphs/asymmetric-dyad/AsymmetricDyadGlyph.vue)
+**Drawing source**  [AsymmetricDyadGlyph.vue](AsymmetricDyadGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

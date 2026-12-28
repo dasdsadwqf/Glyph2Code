@@ -1,0 +1,71 @@
+{
+  "label": "会话动作时间标记",
+  "checkedComponent": "ActionSessionGlyph.vue",
+  "verifiedInstances": 60,
+  "semantics": {
+    "summary": "用固定六边形的填色表示单个会话动作类别，出版时间线另以横坐标显示发生时刻。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个用户会话里的单次动作。图 1 的 60 窗来自该图展示的一次会话。"
+    },
+    "fields": {
+      "actionSession.seconds": {
+        "evidence": "inferred",
+        "meaning": "图上时刻估计，以六边形中心横坐标和 15 枚时间轴刻度线性换算至图示当日零时后的秒。由 Gallery 实例用作来源说明。",
+        "unit": "秒"
+      },
+      "actionSession.stack": {
+        "evidence": "observed",
+        "meaning": "从图中底层向上读出的堆叠层号，作为图中定位说明。",
+        "unit": "层"
+      },
+      "kind": {
+        "evidence": "observed",
+        "meaning": "按刊图颜色读出的事件类别标记。枚举为八个色名，图 1 未给出对应动作名称。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "六边形填色",
+        "evidence": "paper",
+        "fields": [
+          "kind"
+        ],
+        "mapping": "文章以颜色区分动作类别。组件用色名选取原图对应填色。"
+      },
+      {
+        "channel": "出版时间线的横向位置",
+        "evidence": "paper",
+        "fields": [
+          "actionSession.seconds"
+        ],
+        "mapping": "图 1 将每个动作放到发生时刻的横坐标。独立符号只接收 kind，时间由原图读取并作为窗口说明。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "implementation",
+        "meaning": "各事件使用同一个六边形，轮廓形状与面积固定。",
+        "role": "固定六边形轮廓"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "记录原图符号的纵向位置。图 1 的动作时间通道为横轴，堆叠层没有独立的日志属性定义。",
+        "role": "堆叠层"
+      },
+      {
+        "evidence": "paper",
+        "meaning": "用户、组织与异常评分属于会话分析语境，这 60 个独立符号只表达动作类别及其在出版时间线的位置。",
+        "role": "会话级信息"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Understanding User Behaviour through Action Sequences: From the Usual to the Unusual",
+        "page": 2,
+        "figure": 1
+      }
+    ]
+  }
+}

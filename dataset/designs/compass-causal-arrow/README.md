@@ -1,6 +1,6 @@
 # compass-causal-arrow
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Compass: Towards Better Causal Analysis of Urban Time Series, p. 6, Fig. 5
 
-**Drawing source**  [ScopedCausalCompass.vue](../../glyphs/compass-causal-arrow/ScopedCausalCompass.vue)
+**Drawing source**  [ScopedCausalCompass.vue](../_shared/compass-causal-arrow/ScopedCausalCompass.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

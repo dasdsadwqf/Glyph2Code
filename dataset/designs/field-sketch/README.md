@@ -1,6 +1,6 @@
 # field-sketch
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Interactive Exploratory Visualization of 2D Vector Fields, p. 5, Fig. 9, panel 涡旋模拟 LIC 注记图，修订后的第 30 窗
 
-**Drawing source**  [FieldSketchGlyph.vue](../../glyphs/field-sketch/FieldSketchGlyph.vue)
+**Drawing source**  [FieldSketchGlyph.vue](FieldSketchGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

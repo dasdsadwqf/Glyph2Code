@@ -1,6 +1,6 @@
 # smart-brush
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Smart Brushing for Parallel Coordinates, p. 1, Fig. 1
 
-**Drawing source**  [native-calibrated-adapter.js](../../glyphs/smart-brush/native-calibrated-adapter.js) · [smart-brush-native-publication.ts](../../glyphs/smart-brush/smart-brush-native-publication.ts)
+**Drawing source**  [native-calibrated-adapter.js](native-calibrated-adapter.js) · [smart-brush-native-publication.ts](smart-brush-native-publication.ts)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

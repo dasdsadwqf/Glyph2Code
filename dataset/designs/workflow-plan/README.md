@@ -1,6 +1,6 @@
 # workflow-plan
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 FlowForge: Guiding the Creation of Multi-Agent Workflows with Design Space Visualization as a Thinking Scaffold, p. 1, Fig. 1, panel A1
 
-**Drawing source**  [WorkflowGlyph.vue](../../glyphs/workflow/WorkflowGlyph.vue)
+**Drawing source**  [WorkflowGlyph.vue](../_shared/workflow/WorkflowGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

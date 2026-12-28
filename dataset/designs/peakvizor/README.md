@@ -1,6 +1,6 @@
 # peakvizor
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 PeakVizor: Visual Analytics of Peaks in Video Clickstreams from Massive Open Online Courses, p. 5, Fig. 2
 
-**Drawing source**  [native-peak-reference.js](../../glyphs/peakvizor/native-peak-reference.js) · [PeakVizorGlyph.vue](../../glyphs/peakvizor/PeakVizorGlyph.vue)
+**Drawing source**  [native-peak-reference.js](native-peak-reference.js) · [PeakVizorGlyph.vue](PeakVizorGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

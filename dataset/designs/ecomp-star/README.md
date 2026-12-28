@@ -1,6 +1,6 @@
 # ecomp-star
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Towards Easy Comparison of Local Businesses Using Online Reviews, p. 4, Fig. 2, panel a
 
-**Drawing source**  [ECompSummaryReference.vue](../../glyphs/ecomp-bars/ECompSummaryReference.vue)
+**Drawing source**  [ECompSummaryReference.vue](../_shared/ecomp-bars/ECompSummaryReference.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

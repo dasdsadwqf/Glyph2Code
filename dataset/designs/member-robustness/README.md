@@ -1,6 +1,6 @@
 # member-robustness
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualizing Confidence in Cluster-Based Ensemble Weather Forecast Analyses, p. 6, Fig. 8, panel a
 
-**Drawing source**  [MemberRobustnessGlyph.vue](../../glyphs/member-robustness/MemberRobustnessGlyph.vue)
+**Drawing source**  [MemberRobustnessGlyph.vue](MemberRobustnessGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

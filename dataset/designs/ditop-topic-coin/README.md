@@ -1,6 +1,6 @@
 # ditop-topic-coin
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Comparative Exploration of Document Collections: a Visual Analytics Approach, p. 7, Fig. 2
 
-**Drawing source**  [TopicCoinGlyph.vue](../../glyphs/topic-coin/TopicCoinGlyph.vue)
+**Drawing source**  [TopicCoinGlyph.vue](TopicCoinGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

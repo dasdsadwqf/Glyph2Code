@@ -1,6 +1,6 @@
 # mcda-joint-pie-arcs
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Multi-Criteria Decision Analysis for Aiding Glyph Design, p. 11, Fig. 表 II, panel J5
 
-**Drawing source**  [McdaRotationGlyph.vue](../../glyphs/mcda-rotation/McdaRotationGlyph.vue)
+**Drawing source**  [McdaRotationGlyph.vue](../_shared/mcda-rotation/McdaRotationGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

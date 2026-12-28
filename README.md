@@ -14,13 +14,13 @@ Generate a glyph component once, then test whether it preserves the specified vi
   <a href="dataset/designs/maico-flower/"><img src="dataset/designs/maico-flower/example.png" width="113" alt="maico-flower"></a>
 </p>
 
-Click an example to open its **input, drawing code and source location**. SmartAdP [C](dataset/designs/C/), [D](dataset/designs/D/) and [E](dataset/designs/E/) share [one Vue component](dataset/glyphs/smartadp/SmartAdpGlyph.vue). A layout setting selects the design. [Geometry functions](dataset/glyphs/_shared/smartadp.ts) map the input fields to marks.
+Click an example to open its **input, drawing code and source location**. SmartAdP [C](dataset/designs/C/), [D](dataset/designs/D/) and [E](dataset/designs/E/) share [one Vue component](dataset/designs/_shared/smartadp/SmartAdpGlyph.vue). A layout setting selects the design. [Geometry functions](dataset/designs/_shared/smartadp.ts) map the input fields to marks.
 
 ## Repository map
 
 | Start here | What you can do |
 | --- | --- |
-| [dataset](dataset/) | Find 14,826 instance annotations, 612 designs, 1,724 encoding entries and readable components. Join data by design ID using [index.json](dataset/index.json). |
+| [dataset](dataset/) | Find 14,826 instance annotations, 612 designs, 1,724 encoding entries and readable components. Join data by design ID using [index.json](dataset/designs/index.json). |
 | [benchmark](benchmark/) | Select 571 tasks from 569 designs. Define the generation inputs, sampling policy and scoring parameters. |
 | [evaluation](evaluation/) | Regenerate 73,088 test inputs, render Vue or PiCCL programs, and measure foreground error. |
 | [experiments](experiments/) | Recompute the comparison of four models and seven methods from per-draw losses and failure flags. |

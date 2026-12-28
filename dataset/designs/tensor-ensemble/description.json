@@ -1,0 +1,176 @@
+{
+  "label": "扩散张量集合三维",
+  "checkedComponent": "TensorEnsembleGlyph.vue",
+  "verifiedInstances": 18,
+  "semantics": {
+    "summary": "扩散张量的集合级三维显示共有三种表示：方向概率密度与方向变异、正负特征模态对、以及均值张量和内在变异概要。",
+    "entity": {
+      "evidence": "paper",
+      "text": "同一合成集合的扩散张量集合摘要，或该集合的一个特征模态对。图 4 的三种显示共享一个集合，图 8 的对应比较共享各自一行的集合。"
+    },
+    "fields": {
+      "data.colorBasis": {
+        "evidence": "inferred",
+        "meaning": "方向色的可选三轴旋转标定。原消色处理和视图标定只能从已给信息有限核对。",
+        "unit": "度"
+      },
+      "data.inputKind": {
+        "evidence": "implementation",
+        "meaning": "display-estimate 标记已有画面近似，matrix-data 标记调用方的正定矩阵输入。",
+        "unit": null
+      },
+      "data.meanCoefficients": {
+        "evidence": "inferred",
+        "meaning": "可选的四阶实球谐平均场系数，共 15 个。历史系数来自画面标定，原值未知。",
+        "unit": null
+      },
+      "data.mode": {
+        "evidence": "implementation",
+        "meaning": "选择方向概率密度、正负模态比较或内在属性概要。",
+        "unit": null
+      },
+      "data.normalizeODF": {
+        "evidence": "paper",
+        "meaning": "是否以最小值和最大值重标方向平均密度。原文图 4(c) 使用此操作。现有显示代理也可直接拟合已重标的外观。",
+        "unit": null
+      },
+      "data.pairScale": {
+        "evidence": "implementation",
+        "meaning": "对两输入端点的半差施加的倍率，原协方差的模态振幅未知。",
+        "unit": "比例"
+      },
+      "data.summary.orientationAngle": {
+        "evidence": "inferred",
+        "meaning": "概要的屏幕扇区全开角。原始方向变化统计量未知。",
+        "unit": "度"
+      },
+      "data.summary.scaleStd": {
+        "evidence": "implementation",
+        "meaning": "尺度标准差或显示代理。以矩阵模式提交时可从迹的样本标准差导出。",
+        "unit": null
+      },
+      "data.summary.shapeDensity": {
+        "evidence": "inferred",
+        "meaning": "概要面上点图案的密度控制值。已有默认值是纹理显示参数，原形状标准差未知。",
+        "unit": null
+      },
+      "data.tensors": {
+        "evidence": "inferred",
+        "meaning": "调用方可提供 3×3 对称正定扩散矩阵。原窗的元素是正定显示替代矩阵，原始集合矩阵、样本数或协方差不能由该数组复原。",
+        "unit": null
+      },
+      "data.thresholdMode": {
+        "evidence": "implementation",
+        "meaning": "阈值可按最大值的比例或按输入的绝对值解释。",
+        "unit": null
+      },
+      "data.variationCoefficients": {
+        "evidence": "inferred",
+        "meaning": "可选的四阶实球谐方向样本标准差场系数，共 15 个。历史系数来自灰区和外形标定，原值未知。",
+        "unit": null
+      },
+      "data.variationThreshold": {
+        "evidence": "paper",
+        "meaning": "方向变化阈值。相对模式中是最大方向标准差的比例，绝对模式使用输入统计量的单位。图 4(b/c) 和图 6 公开 0.6 的相对设定，图 8 未公开数值。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "径向外形",
+        "evidence": "paper",
+        "fields": [
+          "data.tensors",
+          "data.meanCoefficients",
+          "data.normalizeODF"
+        ],
+        "mapping": "每一方向半径由集合平均扩散概率密度决定。可按各方向的最小值和最大值归一化以强调高密度方向。"
+      },
+      {
+        "channel": "方向色",
+        "evidence": "paper",
+        "fields": [
+          "data.colorBasis"
+        ],
+        "mapping": "色彩分量对应空间方向各分量的绝对值。"
+      },
+      {
+        "channel": "方向高变异灰色",
+        "evidence": "paper",
+        "fields": [
+          "data.tensors",
+          "data.variationCoefficients",
+          "data.variationThreshold",
+          "data.thresholdMode"
+        ],
+        "mapping": "将变化高于阈值的方向改为灰色。矩阵输入可由成员密度计算方向样本标准差，显式球谐场可代替采样。"
+      },
+      {
+        "channel": "橙蓝曲面配对",
+        "evidence": "implementation",
+        "fields": [
+          "data.tensors",
+          "data.pairScale"
+        ],
+        "mapping": "已有组件取两端点的均值与半差，乘以倍率后绘制加和减两层，并分别着橙色和蓝色。该端点模型对应原图的正负模态比较。"
+      },
+      {
+        "channel": "均值外形和色彩",
+        "evidence": "paper",
+        "fields": [
+          "data.tensors"
+        ],
+        "mapping": "以集合的平均尺度、归一特征谱和平均取向生成均值主体，颜色指示主扩散方向。"
+      },
+      {
+        "channel": "外晕、点纹和屏幕扇区",
+        "evidence": "paper",
+        "fields": [
+          "data.summary.scaleStd",
+          "data.summary.shapeDensity",
+          "data.summary.orientationAngle"
+        ],
+        "mapping": "分别表达尺度、形状和方向的变异。现组件由尺度标准差相对平均迹决定外晕尺度，形状密度控制点间距，方向变化通过两个对置扇区的开角显示。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "面板字母和坐标轴给出阅读语境。图 8(b/f) 的 IGRT 矩阵是另外的对照视图。",
+        "role": "面板字母、坐标轴和 IGRT 矩阵"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "黑色图标以独立的成员轮廓设计收录，可用来辨认集合的相对朝向和形状。",
+        "role": "图 6 顶部黑色图标"
+      },
+      {
+        "evidence": "implementation",
+        "meaning": "这些显示参数改变投影、阴影和画面范围。",
+        "role": "画框、视点、照明和材质"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Overview + Detail Visualization for Ensembles of Diffusion Tensors",
+        "page": 4,
+        "figure": 4
+      },
+      {
+        "paper": "Overview + Detail Visualization for Ensembles of Diffusion Tensors",
+        "page": 5,
+        "figure": null
+      },
+      {
+        "paper": "Overview + Detail Visualization for Ensembles of Diffusion Tensors",
+        "page": 6,
+        "figure": 6
+      },
+      {
+        "paper": "Overview + Detail Visualization for Ensembles of Diffusion Tensors",
+        "page": 8,
+        "figure": 8
+      }
+    ]
+  }
+}

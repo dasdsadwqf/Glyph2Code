@@ -1,6 +1,6 @@
 # amino-pattern
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visual Analysis of Patterns in Multiple Amino Acid Mutation Graphs, p. 6, Fig. 8
 
-**Drawing source**  [AminoPatternGlyph.vue](../../glyphs/amino-pattern/AminoPatternGlyph.vue)
+**Drawing source**  [AminoPatternGlyph.vue](AminoPatternGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

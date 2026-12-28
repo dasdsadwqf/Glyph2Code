@@ -1,6 +1,6 @@
 # maico-voice-lines
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 MAICO: A Visualization Design Study on AI-Assisted Music Composition, p. 7, Fig. 5, panel d
 
-**Drawing source**  [native-contiguous-strips.js](../../glyphs/maico-voice-lines/native-contiguous-strips.js) · [MaicoMusicGlyph.vue](../../glyphs/maico-music/MaicoMusicGlyph.vue)
+**Drawing source**  [native-contiguous-strips.js](native-contiguous-strips.js) · [MaicoMusicGlyph.vue](../maico-pitch-strip/MaicoMusicGlyph.vue)
 
 **Public record**  Open the full example field in [contract.json](contract.json). The record is too long to display here.
 

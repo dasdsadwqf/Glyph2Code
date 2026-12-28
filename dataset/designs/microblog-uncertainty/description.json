@@ -1,0 +1,105 @@
+{
+  "label": "微博客 · 排名与不确定性",
+  "checkedComponent": "MicroblogUncertaintyGlyph.vue",
+  "verifiedInstances": 29,
+  "semantics": {
+    "summary": "聚合节点用圆面积和上半圆统计标记表现排序分及不确定性。",
+    "entity": {
+      "evidence": "paper",
+      "text": "微博检索图中的一个聚合节点，或调整排名前后对应的同一节点。"
+    },
+    "fields": {
+      "previousRank": {
+        "evidence": "observed",
+        "meaning": "如原框含旧评分虚线圈，保存其相对面积。",
+        "unit": "相对面积分数"
+      },
+      "rank": {
+        "evidence": "observed",
+        "meaning": "由当前圆面积恢复的相对聚合排名得分。",
+        "unit": "相对面积分数"
+      },
+      "rankScale": {
+        "evidence": "implementation",
+        "meaning": "组件把平方根份额映射成半径的公共显示尺度。",
+        "unit": "显示坐标"
+      },
+      "sourceEvidence.originalRanking": {
+        "evidence": "unknown",
+        "meaning": "原始聚合评分、调整前原分值与组成节点的分数记录。",
+        "unit": null
+      },
+      "sourceEvidence.originalUncertainty": {
+        "evidence": "unknown",
+        "meaning": "计算聚合不确定性的逐项原分数。",
+        "unit": null
+      },
+      "uncertainty.extremes": {
+        "evidence": "observed",
+        "meaning": "下极值与上极值在半圆参考尺度上的读数。",
+        "unit": "0–1 归一显示份额"
+      },
+      "uncertainty.hinges": {
+        "evidence": "observed",
+        "meaning": "两个三角标志的角位置和绘制尺寸。角位置对应第一、第三四分位。",
+        "unit": "0–1 归一显示份额和显示坐标"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "当前圆及历史虚线圆尺寸",
+        "evidence": "paper",
+        "fields": [
+          "rank",
+          "previousRank"
+        ],
+        "mapping": "原方案以圆的大小编码聚合排序评分，橙色虚线圈表示调整前评分，新评分对应实填圆边缘。"
+      },
+      {
+        "channel": "组件的评分到半径换算",
+        "evidence": "implementation",
+        "fields": [
+          "rank",
+          "previousRank",
+          "rankScale"
+        ],
+        "mapping": "组件以 rankScale 乘评分平方根换算半径，使面积随输入评分线性变化。"
+      },
+      {
+        "channel": "半圆上的极值和四分位",
+        "evidence": "paper",
+        "fields": [
+          "uncertainty.extremes",
+          "uncertainty.hinges"
+        ],
+        "mapping": "由左至右沿半圆上缘读取 0–1。线段覆盖极值范围，三角标志分别给出 25% 与 75% 分位。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "为区分当前圆、历史圆和半圆参考线的图面标记。",
+        "role": "灰色、橙色和点线样式"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "是检索结果图的关系上下文，未作为节点状态的一部分。",
+        "role": "跨节点传播流线和标签"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "An Uncertainty-Aware Approach for Exploratory Microblog Retrieval",
+        "page": 1,
+        "figure": 1,
+        "pdfSha256": "d455ad09f7c6875fb22dd66433e309eac93f34c25ec6ce8fe665d0e255a54191"
+      },
+      {
+        "paper": "An Uncertainty-Aware Approach for Exploratory Microblog Retrieval",
+        "page": 7,
+        "figure": 8,
+        "pdfSha256": "d455ad09f7c6875fb22dd66433e309eac93f34c25ec6ce8fe665d0e255a54191"
+      }
+    ]
+  }
+}

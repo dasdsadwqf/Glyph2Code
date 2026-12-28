@@ -1,0 +1,90 @@
+{
+  "label": "TextGenetics · 搜索结果",
+  "checkedComponent": "TextGeneticsGlyph.vue",
+  "verifiedInstances": 28,
+  "semantics": {
+    "summary": "文档条用四种备选样式呈现查询短语的频数或相对位置。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个文档在特定短语查询下的匹配情况。"
+    },
+    "fields": {
+      "binCount": {
+        "evidence": "observed",
+        "meaning": "文档条横轴的分段数。源图重建取七段。",
+        "unit": "段"
+      },
+      "compatibleAllocations": {
+        "evidence": "implementation",
+        "meaning": "同时符合原图刻线总数、普通分箱与溢出分箱的候选分配数。",
+        "unit": "组"
+      },
+      "hits": {
+        "evidence": "observed",
+        "meaning": "根据原图的刻线总数和分箱结果恢复的一组相对命中位置代理。",
+        "unit": "0–1 文档位置"
+      },
+      "mode": {
+        "evidence": "paper",
+        "meaning": "灰阶、刻线、普通分箱或溢出分箱的显示模式。",
+        "unit": null
+      },
+      "sourceEvidence.originalHitOffsets": {
+        "evidence": "unknown",
+        "meaning": "文档原文、查询短语及每条命中的精确字符或段落偏移。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "背景灰阶或右侧刻线",
+        "evidence": "paper",
+        "fields": [
+          "mode",
+          "hits"
+        ],
+        "mapping": "灰阶和刻线数量分别用于表示命中次数，不表示文中位置。"
+      },
+      {
+        "channel": "文档条上的分箱位置",
+        "evidence": "paper",
+        "fields": [
+          "mode",
+          "hits",
+          "binCount"
+        ],
+        "mapping": "普通分箱标出含匹配的文档区段。溢出分箱在桶碰撞时填附近空位，同时呈现更多命中。"
+      },
+      {
+        "channel": "命中恢复与溢出规则",
+        "evidence": "implementation",
+        "fields": [
+          "hits",
+          "binCount",
+          "compatibleAllocations"
+        ],
+        "mapping": "原图可约束命中总量和可见占位。组件为同距空位优先左侧，图面无法区分的桶内位置仍是代理。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "论文图 3 并排比较同一组七条文档，四个设计列不形成四组独立观察。",
+        "role": "四列样式与条位置"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "本组是图 3 的查询方案对照。选择状态颜色属于另一个图 2 的文档状态演示。",
+        "role": "用户选择状态"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Visualizing a Thinker's Life",
+        "page": 5,
+        "figure": 3,
+        "pdfSha256": "ad48e1cd166fa7b83de372838e9f35fdc2e07bc616bfb6ecbd6cd663c388cad9"
+      }
+    ]
+  }
+}

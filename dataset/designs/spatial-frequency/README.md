@@ -1,6 +1,6 @@
 # spatial-frequency
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Set Size Matters: Capacity-Limited Perception of Grouped Spatial-Frequency Glyphs, p. 4, Fig. 2
 
-**Drawing source**  [SpatialFrequencyGlyph.vue](../../glyphs/spatial-frequency/SpatialFrequencyGlyph.vue)
+**Drawing source**  [SpatialFrequencyGlyph.vue](SpatialFrequencyGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # xmdv-star
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 XmdvTool: integrating multiple methods for visualizing multivariate data, p. 7, Fig. 2
 
-**Drawing source**  [OrderedStarGlyph.vue](../../glyphs/ordered-star/OrderedStarGlyph.vue)
+**Drawing source**  [OrderedStarGlyph.vue](../_shared/ordered-star/OrderedStarGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

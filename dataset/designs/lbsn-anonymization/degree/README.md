@@ -1,6 +1,6 @@
 # lbsn-anonymization-degree
 
-[All tasks](../../../../benchmark/) · [Design index](../../../) · [Protocol](../../../../PROTOCOL.md)
+[All tasks](../../../../benchmark/) · [Design index](../../) · [Semantics](../description.json) · [Protocol](../../../../PROTOCOL.md)
 
 Other tasks for this design · [lbsn-anonymization-displacement](../displacement/)
 
@@ -10,7 +10,7 @@ Other tasks for this design · [lbsn-anonymization-displacement](../displacement
 
 Using Visualization to Explore Original and Anonymized LBSN Data, p. 6, Fig. 5, panel a
 
-**Drawing source**  [LbsnAnonymizationGlyph.vue](../../../glyphs/lbsn-anonymization/LbsnAnonymizationGlyph.vue) · [lbsn-anonymization.ts](../../../glyphs/lbsn-anonymization/lbsn-anonymization.ts)
+**Drawing source**  [LbsnAnonymizationGlyph.vue](../LbsnAnonymizationGlyph.vue) · [lbsn-anonymization.ts](../lbsn-anonymization.ts)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

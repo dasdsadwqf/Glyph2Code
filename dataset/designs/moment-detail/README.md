@@ -1,6 +1,6 @@
 # moment-detail
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualizing Summary Statistics and Uncertainty, p. 4, Fig. 4
 
-**Drawing source**  [MomentSummaryGlyph.vue](../../glyphs/moment-summary/MomentSummaryGlyph.vue)
+**Drawing source**  [MomentSummaryGlyph.vue](../_shared/moment-summary/MomentSummaryGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,7 +1,9 @@
-# Reading the components
+# Glyph instances
 
-Start in the [design index](../) or [task index](../../benchmark/). Each entry points to its drawing component or a specific wrapper for the selected variant. Related Vue, TypeScript and geometry files live together. The [_shared](_shared/) directory contains dependencies used by several families. The [_adapters](_adapters/) directory maps the common record interface to older component interfaces.
+[Instance index](index.json) · [Design catalog](../designs/) · [Dataset guide](../)
 
-For example, [SmartAdpGlyph.vue](smartadp/SmartAdpGlyph.vue) draws three layouts. [smartadp.ts](_shared/smartadp.ts) computes geometry and [task C](../designs/C/) selects a layout. [Complete.vue](../../examples/smartadp/Complete.vue) is a standalone submission for that task.
+Each key identifies an annotated glyph in one figure. A row records the design ID, paper, page, figure or panel when known, scene, bounding box, annotation version and image asset ID. The bounding box belongs to the source scene. The asset ID identifies a crop in the annotation catalog. It is not a hash of the encoded WebP file.
 
-The readable files document the drawing logic. For exact scoring, the evaluator loads immutable programs by SHA-256 from the [runtime pack](https://github.com/dasdsadwqf/Glyph2Code/releases/tag/v1.1.0) using the selected variant’s [reference settings](../designs/C/reference.json). Some files refer to artwork that is not redistributed. See [local artwork](../../PROTOCOL.md#local-artwork) and [attribution](../../NOTICE).
+The local research copy stores reviewed crops at `dataset/glyphs/<designId>/<imageAssetId>.webp`. The `localImage` field gives this repository-relative path. Each image is a lossless WebP of the annotated region, reduced when necessary to fit within 384 × 384 pixels. Multiple annotations may share the same image. The original articles and the crops remain outside the public distribution.
+
+For a local comparison, open `browse.html` in this directory after preparing the private image collection. Public readers can use [the design examples](../designs/) to inspect component renderings. Model inputs and scoring are independent of these local files.

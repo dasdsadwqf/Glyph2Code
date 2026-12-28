@@ -1,6 +1,6 @@
 # msc-operators
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Manipulable Semantic Components: a Computational Representation of Data Visualization Scenes, p. 5, Fig. 8
 
-**Drawing source**  [MscOperatorsGlyph.vue](../../glyphs/msc-operators/MscOperatorsGlyph.vue)
+**Drawing source**  [MscOperatorsGlyph.vue](MscOperatorsGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # octopus-rating
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 The Many Tendrils of the Octopus Map, p. 14, Fig. 11
 
-**Drawing source**  [OctopusRatingGlyph.vue](../../glyphs/octopus-rating/OctopusRatingGlyph.vue)
+**Drawing source**  [OctopusRatingGlyph.vue](OctopusRatingGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

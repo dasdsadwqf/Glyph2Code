@@ -1,6 +1,6 @@
 # book-journey
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualizing Historical Book Trade Data: An Iterative Design Study with Close Collaboration with Domain Experts, p. 7, Fig. 5, panel 上半部
 
-**Drawing source**  [BookJourneyGlyph.vue](../../glyphs/book-journey/BookJourneyGlyph.vue)
+**Drawing source**  [BookJourneyGlyph.vue](BookJourneyGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

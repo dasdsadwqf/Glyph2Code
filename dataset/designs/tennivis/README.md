@@ -1,6 +1,6 @@
 # tennivis
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 TenniVis: Visualization for Tennis Match Analysis, p. 6, Fig. 5
 
-**Drawing source**  [TennisOutcomeGlyph.vue](../../glyphs/tennis-outcome/TennisOutcomeGlyph.vue)
+**Drawing source**  [TennisOutcomeGlyph.vue](TennisOutcomeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

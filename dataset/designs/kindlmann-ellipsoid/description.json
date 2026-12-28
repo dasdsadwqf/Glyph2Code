@@ -1,0 +1,180 @@
+{
+  "label": "Kindlmann 张量椭球",
+  "checkedComponent": "KindlmannGlyph.vue",
+  "verifiedInstances": 40,
+  "semantics": {
+    "summary": "按非负张量的归一化特征值缩放球面，比较椭球方向及视点造成的外形歧义。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个非负特征值的三维对称张量，或同一张量的不同投影视图。"
+    },
+    "fields": {
+      "kindlmann.column": {
+        "evidence": "observed",
+        "meaning": "论文三角参数格同一行从左到右的列位置。",
+        "unit": "列索引，从 1 起"
+      },
+      "kindlmann.isotropic": {
+        "evidence": "paper",
+        "meaning": "球形系数 cₛ，即最小特征值乘 3 后相对特征值和。库存中的规则网格值可由 1−cₗ−cₚ 得出。",
+        "unit": "0–1 比例"
+      },
+      "kindlmann.row": {
+        "evidence": "observed",
+        "meaning": "论文三角参数格从上到下的行位置。",
+        "unit": "行索引，从 1 起"
+      },
+      "kindlmann.sourceBounds": {
+        "evidence": "observed",
+        "meaning": "原固定框内可辨曲面连通体的宽高，用于图面核对。",
+        "unit": "显示像素"
+      },
+      "linear": {
+        "evidence": "paper",
+        "meaning": "Westin 线性各向异性 cₗ，即两大特征值之差相对特征值和。",
+        "unit": "0–1 比例"
+      },
+      "planar": {
+        "evidence": "paper",
+        "meaning": "Westin 平面各向异性 cₚ，即两小特征值之差乘 2 后相对特征值和。",
+        "unit": "0–1 比例"
+      },
+      "shape": {
+        "evidence": "implementation",
+        "meaning": "固定选择 ellipsoid。",
+        "unit": null
+      },
+      "view.ambient": {
+        "evidence": "inferred",
+        "meaning": "当前环境光的亮度贡献。",
+        "unit": "显示灰阶单位"
+      },
+      "view.axisLength": {
+        "evidence": "inferred",
+        "meaning": "图1示意参考轴的重建绘制长度。",
+        "unit": "相对长度"
+      },
+      "view.axisWidth": {
+        "evidence": "inferred",
+        "meaning": "图1示意参考轴的重建绘制线宽。",
+        "unit": "相对宽度"
+      },
+      "view.camera": {
+        "evidence": "inferred",
+        "meaning": "当前显示的偏航、俯仰、滚转估计，原相机设置未恢复。",
+        "unit": "度"
+      },
+      "view.center": {
+        "evidence": "observed",
+        "meaning": "原固定框内曲面投影中心的标定。",
+        "unit": "显示像素"
+      },
+      "view.diffuse": {
+        "evidence": "inferred",
+        "meaning": "当前漫反射的亮度贡献。",
+        "unit": "显示灰阶单位"
+      },
+      "view.frame": {
+        "evidence": "observed",
+        "meaning": "用于放置当前拟合显示的固定窗宽、高。",
+        "unit": "显示像素"
+      },
+      "view.light": {
+        "evidence": "inferred",
+        "meaning": "重建的照明向量。",
+        "unit": "相对方向分量"
+      },
+      "view.scale": {
+        "evidence": "inferred",
+        "meaning": "从归一化局部尺寸到绘图尺寸的比例，由已发表投影估计。",
+        "unit": "显示像素／归一化单位"
+      },
+      "view.smooth": {
+        "evidence": "implementation",
+        "meaning": "切换使用插值光照的曲面栅格渲染。",
+        "unit": null
+      },
+      "view.specular": {
+        "evidence": "inferred",
+        "meaning": "当前高光的亮度贡献。",
+        "unit": "显示灰阶单位"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "归一化谱与三轴尺寸",
+        "evidence": "implementation",
+        "fields": [
+          "linear",
+          "planar",
+          "kindlmann.isotropic"
+        ],
+        "mapping": "按式 (2) 的三形状系数，取和为 1 的归一化谱 λ₃=cₛ/3、λ₂=λ₃+cₚ/2、λ₁=λ₂+cₗ。绘图对近零轴长使用数值下限。"
+      },
+      {
+        "channel": "椭球轮廓",
+        "evidence": "paper",
+        "fields": [
+          "shape",
+          "linear",
+          "planar"
+        ],
+        "mapping": "球体的三个主轴按归一特征谱缩放，保持张量对应的对称性。椭球外观受观察方向影响。"
+      },
+      {
+        "channel": "投影轮廓",
+        "evidence": "inferred",
+        "fields": [
+          "view.camera",
+          "view.center",
+          "view.scale"
+        ],
+        "mapping": "当前视角、中心和缩放用于重建出版图的投影。图5各列上下为同一张量。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "三角格三顶点分别为完全线性、平面、球形。网格坐标用于比较形状。",
+        "role": "三角参数网格"
+      },
+      {
+        "evidence": "unknown",
+        "meaning": "图中参数示例使用归一化谱。原扩散率量值和绝对张量范数未知。",
+        "role": "原物理尺度"
+      },
+      {
+        "evidence": "inferred",
+        "meaning": "图1的参考轴用于说明方向。投影灰度来自曲面光照。当前视角和照明通过图面拟合。",
+        "role": "参考轴与光照"
+      },
+      {
+        "evidence": "unknown",
+        "meaning": "出版图给出少数形状条件。精确的多数谱、物理特征向量及照明参数未恢复。",
+        "role": "原始特征向量和图5谱"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Superquadric tensor glyphs",
+        "page": 1,
+        "figure": 1
+      },
+      {
+        "paper": "Superquadric tensor glyphs",
+        "page": 2,
+        "figure": null
+      },
+      {
+        "paper": "Superquadric tensor glyphs",
+        "page": 3,
+        "figure": 4
+      },
+      {
+        "paper": "Superquadric tensor glyphs",
+        "page": 3,
+        "figure": 5
+      }
+    ]
+  }
+}

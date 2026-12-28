@@ -1,6 +1,6 @@
 # tacprint
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 TacPrint: Visualizing the Biomechanical Fingerprint in Table Tennis, p. 7, Fig. 5, panel F
 
-**Drawing source**  [TacPrintFig5fScoped.vue](../../glyphs/tacprint/TacPrintFig5fScoped.vue)
+**Drawing source**  [TacPrintFig5fScoped.vue](TacPrintFig5fScoped.vue)
 
 **Public record**  Open the full example field in [contract.json](contract.json). The record is too long to display here.
 

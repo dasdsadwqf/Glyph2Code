@@ -1,6 +1,6 @@
 # ring-motif-biclique
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Noisy Graph Patterns via Ordered Matrices, p. 7, Fig. 3, panel a
 
-**Drawing source**  [RingMotifGlyph.vue](../../glyphs/ring-motif/RingMotifGlyph.vue)
+**Drawing source**  [RingMotifGlyph.vue](../_shared/ring-motif/RingMotifGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

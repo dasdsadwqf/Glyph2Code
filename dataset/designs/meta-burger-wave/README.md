@@ -1,6 +1,6 @@
 # meta-burger-wave
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 MetaGlyph: Automatic Generation of Metaphoric Glyph-based Visualization, p. 7, Fig. 5, panel Fig. 5(d) Gallery option 4, row 1 column 1
 
-**Drawing source**  [MetaBurgerWaveFigure5Glyph.vue](../../glyphs/meta-burger-wave-figure5/MetaBurgerWaveFigure5Glyph.vue)
+**Drawing source**  [MetaBurgerWaveFigure5Glyph.vue](MetaBurgerWaveFigure5Glyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

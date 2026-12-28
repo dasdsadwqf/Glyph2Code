@@ -1,6 +1,6 @@
 # innovation-node
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 InnovationInsights: A Visual Analytics Approach for Understanding the Dual Frontiers of Science and Technology, p. 6, Fig. 4
 
-**Drawing source**  [InnovationNodeGlyph.vue](../../glyphs/innovation-node/InnovationNodeGlyph.vue)
+**Drawing source**  [InnovationNodeGlyph.vue](InnovationNodeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

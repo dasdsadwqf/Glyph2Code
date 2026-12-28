@@ -1,6 +1,6 @@
 # projective-needle
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Comparison of Projective Augmented Reality Concepts to Support Medical Needle Insertion, p. 3, Fig. 1
 
-**Drawing source**  [ProjectiveNeedleGlyph.vue](../../glyphs/projective-needle/ProjectiveNeedleGlyph.vue)
+**Drawing source**  [ProjectiveNeedleGlyph.vue](ProjectiveNeedleGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

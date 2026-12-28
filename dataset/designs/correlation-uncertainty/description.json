@@ -1,0 +1,94 @@
+{
+  "label": "时序相关性与不确定性",
+  "checkedComponent": "CorrelationGlyph.vue",
+  "verifiedInstances": 163,
+  "semantics": {
+    "summary": "用三层同心方块概括多个时间窗与时滞组合的相关性和不确定性。中层填色表示中位相关，外、中、内三层边长分别表示最小、中位和最大不确定性。",
+    "entity": {
+      "evidence": "paper",
+      "text": "语义缩放后由多个时间窗与时滞组合构成的一个网格分箱。图元对输入方块已有的统计摘要再做聚合。"
+    },
+    "fields": {
+      "correlation": {
+        "evidence": "paper",
+        "meaning": "网格分箱中各输入方块的相关性摘要取中位数。图 4 的当前输入值从色阶反演，是带符号的归一化显示代理。",
+        "unit": "无量纲"
+      },
+      "uncertainty[0]": {
+        "evidence": "paper",
+        "meaning": "分箱内各输入方块的不确定性最小值。当前源图值按最大外框边长估计。",
+        "unit": null
+      },
+      "uncertainty[1]": {
+        "evidence": "paper",
+        "meaning": "分箱内各输入方块的不确定性中位数。当前源图值按中层方块边长估计。",
+        "unit": null
+      },
+      "uncertainty[2]": {
+        "evidence": "paper",
+        "meaning": "分箱内各输入方块的不确定性最大值。当前源图值按最小内框边长估计。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "中层方块的发散填色",
+        "evidence": "paper",
+        "fields": [
+          "correlation"
+        ],
+        "mapping": "白色围绕零。蓝色表示负相关，粉至红色表示正相关，色彩强弱体现幅度。论文色阶范围由数据最高绝对相关值决定。"
+      },
+      {
+        "channel": "外框、中层及内框边长",
+        "evidence": "paper",
+        "fields": [
+          "uncertainty[0]",
+          "uncertainty[1]",
+          "uncertainty[2]"
+        ],
+        "mapping": "从外到内分别表示最小、中位及最大不确定性，边长随不确定性增大而缩小。原文允许以相关分布的标准差或四分位距为不确定性。"
+      },
+      {
+        "channel": "当前显示标定",
+        "evidence": "implementation",
+        "fields": [
+          "correlation",
+          "uncertainty[0]",
+          "uncertainty[1]",
+          "uncertainty[2]"
+        ],
+        "mapping": "复现颜色使用归一化发散查找色阶。边长为 (1−u)×100，三个输入按最小到最大约束，u 为归一化显示代理。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "轴与底色用于分箱的位置上下文。颜色和三个方块为每格的独立图元。",
+        "role": "时间、时滞轴和灰色网格"
+      },
+      {
+        "evidence": "paper",
+        "meaning": "用于说明四个视觉通道。逐窗语义来自下方语义缩放网格。",
+        "role": "图 4 上方标注箭头"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Visual Analytics for Correlation-Based Comparison of Time Series Ensembles",
+        "page": 5,
+        "figure": 3
+      },
+      {
+        "paper": "Visual Analytics for Correlation-Based Comparison of Time Series Ensembles",
+        "page": 5,
+        "figure": 4
+      },
+      {
+        "paper": "Visual Analytics for Correlation-Based Comparison of Time Series Ensembles",
+        "page": 6,
+        "figure": 4
+      }
+    ]
+  }
+}

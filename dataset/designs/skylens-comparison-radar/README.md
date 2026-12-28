@@ -1,6 +1,6 @@
 # skylens-comparison-radar
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 SkyLens: Visual Analysis of Skyline on Multi-Dimensional Data, p. 6, Fig. 6, panel 6 overview
 
-**Drawing source**  [SkyLensComparisonRadarGlyph.vue](../../glyphs/sky-lens-comparison-radar/SkyLensComparisonRadarGlyph.vue)
+**Drawing source**  [SkyLensComparisonRadarGlyph.vue](SkyLensComparisonRadarGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

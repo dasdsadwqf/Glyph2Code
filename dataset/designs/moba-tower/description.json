@@ -1,0 +1,96 @@
+{
+  "label": "MOBA · 光塔占领",
+  "checkedComponent": "MobaTowerGlyph.vue",
+  "verifiedInstances": 8,
+  "semantics": {
+    "summary": "时间轴上标记一次光塔占领开始，框色和相对基线位置区分占领方。",
+    "entity": {
+      "evidence": "paper",
+      "text": "对局中一次占领对手光塔的开始事件。"
+    },
+    "fields": {
+      "record.eventId": {
+        "evidence": "implementation",
+        "meaning": "自定义事件标识。默认使用固定审阅键定位。",
+        "unit": null
+      },
+      "record.occupyingTeam": {
+        "evidence": "paper",
+        "meaning": "发起占领的阵营，可为红、蓝或未知。",
+        "unit": null
+      },
+      "record.timeSeconds": {
+        "evidence": "paper",
+        "meaning": "占领开始时刻。原始对局秒数未知。",
+        "unit": "秒"
+      },
+      "layout.timeline": {
+        "evidence": "implementation",
+        "meaning": "可选的共同时间域和基线显示坐标。",
+        "unit": null
+      },
+      "layout.center": {
+        "evidence": "observed",
+        "meaning": "在固定裁框内由原图量测的边框中心。",
+        "unit": "图像像素"
+      },
+      "companions": {
+        "evidence": "observed",
+        "meaning": "原框内独立可见、与目标重叠的相邻占领事件。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "边框颜色",
+        "evidence": "paper",
+        "fields": [
+          "record.occupyingTeam"
+        ],
+        "mapping": "队别决定红色或蓝色边框。未知队别显示中性虚线。"
+      },
+      {
+        "channel": "沿时间轴的横向位置",
+        "evidence": "paper",
+        "fields": [
+          "record.timeSeconds",
+          "layout.timeline"
+        ],
+        "mapping": "给定共同时间域时，秒数线性映射到轴上位置。"
+      },
+      {
+        "channel": "时间轴上下位置",
+        "evidence": "paper",
+        "fields": [
+          "record.occupyingTeam",
+          "layout.timeline"
+        ],
+        "mapping": "红队占领在基线上方，蓝队在下方。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "role": "内部灰色图标",
+        "evidence": "observed",
+        "meaning": "标记事件类别的重复图案。预览由共用几何生成。"
+      },
+      {
+        "role": "战斗柱和背景区间",
+        "evidence": "observed",
+        "meaning": "部分裁框穿过战斗柱或背景高亮。"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "A Visual Analytics Approach for Understanding Reasons behind Snowballing and Comeback in MOBA Games",
+        "page": 6,
+        "figure": 6
+      },
+      {
+        "paper": "A Visual Analytics Approach for Understanding Reasons behind Snowballing and Comeback in MOBA Games",
+        "page": 9,
+        "figure": 15
+      }
+    ]
+  }
+}

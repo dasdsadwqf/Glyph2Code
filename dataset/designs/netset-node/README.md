@@ -1,6 +1,6 @@
 # netset-node
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 NetSet: A systematic integration of visualization for analyzing set intersections with network, p. 2, Fig. 1
 
-**Drawing source**  [NetSetGlyph.vue](../../glyphs/net-set/NetSetGlyph.vue)
+**Drawing source**  [NetSetGlyph.vue](../_shared/net-set/NetSetGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

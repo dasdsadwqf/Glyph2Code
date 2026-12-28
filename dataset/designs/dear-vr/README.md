@@ -1,6 +1,6 @@
 # dear-vr
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Dear Pictograph: Investigating the Role of Personalization and Immersion for Consuming and Enjoying Visualizations, p. 1, Fig. 1
 
-**Drawing source**  [PublishedDearVrGlyph.vue](../../glyphs/published-dear-vr/PublishedDearVrGlyph.vue)
+**Drawing source**  [PublishedDearVrGlyph.vue](PublishedDearVrGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

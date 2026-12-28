@@ -1,6 +1,6 @@
 # dataink-tree
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 DataInk: Direct and Creative Data-Oriented Drawing, p. 3, Fig. 2, panel c，为果树属性增加黑点，固定窗 1
 
-**Drawing source**  [DataInkTreeGlyph.vue](../../glyphs/data-ink-tree/DataInkTreeGlyph.vue)
+**Drawing source**  [DataInkTreeGlyph.vue](DataInkTreeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

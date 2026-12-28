@@ -1,6 +1,6 @@
 # gav-cell
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Geovisual analytics for self-organizing network data, p. 4, Fig. 5, panel b
 
-**Drawing source**  [GavCellGlyph.vue](../../glyphs/gav-cell/GavCellGlyph.vue)
+**Drawing source**  [GavCellGlyph.vue](GavCellGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

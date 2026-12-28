@@ -1,6 +1,6 @@
 # semiconlens-compound
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 SemiConLens: Visual Analytics for 2D Semiconductor Discovery, p. 6, Fig. 3
 
-**Drawing source**  [SemiConLensGlyph.vue](../../glyphs/semi-con-lens/SemiConLensGlyph.vue)
+**Drawing source**  [SemiConLensGlyph.vue](SemiConLensGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

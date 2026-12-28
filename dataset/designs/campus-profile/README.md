@@ -1,6 +1,6 @@
 # campus-profile
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visual Analytics Methods for Interactively Exploring the Campus Lifestyle, p. 4, Fig. 9
 
-**Drawing source**  [CampusProfileGlyph.vue](../../glyphs/campus-profile/CampusProfileGlyph.vue)
+**Drawing source**  [CampusProfileGlyph.vue](CampusProfileGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

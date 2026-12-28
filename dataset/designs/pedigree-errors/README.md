@@ -1,6 +1,6 @@
 # pedigree-errors
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualising Errors in Animal Pedigree Genotype Data, p. 8, Fig. 8
 
-**Drawing source**  [PedigreeErrorsGlyph.vue](../../glyphs/pedigree-errors/PedigreeErrorsGlyph.vue)
+**Drawing source**  [PedigreeErrorsGlyph.vue](PedigreeErrorsGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

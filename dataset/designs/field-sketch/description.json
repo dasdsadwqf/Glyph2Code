@@ -1,0 +1,146 @@
+{
+  "label": "2D Vector Fields · 手绘方向标记",
+  "checkedComponent": "FieldSketchGlyph.vue",
+  "verifiedInstances": 63,
+  "semantics": {
+    "summary": "复用手绘模板，在二维流场的采样位置用朝向和相对尺寸显示局部矢量。",
+    "entity": {
+      "evidence": "paper",
+      "text": "在二维矢量场的一个位置生成的手绘标记。不同底图可重复出现同一个标记。"
+    },
+    "fields": {
+      "data.bearing": {
+        "evidence": "observed",
+        "meaning": "笔画模板相对画面向右方向的旋转角。SVG 正角为顺时针。",
+        "unit": "度"
+      },
+      "data.frame": {
+        "evidence": "observed",
+        "meaning": "固定原窗的显示宽高。",
+        "unit": "原图像素"
+      },
+      "data.ink": {
+        "evidence": "observed",
+        "meaning": "原图笔画颜色。图 14 的红蓝区分作者用于讲解相反旋向的两组模板。",
+        "unit": null
+      },
+      "data.length": {
+        "evidence": "observed",
+        "meaning": "历史模板轴长度的像素估计，反映图中相对大小。",
+        "unit": "原图像素"
+      },
+      "data.shape.back": {
+        "evidence": "inferred",
+        "meaning": "箭翼沿头部方向的回缩。",
+        "unit": "轴长度倍数"
+      },
+      "data.shape.bend": {
+        "evidence": "inferred",
+        "meaning": "曲线箭杆控制点的相对偏移。",
+        "unit": "轴长度倍数"
+      },
+      "data.shape.first[]": {
+        "evidence": "inferred",
+        "meaning": "第一分支的起点横纵坐标、弯曲偏移和笔宽。",
+        "unit": "轴长度倍数"
+      },
+      "data.shape.headTurn": {
+        "evidence": "inferred",
+        "meaning": "箭翼相对箭杆头部切线的额外转角。",
+        "unit": "弧度"
+      },
+      "data.shape.kind": {
+        "evidence": "inferred",
+        "meaning": "轴线带箭头两翼，或两分支汇到尖端的模板。形状是对原手绘笔画的拟合。",
+        "unit": null
+      },
+      "data.shape.second[]": {
+        "evidence": "inferred",
+        "meaning": "第二分支的起点横纵坐标、弯曲偏移和笔宽。",
+        "unit": "轴长度倍数"
+      },
+      "data.shape.spread": {
+        "evidence": "inferred",
+        "meaning": "箭翼相对头部方向的横向张开。",
+        "unit": "轴长度倍数"
+      },
+      "data.shape.width": {
+        "evidence": "inferred",
+        "meaning": "箭杆端部及箭翼厚度的相对基准。",
+        "unit": "轴长度倍数"
+      },
+      "data.strength": {
+        "evidence": "implementation",
+        "meaning": "编辑时乘在模板轴长度和各笔画上的非负相对缩放。历史固定输入为 1，已观察大小由 length 承担。",
+        "unit": "倍率"
+      },
+      "data.tail": {
+        "evidence": "observed",
+        "meaning": "组件绘制笔画时用的局部锚点。从出版窗拟合。",
+        "unit": "原图像素"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "模板朝向",
+        "evidence": "paper",
+        "fields": [
+          "data.bearing"
+        ],
+        "mapping": "论文将局部矢量方向映射到手绘标记的旋转。已入库角度从原图笔画方向拟合。"
+      },
+      {
+        "channel": "整体尺寸",
+        "evidence": "paper",
+        "fields": [
+          "data.length",
+          "data.strength"
+        ],
+        "mapping": "论文以标记整体大小映射局部场强。组件用轴长和可编辑相对倍率缩放笔画，原始幅值与映射标尺未知。"
+      },
+      {
+        "channel": "图 14 的模板弯曲与颜色",
+        "evidence": "paper",
+        "fields": [
+          "data.shape.bend",
+          "data.ink"
+        ],
+        "mapping": "作者以蓝色顺时针弯箭和红色镜像弯箭分别示意顺时针、逆时针涡旋。颜色与弯曲在该图用于区分模板。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "曲率、笔宽和箭头细节是既定手绘模板的造型。论文的采样位置与画面放置有关，库存局部锚点来自裁图。",
+        "role": "笔画风格与局部锚点"
+      },
+      {
+        "evidence": "paper",
+        "meaning": "灰度 LIC 或涡量渲染是外部场的背景，不属于这一手绘标记。",
+        "role": "底图"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Interactive Exploratory Visualization of 2D Vector Fields",
+        "page": 3,
+        "figure": null
+      },
+      {
+        "paper": "Interactive Exploratory Visualization of 2D Vector Fields",
+        "page": 5,
+        "figure": 9
+      },
+      {
+        "paper": "Interactive Exploratory Visualization of 2D Vector Fields",
+        "page": 6,
+        "figure": 10
+      },
+      {
+        "paper": "Interactive Exploratory Visualization of 2D Vector Fields",
+        "page": 7,
+        "figure": 14
+      }
+    ]
+  }
+}

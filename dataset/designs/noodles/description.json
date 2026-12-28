@@ -1,0 +1,180 @@
+{
+  "label": "集合偏差分级圆盘",
+  "checkedComponent": "NoodlesGlyph.vue",
+  "verifiedInstances": 5,
+  "semantics": {
+    "summary": "分级不确定性圆盘显示同一网格位置的集合预报成员偏差。圆盘半径对应距集合均值的绝对偏差，颜色对应偏差秩。",
+    "entity": {
+      "evidence": "paper",
+      "text": "给定气象变量在一个网格位置的一组集合成员值。综述的五窗呈现同一圆盘从外向内构造的阶段。"
+    },
+    "fields": {
+      "data.display.layersLargestFirst[].fill": {
+        "evidence": "observed",
+        "meaning": "原图对应层的观测显示色。实测色级与论文公式有差异，原软件调色细则与差异成因未知。",
+        "unit": "RGB 颜色"
+      },
+      "data.display.layersLargestFirst[].rank": {
+        "evidence": "observed",
+        "meaning": "可归属的显示层在集合中的秩。仅观测到外包络而无法归属时为空。",
+        "unit": null
+      },
+      "data.display.layersLargestFirst[].rx": {
+        "evidence": "observed",
+        "meaning": "从源图测得的层横半径。",
+        "unit": "源布局像素"
+      },
+      "data.display.layersLargestFirst[].ry": {
+        "evidence": "observed",
+        "meaning": "从源图测得的层纵半径。",
+        "unit": "源布局像素"
+      },
+      "data.display.observedStageCutoff": {
+        "evidence": "observed",
+        "meaning": "构造示例中有直接图面证据的外层截止数。成品及最后一帧的精确绘制层数未见说明。",
+        "unit": "层"
+      },
+      "data.display.rankRadiiXY[]": {
+        "evidence": "observed",
+        "meaning": "按偏差秩保存的横向、纵向显示半径。未能分离、裁切或被挡的秩仍为空。",
+        "unit": "源布局像素"
+      },
+      "data.display.reportedMemberCount": {
+        "evidence": "paper",
+        "meaning": "原研究报告的集合成员数为 18。原窗中可逐层辨识的显示色数另计。",
+        "unit": "个"
+      },
+      "data.display.stagePresentation.connectors[]": {
+        "evidence": "observed",
+        "meaning": "原构造示例的白色箭头或省略号图元与位置。",
+        "unit": "源布局像素"
+      },
+      "data.display.stagePresentation.rim.semiAxes": {
+        "evidence": "observed",
+        "meaning": "原构造示例可见的外缘横、纵半轴，为独立的图面边缘观测。",
+        "unit": "源布局像素"
+      },
+      "data.layout.spacing": {
+        "evidence": "paper",
+        "meaning": "公式中的圆盘排布间距 g，作为半径的公共尺度。源图布局有独立的显示坐标，原绘图间距标定未知。",
+        "unit": "布局单位"
+      },
+      "data.options.globalMaxDeviation": {
+        "evidence": "paper",
+        "meaning": "整批相同气象变量共用的最大绝对偏差 Dm。未知域与已知零偏差分别处理。",
+        "unit": null
+      },
+      "data.options.outerRankLimit": {
+        "evidence": "implementation",
+        "meaning": "新记录中显示的最外层数目。分级颜色仍按完整集合排名计算。",
+        "unit": "层"
+      },
+      "data.options.rankShadeDivisor": {
+        "evidence": "implementation",
+        "meaning": "新数据色阶分母。未给出时按成员数减一处理，对单成员采用确定起始色。",
+        "unit": "无量纲"
+      },
+      "data.record.id": {
+        "evidence": "implementation",
+        "meaning": "调用者提供的集合记录标识。原图的网格位置和时点未知。",
+        "unit": null
+      },
+      "data.record.values[]": {
+        "evidence": "paper",
+        "meaning": "成员在同一网格位置的同一气象变量值。成员值的单位随气象变量而定，原图未给出该组数值与单位。",
+        "unit": null
+      },
+      "data.style.highColor": {
+        "evidence": "implementation",
+        "meaning": "新数据的最高秩配色端点。",
+        "unit": "RGB 颜色"
+      },
+      "data.style.lowColor": {
+        "evidence": "implementation",
+        "meaning": "新数据的最低秩配色端点。",
+        "unit": "RGB 颜色"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "同心圆盘半径",
+        "evidence": "paper",
+        "fields": [
+          "data.record.values[]",
+          "data.options.globalMaxDeviation",
+          "data.layout.spacing"
+        ],
+        "mapping": "先计算本集合的算术均值 M，再将绝对偏差 |ei−M| 由小到大排序。第 i 秩半径为 g×Di/(2×Dm)，所有位置共享气象变量的 Dm。"
+      },
+      {
+        "channel": "偏差秩颜色",
+        "evidence": "paper",
+        "fields": [
+          "data.record.values[]"
+        ],
+        "mapping": "论文的 18 成员色阶公式为 (i−1)/17，较大的圆盘更浅，较小的圆盘更深。"
+      },
+      {
+        "channel": "新记录的秩颜色",
+        "evidence": "implementation",
+        "fields": [
+          "data.record.values[]",
+          "data.options.rankShadeDivisor",
+          "data.style.lowColor",
+          "data.style.highColor"
+        ],
+        "mapping": "以秩减一除以显式分母得到混色比例，在给定的两个 RGB 端点间插值。"
+      },
+      {
+        "channel": "从大到小叠加的可见圆盘层数",
+        "evidence": "implementation",
+        "fields": [
+          "data.options.outerRankLimit",
+          "data.display.observedStageCutoff"
+        ],
+        "mapping": "先绘最大圆盘，按半径从大到小逐层覆盖。构造阶段只展示当时可证实的外层。显示截点改变层数，完整排序用的色阶仍保持固定。"
+      },
+      {
+        "channel": "固定原窗的层边界和显示色",
+        "evidence": "observed",
+        "fields": [
+          "data.display.rankRadiiXY[]",
+          "data.display.layersLargestFirst[].rank",
+          "data.display.layersLargestFirst[].rx",
+          "data.display.layersLargestFirst[].ry",
+          "data.display.layersLargestFirst[].fill"
+        ],
+        "mapping": "原图模式使用观测的横纵半径与逐层颜色。原图轻微拉伸时仍保留横、纵两项显示半径，原物理量和不可见层原值保持未知。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "构造图说明逐层叠加的顺序及省略的中间步骤。",
+        "role": "白色箭头与省略号"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "这些是图面显示特征。可见外缘单独核验，可明确识别的秩颜色另有观测。",
+        "role": "外缘、抗锯齿和原页面底色"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "白圆与字母来自综述排版，覆盖了第一构造阶段的一部分。",
+        "role": "综述的圆形面板标号 a"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Noodles: A Tool for Visualization of Numerical Weather Model Ensemble Uncertainty",
+        "page": 4,
+        "figure": 5
+      },
+      {
+        "paper": "Visualization and Visual Analysis of Ensemble Data: A Survey",
+        "page": 6,
+        "figure": 7
+      }
+    ]
+  }
+}

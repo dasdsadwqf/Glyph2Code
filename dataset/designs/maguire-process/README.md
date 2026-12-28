@@ -1,6 +1,6 @@
 # maguire-process
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Multi-Criteria Decision Analysis for Aiding Glyph Design, p. 5, Fig. 3
 
-**Drawing source**  [MaguireWorkflowGlyph.vue](../../glyphs/maguire-workflow/MaguireWorkflowGlyph.vue)
+**Drawing source**  [MaguireWorkflowGlyph.vue](../_shared/maguire-workflow/MaguireWorkflowGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

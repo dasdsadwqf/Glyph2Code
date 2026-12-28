@@ -1,6 +1,6 @@
 # animated-edge
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Animated Edge Textures in Node-Link Diagrams: a Design Space and Initial Evaluation, p. 2, Fig. 1
 
-**Drawing source**  [AnimatedEdgeGlyph.vue](../../glyphs/animated-edge/AnimatedEdgeGlyph.vue)
+**Drawing source**  [AnimatedEdgeGlyph.vue](AnimatedEdgeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

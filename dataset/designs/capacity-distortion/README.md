@@ -1,6 +1,6 @@
 # capacity-distortion
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Interpreting High-Dimensional Projections With Capacity, p. 11, Fig. 8
 
-**Drawing source**  [CapacityDistortionGlyph.vue](../../glyphs/capacity-distortion/CapacityDistortionGlyph.vue)
+**Drawing source**  [CapacityDistortionGlyph.vue](CapacityDistortionGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

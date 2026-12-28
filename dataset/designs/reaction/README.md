@@ -1,6 +1,6 @@
 # reaction
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 SynthLens: Visual Analytics for Facilitating Multi-Step Synthetic Route Design, p. 6, Fig. 4, panel D3, Reaction 62
 
-**Drawing source**  [SynthReactionGlyph.vue](../../glyphs/synth-reaction/SynthReactionGlyph.vue)
+**Drawing source**  [SynthReactionGlyph.vue](SynthReactionGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

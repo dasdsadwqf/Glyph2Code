@@ -1,0 +1,127 @@
+{
+  "label": "MAICo 钢琴卷帘",
+  "checkedComponent": "PianoRollGlyph.vue",
+  "verifiedInstances": 76,
+  "semantics": {
+    "summary": "用矩形呈现符号音符的音高、起始时间和时长。和声比较图以相对参照音的亮度为背景。",
+    "entity": {
+      "evidence": "paper",
+      "text": "单个符号音乐样本的钢琴卷帘。图 9 以不同参照音重复排列样本，部分固定窗跨多个叠放层。"
+    },
+    "fields": {
+      "baseKey": {
+        "evidence": "paper",
+        "meaning": "计算和声亮度时参照的十二平均律音级，C=0。图 9 从出版列位置和作者排列规则确定。",
+        "unit": "音级编号 0–11"
+      },
+      "display.background": {
+        "evidence": "observed",
+        "meaning": "图 3 和图 5(a) 从蓝色原图背景取样，用于直接重现该显示颜色。",
+        "unit": null
+      },
+      "display.noteHeight": {
+        "evidence": "observed",
+        "meaning": "两张出版示例的音符矩形高度中位数。",
+        "unit": "SVG 视图单位"
+      },
+      "display.pitchDomain": {
+        "evidence": "inferred",
+        "meaning": "从两个出版示例的音符纵向位置校准音高时使用的高低端点。",
+        "unit": "MIDI 半音编号"
+      },
+      "notes[][0]": {
+        "evidence": "paper",
+        "meaning": "音符的 MIDI 音高。图 9 从作者会话读取，图 3 与图 5(a) 按出版图像的纵向位置量化为整数代理。",
+        "unit": "MIDI 半音编号"
+      },
+      "notes[][1]": {
+        "evidence": "paper",
+        "meaning": "音符开始位置。图 9 用作者会话的量化时间步，图 3 与图 5(a) 用 0–100 归一化图宽。",
+        "unit": null
+      },
+      "notes[][2]": {
+        "evidence": "paper",
+        "meaning": "音符结束位置，与开始位置的差为持续时长。图 9 用作者会话时间步，两张示例以归一化图宽估计。",
+        "unit": null
+      },
+      "steps": {
+        "evidence": "paper",
+        "meaning": "序列总长度。图 9 使用作者会话的 64 个量化时间步，两张单独示例的 100 是归一化显示域。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "垂直位置",
+        "evidence": "paper",
+        "fields": [
+          "notes[][0]"
+        ],
+        "mapping": "每个矩形表示一个音符，音高越高越靠上。"
+      },
+      {
+        "channel": "水平位置与长度",
+        "evidence": "paper",
+        "fields": [
+          "notes[][1]",
+          "notes[][2]",
+          "steps"
+        ],
+        "mapping": "开始位置决定矩形左边缘，开始至结束的时长决定宽度，横向依据序列长度定标。"
+      },
+      {
+        "channel": "背景色",
+        "evidence": "paper",
+        "fields": [
+          "notes[][0]",
+          "baseKey"
+        ],
+        "mapping": "图 9 的五度圈以参照音对齐。按每个非同音级音符在圈上的亮、暗两侧计数，正对参照音的音级计入占优一侧。比例越高，Viridis 背景越接近黄色；比例越低越接近深紫。"
+      },
+      {
+        "channel": "出版显示校准",
+        "evidence": "observed",
+        "fields": [
+          "display.background",
+          "display.pitchDomain",
+          "display.noteHeight"
+        ],
+        "mapping": "原窗代理的背景、音高定标和矩形厚度用于重现两张蓝底示例。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "implementation",
+        "meaning": "黑白前景取决于背景对比度。和声亮度是符号音高关系，乐器音色和发声强度没有通过这个颜色通道表达。",
+        "role": "音符墨色"
+      },
+      {
+        "evidence": "paper",
+        "meaning": "图 9 的列标出参照音，卷帘之间重叠由全图布局造成。图层截断、重叠和切框均保留为来源状况。",
+        "role": "列与叠放"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+        "page": 5,
+        "figure": 3
+      },
+      {
+        "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+        "page": 6,
+        "figure": null
+      },
+      {
+        "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+        "page": 7,
+        "figure": 5
+      },
+      {
+        "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+        "page": 10,
+        "figure": 9
+      }
+    ]
+  }
+}

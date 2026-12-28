@@ -1,6 +1,6 @@
 # ensemble-modes
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Comparative visual analysis of vector field ensembles, p. 2, Fig. 1
 
-**Drawing source**  [EnsembleModesGlyph.vue](../../glyphs/ensemble-modes/EnsembleModesGlyph.vue)
+**Drawing source**  [EnsembleModesGlyph.vue](EnsembleModesGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

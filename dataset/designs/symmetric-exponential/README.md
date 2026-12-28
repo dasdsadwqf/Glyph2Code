@@ -1,6 +1,6 @@
 # symmetric-exponential
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Superquadric Glyphs for Symmetric Second-Order Tensors, p. 4, Fig. 2, panel a，第 1 行第 1 列
 
-**Drawing source**  [SymmetricTensorGlyph.vue](../../glyphs/symmetric-tensor/SymmetricTensorGlyph.vue)
+**Drawing source**  [SymmetricTensorGlyph.vue](../_shared/symmetric-tensor/SymmetricTensorGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

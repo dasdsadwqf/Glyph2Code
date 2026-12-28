@@ -1,6 +1,6 @@
 # dataquilt-coffee
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 This example uses source artwork. [Restore it locally](../../../PROTOCOL.md#local-artwork) with your own document.
 
@@ -8,7 +8,7 @@ This example uses source artwork. [Restore it locally](../../../PROTOCOL.md#loca
 
 DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizations, p. 1, Fig. 1
 
-**Drawing source**  [DataQuiltCoffeeGlyph.vue](../../glyphs/data-quilt-coffee/DataQuiltCoffeeGlyph.vue)
+**Drawing source**  [DataQuiltCoffeeGlyph.vue](DataQuiltCoffeeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

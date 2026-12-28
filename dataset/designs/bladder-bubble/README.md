@@ -1,6 +1,6 @@
 # bladder-bubble
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Bladder Runner: Visual Analytics for the Exploration of RT-Induced Bladder Toxicity in a Cohort Study, p. 5, Fig. 4
 
-**Drawing source**  [BladderBubbleGlyph.vue](../../glyphs/bladder-bubble/BladderBubbleGlyph.vue)
+**Drawing source**  [BladderBubbleGlyph.vue](BladderBubbleGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

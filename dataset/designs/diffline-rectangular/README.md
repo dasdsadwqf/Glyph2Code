@@ -1,6 +1,6 @@
 # diffline-rectangular
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visual Assessment of Alleged Plagiarism Cases, p. 8, Fig. 5, panel a
 
-**Drawing source**  [DifflineGlyph.vue](../../glyphs/diffline/DifflineGlyph.vue)
+**Drawing source**  [DifflineGlyph.vue](../_shared/diffline/DifflineGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

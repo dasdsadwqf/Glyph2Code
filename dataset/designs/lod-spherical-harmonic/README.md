@@ -1,6 +1,6 @@
 # lod-spherical-harmonic
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Real-Time Rendering Methods With Adaptive Levels of Detail for Fast Rendering of Parametric Objects on Modern GPUs, p. 2, Fig. 1, panel a
 
-**Drawing source**  [LodSphericalHarmonicGlyph.vue](../../glyphs/lod-spherical-harmonic/LodSphericalHarmonicGlyph.vue)
+**Drawing source**  [LodSphericalHarmonicGlyph.vue](LodSphericalHarmonicGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

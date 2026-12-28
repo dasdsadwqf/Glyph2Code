@@ -1,6 +1,6 @@
 # study-star
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Out of the Plane: Flower versus Star Glyphs to Support High-Dimensional Exploration in Two-Dimensional Embeddings, p. 2, Fig. 1
 
-**Drawing source**  [FlowerStarGlyph.vue](../../glyphs/flower-star/FlowerStarGlyph.vue)
+**Drawing source**  [FlowerStarGlyph.vue](../_shared/flower-star/FlowerStarGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

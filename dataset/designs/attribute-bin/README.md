@@ -1,6 +1,6 @@
 # attribute-bin
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visual-interactive Exploration of Interesting Multivariate Relations in Mixed Research Data Sets, p. 5, Fig. 2
 
-**Drawing source**  [BinAttributeGlyph.vue](../../glyphs/bin-attribute/BinAttributeGlyph.vue)
+**Drawing source**  [BinAttributeGlyph.vue](BinAttributeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

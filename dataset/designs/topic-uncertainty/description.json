@@ -1,0 +1,117 @@
+{
+  "label": "TopicPanorama · 匹配不确定性",
+  "checkedComponent": "TopicUncertaintyGlyph.vue",
+  "verifiedInstances": 11,
+  "semantics": {
+    "summary": "饼面用等角色块表示一个共同主题匹配到的语料库。外侧红轨上的两个滑块用夹角表示主题映射的不确定性。",
+    "entity": {
+      "evidence": "paper",
+      "text": "由不同语料库中对应主题匹配得到的共同主题节点。"
+    },
+    "fields": {
+      "display.sectors": {
+        "evidence": "observed",
+        "meaning": "按原画面读出的扇区范围与可见类别颜色别名。",
+        "unit": null
+      },
+      "display.sliderAngles": {
+        "evidence": "observed",
+        "meaning": "两个红滑块的 PDF 矢量尖端相对于内圆中心的角度，顺时针从屏幕正右开始。",
+        "unit": "度"
+      },
+      "options.angleRange": {
+        "evidence": "implementation",
+        "meaning": "成本可映射到的角度区间。实现使用显式线性标定。",
+        "unit": "度"
+      },
+      "options.corpora": {
+        "evidence": "implementation",
+        "meaning": "用于生成新数据时调用者指定的语料库 ID、显示顺序及颜色表。",
+        "unit": null
+      },
+      "options.costDomain": {
+        "evidence": "implementation",
+        "meaning": "由调用者指定、供多条新记录共用的成本范围。",
+        "unit": null
+      },
+      "record.corpora": {
+        "evidence": "paper",
+        "meaning": "被匹配到该共同主题的语料库集合。",
+        "unit": null
+      },
+      "record.uncertaintyCost": {
+        "evidence": "paper",
+        "meaning": "主题映射的匹配成本。较大的成本提示更高的不确定性，原图示例的成本未知。",
+        "unit": null
+      },
+      "sourceEvidence.sourceCorpusIdentitiesKnown": {
+        "evidence": "unknown",
+        "meaning": "固定窗两个印刷色块对应的具体语料库名称是否可辨认。",
+        "unit": null
+      },
+      "sourceEvidence.sourceOriginalCostToAngleFunctionKnown": {
+        "evidence": "unknown",
+        "meaning": "固定窗原成本到张角的标定函数是否已知。",
+        "unit": null
+      },
+      "sourceEvidence.sourceOriginalMatchingCostsKnown": {
+        "evidence": "unknown",
+        "meaning": "固定窗原始匹配成本是否可追溯，图9未给数值。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "饼图颜色",
+        "evidence": "paper",
+        "fields": [
+          "record.corpora",
+          "options.corpora"
+        ],
+        "mapping": "共同主题包含的每个匹配语料库使用一个对应颜色的扇区。"
+      },
+      {
+        "channel": "扇区角份额",
+        "evidence": "observed",
+        "fields": [
+          "record.corpora",
+          "display.sectors"
+        ],
+        "mapping": "图9 两类各半，表示两个成员。实现给每个成员等角面积，图9未提供新闻条数、权重或概率。"
+      },
+      {
+        "channel": "双滑块夹角",
+        "evidence": "paper",
+        "fields": [
+          "record.uncertaintyCost",
+          "display.sliderAngles"
+        ],
+        "mapping": "匹配更不确定时两个滑块间角度更大。红轨为滑块的位置参照。"
+      },
+      {
+        "channel": "共同角度标定",
+        "evidence": "implementation",
+        "fields": [
+          "record.uncertaintyCost",
+          "options.costDomain",
+          "options.angleRange"
+        ],
+        "mapping": "新输入按显式共同量程线性映射张角，两个滑块从共同中线等量分开。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "黑弧、两条斜黑引线和沿弧排版标题解释红滑块之间的夹角，原图中穿过两滑块。",
+        "role": "图9黑色角度标注"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "TopicPanorama: A Full Picture of Relevant Topics",
+        "page": 6,
+        "figure": 9
+      }
+    ]
+  }
+}

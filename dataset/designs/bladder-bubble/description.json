@@ -1,0 +1,80 @@
+{
+  "label": "Bladder Runner 体积与形态簇气泡",
+  "checkedComponent": "BladderBubbleGlyph.vue",
+  "verifiedInstances": 9,
+  "semantics": {
+    "summary": "用气泡面积显示单次膀胱体积，并用颜色与格内偏移标识形状聚类。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一名患者在一个离散放疗适应时点的一次膀胱观测。"
+    },
+    "fields": {
+      "anchor": {
+        "evidence": "observed",
+        "meaning": "估计的单窗布局锚点。",
+        "unit": "显示坐标"
+      },
+      "areaPerVolume": {
+        "evidence": "implementation",
+        "meaning": "将用户提供的同单位体积映射为绘制面积的共用比例。",
+        "unit": "显示面积/输入体积"
+      },
+      "cluster": {
+        "evidence": "observed",
+        "meaning": "形状聚类类别，当前原图为三种可见色。",
+        "unit": null
+      },
+      "offsets": {
+        "evidence": "implementation",
+        "meaning": "三个类别在矩阵格内的偏移。当前输入使用项目的绘制约定。",
+        "unit": "显示坐标"
+      },
+      "sourceEvidence.originalMedicalData": {
+        "evidence": "unknown",
+        "meaning": "原患者与时点 ID、绝对体积和单位、14 维形状描述、投影位置、GMS 带宽与原锚点。",
+        "unit": null
+      },
+      "volume": {
+        "evidence": "implementation",
+        "meaning": "新输入是膀胱体积。固定窗保留由气泡轮廓估计的面积等效量。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "圆面积",
+        "evidence": "paper",
+        "fields": [
+          "volume",
+          "areaPerVolume"
+        ],
+        "mapping": "气泡面积与膀胱体积成比例。组件根据面积求圆半径。"
+      },
+      {
+        "channel": "类别填色和格内偏移",
+        "evidence": "paper",
+        "fields": [
+          "cluster",
+          "offsets",
+          "anchor"
+        ],
+        "mapping": "颜色来自形状特征投影后分组的类别，格内位移也辅助区分这些类别。两通道与体积独立。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "中心暗化、边缘明暗用于原外观。矩阵行列分别提供患者和适应时间语境，冻结组件保持独立气泡。",
+        "role": "中心渐变和描边、矩阵背景"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Bladder Runner: Visual Analytics for the Exploration of RT-Induced Bladder Toxicity in a Cohort Study",
+        "page": 5,
+        "figure": 4,
+        "pdfSha256": "f95b404a1c2e7994dfc441391ccb07baec3a66ab46b0776ef111877896e88ab2"
+      }
+    ]
+  }
+}

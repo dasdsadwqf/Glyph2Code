@@ -1,6 +1,6 @@
 # vasabi-task
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 VASABI: Hierarchical User Profiles for Interactive Visual User Behaviour Analytics, p. 6, Fig. 5
 
-**Drawing source**  [VasabiTaskGlyph.vue](../../glyphs/vasabi-task/VasabiTaskGlyph.vue)
+**Drawing source**  [VasabiTaskGlyph.vue](VasabiTaskGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

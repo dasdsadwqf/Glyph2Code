@@ -1,6 +1,6 @@
 # tensor-box
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 An Evaluation of Glyph Perception for Real Symmetric Traceless Tensor Properties, p. 2, Fig. 2, panel a，B-T 组，S 等级 ++，b 等级 −
 
-**Drawing source**  [TensorGlyph.vue](../../glyphs/tensor/TensorGlyph.vue)
+**Drawing source**  [TensorGlyph.vue](../_shared/tensor/TensorGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

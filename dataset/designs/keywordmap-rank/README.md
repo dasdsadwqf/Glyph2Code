@@ -1,6 +1,6 @@
 # keywordmap-rank
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 KeywordMap: Attention-based Visual Exploration for Keyword Analysis, p. 8, Fig. 6, panel A
 
-**Drawing source**  [KeywordMapGlyph.vue](../../glyphs/keyword-map/KeywordMapGlyph.vue)
+**Drawing source**  [KeywordMapGlyph.vue](KeywordMapGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

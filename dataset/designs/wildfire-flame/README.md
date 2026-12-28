@@ -1,6 +1,6 @@
 # wildfire-flame
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 The Language of Infographics: Toward Understanding Conceptual Metaphor Use in Scientific Storytelling, p. 9, Fig. 8, panel b
 
-**Drawing source**  [WildfireFigure8Scoped.vue](../../glyphs/wildfire-flame/WildfireFigure8Scoped.vue)
+**Drawing source**  [WildfireFigure8Scoped.vue](WildfireFigure8Scoped.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

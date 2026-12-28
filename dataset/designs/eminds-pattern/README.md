@@ -1,6 +1,6 @@
 # eminds-pattern
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 EMINDS: Understanding User Behavior Progression for Mental Health Exploration on Social Media, p. 12, Fig. 8, panel 8(D)
 
-**Drawing source**  [EmindsPatternGlyph.vue](../../glyphs/eminds-pattern/EmindsPatternGlyph.vue)
+**Drawing source**  [EmindsPatternGlyph.vue](EmindsPatternGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

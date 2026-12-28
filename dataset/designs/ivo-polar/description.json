@@ -1,0 +1,219 @@
+{
+  "label": "GPUVis 极坐标柱图",
+  "checkedComponent": "IvoPolarGlyph.vue",
+  "verifiedInstances": 55,
+  "semantics": {
+    "summary": "文件系统层级节点的极坐标条形 glyph，扇区、半径和青色强度映射四个界面字段的显示编码。",
+    "entity": {
+      "evidence": "paper",
+      "text": "文件系统层级图中的一个节点，或固定窗中并列出现的若干该类节点。"
+    },
+    "fields": {
+      "radius": {
+        "evidence": "implementation",
+        "meaning": "节点外圈显示半径，也是组件中四根柱的上限半径。",
+        "unit": "像素"
+      },
+      "values[]": {
+        "evidence": "observed",
+        "meaning": "四个极坐标条形的 8 位显示码。原刊图 11 的数据流面板把四字段都写为 Integer。原文件值、单位及映射到显示码所用的范围和函数没有从该图恢复。",
+        "unit": "0–255 显示码"
+      },
+      "values[0]": {
+        "evidence": "inferred",
+        "meaning": "原界面字段 size 在屏幕坐标 0–78.75° 扇区的显示码，其原始值和量纲未知。",
+        "unit": "0–255 显示码"
+      },
+      "values[1]": {
+        "evidence": "inferred",
+        "meaning": "原界面字段 index 在屏幕坐标 78.75–168.75° 扇区的显示码，其原始值和量纲未知。",
+        "unit": "0–255 显示码"
+      },
+      "values[2]": {
+        "evidence": "inferred",
+        "meaning": "原界面字段 namesize 在屏幕坐标 168.75–258.75° 扇区的显示码，其原始值和量纲未知。",
+        "unit": "0–255 显示码"
+      },
+      "values[3]": {
+        "evidence": "inferred",
+        "meaning": "原界面字段 last 在屏幕坐标 258.75–360° 扇区的显示码，其原始值和量纲未知。",
+        "unit": "0–255 显示码"
+      },
+      "nativeProjection.center": {
+        "evidence": "observed",
+        "meaning": "对原刊原生网格定位的节点中心。",
+        "unit": "原生像素"
+      },
+      "nativeProjection.barScale": {
+        "evidence": "inferred",
+        "meaning": "原刊青色扇区统一半径标尺，由其他完整原窗校准。",
+        "unit": "原生像素"
+      },
+      "nativeProjection.outlineRadius": {
+        "evidence": "observed",
+        "meaning": "节点外圈半径，保留已有独立测量。",
+        "unit": "原生像素"
+      },
+      "nativeContext.center": {
+        "evidence": "observed",
+        "meaning": "当前原框内后层邻节点的原生圆心。",
+        "unit": "原生像素"
+      },
+      "nativeContext.outlineRadius": {
+        "evidence": "observed",
+        "meaning": "后层邻节点的圆轮廓半径。",
+        "unit": "原生像素"
+      },
+      "nativeContext.values[]": {
+        "evidence": "observed",
+        "meaning": "邻节点可见属性的显示码，空值保留未知。",
+        "unit": "0–255 显示码"
+      },
+      "nativeEdges[]": {
+        "evidence": "observed",
+        "unit": "原刊嵌图像素",
+        "meaning": "线段端点表示节点圆之外可复核的可见连接。采用原刊像素中心生成等宽黑色线。"
+      },
+      "nativeStack[]": {
+        "evidence": "observed",
+        "unit": null,
+        "meaning": "按黑色圆边在浅灰遮罩下的明度确定已证实的后方邻圆顺序。保留各圆可见显示码。"
+      },
+      "nativeRefinement.rimProfile": {
+        "evidence": "inferred",
+        "unit": "原刊嵌图像素",
+        "meaning": "用八个独立控制节点校准的中心偏差、轮廓半径偏移及圆边半宽。"
+      },
+      "nativeRefinement.maskedEdges[]": {
+        "evidence": "observed",
+        "unit": "原刊嵌图像素",
+        "meaning": "从浅灰圆底透出的连线只记录可核实的端点与半宽。留出同一线段的交错采样列用于验证。"
+      },
+      "nativeStack[].fadedSectorCode": {
+        "evidence": "inferred",
+        "unit": "0–255 显示码",
+        "meaning": "逐窗用邻圆半径与上方浅灰圆底重建可见青色，交错像素两组唯一一致时填入。"
+      },
+      "ivoNativeStacks[].equivalentDisplayCodeRanges": {
+        "meaning": "由原刊可见墨色和半径确认的邻层显示码范围。只有经过冻结视窗验证的码段会用于显示。",
+        "unit": "0–255 显示码",
+        "evidence": "inferred"
+      },
+      "ivoNativeRefinements.primaryStackIndex": {
+        "meaning": "可编辑主节点之前绘制的邻层个数。源图墨线经半透明圆盘变灰，可校对局部前后顺序。",
+        "unit": null,
+        "evidence": "observed"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "固定扇区位置",
+        "evidence": "inferred",
+        "fields": [
+          "values[0]",
+          "values[1]",
+          "values[2]",
+          "values[3]"
+        ],
+        "mapping": "图 11 以屏幕右向为 0°，顺时针四扇区依次对应 size、index、namesize、last。扇区顺序由图 12 同一文件层级的条形显示值对照推断。"
+      },
+      {
+        "channel": "四向柱径",
+        "evidence": "implementation",
+        "fields": [
+          "values[]",
+          "radius"
+        ],
+        "mapping": "各显示码线性控制其扇区相对外圈的半径。"
+      },
+      {
+        "channel": "青色亮度",
+        "evidence": "implementation",
+        "fields": [
+          "values[]"
+        ],
+        "mapping": "各显示码同时作为绿色与蓝色通道值。"
+      },
+      {
+        "channel": "青色扇区的原生离散位置与半径",
+        "evidence": "inferred",
+        "fields": [
+          "nativeProjection.center",
+          "nativeProjection.barScale",
+          "values[]"
+        ],
+        "mapping": "原生像素中心相对节点中心分配扇区，按显示码除以 255 后乘以共享半径。外圈半径与此标尺分别保留。"
+      },
+      {
+        "evidence": "observed",
+        "channel": "邻节点的扇区长度与填色",
+        "fields": [
+          "nativeContext.values[]"
+        ],
+        "mapping": "按同一半径和青色亮度规则绘制邻节点，主节点的编辑独立。"
+      },
+      {
+        "channel": "遮罩内的青色与可见半径",
+        "fields": [
+          "ivoNativeStacks[].equivalentDisplayCodeRanges"
+        ],
+        "mapping": "用同一可见色阶的已验证显示码区间生成邻层外观，显示时取区间下界；确切原码和文件属性未知。",
+        "evidence": "inferred"
+      },
+      {
+        "channel": "局部前后层顺序",
+        "fields": [
+          "ivoNativeRefinements.primaryStackIndex"
+        ],
+        "mapping": "按可核对的重叠顺序绘制半透明圆盘、圆边和扇区，主节点独立编辑。",
+        "evidence": "observed"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "外圈限定节点绘制范围，连线是文件层级关系，属于单节点的图面上下文。",
+        "role": "节点外圈及背景连接线"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "图 11 面板 D0–D3 为 index、size、last、namesize，图 12 为 size、last、namesize、index。四字段均标记 Integer。这是数据流选择器的字段顺序，显示槽位顺序需要图面交叉验证。",
+        "role": "数据流配置面板"
+      },
+      {
+        "evidence": "unknown",
+        "meaning": "节点对应的文件路径、四字段原始值、单位、归一化和视图间的绘图量化关系尚未恢复。",
+        "role": "文件路径与原字段"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "原图无可见条形时保留显示码未知，避免把遮挡或量化造成的缺失当作 0。",
+        "role": "未见墨迹"
+      },
+      {
+        "evidence": "observed",
+        "role": "已观测的局部前后关系",
+        "meaning": "在五个固定原框中，绘制从留出像素确认位于主节点后方的邻圆。"
+      },
+      {
+        "role": "可见连线背景",
+        "evidence": "observed",
+        "meaning": "原图的文件层级连线在节点下方单独绘制。露出的片段不参与四个数据扇区编码。"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Towards Utilizing GPUs in Information Visualization: A Model and Implementation of Image-Space Operations",
+        "page": 7,
+        "figure": 11,
+        "pdfSha256": "573ce6eff8d468345792fbc16d9fff08b29443725ecf3d5c065bcded4d52cbc4"
+      },
+      {
+        "paper": "Towards Utilizing GPUs in Information Visualization: A Model and Implementation of Image-Space Operations",
+        "page": 7,
+        "figure": 12,
+        "pdfSha256": "573ce6eff8d468345792fbc16d9fff08b29443725ecf3d5c065bcded4d52cbc4"
+      }
+    ]
+  }
+}

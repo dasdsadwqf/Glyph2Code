@@ -1,6 +1,6 @@
 # matchpad-abstract
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 MatchPad: Interactive Glyph-Based Visualization for Real-Time Sports Performance Analysis, p. 4, Fig. Table 1, panel Abstract Icon
 
-**Drawing source**  [MatchpadGlyph.vue](../../glyphs/matchpad/MatchpadGlyph.vue)
+**Drawing source**  [MatchpadGlyph.vue](../_shared/matchpad/MatchpadGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

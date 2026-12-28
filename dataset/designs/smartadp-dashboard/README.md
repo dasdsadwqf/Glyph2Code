@@ -1,6 +1,6 @@
 # smartadp-dashboard
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 SmartAdP: Visual Analytics of Large-scale Taxi Trajectories for Selecting Billboard Locations, p. 1, Fig. 1, panel D · C1 · 方案 #9
 
-**Drawing source**  [SmartAdpDashboardSource.vue](../../glyphs/smartadp-dashboard/SmartAdpDashboardSource.vue)
+**Drawing source**  [SmartAdpDashboardSource.vue](SmartAdpDashboardSource.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

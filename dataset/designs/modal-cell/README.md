@@ -1,6 +1,6 @@
 # modal-cell
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualizing Transportation Flows with Mode Split using Glyphs, p. 3, Fig. 3, panel A
 
-**Drawing source**  [ModalCellGlyph.vue](../../glyphs/modal-cell/ModalCellGlyph.vue)
+**Drawing source**  [ModalCellGlyph.vue](ModalCellGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

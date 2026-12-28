@@ -1,6 +1,6 @@
 # texture-line
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Design Characterization for Black-and-White Textures in Visualization, p. 3, Fig. Table 1
 
-**Drawing source**  [TextureTableGlyph.vue](../../glyphs/texture-table/TextureTableGlyph.vue)
+**Drawing source**  [TextureTableGlyph.vue](../_shared/texture-table/TextureTableGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

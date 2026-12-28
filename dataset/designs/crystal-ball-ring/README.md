@@ -1,6 +1,6 @@
 # crystal-ball-ring
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 CrystalBall: A Visual Analytic System for Future Event Discovery and Analysis from Social Media Data, p. 1, Fig. 1, panel B
 
-**Drawing source**  [ScopedCrystalBall.vue](../../glyphs/crystal-ball-flower/ScopedCrystalBall.vue)
+**Drawing source**  [ScopedCrystalBall.vue](../_shared/crystal-ball-flower/ScopedCrystalBall.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

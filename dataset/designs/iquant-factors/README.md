@@ -1,6 +1,6 @@
 # iquant-factors
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 iQUANT: Interactive Quantitative Investment Using Sparse Regression Factors, p. 6, Fig. 3, panel a
 
-**Drawing source**  [IquantFactorsGlyph.vue](../../glyphs/iquant-factors/IquantFactorsGlyph.vue)
+**Drawing source**  [IquantFactorsGlyph.vue](IquantFactorsGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

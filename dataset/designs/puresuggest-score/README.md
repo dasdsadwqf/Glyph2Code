@@ -1,6 +1,6 @@
 # puresuggest-score
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 PUREsuggest: Citation-based Literature Search and Visual Exploration with Keyword-controlled Rankings, p. 6, Fig. 5
 
-**Drawing source**  [PureSuggestScoreGlyph.vue](../../glyphs/pure-suggest-score/PureSuggestScoreGlyph.vue)
+**Drawing source**  [PureSuggestScoreGlyph.vue](PureSuggestScoreGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

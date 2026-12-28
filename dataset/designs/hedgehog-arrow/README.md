@@ -1,6 +1,6 @@
 # hedgehog-arrow
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Vector Field Analysis and Visualization through Variational Clustering, p. 2, Fig. 2, panel a
 
-**Drawing source**  [WindGlyph.vue](../../glyphs/wind/WindGlyph.vue)
+**Drawing source**  [WindGlyph.vue](../_shared/wind/WindGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

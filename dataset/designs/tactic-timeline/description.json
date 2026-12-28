@@ -1,0 +1,146 @@
+{
+  "label": "TacticFlow · 时间线战术",
+  "checkedComponent": "TacticFlowGlyph.vue",
+  "verifiedInstances": 22,
+  "semantics": {
+    "summary": "头、战术矩阵、尾和可展开空间热图以时间顺序描述持拍运动的战术。",
+    "entity": {
+      "evidence": "paper",
+      "text": "桑基图中的一个战术节点，汇总相应的一组回合。"
+    },
+    "fields": {
+      "after": {
+        "evidence": "observed",
+        "meaning": "由尾部颜色反推的战术后胜率代理。",
+        "unit": "0–1 显示比"
+      },
+      "before": {
+        "evidence": "observed",
+        "meaning": "有头部时由其颜色反推战术前胜率。原文以可导向该战术的先前战术胜率取平均。无头时输入值仅供占位。",
+        "unit": "0–1 显示比"
+      },
+      "context": {
+        "evidence": "observed",
+        "meaning": "头高相对主体高的比例，代表所示先前语境使用战术的相对规模。",
+        "unit": "0–1 显示比"
+      },
+      "continuing": {
+        "evidence": "observed",
+        "meaning": "采用该战术后继续出现后续战术的相对回合量。",
+        "unit": "0–1 显示比"
+      },
+      "events[].attributes": {
+        "evidence": "observed",
+        "meaning": "三行战术属性是否指定。空格表示未强调该属性值，未取得全部原值。",
+        "unit": "二元"
+      },
+      "events[].frequency": {
+        "evidence": "observed",
+        "meaning": "展开时球场小格中球落点的相对出现频度，来源没有时为空。",
+        "unit": "0–1 透明度"
+      },
+      "events[].player": {
+        "evidence": "paper",
+        "meaning": "该列由关注选手 IP 或对手方 OP 击球。",
+        "unit": null
+      },
+      "expanded": {
+        "evidence": "observed",
+        "meaning": "是否展示球场细节。",
+        "unit": "布尔"
+      },
+      "rallyMass": {
+        "evidence": "observed",
+        "meaning": "重绘将主体高度缩放到回合规模的显示因子。",
+        "unit": "相对显示高度"
+      },
+      "sourceEvidence.originalRallies": {
+        "evidence": "unknown",
+        "meaning": "原逐拍序列、准确回合数、真实胜率、未着色属性的取值及原始落点。",
+        "unit": null
+      },
+      "observedHeadColor": {
+        "meaning": "原刊显示中直接观测到的上下文头部颜色。",
+        "unit": "RGB",
+        "evidence": "observed"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "左头及主体高度",
+        "evidence": "paper",
+        "fields": [
+          "context",
+          "rallyMass"
+        ],
+        "mapping": "头的高度对应先前语境中该战术出现的回合数，主体的显示尺寸作为总体量级基准。"
+      },
+      {
+        "channel": "头尾色相和饱和度",
+        "evidence": "paper",
+        "fields": [
+          "before",
+          "after"
+        ],
+        "mapping": "头对应使用前，尾对应使用后。橙与青区分关注选手及对手获胜优势，接近中性色代表差距较小。"
+      },
+      {
+        "channel": "主体的列、行、填色及色相",
+        "evidence": "paper",
+        "fields": [
+          "events[].player",
+          "events[].attributes"
+        ],
+        "mapping": "一列对应一次事件，一行对应一个属性。实色标示该战术强调的属性值，色相区分击球方。"
+      },
+      {
+        "channel": "尾部收窄幅度",
+        "evidence": "paper",
+        "fields": [
+          "continuing",
+          "rallyMass"
+        ],
+        "mapping": "尾端高度表示尚有后续战术的回合量，前后高度之差表示至此结束的量。"
+      },
+      {
+        "channel": "球场格的位置与透明度",
+        "evidence": "paper",
+        "fields": [
+          "events[].frequency",
+          "events[].player",
+          "expanded"
+        ],
+        "mapping": "展开后按球在该次击球前的落点着色，颜色对应接球方即该事件击球者，透明度对应频度。"
+      },
+      {
+        "channel": "可见头部色",
+        "fields": [
+          "observedHeadColor"
+        ],
+        "mapping": "出现遮挡、滤镜或缺少原色标时保留可见颜色。输入实际胜率时重新计算颜色。",
+        "evidence": "implementation"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "选中高亮和球场引导线属于交互与定位。",
+        "role": "边缘高亮及球场框"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "TacticFlow: Visual Analytics of Ever-Changing Tactics in Racket Sports",
+        "page": 1,
+        "figure": 1,
+        "pdfSha256": "f7e5f1a3bffeb08dc32532b0e4e5a8d9244bc7e7495d4a59beae9cc14aed922f"
+      },
+      {
+        "paper": "TacticFlow: Visual Analytics of Ever-Changing Tactics in Racket Sports",
+        "page": 5,
+        "figure": 6,
+        "pdfSha256": "f7e5f1a3bffeb08dc32532b0e4e5a8d9244bc7e7495d4a59beae9cc14aed922f"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # enviropulse-radar
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 EnviroPulse: Providing Feedback about the Expected Affective Valence of the Environment, p. 6, Fig. 5
 
-**Drawing source**  [EnviroPulseGlyph.vue](../../glyphs/enviro-pulse/EnviroPulseGlyph.vue)
+**Drawing source**  [EnviroPulseGlyph.vue](../_shared/enviro-pulse/EnviroPulseGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

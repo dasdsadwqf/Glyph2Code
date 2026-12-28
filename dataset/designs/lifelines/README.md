@@ -1,6 +1,6 @@
 # lifelines
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Excentric Labeling: Dynamic Neighborhood Labeling for Data Visualization, p. 5, Fig. 8, panel Hosps.
 
-**Drawing source**  [LifeLinesGlyph.vue](../../glyphs/life-lines/LifeLinesGlyph.vue)
+**Drawing source**  [LifeLinesGlyph.vue](LifeLinesGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

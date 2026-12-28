@@ -1,6 +1,6 @@
 # glyphcreator-cancer
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 GlyphCreator: Towards Example-based Automatic Generation of Circular Glyphs, p. 6, Fig. 7, panel e
 
-**Drawing source**  [GlyphCreatorCancer.vue](../../glyphs/glyph-creator-cancer/GlyphCreatorCancer.vue)
+**Drawing source**  [GlyphCreatorCancer.vue](GlyphCreatorCancer.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

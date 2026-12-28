@@ -1,6 +1,6 @@
 # scalar-uncertainty
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Uni- and Multi-modal Uncertainty Visualization in 2D Scalar Field Ensembles, p. 3, Fig. 2
 
-**Drawing source**  [ScalarUncertaintyGlyph.vue](../../glyphs/scalar-uncertainty/ScalarUncertaintyGlyph.vue)
+**Drawing source**  [ScalarUncertaintyGlyph.vue](ScalarUncertaintyGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

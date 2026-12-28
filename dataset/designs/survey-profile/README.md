@@ -1,6 +1,6 @@
 # survey-profile
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 A Systematic Review of Experimental Studies on Data Glyphs, p. 9, Fig. Table 8
 
-**Drawing source**  [SurveyProfileGlyph.vue](../../glyphs/survey-profile/SurveyProfileGlyph.vue)
+**Drawing source**  [SurveyProfileGlyph.vue](SurveyProfileGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

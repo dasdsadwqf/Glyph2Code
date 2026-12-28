@@ -1,6 +1,6 @@
 # algebraic-tensor
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 An Algebraic Process for Visualization Design, p. 5, Fig. 4
 
-**Drawing source**  [AlgebraicTensorGlyph.vue](../../glyphs/algebraic-tensor/AlgebraicTensorGlyph.vue)
+**Drawing source**  [AlgebraicTensorGlyph.vue](AlgebraicTensorGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

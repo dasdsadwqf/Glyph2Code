@@ -1,6 +1,6 @@
 # wall-shear-stress
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Comparative Blood Flow Visualization for Cerebral Aneurysm Treatment Assessment, p. 5, Fig. 3, panel Zoom 1
 
-**Drawing source**  [WallShearStressGlyph.vue](../../glyphs/wall-shear-stress/WallShearStressGlyph.vue)
+**Drawing source**  [WallShearStressGlyph.vue](WallShearStressGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

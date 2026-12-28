@@ -1,0 +1,137 @@
+{
+  "label": "球拍运动 · 击球事件",
+  "checkedComponent": "RacquetEventGlyph.vue",
+  "verifiedInstances": 3,
+  "semantics": {
+    "summary": "图 7 分别展示网球落点与姿势、羽毛球出球速度与击球高度、羽毛球运动员站位与握拍。中心形状同时显示击球技术。",
+    "entity": {
+      "evidence": "paper",
+      "text": "球拍运动中的一次击球事件。"
+    },
+    "fields": {
+      "options.heightCuts": {
+        "evidence": "implementation",
+        "meaning": "新例给出两个递增阈值，把连续击球高度分成三档。论文确认三档，具体阈值未知。",
+        "unit": "与输入高度一致"
+      },
+      "options.speedCuts": {
+        "evidence": "implementation",
+        "meaning": "新例的速度分档阈值，与高度阈值独立。原作者速度分档范围未知。",
+        "unit": "与输入速度一致"
+      },
+      "record.ballPos": {
+        "evidence": "implementation",
+        "meaning": "网球落地所在区域。新输入按从零起算的行、列选择 3×4 球场格位。",
+        "unit": "格位索引"
+      },
+      "record.grip": {
+        "evidence": "paper",
+        "meaning": "羽毛球选手击球时用正手还是反手握拍。",
+        "unit": null
+      },
+      "record.height": {
+        "evidence": "paper",
+        "meaning": "羽毛球与球拍接触时的离地高度。图 7 未提供物理数值或单位标注。",
+        "unit": null
+      },
+      "record.playerPos": {
+        "evidence": "implementation",
+        "meaning": "运动员击球时的站位。新例使用左、右半场类别。",
+        "unit": null
+      },
+      "record.speed": {
+        "evidence": "paper",
+        "meaning": "羽毛球撞拍后即刻的出球速度。图 7 未提供物理数值或单位标注。",
+        "unit": null
+      },
+      "record.strikePose": {
+        "evidence": "implementation",
+        "meaning": "网球选手击球时的姿势类别。新例使用显式四个槽位，原图未给槽位到姿势名的对应表。",
+        "unit": "姿势槽位索引"
+      },
+      "record.strikeTech": {
+        "evidence": "paper",
+        "meaning": "击球技术类别。论文将网球区分为发球、进攻、防守、控制等，羽毛球区分为发球、前场、后场、中场等。",
+        "unit": null
+      },
+      "record.variant": {
+        "evidence": "paper",
+        "meaning": "对应图 7(A)、7(B1) 和 7(B2) 的编码配置。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "显示结构",
+        "evidence": "paper",
+        "fields": [
+          "record.variant"
+        ],
+        "mapping": "A 用矩阵和四槽外环，B1 用高度条和速度外弧，B2 用站位两格和握拍半环。"
+      },
+      {
+        "channel": "矩阵位置与灰度",
+        "evidence": "paper",
+        "fields": [
+          "record.ballPos",
+          "record.playerPos"
+        ],
+        "mapping": "A 加深对应落点的二维格；B2 加深对应运动员站位的格。"
+      },
+      {
+        "channel": "中心形状",
+        "evidence": "implementation",
+        "fields": [
+          "record.strikeTech"
+        ],
+        "mapping": "形状编码技术类别。新例用独立的形状分配，原图双尖形和圆形对应的具体类别未知。"
+      },
+      {
+        "channel": "外环激活扇区",
+        "evidence": "implementation",
+        "fields": [
+          "record.strikePose",
+          "record.grip"
+        ],
+        "mapping": "击球姿势显示在四个槽位之一，握拍显示在两个半环之一。新例设置明确的槽位顺序，原图类别与扇区的精确映射未知。"
+      },
+      {
+        "channel": "外环弧长",
+        "evidence": "implementation",
+        "fields": [
+          "record.speed",
+          "options.speedCuts"
+        ],
+        "mapping": "羽毛球出球速度分档越高，圆形条越长。新输入按显式速度阈值分档。"
+      },
+      {
+        "channel": "内侧条高",
+        "evidence": "paper",
+        "fields": [
+          "record.height",
+          "options.heightCuts"
+        ],
+        "mapping": "羽毛球击球高度分为三档，档位越高条越高。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "原图三条引线从 glyph 指向裁框外的属性名和说明。原窗右边缘保留引线截断。",
+        "role": "属性引线"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "图 7 使用灰阶呈现示意。浅色剩余槽位和圆周标识可选位置。",
+        "role": "纸面灰阶和参考轨道"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Visual Analytics of Multivariate Event Sequence Data in Racquet Sports",
+        "page": 7,
+        "figure": 7
+      }
+    ]
+  }
+}

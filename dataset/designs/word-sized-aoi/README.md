@@ -1,6 +1,6 @@
 # word-sized-aoi
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Word-Sized Graphics for Scientific Texts, p. 2, Fig. 1, panel c
 
-**Drawing source**  [WordSizedAoiGlyph.vue](../../glyphs/word-sized-aoi/WordSizedAoiGlyph.vue)
+**Drawing source**  [WordSizedAoiGlyph.vue](WordSizedAoiGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # viscas-location
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visual Cascade Analytics of Large-Scale Spatiotemporal Data, p. 10, Fig. 8
 
-**Drawing source**  [VisCasLocationGlyph.vue](../../glyphs/vis-cas-location/VisCasLocationGlyph.vue)
+**Drawing source**  [VisCasLocationGlyph.vue](VisCasLocationGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # merge-consistency-deviation
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 A Structural Average of Labeled Merge Trees for Uncertainty Visualization, p. 7, Fig. 9, panel 中栏
 
-**Drawing source**  [MergeConsistencyGlyph.vue](../../glyphs/merge-consistency/MergeConsistencyGlyph.vue)
+**Drawing source**  [MergeConsistencyGlyph.vue](../_shared/merge-consistency/MergeConsistencyGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

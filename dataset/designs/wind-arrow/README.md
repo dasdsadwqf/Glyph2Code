@@ -1,6 +1,6 @@
 # wind-arrow
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Glyphs for visualizing uncertainty in vector fields, p. 20, Fig. 19, panel 图板中的项目窗 :9
 
-**Drawing source**  [WindGlyph.vue](../../glyphs/wind/WindGlyph.vue)
+**Drawing source**  [WindGlyph.vue](../_shared/wind/WindGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

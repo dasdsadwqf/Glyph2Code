@@ -1,6 +1,6 @@
 # westin-ellipsoid
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 A Topologically-Informed Hyperstreamline Seeding Method for Alignment Tensor Fields, p. 4, Fig. 3, panel 参数网格第 1 行第 6 列
 
-**Drawing source**  [AlignmentEllipsoidGlyph.vue](../../glyphs/alignment-ellipsoid/AlignmentEllipsoidGlyph.vue)
+**Drawing source**  [AlignmentEllipsoidGlyph.vue](AlignmentEllipsoidGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

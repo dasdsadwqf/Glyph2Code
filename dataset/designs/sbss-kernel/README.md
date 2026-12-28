@@ -1,6 +1,6 @@
 # sbss-kernel
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Data Type Agnostic Visual Sensitivity Analysis, p. 8, Fig. 10
 
-**Drawing source**  [ScoredSbssKernelGlyph.vue](../../glyphs/sbss-kernel/ScoredSbssKernelGlyph.vue)
+**Drawing source**  [ScoredSbssKernelGlyph.vue](ScoredSbssKernelGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

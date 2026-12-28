@@ -1,6 +1,6 @@
 # weighted-adjacency
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Weighted graph comparison techniques for brain connectivity analysis, p. 5, Fig. 4
 
-**Drawing source**  [WeightedAdjacencyGlyph.vue](../../glyphs/weighted-adjacency/WeightedAdjacencyGlyph.vue)
+**Drawing source**  [WeightedAdjacencyGlyph.vue](WeightedAdjacencyGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # graph-set-relation
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visual Analysis of Set Relations in a Graph, p. 4, Fig. 2, panel a
 
-**Drawing source**  [GraphSetRelationGlyph.vue](../../glyphs/graph-set-relation/GraphSetRelationGlyph.vue)
+**Drawing source**  [GraphSetRelationGlyph.vue](GraphSetRelationGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

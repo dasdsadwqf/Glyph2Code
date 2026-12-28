@@ -1,0 +1,92 @@
+{
+  "label": "RankExplorer · 流入流出",
+  "checkedComponent": "RankExplorerGlyph.vue",
+  "verifiedInstances": 5,
+  "semantics": {
+    "summary": "用叠放色段显示某排名层相邻时点的成员来源或去向。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个排名层级在一个时间单元的流入或流出分布。"
+    },
+    "fields": {
+      "beta": {
+        "evidence": "paper",
+        "meaning": "控制跨层距离贡献的非负倍率，研究图例的 β 另见每例出处。",
+        "unit": null
+      },
+      "currentLayer": {
+        "evidence": "implementation",
+        "meaning": "调用方使用公式缩放时指定的当前层号。",
+        "unit": "层序号"
+      },
+      "mode": {
+        "evidence": "implementation",
+        "meaning": "流入或流出堆叠条渲染模式。",
+        "unit": null
+      },
+      "scaling": {
+        "evidence": "implementation",
+        "meaning": "选择直接显示权重或按真实层距离再缩放。",
+        "unit": null
+      },
+      "segments[].category": {
+        "evidence": "observed",
+        "meaning": "按原图上下顺序保留的类别颜色索引。",
+        "unit": null
+      },
+      "segments[].layer": {
+        "evidence": "implementation",
+        "meaning": "调用方在论文缩放模式下提供每段实际的层号。",
+        "unit": "层序号"
+      },
+      "segments[].weight": {
+        "evidence": "observed",
+        "meaning": "固定图色段显示权重，按可见分界估计。",
+        "unit": "相对权重"
+      },
+      "sourceEvidence.originalRanksAndWeights": {
+        "evidence": "unknown",
+        "meaning": "项级排行、每段精确层号和缩放前总体权重。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "叠放顺序、颜色与段高",
+        "evidence": "paper",
+        "fields": [
+          "segments[].category",
+          "segments[].weight"
+        ],
+        "mapping": "按层顺序堆叠。白色表示首次出现，深绿可标重复出现，放大时深红和深绿分别指示上层与下层。段高显示相对份额。"
+      },
+      {
+        "channel": "按层距离调整段高",
+        "evidence": "implementation",
+        "fields": [
+          "scaling",
+          "beta",
+          "currentLayer",
+          "segments[].layer",
+          "segments[].weight"
+        ],
+        "mapping": "论文式模式在有真实层编号时按距离和 β 重加权。当前层倍数定义为 1，以遵循作者关于 β 为 0 的文字说明。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "固定框中的色条是单元，其余图层为解释背景。",
+        "role": "色条边框、趋势流带、图例标注和比较标题"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "RankExplorer: Visualization of Ranking Changes in Large Time Series Data",
+        "page": 5,
+        "figure": 5,
+        "pdfSha256": "adfb7e6e9b1f3830dceac0b0efe88024de560667ef3fe6ea9686ebea9563cde8"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # particle-spot
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Pointillist and Glyph-based Visualization of Nanoparticles in Formation, p. 4, Fig. 3
 
-**Drawing source**  [ParticleSpotGlyph.vue](../../glyphs/particle-spot/ParticleSpotGlyph.vue)
+**Drawing source**  [ParticleSpotGlyph.vue](ParticleSpotGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

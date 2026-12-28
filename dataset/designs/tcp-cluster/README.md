@@ -1,6 +1,6 @@
 # tcp-cluster
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visual Analysis of Tumor Control Models for Prediction of Radiotherapy Response, p. 6, Fig. Figure 7
 
-**Drawing source**  [TcpClusterGlyph.vue](../../glyphs/tcp-cluster/TcpClusterGlyph.vue)
+**Drawing source**  [TcpClusterGlyph.vue](TcpClusterGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,10 +1,10 @@
 # asymmetric-tensor
 
-[Design index](../../) · Catalog only · No scored task
+[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
 
 ![Component rendering](example.png)
 
-**Component**  [AsymmetricTensorGlyph.vue](../../../dataset/glyphs/asymmetric-tensor/AsymmetricTensorGlyph.vue)
+**Component**  [AsymmetricTensorGlyph.vue](AsymmetricTensorGlyph.vue)
 
 **Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
@@ -32,6 +32,6 @@
 }
 ~~~
 
-**Instance**  `620e2649d95e-p006-296946a5a4:1` · [Instance metadata](../../instances.json)
+**Instance**  `620e2649d95e-p006-296946a5a4:1` · [Instance metadata](../../glyphs/index.json)
 
 Glyphs for Asymmetric Second-Order 2D Tensors, p. 6, Fig. 4, panel 第 1 面板，第 1 行，第 1 列

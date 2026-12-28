@@ -1,6 +1,6 @@
 # flow-detail
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty, p. 3, Fig. 4, panel a
 
-**Drawing source**  [FlowDetailGlyph.vue](../../glyphs/flow-detail/FlowDetailGlyph.vue)
+**Drawing source**  [FlowDetailGlyph.vue](FlowDetailGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

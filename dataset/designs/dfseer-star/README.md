@@ -1,6 +1,6 @@
 # dfseer-star
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 DFSeer: A Visual Analytics Approach to Facilitate Model Selection for Demand Forecasting, p. 5, Fig. 3, panel d
 
-**Drawing source**  [native-star-reference.js](../../glyphs/dfseer-star/native-star-reference.js) · [DFSeerGlyph.vue](../../glyphs/df-seer/DFSeerGlyph.vue)
+**Drawing source**  [native-star-reference.js](native-star-reference.js) · [DFSeerGlyph.vue](../_shared/df-seer/DFSeerGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

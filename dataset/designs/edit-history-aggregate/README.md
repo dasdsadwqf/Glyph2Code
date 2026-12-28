@@ -1,6 +1,6 @@
 # edit-history-aggregate
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Edit-History Vis: An Interactive Visual Exploration and Analysis on Wikipedia Edit History, p. 4, Fig. 4, panel Aggregation glyph
 
-**Drawing source**  [EditHistoryAggregateGlyph.vue](../../glyphs/edit-history-aggregate/EditHistoryAggregateGlyph.vue)
+**Drawing source**  [EditHistoryAggregateGlyph.vue](EditHistoryAggregateGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

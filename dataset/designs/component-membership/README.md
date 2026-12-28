@@ -1,6 +1,6 @@
 # component-membership
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Pie Chart Glyph Visualization of Uncertain Connected Components, p. 2, Fig. 1, panel b
 
-**Drawing source**  [ComponentPieGlyph.vue](../../glyphs/component-pie/ComponentPieGlyph.vue)
+**Drawing source**  [ComponentPieGlyph.vue](ComponentPieGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

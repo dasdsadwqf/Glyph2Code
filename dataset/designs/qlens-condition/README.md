@@ -1,6 +1,6 @@
 # qlens-condition
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 QLens: Visual Analytics of MUlti-step Problem-solving Behaviors for Improving Question Design, p. 6, Fig. 7, panel a
 
-**Drawing source**  [QLensConditionGlyph.vue](../../glyphs/q-lens-condition/QLensConditionGlyph.vue)
+**Drawing source**  [QLensConditionGlyph.vue](QLensConditionGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

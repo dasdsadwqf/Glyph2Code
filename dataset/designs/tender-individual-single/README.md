@@ -1,6 +1,6 @@
 # tender-individual-single
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Glyph-Based Comparative Visualization for Diffusion Tensor Fields, p. 4, Fig. 4, panel b，第 1 行第 1 列
 
-**Drawing source**  [TenderGlyph.vue](../../glyphs/tender/TenderGlyph.vue)
+**Drawing source**  [TenderGlyph.vue](../_shared/tender/TenderGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

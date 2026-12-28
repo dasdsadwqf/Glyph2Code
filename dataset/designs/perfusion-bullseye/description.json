@@ -1,0 +1,127 @@
+{
+  "label": "静息与负荷心肌灌注",
+  "checkedComponent": "PerfusionBullseyeGlyph.vue",
+  "verifiedInstances": 1,
+  "semantics": {
+    "summary": "将左心室的分段灌注指标排成牛眼图，每个解剖层同时呈现静息与负荷。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一次左心室心肌灌注结果。扇区对应解剖分段，环内成对显示静息与负荷。"
+    },
+    "fields": {
+      "data.display.centerAppearance": {
+        "evidence": "observed",
+        "meaning": "为来源对照保留的中央颜色轮廓，来源数值未知。",
+        "unit": null
+      },
+      "data.display.segments": {
+        "evidence": "observed",
+        "meaning": "在综述图固定窗的各扇区内部取样所得代表色。",
+        "unit": null
+      },
+      "data.record.colorDomain": {
+        "evidence": "implementation",
+        "meaning": "输入者指定、对两种状态都适用的色标量程。",
+        "unit": null
+      },
+      "data.record.colorStops": {
+        "evidence": "implementation",
+        "meaning": "输入者指定的共用渐变色标。",
+        "unit": null
+      },
+      "data.record.parameter": {
+        "evidence": "paper",
+        "meaning": "两种状态共同呈现的灌注指标名。原研究图 4 使用峰值增强。",
+        "unit": null
+      },
+      "data.record.segments[*].id": {
+        "evidence": "paper",
+        "meaning": "AHA 心肌分段编号。基底部为 1–6，中部为 7–12，心尖部为 13–16，第 17 段为中心心尖。",
+        "unit": null
+      },
+      "data.record.segments[*].rest": {
+        "evidence": "paper",
+        "meaning": "该解剖分段的静息灌注指标值。缺测使用 null。",
+        "unit": null
+      },
+      "data.record.segments[*].stress": {
+        "evidence": "paper",
+        "meaning": "该解剖分段的负荷灌注指标值。缺测使用 null。",
+        "unit": null
+      },
+      "data.sourceEvidence.originalApexMeasurements": {
+        "evidence": "unknown",
+        "meaning": "综述底图中央是否对应原第 17 段，以及相关测量值。",
+        "unit": null
+      },
+      "data.sourceEvidence.originalColorDomain": {
+        "evidence": "unknown",
+        "meaning": "综述底图色标对应的原始数值范围。",
+        "unit": null
+      },
+      "data.sourceEvidence.originalParameterInSurvey": {
+        "evidence": "unknown",
+        "meaning": "综述底图采用的具体灌注参数。",
+        "unit": null
+      },
+      "data.sourceEvidence.originalValues": {
+        "evidence": "unknown",
+        "meaning": "综述底图分段的原始静息与负荷灌注指标。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "角度与半径",
+        "evidence": "paper",
+        "fields": [
+          "data.record.segments[*].id"
+        ],
+        "mapping": "同心层由内向外对应心尖、中、基底。各层从上方起逆时针排布解剖分段。"
+      },
+      {
+        "channel": "径向内外半环",
+        "evidence": "paper",
+        "fields": [
+          "data.record.segments[*].rest",
+          "data.record.segments[*].stress"
+        ],
+        "mapping": "同一解剖层的内半环对应静息，外半环对应负荷。"
+      },
+      {
+        "channel": "颜色",
+        "evidence": "implementation",
+        "fields": [
+          "data.record.segments[*].rest",
+          "data.record.segments[*].stress",
+          "data.record.colorDomain",
+          "data.record.colorStops"
+        ],
+        "mapping": "以同一量程归一化两种状态的指标值，再按同一色标分段插值。缺测采用独立浅灰。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "划分解剖分段，线宽和外圈留白为排版样式。",
+        "role": "分隔线"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "综述比较图的中央可见绿色图形。原研究图 4 说明其采集缺少第 17 段。中央色不映射为综述底图的测量。",
+        "role": "出版物中央外观"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "A Survey of Medical Visualization Through the Lens of Metaphors",
+        "page": 15,
+        "figure": 13
+      },
+      {
+        "paper": "Integrated Visualization of Morphologic and Perfusion Data for the Analysis of Coronary Artery Disease",
+        "page": 4
+      }
+    ]
+  }
+}

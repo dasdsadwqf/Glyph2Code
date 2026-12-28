@@ -1,0 +1,111 @@
+{
+  "label": "NFT 项目状态",
+  "checkedComponent": "NFTracerProjectStatusGlyph.vue",
+  "verifiedInstances": 1,
+  "semantics": {
+    "summary": "用项目图标、利益相关者占比和四种外环数值呈现一个 NFT 项目的状态。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个 NFT 项目在所选时间窗内的状态。"
+    },
+    "fields": {
+      "data.display.logo": {
+        "evidence": "observed",
+        "meaning": "从固定窗内官方项目标记量测出的独立色块输入。",
+        "unit": "图标色块"
+      },
+      "data.display.observedMetrics": {
+        "evidence": "inferred",
+        "meaning": "由出版外环四个弧段的角度估算的显示比例。",
+        "unit": "四分之一圆比例"
+      },
+      "data.display.observedShares": {
+        "evidence": "inferred",
+        "meaning": "由出版饼形的角度估算的角色占比。",
+        "unit": "角度换算比例"
+      },
+      "data.record.logo": {
+        "evidence": "implementation",
+        "meaning": "可选的项目身份图标。接口允许输入颜色表和行列编码，0 为透明格。",
+        "unit": "图标色块"
+      },
+      "data.record.normalizedMetrics.imp": {
+        "evidence": "paper",
+        "meaning": "影响动态 Impact Dynamics 的归一化值。",
+        "unit": "0–1"
+      },
+      "data.record.normalizedMetrics.m1": {
+        "evidence": "paper",
+        "meaning": "近因性 Recency，输入为原系统或调用者预先归一化的值。",
+        "unit": "0–1"
+      },
+      "data.record.normalizedMetrics.m2": {
+        "evidence": "paper",
+        "meaning": "偏好连接 Preferential Attachment 的归一化值。",
+        "unit": "0–1"
+      },
+      "data.record.normalizedMetrics.m3": {
+        "evidence": "paper",
+        "meaning": "倾向 Propensity 的归一化值。",
+        "unit": "0–1"
+      },
+      "data.record.projectName": {
+        "evidence": "implementation",
+        "meaning": "调用者可提供的项目名称，用于图元可访问标签。",
+        "unit": "文本"
+      },
+      "data.record.roleCounts": {
+        "evidence": "paper",
+        "meaning": "当前时间窗的买家、卖家和持有者计数。",
+        "unit": "计数"
+      },
+      "source.originalProjectAndValues": {
+        "evidence": "unknown",
+        "meaning": "本出版示意的明确项目识别、所选日期、原始计数、模型值及完整归一化输入。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "内饼扇区颜色和角度",
+        "evidence": "paper",
+        "fields": [
+          "data.record.roleCounts",
+          "data.display.observedShares"
+        ],
+        "mapping": "紫色代表买家、浅紫代表卖家、灰色代表持有者。新记录用已知角色总计数计算占比。"
+      },
+      {
+        "channel": "外环四个固定槽的有色弧长",
+        "evidence": "paper",
+        "fields": [
+          "data.record.normalizedMetrics.m1",
+          "data.record.normalizedMetrics.m2",
+          "data.record.normalizedMetrics.m3",
+          "data.record.normalizedMetrics.imp",
+          "data.display.observedMetrics"
+        ],
+        "mapping": "从顶部开始顺时针为 M1、M3、IMP、M2，各槽用本指标归一化比例乘以 90°。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "使用项目官方 logo 或传入的分类图标标识身份，独立于数值数据。",
+        "role": "中心项目标记"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "出版图用这些图形指注数值槽、扇区和项目标记。",
+        "role": "引线、端点圆和 0–1 弧形尺"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "<i>NFTracer</i>: Tracing NFT Impact Dynamics in Transaction-Flow Substitutive Systems With Visual Analytics",
+        "page": 11,
+        "figure": 9
+      }
+    ]
+  }
+}

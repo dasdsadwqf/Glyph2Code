@@ -1,6 +1,6 @@
 # dataquilt-juice-box
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizations, p. 8, Fig. 10, panel right
 
-**Drawing source**  [DataQuiltCalorieBoxGlyph.vue](../../glyphs/dataquilt-juice-box/DataQuiltCalorieBoxGlyph.vue)
+**Drawing source**  [DataQuiltCalorieBoxGlyph.vue](DataQuiltCalorieBoxGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

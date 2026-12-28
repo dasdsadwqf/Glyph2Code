@@ -1,6 +1,6 @@
 # charticulator-bookshelf
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Charticulator: Interactive Construction of Bespoke Chart Layouts, p. 4, Fig. 3, panel 右侧 Chart-level
 
-**Drawing source**  [BookshelfGlyph.vue](../../glyphs/bookshelf/BookshelfGlyph.vue)
+**Drawing source**  [BookshelfGlyph.vue](BookshelfGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # meta-burger-pastel
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 MetaGlyph: Automatic Generation of Metaphoric Glyph-based Visualization, p. 7, Fig. 5, panel b，主窗口第 1 行第 2 列
 
-**Drawing source**  [MetaBurgerFigure5Glyph.vue](../../glyphs/meta-burger-figure5/MetaBurgerFigure5Glyph.vue)
+**Drawing source**  [MetaBurgerFigure5Glyph.vue](MetaBurgerFigure5Glyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

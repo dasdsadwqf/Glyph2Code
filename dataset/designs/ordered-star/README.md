@@ -1,6 +1,6 @@
 # ordered-star
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Quality Metrics for Information Visualization, p. 17, Fig. 16
 
-**Drawing source**  [OrderedStarGlyph.vue](../../glyphs/ordered-star/OrderedStarGlyph.vue)
+**Drawing source**  [OrderedStarGlyph.vue](../_shared/ordered-star/OrderedStarGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

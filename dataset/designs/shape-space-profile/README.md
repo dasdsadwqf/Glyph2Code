@@ -1,6 +1,6 @@
 # shape-space-profile
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visual Exploration of Time-Series Data with Shape Space Projections, p. 4, Fig. 2
 
-**Drawing source**  [ShapeSpaceGlyph.vue](../../glyphs/shape-space/ShapeSpaceGlyph.vue)
+**Drawing source**  [ShapeSpaceGlyph.vue](../_shared/shape-space/ShapeSpaceGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

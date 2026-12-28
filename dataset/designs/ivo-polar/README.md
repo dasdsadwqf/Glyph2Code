@@ -1,6 +1,6 @@
 # ivo-polar
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Towards Utilizing GPUs in Information Visualization: A Model and Implementation of Image-Space Operations, p. 7, Fig. 11
 
-**Drawing source**  [IvoPolarGlyph.vue](../../glyphs/ivo-polar/IvoPolarGlyph.vue)
+**Drawing source**  [IvoPolarGlyph.vue](IvoPolarGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

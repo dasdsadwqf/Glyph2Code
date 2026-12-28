@@ -1,6 +1,6 @@
 # cpvis-engagement
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 CPVis: Evidence-based Multimodal Learning Analytics for Evaluation in Collaborative Programming, p. 7, Fig. 4, panel Circular
 
-**Drawing source**  [CPVisEngagementGlyph.vue](../../glyphs/cp-vis-engagement/CPVisEngagementGlyph.vue)
+**Drawing source**  [CPVisEngagementGlyph.vue](CPVisEngagementGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

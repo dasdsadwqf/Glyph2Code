@@ -1,6 +1,6 @@
 # tender-orientation
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Glyph-Based Comparative Visualization for Diffusion Tensor Fields, p. 5, Fig. 7, panel 第 1 列
 
-**Drawing source**  [TenderOrientationGlyph.vue](../../glyphs/tender-orientation/TenderOrientationGlyph.vue)
+**Drawing source**  [TenderOrientationGlyph.vue](TenderOrientationGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

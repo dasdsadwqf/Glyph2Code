@@ -1,6 +1,6 @@
 # viscitr-hotel
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 ViSCitR: Visual Summarization and Comparison of Hotel Reviews, p. 6, Fig. 4, panel Royal Vendome Plaza
 
-**Drawing source**  [ViSCitRGlyph.vue](../../glyphs/vi-s-cit-r/ViSCitRGlyph.vue)
+**Drawing source**  [ViSCitRGlyph.vue](../_shared/vi-s-cit-r/ViSCitRGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

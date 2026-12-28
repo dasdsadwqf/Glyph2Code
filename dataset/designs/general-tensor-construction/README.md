@@ -1,6 +1,6 @@
 # general-tensor-construction
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Glyphs for General Second-Order 2D and 3D Tensors, p. 4, Fig. 2, panel a
 
-**Drawing source**  [TensorConstructionGlyph.vue](../../glyphs/tensor-construction/TensorConstructionGlyph.vue)
+**Drawing source**  [TensorConstructionGlyph.vue](TensorConstructionGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

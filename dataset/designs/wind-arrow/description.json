@@ -1,0 +1,154 @@
+{
+  "label": "风向箭头",
+  "checkedComponent": "WindGlyph.vue",
+  "verifiedInstances": 207,
+  "semantics": {
+    "summary": "箭头指向表示水平气流的去向，原图用箭长表示风矢量大小。现有数值为扫描图的相对长度代理。",
+    "entity": {
+      "evidence": "paper",
+      "text": "NOAA 风廓线仪按时刻、测量高度排列的一次水平风矢量。图 19 与图 17 展示同一组风。"
+    },
+    "fields": {
+      "bearing": {
+        "evidence": "inferred",
+        "meaning": "从箭杆端到箭尖的估计去向角。页面正上为北、右为东，顺时针增加。",
+        "unit": "°"
+      },
+      "data.display.center": {
+        "evidence": "observed",
+        "meaning": "以原嵌图黑色连通分量的质心配准至固定审阅框。",
+        "unit": "px"
+      },
+      "data.display.magnitudePx": {
+        "evidence": "paper",
+        "meaning": "原刊显示为有效零时的投影箭长，记为 0。该值是刊载显示分类。",
+        "unit": "px"
+      },
+      "data.display.radii": {
+        "evidence": "inferred",
+        "meaning": "从可见墨面积和宽高比生成等面积椭圆的显示半径。",
+        "unit": "px"
+      },
+      "data.layout.effectivelyZeroBelow": {
+        "evidence": "implementation",
+        "meaning": "调用者设置的有效零阈值，单位与水平分量一致。",
+        "unit": null
+      },
+      "data.record.east": {
+        "evidence": "implementation",
+        "meaning": "调用者提供的水平向量向东分量，使用与向北分量相同的单位。",
+        "unit": null
+      },
+      "data.record.north": {
+        "evidence": "implementation",
+        "meaning": "调用者提供的水平向量向北分量，使用与向东分量相同的单位。",
+        "unit": null
+      },
+      "data.sourceEvidence.originalBearing": {
+        "evidence": "unknown",
+        "meaning": "原采集的方向。零点没有方向编码。",
+        "unit": null
+      },
+      "data.sourceEvidence.originalEffectiveZeroThreshold": {
+        "evidence": "unknown",
+        "meaning": "原刊用来判定有效零的风速阈值。",
+        "unit": null
+      },
+      "data.sourceEvidence.originalSpeed": {
+        "evidence": "unknown",
+        "meaning": "采集的精确风速。原刊有效零可能涵盖小的非零值。",
+        "unit": null
+      },
+      "data.sourceEvidence.originalUncertainty": {
+        "evidence": "unknown",
+        "meaning": "逐次测量的不确定性。图 19 的箭头层没有编码这一属性。",
+        "unit": null
+      },
+      "kind": {
+        "evidence": "implementation",
+        "meaning": "当前组件的箭头分支标识 arrow。",
+        "unit": null
+      },
+      "magnitude": {
+        "evidence": "inferred",
+        "meaning": "从旧文扫描图拟合的箭长参数，参考配准的 800×400 图像标尺。原风速与风速到箭长的标定未取得。",
+        "unit": "扫描图像拟合长度"
+      },
+      "referenceMagnitude": {
+        "evidence": "implementation",
+        "meaning": "同一裁窗的默认拟合长度，用来稳定 SVG 视窗。",
+        "unit": "显示长度"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "箭尖指向",
+        "evidence": "paper",
+        "fields": [
+          "bearing"
+        ],
+        "mapping": "箭尖指向气流去向。原风图使用北上、东右的水平风罗盘方位。"
+      },
+      {
+        "channel": "箭长",
+        "evidence": "paper",
+        "fields": [
+          "magnitude"
+        ],
+        "mapping": "原文以矢量大小缩放箭长；单窗以拟合长度生成箭杆和箭头。绝对风速标定未知。"
+      },
+      {
+        "channel": "组件布局",
+        "evidence": "implementation",
+        "fields": [
+          "kind",
+          "magnitude",
+          "referenceMagnitude"
+        ],
+        "mapping": "箭头分支以相对长度绘制并按参考范围设视窗。"
+      },
+      {
+        "channel": "零幅值点形",
+        "evidence": "paper",
+        "fields": [
+          "data.display.magnitudePx",
+          "data.layout.effectivelyZeroBelow"
+        ],
+        "mapping": "刊载箭头在幅值有效为零时画点，省略箭头头部。新记录可按调用者阈值生成相同显示状态。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "图板横轴标示时刻，纵轴标示高度（米）。单个箭头的位置属于父图布局。",
+        "role": "时间和高度网格"
+      },
+      {
+        "evidence": "paper",
+        "meaning": "独立对照图以另一种 glyph 可视化由回波强度导出的不确定性。",
+        "role": "图 18 的不确定性图元"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Glyphs for visualizing uncertainty in vector fields",
+        "page": 11,
+        "figure": 19
+      },
+      {
+        "paper": "Glyphs for visualizing uncertainty in vector fields",
+        "page": 19,
+        "figure": 17
+      },
+      {
+        "paper": "Glyphs for visualizing uncertainty in vector fields",
+        "page": 20,
+        "figure": 19
+      },
+      {
+        "paper": "Glyphs for Visualizing Uncertainty in Vector Fields",
+        "page": 13
+      }
+    ]
+  }
+}

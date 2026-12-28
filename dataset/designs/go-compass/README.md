@@ -1,6 +1,6 @@
 # go-compass
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 GO-Compass: Visual Navigation of Multiple Lists of GO terms, p. 5, Fig. 1
 
-**Drawing source**  [GoCompassGlyph.vue](../../glyphs/go-compass/GoCompassGlyph.vue)
+**Drawing source**  [GoCompassGlyph.vue](GoCompassGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

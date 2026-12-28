@@ -1,6 +1,6 @@
 # airlens-cluster
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 AirLens: Multi-Level Visual Exploration of Air Quality Evolution in Urban Agglomerations, p. 4, Fig. 2, panel B, K=5, C3
 
-**Drawing source**  [AirLensClusterDisplayGlyph.vue](../../glyphs/air-lens-cluster-display/AirLensClusterDisplayGlyph.vue)
+**Drawing source**  [AirLensClusterDisplayGlyph.vue](AirLensClusterDisplayGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

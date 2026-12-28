@@ -1,6 +1,6 @@
 # finger-linear
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitational Fingers, p. 7, Fig. 5, panel h
 
-**Drawing source**  [FingerLinearGlyph.vue](../../glyphs/finger-linear/FingerLinearGlyph.vue)
+**Drawing source**  [FingerLinearGlyph.vue](FingerLinearGlyph.vue)
 
 **Public record**  Open the full example field in [contract.json](contract.json). The record is too long to display here.
 

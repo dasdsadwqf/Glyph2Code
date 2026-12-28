@@ -1,6 +1,6 @@
 # symptom-rose
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Roses Have Thorns: Understanding the Downside of Oncological Care Delivery Through Visual Analytics and Sequential Rule Mining, p. 5, Fig. 4
 
-**Drawing source**  [SymptomRoseGlyph.vue](../../glyphs/symptom-rose/SymptomRoseGlyph.vue)
+**Drawing source**  [SymptomRoseGlyph.vue](SymptomRoseGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

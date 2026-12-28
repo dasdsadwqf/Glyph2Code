@@ -1,6 +1,6 @@
 # doi-metanode
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 A Modular Degree-of-Interest Specification for the Visual Analysis of Large Dynamic Networks, p. 9, Fig. 2
 
-**Drawing source**  [DoiMetanodeGlyph.vue](../../glyphs/doi-metanode/DoiMetanodeGlyph.vue)
+**Drawing source**  [DoiMetanodeGlyph.vue](DoiMetanodeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

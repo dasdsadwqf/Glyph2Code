@@ -1,6 +1,6 @@
 # textflow-event
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 TextFlow: Towards Better Understanding of Evolving Topics in Text, p. 4, Fig. 4
 
-**Drawing source**  [TextFlowEventGlyph.vue](../../glyphs/text-flow-event/TextFlowEventGlyph.vue)
+**Drawing source**  [TextFlowEventGlyph.vue](TextFlowEventGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

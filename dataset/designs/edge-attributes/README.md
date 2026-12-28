@@ -1,6 +1,6 @@
 # edge-attributes
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Representing Uncertainty in Graph Edges: An Evaluation of Paired Visual Variables, p. 3, Fig. 1
 
-**Drawing source**  [EdgeAttributesGlyph.vue](../../glyphs/edge-attributes/EdgeAttributesGlyph.vue)
+**Drawing source**  [EdgeAttributesGlyph.vue](EdgeAttributesGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

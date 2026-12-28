@@ -1,6 +1,6 @@
 # molecular-motion-reliability
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Automated Illustration of Molecular Flexibility, p. 9, Fig. 6, panel right
 
-**Drawing source**  [ScoredMolecularMotionReliabilityGlyph.vue](../../glyphs/molecular-motion-reliability/ScoredMolecularMotionReliabilityGlyph.vue)
+**Drawing source**  [ScoredMolecularMotionReliabilityGlyph.vue](ScoredMolecularMotionReliabilityGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

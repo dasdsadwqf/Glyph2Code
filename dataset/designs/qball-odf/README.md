@@ -1,6 +1,6 @@
 # qball-odf
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Sparse q-ball imaging towards efficient visual exploration of HARDI data, p. 8, Fig. 10, panel 字典图板
 
-**Drawing source**  [QBallOdfGlyph.vue](../../glyphs/q-ball-odf/QBallOdfGlyph.vue)
+**Drawing source**  [QBallOdfGlyph.vue](QBallOdfGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

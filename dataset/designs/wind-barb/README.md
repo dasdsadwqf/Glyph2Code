@@ -1,6 +1,6 @@
 # wind-barb
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Glyphs for visualizing uncertainty in vector fields, p. 19, Fig. 17, panel 时高网格第 9 列，第 1 行
 
-**Drawing source**  [WindBarbRecordGlyph.vue](../../glyphs/wind-barb-record/WindBarbRecordGlyph.vue)
+**Drawing source**  [WindBarbRecordGlyph.vue](WindBarbRecordGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

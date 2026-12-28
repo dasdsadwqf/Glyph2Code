@@ -1,6 +1,6 @@
 # synth-ring
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 SynthLens: Visual Analytics for Facilitating Multi-Step Synthetic Route Design, p. 8, Fig. 6
 
-**Drawing source**  [SynthRingGlyph.vue](../../glyphs/synth-ring/SynthRingGlyph.vue)
+**Drawing source**  [SynthRingGlyph.vue](SynthRingGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

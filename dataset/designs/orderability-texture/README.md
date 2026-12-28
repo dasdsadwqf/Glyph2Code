@@ -1,6 +1,6 @@
 # orderability-texture
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 How Ordered Is It? On the Perceptual Orderability of Visual Channels, p. 3, Fig. 2, panel d，第 1 列
 
-**Drawing source**  [OrderabilityGlyph.vue](../../glyphs/orderability/OrderabilityGlyph.vue)
+**Drawing source**  [OrderabilityGlyph.vue](../_shared/orderability/OrderabilityGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

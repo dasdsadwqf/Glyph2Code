@@ -1,6 +1,6 @@
 # onset-pixel-layers
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 OnSet: A Visualization Technique for Large-scale Binary Set Data, p. 1, Fig. 1
 
-**Drawing source**  [OnSetPixelLayerGlyph.vue](../../glyphs/on-set-pixel-layer/OnSetPixelLayerGlyph.vue)
+**Drawing source**  [OnSetPixelLayerGlyph.vue](OnSetPixelLayerGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,10 +1,10 @@
 # brush-strokes
 
-[Design index](../../) · Catalog only · No scored task
+[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
 
 ![Component rendering](example.png)
 
-**Component**  [BrushStrokesGlyph.vue](../../../dataset/glyphs/brush-strokes/BrushStrokesGlyph.vue)
+**Component**  [BrushStrokesGlyph.vue](BrushStrokesGlyph.vue)
 
 **Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
@@ -32,6 +32,6 @@
 }
 ~~~
 
-**Instance**  `302a6b9627fc-p003-c8dacfe727:1` · [Instance metadata](../../instances.json)
+**Instance**  `302a6b9627fc-p003-c8dacfe727:1` · [Instance metadata](../../glyphs/index.json)
 
 Evaluation of Trend Localization with Multi-Variate Visualizations, p. 3, Fig. 2

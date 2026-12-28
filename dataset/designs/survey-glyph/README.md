@@ -1,6 +1,6 @@
 # survey-glyph
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Glyphs for Exploring Crowd-sourced Subjective Survey Classification, p. 4, Fig. 5, panel 照片 385
 
-**Drawing source**  [SurveyGlyph.vue](../../glyphs/survey/SurveyGlyph.vue)
+**Drawing source**  [SurveyGlyph.vue](SurveyGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

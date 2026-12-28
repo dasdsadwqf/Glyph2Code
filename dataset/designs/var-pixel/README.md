@@ -1,6 +1,6 @@
 # var-pixel
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Value and Relation Display: Interactive Visual Exploration of Large Data Sets with Hundreds of Dimensions, p. 9, Fig. 5, panel a
 
-**Drawing source**  [VarPixelGlyph.vue](../../glyphs/var-pixel/VarPixelGlyph.vue)
+**Drawing source**  [VarPixelGlyph.vue](VarPixelGlyph.vue)
 
 **Public record**  Open the full example field in [contract.json](contract.json). The record is too long to display here.
 

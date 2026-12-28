@@ -1,6 +1,6 @@
 # aggre-set-relative
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 AggreSet: Rich and Scalable Set Exploration using Visualizations of Element Aggregations, p. 4, Fig. 5, panel 相对模式矩阵
 
-**Drawing source**  [AggreSetGlyph.vue](../../glyphs/aggre-set/AggreSetGlyph.vue)
+**Drawing source**  [AggreSetGlyph.vue](../_shared/aggre-set/AggreSetGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # uncertain-tensor
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Towards Glyphs for Uncertain Symmetric Second-Order Tensors, p. 7, Fig. 6
 
-**Drawing source**  [UncertainTensorGlyph.vue](../../glyphs/uncertain-tensor/UncertainTensorGlyph.vue)
+**Drawing source**  [UncertainTensorGlyph.vue](UncertainTensorGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

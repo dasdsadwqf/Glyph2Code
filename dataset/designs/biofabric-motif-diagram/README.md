@@ -1,6 +1,6 @@
 # biofabric-motif-diagram
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation, p. 1, Fig. 1, panel node-link simplification
 
-**Drawing source**  [BioFabricNodeLinkMotifSymbol.vue](../../glyphs/bio-fabric-node-link-motif-symbol/BioFabricNodeLinkMotifSymbol.vue)
+**Drawing source**  [BioFabricNodeLinkMotifSymbol.vue](BioFabricNodeLinkMotifSymbol.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

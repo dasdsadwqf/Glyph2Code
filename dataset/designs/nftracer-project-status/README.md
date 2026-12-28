@@ -1,6 +1,6 @@
 # nftracer-project-status
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 <i>NFTracer</i>: Tracing NFT Impact Dynamics in Transaction-Flow Substitutive Systems With Visual Analytics, p. 11, Fig. 9
 
-**Drawing source**  [NFTracerProjectStatusGlyph.vue](../../glyphs/nf-tracer-project-status/NFTracerProjectStatusGlyph.vue)
+**Drawing source**  [NFTracerProjectStatusGlyph.vue](NFTracerProjectStatusGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

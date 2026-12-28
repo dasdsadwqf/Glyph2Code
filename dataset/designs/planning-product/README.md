@@ -1,6 +1,6 @@
 # planning-product
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 PlanningVis: A Visual Analytics Approach to Production Planning in Smart Factories, p. 6, Fig. 3, panel a
 
-**Drawing source**  [PlanningProductGlyph.vue](../../glyphs/planning-product/PlanningProductGlyph.vue)
+**Drawing source**  [PlanningProductGlyph.vue](PlanningProductGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

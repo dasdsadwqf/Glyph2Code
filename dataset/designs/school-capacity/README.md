@@ -1,6 +1,6 @@
 # school-capacity
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Temporal visualization of planning polygons for efficient partitioning of geo-spatial data, p. 6, Fig. 8
 
-**Drawing source**  [SchoolCapacityGlyph.vue](../../glyphs/school-capacity/SchoolCapacityGlyph.vue)
+**Drawing source**  [SchoolCapacityGlyph.vue](SchoolCapacityGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

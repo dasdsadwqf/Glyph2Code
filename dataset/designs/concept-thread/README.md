@@ -1,6 +1,6 @@
 # concept-thread
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 <i>ConceptThread</i>: Visualizing Threaded Concepts in MOOC Videos, p. 7, Fig. 3, panel b
 
-**Drawing source**  [ConceptThreadGlyph.vue](../../glyphs/concept-thread/ConceptThreadGlyph.vue)
+**Drawing source**  [ConceptThreadGlyph.vue](ConceptThreadGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

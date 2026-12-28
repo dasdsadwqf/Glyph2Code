@@ -1,6 +1,6 @@
 # havior-thermo
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Save It for the “Hot” Day: An LLM-Empowered Visual Analytics System for Heat Risk Management, p. 6, Fig. 2
 
-**Drawing source**  [HaviorThermoGlyph.vue](../../glyphs/havior-thermo/HaviorThermoGlyph.vue)
+**Drawing source**  [HaviorThermoGlyph.vue](HaviorThermoGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

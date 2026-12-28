@@ -1,6 +1,6 @@
 # medicine-rrg
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualization of Medicine Prescription Behavior, p. 4, Fig. 4
 
-**Drawing source**  [MedicineRrgGlyph.vue](../../glyphs/medicine-rrg/MedicineRrgGlyph.vue)
+**Drawing source**  [MedicineRrgGlyph.vue](MedicineRrgGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

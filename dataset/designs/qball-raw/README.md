@@ -1,6 +1,6 @@
 # qball-raw
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Sparse q-ball imaging towards efficient visual exploration of HARDI data, p. 8, Fig. 9, panel 字典图板
 
-**Drawing source**  [QBallRawGlyph.vue](../../glyphs/q-ball-raw/QBallRawGlyph.vue)
+**Drawing source**  [QBallRawGlyph.vue](QBallRawGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

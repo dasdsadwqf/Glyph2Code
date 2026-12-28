@@ -1,6 +1,6 @@
 # eventcrumb-trial
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 HyPockeTuner: Bringing Hyperparameter Optimization to Mobile Devices, p. 7, Fig. 4
 
-**Drawing source**  [EventcrumbTrialGlyph.vue](../../glyphs/eventcrumb-trial/EventcrumbTrialGlyph.vue)
+**Drawing source**  [EventcrumbTrialGlyph.vue](EventcrumbTrialGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

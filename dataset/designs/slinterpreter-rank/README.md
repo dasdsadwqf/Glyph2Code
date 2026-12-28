@@ -1,6 +1,6 @@
 # slinterpreter-rank
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 SLInterpreter: An Exploratory and Iterative Human-AI Collaborative System for GNN-based Synthetic Lethal Prediction, p. 6, Fig. 4, panel C
 
-**Drawing source**  [SlInterpreterGlyph.vue](../../glyphs/sl-interpreter/SlInterpreterGlyph.vue)
+**Drawing source**  [SlInterpreterGlyph.vue](SlInterpreterGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # cell-motif
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 ImaCytE: Visual Exploration of Cellular Micro-Environments for Imaging Mass Cytometry Data, p. 8, Fig. 10, panel d
 
-**Drawing source**  [CellMotifGlyph.vue](../../glyphs/cell-motif/CellMotifGlyph.vue)
+**Drawing source**  [CellMotifGlyph.vue](CellMotifGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

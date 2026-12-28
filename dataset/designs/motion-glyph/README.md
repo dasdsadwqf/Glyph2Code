@@ -1,6 +1,6 @@
 # motion-glyph
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 MotionGlyphs: Visual Abstraction of Spatio-Temporal Networks in Collective Animal Behavior, p. 5, Fig. 3, panel 第 3654 帧 · 审阅实例 1
 
-**Drawing source**  [native-composite-reference.js](../../glyphs/motion-glyph/native-composite-reference.js) · [MotionGlyphView.vue](../../glyphs/motion-glyph/MotionGlyphView.vue)
+**Drawing source**  [native-composite-reference.js](native-composite-reference.js) · [MotionGlyphView.vue](MotionGlyphView.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

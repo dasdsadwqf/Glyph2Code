@@ -1,6 +1,6 @@
 # fpsseer-distribution
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 FPSSeer: Visual analysis of game frame rate data, p. 4, Fig. 4
 
-**Drawing source**  [FpsseerDistributionPublicationGlyph.vue](../../glyphs/fpsseer-distribution-publication/FpsseerDistributionPublicationGlyph.vue)
+**Drawing source**  [FpsseerDistributionPublicationGlyph.vue](FpsseerDistributionPublicationGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

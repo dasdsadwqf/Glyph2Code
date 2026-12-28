@@ -1,6 +1,6 @@
 # perfusion-bullseye
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 A Survey of Medical Visualization Through the Lens of Metaphors, p. 15, Fig. 13, panel bottom
 
-**Drawing source**  [PerfusionBullseyeGlyph.vue](../../glyphs/perfusion-bullseye/PerfusionBullseyeGlyph.vue)
+**Drawing source**  [PerfusionBullseyeGlyph.vue](PerfusionBullseyeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

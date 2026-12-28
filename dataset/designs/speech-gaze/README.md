@@ -1,6 +1,6 @@
 # speech-gaze
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 SpeechMirror: A Multimodal Visual Analytics System for Personalized Reflection of Online Public Speaking Effectiveness, p. 2, Fig. 1
 
-**Drawing source**  [SpeechGazeGlyph.vue](../../glyphs/speech-gaze/SpeechGazeGlyph.vue)
+**Drawing source**  [SpeechGazeGlyph.vue](SpeechGazeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

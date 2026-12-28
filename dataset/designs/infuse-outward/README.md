@@ -1,6 +1,6 @@
 # infuse-outward
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 INFUSE: Interactive Feature Selection for Predictive Modeling of High Dimensional Data, p. 5, Fig. 5, panel b
 
-**Drawing source**  [InfuseGlyph.vue](../../glyphs/infuse/InfuseGlyph.vue)
+**Drawing source**  [InfuseGlyph.vue](../_shared/infuse/InfuseGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

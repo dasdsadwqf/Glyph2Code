@@ -1,6 +1,6 @@
 # correlation-uncertainty
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visual Analytics for Correlation-Based Comparison of Time Series Ensembles, p. 6, Fig. 4, panel 下网格第 1 行、第 1 列
 
-**Drawing source**  [CorrelationGlyph.vue](../../glyphs/correlation/CorrelationGlyph.vue)
+**Drawing source**  [CorrelationGlyph.vue](CorrelationGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

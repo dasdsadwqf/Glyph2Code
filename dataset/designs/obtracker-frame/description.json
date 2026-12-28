@@ -1,0 +1,102 @@
+{
+  "label": "OBTracker · 无球跑动关键帧",
+  "checkedComponent": "ObTrackerFrameGlyph.vue",
+  "verifiedInstances": 1,
+  "semantics": {
+    "summary": "并排比较同一采样时刻的两条无球跑动过程。圆扇表示接球概率，外柱表示接球后的射篮期望，内柱表示两者乘积。",
+    "entity": {
+      "evidence": "paper",
+      "text": "并列的两条无球跑动过程在相近时刻的一组关键帧。"
+    },
+    "fields": {
+      "data.marks": {
+        "evidence": "observed",
+        "meaning": "从原图测得的盘面、扇角、卡片、柱高、浅色带和引线几何。",
+        "unit": null
+      },
+      "data.nativeToFrame": {
+        "evidence": "observed",
+        "meaning": "原嵌入图到固定 4× PDF 窗的坐标变换。",
+        "unit": "PDF 四倍视窗像素"
+      },
+      "data.originalProcesses": {
+        "evidence": "unknown",
+        "meaning": "源图关键帧对应的实际球员、过程和原始指标。",
+        "unit": null
+      },
+      "data.processes[].passingProbability": {
+        "evidence": "paper",
+        "meaning": "无球球员在该时刻从持球人处接到传球的概率。",
+        "unit": "0–1 概率"
+      },
+      "data.processes[].shootingExpectation": {
+        "evidence": "paper",
+        "meaning": "以该球员成功接球为条件时的射篮得分期望。",
+        "unit": "期望得分"
+      },
+      "data.shootingMaximum": {
+        "evidence": "implementation",
+        "meaning": "新记录共用的正数柱高显示上限。源码使用同一上限绘制条件期望与乘积的柱。",
+        "unit": "期望得分"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "实色占圆扇角度",
+        "evidence": "paper",
+        "fields": [
+          "data.processes[].passingProbability"
+        ],
+        "mapping": "有色扇面积对应接球概率，白色为剩余份额。"
+      },
+      {
+        "channel": "外柱高度",
+        "evidence": "paper",
+        "fields": [
+          "data.processes[].shootingExpectation",
+          "data.shootingMaximum"
+        ],
+        "mapping": "外柱显示条件射篮期望。新输入共享纵向尺度。"
+      },
+      {
+        "channel": "内柱高度",
+        "evidence": "paper",
+        "fields": [
+          "data.processes[].passingProbability",
+          "data.processes[].shootingExpectation"
+        ],
+        "mapping": "式 (1) 得分期望等于接球概率乘以接球后条件射篮期望。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "蓝色、橙色区分上、下两条跑动过程，在卡片中依次显示为左、右柱。",
+        "role": "颜色与位置分组"
+      },
+      {
+        "evidence": "paper",
+        "meaning": "浅色带是跨关键帧的上下文，原文用宽度显示对应概率或条件射篮期望随时间演变。固定窗仅含其局部。",
+        "role": "时间流带"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "卡片承载柱比较，虚线标记关键帧。右侧原窗含图示灰色引注的裁片。",
+        "role": "卡片、引线与虚线"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "OBTracker: Visual Analytics of Off-ball Movements in Basketball",
+        "page": 4,
+        "figure": null
+      },
+      {
+        "paper": "OBTracker: Visual Analytics of Off-ball Movements in Basketball",
+        "page": 7,
+        "figure": 7,
+        "panel": "B"
+      }
+    ]
+  }
+}

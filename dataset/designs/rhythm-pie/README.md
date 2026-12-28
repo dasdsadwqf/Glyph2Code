@@ -1,6 +1,6 @@
 # rhythm-pie
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 MAICO: A Visualization Design Study on AI-Assisted Music Composition, p. 5, Fig. 3
 
-**Drawing source**  [RhythmPieGlyph.vue](../../glyphs/rhythm-pie/RhythmPieGlyph.vue)
+**Drawing source**  [RhythmPieGlyph.vue](RhythmPieGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

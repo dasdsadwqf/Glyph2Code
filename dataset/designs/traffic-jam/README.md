@@ -1,6 +1,6 @@
 # traffic-jam
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visual Traffic Jam Analysis Based on Trajectory Data, p. 7, Fig. 10, panel a
 
-**Drawing source**  [TrafficJamGlyph.vue](../../glyphs/traffic-jam/TrafficJamGlyph.vue)
+**Drawing source**  [TrafficJamGlyph.vue](TrafficJamGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

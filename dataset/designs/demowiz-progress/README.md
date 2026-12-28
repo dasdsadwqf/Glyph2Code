@@ -1,6 +1,6 @@
 # demowiz-progress
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 DemoWiz: re-performing software demonstrations for a live presentation, p. 5, Fig. 5
 
-**Drawing source**  [DemoWizTimingGlyph.vue](../../glyphs/demo-wiz-timing/DemoWizTimingGlyph.vue)
+**Drawing source**  [DemoWizTimingGlyph.vue](../_shared/demo-wiz-timing/DemoWizTimingGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

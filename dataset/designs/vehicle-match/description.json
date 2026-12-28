@@ -1,0 +1,131 @@
+{
+  "label": "VEHICLE · MatchTree 匹配变化",
+  "checkedComponent": "VehicleMatchGlyph.vue",
+  "verifiedInstances": 2,
+  "semantics": {
+    "summary": "MatchTree 的节点圆盘显示当前匹配数，外环分段显示筛选前后的匹配增减。",
+    "entity": {
+      "evidence": "paper",
+      "text": "MatchTree 层次分类中的一个类别及其匹配事件数。"
+    },
+    "fields": {
+      "display.arcs[].role": {
+        "evidence": "observed",
+        "meaning": "原图中可见的保留、增加或损失弧段角色。",
+        "unit": null
+      },
+      "display.arcs[].sweep": {
+        "evidence": "observed",
+        "meaning": "原图可见弧段的扫角。",
+        "unit": "度"
+      },
+      "display.diskFill": {
+        "evidence": "observed",
+        "meaning": "原图圆盘的可见填色。",
+        "unit": null
+      },
+      "display.dot": {
+        "evidence": "observed",
+        "meaning": "原图顶部超量程红点的显示属性，值为空表示该窗未见此标记。",
+        "unit": null
+      },
+      "display.trackRole": {
+        "evidence": "observed",
+        "meaning": "原图环形底层显示普通轨道或损失色。",
+        "unit": null
+      },
+      "layout.fillColors": {
+        "evidence": "implementation",
+        "meaning": "编辑示例中间圆盘的低、高端 RGB 颜色。",
+        "unit": null
+      },
+      "record.current": {
+        "evidence": "paper",
+        "meaning": "当前筛选状态下该类别的匹配数。",
+        "unit": "个匹配"
+      },
+      "record.maximum": {
+        "evidence": "paper",
+        "meaning": "当前尺度的上限，论文取当前所有节点中的最大匹配数。",
+        "unit": "个匹配"
+      },
+      "record.previous": {
+        "evidence": "paper",
+        "meaning": "上一个筛选状态下该类别的匹配数。",
+        "unit": "个匹配"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "圆盘填色与外弧长度",
+        "evidence": "paper",
+        "fields": [
+          "record.current",
+          "record.maximum"
+        ],
+        "mapping": "匹配计数与全节点最大计数使用同一标度。计数同时影响圆盘的色阶位置和有效弧长度。"
+      },
+      {
+        "channel": "编辑示例的圆盘填色",
+        "evidence": "implementation",
+        "fields": [
+          "record.current",
+          "record.maximum",
+          "layout.fillColors"
+        ],
+        "mapping": "按当前数除以上限的比例在两端 RGB 色之间线性插值。"
+      },
+      {
+        "channel": "变化弧的长度和颜色",
+        "evidence": "implementation",
+        "fields": [
+          "record.current",
+          "record.previous",
+          "record.maximum"
+        ],
+        "mapping": "编辑示例以前后计数的较小值画深灰基段，计数净增加画深绿，净减少画浅红。扫角为 360° 乘以相应计数除以上限的比例。"
+      },
+      {
+        "channel": "上方红点",
+        "evidence": "paper",
+        "fields": [
+          "record.current",
+          "record.previous",
+          "record.maximum"
+        ],
+        "mapping": "上一状态的损失弧会超过当前量程时显示红点。编辑输入在上一状态计数大于当前上限时触发此标记。"
+      },
+      {
+        "channel": "原窗的圆盘、外环与红点",
+        "evidence": "observed",
+        "fields": [
+          "display.diskFill",
+          "display.arcs[].role",
+          "display.arcs[].sweep",
+          "display.trackRole",
+          "display.dot"
+        ],
+        "mapping": "从原 PDF 的可见几何重绘圆盘、弧和红点。原图数值与色阶数值传递保持未知。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "面板编号及编码说明属于出版语境。保留两个固定原窗及完整原图语境。",
+        "role": "图 7 的面板说明和引线"
+      },
+      {
+        "evidence": "implementation",
+        "meaning": "用于构建节点图形，当前组件由填色与弧长度承载匹配计数。",
+        "role": "节点圆盘半径与环宽"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "VEHICLE: Validation and Exploration of the Hierarchical Integration of Conflict Event Data",
+        "page": 8,
+        "figure": 7
+      }
+    ]
+  }
+}

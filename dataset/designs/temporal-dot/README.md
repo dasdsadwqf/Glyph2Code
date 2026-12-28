@@ -1,6 +1,6 @@
 # temporal-dot
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Evaluation of alternative glyph designs for time series data in a small multiple setting, p. 3, Fig. 表 1
 
-**Drawing source**  [TemporalDotSquare.vue](../../glyphs/temporal-dot/TemporalDotSquare.vue)
+**Drawing source**  [TemporalDotSquare.vue](TemporalDotSquare.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

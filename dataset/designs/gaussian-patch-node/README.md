@@ -1,6 +1,6 @@
 # gaussian-patch-node
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Critical Points of Gaussian-Distributed Scalar Fields on Simplicial Grids, p. 7, Fig. 5, panel b
 
-**Drawing source**  [GaussianPatchNodeGlyph.vue](../../glyphs/gaussian-patch-node/GaussianPatchNodeGlyph.vue)
+**Drawing source**  [GaussianPatchNodeGlyph.vue](GaussianPatchNodeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

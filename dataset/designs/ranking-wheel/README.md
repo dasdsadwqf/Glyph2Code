@@ -1,10 +1,10 @@
 # ranking-wheel
 
-[Design index](../../) · Catalog only · No scored task
+[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
 
 ![Component rendering](example.png)
 
-**Component**  [RankingWheelGlyph.vue](../../../dataset/glyphs/ranking-wheel/RankingWheelGlyph.vue)
+**Component**  [RankingWheelGlyph.vue](RankingWheelGlyph.vue)
 
 **Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
@@ -49,6 +49,6 @@
 }
 ~~~
 
-**Instance**  `dfcac2381ae8-p004-6e6f2fd933:1` · [Instance metadata](../../instances.json)
+**Instance**  `dfcac2381ae8-p004-6e6f2fd933:1` · [Instance metadata](../../glyphs/index.json)
 
 Visual Comparison of Orderings and Rankings, p. 4, Fig. 2, panel b

@@ -1,0 +1,117 @@
+{
+  "label": "VaR · 维度值图与掩膜",
+  "checkedComponent": "VarPixelGlyph.vue",
+  "verifiedInstances": 267,
+  "semantics": {
+    "summary": "VaR 像素型维度 glyph 用颜色显示按顺序放置的维度值。三个面板比较同一批维度在不同掩膜不透明度下的可见性。",
+    "entity": {
+      "evidence": "paper",
+      "text": "Image-89 数据的一个维度。数据集有 89 个维度和 10,417 个图像片段记录。"
+    },
+    "fields": {
+      "colorGain": {
+        "evidence": "implementation",
+        "meaning": "交互示例施加到生成 RGB 的整体增益。",
+        "unit": "增益倍数"
+      },
+      "data.dimension": {
+        "evidence": "implementation",
+        "meaning": "用于取得共享色阶档案的零基维度位置索引。",
+        "unit": "索引"
+      },
+      "data.frame": {
+        "evidence": "implementation",
+        "meaning": "本地裁框内的横纵偏移、宽和高，用于对齐归档画面。",
+        "unit": "画布边长比例"
+      },
+      "data.opacity": {
+        "evidence": "paper",
+        "meaning": "覆盖未选记录的掩膜不透明度。",
+        "unit": "0–1 比例"
+      },
+      "profile.bands": {
+        "evidence": "implementation",
+        "meaning": "每列的纵向分箱数，冻结档案为 6。",
+        "unit": "区间"
+      },
+      "profile.columns": {
+        "evidence": "implementation",
+        "meaning": "重建网格的横向分箱数，冻结档案为 30。",
+        "unit": "列"
+      },
+      "profile.context.gain": {
+        "evidence": "inferred",
+        "meaning": "估计半透明未选背景色时使用的通道增益。",
+        "unit": "增益倍数"
+      },
+      "profile.context.offset": {
+        "evidence": "inferred",
+        "meaning": "估计半透明未选背景色时使用的 RGB 通道偏移。",
+        "unit": "8 位 RGB 通道级"
+      },
+      "profile.distribution": {
+        "evidence": "inferred",
+        "meaning": "从无掩膜画面估计的排序位置分箱色阶分布。每项为离散色阶索引和混合权重。",
+        "unit": "色阶索引与权重"
+      },
+      "profile.selectedDistribution": {
+        "evidence": "inferred",
+        "meaning": "由选中区可见颜色估计的分箱色阶分布。",
+        "unit": "色阶索引与权重"
+      },
+      "profile.selection": {
+        "evidence": "inferred",
+        "meaning": "由归档视图推得的逐列选中权重，用于重建选择带。",
+        "unit": "0–1 相对权重"
+      },
+      "selectionShift": {
+        "evidence": "implementation",
+        "meaning": "交互示例的选择带横向偏移，按整数分箱移动。",
+        "unit": "列"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "有序像素位置和填色",
+        "evidence": "implementation",
+        "fields": [
+          "profile.columns",
+          "profile.bands",
+          "profile.distribution"
+        ],
+        "mapping": "作者将该维度的值映射到颜色，图 5 中按竖列依次安放记录。现组件按列放置估计分箱，用分箱内色阶加权平均生成颜色。"
+      },
+      {
+        "channel": "选择带和未选背景可见性",
+        "evidence": "paper",
+        "fields": [
+          "data.opacity",
+          "profile.selection",
+          "profile.selectedDistribution",
+          "profile.context.gain",
+          "profile.context.offset"
+        ],
+        "mapping": "掩膜只覆盖未选记录。全透明时显示全部记录，全不透明时遮住未选记录，半透明时保留未选背景。现组件由估计权重和上下文色合成。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "分面图中 glyph 之间的布局属于 VaR 跨维度关系视图。单窗裁框和平移用于对齐画面。",
+        "role": "版面位置与裁框"
+      },
+      {
+        "evidence": "unknown",
+        "meaning": "档案有维度位置索引和估计色阶分箱。维度名称、逐记录原值、选中记录身份和发布时的数值到颜色转换未知。",
+        "role": "原始维度和逐条数据"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Value and Relation Display: Interactive Visual Exploration of Large Data Sets with Hundreds of Dimensions",
+        "page": 9,
+        "figure": 5
+      }
+    ]
+  }
+}

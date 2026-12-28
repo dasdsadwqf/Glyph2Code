@@ -1,6 +1,6 @@
 # stream-seed
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Automatic Stream Surface Seeding: A Feature Centered Approach, p. 5, Fig. 4
 
-**Drawing source**  [StreamSeedGlyph.vue](../../glyphs/stream-seed/StreamSeedGlyph.vue)
+**Drawing source**  [StreamSeedGlyph.vue](StreamSeedGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # hyperlic-primitive
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 HyperLIC, p. 3, Fig. 1
 
-**Drawing source**  [HyperlicGlyph.vue](../../glyphs/hyperlic/HyperlicGlyph.vue)
+**Drawing source**  [HyperlicGlyph.vue](HyperlicGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # trajectory-choice
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Evaluation of illustration-inspired techniques for time-varying data visualization, p. 4, Fig. 6
 
-**Drawing source**  [TrajectoryChoiceGlyph.vue](../../glyphs/trajectory-choice/TrajectoryChoiceGlyph.vue)
+**Drawing source**  [TrajectoryChoiceGlyph.vue](TrajectoryChoiceGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

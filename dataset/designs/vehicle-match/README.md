@@ -1,6 +1,6 @@
 # vehicle-match
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 VEHICLE: Validation and Exploration of the Hierarchical Integration of Conflict Event Data, p. 8, Fig. 7, panel b
 
-**Drawing source**  [VehicleMatchGlyph.vue](../../glyphs/vehicle-match/VehicleMatchGlyph.vue)
+**Drawing source**  [VehicleMatchGlyph.vue](VehicleMatchGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

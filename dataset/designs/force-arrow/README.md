@@ -1,6 +1,6 @@
 # force-arrow
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Sketching Uncertainty into Simulations, p. 5, Fig. 7, panel 局部力场箭图
 
-**Drawing source**  [ForceArrowGlyph.vue](../../glyphs/force-arrow/ForceArrowGlyph.vue)
+**Drawing source**  [ForceArrowGlyph.vue](ForceArrowGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

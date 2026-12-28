@@ -1,6 +1,6 @@
 # provenance-attribute
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Utilizing Provenance as an Attribute for Visual Data Analysis: A Design Probe With ProvenanceLens, p. 4, Fig. 2, panel A
 
-**Drawing source**  [ProvenancePositionGlyph.vue](../../glyphs/provenance-position/ProvenancePositionGlyph.vue)
+**Drawing source**  [ProvenancePositionGlyph.vue](ProvenancePositionGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

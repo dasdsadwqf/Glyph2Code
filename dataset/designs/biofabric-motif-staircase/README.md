@@ -1,6 +1,6 @@
 # biofabric-motif-staircase
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation, p. 9, Fig. 14, panel left
 
-**Drawing source**  [PublishedBioFabricStaircaseGlyph.vue](../../glyphs/published-bio-fabric-staircase/PublishedBioFabricStaircaseGlyph.vue)
+**Drawing source**  [PublishedBioFabricStaircaseGlyph.vue](PublishedBioFabricStaircaseGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # particle-density-sphere
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualization of Particle-based Data with Transparency and Ambient Occlusion, p. 5, Fig. Figure 3, panel d
 
-**Drawing source**  [ParticleDensitySphereGlyph.vue](../../glyphs/particle-density-sphere/ParticleDensitySphereGlyph.vue)
+**Drawing source**  [ParticleDensitySphereGlyph.vue](ParticleDensitySphereGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

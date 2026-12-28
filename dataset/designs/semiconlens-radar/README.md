@@ -1,6 +1,6 @@
 # semiconlens-radar
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 SemiConLens: Visual Analytics for 2D Semiconductor Discovery, p. 7, Fig. 4, panel C
 
-**Drawing source**  [SemiConLensAlternativeGlyph.vue](../../glyphs/semi-con-lens-alternative/SemiConLensAlternativeGlyph.vue)
+**Drawing source**  [SemiConLensAlternativeGlyph.vue](../_shared/semi-con-lens-alternative/SemiConLensAlternativeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

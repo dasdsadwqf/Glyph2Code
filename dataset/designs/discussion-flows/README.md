@@ -1,6 +1,6 @@
 # discussion-flows
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Discussion Flows: An Interactive Visualization for Analyzing Engagement in Multi-Party Meetings, p. 3, Fig. 2
 
-**Drawing source**  [DiscussionFlowsGlyph.vue](../../glyphs/discussion-flows/DiscussionFlowsGlyph.vue)
+**Drawing source**  [DiscussionFlowsGlyph.vue](DiscussionFlowsGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

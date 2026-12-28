@@ -1,0 +1,196 @@
+{
+  "label": "文档与摘要的概念分布",
+  "checkedComponent": "ConceptEvaGlyph.vue",
+  "verifiedInstances": 2,
+  "semantics": {
+    "summary": "一个概念在原文和摘要的出现分布共用一条竖轴。左半圆显示逐节直方，右半圆显示逐句核密度，圆大小体现原文优势度。",
+    "entity": {
+      "evidence": "paper",
+      "text": "从文档提取出的一个概念，在原文和对应摘要中的分布。"
+    },
+    "fields": {
+      "projection.sectionWidths": {
+        "evidence": "observed",
+        "meaning": "从源图读到的逐节形体宽度，使用印刷圆半径归一。",
+        "unit": "图面半径份额"
+      },
+      "projection.summaryProfile": {
+        "evidence": "observed",
+        "meaning": "从印刷摘要曲线读出的竖向轮廓和半径相对宽度。",
+        "unit": "图面半径份额"
+      },
+      "record.concept": {
+        "evidence": "paper",
+        "meaning": "用于标识同一个被比较概念的名称或标识符。",
+        "unit": null
+      },
+      "record.documentSections[]": {
+        "evidence": "paper",
+        "meaning": "原文中各节按顺序提供的概念出现次数。每节对应一个柱。",
+        "unit": "次"
+      },
+      "record.dominance.metric": {
+        "evidence": "paper",
+        "meaning": "源文档的概念优势度口径，可用频数或 TF-IDF。",
+        "unit": null
+      },
+      "record.dominance.value": {
+        "evidence": "paper",
+        "meaning": "按所选口径明确提供的优势度值。频数为出现次数，TF-IDF 为无量纲权重。",
+        "unit": null
+      },
+      "record.iteration": {
+        "evidence": "paper",
+        "meaning": "论文界面迭代，迭代1使用选中边框。",
+        "unit": null
+      },
+      "record.selected": {
+        "evidence": "paper",
+        "meaning": "当前概念是否被选中。",
+        "unit": null
+      },
+      "record.summarySentences[]": {
+        "evidence": "paper",
+        "meaning": "摘要各句按序提供的概念出现次数。各句是核密度平滑前的对应位置。",
+        "unit": "次"
+      },
+      "scales.maxDocumentShare": {
+        "evidence": "implementation",
+        "meaning": "所有可比概念共用的单节出现份额上限。",
+        "unit": "份额"
+      },
+      "scales.maxDominance": {
+        "evidence": "implementation",
+        "meaning": "同一种度量、同一比较中的优势度尺度上限。",
+        "unit": null
+      },
+      "scales.maxSummaryDensity": {
+        "evidence": "implementation",
+        "meaning": "新数据共用的摘要概率密度显示上限。",
+        "unit": "相对顺序单位的倒数"
+      },
+      "scales.summaryBandwidth": {
+        "evidence": "implementation",
+        "meaning": "新数据 Gaussian KDE 的明确带宽，作用在从0到1的相对摘要顺序上。",
+        "unit": "归一化顺序单位"
+      },
+      "sourceEvidence.originalConceptIdentity": {
+        "evidence": "unknown",
+        "meaning": "对应原图概念的确切标识。",
+        "unit": null
+      },
+      "sourceEvidence.originalDominanceScoreAndMetric": {
+        "evidence": "unknown",
+        "meaning": "原圆半径所用的源概念优势度值及度量。",
+        "unit": null
+      },
+      "sourceEvidence.originalKdeKernelAndBandwidth": {
+        "evidence": "unknown",
+        "meaning": "源图核密度估计所用核和精确带宽。",
+        "unit": null
+      },
+      "sourceEvidence.originalSectionAndDensityNormalization": {
+        "evidence": "unknown",
+        "meaning": "源图左右宽度的真实尺度与归一化规则。",
+        "unit": null
+      },
+      "sourceEvidence.originalSectionOccurrences": {
+        "evidence": "unknown",
+        "meaning": "该图的真实逐节出现数量。",
+        "unit": "次"
+      },
+      "sourceEvidence.originalSummarySentenceOccurrences": {
+        "evidence": "unknown",
+        "meaning": "该图的真实逐句出现数量。",
+        "unit": "次"
+      },
+      "sectionWidths[]": {
+        "evidence": "observed",
+        "meaning": "原刊提示窗内各节直方的横向显示宽度。",
+        "unit": "4× 原刊裁片像素"
+      },
+      "axis": {
+        "evidence": "observed",
+        "meaning": "原刊提示窗的共享竖直轴。",
+        "unit": "4× 原刊裁片像素"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "左侧逐节柱宽与竖位置",
+        "evidence": "implementation",
+        "fields": [
+          "record.documentSections[]",
+          "scales.maxDocumentShare"
+        ],
+        "mapping": "左边每节一柱，依文档顺序沿竖轴排列。新数据按本侧总出现数把各节数量变成份额，并按共享幅度绘制宽度。"
+      },
+      {
+        "channel": "右侧摘要曲线",
+        "evidence": "implementation",
+        "fields": [
+          "record.summarySentences[]",
+          "scales.summaryBandwidth",
+          "scales.maxSummaryDensity"
+        ],
+        "mapping": "摘要逐句出现分布经核密度平滑。新数据将句中心映射到同一竖轴并以逐句归一权重计算 Gaussian KDE。"
+      },
+      {
+        "channel": "整体大小",
+        "evidence": "paper",
+        "fields": [
+          "record.dominance.metric",
+          "record.dominance.value",
+          "scales.maxDominance"
+        ],
+        "mapping": "原文用图元大小表示源概念优势度，组件的新记录按显式量程生成圆半径。"
+      },
+      {
+        "channel": "橙色边框",
+        "evidence": "paper",
+        "fields": [
+          "record.selected",
+          "record.iteration"
+        ],
+        "mapping": "选中时的橙色圆边是迭代1的交互状态。"
+      },
+      {
+        "channel": "侧边缺席",
+        "evidence": "paper",
+        "fields": [
+          "record.summarySentences[]",
+          "record.documentSections[]"
+        ],
+        "mapping": "摘要不存在该概念时右半空缺。实现额外保留缺数据和已知零出现的不同状态。"
+      },
+      {
+        "channel": "提示窗的左侧柱宽",
+        "evidence": "observed",
+        "fields": [
+          "sectionWidths[]",
+          "axis"
+        ],
+        "mapping": "按文档顺序沿轴等分纵向空间，从轴向左绘制各节的可见宽度。图 1 的 prototype 摘要侧为空。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "三支彩色箭头说明边框、文档侧和摘要侧的含义。",
+        "role": "论文说明引线"
+      },
+      {
+        "evidence": "paper",
+        "meaning": "左右相邻版面为术语比较的上下文，中央圆内共享轴是该窗拥有的图元。",
+        "role": "相邻文档目录与摘要页"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "ConceptEVA: Concept-Based Interactive Exploration and Customization of Document Summaries",
+        "page": 8,
+        "figure": "4"
+      }
+    ]
+  }
+}

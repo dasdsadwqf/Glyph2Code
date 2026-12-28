@@ -1,6 +1,6 @@
 # schultz-superquadric
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Superquadric Glyphs for Symmetric Second-Order Tensors, p. 7, Fig. 7, panel b
 
-**Drawing source**  [SchultzTensorGlyph.vue](../../glyphs/schultz-tensor/SchultzTensorGlyph.vue)
+**Drawing source**  [SchultzTensorGlyph.vue](../_shared/schultz-tensor/SchultzTensorGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

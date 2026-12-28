@@ -1,6 +1,6 @@
 # stress-streamline
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Glyph-Based Comparative Stress Tensor Visualization in Cerebral Aneurysms, p. 6, Fig. 6
 
-**Drawing source**  [StressStreamlineGlyph.vue](../../glyphs/stress-streamline/StressStreamlineGlyph.vue)
+**Drawing source**  [StressStreamlineGlyph.vue](StressStreamlineGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

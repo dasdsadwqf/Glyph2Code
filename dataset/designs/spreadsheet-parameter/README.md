@@ -1,6 +1,6 @@
 # spreadsheet-parameter
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualization exploration and encapsulation via a spreadsheet-like interface, p. 4, Fig. 1, panel Color Map
 
-**Drawing source**  [SpreadsheetParameterGlyph.vue](../../glyphs/spreadsheet-parameter/SpreadsheetParameterGlyph.vue)
+**Drawing source**  [SpreadsheetParameterGlyph.vue](SpreadsheetParameterGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

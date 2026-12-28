@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import unittest
+from collections import Counter
 from unittest.mock import patch
 import tempfile
 import zipfile
@@ -33,16 +34,26 @@ class ReleaseTests(unittest.TestCase):
                 self.assertEqual(get.call_args.args[0].get_header("Range"), "bytes=4-")
 
     def test_catalog(self):
-        designs = read("dataset/designs.json")
         tasks = read("benchmark/tasks.json")
-        index = read("dataset/index.json")
-        self.assertEqual((len(designs), len(tasks)), (612, 571))
-        self.assertEqual(set(designs), set(index))
-        instances = read("dataset/instances.json")
+        self.assertTrue((ROOT / "dataset/glyphs/index.json").is_file())
+        instances = read("dataset/glyphs/index.json")
+        index = read("dataset/designs/index.json")
+        self.assertEqual((len(index), len(tasks)), (612, 571))
         self.assertEqual(len(instances), 14826)
         self.assertEqual(set(v["designId"] for v in instances.values()), set(index))
         self.assertEqual(sum(not x["variants"] for x in index.values()), 43)
+        counts = Counter(row["designId"] for row in instances.values())
+        owners = {}
         for design, entry in index.items():
+            self.assertEqual(entry["description"], f"dataset/designs/{design}/description.json")
+            desc = read(entry["description"])
+            self.assertEqual(counts[design], desc["verifiedInstances"])
+            self.assertIn("semantics", desc)
+            for obj in (entry["variants"].values() if entry["variants"] else [entry]):
+                owners.setdefault(obj["source"], set()).add(design)
+                for file in [obj["source"], *obj.get("related", [])]:
+                    self.assertTrue(file.startswith("dataset/designs/"), file)
+                    self.assertTrue((ROOT / file).is_file(), file)
             if not entry["variants"]:
                 self.assertEqual(read(entry["input"])["design"], design)
                 self.assertEqual(instances[entry["instance"]]["designId"],design)
@@ -51,6 +62,20 @@ class ReleaseTests(unittest.TestCase):
                 else:
                     self.assertIn(design, ("matchpad-metaphor", "chung-rugby-sorting"))
                 self.assertTrue((ROOT / entry["source"]).is_file())
+        for file, ids in owners.items():
+            folder = "_shared" if len(ids) > 1 else next(iter(ids))
+            self.assertTrue(file.startswith(f"dataset/designs/{folder}/"), file)
+        images = set()
+        for row in instances.values():
+            asset = row["imageAssetId"]
+            self.assertRegex(asset, r"^[a-f0-9]{64}$")
+            self.assertEqual(row["localImage"], f"dataset/glyphs/{row['designId']}/{asset}.webp")
+            images.add(row["localImage"])
+        self.assertEqual(len(images), 14780)
+        self.assertEqual(len(owners), 427)
+        self.assertEqual(sum(len(ids) > 1 for ids in owners.values()), 91)
+        for path in (ROOT / "dataset/glyphs").rglob("*"):
+            self.assertNotIn(path.suffix.lower(), {".vue", ".ts", ".js", ".mjs"}, path)
         variants = {(d,v) for d,obj in index.items() for v in obj["variants"]}
         self.assertEqual({(row["designId"],row.get("variant","default")) for row in tasks.values()}, variants)
         self.assertEqual(len(variants), len(tasks))

@@ -1,6 +1,6 @@
 # strain-tensor
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Tensor field visualisation using adaptive filtering of noise fields combined with glyph rendering, p. 4, Fig. 5
 
-**Drawing source**  [StrainTensorGlyph.vue](../../glyphs/strain-tensor/StrainTensorGlyph.vue)
+**Drawing source**  [StrainTensorGlyph.vue](StrainTensorGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

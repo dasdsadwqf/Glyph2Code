@@ -1,6 +1,6 @@
 # splom
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualizing Multidimensional Data with Glyph SPLOMs, p. 2, Fig. 2
 
-**Drawing source**  [SplomGlyph.vue](../../glyphs/splom/SplomGlyph.vue)
+**Drawing source**  [SplomGlyph.vue](SplomGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

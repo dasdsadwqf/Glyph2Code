@@ -1,6 +1,6 @@
 # affective-intuitive
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Glyph-Based Visualization of Affective States, p. 3, Fig. 3
 
-**Drawing source**  [AffectiveIntuitiveGlyph.vue](../../glyphs/affective-intuitive/AffectiveIntuitiveGlyph.vue)
+**Drawing source**  [AffectiveIntuitiveGlyph.vue](AffectiveIntuitiveGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

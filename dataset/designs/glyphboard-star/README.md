@@ -1,6 +1,6 @@
 # glyphboard-star
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Glyphboard: Visual Exploration of High-Dimensional Data Combining Glyphs with Dimensionality Reduction, p. 2, Fig. 2
 
-**Drawing source**  [ScopedGlyphboard.vue](../../glyphs/glyphboard-flower/ScopedGlyphboard.vue)
+**Drawing source**  [ScopedGlyphboard.vue](../_shared/glyphboard-flower/ScopedGlyphboard.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

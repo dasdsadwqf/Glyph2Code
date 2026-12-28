@@ -1,6 +1,6 @@
 # parallel-topics
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 ParallelTopics: A probabilistic approach to exploring document collections, p. 5, Fig. 6
 
-**Drawing source**  [ParallelTopicsGlyph.vue](../../glyphs/parallel-topics/ParallelTopicsGlyph.vue)
+**Drawing source**  [ParallelTopicsGlyph.vue](ParallelTopicsGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

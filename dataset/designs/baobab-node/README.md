@@ -1,6 +1,6 @@
 # baobab-node
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 BaobabView: Interactive construction and analysis of decision trees, p. 8, Fig. 11
 
-**Drawing source**  [BaobabGlyph.vue](../../glyphs/baobab/BaobabGlyph.vue)
+**Drawing source**  [BaobabGlyph.vue](../_shared/baobab/BaobabGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

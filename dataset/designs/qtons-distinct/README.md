@@ -1,6 +1,6 @@
 # qtons-distinct
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Quantitative Texton Sequences for Legible Bivariate Maps, p. 2, Fig. 1, panel b
 
-**Drawing source**  [QtonsGlyph.vue](../../glyphs/qtons/QtonsGlyph.vue)
+**Drawing source**  [QtonsGlyph.vue](../_shared/qtons/QtonsGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

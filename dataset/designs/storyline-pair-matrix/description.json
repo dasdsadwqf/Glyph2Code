@@ -1,0 +1,121 @@
+{
+  "label": "故事线实体对矩阵",
+  "checkedComponent": "StorylinePairMatrixGlyph.vue",
+  "verifiedInstances": 2,
+  "semantics": {
+    "summary": "用嵌在故事线中的小矩阵表示同一时刻内的角色交互，行对齐角色，列对应实体对。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个交互事件中的一组实体对及来自文稿的关系。"
+    },
+    "fields": {
+      "data.display.lanes": {
+        "evidence": "observed",
+        "meaning": "综述图中测得的彩色和中性条带、颜色、曲线半径和重叠次序。",
+        "unit": "四倍 PDF 像素"
+      },
+      "data.display.outline": {
+        "evidence": "observed",
+        "meaning": "综述图中可见矩阵的外框几何及线宽。",
+        "unit": "四倍 PDF 像素"
+      },
+      "data.record.entities[].color": {
+        "evidence": "implementation",
+        "meaning": "每个实体的类别色。",
+        "unit": "RGB 色值"
+      },
+      "data.record.entities[].id": {
+        "evidence": "paper",
+        "meaning": "调用者给出的实体标识和有序行表。",
+        "unit": "标识"
+      },
+      "data.record.entities[].label": {
+        "evidence": "implementation",
+        "meaning": "调用者给出的实体显示名，写入端点提示。",
+        "unit": "名称"
+      },
+      "data.record.triplets[].object": {
+        "evidence": "paper",
+        "meaning": "三元组宾语的实体标识。",
+        "unit": "标识"
+      },
+      "data.record.triplets[].predicate": {
+        "evidence": "implementation",
+        "meaning": "主语对宾语的动作或关系名称，此组件保留在列提示。",
+        "unit": "文本"
+      },
+      "data.record.triplets[].subject": {
+        "evidence": "paper",
+        "meaning": "三元组主语的实体标识。",
+        "unit": "标识"
+      },
+      "source.originalTriplets": {
+        "evidence": "unknown",
+        "meaning": "出版示例的实体名、谓词、角色方向和时间标签。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "行位置和端点颜色",
+        "evidence": "paper",
+        "fields": [
+          "data.record.entities[].id",
+          "data.record.entities[].color"
+        ],
+        "mapping": "按实体顺序建立一行，配色帮助识别参与的实体。"
+      },
+      {
+        "channel": "列、着色端点和垂直连接",
+        "evidence": "paper",
+        "fields": [
+          "data.record.triplets[].subject",
+          "data.record.triplets[].object"
+        ],
+        "mapping": "每个实体对占一列，端点所在的两行着色并用纵线相连。"
+      },
+      {
+        "channel": "列与端点的文本提示",
+        "evidence": "implementation",
+        "fields": [
+          "data.record.triplets[].predicate",
+          "data.record.entities[].label"
+        ],
+        "mapping": "同一无序实体对的关系共列，每条主谓宾顺序完整保存在列提示。"
+      },
+      {
+        "channel": "综述固定窗内的框和色带",
+        "evidence": "observed",
+        "fields": [
+          "data.display.outline",
+          "data.display.lanes"
+        ],
+        "mapping": "按发布矢量测得的色带投影重绘，保留明确画面几何和填色。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "展示角色时间语境；固定窗对照保留这些背景。",
+        "role": "主体外的横向时间线、格线和节点"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "分隔相邻交互和框内色带。",
+        "role": "矩阵外框和条带圆角"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "The Story(line) So Far: A Survey on Storyline Visualization",
+        "page": 11,
+        "figure": 14
+      },
+      {
+        "paper": "The Story(line) So Far: A Survey on Storyline Visualization",
+        "page": 20,
+        "figure": null
+      }
+    ]
+  }
+}

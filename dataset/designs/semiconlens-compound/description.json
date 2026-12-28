@@ -1,0 +1,96 @@
+{
+  "label": "SemiConLens · 化合物属性",
+  "checkedComponent": "SemiConLensGlyph.vue",
+  "verifiedInstances": 34,
+  "semantics": {
+    "summary": "以内层扇区和外层有向径向条对照化合物属性、簇归属与影响因素。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个二维半导体化合物。"
+    },
+    "fields": {
+      "data.baseRadius": {
+        "evidence": "implementation",
+        "meaning": "外条基准圆的几何半径。",
+        "unit": "显示像素"
+      },
+      "data.clusterColor": {
+        "evidence": "paper",
+        "meaning": "化合物所属簇的类别色。",
+        "unit": "RGB 色值"
+      },
+      "data.properties[].influences": {
+        "evidence": "paper",
+        "meaning": "该重点属性下已排序的有符号归一化影响量。",
+        "unit": "无量纲"
+      },
+      "data.properties[].name": {
+        "evidence": "paper",
+        "meaning": "选定的内层重点属性。",
+        "unit": "名称"
+      },
+      "data.properties[].radius": {
+        "evidence": "implementation",
+        "meaning": "内层重点属性长度的归一化显示量。",
+        "unit": "比例"
+      },
+      "data.rotation": {
+        "evidence": "implementation",
+        "meaning": "径向视图为印刷窗口设置的旋转。",
+        "unit": "度"
+      },
+      "source.originalCompoundAndFeatures": {
+        "evidence": "unknown",
+        "meaning": "确切化合物标识、属性原值和单位、各外条的属性名及原 SHAP/相关系数。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "内层分区与半径",
+        "evidence": "paper",
+        "fields": [
+          "data.properties[].name",
+          "data.properties[].radius"
+        ],
+        "mapping": "每个扇区是一项用户选定的重点属性，大小随该值变化。现组件用归一化量放缩半径。"
+      },
+      {
+        "channel": "内层填色",
+        "evidence": "paper",
+        "fields": [
+          "data.clusterColor"
+        ],
+        "mapping": "颜色区分化合物簇。"
+      },
+      {
+        "channel": "外条角序、长度与内外方向",
+        "evidence": "paper",
+        "fields": [
+          "data.properties[].influences",
+          "data.baseRadius"
+        ],
+        "mapping": "论文在各扇区按重要性降序放置相关属性，每区最多 ⌊15/n⌋ 项，n 为重点属性个数。归一化量决定长度，负值朝内、正值朝外。预测属性用 SHAP，其他属性用 Pearson 相关。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "分开内层属性交代和有向径向条。精确属性及其来源在原系统交互提示或比较视图中。",
+        "role": "空白分隔和径向基准圈"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "SemiConLens: Visual Analytics for 2D Semiconductor Discovery",
+        "page": 6,
+        "figure": 3
+      },
+      {
+        "paper": "SemiConLens: Visual Analytics for 2D Semiconductor Discovery",
+        "page": 7,
+        "figure": 4
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # rigid-body-arrows
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Interactive 3D visualization of rigid body systems, p. 4, Fig. 6, panel a
 
-**Drawing source**  [RigidBodyArrowGlyph.vue](../../glyphs/rigid-body-arrow/RigidBodyArrowGlyph.vue)
+**Drawing source**  [RigidBodyArrowGlyph.vue](RigidBodyArrowGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

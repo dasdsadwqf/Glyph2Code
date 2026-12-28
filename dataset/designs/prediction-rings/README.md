@@ -1,6 +1,6 @@
 # prediction-rings
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Survey on Visual Analysis of Event Sequence Data, p. 8, Fig. 4, panel a
 
-**Drawing source**  [PredictionRingsGlyph.vue](../../glyphs/prediction-rings/PredictionRingsGlyph.vue)
+**Drawing source**  [PredictionRingsGlyph.vue](PredictionRingsGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

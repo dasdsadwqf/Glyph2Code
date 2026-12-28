@@ -1,6 +1,6 @@
 # routevis
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 RouteVis: Quantitative Visual Analytics of Various Factors to Understand Route Choice Preferences, p. 6, Fig. 5, panel A1
 
-**Drawing source**  [RouteVisGlyph.vue](../../glyphs/route-vis/RouteVisGlyph.vue)
+**Drawing source**  [RouteVisGlyph.vue](RouteVisGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

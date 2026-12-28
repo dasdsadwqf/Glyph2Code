@@ -1,6 +1,6 @@
 # havior-topic
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Save It for the “Hot” Day: An LLM-Empowered Visual Analytics System for Heat Risk Management, p. 6, Fig. 2, panel B1 左侧
 
-**Drawing source**  [HaviorTopicGlyph.vue](../../glyphs/havior-topic/HaviorTopicGlyph.vue)
+**Drawing source**  [HaviorTopicGlyph.vue](HaviorTopicGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

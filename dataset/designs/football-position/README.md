@@ -1,6 +1,6 @@
 # football-position
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Constructing Spaces and Times for Tactical Analysis in Football, p. 9, Fig. 4
 
-**Drawing source**  [FootballPositionGlyph.vue](../../glyphs/football-position/FootballPositionGlyph.vue)
+**Drawing source**  [FootballPositionGlyph.vue](FootballPositionGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

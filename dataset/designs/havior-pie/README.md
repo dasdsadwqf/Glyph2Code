@@ -1,6 +1,6 @@
 # havior-pie
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Save It for the “Hot” Day: An LLM-Empowered Visual Analytics System for Heat Risk Management, p. 8, Fig. 5
 
-**Drawing source**  [HaviorCasualtyGlyph.vue](../../glyphs/havior-casualty/HaviorCasualtyGlyph.vue)
+**Drawing source**  [HaviorCasualtyGlyph.vue](../_shared/havior-casualty/HaviorCasualtyGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

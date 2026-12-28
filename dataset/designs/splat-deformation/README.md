@@ -1,6 +1,6 @@
 # splat-deformation
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Analysis of the Near-Wall Flow in a Turbine Cascade by Splat Visualization, p. 3, Fig. 4, panel b
 
-**Drawing source**  [SplatDeformationGlyph.vue](../../glyphs/splat-deformation/SplatDeformationGlyph.vue)
+**Drawing source**  [SplatDeformationGlyph.vue](SplatDeformationGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

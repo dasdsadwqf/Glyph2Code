@@ -1,6 +1,6 @@
 # joint-skew
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualizing Summary Statistics and Uncertainty, p. 5, Fig. 7
 
-**Drawing source**  [JointMomentGlyph.vue](../../glyphs/joint-moment/JointMomentGlyph.vue)
+**Drawing source**  [JointMomentGlyph.vue](../_shared/joint-moment/JointMomentGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

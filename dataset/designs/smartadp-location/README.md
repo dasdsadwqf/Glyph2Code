@@ -1,6 +1,6 @@
 # smartadp-location
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 SmartAdP: Visual Analytics of Large-scale Taxi Trajectories for Selecting Billboard Locations, p. 6, Fig. 3, panel B · 所选位置设计示例
 
-**Drawing source**  [SmartAdpLocationSource.vue](../../glyphs/smartadp-location/SmartAdpLocationSource.vue)
+**Drawing source**  [SmartAdpLocationSource.vue](SmartAdpLocationSource.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

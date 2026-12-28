@@ -1,6 +1,6 @@
 # tensorline-ellipse
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Tensorlines: Advection-Diffusion based Propagation through Diffusion Tensor Fields, p. 2, Fig. 3
 
-**Drawing source**  [TensorlineEllipseGlyph.vue](../../glyphs/tensorline-ellipse/TensorlineEllipseGlyph.vue)
+**Drawing source**  [TensorlineEllipseGlyph.vue](TensorlineEllipseGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # storyline-pair-matrix
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 The Story(line) So Far: A Survey on Storyline Visualization, p. 11, Fig. 14
 
-**Drawing source**  [StorylinePairMatrixGlyph.vue](../../glyphs/storyline-pair-matrix/StorylinePairMatrixGlyph.vue)
+**Drawing source**  [StorylinePairMatrixGlyph.vue](StorylinePairMatrixGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

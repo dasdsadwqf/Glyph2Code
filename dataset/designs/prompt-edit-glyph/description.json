@@ -1,0 +1,138 @@
+{
+  "label": "PrompTHis · 提示词编辑",
+  "checkedComponent": "PromptEditGlyph.vue",
+  "verifiedInstances": 2,
+  "semantics": {
+    "summary": "用分色扇区概括一条图像变体捆绑边上的提示词修改频率和相对影响。",
+    "entity": {
+      "evidence": "paper",
+      "text": "源图像簇和目标图像簇之间捆绑的提示词编辑集合。"
+    },
+    "fields": {
+      "data.display.slices[]": {
+        "evidence": "inferred",
+        "meaning": "原图扇区的显示角、半径、可见色与相对不透明度。",
+        "unit": "度或原图像素"
+      },
+      "data.display.slices[].word": {
+        "evidence": "observed",
+        "meaning": "仅在文字与具体扇区对应关系清楚时绑定的原图词项。",
+        "unit": null
+      },
+      "data.options.impactReference": {
+        "evidence": "implementation",
+        "meaning": "调用方提供的影响权重显示标度。",
+        "unit": null
+      },
+      "data.options.lowImpactCutoff": {
+        "evidence": "implementation",
+        "meaning": "调用方指定低影响半透明显示的阈值。",
+        "unit": null
+      },
+      "data.options.lowOpacity": {
+        "evidence": "implementation",
+        "meaning": "低影响扇区的显示不透明度。",
+        "unit": null
+      },
+      "data.record.edits[].action": {
+        "evidence": "paper",
+        "meaning": "插入、移除、增加词权重、减少词权重或重排。",
+        "unit": null
+      },
+      "data.record.edits[].count": {
+        "evidence": "paper",
+        "meaning": "同一捆绑边所表示的该项编辑出现次数。",
+        "unit": "次"
+      },
+      "data.record.edits[].impactWeight": {
+        "evidence": "paper",
+        "meaning": "捆绑边上衡量编辑对图像差异影响的权重。区别于提示词单个词的权重参数。",
+        "unit": null
+      },
+      "data.record.edits[].word": {
+        "evidence": "paper",
+        "meaning": "在被比较提示词之间发生变动的词或短语。",
+        "unit": null
+      },
+      "data.record.totalEdits": {
+        "evidence": "paper",
+        "meaning": "用于角度比例的捆绑边全部编辑次数，包括无可见标记的编辑。",
+        "unit": "次"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "圆心角",
+        "evidence": "paper",
+        "fields": [
+          "data.record.edits[].count",
+          "data.record.totalEdits",
+          "data.display.slices[]"
+        ],
+        "mapping": "圆心角对应该项编辑占所有编辑的频率。"
+      },
+      {
+        "channel": "半径",
+        "evidence": "paper",
+        "fields": [
+          "data.record.edits[].impactWeight",
+          "data.options.impactReference",
+          "data.display.slices[]"
+        ],
+        "mapping": "扇区的径向长度随影响权重。"
+      },
+      {
+        "channel": "不透明度",
+        "evidence": "paper",
+        "fields": [
+          "data.record.edits[].impactWeight",
+          "data.options.lowImpactCutoff",
+          "data.options.lowOpacity",
+          "data.display.slices[]"
+        ],
+        "mapping": "低影响编辑的扇区使用较低不透明度。"
+      },
+      {
+        "channel": "颜色",
+        "evidence": "paper",
+        "fields": [
+          "data.record.edits[].action",
+          "data.display.slices[]"
+        ],
+        "mapping": "蓝色表示插入或增加词权重，红色表示移除或减少词权重，绿色表示重排。"
+      },
+      {
+        "channel": "词项标注",
+        "evidence": "paper",
+        "fields": [
+          "data.record.edits[].word",
+          "data.display.slices[].word"
+        ],
+        "mapping": "主图可在圆扇旁标注相应的词或短语。本组件提供扇区的文字标签。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "属于原图的图网络背景或侧边注记，原窗按固定边界审阅。",
+        "role": "周围捆绑边与词项加减号的裁切残片"
+      },
+      {
+        "evidence": "implementation",
+        "meaning": "该组件仅以词项编辑记录生成数据图元。",
+        "role": "重放提示生产图像"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "PrompTHis: Visualizing the Process and Influence of Prompt Editing During Text-to-Image Creation",
+        "page": 5,
+        "figure": 3
+      },
+      {
+        "paper": "PrompTHis: Visualizing the Process and Influence of Prompt Editing During Text-to-Image Creation",
+        "page": 6
+      }
+    ]
+  }
+}

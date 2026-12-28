@@ -1,0 +1,147 @@
+{
+  "label": "AirLens · 空气质量聚类",
+  "checkedComponent": "AirLensGlyph.vue",
+  "verifiedInstances": 8,
+  "semantics": {
+    "summary": "以雷达形状、外环和可选的三指标条描述一个污染模式。",
+    "entity": {
+      "evidence": "paper",
+      "text": "从多城市空气质量时空观测中得到的一组类似污染状态。"
+    },
+    "fields": {
+      "clusterSize": {
+        "evidence": "observed",
+        "meaning": "簇大小的相对显示量，默认按高亮环宽读取。",
+        "unit": "0–1 显示量"
+      },
+      "maxClusterSize": {
+        "evidence": "implementation",
+        "meaning": "同一比较标定的最大簇大小基准。",
+        "unit": "同 clusterSize"
+      },
+      "meanAQI": {
+        "evidence": "observed",
+        "meaning": "决定整体雷达填色和高亮圈色的簇平均 AQI，冻结值由共用图例估计。",
+        "unit": "0–500 指数代理"
+      },
+      "metrics": {
+        "evidence": "paper",
+        "meaning": "集中度、连续性、联合熵，对应三个归一条。",
+        "unit": "0–1 显示量"
+      },
+      "pollutants[].abnormal": {
+        "evidence": "paper",
+        "meaning": "外弧黑边表示分布的峰度或偏度异常。",
+        "unit": null
+      },
+      "pollutants[].label": {
+        "evidence": "paper",
+        "meaning": "六个污染物沿固定角顺序排列。",
+        "unit": null
+      },
+      "pollutants[].max": {
+        "evidence": "observed",
+        "meaning": "从可见短线色与共用图例估计的最大 IAQI。",
+        "unit": "0–500 指数代理"
+      },
+      "pollutants[].maxRadius": {
+        "evidence": "observed",
+        "meaning": "每个最大值短线的径向显示位置，固定数据独立读自印刷图。",
+        "unit": "0–1 显示量"
+      },
+      "pollutants[].mean": {
+        "evidence": "observed",
+        "meaning": "平均 IAQI 的径向位置，按图估计。",
+        "unit": "0–1 显示量"
+      },
+      "pollutants[].sd": {
+        "evidence": "observed",
+        "meaning": "外弧颜色所表达的标准差，冻结输入是色阶显示估计。",
+        "unit": "0–1 显示量"
+      },
+      "showLabels": {
+        "evidence": "observed",
+        "meaning": "是否绘制六项污染物名。",
+        "unit": null
+      },
+      "showMetrics": {
+        "evidence": "observed",
+        "meaning": "只有源图示含下方三条时重绘这个区域。",
+        "unit": null
+      },
+      "sourceEvidence.originalClusterWeightsAndScores": {
+        "evidence": "unknown",
+        "meaning": "原始聚类成员、样本数及原三个时空指标精确值。",
+        "unit": null
+      },
+      "sourceEvidence.originalIAQIAndDomains": {
+        "evidence": "unknown",
+        "meaning": "真实均值、最大值、标准差、每轴径向域及实际气象监测记录。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "六条轴上的径向轮廓及内部填色",
+        "evidence": "paper",
+        "fields": [
+          "pollutants[].label",
+          "pollutants[].mean",
+          "meanAQI"
+        ],
+        "mapping": "轮廓在每条轴上的半径对应污染物平均 IAQI，整体填色由簇平均 AQI 决定。"
+      },
+      {
+        "channel": "各轴最大值短线",
+        "evidence": "paper",
+        "fields": [
+          "pollutants[].max",
+          "pollutants[].maxRadius"
+        ],
+        "mapping": "短线位置和色彩表征最大 IAQI。冻结图独立恢复位置与由共享色表得到的指数代理。"
+      },
+      {
+        "channel": "外环宽度、色阶与黑边",
+        "evidence": "paper",
+        "fields": [
+          "clusterSize",
+          "maxClusterSize",
+          "meanAQI",
+          "pollutants[].sd",
+          "pollutants[].abnormal"
+        ],
+        "mapping": "高亮圈宽与簇大小对最大簇的比值相关。六段外弧分别以颜色显示标准差，以黑边指出异常分布。"
+      },
+      {
+        "channel": "下方三条的高度与轮廓样式",
+        "evidence": "paper",
+        "fields": [
+          "metrics",
+          "showMetrics"
+        ],
+        "mapping": "按集中度、连续性、联合熵顺序显示。实线与两种虚线帮助区分，条高为相对数值。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "图外详情与峰度偏度说明提供语境。雷达底网格和圆心仅用于定位。",
+        "role": "坐标网格、灰色环底、分图指示线和交互小直方图"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "AirLens: Multi-Level Visual Exploration of Air Quality Evolution in Urban Agglomerations",
+        "page": 5,
+        "figure": 3,
+        "pdfSha256": "35e05ee6dae73750c344b888a86bb6a1c6e84286ce183376fbafe172704916f9"
+      },
+      {
+        "paper": "AirLens: Multi-Level Visual Exploration of Air Quality Evolution in Urban Agglomerations",
+        "page": 6,
+        "figure": 5,
+        "pdfSha256": "35e05ee6dae73750c344b888a86bb6a1c6e84286ce183376fbafe172704916f9"
+      }
+    ]
+  }
+}

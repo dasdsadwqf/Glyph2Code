@@ -1,6 +1,6 @@
 # cohort-node
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Selection Bias Tracking and Detailed Subset Comparison for High-Dimensional Data, p. 5, Fig. 5
 
-**Drawing source**  [CohortBiasGlyph.vue](../../glyphs/cohort-bias/CohortBiasGlyph.vue)
+**Drawing source**  [CohortBiasGlyph.vue](../_shared/cohort-bias/CohortBiasGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

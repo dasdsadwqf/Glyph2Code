@@ -1,6 +1,6 @@
 # diatom-city-wave
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Generative Design Inspiration for Glyphs with Diatoms, p. 1, Fig. 1
 
-**Drawing source**  [DiatomCityWaveReference.js](../../glyphs/diatom-city-wave/DiatomCityWaveReference.js)
+**Drawing source**  [DiatomCityWaveReference.js](DiatomCityWaveReference.js)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # tonal-harmony
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualization of Tonal Harmony for Jazz Lead Sheets, p. 4, Fig. 5
 
-**Drawing source**  [TonalHarmonyGlyph.vue](../../glyphs/tonal-harmony/TonalHarmonyGlyph.vue)
+**Drawing source**  [TonalHarmonyGlyph.vue](TonalHarmonyGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

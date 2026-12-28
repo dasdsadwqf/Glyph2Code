@@ -1,6 +1,6 @@
 # ecoal-event
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 ECoalVis: Visual Analysis of Control Strategies in Coal-fired Power Plants, p. 6, Fig. 4, panel E
 
-**Drawing source**  [ScoredEcoalEventGlyph.vue](../../glyphs/ecoal-event/ScoredEcoalEventGlyph.vue)
+**Drawing source**  [ScoredEcoalEventGlyph.vue](ScoredEcoalEventGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

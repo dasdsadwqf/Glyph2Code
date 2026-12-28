@@ -1,6 +1,6 @@
 # pareto-radial
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Self-organizing maps for multi-objective pareto frontiers, p. 4, Fig. 1, panel proposed
 
-**Drawing source**  [ParetoRadialGlyph.vue](../../glyphs/pareto-radial/ParetoRadialGlyph.vue)
+**Drawing source**  [ParetoRadialGlyph.vue](ParetoRadialGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

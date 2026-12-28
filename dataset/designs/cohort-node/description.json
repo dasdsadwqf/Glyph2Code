@@ -1,0 +1,93 @@
+{
+  "label": "选择偏差 · 群体节点",
+  "checkedComponent": "CohortBiasGlyph.vue",
+  "verifiedInstances": 15,
+  "semantics": {
+    "summary": "用同心圆内面积和灰红色比较派生群体的相对规模与分布漂移。",
+    "entity": {
+      "evidence": "paper",
+      "text": "群体筛选溯源树上的一个群体节点。"
+    },
+    "fields": {
+      "calibration": {
+        "evidence": "implementation",
+        "meaning": "为靠近源图颜色的重绘微调。",
+        "unit": "RGB 差值"
+      },
+      "drift": {
+        "evidence": "observed",
+        "meaning": "图面灰红色反推的整体漂移相对显示量。",
+        "unit": "0–1 显示比"
+      },
+      "excluded": {
+        "evidence": "observed",
+        "meaning": "被排除群体的可见斜线。",
+        "unit": "布尔"
+      },
+      "population": {
+        "evidence": "observed",
+        "meaning": "由内圈面积读出的相对群体规模。",
+        "unit": "0–1 面积比"
+      },
+      "radius": {
+        "evidence": "observed",
+        "meaning": "群体节点的外圈参考半径。",
+        "unit": "显示坐标"
+      },
+      "role": {
+        "evidence": "observed",
+        "meaning": "是否为选定的基线节点或焦点节点。",
+        "unit": null
+      },
+      "sourceEvidence.originalCohort": {
+        "evidence": "unknown",
+        "meaning": "原逐人记录、绝对群体人数、每项分布、真实漂移值和源色标配置。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "固定外圈内的填充面积",
+        "evidence": "paper",
+        "fields": [
+          "population",
+          "radius"
+        ],
+        "mapping": "内面积正比于群体人数。重绘用相对规模的平方根恢复半径。"
+      },
+      {
+        "channel": "内圆由灰到红的颜色",
+        "evidence": "paper",
+        "fields": [
+          "drift",
+          "calibration"
+        ],
+        "mapping": "色值表达当前群体相对所选基线的平均 Hellinger 距离。源样本只估读颜色。"
+      },
+      {
+        "channel": "方标、三角和斜线",
+        "evidence": "paper",
+        "fields": [
+          "role",
+          "excluded"
+        ],
+        "mapping": "矩形指基线，三角指焦点，斜线说明节点为被排除但当前可见的群体。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "过滤前后漂移是连接的另一个编码。圆的描边及固定参考框用于导航与大小比较。",
+        "role": "树边、过滤器图元与描边"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Selection Bias Tracking and Detailed Subset Comparison for High-Dimensional Data",
+        "page": 5,
+        "figure": 5,
+        "pdfSha256": "7736e76051ac858cfcb94d4168a8b60da26fb0d7d10a13b908a9090848007895"
+      }
+    ]
+  }
+}

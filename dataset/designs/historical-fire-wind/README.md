@@ -1,6 +1,6 @@
 # historical-fire-wind
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 An Interactive System for Exploring Historical Fire Data, p. 4, Fig. 4
 
-**Drawing source**  [HistoricalFireGlyph.vue](../../glyphs/historical-fire/HistoricalFireGlyph.vue)
+**Drawing source**  [HistoricalFireGlyph.vue](../_shared/historical-fire/HistoricalFireGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

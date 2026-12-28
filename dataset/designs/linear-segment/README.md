@@ -1,6 +1,6 @@
 # linear-segment
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visual Analysis of Class Separations With Locally Linear Segments, p. 6, Fig. 4
 
-**Drawing source**  [LinearSegmentGlyph.vue](../../glyphs/linear-segment/LinearSegmentGlyph.vue)
+**Drawing source**  [LinearSegmentGlyph.vue](LinearSegmentGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

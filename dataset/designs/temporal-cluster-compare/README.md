@@ -1,6 +1,6 @@
 # temporal-cluster-compare
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Supporting the Visual Analysis of Dynamic Networks by Clustering associated Temporal Attributes, p. 4, Fig. 4
 
-**Drawing source**  [TemporalClusterGlyph.vue](../../glyphs/temporal-cluster/TemporalClusterGlyph.vue)
+**Drawing source**  [TemporalClusterGlyph.vue](../_shared/temporal-cluster/TemporalClusterGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

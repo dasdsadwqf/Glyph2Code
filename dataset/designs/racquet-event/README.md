@@ -1,6 +1,6 @@
 # racquet-event
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visual Analytics of Multivariate Event Sequence Data in Racquet Sports, p. 7, Fig. 7, panel A
 
-**Drawing source**  [RacquetEventGlyph.vue](../../glyphs/racquet-event/RacquetEventGlyph.vue)
+**Drawing source**  [RacquetEventGlyph.vue](RacquetEventGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

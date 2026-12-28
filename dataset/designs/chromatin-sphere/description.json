@@ -1,0 +1,98 @@
+{
+  "label": "染色质 · 球形区域摘要",
+  "checkedComponent": "ChromatinGlyph.vue",
+  "verifiedInstances": 10,
+  "semantics": {
+    "summary": "把染色质一处亚区简化为球形空间摘要。",
+    "entity": {
+      "evidence": "paper",
+      "text": "染色质的一处空间亚区，可由其所属三维 bin 坐标概括空间分布。"
+    },
+    "fields": {
+      "camera": {
+        "evidence": "implementation",
+        "meaning": "固定图面的自定义视角。实际作者相机参数未恢复。",
+        "unit": "显示角度"
+      },
+      "center": {
+        "evidence": "observed",
+        "meaning": "冻结图的投影中心。单个组件以局部显示中心放置几何。",
+        "unit": "图像像素"
+      },
+      "color": {
+        "evidence": "observed",
+        "meaning": "源图按区域着色。当前颜色从图面估计，精确光照前底色未知。",
+        "unit": "sRGB"
+      },
+      "inputKind": {
+        "evidence": "implementation",
+        "meaning": "原窗为图面估计。也可用用户提供的三维点云计算区域摘要。",
+        "unit": null
+      },
+      "multiplier": {
+        "evidence": "implementation",
+        "meaning": "原设计允许缩小抽象体以减轻遮挡。组件用此比例对统计尺寸作除法。",
+        "unit": "无量纲缩放因子"
+      },
+      "points[]": {
+        "evidence": "implementation",
+        "meaning": "新输入区域的三维 bin 坐标数组。原图没有提供这些坐标。",
+        "unit": "由输入数据决定"
+      },
+      "shape.radius": {
+        "evidence": "observed",
+        "meaning": "投影球壳外径反算出的显示半径，和原三维统计半径独立。",
+        "unit": "相对显示长度"
+      },
+      "sourceEvidence.originalScientificValues": {
+        "evidence": "unknown",
+        "meaning": "原三维点、世界坐标及单位、统计结果、相机及光照参数。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "抽象体在原三维场景的位置",
+        "evidence": "paper",
+        "fields": [
+          "points[]",
+          "center"
+        ],
+        "mapping": "原区域位于所含 bin 均值中心。单窗中心为原图投影的显示估计，点云接口可重新计算三维均值。"
+      },
+      {
+        "channel": "球外半径",
+        "evidence": "paper",
+        "fields": [
+          "points[]",
+          "shape.radius",
+          "multiplier"
+        ],
+        "mapping": "新点云的半径为均值中心至最远 bin 的距离，经统一显示比例调整。固定窗使用图面半径。"
+      },
+      {
+        "channel": "区域颜色标记",
+        "evidence": "observed",
+        "fields": [
+          "color"
+        ],
+        "mapping": "颜色帮助在原场景中区分亚区。输入中的颜色是该窗复现用估计。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "装饰性材质、投影和端部倒圆用于可读性。原图外部连线可显示线性顺序，单窗只重绘实体。",
+        "role": "连接管、光照、相机及圆角参数"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Tasks and Visual Abstractions for 3D Chromatin Representation",
+        "page": 6,
+        "figure": 2,
+        "pdfSha256": "d00731a05cb3eea8ab6caf88eba5daf9171f45a832cdf3e109cae1821647c5bc"
+      }
+    ]
+  }
+}

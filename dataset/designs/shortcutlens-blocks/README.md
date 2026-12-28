@@ -1,6 +1,6 @@
 # shortcutlens-blocks
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 ShortcutLens: A Visual Analytics Approach for Exploring Shortcuts in Natural Language Understanding Dataset, p. 5, Fig. 2, panel a
 
-**Drawing source**  [ShortcutLensBlocksGlyph.vue](../../glyphs/shortcut-lens-blocks/ShortcutLensBlocksGlyph.vue)
+**Drawing source**  [ShortcutLensBlocksGlyph.vue](ShortcutLensBlocksGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

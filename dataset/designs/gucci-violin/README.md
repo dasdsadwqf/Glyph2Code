@@ -1,6 +1,6 @@
 # gucci-violin
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 <i>GUCCI</i> - Guided Cardiac Cohort Investigation of Blood Flow Data, p. 8, Fig. 9
 
-**Drawing source**  [RegisteredGucciViolin.vue](../../glyphs/gucci-violin/RegisteredGucciViolin.vue)
+**Drawing source**  [RegisteredGucciViolin.vue](RegisteredGucciViolin.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

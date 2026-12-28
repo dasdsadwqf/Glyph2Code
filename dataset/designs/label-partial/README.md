@@ -1,6 +1,6 @@
 # label-partial
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Instance-Centric Visualization of Probabilistic Multi-Label Data, p. 1, Fig. 1, panel b
 
-**Drawing source**  [RadialLabelsGlyph.vue](../../glyphs/radial-labels/RadialLabelsGlyph.vue)
+**Drawing source**  [RadialLabelsGlyph.vue](../_shared/radial-labels/RadialLabelsGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

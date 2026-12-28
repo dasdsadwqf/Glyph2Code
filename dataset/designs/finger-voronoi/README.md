@@ -1,6 +1,6 @@
 # finger-voronoi
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitational Fingers, p. 10, Fig. 9, panel f
 
-**Drawing source**  [publication-outline-adapter.js](../../glyphs/finger-voronoi/publication-outline-adapter.js) · [FingerVoronoiGlyph.vue](../../glyphs/finger-voronoi/FingerVoronoiGlyph.vue)
+**Drawing source**  [publication-outline-adapter.js](publication-outline-adapter.js) · [FingerVoronoiGlyph.vue](FingerVoronoiGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # moment-kurtosis
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualizing Summary Statistics and Uncertainty, p. 4, Fig. 5, panel b
 
-**Drawing source**  [MomentKurtosisAnchored.vue](../../glyphs/moment-kurtosis/MomentKurtosisAnchored.vue)
+**Drawing source**  [MomentKurtosisAnchored.vue](MomentKurtosisAnchored.vue)
 
 **Public record**  Open the full example field in [contract.json](contract.json). The record is too long to display here.
 

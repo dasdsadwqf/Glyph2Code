@@ -1,6 +1,6 @@
 # rulematrix-fidelity
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 RuleMatrix: Visualizing and Understanding Classifiers with Rules, p. 7, Fig. 5
 
-**Drawing source**  [RuleMatrixFidelityGlyph.vue](../../glyphs/rule-matrix-fidelity/RuleMatrixFidelityGlyph.vue)
+**Drawing source**  [RuleMatrixFidelityGlyph.vue](RuleMatrixFidelityGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

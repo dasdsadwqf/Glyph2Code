@@ -1,0 +1,153 @@
+{
+  "label": "RoleSeer · 转移环",
+  "checkedComponent": "RoleSeerGlyph.vue",
+  "verifiedInstances": 1,
+  "semantics": {
+    "summary": "用内雷达标示角色平均指标，用外部同心环的弧长和颜色表示角色转换。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个非正式角色簇在同一快照内及相邻时点的转换关系。图 6(c) 是作者采用的方案。"
+    },
+    "fields": {
+      "data.display.marks[]": {
+        "evidence": "observed",
+        "meaning": "从出版图读出的可见圆、扇区、顶点及笔色几何。原窗的 record 为 null。",
+        "unit": null
+      },
+      "data.record.comparison.color": {
+        "evidence": "implementation",
+        "meaning": "比较状态下区分目标雷达的显示色。",
+        "unit": null
+      },
+      "data.record.comparison.metrics[].id": {
+        "evidence": "paper",
+        "meaning": "比较状态下与源雷达相同的指标轴标识。",
+        "unit": null
+      },
+      "data.record.comparison.metrics[].value": {
+        "evidence": "paper",
+        "meaning": "比较状态下目标角色的相同指标值，使用与源共用的指标域。",
+        "unit": null
+      },
+      "data.record.metrics[].domain": {
+        "evidence": "implementation",
+        "meaning": "新记录映射时使用的指标范围。论文窗口未给出原标尺。",
+        "unit": null
+      },
+      "data.record.metrics[].id": {
+        "evidence": "paper",
+        "meaning": "指标身份，决定其在有序列表中的槽位。",
+        "unit": null
+      },
+      "data.record.metrics[].value": {
+        "evidence": "paper",
+        "meaning": "给定指标的测度值，单位依指标定义。",
+        "unit": null
+      },
+      "data.record.outgoing[].color": {
+        "evidence": "paper",
+        "meaning": "目标角色的类别色。",
+        "unit": null
+      },
+      "data.record.outgoing[].players": {
+        "evidence": "paper",
+        "meaning": "从当前角色转至相应目标角色的玩家人数。",
+        "unit": "玩家数"
+      },
+      "data.record.outgoing[].roleId": {
+        "evidence": "paper",
+        "meaning": "转换后的目标角色簇标识。",
+        "unit": null
+      },
+      "data.record.playerCount": {
+        "evidence": "paper",
+        "meaning": "快照内属于该非正式角色簇的玩家数量。",
+        "unit": "玩家数"
+      },
+      "data.record.roleColor": {
+        "evidence": "paper",
+        "meaning": "用于当前角色簇底色的类别色。",
+        "unit": null
+      },
+      "data.scales.playerMax": {
+        "evidence": "implementation",
+        "meaning": "新记录用的玩家数量尺寸上界。",
+        "unit": "玩家数"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "主体尺寸",
+        "evidence": "implementation",
+        "fields": [
+          "data.record.playerCount",
+          "data.scales.playerMax"
+        ],
+        "mapping": "论文以 glyph 大小区分所属玩家数量，组件选用平方根定标半径，使面积与人数成比例。"
+      },
+      {
+        "channel": "内圆底色",
+        "evidence": "paper",
+        "fields": [
+          "data.record.roleColor"
+        ],
+        "mapping": "内圆颜色区分角色簇。"
+      },
+      {
+        "channel": "内雷达轴长",
+        "evidence": "paper",
+        "fields": [
+          "data.record.metrics[].id",
+          "data.record.metrics[].value",
+          "data.record.metrics[].domain"
+        ],
+        "mapping": "每一轴对应一个指标，距离表达该角色簇在相应指标上的平均值。"
+      },
+      {
+        "channel": "外环颜色与弧角",
+        "evidence": "paper",
+        "fields": [
+          "data.record.playerCount",
+          "data.record.outgoing[].roleId",
+          "data.record.outgoing[].players",
+          "data.record.outgoing[].color"
+        ],
+        "mapping": "颜色对应目标角色簇。顺时针弧角 = 360° × 转至该目标的人数 ÷ 当前角色总人数。"
+      },
+      {
+        "channel": "双雷达比较",
+        "evidence": "paper",
+        "fields": [
+          "data.record.comparison.metrics[].id",
+          "data.record.comparison.metrics[].value",
+          "data.record.comparison.color"
+        ],
+        "mapping": "在论文描述的放大比较状态中，去掉外环并将源角色与目标角色的雷达叠放。当前图 6(c) 固定窗保留环形显示。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "浅灰外环为同心角度轨道，内灰环和白色轴线用于读数。",
+        "role": "外圈轨道与雷达参考"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "刊图中外环周围的柔化虚影和矩形边框属于呈现样式。",
+        "role": "出版虚影与边框"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "RoleSeer: Understanding Informal Social Role Changes in MMORPGs via Visual Analytics",
+        "page": 8,
+        "figure": null
+      },
+      {
+        "paper": "RoleSeer: Understanding Informal Social Role Changes in MMORPGs via Visual Analytics",
+        "page": 9,
+        "figure": 6
+      }
+    ]
+  }
+}

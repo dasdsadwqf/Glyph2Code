@@ -1,6 +1,6 @@
 # ensemble-component
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 EnsembleLens: Ensemble-based Visual Exploration of Anomaly Detection Algorithms with Multidimensional Data, p. 6, Fig. 5
 
-**Drawing source**  [EnsembleCorrelationGlyph.vue](../../glyphs/ensemble-correlation/EnsembleCorrelationGlyph.vue)
+**Drawing source**  [EnsembleCorrelationGlyph.vue](../_shared/ensemble-correlation/EnsembleCorrelationGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

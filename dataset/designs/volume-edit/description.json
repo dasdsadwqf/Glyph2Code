@@ -1,0 +1,93 @@
+{
+  "label": "体数据编辑 · 校正投影",
+  "checkedComponent": "VolumeEditGlyph.vue",
+  "verifiedInstances": 28,
+  "semantics": {
+    "summary": "体数据编辑方案用微型最大强度投影表达现有对象及建议修改区域。",
+    "entity": {
+      "evidence": "paper",
+      "text": "在当前细节层级中的一个分割修正方案。"
+    },
+    "fields": {
+      "opacity": {
+        "evidence": "observed",
+        "meaning": "原方案以锚点相对深度调制透明度。保留图面的可见效果代理。",
+        "unit": "0–1 透明度"
+      },
+      "operation": {
+        "evidence": "paper",
+        "meaning": "编辑对象本身或对象的补集。",
+        "unit": null
+      },
+      "selected": {
+        "evidence": "observed",
+        "meaning": "当前方案是否有选中强调。",
+        "unit": null
+      },
+      "shape": {
+        "evidence": "paper",
+        "meaning": "原方案用图元边界形状区分两种缺陷。",
+        "unit": null
+      },
+      "slices[].edit": {
+        "evidence": "observed",
+        "meaning": "组件最大投影所用的拟编辑区覆盖段。给定图例的覆盖由出版图反推。",
+        "unit": "0–8 覆盖代理"
+      },
+      "slices[].object": {
+        "evidence": "observed",
+        "meaning": "组件最大投影所用的对象覆盖段。给定图例的覆盖由出版图反推。",
+        "unit": "0–8 覆盖代理"
+      },
+      "sourceEvidence.originalVolume": {
+        "evidence": "unknown",
+        "meaning": "原 CT 数据、对象分割、原始三维编辑掩膜、相机和空间深度。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "投影内的背景、物体与修正像素",
+        "evidence": "paper",
+        "fields": [
+          "slices[].object",
+          "slices[].edit"
+        ],
+        "mapping": "论文把三者分级，沿深度取最大强度后着色。组件对对象与编辑覆盖分别求最大值，再生成颜色。"
+      },
+      {
+        "channel": "红蓝色和边界外形",
+        "evidence": "paper",
+        "fields": [
+          "operation",
+          "shape"
+        ],
+        "mapping": "红色表示编辑对象，蓝色表示编辑补集。边界形状辅助区分两个缺陷类型。"
+      },
+      {
+        "channel": "透明度与外圈强调",
+        "evidence": "observed",
+        "fields": [
+          "opacity",
+          "selected"
+        ],
+        "mapping": "透明度展示相对深度，交互选中态在当前实现中强调为更粗边缘。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "属于系统上下文。小图输入的覆盖段不能用于恢复原患者体数据或真实深度。",
+        "role": "原三维场景、锚点连线与细化控件"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Guided Volume Editing based on Histogram Dissimilarity",
+        "page": 6,
+        "figure": 6,
+        "pdfSha256": "748795c9924873ccb47d9b3fa5f4b1986e349fd21f411e013daa29709a81587d"
+      }
+    ]
+  }
+}

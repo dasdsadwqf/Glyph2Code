@@ -1,6 +1,6 @@
 # protein-autoglyph
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Multivariate visualization using metric scaling, p. 7, Fig. 9
 
-**Drawing source**  [ProteinAutoglyph.vue](../../glyphs/protein-autoglyph/ProteinAutoglyph.vue)
+**Drawing source**  [ProteinAutoglyph.vue](ProteinAutoglyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

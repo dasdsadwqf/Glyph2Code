@@ -1,6 +1,6 @@
 # Benchmark
 
-Generate one reusable implementation of a glyph. Keep that submission fixed while the evaluator changes the input. The 571 tasks select 569 designs. Search [the dataset](../dataset/) for previews and source code.
+Generate one reusable implementation of a glyph. Keep that submission fixed while the evaluator changes the input. The 571 tasks select 569 designs. Search [the design catalog](../dataset/designs/) for previews and source code.
 
 | File | What it defines |
 | --- | --- |
@@ -21,7 +21,7 @@ python scripts/setup.py --only inputs --generate
 python evaluation/sampling/materialize.py --check --workers 4
 ```
 
-The evaluator resolves a task through [dataset/index.json](../dataset/index.json). A design's domain determines legal values. The benchmark selects how to draw them. Published draws and programs are available from the [release](../README.md#reproduce-the-results). See the [reproduction protocol](../PROTOCOL.md) for details.
+The evaluator resolves a task through [dataset/designs/index.json](../dataset/designs/index.json). A design's domain determines legal values. The benchmark selects how to draw them. Published draws and programs are available from the [release](../README.md#reproduce-the-results). See the [reproduction protocol](../PROTOCOL.md) for details.
 
 ## Use the sampler separately
 

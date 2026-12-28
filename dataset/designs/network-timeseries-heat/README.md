@@ -1,6 +1,6 @@
 # network-timeseries-heat
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualization of graphs with associated timeseries data, p. 3, Fig. 6, panel B
 
-**Drawing source**  [NetworkTimeseriesGlyph.vue](../../glyphs/network-timeseries/NetworkTimeseriesGlyph.vue)
+**Drawing source**  [NetworkTimeseriesGlyph.vue](../_shared/network-timeseries/NetworkTimeseriesGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

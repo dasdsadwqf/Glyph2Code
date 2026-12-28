@@ -1,6 +1,6 @@
 # tpflow-ring
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 TPFlow: Progressive Partition and Multidimensional Pattern Extraction for Large-Scale Spatio-Temporal Data Analysis, p. 5, Fig. 4
 
-**Drawing source**  [TpflowRingGlyph.vue](../../glyphs/tpflow-ring/TpflowRingGlyph.vue)
+**Drawing source**  [TpflowRingGlyph.vue](TpflowRingGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

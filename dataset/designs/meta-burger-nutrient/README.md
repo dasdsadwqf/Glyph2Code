@@ -1,6 +1,6 @@
 # meta-burger-nutrient
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 MetaGlyph: Automatic Generation of Metaphoric Glyph-based Visualization, p. 8, Fig. 6, panel 生成示例第 1 行第 1 列
 
-**Drawing source**  [MetaNutrientAnchored.vue](../../glyphs/meta-burger-nutrient/MetaNutrientAnchored.vue)
+**Drawing source**  [MetaNutrientAnchored.vue](MetaNutrientAnchored.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

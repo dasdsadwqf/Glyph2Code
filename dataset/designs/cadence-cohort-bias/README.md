@@ -1,6 +1,6 @@
 # cadence-cohort-bias
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Selection-Bias-Corrected Visualization via Dynamic Reweighting, p. 4, Fig. 3, panel 3(a)
 
-**Drawing source**  [CadenceCohortBiasGlyph.vue](../../glyphs/cadence-cohort-bias/CadenceCohortBiasGlyph.vue)
+**Drawing source**  [CadenceCohortBiasGlyph.vue](CadenceCohortBiasGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # bombalytics-summary
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Bombalytics: Visualization of Competition and Collaboration Strategies of Players in a Bomb Laying Game, p. 5, Fig. 3
 
-**Drawing source**  [RegisteredBombalyticsSummary.vue](../../glyphs/bombalytics-summary/RegisteredBombalyticsSummary.vue)
+**Drawing source**  [RegisteredBombalyticsSummary.vue](RegisteredBombalyticsSummary.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

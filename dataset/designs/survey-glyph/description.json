@@ -1,0 +1,205 @@
+{
+  "label": "问卷回应",
+  "checkedComponent": "SurveyGlyph.vue",
+  "verifiedInstances": 56,
+  "semantics": {
+    "summary": "把逐人问卷回答连接为可叠加的半透明折线，并用两种纵向变体显示答题用时。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一份问卷是一个回答剖面。同一格内叠加同一照片、参与者或文章对应的一组回答。"
+    },
+    "fields": {
+      "data.baseline": {
+        "evidence": "paper",
+        "meaning": "水平线用时版可显示的零点参考线位置。",
+        "unit": "显示像素"
+      },
+      "data.columns": {
+        "evidence": "implementation",
+        "meaning": "类别槽位数。照片的实际题目类别之间可能使用留槽，百科为五列评分并可添加空值列。",
+        "unit": null
+      },
+      "data.firstCategory": {
+        "evidence": "implementation",
+        "meaning": "第一列的类别代码，百科为 1 或缺失模式的 0。",
+        "unit": null
+      },
+      "data.frame": {
+        "evidence": "observed",
+        "meaning": "来源裁窗的宽高。",
+        "unit": "显示像素"
+      },
+      "data.gain": {
+        "evidence": "implementation",
+        "meaning": "有效重复次数的显示权重，用于百科归一化变体或交互调整。",
+        "unit": "无量纲权重"
+      },
+      "data.labels[]": {
+        "evidence": "observed",
+        "meaning": "矢量构造图中直接读取的行列标签和文字位置。",
+        "unit": null
+      },
+      "data.mode": {
+        "evidence": "paper",
+        "meaning": "基础类别折线、按用时伸缩折线，或只显示用时的水平线。",
+        "unit": null
+      },
+      "data.opacity": {
+        "evidence": "paper",
+        "meaning": "每份回答的基准不透明度。照片例为 15%。",
+        "unit": "0–1 不透明度"
+      },
+      "data.origin": {
+        "evidence": "observed",
+        "meaning": "首题、首类别的画布坐标。",
+        "unit": "显示像素"
+      },
+      "data.responses[].count": {
+        "evidence": "implementation",
+        "meaning": "同回答剖面和适用时长的重复次数。照片组取公开应答汇总，百科逐剖面数量为原图拟合估计。",
+        "unit": "份"
+      },
+      "data.responses[].ratings[]": {
+        "evidence": "paper",
+        "meaning": "问卷回答类别序列。照片组使用按题目重排的类别列坐标。百科组每维为 1–5 分，含缺失模式用 0 表示跳过。",
+        "unit": null
+      },
+      "data.responses[].seconds": {
+        "evidence": "paper",
+        "meaning": "作者公开照片答卷的整份响应用时。组内部分应答可缺时间，矢量构造与百科评分不使用此通道。",
+        "unit": "秒"
+      },
+      "data.responses[].selected": {
+        "evidence": "implementation",
+        "meaning": "图 7 的指定交互高亮。当前选中折线加倍线宽。",
+        "unit": null
+      },
+      "data.rows": {
+        "evidence": "paper",
+        "meaning": "题目或评分维度行数。",
+        "unit": null
+      },
+      "data.shade": {
+        "evidence": "observed",
+        "meaning": "百科含空值版标出左侧空值列的浅底色区域。",
+        "unit": null
+      },
+      "data.sourceEvidence.count": {
+        "evidence": "paper",
+        "meaning": "该组用于当前窗口的答卷总数。百科样例按图 13 印刷的完整或全部份数核验。",
+        "unit": "份"
+      },
+      "data.sourceEvidence.title": {
+        "evidence": "paper",
+        "meaning": "百科示例的文章标题。",
+        "unit": null
+      },
+      "data.step": {
+        "evidence": "observed",
+        "meaning": "横向类别间距与纵向题目间距。",
+        "unit": "显示像素"
+      },
+      "data.strokeWidth": {
+        "evidence": "implementation",
+        "meaning": "普通折线宽度，用于保持视窗内的线条可读。",
+        "unit": "显示像素"
+      },
+      "data.windowSeconds": {
+        "evidence": "paper",
+        "meaning": "时间模式的基准窗口，图 6 与图 7 使用 30 秒或 60 秒的显示规格。",
+        "unit": "秒"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "折线各点的横向类别和纵向题序",
+        "evidence": "paper",
+        "fields": [
+          "data.responses[].ratings[]",
+          "data.rows",
+          "data.columns",
+          "data.firstCategory"
+        ],
+        "mapping": "每行一道题，横向每列为一个回答槽；按题序连接一份回答。"
+      },
+      {
+        "channel": "重叠颜色深浅",
+        "evidence": "implementation",
+        "fields": [
+          "data.responses[].count",
+          "data.opacity",
+          "data.gain"
+        ],
+        "mapping": "重复折线的叠加会更深。当前公式为 1−(1−opacity)^(gain×count)，归一化版可调整 gain。"
+      },
+      {
+        "channel": "纵向伸缩或水平线到零线的距离",
+        "evidence": "implementation",
+        "fields": [
+          "data.responses[].seconds",
+          "data.windowSeconds",
+          "data.mode"
+        ],
+        "mapping": "伸缩版用整份用时与参考窗口之比等距缩放题间高度；水平线版仅画总用时，当前将顶部到窗口高度的显示比限制在一窗。"
+      },
+      {
+        "channel": "高亮折线宽度",
+        "evidence": "implementation",
+        "fields": [
+          "data.responses[].selected",
+          "data.strokeWidth"
+        ],
+        "mapping": "历史交互图中指定条件匹配的响应加粗，便于识别。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "分别提示时间零点、名义缺失槽以及构造图坐标，图 13 空值没有评分次序。",
+        "role": "参考横线、浅色空值列与行列文字"
+      },
+      {
+        "evidence": "paper",
+        "meaning": "照片标准和目的导向排序改变不同题目的位置及可选答案顺序。面板编号和印刷统计位于论文语境。",
+        "role": "组合顺序与面板题注"
+      },
+      {
+        "evidence": "unknown",
+        "meaning": "文章身份和印刷总数可核，历史图逐条应答身份和精确联合频数未恢复。",
+        "role": "百科原记录"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Glyphs for Exploring Crowd-sourced Subjective Survey Classification",
+        "page": 2,
+        "figure": 2
+      },
+      {
+        "paper": "Glyphs for Exploring Crowd-sourced Subjective Survey Classification",
+        "page": 4,
+        "figure": 4
+      },
+      {
+        "paper": "Glyphs for Exploring Crowd-sourced Subjective Survey Classification",
+        "page": 4,
+        "figure": 5
+      },
+      {
+        "paper": "Glyphs for Exploring Crowd-sourced Subjective Survey Classification",
+        "page": 5,
+        "figure": 6
+      },
+      {
+        "paper": "Glyphs for Exploring Crowd-sourced Subjective Survey Classification",
+        "page": 5,
+        "figure": 7
+      },
+      {
+        "paper": "Glyphs for Exploring Crowd-sourced Subjective Survey Classification",
+        "page": 9,
+        "figure": 13
+      }
+    ]
+  }
+}

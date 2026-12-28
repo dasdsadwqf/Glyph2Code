@@ -8,7 +8,7 @@ export const root=resolve(import.meta.dirname,'..')
 export const read=path=>readFileSync(join(root,path),'utf8')
 export const sha=data=>createHash('sha256').update(data).digest('hex')
 const json=path=>JSON.parse(read(path))
-const tasks=json('benchmark/tasks.json'), index=json('dataset/index.json')
+const tasks=json('benchmark/tasks.json'), index=json('dataset/designs/index.json')
 const generation=json('benchmark/generation.json'), policy=json('benchmark/scoring.json')
 const backing=json('evaluation/rendering/backings.json'), external=json('evaluation/rendering/external.json')
 const inputs=json('scripts/assets.json').inputs

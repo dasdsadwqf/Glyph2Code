@@ -1,6 +1,6 @@
 # acseeker
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Seek for Success: A Visualization Approach for Understanding the Dynamics of Academic Careers, p. 6, Fig. 5, panel A
 
-**Drawing source**  [AcSeekerGlyph.vue](../../glyphs/ac-seeker/AcSeekerGlyph.vue)
+**Drawing source**  [AcSeekerGlyph.vue](AcSeekerGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

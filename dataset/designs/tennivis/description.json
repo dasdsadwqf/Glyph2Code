@@ -1,0 +1,149 @@
+{
+  "label": "TenniVis · 点结果",
+  "checkedComponent": "TennisOutcomeGlyph.vue",
+  "verifiedInstances": 13,
+  "semantics": {
+    "summary": "展示一个网球得分回合的得分者、结果类型、时长刻度与发球信息。",
+    "entity": {
+      "evidence": "paper",
+      "text": "Fish Grid 或 Pie Meter 中一个已经结束的网球得分回合。"
+    },
+    "fields": {
+      "pointWinner": {
+        "evidence": "paper",
+        "meaning": "得分者是球员 1 或球员 2。刊载值根据可见色相核对。",
+        "unit": null
+      },
+      "outcome": {
+        "evidence": "paper",
+        "meaning": "回合结束类型。a 为发球直接得分，w 为制胜分，f 为受迫失误，u 为非受迫失误，d 为双误。",
+        "unit": null
+      },
+      "tickCount": {
+        "evidence": "observed",
+        "meaning": "原图可辨的白色时间刻度数，仅用于展示代理。",
+        "unit": "刻度"
+      },
+      "record.durationSeconds": {
+        "evidence": "paper",
+        "meaning": "真实新记录的单分回合持续秒数。图 5 每分的原始秒数未知。",
+        "unit": "s"
+      },
+      "options.tickSeconds": {
+        "evidence": "implementation",
+        "meaning": "生成模式显式记录单格秒数。论文示例为 5 秒一格。",
+        "unit": "s"
+      },
+      "serveAttempt": {
+        "evidence": "observed",
+        "meaning": "从原图三角的黑实心或白空心读得一发或二发。",
+        "unit": null
+      },
+      "serveSide": {
+        "evidence": "observed",
+        "meaning": "从原图三角左右位置读得 ad 区或 deuce 区。",
+        "unit": null
+      },
+      "record.serveAttempt": {
+        "evidence": "paper",
+        "meaning": "原始逐回合发球记录中的一发或二发。刊载只保留可见编码。",
+        "unit": null
+      },
+      "record.serveSide": {
+        "evidence": "paper",
+        "meaning": "原始逐回合发球记录中的左发球区 ad 或右发球区 deuce。",
+        "unit": null
+      },
+      "zoom": {
+        "evidence": "paper",
+        "meaning": "图元语义缩放的三个层级。低层显示得分者和空实心，中层追加结果字母，高层追加时长和发球。",
+        "unit": null
+      },
+      "serveDisplay": {
+        "evidence": "observed",
+        "meaning": "第 3、5 窗原图黑色二发边缘的两条可见线段位置和光学线宽。仅供对照展示。",
+        "unit": "px"
+      },
+      "printProfile": {
+        "evidence": "observed",
+        "meaning": "图 5 刊载显示校准，包括二发角标边缘、刻度、字形以及若干窗的圆几何。第 1、10 窗的薄环使用从原图多个方向量测出的半径、环边墨色和二发角标横截面。长度单位是冻结 48×48 工作框像素。",
+        "unit": "px"
+      }
+    },
+    "encodings": [
+      {
+        "fields": [
+          "pointWinner"
+        ],
+        "channel": "圆的色相",
+        "evidence": "paper",
+        "mapping": "绿色代表球员 1 得分，红色代表球员 2 得分。"
+      },
+      {
+        "fields": [
+          "outcome",
+          "zoom"
+        ],
+        "channel": "圆的空实心和字母",
+        "evidence": "paper",
+        "mapping": "发球直接得分、制胜分和受迫失误用实心圆，非受迫失误和双误用空心圆。中、高层用对应字母。"
+      },
+      {
+        "fields": [
+          "tickCount",
+          "record.durationSeconds",
+          "options.tickSeconds",
+          "zoom"
+        ],
+        "channel": "圆周白色刻度",
+        "evidence": "paper",
+        "mapping": "高层显示刻度。原论文以 5 秒为一格。新记录按用户提供的秒数和步长计算完整格；原图刻度数保留为可见计数。"
+      },
+      {
+        "fields": [
+          "serveAttempt",
+          "record.serveAttempt",
+          "zoom"
+        ],
+        "channel": "三角的填充",
+        "evidence": "paper",
+        "mapping": "最高层中一发用黑色实心三角，二发用白心黑边三角。"
+      },
+      {
+        "fields": [
+          "serveSide",
+          "record.serveSide",
+          "zoom"
+        ],
+        "channel": "三角的左右位置",
+        "evidence": "paper",
+        "mapping": "左侧代表 ad 区，右侧代表 deuce 区。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "role": "Fish Grid 菱形格底色、比分和相邻回合",
+        "evidence": "paper",
+        "meaning": "这些元素属于多回合上下文。菱形格位置显示比分局面或顺序，底色属于比分局面的视觉编码。"
+      },
+      {
+        "role": "二发黑细边位置与光学线宽",
+        "evidence": "observed",
+        "meaning": "第 3、5 窗的刊载外观校准，不引入额外的网球数据字段。"
+      },
+      {
+        "role": "刊载细线、结果字母的边缘和局部光学颜色",
+        "evidence": "observed",
+        "meaning": "刊载截图和原页缩放产生的显示差异。真实新记录仍按得分者、结果、持续时间、发球次数与区域生成。"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "TenniVis: Visualization for Tennis Match Analysis",
+        "page": 6,
+        "figure": 5,
+        "pdfSha256": "c91743beaac18047d8983a6aa2b9691baee6ea76a7380f0414064bc198b5b962"
+      }
+    ]
+  }
+}

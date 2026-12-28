@@ -1,6 +1,6 @@
 # finger-treemap
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitational Fingers, p. 11, Fig. 10, panel 时间步 20
 
-**Drawing source**  [FingerTreemapGlyph.vue](../../glyphs/finger-treemap/FingerTreemapGlyph.vue)
+**Drawing source**  [FingerTreemapGlyph.vue](FingerTreemapGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

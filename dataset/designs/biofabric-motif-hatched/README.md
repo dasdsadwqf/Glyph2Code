@@ -1,6 +1,6 @@
 # biofabric-motif-hatched
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation, p. 4, Fig. 8, panel b–c
 
-**Drawing source**  [BioFabricHatchedConnectorGlyph.vue](../../glyphs/bio-fabric-hatched-connector/BioFabricHatchedConnectorGlyph.vue)
+**Drawing source**  [BioFabricHatchedConnectorGlyph.vue](BioFabricHatchedConnectorGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

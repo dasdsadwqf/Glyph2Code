@@ -1,0 +1,163 @@
+{
+  "label": "Sketching Uncertainty · 参数编辑柄",
+  "checkedComponent": "EditHandleGlyph.vue",
+  "verifiedInstances": 13,
+  "semantics": {
+    "summary": "与模拟操作相连的可视编辑柄分别呈现水源、屏障样条控制点和缺口的可调属性。",
+    "entity": {
+      "evidence": "paper",
+      "text": "图 6 的一个局部操作柄或一小组相关操作柄。编辑柄表示操作属性并在原系统中可被拖动。"
+    },
+    "fields": {
+      "data.arrows[].from": {
+        "evidence": "observed",
+        "meaning": "箭尾投影位置。原始拖动路径及操作值未知。",
+        "unit": "显示坐标单位"
+      },
+      "data.arrows[].headLength": {
+        "evidence": "inferred",
+        "meaning": "渲染箭头的投影长度。",
+        "unit": "显示坐标单位"
+      },
+      "data.arrows[].headRadius": {
+        "evidence": "inferred",
+        "meaning": "渲染箭头底部的横向半径。",
+        "unit": "显示坐标单位"
+      },
+      "data.arrows[].radius": {
+        "evidence": "inferred",
+        "meaning": "渲染箭身的横向半径。",
+        "unit": "显示坐标单位"
+      },
+      "data.arrows[].role": {
+        "evidence": "implementation",
+        "meaning": "rate 为发射率，height 为高度控制，position 为位置控制，cross 和 depth 是水源尺寸的投影方向。",
+        "unit": null
+      },
+      "data.arrows[].to": {
+        "evidence": "observed",
+        "meaning": "箭尖投影位置。原始拖动路径及操作值未知。",
+        "unit": "显示坐标单位"
+      },
+      "data.brackets[].points": {
+        "evidence": "observed",
+        "meaning": "缺口两侧粉色尺寸柄的投影线。原缺口宽度未知。",
+        "unit": "显示坐标单位"
+      },
+      "data.brackets[].width": {
+        "evidence": "inferred",
+        "meaning": "粉色尺寸柄笔画宽度的绘制参数。",
+        "unit": "显示坐标单位"
+      },
+      "data.center": {
+        "evidence": "observed",
+        "meaning": "白色定位球在裁图中的投影中心。对应原系统操作的位置，世界坐标未知。",
+        "unit": "显示坐标单位"
+      },
+      "data.frame": {
+        "evidence": "implementation",
+        "meaning": "局部显示框。",
+        "unit": "显示坐标单位"
+      },
+      "data.kind": {
+        "evidence": "paper",
+        "meaning": "水源、屏障样条控制点或缺口。",
+        "unit": null
+      },
+      "data.radius": {
+        "evidence": "inferred",
+        "meaning": "定位球的屏幕半径。",
+        "unit": "显示坐标单位"
+      },
+      "data.rateScale": {
+        "evidence": "implementation",
+        "meaning": "只缩放 rate 角色箭头长度的倍率。默认倍率 1 表示保留该组的测得外观。",
+        "unit": "比例"
+      },
+      "data.shift": {
+        "evidence": "implementation",
+        "meaning": "对整个柄组施加的编辑平移量。",
+        "unit": "显示坐标单位"
+      },
+      "data.widthScale": {
+        "evidence": "implementation",
+        "meaning": "按各括件相对中心的位置拉开或收拢间距的倍率。",
+        "unit": "比例"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "定位球位置",
+        "evidence": "paper",
+        "fields": [
+          "data.kind",
+          "data.center",
+          "data.shift"
+        ],
+        "mapping": "白色定位柄标记水源、屏障控制点或缺口位置。当前模型以屏幕平移展示位置变化。"
+      },
+      {
+        "channel": "水源箭头长度及尺寸柄方向",
+        "evidence": "paper",
+        "fields": [
+          "data.arrows[].role",
+          "data.arrows[].from",
+          "data.arrows[].to",
+          "data.rateScale"
+        ],
+        "mapping": "原文以发射率箭头的长度反馈水的发射速率。其他尺寸柄沿对应方向向中心内外移动，控制水源尺寸。"
+      },
+      {
+        "channel": "屏障高度和缺口移动约束",
+        "evidence": "paper",
+        "fields": [
+          "data.arrows[].role",
+          "data.arrows[].from",
+          "data.arrows[].to"
+        ],
+        "mapping": "屏障控制点可调整局部高度。缺口的位置柄沿样条约束移动。方位按原截图在二维画面上估计。"
+      },
+      {
+        "channel": "缺口两侧尺寸柄的间距",
+        "evidence": "paper",
+        "fields": [
+          "data.brackets[].points",
+          "data.widthScale"
+        ],
+        "mapping": "论文以相对移动的两侧尺寸柄编辑缺口宽度。当前按显示坐标改变间距。"
+      },
+      {
+        "channel": "箭头颜色",
+        "evidence": "implementation",
+        "fields": [
+          "data.arrows[].role"
+        ],
+        "mapping": "当前组件按角色给横向尺寸柄绿色、深度尺寸柄红色、发射率与位置或高度箭头蓝紫色。色相用于区分角色。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "implementation",
+        "meaning": "用来重现图面外观，没有已公开的量纲标定。",
+        "role": "材质渐变和箭头几何粗细"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "位于交互控件周围的模拟语境。",
+        "role": "地形、水面、屏障和面板标注"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Sketching Uncertainty into Simulations",
+        "page": 4,
+        "figure": null
+      },
+      {
+        "paper": "Sketching Uncertainty into Simulations",
+        "page": 5,
+        "figure": 6
+      }
+    ]
+  }
+}

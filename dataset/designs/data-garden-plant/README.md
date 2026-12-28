@@ -1,6 +1,6 @@
 # data-garden-plant
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 DataGarden: Formalizing Personal Sketches into Structured Visualization Templates, p. 4, Fig. 4, panel A 面板第 2 枝
 
-**Drawing source**  [DataGardenPlantGlyph.vue](../../glyphs/data-garden-plant/DataGardenPlantGlyph.vue)
+**Drawing source**  [DataGardenPlantGlyph.vue](DataGardenPlantGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

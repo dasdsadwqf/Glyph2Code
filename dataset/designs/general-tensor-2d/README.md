@@ -1,6 +1,6 @@
 # general-tensor-2d
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Glyphs for General Second-Order 2D and 3D Tensors, p. 6, Fig. 6, panel 左侧参数盘，样位 17
 
-**Drawing source**  [GeneralTensor2dGlyph.vue](../../glyphs/general-tensor2d/GeneralTensor2dGlyph.vue)
+**Drawing source**  [GeneralTensor2dGlyph.vue](GeneralTensor2dGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

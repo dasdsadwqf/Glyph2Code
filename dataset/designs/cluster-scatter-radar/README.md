@@ -1,6 +1,6 @@
 # cluster-scatter-radar
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Cluster-Based Visual Abstraction for Multivariate Scatterplots, p. 3, Fig. 2, panel c，流程图数据抽象结果第 1 窗
 
-**Drawing source**  [ClusterScatterGlyph.vue](../../glyphs/cluster-scatter/ClusterScatterGlyph.vue)
+**Drawing source**  [ClusterScatterGlyph.vue](../_shared/cluster-scatter/ClusterScatterGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

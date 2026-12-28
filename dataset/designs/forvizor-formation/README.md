@@ -1,6 +1,6 @@
 # forvizor-formation
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 ForVizor: Visualizing Spatio-Temporal Team Formations in Soccer, p. 7, Fig. 7, panel b
 
-**Drawing source**  [ForVizorFormationGlyph.vue](../../glyphs/for-vizor-formation/ForVizorFormationGlyph.vue)
+**Drawing source**  [ForVizorFormationGlyph.vue](ForVizorFormationGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # demowiz-action
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 DemoWiz: re-performing software demonstrations for a live presentation, p. 4, Fig. 3
 
-**Drawing source**  [DemoWizActionGlyph.vue](../../glyphs/demo-wiz-action/DemoWizActionGlyph.vue)
+**Drawing source**  [DemoWizActionGlyph.vue](DemoWizActionGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,0 +1,136 @@
+{
+  "label": "交通拥堵 · 路口车流状态",
+  "checkedComponent": "TrafficCongestionIntersectionGlyph.vue",
+  "verifiedInstances": 1,
+  "semantics": {
+    "summary": "以路口各进向为单元，显示进出车流的速度、量和出流归一熵。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个路口，包括有进流的进向及该道路通往不同出口的车流。"
+    },
+    "fields": {
+      "data.display.sectors[]": {
+        "evidence": "inferred",
+        "meaning": "从原窗的径向色带读取位置、厚度和颜色估计，真实业务值为空。",
+        "unit": null
+      },
+      "data.options.maxInboundVolume": {
+        "evidence": "implementation",
+        "meaning": "新输入的进流绘制上限，由调用方指定。",
+        "unit": "车辆数"
+      },
+      "data.record.roads[].bearingDegrees": {
+        "evidence": "paper",
+        "meaning": "道路在视图坐标中的方位。",
+        "unit": "度"
+      },
+      "data.record.roads[].id": {
+        "evidence": "paper",
+        "meaning": "进流所在道路标识。",
+        "unit": null
+      },
+      "data.record.roads[].inboundSpeedKmh": {
+        "evidence": "paper",
+        "meaning": "此道路进流车辆的平均速度。",
+        "unit": "km/h"
+      },
+      "data.record.roads[].inboundVolume": {
+        "evidence": "paper",
+        "meaning": "此道路进入路口的车流量。",
+        "unit": "车辆数"
+      },
+      "data.record.roads[].outflows[].normalizedEntropy": {
+        "evidence": "paper",
+        "meaning": "出流速度变化的熵。论文用城市全部路口出流的熵统一归一化。",
+        "unit": "0–1 归一熵"
+      },
+      "data.record.roads[].outflows[].speedKmh": {
+        "evidence": "paper",
+        "meaning": "此方向的出流平均速度。",
+        "unit": "km/h"
+      },
+      "data.record.roads[].outflows[].to": {
+        "evidence": "paper",
+        "meaning": "出流的去向道路；图5矩阵空对角不画掉头。",
+        "unit": null
+      },
+      "data.record.roads[].outflows[].volumeShare": {
+        "evidence": "paper",
+        "meaning": "此方向的出流量比例，图5(a)给出印刷值。",
+        "unit": "0–1 比例"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "方位与子扇区",
+        "evidence": "paper",
+        "fields": [
+          "data.record.roads[].id",
+          "data.record.roads[].bearingDegrees",
+          "data.record.roads[].outflows[].to"
+        ],
+        "mapping": "每个有效进向按其道路方向排布，进向内按出流方向排子区。"
+      },
+      {
+        "channel": "内外带厚度",
+        "evidence": "paper",
+        "fields": [
+          "data.record.roads[].inboundVolume",
+          "data.record.roads[].outflows[].volumeShare"
+        ],
+        "mapping": "主环外侧显示进流量，内侧各方向带厚显示出流量。"
+      },
+      {
+        "channel": "红绿速度色阶",
+        "evidence": "paper",
+        "fields": [
+          "data.record.roads[].inboundSpeedKmh",
+          "data.record.roads[].outflows[].speedKmh"
+        ],
+        "mapping": "进流带及出流带的色彩表示对应车流平均速度。"
+      },
+      {
+        "channel": "紫褐内环",
+        "evidence": "paper",
+        "fields": [
+          "data.record.roads[].outflows[].normalizedEntropy"
+        ],
+        "mapping": "出流熵按全城归一后使用紫到褐色的色阶。"
+      },
+      {
+        "channel": "固定原窗",
+        "evidence": "inferred",
+        "fields": [
+          "data.display.sectors[]"
+        ],
+        "mapping": "从原窗读取极坐标区间和原图色，不将其回推为准确车流数值。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "地图线、裁切路名与图7标识保留作视觉上下文。",
+        "role": "道路底图、引注、图标"
+      },
+      {
+        "evidence": "unknown",
+        "meaning": "图5只给方向出流比例、速度和熵矩阵，进流总量及径向绝对比例尺未知。",
+        "role": "原车流绝对标度"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Visual Cause Analytics for Traffic Congestion",
+        "page": 6,
+        "figure": 5,
+        "panel": "a,c"
+      },
+      {
+        "paper": "Visual Cause Analytics for Traffic Congestion",
+        "page": 8,
+        "figure": 7,
+        "panel": "e1–e3"
+      }
+    ]
+  }
+}

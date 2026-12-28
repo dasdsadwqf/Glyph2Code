@@ -1,6 +1,6 @@
 # electronic-transition-lod
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Level of Detail Exploration of Electronic Transition Ensembles using Hierarchical Clustering, p. 6, Fig. 3, panel 图 3(a) · Level 1
 
-**Drawing source**  [ElectronicTransitionLodGlyph.vue](../../glyphs/electronic-transition-lod/ElectronicTransitionLodGlyph.vue)
+**Drawing source**  [ElectronicTransitionLodGlyph.vue](ElectronicTransitionLodGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

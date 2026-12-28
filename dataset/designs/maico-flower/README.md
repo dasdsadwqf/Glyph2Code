@@ -1,6 +1,6 @@
 # maico-flower
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 MAICO: A Visualization Design Study on AI-Assisted Music Composition, p. 11, Fig. 11
 
-**Drawing source**  [FlowerGlyph.vue](../../glyphs/flower/FlowerGlyph.vue)
+**Drawing source**  [FlowerGlyph.vue](FlowerGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

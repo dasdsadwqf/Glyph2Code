@@ -1,6 +1,6 @@
 # geo-propagation
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 A Comparison of Geographical Propagation Visualizations, p. 1, Fig. 1, panel c
 
-**Drawing source**  [GeoPropagationGlyph.vue](../../glyphs/geo-propagation/GeoPropagationGlyph.vue)
+**Drawing source**  [GeoPropagationGlyph.vue](GeoPropagationGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

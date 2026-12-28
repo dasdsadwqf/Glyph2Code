@@ -1,6 +1,6 @@
 # top0-critical-point
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 A tool for visualizing the topology of three-dimensional vector fields, p. 3, Fig. 3
 
-**Drawing source**  [Top0RealAxesScoped.vue](../../glyphs/top0-critical-point/Top0RealAxesScoped.vue)
+**Drawing source**  [Top0RealAxesScoped.vue](Top0RealAxesScoped.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

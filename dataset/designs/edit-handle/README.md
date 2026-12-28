@@ -1,6 +1,6 @@
 # edit-handle
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Sketching Uncertainty into Simulations, p. 5, Fig. 6, panel a
 
-**Drawing source**  [EditHandleGlyph.vue](../../glyphs/edit-handle/EditHandleGlyph.vue)
+**Drawing source**  [EditHandleGlyph.vue](EditHandleGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

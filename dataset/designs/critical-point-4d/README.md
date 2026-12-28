@@ -1,6 +1,6 @@
 # critical-point-4d
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualization of 4D Vector Field Topology, p. 5, Fig. Table 4, panel p (restored complete owned glyph)
 
-**Drawing source**  [CriticalPoint4dGlyph.vue](../../glyphs/critical-point4d/CriticalPoint4dGlyph.vue)
+**Drawing source**  [CriticalPoint4dGlyph.vue](CriticalPoint4dGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

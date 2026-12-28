@@ -1,6 +1,6 @@
 # diffusion-footprint
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Overview + Detail Visualization for Ensembles of Diffusion Tensors, p. 6, Fig. 6, panel a
 
-**Drawing source**  [TensorFootprintGlyph.vue](../../glyphs/tensor-footprint/TensorFootprintGlyph.vue)
+**Drawing source**  [TensorFootprintGlyph.vue](TensorFootprintGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

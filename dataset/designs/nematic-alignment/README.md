@@ -1,6 +1,6 @@
 # nematic-alignment
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Superellipsoid-based, Real Symmetric Traceless Tensor Glyphs Motivated by Nematic Liquid Crystal Alignment Visualization, p. 4, Fig. 4
 
-**Drawing source**  [NematicGlyph.vue](../../glyphs/nematic/NematicGlyph.vue)
+**Drawing source**  [NematicGlyph.vue](../_shared/nematic/NematicGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,10 +1,10 @@
 # diatom-variants
 
-[Design index](../../) · Catalog only · No scored task
+[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
 
 ![Component rendering](example.png)
 
-**Component**  [DiatomVariantGlyph.vue](../../../dataset/glyphs/diatom-variant/DiatomVariantGlyph.vue)
+**Component**  [DiatomVariantGlyph.vue](DiatomVariantGlyph.vue)
 
 **Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
@@ -29,6 +29,6 @@
 }
 ~~~
 
-**Instance**  `d1a0672e7e14-p001-af3ce17e64:1` · [Instance metadata](../../instances.json)
+**Instance**  `d1a0672e7e14-p001-af3ce17e64:1` · [Instance metadata](../../glyphs/index.json)
 
 Generative Design Inspiration for Glyphs with Diatoms, p. 1, Fig. 1

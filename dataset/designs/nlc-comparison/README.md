@@ -1,6 +1,6 @@
 # nlc-comparison
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Superellipsoid-based, Real Symmetric Traceless Tensor Glyphs Motivated by Nematic Liquid Crystal Alignment Visualization, p. 3, Fig. 3
 
-**Drawing source**  [NlcComparisonGlyph.vue](../../glyphs/nlc-comparison/NlcComparisonGlyph.vue)
+**Drawing source**  [NlcComparisonGlyph.vue](NlcComparisonGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

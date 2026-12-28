@@ -1,0 +1,141 @@
+{
+  "label": "Geographic Propagation · 地区时序网格",
+  "checkedComponent": "GeoPropagationGlyph.vue",
+  "verifiedInstances": 16,
+  "semantics": {
+    "summary": "在地图上用地区时序小网格呈现传播。每格对应一个时间步，蓝色深浅表示发生量，白色表示零发生量。边框标记当前时间格。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个地区在同一传播实验中的连续时间步。"
+    },
+    "fields": {
+      "data.cell": {
+        "evidence": "observed",
+        "meaning": "每个单元格的统一宽高。",
+        "unit": "显示像素"
+      },
+      "data.columns": {
+        "evidence": "observed",
+        "meaning": "时间格每行列数。原图 1 为 3 列，图 2 为 7 列。",
+        "unit": null
+      },
+      "data.frame": {
+        "evidence": "implementation",
+        "meaning": "当前地区网格的显示框尺寸。",
+        "unit": "显示像素"
+      },
+      "data.gridColor": {
+        "evidence": "implementation",
+        "meaning": "普通网格边缘色。",
+        "unit": null
+      },
+      "data.gridWidth": {
+        "evidence": "implementation",
+        "meaning": "普通网格描边宽。",
+        "unit": "显示像素"
+      },
+      "data.origin": {
+        "evidence": "observed",
+        "meaning": "第一个已注册时间格的左上坐标。",
+        "unit": "显示像素"
+      },
+      "data.palette": {
+        "evidence": "implementation",
+        "meaning": "基于论文声明的完整端点或每张图共同校准的 Lab 端点。",
+        "unit": null
+      },
+      "data.positiveDomain": {
+        "evidence": "implementation",
+        "meaning": "正值色标的显示端点。历史示例使用 1–2 的归一化范围。",
+        "unit": null
+      },
+      "data.selected": {
+        "evidence": "implementation",
+        "meaning": "当前选择的渲染格序号，从 1 开始，−1 隐藏选择框。",
+        "unit": "1 基格序号"
+      },
+      "data.selectionColor": {
+        "evidence": "observed",
+        "meaning": "当前格边框色。",
+        "unit": null
+      },
+      "data.selectionWidth": {
+        "evidence": "implementation",
+        "meaning": "当前格独立描边的宽度。",
+        "unit": "显示像素"
+      },
+      "data.valuesUnit": {
+        "evidence": "implementation",
+        "meaning": "可选的显示单位标记。使用作者数据时，时间格提示显示发生次数。",
+        "unit": null
+      },
+      "data.values[]": {
+        "evidence": "inferred",
+        "meaning": "按行优先排布的时间步发生量。旧输入从原图蓝色色阶恢复正值显示量，白格为零。",
+        "unit": "发生次数或无量纲显示代理"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "时间格位置",
+        "evidence": "paper",
+        "fields": [
+          "data.values[]",
+          "data.columns"
+        ],
+        "mapping": "按行依时间步顺序排列，网格仅对应一个地区。"
+      },
+      {
+        "channel": "单格蓝色色阶",
+        "evidence": "paper",
+        "fields": [
+          "data.values[]",
+          "data.positiveDomain",
+          "data.palette"
+        ],
+        "mapping": "论文用 CIE L*a*b 从浅蓝 #c6dbef 到深蓝 #08306b 插值正值，白色用于零。历史实例保存图版共同显示色标。"
+      },
+      {
+        "channel": "当前格边框",
+        "evidence": "paper",
+        "fields": [
+          "data.selected",
+          "data.selectionColor",
+          "data.selectionWidth"
+        ],
+        "mapping": "黑边显示当前时间。点选一个地区的时间格时，论文系统会同步其它地区的该时间。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "地图线提供地理背景，论文红圈与引线标出读图辅助。",
+        "role": "地图线与外部红圈"
+      },
+      {
+        "evidence": "unknown",
+        "meaning": "原图 1(c) 和图 2(c) 的十六个窗都保留历史显示代理，同时提供已配准的作者整数序列和地区名。原日期未知。",
+        "role": "原始记录"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "A Comparison of Geographical Propagation Visualizations",
+        "page": 1,
+        "figure": 1,
+        "panel": "c"
+      },
+      {
+        "paper": "A Comparison of Geographical Propagation Visualizations",
+        "page": 3,
+        "figure": null
+      },
+      {
+        "paper": "A Comparison of Geographical Propagation Visualizations",
+        "page": 4,
+        "figure": 2,
+        "panel": "c"
+      }
+    ]
+  }
+}

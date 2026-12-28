@@ -1,6 +1,6 @@
 # poem-vowel-grid
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Rule-based Visual Mappings - with a Case Study on Poetry Visualization, p. 5, Fig. Figure 2, panel b
 
-**Drawing source**  [PoemVowelGridGlyph.vue](../../glyphs/poem-vowel-grid/PoemVowelGridGlyph.vue)
+**Drawing source**  [PoemVowelGridGlyph.vue](PoemVowelGridGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

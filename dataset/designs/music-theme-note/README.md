@@ -1,6 +1,6 @@
 # music-theme-note
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualizing the Semantic Structure in Classical Music Works, p. 6, Fig. 9
 
-**Drawing source**  [MusicThemeVerticalReference.ts](../../glyphs/music-theme-note/MusicThemeVerticalReference.ts)
+**Drawing source**  [MusicThemeVerticalReference.ts](MusicThemeVerticalReference.ts)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

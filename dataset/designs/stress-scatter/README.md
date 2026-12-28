@@ -1,6 +1,6 @@
 # stress-scatter
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Glyph-Based Comparative Stress Tensor Visualization in Cerebral Aneurysms, p. 2, Fig. 1
 
-**Drawing source**  [StressScatterGlyph.vue](../../glyphs/stress-scatter/StressScatterGlyph.vue)
+**Drawing source**  [StressScatterGlyph.vue](StressScatterGlyph.vue)
 
 **Public record**  Open the full example field in [contract.json](contract.json). The record is too long to display here.
 

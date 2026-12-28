@@ -1,6 +1,6 @@
 # topic-uncertainty
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 TopicPanorama: A Full Picture of Relevant Topics, p. 6, Fig. 9, panel 不确定性原理图
 
-**Drawing source**  [TopicUncertaintyGlyph.vue](../../glyphs/topic-uncertainty/TopicUncertaintyGlyph.vue)
+**Drawing source**  [TopicUncertaintyGlyph.vue](TopicUncertaintyGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # temporal-stripe
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Evaluation of alternative glyph designs for time series data in a small multiple setting, p. 3, Fig. 表 1, panel Stripe Glyph 行
 
-**Drawing source**  [TemporalGlyph.vue](../../glyphs/temporal/TemporalGlyph.vue)
+**Drawing source**  [TemporalGlyph.vue](../_shared/temporal/TemporalGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

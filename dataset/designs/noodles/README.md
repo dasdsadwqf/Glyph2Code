@@ -1,6 +1,6 @@
 # noodles
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualization and Visual Analysis of Ensemble Data: A Survey, p. 6, Fig. 7, panel a，最后一构造阶段
 
-**Drawing source**  [projection-reference.js](../../glyphs/noodles/projection-reference.js) · [NoodlesGlyph.vue](../../glyphs/noodles/NoodlesGlyph.vue)
+**Drawing source**  [projection-reference.js](projection-reference.js) · [NoodlesGlyph.vue](NoodlesGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

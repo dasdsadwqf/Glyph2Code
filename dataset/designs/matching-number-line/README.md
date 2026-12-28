@@ -1,6 +1,6 @@
 # matching-number-line
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 VisMatchmaker: Cooperation of the User and the Computer in Centralized Matching Adjustment, p. 6, Fig. 6
 
-**Drawing source**  [MatchingLineGlyph.vue](../../glyphs/matching-line/MatchingLineGlyph.vue)
+**Drawing source**  [MatchingLineGlyph.vue](MatchingLineGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

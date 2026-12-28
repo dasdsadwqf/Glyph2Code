@@ -1,6 +1,6 @@
 # perceptual-scalability-state
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 The Perceptual Scalability of Visualization, p. 3, Fig. 6, panel bars-3x3
 
-**Drawing source**  [PerceptualScalabilityStateGlyph.vue](../../glyphs/perceptual-scalability-state/PerceptualScalabilityStateGlyph.vue)
+**Drawing source**  [PerceptualScalabilityStateGlyph.vue](PerceptualScalabilityStateGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # sky-color
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 SkyLens: Visual Analysis of Skyline on Multi-Dimensional Data, p. 5, Fig. 4, panel b
 
-**Drawing source**  [SkyLensFigureFour.vue](../../glyphs/sky-color/SkyLensFigureFour.vue)
+**Drawing source**  [SkyLensFigureFour.vue](../_shared/sky-color/SkyLensFigureFour.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

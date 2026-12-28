@@ -1,0 +1,174 @@
+{
+  "label": "DataGarden · 活动植物",
+  "checkedComponent": "DataGardenPlantGlyph.vue",
+  "verifiedInstances": 3,
+  "semantics": {
+    "summary": "一天由一枝植物代表。活动类别决定叶或花的形状，时刻映射到沿枝条的相对位置。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一天的活动集合。枝条的子图元分别代表活动；图 4 的六窗展示作者化流程中同一三枝草稿在 A、C 两个时刻的状态。"
+    },
+    "fields": {
+      "data.inputKind": {
+        "evidence": "implementation",
+        "meaning": "record 从活动时间生成位置，display-proxy 使用原草稿可测位置。",
+        "unit": null
+      },
+      "data.layout.frame": {
+        "evidence": "observed",
+        "meaning": "独立裁窗的宽高。",
+        "unit": "布局像素"
+      },
+      "data.layout.spineColor": {
+        "evidence": "implementation",
+        "meaning": "灰色枝条的可选显示色。",
+        "unit": "RGB 颜色"
+      },
+      "data.layout.spineWidth": {
+        "evidence": "implementation",
+        "meaning": "枝条的绘制线宽。",
+        "unit": "布局像素"
+      },
+      "data.layout.spine[]": {
+        "evidence": "observed",
+        "meaning": "枝条中心线上的二维点。原图模式沿扫描笔画实测；新数据可以指定布局路径。",
+        "unit": "布局像素"
+      },
+      "data.layout.symbolLength": {
+        "evidence": "implementation",
+        "meaning": "新记录的活动形状默认长度比例。",
+        "unit": "布局像素"
+      },
+      "data.record.activities[].category": {
+        "evidence": "paper",
+        "meaning": "活动类型：Creative、Fun 或 Work。图 4 依原文对照可见形态记录。",
+        "unit": null
+      },
+      "data.record.activities[].hour": {
+        "evidence": "paper",
+        "meaning": "活动的时间数值。原草稿未提供逐活动时间。",
+        "unit": "小时"
+      },
+      "data.record.activities[].id": {
+        "evidence": "implementation",
+        "meaning": "活动标识。渐进草稿用项目可见符号号记录。",
+        "unit": null
+      },
+      "data.record.day": {
+        "evidence": "paper",
+        "meaning": "父图元所代表的日期标签，供同一日活动继承。图 4 草稿没有给各枝真实日期。",
+        "unit": null
+      },
+      "data.record.domainHours": {
+        "evidence": "paper",
+        "meaning": "沿枝条映射的连续时刻区间，端点可顺序或逆序。作者公开成品模板为从 24 到 6。",
+        "unit": "小时"
+      },
+      "data.record.spineRange": {
+        "evidence": "paper",
+        "meaning": "对应时间端点在枝条总弧长上的比例。作者公开成品模板为从 0 到约 0.8951，草稿的精确设置未知。",
+        "unit": "无量纲"
+      },
+      "data.symbols[].activityId": {
+        "evidence": "observed",
+        "meaning": "固定窗可见图元与该窗活动标识的关联。",
+        "unit": null
+      },
+      "data.symbols[].fill": {
+        "evidence": "observed",
+        "meaning": "原窗符号可见主体色的测量。",
+        "unit": "RGB 颜色"
+      },
+      "data.symbols[].root": {
+        "evidence": "observed",
+        "meaning": "根据源图各符号及枝条位置估计的形状起点。",
+        "unit": "布局像素"
+      },
+      "data.symbols[].tip": {
+        "evidence": "observed",
+        "meaning": "根据源图的符号主轴估计的形状末端。",
+        "unit": "布局像素"
+      },
+      "data.symbols[].width": {
+        "evidence": "observed",
+        "meaning": "符号的横向显示尺度。",
+        "unit": "布局像素"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "父枝归属",
+        "evidence": "paper",
+        "fields": [
+          "data.record.day"
+        ],
+        "mapping": "每枝代表一天，子活动继承该枝的日期。"
+      },
+      {
+        "channel": "符号形态",
+        "evidence": "paper",
+        "fields": [
+          "data.record.activities[].category"
+        ],
+        "mapping": "Work 绘制为叶，Creative 绘制为玫瑰，Fun 绘制为康乃馨。"
+      },
+      {
+        "channel": "沿枝条弧长的位置",
+        "evidence": "paper",
+        "fields": [
+          "data.record.activities[].hour",
+          "data.record.domainHours",
+          "data.record.spineRange",
+          "data.layout.spine[]"
+        ],
+        "mapping": "先将活动时刻在线性时间域中归一到范围，再映射到枝条弧长。作者模板允许设定端点和有数据约束的路径子段。"
+      },
+      {
+        "channel": "草稿可见符号位置和外观",
+        "evidence": "observed",
+        "fields": [
+          "data.symbols[].activityId",
+          "data.symbols[].root",
+          "data.symbols[].tip",
+          "data.symbols[].width",
+          "data.symbols[].fill"
+        ],
+        "mapping": "二维观测值提供草稿中可见符号的姿态与尺寸。活动时刻保持未知。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "原图用于说明作者化过程。裁窗保留可见的相邻线与叠加手形。",
+        "role": "界面边线、面板标签与绘画手势"
+      },
+      {
+        "evidence": "implementation",
+        "meaning": "此例的活动类由形态约定识别。新记录的默认角度和显示尺寸由组件明确配置。",
+        "role": "叶片与花瓣色、默认形状角度和尺寸"
+      },
+      {
+        "evidence": "paper",
+        "meaning": "A 起稿，C 展示对层级的修正。三个位置中可见的活动符号属于草稿演示。",
+        "role": "图 4 A/C 阶段"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "DataGarden: Formalizing Personal Sketches into Structured Visualization Templates",
+        "page": 4,
+        "figure": 4
+      },
+      {
+        "paper": "DataGarden: Formalizing Personal Sketches into Structured Visualization Templates",
+        "page": 5,
+        "figure": 5
+      },
+      {
+        "paper": "DataGarden: Formalizing Personal Sketches into Structured Visualization Templates",
+        "page": 5,
+        "figure": 6
+      }
+    ]
+  }
+}

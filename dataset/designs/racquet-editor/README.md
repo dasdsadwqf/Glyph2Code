@@ -1,6 +1,6 @@
 # racquet-editor
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visual Analytics of Multivariate Event Sequence Data in Racquet Sports, p. 6, Fig. 6
 
-**Drawing source**  [RacquetEditorGlyph.vue](../../glyphs/racquet-editor/RacquetEditorGlyph.vue)
+**Drawing source**  [RacquetEditorGlyph.vue](RacquetEditorGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

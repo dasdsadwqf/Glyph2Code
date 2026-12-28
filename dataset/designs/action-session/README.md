@@ -1,6 +1,6 @@
 # action-session
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Understanding User Behaviour through Action Sequences: From the Usual to the Unusual, p. 2, Fig. 1, panel 示例会话时间线，固定窗 1
 
-**Drawing source**  [ActionSessionGlyph.vue](../../glyphs/action-session/ActionSessionGlyph.vue)
+**Drawing source**  [ActionSessionGlyph.vue](ActionSessionGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

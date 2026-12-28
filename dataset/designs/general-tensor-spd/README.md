@@ -1,6 +1,6 @@
 # general-tensor-spd
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Glyphs for General Second-Order 2D and 3D Tensors, p. 1, Fig. 1
 
-**Drawing source**  [GeneralTensor3dGlyph.vue](../../glyphs/general-tensor3d/GeneralTensor3dGlyph.vue)
+**Drawing source**  [GeneralTensor3dGlyph.vue](GeneralTensor3dGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

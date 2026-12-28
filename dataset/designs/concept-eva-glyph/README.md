@@ -1,6 +1,6 @@
 # concept-eva-glyph
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 ConceptEVA: Concept-Based Interactive Exploration and Customization of Document Summaries, p. 2, Fig. 1(2e)
 
-**Drawing source**  [ConceptEvaGlyph.vue](../../glyphs/concept-eva/ConceptEvaGlyph.vue)
+**Drawing source**  [ConceptEvaGlyph.vue](ConceptEvaGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

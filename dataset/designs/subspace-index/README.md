@@ -1,6 +1,6 @@
 # subspace-index
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Subspace search and visualization to make sense of alternative clusterings in high-dimensional data, p. 4, Fig. 4, panel 1
 
-**Drawing source**  [SubspaceIndexGlyph.vue](../../glyphs/subspace-index/SubspaceIndexGlyph.vue)
+**Drawing source**  [SubspaceIndexGlyph.vue](SubspaceIndexGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

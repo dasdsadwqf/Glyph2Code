@@ -1,6 +1,6 @@
 # popi-list
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 PoPI: Glyph Designs for Collaborative Filtering on Interactive Tabletops, p. 2, Fig. 2, panel A
 
-**Drawing source**  [PopiGlyph.vue](../../glyphs/popi/PopiGlyph.vue)
+**Drawing source**  [PopiGlyph.vue](../_shared/popi/PopiGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,0 +1,137 @@
+{
+  "label": "MAICO 韵律指标花瓣",
+  "checkedComponent": "FlowerGlyph.vue",
+  "verifiedInstances": 306,
+  "semantics": {
+    "summary": "四瓣长度对应四个音乐指标。论文图 11 使用韵律复杂度指标，图 5(c) 说明另一组指标。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个生成的音乐样本及一组选定音乐指标。"
+    },
+    "fields": {
+      "background": {
+        "evidence": "observed",
+        "meaning": "从布局原窗估计的背景 RGB 颜色。图 11 用背景显示生成温度。",
+        "unit": null
+      },
+      "hideCenter": {
+        "evidence": "implementation",
+        "meaning": "控制是否省略中心小圆标记，以贴合出版示意。",
+        "unit": null
+      },
+      "labels": {
+        "evidence": "observed",
+        "meaning": "评审控件中可用的四瓣指标名称。图 5(c) 有逐瓣标字。",
+        "unit": null
+      },
+      "lengths": {
+        "evidence": "observed",
+        "meaning": "按上、右、下、左依序提供四个花瓣长度。历史记录为原窗的显示长度估计。",
+        "unit": "显示长度单位"
+      },
+      "lengths[0]": {
+        "evidence": "paper",
+        "meaning": "上瓣长度。图 11 和图 5(c) 均标为音符数。图 3 的对应指标未确认。",
+        "unit": "显示长度单位"
+      },
+      "lengths[1]": {
+        "evidence": "paper",
+        "meaning": "右瓣长度。图 11 对应节奏变化次数；图 5(c) 对应平均音符时长。",
+        "unit": "显示长度单位"
+      },
+      "lengths[2]": {
+        "evidence": "paper",
+        "meaning": "下瓣长度。图 11 对应非静音比例；图 5(c) 对应音程跃迁方差。",
+        "unit": "显示长度单位"
+      },
+      "lengths[3]": {
+        "evidence": "paper",
+        "meaning": "左瓣长度。图 11 对应非拍点音符数；图 5(c) 对应与初始乐句距离。",
+        "unit": "显示长度单位"
+      },
+      "model": {
+        "evidence": "observed",
+        "meaning": "花瓣填色枚举。图 11 以同色花瓣区别模型组，历史字段是九种可见颜色的别名。",
+        "unit": null
+      },
+      "ring": {
+        "evidence": "observed",
+        "meaning": "有参考环时的半径，出现在图 3 和图 5 的花瓣示意。",
+        "unit": "显示长度单位"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "花瓣的方向与长度",
+        "evidence": "paper",
+        "fields": [
+          "lengths",
+          "lengths[0]",
+          "lengths[1]",
+          "lengths[2]",
+          "lengths[3]"
+        ],
+        "mapping": "花瓣顺序始终为上、右、下、左。图 11 按音符数、节奏变化、非静音比例、非拍点音符数排列；图 5(c) 则按音符数、平均音符时长、音程跃迁方差、与初始乐句距离排列。"
+      },
+      {
+        "channel": "编辑例的花瓣几何",
+        "evidence": "implementation",
+        "fields": [
+          "lengths"
+        ],
+        "mapping": "每瓣的路径按输入长度单独缩放。源记录的零值表示原窗没有可分辨的该瓣，不能据此确定原指标为零。"
+      },
+      {
+        "channel": "图 11 的花瓣填色",
+        "evidence": "paper",
+        "fields": [
+          "model"
+        ],
+        "mapping": "九种可见色用于区分生成模型组。具体模型名保持未知；说明图的花瓣色单独作为可见颜色。"
+      },
+      {
+        "channel": "图 11 的生成温度底色",
+        "evidence": "paper",
+        "fields": [
+          "background"
+        ],
+        "mapping": "论文图例中偏红的背景表示较高生成温度。复现输入保留原窗底色，不从局部 RGB 倒推原温度。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "组版和定位辅助。花瓣长度是几何数据通道。",
+        "role": "参考圆环与中心标记"
+      },
+      {
+        "evidence": "paper",
+        "meaning": "绿色方框标出作者讨论的区域，周围温度图例和花瓣示意是相邻说明。",
+        "role": "图 11 的绿色框选及全图图例"
+      },
+      {
+        "evidence": "paper",
+        "meaning": "同一旋律相似空间中的位置属于外部布局，独立花瓣输入不携带此坐标。",
+        "role": "布局位置"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+        "page": 5,
+        "figure": 3
+      },
+      {
+        "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+        "page": 7,
+        "figure": 5,
+        "panel": "c"
+      },
+      {
+        "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+        "page": 11,
+        "figure": 11
+      }
+    ]
+  }
+}

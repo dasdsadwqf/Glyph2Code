@@ -1,6 +1,6 @@
 # prompt-edit-glyph
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 PrompTHis: Visualizing the Process and Influence of Prompt Editing During Text-to-Image Creation, p. 5, Fig. 3
 
-**Drawing source**  [RegisteredPromptEditGlyph.vue](../../glyphs/prompt-edit-glyph/RegisteredPromptEditGlyph.vue)
+**Drawing source**  [RegisteredPromptEditGlyph.vue](RegisteredPromptEditGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

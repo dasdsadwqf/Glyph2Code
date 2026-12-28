@@ -1,6 +1,6 @@
 # network-timeseries-node
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Visualization of graphs with associated timeseries data, p. 4, Fig. 7, panel Graph, N1, 1 Hr
 
-**Drawing source**  [PathVisStudyNodeGlyph.vue](../../glyphs/path-vis-study-node/PathVisStudyNodeGlyph.vue)
+**Drawing source**  [PathVisStudyNodeGlyph.vue](PathVisStudyNodeGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,6 +1,6 @@
 # D
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -10,7 +10,7 @@ SmartAdP: Visual Analytics of Large-scale Taxi Trajectories for Selecting Billbo
 
 Shared layouts · [C](../C/) · [D](./) · [E](../E/) · [Run the SmartAdP example](../../../examples/smartadp/)
 
-**Drawing source**  [SmartAdpGlyph.vue](../../glyphs/smartadp/SmartAdpGlyph.vue) · [smartadp.ts](../../glyphs/_shared/smartadp.ts)
+**Drawing source**  [SmartAdpGlyph.vue](../_shared/smartadp/SmartAdpGlyph.vue) · [smartadp.ts](../_shared/smartadp.ts)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

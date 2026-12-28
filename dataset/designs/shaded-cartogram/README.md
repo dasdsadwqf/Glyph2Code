@@ -1,10 +1,10 @@
 # shaded-cartogram
 
-[Design index](../../) · Catalog only · No scored task
+[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
 
 ![Component rendering](example.png)
 
-**Component**  [ShadedCartogramGlyph.vue](../../../dataset/glyphs/shaded-cartogram/ShadedCartogramGlyph.vue)
+**Component**  [ShadedCartogramGlyph.vue](ShadedCartogramGlyph.vue)
 
 **Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
@@ -29,6 +29,6 @@
 }
 ~~~
 
-**Instance**  `b3d76a0f6d1a-p004-59a639fb96:1` · [Instance metadata](../../instances.json)
+**Instance**  `b3d76a0f6d1a-p004-59a639fb96:1` · [Instance metadata](../../glyphs/index.json)
 
 Cartogram Visualization for Bivariate Geo-Statistical Data, p. 4, Fig. 4

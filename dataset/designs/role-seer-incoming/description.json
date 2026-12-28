@@ -1,0 +1,114 @@
+{
+  "label": "RoleSeer · 角色转入",
+  "checkedComponent": "RoleSeerGlyph.vue",
+  "verifiedInstances": 1,
+  "semantics": {
+    "summary": "以外环的指标色深和内雷达的位置展示指标与转入情况。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个角色簇及其从其他角色簇转入的玩家。图 6(b) 是中间设计方案。"
+    },
+    "fields": {
+      "data.display.marks[]": {
+        "evidence": "observed",
+        "meaning": "从出版图读出的可见圆、扇区、顶点及笔色几何。原窗的 record 为 null。",
+        "unit": null
+      },
+      "data.record.incoming[].players": {
+        "evidence": "paper",
+        "meaning": "来自相应角色簇并转入当前角色的玩家人数。",
+        "unit": "玩家数"
+      },
+      "data.record.incoming[].roleId": {
+        "evidence": "paper",
+        "meaning": "转入者所来自的角色簇标识，决定其转入雷达轴。",
+        "unit": null
+      },
+      "data.record.metrics[].domain": {
+        "evidence": "implementation",
+        "meaning": "新记录映射时使用的指标范围。论文窗口未给出原标尺。",
+        "unit": null
+      },
+      "data.record.metrics[].id": {
+        "evidence": "paper",
+        "meaning": "指标身份，决定其在有序列表中的槽位。",
+        "unit": null
+      },
+      "data.record.metrics[].value": {
+        "evidence": "paper",
+        "meaning": "给定指标的测度值，单位依指标定义。",
+        "unit": null
+      },
+      "data.record.playerCount": {
+        "evidence": "paper",
+        "meaning": "快照内属于该非正式角色簇的玩家数量。",
+        "unit": "玩家数"
+      },
+      "data.scales.incomingMax": {
+        "evidence": "implementation",
+        "meaning": "新记录转入人数雷达的统一上界。",
+        "unit": "玩家数"
+      },
+      "data.scales.playerMax": {
+        "evidence": "implementation",
+        "meaning": "新记录用的玩家数量尺寸上界。",
+        "unit": "玩家数"
+      }
+    },
+    "encodings": [
+      {
+        "channel": "主体尺寸",
+        "evidence": "implementation",
+        "fields": [
+          "data.record.playerCount",
+          "data.scales.playerMax"
+        ],
+        "mapping": "论文以 glyph 大小区分所属玩家数量，组件选用平方根定标半径，使面积与人数成比例。"
+      },
+      {
+        "channel": "外环色深",
+        "evidence": "paper",
+        "fields": [
+          "data.record.metrics[].id",
+          "data.record.metrics[].value",
+          "data.record.metrics[].domain"
+        ],
+        "mapping": "每段对应一个指标。外侧色深表示该指标的值，组件在显式域内从白到给定色调插值。"
+      },
+      {
+        "channel": "内雷达轴长",
+        "evidence": "paper",
+        "fields": [
+          "data.record.incoming[].roleId",
+          "data.record.incoming[].players",
+          "data.scales.incomingMax"
+        ],
+        "mapping": "转入来源决定轴位，各内雷达顶点的距离表达转入玩家人数。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "灰色内环与白色轴是读取雷达距离的参考，图 6(b) 未显示数值刻度。",
+        "role": "同心参考框与径向轴"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "灰色边框和扇区之间的白间隔用于组织图版。",
+        "role": "出版边框"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "RoleSeer: Understanding Informal Social Role Changes in MMORPGs via Visual Analytics",
+        "page": 8,
+        "figure": null
+      },
+      {
+        "paper": "RoleSeer: Understanding Informal Social Role Changes in MMORPGs via Visual Analytics",
+        "page": 9,
+        "figure": 6
+      }
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "label": "SmartAdP · 广告牌位置",
+  "checkedComponent": "SmartAdpLocationGlyph.vue",
+  "verifiedInstances": 25,
+  "semantics": {
+    "summary": "用中心圆半径表示广告牌位置的相对成本，圆周彩弧区分所属方案，弧加粗表示当前受到关注的方案。",
+    "entity": {
+      "evidence": "paper",
+      "text": "一个候选广告牌位置。位置可同时属于多个方案，图元通过圆周色弧和中央的附近道路示意支持比较。"
+    },
+    "fields": {
+      "data.center": {
+        "evidence": "observed",
+        "meaning": "原窗中心圆的显示位置。",
+        "unit": "布局单位"
+      },
+      "data.centerMark": {
+        "evidence": "observed",
+        "meaning": "当原窗可识别中心十字时，记录其尺寸与显示色，用于定位广告牌。该显示字段可省略。",
+        "unit": null
+      },
+      "data.costScale": {
+        "evidence": "implementation",
+        "meaning": "相对成本映射到圆半径的显示尺度。",
+        "unit": "布局单位"
+      },
+      "data.members[].color": {
+        "evidence": "observed",
+        "meaning": "原图中一个方案的圆周色弧颜色。方案身份按本图色标判定。",
+        "unit": "RGB 颜色"
+      },
+      "data.members[].end": {
+        "evidence": "observed",
+        "meaning": "圆周方案槽的终止显示角。",
+        "unit": "°"
+      },
+      "data.members[].highlighted": {
+        "evidence": "paper",
+        "meaning": "是否突出显示该方案的成员弧。原图从加粗的弧判断。",
+        "unit": null
+      },
+      "data.members[].rimOffset": {
+        "evidence": "observed",
+        "meaning": "成员弧外缘相对圆半径的布局偏移。",
+        "unit": "归一化显示比例"
+      },
+      "data.members[].start": {
+        "evidence": "observed",
+        "meaning": "圆周方案槽的起始显示角。",
+        "unit": "°"
+      },
+      "data.members[].visible": {
+        "evidence": "paper",
+        "meaning": "成员弧是否出现在该位置图元上。",
+        "unit": null
+      },
+      "data.members[].width": {
+        "evidence": "implementation",
+        "meaning": "相对于圆半径的弧段基本宽度，组件以双倍宽度表示高亮。",
+        "unit": "归一化显示比例"
+      },
+      "data.relativeCost": {
+        "evidence": "inferred",
+        "meaning": "原论文默认编码位置成本。当前输入由原图圆半径和显示参考尺度估成比例。",
+        "unit": "归一化显示比例"
+      },
+      "data.roads[]": {
+        "evidence": "observed",
+        "meaning": "测得的内圈路网笔画，用圆半径归一化，仅用于局部显示。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "圆半径",
+        "evidence": "paper",
+        "fields": [
+          "data.relativeCost",
+          "data.costScale"
+        ],
+        "mapping": "论文默认以半径编码位置成本。当前组件使用参考尺度乘以相对值。"
+      },
+      {
+        "channel": "圆周方案成员弧",
+        "evidence": "paper",
+        "fields": [
+          "data.members[].visible",
+          "data.members[].color",
+          "data.members[].start",
+          "data.members[].end"
+        ],
+        "mapping": "可见彩弧表示位置归属该方案。颜色由方案身份决定，弧起止角是图板中的方案槽位置。"
+      },
+      {
+        "channel": "弧厚",
+        "evidence": "paper",
+        "fields": [
+          "data.members[].highlighted",
+          "data.members[].width"
+        ],
+        "mapping": "更粗的弧对应被选中或关注的方案。复现组件将当前基本显示厚度乘 2。"
+      },
+      {
+        "channel": "中心位置和道路布局",
+        "evidence": "paper",
+        "fields": [
+          "data.centerMark",
+          "data.center",
+          "data.roads[]"
+        ],
+        "mapping": "中心十字标记广告牌位置，裁剪在圆内的道路描画邻近地理环境。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "paper",
+        "meaning": "被置于同一视图的位置保留相对地理关系，局部圆的位置受防重叠布局影响。",
+        "role": "Dorling 地图排布"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "图 4 和图 5 用图板边框、注释或连线强调比较位置，这些标志属于面板上下文。",
+        "role": "蓝或绿外框、连线及地图底"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "SmartAdP: Visual Analytics of Large-scale Taxi Trajectories for Selecting Billboard Locations",
+        "page": 6,
+        "figure": 3
+      },
+      {
+        "paper": "SmartAdP: Visual Analytics of Large-scale Taxi Trajectories for Selecting Billboard Locations",
+        "page": 7,
+        "figure": 4
+      },
+      {
+        "paper": "SmartAdP: Visual Analytics of Large-scale Taxi Trajectories for Selecting Billboard Locations",
+        "page": 8,
+        "figure": 5
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # rigid-body-angular
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Interactive 3D visualization of rigid body systems, p. 4, Fig. 7, panel b
 
-**Drawing source**  [RigidBodyAngularGlyph.vue](../../glyphs/rigid-body-angular/RigidBodyAngularGlyph.vue)
+**Drawing source**  [RigidBodyAngularGlyph.vue](RigidBodyAngularGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

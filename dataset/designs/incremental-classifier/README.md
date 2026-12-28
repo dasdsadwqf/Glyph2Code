@@ -1,6 +1,6 @@
 # incremental-classifier
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 An Interactive Visual Analytics System for Incremental Classification Based on Semi-supervised Topic Modeling, p. 4, Fig. 2, panel a
 
-**Drawing source**  [IncrementalClassifierGlyph.vue](../../glyphs/incremental-classifier/IncrementalClassifierGlyph.vue)
+**Drawing source**  [IncrementalClassifierGlyph.vue](IncrementalClassifierGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

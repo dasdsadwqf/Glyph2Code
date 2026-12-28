@@ -1,6 +1,6 @@
 # cluster-scatter-line
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Cluster-Based Visual Abstraction for Multivariate Scatterplots, p. 7, Fig. 6, panel d
 
-**Drawing source**  [ClusterScatterGlyph.vue](../../glyphs/cluster-scatter/ClusterScatterGlyph.vue)
+**Drawing source**  [ClusterScatterGlyph.vue](../_shared/cluster-scatter/ClusterScatterGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

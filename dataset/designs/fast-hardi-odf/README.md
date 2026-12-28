@@ -1,6 +1,6 @@
 # fast-hardi-odf
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 Fast HARDI Uncertainty Quantification and Visualization with Spherical Sampling, p. 3, Fig. 2, panel 2(c)
 
-**Drawing source**  [OdfDiagramGlyph.vue](../../glyphs/odf-diagram/OdfDiagramGlyph.vue)
+**Drawing source**  [OdfDiagramGlyph.vue](OdfDiagramGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

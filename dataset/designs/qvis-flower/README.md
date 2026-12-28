@@ -1,6 +1,6 @@
 # qvis-flower
 
-[All tasks](../../../benchmark/) · [Design index](../../) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Reference rendering](example.png)
 
@@ -8,7 +8,7 @@
 
 QVis: Query-Based Visual Analysis of Multiscale Patterns in Spatiotemporal Ensembles, p. 8, Fig. 11, panel C1
 
-**Drawing source**  [QvisFlowerGlyph.vue](../../glyphs/qvis-flower/QvisFlowerGlyph.vue)
+**Drawing source**  [QvisFlowerGlyph.vue](QvisFlowerGlyph.vue)
 
 **Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
 

@@ -1,0 +1,102 @@
+{
+  "label": "层次聚类 · 链接不确定性",
+  "checkedComponent": "GrainUncertaintyGlyph.vue",
+  "verifiedInstances": 4,
+  "semantics": {
+    "summary": "用虚线粒度标记约束树中父子连接的不确定性，图 5 从上至下示意四个等级。",
+    "entity": {
+      "evidence": "paper",
+      "text": "层次聚类约束树中的一条父子关系边。"
+    },
+    "fields": {
+      "display.dash": {
+        "evidence": "observed",
+        "meaning": "原 PDF 的单段实划长度。",
+        "unit": "PDF 点"
+      },
+      "display.gap": {
+        "evidence": "observed",
+        "meaning": "原 PDF 的相邻实划间隔。",
+        "unit": "PDF 点"
+      },
+      "layout.line.from": {
+        "evidence": "implementation",
+        "meaning": "线段起点，原窗从原 PDF 读取，编辑例由视窗布局提供。",
+        "unit": "原窗为 PDF 点，编辑例为视窗单位"
+      },
+      "layout.line.to": {
+        "evidence": "implementation",
+        "meaning": "线段终点，原窗从原 PDF 读取，编辑例由视窗布局提供。",
+        "unit": "原窗为 PDF 点，编辑例为视窗单位"
+      },
+      "layout.line.width": {
+        "evidence": "observed",
+        "meaning": "线宽。四个原示意保持相同线宽。",
+        "unit": "原窗为 PDF 点，编辑例为视窗单位"
+      },
+      "record.edgeId": {
+        "evidence": "implementation",
+        "meaning": "编辑记录中父子连接的标识。图 5 各示意线对应的原边未知。",
+        "unit": null
+      },
+      "record.uncertaintyRank": {
+        "evidence": "observed",
+        "meaning": "从低到高的零基序数等级。原图通过 Lower 与 Higher 两端标注确定顺序。论文讨论模型、知识和结构一致性三类不确定性的组合。",
+        "unit": null
+      },
+      "record.uncertaintyValue": {
+        "evidence": "unknown",
+        "meaning": "生成原示意等级的连续分值。原图未刊载具体分值和分档阈值。",
+        "unit": null
+      }
+    },
+    "encodings": [
+      {
+        "channel": "虚线节奏",
+        "evidence": "paper",
+        "fields": [
+          "record.uncertaintyRank"
+        ],
+        "mapping": "论文把虚线粒度联系到父子关系不确定性，称较高等级为较粗粒度。图 5 的低至高示例依次可数到 2、3、5、7 段，实划和间隔逐渐缩短。"
+      },
+      {
+        "channel": "编辑例的整段虚线频率",
+        "evidence": "implementation",
+        "fields": [
+          "record.uncertaintyRank",
+          "layout.line.from",
+          "layout.line.to"
+        ],
+        "mapping": "在给定线段长度上布置相应数量的实划。一个周期内实划占 5/8。"
+      },
+      {
+        "channel": "原窗的划段与空隙",
+        "evidence": "observed",
+        "fields": [
+          "display.dash",
+          "display.gap"
+        ],
+        "mapping": "每个原窗保留 PDF 各自的实划与间距，复画时保持同一线宽与灰色。"
+      }
+    ],
+    "nonEncodings": [
+      {
+        "evidence": "observed",
+        "meaning": "它们给整组样例提供阅读方向，位于四个固定单行原窗之外。",
+        "role": "双头箭与 Lower/Higher 图例文字"
+      },
+      {
+        "evidence": "observed",
+        "meaning": "描边风格在四个例子中稳定，虚线粒度承担等级变化。",
+        "role": "相同的线宽及灰色墨迹"
+      }
+    ],
+    "sources": [
+      {
+        "paper": "Interactive Steering of Hierarchical Clustering",
+        "page": 7,
+        "figure": 5
+      }
+    ]
+  }
+}

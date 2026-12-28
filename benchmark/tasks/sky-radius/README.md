@@ -1,0 +1,42 @@
+# sky-radius
+
+[All tasks](../../) · [Design index](../../../dataset/) · [Protocol](../../../PROTOCOL.md)
+
+![Reference rendering](example.png)
+
+**Design** `sky-radius` · **Anchor** `8b6019ba00e0-p005-3d00af77db:1`
+
+SkyLens: Visual Analysis of Skyline on Multi-Dimensional Data, p. 5, Fig. 4, panel a
+
+**Drawing source**  [SkyLensFigureFour.vue](../../../dataset/glyphs/sky-color/SkyLensFigureFour.vue)
+
+**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+
+~~~json
+{
+  "attributes": [
+    0.8354023423866471,
+    0.5138303694242463,
+    1.0,
+    0.34894594680149205,
+    0.5623459057405421,
+    0.3187427570748798,
+    0.48847247717102266,
+    0.9084374709611057,
+    0.3197987933397783,
+    0.753618704728214
+  ],
+  "dominatingScore": 0.5
+}
+~~~
+
+### Run from the repository root
+
+Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
+
+~~~sh
+python evaluation/evaluate.py sky-radius --example public.png
+python evaluation/evaluate.py sky-radius --reference target.png --index 0
+~~~
+
+After [installing the inputs](../../../README.md#reproduce-the-results), open `benchmark/heldout/sky-radius.json`. The evaluator selects the frozen program and settings in [tasks.json](../../tasks.json).

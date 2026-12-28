@@ -1,53 +1,58 @@
-# Glyph2Code 中文说明
+# Glyph2Code
 
-给定绘制要求、组件接口和一条带参考图的公开记录，生成一份可复用的图形组件。评测时保持代码不变，让它和参考组件处理相同的 128 条新输入，逐条比较渲染结果。
+给定一个公开示例、绘制要求和数据接口，生成一份组件代码。固定这份代码，依次换入 128 条留出记录，与参考组件在同一输入下的渲染结果配对比较。
 
-[**查找全部 571 项任务的绘图代码**](benchmark/README.md) · [英文主页](README.md) · [实验结果](results/numbers.json) · [复现细节](PROTOCOL.md)
-
-## 一张图对应一份代码吗？
-
-每项任务指定一个参考程序。同一组件可以绘制多个实例，也可以根据配置呈现不同的设计变体。点击下方任意一张图，都能打开它们共用的 Vue 组件。
+[**571 项任务**](benchmark/) · [612 个设计](dataset/) · [SmartAdP 示例](examples/smartadp/) · [完整离线数据包](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.1.0/Glyph2Code-v1.1.0-offline.zip) · [英文主页](README.md)
 
 <p>
-  <a href="source/components/SmartAdpGlyph.vue"><img src="benchmark/C/example.png" width="120" alt="SmartAdP C 源码"></a>
-  <a href="source/components/SmartAdpGlyph.vue"><img src="benchmark/D/example.png" width="120" alt="SmartAdP D 源码"></a>
-  <a href="source/components/SmartAdpGlyph.vue"><img src="benchmark/E/example.png" width="120" alt="SmartAdP E 源码"></a>
+  <a href="benchmark/tasks/C/"><img src="benchmark/tasks/C/example.png" width="113" alt="C"></a>
+  <a href="benchmark/tasks/D/"><img src="benchmark/tasks/D/example.png" width="113" alt="D"></a>
+  <a href="benchmark/tasks/E/"><img src="benchmark/tasks/E/example.png" width="113" alt="E"></a>
+  <a href="benchmark/tasks/agent-pie/"><img src="benchmark/tasks/agent-pie/example.png" width="113" alt="agent-pie"></a>
+  <a href="benchmark/tasks/tangram-duration/"><img src="benchmark/tasks/tangram-duration/example.png" width="113" alt="tangram-duration"></a>
+  <a href="benchmark/tasks/ovis-sea-level-threshold/"><img src="benchmark/tasks/ovis-sea-level-threshold/example.png" width="113" alt="ovis-sea-level-threshold"></a>
+  <a href="benchmark/tasks/maico-flower/"><img src="benchmark/tasks/maico-flower/example.png" width="113" alt="maico-flower"></a>
 </p>
 
-以 SmartAdP 的 C、D、E 为例，[Vue 组件](source/components/SmartAdpGlyph.vue)根据 `design` 选择布局，[TypeScript 函数](source/components/smartadp.ts)把数据转换为图形参数。在 [C 的公开示例](benchmark/C/contract.json)中，车速决定指针角度，相对成本决定圆盘半径。换成 [128 条留出输入](heldout/C.json)后，仍由同一组件绘制。
+点击图形即可查看公开输入、对应源码、论文页图定位和运行命令。以 SmartAdP 为例，[C](benchmark/tasks/C/)、[D](benchmark/tasks/D/) 和 [E](benchmark/tasks/E/) 共用[绘图组件](dataset/glyphs/smartadp/SmartAdpGlyph.vue)。布局由配置选择，[几何函数](dataset/glyphs/_shared/smartadp.ts)负责将输入转成视觉标记。
 
-索引中的源码是用于对照的**参考实现**。`source/` 提供可读源码，`reference/` 保存评测实际使用的程序和运行环境。15,988 份模型提交公开了逐条评分和失败标志，未收录全部生成源码。
+## 从实例找到代码
 
-## 数据范围
+1. 在 [instances.json](dataset/instances.json) 找到标注实例，读取 `designId`。14,826 个实例对应 612 个设计。
+2. 在 [设计索引](dataset/) 或 [index.json](dataset/index.json) 里定位该设计。569 个设计进入正式评测，Ovis 和 LBSN 各拆成两项，共 571 项任务。另有 43 个设计只有案例记录，没有正式得分。
+3. 打开任务页，`contract.json` 包含公开输入、接口和绘制规范。`source` 指向可阅读的绘制入口，`related` 列出相关实现。需要精确复现时，评测程序按 [任务清单](benchmark/tasks.json) 加载冻结程序和对应设置。一个组件可服务多个任务。
+4. 生成时仅使用当项题面、示例图和方法指令。参考代码、留出输入与得分只供评测。公开后的历史留出输入已无法作为保密测试集。
 
-- 设计目录收录 612 个设计、14,826 条实例标注和 1,724 条视觉编码记录。实例通过设计 ID 关联，保留论文、页码、图号和原框等元数据。
-- 正式评测覆盖 569 个设计、571 项任务。Ovis 和 LBSN 各有两个独立变体。每项任务包含公开契约、样例数据、参考程序及 128 条留出输入。
-- 结果归档覆盖 4 个模型和 7 种策略，包含 15,988 份提交对应的 2,046,464 个评分位置、失败标记和复算脚本。
-- 仓库不含原论文、原始页面或原刊裁图。568 张示例图可直接查看。另 3 项依赖原刊局部素材，使用读者自备的两篇论文在本地恢复，详见[说明](PROTOCOL.md#local-artwork)。
+## 复算四个模型和七种方法
 
-## 运行
-
-建议使用 Python 3.11、Node.js 24 和已安装的 Microsoft Edge。在仓库根目录执行下列命令。只复算论文结果时无需下载原论文、安装浏览器或调用模型。
+在项目根目录使用 Python 3.11。解压[完整离线包](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.1.0/Glyph2Code-v1.1.0-offline.zip)后可跳过第一行。若按需下载，`--only results` 只取数值归档，`--only runtime` 只取参考程序，`--only inputs --generate` 可在本地重新生成输入。安装程序会核对压缩包和解压内容的 SHA-256，遇到不一致的现有文件会停止。
 
 ```sh
-python sampling/materialize.py --check
+python scripts/setup.py
+python scripts/setup.py --verify
 python -m pip install numpy==2.2.6
-python results/reproduce.py
-python results/check_sampling.py
-python results/check_cases.py
+python experiments/reproduce.py
+python experiments/analysis/check_sampling.py
+python experiments/analysis/check_cases.py
+python evaluation/sampling/materialize.py --check
+python scripts/test_release.py
 ```
 
-评测自己的组件时，先在独立环境安装依赖。以下示例只画了速度指针和成本圆盘，故意省略两条覆盖标尺，便于观察缺失图元对评分的影响。
+复算覆盖 15,988 份提交、2,046,464 个评分位置，含失败项。脚本将结果与[发布数据](experiments/results.json)核对，新表格写入 `experiments/generated/`。复算无需原始文献和模型 API。归档保留逐条误差和失败标记，未收录历史模型回复和全部生成代码，无法仅凭该包重绘每份历史提交。
+
+## 渲染和评分
+
+完成数据安装后另装 Node 24、Edge 及以下依赖。仅在隔离环境中运行审查过的代码。
 
 ```sh
 python -m pip install -r requirements.txt
 npm ci --ignore-scripts
-python evaluator/test_evaluation.py
-python evaluator/evaluate.py C --example public.png
-python evaluator/evaluate.py C --reference target.png --index 0
-python evaluator/evaluate.py C --vue examples/speed-pointer.vue
+python evaluation/test_evaluation.py
+python evaluation/evaluate.py C --reference target.png --index 0
+python evaluation/evaluate.py C --vue examples/smartadp/Complete.vue
+python evaluation/evaluate.py C --vue examples/smartadp/Incomplete.vue
 ```
 
-模型生成阶段只提供所选任务的 `contract.json`、`example.png` 和方法指令。留出输入、参考实现和得分单独保存在评测端。公开后的历史测试集可用于复现，不能再视为保密测试集。请只在隔离环境中运行已审查的代码。
+每条输入按 1024 × 1024 透明底渲染，比较前景覆盖和重叠部分的颜色。失败位置误差记为 1。每项先对 128 条误差做指数聚合，再对 571 项等权平均。详见[复现协议](PROTOCOL.md)。
 
-透明底渲染采用 256 × 256 CSS 像素视口和 4 倍设备像素比，实际比较 1024 × 1024 像素。每条输入的误差包括前景覆盖差异和重叠部分的颜色差异。每项任务先对 128 个误差做指数聚合，再对 571 项任务等权平均。误差越小越好，运行失败的位置记为 1。
+正式任务中 568 张示例图随仓库提供。DataQuilt 两项及 EyeFlower 一项需[自备原文](PROTOCOL.md#local-artwork)，在内存中恢复素材。仅收录的设计中 41 项提供组件渲染图，另两项依赖外部图标，只展示实例数据与代码。所有版本均不附原论文、原刊裁图、密钥或服务日志。浏览器版本和字体可能影响新渲染的像素。

@@ -1,0 +1,90 @@
+"""Install pinned Glyph2Code data. Uses only the Python standard library."""
+import argparse
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.1.0/"
+
+def sha(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+def tree_hash(folder):
+    dig = hashlib.sha256()
+    for name in sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()):
+        dig.update(f"{sha(folder / name)}  {name}\n".encode())
+    return dig.hexdigest()
+
+def unpack(archive, dest, prefix):
+    with zipfile.ZipFile(archive) as z:
+        for info in z.infolist():
+            name = info.filename
+            p = PurePosixPath(name)
+            if (not name.startswith(prefix + "/") or "\\" in name or ":" in name
+                    or ".." in p.parts or p.is_absolute() or p.as_posix() != name):
+                raise ValueError(f"Invalid archive member {name}")
+            target = dest / p
+            target.parent.mkdir(exist_ok=True, parents=True)
+            with z.open(info) as src, target.open("xb") as out:
+                shutil.copyfileobj(src, out)
+
+def fetch(url, target):
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(url, timeout=90) as src, target.open("wb") as out:
+                shutil.copyfileobj(src, out)
+            return
+        except OSError:
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
+
+def install(name, spec, args):
+    path = ROOT / spec["path"]
+    if path.is_dir() and tree_hash(path) == spec["tree"]:
+        print(f"{name}: verified {spec['count']} files")
+        return
+    if args.verify:
+        raise SystemExit(f"{name}: missing or modified files in {path}")
+    if path.exists():
+        raise SystemExit(f"Unexpected contents in {path}. Move that directory aside before reinstalling.")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=path.parent) as work:
+        stage = Path(work)
+        if name == "inputs" and args.generate:
+            subprocess.run([sys.executable, "-B", str(ROOT/"evaluation/sampling/materialize.py"),
+                            "--output", str(stage/spec["path"])], check=True)
+        else:
+            file = spec["file"]
+            archive = (args.local or stage) / file
+            if not args.local:
+                print(f"Downloading {file} ...", flush=True)
+                fetch(BASE + file, archive)
+            if sha(archive) != spec["sha256"]:
+                raise SystemExit(f"Archive checksum mismatch for {file}")
+            unpack(archive, stage, spec["path"])
+        candidate = stage/spec["path"]
+        if tree_hash(candidate) != spec["tree"]:
+            raise SystemExit(f"Extracted data mismatch for {name}")
+        candidate.rename(path)
+        print(f"{name}: installed and verified {spec['count']} files")
+
+if __name__ == "__main__":
+    specs = json.loads((ROOT/"scripts/assets.json").read_bytes())
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--only", nargs="+", choices=sorted(specs), help="Default: all three packs")
+    cli.add_argument("--local", type=Path, help="Use ZIPs in this directory instead of downloading")
+    cli.add_argument("--verify", action="store_true", help="Only check already installed files")
+    cli.add_argument("--generate", action="store_true", help="Regenerate the inputs locally instead of downloading them")
+    args = cli.parse_args()
+    for name in args.only or specs:
+        install(name, specs[name], args)

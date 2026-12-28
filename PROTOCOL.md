@@ -1,18 +1,20 @@
 # Reproduction guide
 
+[Install the release data](README.md#reproduce-the-results) before using the commands below. For rendering, also [install the evaluator](README.md#render-a-component). Release v1.1.0 reorganizes the files from commit 9ef6d41. Contracts, public images, sample order, programs and numerical archives are unchanged.
+
 ## Identifiers and inputs
 
 The catalog and task list have different inclusion criteria. The catalog includes the 612 designs with verified instance links. For the benchmark, 1 design stayed in the catalog only, 28 awaited review, 9 were out of scope and 2 duplicated retained designs. Two variants each for Ovis and LBSN brought 572 eligible designs to 574 task candidates. One source conflict and two missing icon sets left 569 designs and 571 tasks.
 
-- The key in [catalog/instances.json](catalog/instances.json) identifies an annotated unit. Its `designId` joins [catalog/designs.json](catalog/designs.json). Boxes contain the two corner coordinates in the annotated scene's coordinate system. The scene and source fields locate the evidence. The catalog distinguishes observed, documented and inferred encodings and implementation choices. Display parameters should not be interpreted as recovered real-world measurements.
+- The key in [dataset/instances.json](dataset/instances.json) identifies an annotated unit. Its `designId` joins [dataset/designs.json](dataset/designs.json). Boxes contain the two corner coordinates in the annotated scene's coordinate system. The scene and source fields locate the evidence. The catalog distinguishes observed, documented and inferred encodings and implementation choices. Display parameters should not be interpreted as recovered real-world measurements.
 - [benchmark/tasks.json](benchmark/tasks.json) maps task IDs to design IDs, source anchors, reference payloads, executable bundles, asset requirements and hashes. Its payload is private to the evaluator during a run. The contracts are those of the primary comparison. Subsequent diagnostic rewrites are excluded.
-- The task ID is the filename stem under `heldout/`. In 515 tasks each entry is the variable record. In 56 tasks it has record and context fields. In both cases the evaluator keeps options fixed. For the nested variant, an inner options field is exposed as context.parameters to avoid shadowing the fixed options.
-- Use the [drawing code index](benchmark/README.md) to open a task's specification, example, source, held-out inputs and frozen program together. The [JSON index](source/index.json) maps each task ID to a path relative to `source/`. A shared component can serve multiple tasks. The selected code entry is a Vue component for 553 tasks and a JavaScript or TypeScript module for 18 tasks.
+- The task ID is the filename stem under `benchmark/heldout/`. In 515 tasks each entry is the variable record. In 56 tasks it has record and context fields. In both cases the evaluator keeps options fixed. For the nested variant, an inner options field is exposed as context.parameters to avoid shadowing the fixed options.
+- Use the [drawing code index](benchmark/README.md) to open a task's specification, example, source, held-out inputs and frozen program together. The [JSON index](dataset/index.json) groups task IDs by design ID. Its paths are relative to the repository root. A shared component can serve multiple tasks. The selected code entry is a Vue component for 553 tasks and a JavaScript or TypeScript module for 18 tasks.
 - For exact replay, the evaluator uses the bundle and settings in [the task manifest](benchmark/tasks.json). These preserve historical adaptations and shared code. The readable sources support inspection and reuse. They do not constitute a stand-alone rebuild of the original research application. External raster imports and unused source artwork in bundles are omitted.
 
 ## Sampling and scoring
 
-For each task and zero-based draw index, the generator derives its random stream from the protocol identifier, master seed 18532, task ID, draw index and retry index. Whole records are sampled subject to the domain and cross-field constraints. Public records are excluded, scheduled cases are disabled and natural repetitions are retained. Compare [sampling/regenerate.py](sampling/regenerate.py) with [sampling/materialize.py](sampling/materialize.py) for the pre-adaptation hashes and the exposed fields, respectively. All methods share the same ordered draws. There are 65,444 distinct records counted within tasks.
+For each task and zero-based draw index, the generator derives its random stream from the protocol identifier, master seed 18532, task ID, draw index and retry index. Whole records are sampled subject to the domain and cross-field constraints. Public records are excluded, scheduled cases are disabled and natural repetitions are retained. Compare [evaluation/sampling/regenerate.py](evaluation/sampling/regenerate.py) with [evaluation/sampling/materialize.py](evaluation/sampling/materialize.py) for the pre-adaptation hashes and the exposed fields, respectively. All methods share the same ordered draws. There are 65,444 distinct records counted within tasks.
 
 The reference and submission are rendered separately on a transparent 256 CSS pixel square at device scale 4. White-background examples are for generation only. The foreground policy distinguishes border-connected white backing, recognized structural backing and semantic paint. Backing checks involving the submission use the public example and groups of 16 draws, matching the comparison protocol. Frames are matched by task ID and draw index. Both failure penalties and repeated records contribute to the task error.
 
@@ -22,7 +24,7 @@ $$
 \ell=\frac{\sum_p (u_p-m_p)+\sum_p m_p\lVert R_p-G_p\rVert_1/3}{\sum_p u_p}.
 $$
 
-If both foregrounds are empty the error is zero. A failed frame receives 1. An invalid submission receives 1 at every position. A reference or infrastructure error should be investigated separately. See [policy.py](evaluator/policy.py).
+If both foregrounds are empty the error is zero. A failed frame receives 1. An invalid submission receives 1 at every position. A reference or infrastructure error should be investigated separately. See [policy.py](evaluation/scoring/policy.py).
 
 $$
 E_d=\frac{1}{8}\log\!\left(\frac{1}{128}\sum_{i=1}^{128}\exp(8\ell_{d,i})\right),\qquad
@@ -33,7 +35,7 @@ The archived scores use all 128 positions. The first 32 draws were used to choos
 
 ## Local artwork
 
-No document is fetched or sent to an external service. For the three tasks below, provide your own copies of the cited editions. Outside this checkout, name each file by the SHA-256 digest listed in [reference/external.json](reference/external.json), followed by the PDF extension. Only the relevant document is required for each task.
+No document is fetched or sent to an external service. For the three tasks below, provide your own copies of the cited editions. Outside this checkout, name each file by the SHA-256 digest listed in [evaluation/rendering/external.json](evaluation/rendering/external.json), followed by the PDF extension. Only the relevant document is required for each task.
 
 | Tasks | Document | Pages |
 | --- | --- | --- |
@@ -41,16 +43,16 @@ No document is fetched or sent to an external service. For the three tasks below
 | eye-flower | Active Gaze Labeling: Visualization for Trust Building | 2 |
 
 ```sh
-python evaluator/assets.py /path/to/private-copies
-python evaluator/evaluate.py eye-flower --papers /path/to/private-copies --example private-example.png
-python evaluator/evaluate.py dataquilt-coffee --papers /path/to/private-copies --reference private-target.png
+python evaluation/rendering/assets.py /path/to/private-copies
+python evaluation/evaluate.py eye-flower --papers /path/to/private-copies --example private-example.png
+python evaluation/evaluate.py dataquilt-coffee --papers /path/to/private-copies --reference private-target.png
 ```
 
 The first command checks both documents. The loader renders the specified areas in memory and verifies every asset before supplying it to a component. Never commit locally restored images. Standalone numerical reproduction works without either document.
 
 ## Archived results
 
-The result axes are task ID (see the task array in measurements.npz), model, method and draw. [numbers.json](results/numbers.json) specifies the model and method order. Do not infer the order from directory listings. Arrays include per-draw loss and failure masks, public example scores where available, diagnostic scores, counts of distinct records, and source-group indices. The diagnostic archive contains sequential endpoints and failure summaries. The paired intervals use 317 source groups, 10,000 resamples and seed 18536.
+The result axes are task ID (see the task array in measurements.npz), model, method and draw. [results.json](experiments/results.json) specifies the model and method order. Do not infer the order from directory listings. Arrays include per-draw loss and failure masks, public example scores where available, diagnostic scores, counts of distinct records, and source-group indices. The diagnostic archive contains sequential endpoints and failure summaries. The paired intervals use 317 source groups, 10,000 resamples and seed 18536.
 
 | Method | Implementation in the comparison | Maximum calls |
 | --- | --- | ---: |
@@ -63,11 +65,12 @@ The result axes are task ID (see the task array in measurements.npz), model, met
 | PiCCL | Authors' renderer with a custom factory prompt | 1 |
 
 ```sh
-python results/reproduce.py
-python results/check_sampling.py
-python results/check_cases.py
+python scripts/setup.py --only results
+python experiments/reproduce.py
+python experiments/analysis/check_sampling.py
+python experiments/analysis/check_cases.py
 ```
 
-The first command recomputes aggregate errors, completion counts, paired comparisons and the supplied table fragments. It rewrites numbers.json and four TeX fragments. Resolution sensitivity constants come from the earlier diagnostic run. The remaining commands check the sampling analysis and selected historical examples. The quality sample concerns the earlier audit. It is not an estimate of the residual error rate in this release.
+The first command recomputes aggregate errors, completion counts, paired comparisons and the supplied table fragments. It checks the pinned results.json and writes a new JSON file and four TeX fragments in experiments/generated/. Resolution sensitivity constants come from the earlier diagnostic run. The remaining commands check the sampling analysis and selected historical examples. The quality sample concerns the earlier audit. It is not an estimate of the residual error rate in this release.
 
 This is an offline evaluation and numerical reproduction release. Rerunning the provider calls is outside its scope. New Vue submissions must be a single component with a TypeScript script setup block, a single SVG root and no external resources. For PiCCL, supply a JavaScript function expression accepting the PiCCL library, the record and options, returning an array of native objects. The host provides the library. Browser versions and typefaces can affect new renders. The historical environment used Edge 159.0.4402.72 on Windows with GPU rasterization disabled.

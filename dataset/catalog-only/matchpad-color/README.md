@@ -1,0 +1,30 @@
+# matchpad-color
+
+[Design index](../../) · Catalog only · No scored task
+
+![Component rendering](example.png)
+
+**Component**  [MatchpadGlyph.vue](../../../dataset/glyphs/matchpad/MatchpadGlyph.vue)
+
+**Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+
+~~~json
+{
+  "design": "matchpad-color",
+  "input_origin": "paper_event_table",
+  "matchpad": {
+    "variant": "color",
+    "event": "restart",
+    "team": "neutral",
+    "value": null,
+    "sourceEvidence": {
+      "table": 1
+    }
+  },
+  "instance": "9168c810025e-p004-576c2e1536:83"
+}
+~~~
+
+**Instance**  `9168c810025e-p004-576c2e1536:83` · [Instance metadata](../../instances.json)
+
+MatchPad: Interactive Glyph-Based Visualization for Real-Time Sports Performance Analysis, p. 4, Fig. Table 1

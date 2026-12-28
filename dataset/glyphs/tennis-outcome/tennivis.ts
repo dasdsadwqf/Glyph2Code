@@ -1,0 +1,35 @@
+import type { TennisPrintProfile } from './tennivis-print.ts';
+import{polar}from'../_shared/smartadp.ts';
+type P=[number,number];export type TennisOutcome='ace'|'winner'|'forced'|'unforced'|'double';export interface TennisRecord{present:boolean;pointWinner:1|2|null;outcome:TennisOutcome|null;durationSeconds:number|null;serveAttempt:1|2|null;serveSide:'ad'|'deuce'|null}export interface TennisOptions{tickSeconds:number}
+interface ServeDisplay {
+  outsideX: number
+  outsideY: number
+  rightFromY: number
+  bottomFromX: number
+  lineWidth: number
+}
+
+export interface TennisData{inputKind:'display-estimate'|'point-data';frame:P;center:P;radius:number;aspect:number;opacity:number;pointWinner:1|2|null;outcome:TennisOutcome|null;tickCount:number|null;serveAttempt:1|2|null;serveSide:'ad'|'deuce'|null;zoom:0|1|2;tickStep:number;startAngle:number;tickInner:number;tickWidth:number;ringWidth:number;triangleWidth:number;fontRatio:number;fontBaseline:number;palette:{one:string;two:string;background:string;outline:string};record:TennisRecord|null;options:TennisOptions|null;empty:boolean;fontWeight?:400|700;printProfile?:TennisPrintProfile;serveOutline?:string;serveDisplay?:ServeDisplay;reference?:[number,number,number,number];atlasSize?:P;sourceEvidence?:any}
+const outcomes=['ace','winner','forced','unforced','double'];const finite=(n:number)=>{if(typeof n!=='number'||!Number.isFinite(n))throw Error('参数须为有限数值，未知请用null');};const winner=(v:number|null)=>{if(v!==null&&v!==1&&v!==2)throw Error('得分者／发球次数须1、2或null');};
+function valid(d:TennisData){if(d.fontWeight!==undefined&&![400,700].includes(d.fontWeight))throw Error('字体粗细须400或700');if(d.serveOutline!==undefined&&!/^#[\da-f]{6}$/i.test(d.serveOutline))throw Error('发球边框须#RRGGBB');if(!d||!['display-estimate','point-data'].includes(d.inputKind))throw Error('点结果输入类型无效');for(const p of[d.frame,d.center]){if(!Array.isArray(p)||p.length!==2)throw Error('需要二维画布/中心');p.forEach(finite);}for(const n of[d.radius,d.aspect,d.opacity,d.tickStep,d.startAngle,d.tickInner,d.tickWidth,d.ringWidth,d.triangleWidth,d.fontRatio,d.fontBaseline])finite(n);if(d.frame.some(v=>v<=0)||d.radius<=0||d.aspect<=0||d.opacity<0||d.opacity>1||d.tickStep<=0||d.tickStep>360||d.tickInner<=0||d.tickInner>=1||[d.tickWidth,d.ringWidth,d.triangleWidth,d.fontRatio].some(v=>v<=0)||!Number.isInteger(d.zoom)||d.zoom<0||d.zoom>2)throw Error('圆、刻度或语义层级无效');winner(d.pointWinner);winner(d.serveAttempt);if(d.outcome!==null&&!outcomes.includes(d.outcome))throw Error('结果类型无效');if(d.serveSide!==null&&!['ad','deuce'].includes(d.serveSide))throw Error('发球侧无效');if(d.tickCount!==null&&(!Number.isInteger(d.tickCount)||d.tickCount<0||d.tickCount*d.tickStep>360))throw Error('刻度数须为完整单圈内的非负整数');for(const c of Object.values(d.palette))if(!/^#[\da-f]{6}$/i.test(c))throw Error('配色须#RRGGBB');if(typeof d.empty!=='boolean')throw Error('empty须布尔值');}
+function derive(d:TennisData,r:TennisRecord|null,o:TennisOptions|null){if(!o)throw Error('需要显式tickSeconds');finite(o.tickSeconds);if(o.tickSeconds<=0)throw Error('刻度秒数须为正');const empty={pointWinner:null,outcome:null,tickCount:null,serveAttempt:null,serveSide:null}as Pick<TennisData,'pointWinner'|'outcome'|'tickCount'|'serveAttempt'|'serveSide'>;if(r===null)return{...empty,empty:false};if(typeof r!=='object'||typeof r.present!=='boolean')throw Error('record需要明确present');if(!r.present)return{...empty,empty:true};winner(r.pointWinner);winner(r.serveAttempt);if(r.outcome!==null&&!outcomes.includes(r.outcome))throw Error('结果类型无效');if(r.serveSide!==null&&!['ad','deuce'].includes(r.serveSide))throw Error('发球侧无效');let tickCount:number|null=null;if(r.durationSeconds!==null){finite(r.durationSeconds);if(r.durationSeconds<0||r.durationSeconds>360/d.tickStep*o.tickSeconds)throw Error('点时长超出显式单圈时钟，不能默默重叠或裁剪');tickCount=Math.floor(r.durationSeconds/o.tickSeconds);}return{pointWinner:r.pointWinner,outcome:r.outcome,tickCount,serveAttempt:r.serveAttempt,serveSide:r.serveSide,empty:false};}
+export function tennisGeometry(d:TennisData){valid(d);const u=d.inputKind==='point-data'?{...d,...derive(d,d.record,d.options)}:d;const color=u.pointWinner===null?u.palette.outline:u.pointWinner===1?u.palette.one:u.palette.two,solid=u.outcome===null?null:['ace','winner','forced'].includes(u.outcome),fill=solid?color:u.palette.background;const letters:Record<TennisOutcome,string>={ace:'a',winner:'w',forced:'f',unforced:'u',double:'d'};const letter=u.zoom>0&&u.outcome!==null?letters[u.outcome]:null,ticks:{x1:number;y1:number;x2:number;y2:number}[]=[],unknown:P[]=[];let triangle:{d:string;fill:string}|null=null;
+ if(!u.empty){if(u.pointWinner===null||u.outcome===null)unknown.push([0,0]);if(u.zoom===2){if(u.tickCount===null)unknown.push([0,-u.radius*.85]);else for(let i=0;i<u.tickCount;i++){const theta=u.startAngle+i*u.tickStep,a=polar(0,0,u.radius*u.tickInner,theta),b=polar(0,0,u.radius*1.02,theta);ticks.push({x1:Math.abs(a.x)<1e-12?0:a.x,y1:a.y,x2:Math.abs(b.x)<1e-12?0:b.x,y2:b.y});}if(u.serveSide===null||u.serveAttempt===null)unknown.push([u.radius,u.radius]);else{const r=u.radius,side=u.serveSide==='ad'?-1:1;triangle={d:`M${side*r} ${r}H0L${side*r} 0Z`,fill:u.serveAttempt===1?u.palette.outline:u.palette.background};}}}
+ let serveStroke: {path: string; width: number} | null = null;
+ const printed = u.inputKind==='display-estimate' ? u.serveDisplay : undefined;
+ if (printed !== undefined) {
+   if (!printed || u.serveAttempt!==2) throw Error('刊载角标只用于来源图的二发三角');
+   const {outsideX,outsideY,rightFromY,bottomFromX,lineWidth}=printed;
+   [outsideX,outsideY,rightFromY,bottomFromX,lineWidth].forEach(finite);
+   if (outsideX>u.radius*1.2 || outsideY>u.radius*1.2 || rightFromY<0 || rightFromY>=outsideY ||
+       bottomFromX<0 || bottomFromX>=outsideX || lineWidth<=0 || lineWidth>u.radius*.2) throw Error('刊载二发角标的位置或线宽无效');
+   if (triangle) {
+     const side=u.serveSide==='ad'?-1:1;
+     const path=`M${side*bottomFromX} ${outsideY}H${side*outsideX}V${rightFromY}`;
+     triangle={d:`${path}L0 0Z`,fill:triangle.fill};
+     serveStroke={path,width:lineWidth};
+   }
+ }
+ const edge=u.radius*(1+Math.max(u.ringWidth,u.triangleWidth)),bounds:[number,number,number,number]=[Math.min(0,Math.floor(u.center[0]-edge-2)),Math.min(0,Math.floor(u.center[1]-edge*u.aspect-2)),0,0];bounds[2]=Math.max(u.frame[0],Math.ceil(u.center[0]+edge+2))-bounds[0];bounds[3]=Math.max(u.frame[1],Math.ceil(u.center[1]+edge*u.aspect+2))-bounds[1];bounds.forEach(finite);return{color,solid,fill,letter,ticks,triangle,serveStroke,unknown,bounds,viewBox:bounds.join(' '),status:u.empty?'empty':unknown.length?'unknown':'ready',showBody:!u.empty&&(u.pointWinner!==null||u.outcome!==null)};
+}
+export function tennisFromRecord(base:TennisData,record:TennisRecord|null,options:TennisOptions):TennisData{valid(base);const d=structuredClone(base);delete d.serveDisplay;delete d.printProfile;Object.assign(d,derive(d,record,options));d.inputKind='point-data';d.record=record===null?null:structuredClone(record);d.options=structuredClone(options);tennisGeometry(d);return d;}

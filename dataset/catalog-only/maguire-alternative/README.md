@@ -1,0 +1,35 @@
+# maguire-alternative
+
+[Design index](../../) · Catalog only · No scored task
+
+![Component rendering](example.png)
+
+**Component**  [MaguireWorkflowGlyph.vue](../../../dataset/glyphs/maguire-workflow/MaguireWorkflowGlyph.vue)
+
+**Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+
+~~~json
+{
+  "design": "maguire-alternative",
+  "input_origin": "maguire_published_workflow_categories",
+  "maguire": {
+    "kind": "alternative",
+    "environment": "vitro",
+    "outline": "#00b3e5",
+    "shape": "trapezoid",
+    "scale": 1.0,
+    "inset": 1.03,
+    "viewport": [
+      -49.491,
+      -57.114,
+      98.981,
+      119.9
+    ]
+  },
+  "instance": "f808b556a873-p010-0464401e00:2"
+}
+~~~
+
+**Instance**  `f808b556a873-p010-0464401e00:2` · [Instance metadata](../../instances.json)
+
+Multi-Criteria Decision Analysis for Aiding Glyph Design, p. 10, Fig. I, panel B

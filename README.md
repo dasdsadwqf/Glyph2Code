@@ -1,59 +1,78 @@
 # Glyph2Code
 
-A benchmark for generating reusable glyph components. Given a drawing specification, a typed interface and one illustrated record, generate a program **once**. Keep that program fixed while changing its input. Compare each rendering with the executable reference for the same record.
+Generate a glyph component once, then test whether it preserves the specified visual encodings as its input changes. Each task pairs a public example with a drawing specification, a typed interface and an executable reference.
 
-[**Browse drawing code for all 571 tasks**](benchmark/README.md) · [中文说明](README.zh-CN.md) · [Results](results/numbers.json) · [Reproduction guide](PROTOCOL.md)
+[**Browse 571 tasks**](benchmark/) · [All 612 designs](dataset/) · [SmartAdP walkthrough](examples/smartadp/) · [中文说明](README.zh-CN.md) · [Download code and data](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.1.0/Glyph2Code-v1.1.0-offline.zip)
 
 <p>
-  <a href="source/components/SmartAdpGlyph.vue"><img src="benchmark/C/example.png" width="120" alt="SmartAdP C source"></a>
-  <a href="source/components/AgentPieGlyph.vue"><img src="benchmark/agent-pie/example.png" width="120" alt="Agent states source"></a>
-  <a href="source/components/TangramGlyph.vue"><img src="benchmark/tangram-duration/example.png" width="120" alt="Duration source"></a>
-  <a href="source/components/OvisGlyph.vue"><img src="benchmark/ovis-sea-level-threshold/example.png" width="120" alt="Sea-level threshold source"></a>
-  <a href="source/components/FlowerGlyph.vue"><img src="benchmark/maico-flower/example.png" width="120" alt="Flower source"></a>
+  <a href="benchmark/tasks/C/"><img src="benchmark/tasks/C/example.png" width="113" alt="C"></a>
+  <a href="benchmark/tasks/D/"><img src="benchmark/tasks/D/example.png" width="113" alt="D"></a>
+  <a href="benchmark/tasks/E/"><img src="benchmark/tasks/E/example.png" width="113" alt="E"></a>
+  <a href="benchmark/tasks/agent-pie/"><img src="benchmark/tasks/agent-pie/example.png" width="113" alt="agent-pie"></a>
+  <a href="benchmark/tasks/tangram-duration/"><img src="benchmark/tasks/tangram-duration/example.png" width="113" alt="tangram-duration"></a>
+  <a href="benchmark/tasks/ovis-sea-level-threshold/"><img src="benchmark/tasks/ovis-sea-level-threshold/example.png" width="113" alt="ovis-sea-level-threshold"></a>
+  <a href="benchmark/tasks/maico-flower/"><img src="benchmark/tasks/maico-flower/example.png" width="113" alt="maico-flower"></a>
 </p>
 
-Click a glyph to open its drawing code. Each task selects one reference program and supplies its own settings. The same component can draw many instances and support several designs.
+Click an example to open its **input, drawing code and source location**. SmartAdP [C](benchmark/tasks/C/), [D](benchmark/tasks/D/) and [E](benchmark/tasks/E/) share [one Vue component](dataset/glyphs/smartadp/SmartAdpGlyph.vue). A layout setting selects the design. [Geometry functions](dataset/glyphs/_shared/smartadp.ts) map the input fields to marks.
 
-**SmartAdP example.** [C](benchmark/C/example.png), [D](benchmark/D/example.png) and [E](benchmark/E/example.png) share [SmartAdpGlyph.vue](source/components/SmartAdpGlyph.vue). The design selects the layout. For C, [smartadp.ts](source/components/smartadp.ts) maps speed to pointer angle and relative cost to disk radius. Compare the [public input](benchmark/C/contract.json) with the [128 test inputs](heldout/C.json).
+## Repository map
 
-The index links the **reference code** used for comparison. The 15,988 model submissions are represented by their scores and failure flags. Their full generated source is not included.
-
-## What is included
-
-| Directory | Contents |
+| Start here | What you can do |
 | --- | --- |
-| [catalog](catalog) | 612 designs, 1,724 encoding entries and 14,826 linked instance annotations. Source locations are metadata. |
-| [benchmark](benchmark) | 571 tasks from 569 designs. Each task has a contract with drawing instructions and one public input. 568 example PNGs are bundled. Three can be reconstructed locally. |
-| [sampling](sampling) and [heldout](heldout) | Legal domains, deterministic generator and 73,088 ordered test inputs, 128 per task. |
-| [source](source) | Readable [components](source/components), [task variants](source/variants) and [adapters](source/adapters). See the [task-to-code index](benchmark/README.md). |
-| [reference](reference) | Frozen executable programs and rendering host used by the evaluator. |
-| [evaluator](evaluator) | Transparent rendering, foreground comparison and exponential aggregation. Supports Vue SFCs and PiCCL factories. |
-| [results](results) | Four models × seven strategies, 15,988 submissions, 2,046,464 scored positions including failures. NumPy archives and numerical checks. |
+| [dataset](dataset/) | Find 14,826 instance annotations, 612 designs, 1,724 encoding entries and readable components. Join data by design ID using [index.json](dataset/index.json). |
+| [benchmark](benchmark/) | Inspect 571 task pages from 569 designs. Each links to its contract and code. 568 examples are included and three can be reconstructed locally. |
+| [evaluation](evaluation/) | Regenerate 73,088 test inputs, render Vue or PiCCL programs, and measure foreground error. |
+| [experiments](experiments/) | Recompute the comparison of four models and seven methods from per-draw losses and failure flags. |
+| [examples](examples/smartadp/) | Compare a complete submission with one missing two reach rulers. |
+| [scripts](scripts/) | Fetch or verify the versioned [release packs](https://github.com/dasdsadwqf/Glyph2Code/releases/tag/v1.1.0). |
 
-**Generation boundary.** Supply only the task's `contract.json` and `example.png` to the model, along with the chosen method instructions. Keep the reference implementation, held-out records, numerical archive and diagnostics separate. The released inputs are for reproducible evaluation. They are no longer a secret test set.
+Only the chosen task's `contract.json`, `example.png` and method instructions go to the generation model. Keep the evaluation records, reference code and results separate. Historical test records are public for reproduction.
 
-## Try it
+## Reproduce the results
 
-Use Python 3.11 and a current Node.js environment (tested with Node 24). Run from the repository root in a clean virtual environment. The first two checks need no browser, model calls or credentials.
+Use Python 3.11 in a clean environment and run commands from the repository root. For a single download, unpack the [offline edition](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.1.0/Glyph2Code-v1.1.0-offline.zip) and skip the first command. It includes the repository and all three data packs. Python, Node, their dependencies and a browser are installed separately. No model calls, original articles or API keys are needed to recompute the archived results.
 
 ```sh
-python sampling/materialize.py --check
+python scripts/setup.py
+python scripts/setup.py --verify
 python -m pip install numpy==2.2.6
-python results/reproduce.py
+python experiments/reproduce.py
+python experiments/analysis/check_sampling.py
+python experiments/analysis/check_cases.py
+python evaluation/sampling/materialize.py --check
+python scripts/test_release.py
 ```
 
-To render and score a component, install the remaining dependencies. By default the evaluator uses installed Microsoft Edge, the browser used in the experiments. To use Playwright Chromium instead, run `python -m playwright install chromium` and append `--channel chromium` to the evaluation commands. Browser and font differences can alter pixels.
+For the main table alone, install NumPy and run `python scripts/setup.py --only results` followed by `python experiments/reproduce.py`. This validates [the published numbers](experiments/results.json) and writes fresh files to `experiments/generated/`. See [the protocol](PROTOCOL.md) for the scoring equations, confidence checks and model settings.
+
+| Pack | Installed location | Contents |
+|---|---|---|
+| `inputs` | `benchmark/heldout/` | 571 ordered JSON files with 128 draws each |
+| `runtime` | `evaluation/rendering/bundles/` | 264 frozen JavaScript programs selected by [tasks.json](benchmark/tasks.json) |
+| `results` | `experiments/data/` | Two NumPy archives covering 15,988 submissions and 2,046,464 scored positions, including failures |
+
+`python scripts/setup.py --local /path/to/zips` uses local packs. `python scripts/setup.py --only inputs --generate` regenerates the inputs without a download. Checksums for each ZIP and its extracted tree are pinned in [assets.json](scripts/assets.json). Existing files that differ are never overwritten by the installer.
+
+## Render a component
+
+Install the runtime via `python scripts/setup.py --only runtime` if you skipped the full setup. The evaluator can reconstruct missing test inputs from the frozen sampler. Use Node 24 and installed Microsoft Edge. To use Playwright Chromium, run `python -m playwright install chromium` and append `--channel chromium` to evaluation commands. Browser versions and fonts may alter pixels.
 
 ```sh
 python -m pip install -r requirements.txt
 npm ci --ignore-scripts
-python evaluator/test_evaluation.py
-python evaluator/evaluate.py C --example public.png
-python evaluator/evaluate.py C --reference target.png --index 0
-python evaluator/evaluate.py C --vue examples/speed-pointer.vue --count 16
+python evaluation/test_evaluation.py
+python evaluation/evaluate.py C --example public.png
+python evaluation/evaluate.py C --reference target.png --index 0
+python evaluation/evaluate.py C --vue examples/smartadp/Complete.vue
+python evaluation/evaluate.py C --vue examples/smartadp/Incomplete.vue
 ```
 
-The example is deliberately incomplete. It encodes speed and cost but omits both reach rulers. Remove `--count 16` to evaluate all 128 draws. Replace the file with your own reviewed submission. For a JavaScript factory use `--piccl factory.js` instead of `--vue`. Only run trusted code in an isolated, disposable environment. The host is offline and does not provide a security boundary for untrusted JavaScript.
+Use `--piccl factory.js` for a PiCCL factory. Run only reviewed submissions in an isolated environment. The browser host does not safely sandbox arbitrary code.
+
+## Reproduction scope
+
+The release supports regenerating the ordered draws, rendering reference components, scoring new submissions and recomputing the published numerical comparison from archived losses. The model providers' responses and the 15,988 original submission files are excluded. Replaying every historical rendering would also require those submissions.
 
 ## Main comparison
 

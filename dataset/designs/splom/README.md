@@ -1,6 +1,6 @@
 # splom
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/splom/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/splom/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

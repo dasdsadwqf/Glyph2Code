@@ -1,6 +1,6 @@
 # symptom-rose
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/symptom-rose/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/symptom-rose/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

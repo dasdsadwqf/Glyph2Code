@@ -1,6 +1,6 @@
 # hifive-cylinder
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/hifive-cylinder/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/hifive-cylinder/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

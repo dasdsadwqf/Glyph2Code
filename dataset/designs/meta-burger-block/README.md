@@ -1,6 +1,6 @@
 # meta-burger-block
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/meta-burger-block/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/meta-burger-block/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

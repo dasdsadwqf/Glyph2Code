@@ -1,6 +1,6 @@
 # crystal-ball-ring
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/crystal-ball-ring/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/crystal-ball-ring/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

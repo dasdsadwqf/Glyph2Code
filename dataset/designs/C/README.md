@@ -1,6 +1,6 @@
 # C
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/C/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/C/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

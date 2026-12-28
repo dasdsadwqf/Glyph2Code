@@ -1,6 +1,6 @@
 # shortcutlens-blocks
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/shortcutlens-blocks/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/shortcutlens-blocks/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

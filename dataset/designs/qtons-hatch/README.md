@@ -1,6 +1,6 @@
 # qtons-hatch
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/qtons-hatch/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/qtons-hatch/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

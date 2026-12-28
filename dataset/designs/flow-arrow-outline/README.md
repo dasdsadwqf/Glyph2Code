@@ -1,6 +1,6 @@
 # flow-arrow-outline
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/flow-arrow-outline/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/flow-arrow-outline/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

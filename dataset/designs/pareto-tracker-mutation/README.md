@@ -1,6 +1,6 @@
 # pareto-tracker-mutation
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/pareto-tracker-mutation/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/pareto-tracker-mutation/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

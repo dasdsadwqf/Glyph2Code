@@ -1,6 +1,6 @@
 # workflow-load
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/workflow-load/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/workflow-load/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

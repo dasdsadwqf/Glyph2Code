@@ -114,19 +114,21 @@ class ReleaseTests(unittest.TestCase):
 
     def test_crop_sources(self):
         instances = read("dataset/glyphs/index.json")
-        pages = {}
+        expected = {}
         for key, row in instances.items():
-            design = row["designId"]
-            if design not in pages:
-                folder = ROOT / "dataset/glyphs" / design
-                self.assertTrue((folder / "README.md").is_file(), design)
-                pages[design] = {line.split("|")[1].strip(): line
-                                 for line in (folder / "README.md").read_text("utf8").splitlines()
-                                 if line.startswith("| ") and "|" in line[1:]}
-            line = pages[design]["`" + key + "`"]
-            self.assertIn(row["imageAssetId"][:12], line)
-            self.assertIn(f'| {row["source"]["page"]} |', line)
-        self.assertEqual(len(pages), 612)
+            images = expected.setdefault(row["designId"], {})
+            filename = Path(row["localImage"]).name
+            images.setdefault(filename, []).append({
+                "instanceId": key, **row["source"], "bbox": row["bbox"]
+            })
+        self.assertEqual(len(expected), 612)
+        self.assertEqual(sum(map(len, expected.values())), 14780)
+        for design, images in expected.items():
+            folder = ROOT / "dataset/glyphs" / design
+            self.assertTrue((folder / "sources.json").is_file(), design)
+            self.assertEqual(read(folder / "sources.json"), {"designId": design, "images": images})
+            self.assertFalse((folder / "README.md").exists(), design)
+            self.assertFalse((folder / "00-来源.html").exists(), design)
 
     def test_archive_boundaries(self):
         with tempfile.TemporaryDirectory() as tmp:

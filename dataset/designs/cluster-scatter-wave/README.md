@@ -1,6 +1,6 @@
 # cluster-scatter-wave
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/cluster-scatter-wave/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/cluster-scatter-wave/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

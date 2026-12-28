@@ -1,6 +1,6 @@
 # graph-set-relation
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/graph-set-relation/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/graph-set-relation/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

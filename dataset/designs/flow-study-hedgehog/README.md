@@ -1,6 +1,6 @@
 # flow-study-hedgehog
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/flow-study-hedgehog/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/flow-study-hedgehog/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

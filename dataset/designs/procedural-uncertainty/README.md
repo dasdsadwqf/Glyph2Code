@@ -1,6 +1,6 @@
 # procedural-uncertainty
 
-[Design index](../) · [Source annotations](../../glyphs/procedural-uncertainty/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/procedural-uncertainty/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
 ![Component preview](public-example/example.png)
 

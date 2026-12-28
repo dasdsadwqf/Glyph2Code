@@ -1,6 +1,6 @@
 # temporal-cluster-compare
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/temporal-cluster-compare/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/temporal-cluster-compare/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

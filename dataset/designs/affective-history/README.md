@@ -1,6 +1,6 @@
 # affective-history
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/affective-history/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/affective-history/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

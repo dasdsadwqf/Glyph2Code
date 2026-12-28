@@ -1,6 +1,6 @@
 # airlens-stage
 
-[Design index](../) · [Source annotations](../../glyphs/airlens-stage/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/airlens-stage/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
 ![Component preview](public-example/example.png)
 

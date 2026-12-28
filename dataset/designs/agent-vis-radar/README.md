@@ -1,6 +1,6 @@
 # agent-vis-radar
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/agent-vis-radar/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/agent-vis-radar/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

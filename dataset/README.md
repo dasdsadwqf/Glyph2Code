@@ -10,7 +10,7 @@
 
 ## Reading a design folder
 
-The [source annotations for C](glyphs/C/) identify the published figure and each crop. The [design page](designs/C/) links the implementation. When a design has named variants, open a variant to find its example and evaluation files.
+The [source annotations for C](glyphs/C/sources.json) map each full WebP filename to its annotations under `images`. The [design page](designs/C/) links the implementation. When a design has named variants, open a variant to find its example and evaluation files.
 
 | Folder | File | Purpose |
 |---|---|---|

@@ -1,6 +1,6 @@
 # temporal-clock
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/temporal-clock/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/temporal-clock/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

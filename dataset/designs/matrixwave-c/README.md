@@ -1,6 +1,6 @@
 # matrixwave-c
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/matrixwave-c/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/matrixwave-c/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

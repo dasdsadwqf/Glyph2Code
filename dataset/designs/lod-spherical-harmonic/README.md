@@ -1,6 +1,6 @@
 # lod-spherical-harmonic
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/lod-spherical-harmonic/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/lod-spherical-harmonic/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

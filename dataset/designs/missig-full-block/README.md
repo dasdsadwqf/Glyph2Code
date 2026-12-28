@@ -1,6 +1,6 @@
 # missig-full-block
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/missig-full-block/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/missig-full-block/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

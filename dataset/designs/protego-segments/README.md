@@ -1,6 +1,6 @@
 # protego-segments
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/protego-segments/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/protego-segments/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

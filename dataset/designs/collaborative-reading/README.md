@@ -1,6 +1,6 @@
 # collaborative-reading
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/collaborative-reading/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/collaborative-reading/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

@@ -1,6 +1,6 @@
 # kindlmann-cylinder
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/kindlmann-cylinder/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/kindlmann-cylinder/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

@@ -1,6 +1,6 @@
 # rhythm-pie
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/rhythm-pie/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/rhythm-pie/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

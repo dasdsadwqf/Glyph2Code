@@ -1,6 +1,6 @@
 # seq-dynamics-split
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/seq-dynamics-split/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/seq-dynamics-split/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

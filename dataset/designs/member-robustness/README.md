@@ -1,6 +1,6 @@
 # member-robustness
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/member-robustness/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/member-robustness/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

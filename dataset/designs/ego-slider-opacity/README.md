@@ -1,6 +1,6 @@
 # ego-slider-opacity
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/ego-slider-opacity/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/ego-slider-opacity/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

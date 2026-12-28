@@ -1,6 +1,6 @@
 # nftracer-project-status
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/nftracer-project-status/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/nftracer-project-status/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

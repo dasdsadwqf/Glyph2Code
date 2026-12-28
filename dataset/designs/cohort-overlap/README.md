@@ -1,6 +1,6 @@
 # cohort-overlap
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/cohort-overlap/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/cohort-overlap/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

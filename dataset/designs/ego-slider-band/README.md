@@ -1,6 +1,6 @@
 # ego-slider-band
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/ego-slider-band/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/ego-slider-band/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

@@ -1,6 +1,6 @@
 # hoopinsight-shot
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/hoopinsight-shot/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/hoopinsight-shot/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

@@ -1,6 +1,6 @@
 # contact-spatial
 
-[Design index](../) · [Source annotations](../../glyphs/contact-spatial/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/contact-spatial/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
 ![Component preview](public-example/example.png)
 

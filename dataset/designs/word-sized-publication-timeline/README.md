@@ -1,6 +1,6 @@
 # word-sized-publication-timeline
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/word-sized-publication-timeline/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/word-sized-publication-timeline/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

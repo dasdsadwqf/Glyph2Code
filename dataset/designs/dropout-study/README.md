@@ -1,6 +1,6 @@
 # dropout-study
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/dropout-study/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/dropout-study/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

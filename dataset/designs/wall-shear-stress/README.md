@@ -1,6 +1,6 @@
 # wall-shear-stress
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/wall-shear-stress/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/wall-shear-stress/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

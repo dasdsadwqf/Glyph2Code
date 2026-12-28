@@ -1,6 +1,6 @@
 # obtracker-frame
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/obtracker-frame/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/obtracker-frame/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

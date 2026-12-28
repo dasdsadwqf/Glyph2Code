@@ -1,6 +1,6 @@
 # perceptual-scalability-state
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/perceptual-scalability-state/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/perceptual-scalability-state/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

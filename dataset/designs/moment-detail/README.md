@@ -1,6 +1,6 @@
 # moment-detail
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/moment-detail/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/moment-detail/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

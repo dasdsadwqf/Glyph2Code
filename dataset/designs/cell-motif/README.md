@@ -1,6 +1,6 @@
 # cell-motif
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/cell-motif/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/cell-motif/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

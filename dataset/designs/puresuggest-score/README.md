@@ -1,6 +1,6 @@
 # puresuggest-score
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/puresuggest-score/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/puresuggest-score/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

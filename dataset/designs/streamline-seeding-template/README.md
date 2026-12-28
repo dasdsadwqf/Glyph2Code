@@ -1,6 +1,6 @@
 # streamline-seeding-template
 
-[Design index](../) · [Source annotations](../../glyphs/streamline-seeding-template/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/streamline-seeding-template/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
 ![Component preview](public-example/example.png)
 

@@ -1,6 +1,6 @@
 # meta-burger-pastel
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/meta-burger-pastel/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/meta-burger-pastel/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

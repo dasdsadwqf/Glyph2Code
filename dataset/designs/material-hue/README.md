@@ -1,6 +1,6 @@
 # material-hue
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/material-hue/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/material-hue/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

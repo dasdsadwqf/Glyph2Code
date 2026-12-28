@@ -1,6 +1,6 @@
 # medicine-rrg
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/medicine-rrg/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/medicine-rrg/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

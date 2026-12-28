@@ -1,6 +1,6 @@
 # general-tensor-construction
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/general-tensor-construction/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/general-tensor-construction/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

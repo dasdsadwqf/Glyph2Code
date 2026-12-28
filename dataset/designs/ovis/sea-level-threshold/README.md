@@ -1,6 +1,6 @@
 # ovis-sea-level-threshold
 
-[All tasks](../../../../benchmark/) · [Design index](../../) · [Source annotations](../../../glyphs/ovis/) · [Field meanings](../metadata/description.json) · [Protocol](../../../../PROTOCOL.md)
+[All tasks](../../../../benchmark/) · [Design index](../../) · [Source annotations (JSON)](../../../glyphs/ovis/sources.json) · [Field meanings](../metadata/description.json) · [Protocol](../../../../PROTOCOL.md)
 
 Other tasks for this design · [ovis](../eddy-classification/)
 

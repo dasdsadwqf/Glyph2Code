@@ -1,6 +1,6 @@
 # global-lead-lag
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/global-lead-lag/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/global-lead-lag/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

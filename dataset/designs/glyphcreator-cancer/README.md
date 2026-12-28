@@ -1,6 +1,6 @@
 # glyphcreator-cancer
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/glyphcreator-cancer/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/glyphcreator-cancer/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

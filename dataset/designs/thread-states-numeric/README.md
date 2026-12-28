@@ -1,6 +1,6 @@
 # thread-states-numeric
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/thread-states-numeric/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/thread-states-numeric/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

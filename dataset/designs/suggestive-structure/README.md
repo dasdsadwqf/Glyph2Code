@@ -1,6 +1,6 @@
 # suggestive-structure
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/suggestive-structure/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/suggestive-structure/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

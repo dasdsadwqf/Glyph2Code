@@ -1,6 +1,6 @@
 # dataink-tree
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/dataink-tree/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/dataink-tree/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

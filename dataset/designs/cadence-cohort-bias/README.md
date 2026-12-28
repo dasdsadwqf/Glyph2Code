@@ -1,6 +1,6 @@
 # cadence-cohort-bias
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/cadence-cohort-bias/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/cadence-cohort-bias/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

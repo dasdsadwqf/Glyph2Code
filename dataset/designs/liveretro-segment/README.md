@@ -1,6 +1,6 @@
 # liveretro-segment
 
-[Design index](../) · [Source annotations](../../glyphs/liveretro-segment/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/liveretro-segment/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
 ![Component preview](public-example/example.png)
 

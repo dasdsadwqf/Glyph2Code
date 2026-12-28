@@ -1,6 +1,6 @@
 # copycat-call
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/copycat-call/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/copycat-call/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

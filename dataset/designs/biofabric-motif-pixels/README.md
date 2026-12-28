@@ -1,6 +1,6 @@
 # biofabric-motif-pixels
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/biofabric-motif-pixels/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/biofabric-motif-pixels/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

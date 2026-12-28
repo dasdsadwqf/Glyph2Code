@@ -1,6 +1,6 @@
 # nameclarifier-stack
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/nameclarifier-stack/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/nameclarifier-stack/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

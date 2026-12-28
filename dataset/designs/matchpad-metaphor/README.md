@@ -1,6 +1,6 @@
 # matchpad-metaphor
 
-[Design index](../) · [Source annotations](../../glyphs/matchpad-metaphor/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/matchpad-metaphor/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
 The event icon is external artwork. The example record is provided without the raster preview.
 

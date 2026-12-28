@@ -1,6 +1,6 @@
 # ring-motif-clique
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/ring-motif-clique/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/ring-motif-clique/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

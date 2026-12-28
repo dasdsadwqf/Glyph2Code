@@ -1,6 +1,6 @@
 # particle-spot
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/particle-spot/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/particle-spot/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

@@ -1,6 +1,6 @@
 # var-pixel
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/var-pixel/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/var-pixel/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

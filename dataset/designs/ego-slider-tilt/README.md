@@ -1,6 +1,6 @@
 # ego-slider-tilt
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/ego-slider-tilt/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/ego-slider-tilt/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

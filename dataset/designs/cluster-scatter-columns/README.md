@@ -1,6 +1,6 @@
 # cluster-scatter-columns
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/cluster-scatter-columns/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/cluster-scatter-columns/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

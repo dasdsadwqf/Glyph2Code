@@ -1,6 +1,6 @@
 # strain-tensor
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/strain-tensor/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/strain-tensor/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

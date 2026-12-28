@@ -1,6 +1,6 @@
 # tender-difference-single
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/tender-difference-single/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/tender-difference-single/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

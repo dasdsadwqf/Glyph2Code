@@ -1,6 +1,6 @@
 # genetic-prism
 
-[Design index](../) · [Source annotations](../../glyphs/genetic-prism/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/genetic-prism/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
 ![Component preview](public-example/example.png)
 

@@ -1,6 +1,6 @@
 # poetry-radial
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/poetry-radial/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/poetry-radial/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

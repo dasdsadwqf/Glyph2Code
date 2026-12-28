@@ -1,6 +1,6 @@
 # concept-eva-glyph
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/concept-eva-glyph/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/concept-eva-glyph/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

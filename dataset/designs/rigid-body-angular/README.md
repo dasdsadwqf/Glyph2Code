@@ -1,6 +1,6 @@
 # rigid-body-angular
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/rigid-body-angular/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/rigid-body-angular/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

@@ -1,6 +1,6 @@
 # force-arrow
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/force-arrow/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/force-arrow/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

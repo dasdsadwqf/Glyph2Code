@@ -1,6 +1,6 @@
 # enviropulse-bar
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/enviropulse-bar/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/enviropulse-bar/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

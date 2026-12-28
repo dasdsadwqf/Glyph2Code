@@ -1,6 +1,6 @@
 # poem-vowel-grid
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/poem-vowel-grid/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/poem-vowel-grid/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

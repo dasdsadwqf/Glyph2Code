@@ -1,6 +1,6 @@
 # matchpad-shape
 
-[Design index](../) · [Source annotations](../../glyphs/matchpad-shape/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/matchpad-shape/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
 ![Component preview](public-example/example.png)
 

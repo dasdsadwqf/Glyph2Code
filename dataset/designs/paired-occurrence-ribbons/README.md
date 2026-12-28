@@ -1,6 +1,6 @@
 # paired-occurrence-ribbons
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/paired-occurrence-ribbons/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/paired-occurrence-ribbons/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

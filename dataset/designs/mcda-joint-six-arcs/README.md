@@ -1,6 +1,6 @@
 # mcda-joint-six-arcs
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/mcda-joint-six-arcs/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/mcda-joint-six-arcs/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

@@ -1,6 +1,6 @@
 # gucci-hex
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/gucci-hex/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/gucci-hex/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

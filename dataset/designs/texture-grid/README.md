@@ -1,6 +1,6 @@
 # texture-grid
 
-[Design index](../) · [Source annotations](../../glyphs/texture-grid/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/texture-grid/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
 ![Component preview](public-example/example.png)
 

@@ -1,6 +1,6 @@
 # ganviz-classification
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/ganviz-classification/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/ganviz-classification/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

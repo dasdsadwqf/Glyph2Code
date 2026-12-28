@@ -1,6 +1,6 @@
 # baobab-node
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/baobab-node/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/baobab-node/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

@@ -1,6 +1,6 @@
 # word-sized-aoi
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/word-sized-aoi/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/word-sized-aoi/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

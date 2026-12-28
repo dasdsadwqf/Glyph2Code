@@ -1,6 +1,6 @@
 # mcda-mixed
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/mcda-mixed/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/mcda-mixed/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

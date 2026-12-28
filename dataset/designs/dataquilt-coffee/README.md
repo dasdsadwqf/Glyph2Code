@@ -1,6 +1,6 @@
 # dataquilt-coffee
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/dataquilt-coffee/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/dataquilt-coffee/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 This example uses source artwork. [Restore it locally](../../../PROTOCOL.md#local-artwork) with your own document.
 

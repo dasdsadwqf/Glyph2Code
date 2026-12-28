@@ -1,6 +1,6 @@
 # somnus-transform
 
-[Design index](../) · [Source annotations](../../glyphs/somnus-transform/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/somnus-transform/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
 ![Component preview](public-example/example.png)
 

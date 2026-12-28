@@ -1,6 +1,6 @@
 # controversy-burst
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/controversy-burst/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/controversy-burst/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

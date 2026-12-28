@@ -1,6 +1,6 @@
 # book-journey
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/book-journey/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/book-journey/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

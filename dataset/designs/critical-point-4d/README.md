@@ -1,6 +1,6 @@
 # critical-point-4d
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/critical-point-4d/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/critical-point-4d/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

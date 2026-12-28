@@ -1,6 +1,6 @@
 # top0-critical-point
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/top0-critical-point/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/top0-critical-point/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

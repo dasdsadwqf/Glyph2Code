@@ -1,6 +1,6 @@
 # lbsn-anonymization-displacement
 
-[All tasks](../../../../benchmark/) · [Design index](../../) · [Source annotations](../../../glyphs/lbsn-anonymization/) · [Field meanings](../metadata/description.json) · [Protocol](../../../../PROTOCOL.md)
+[All tasks](../../../../benchmark/) · [Design index](../../) · [Source annotations (JSON)](../../../glyphs/lbsn-anonymization/sources.json) · [Field meanings](../metadata/description.json) · [Protocol](../../../../PROTOCOL.md)
 
 Other tasks for this design · [lbsn-anonymization-degree](../degree/)
 

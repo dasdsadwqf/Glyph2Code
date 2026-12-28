@@ -1,6 +1,6 @@
 # shape-space-profile
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/shape-space-profile/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/shape-space-profile/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

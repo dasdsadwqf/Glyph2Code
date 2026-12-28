@@ -1,6 +1,6 @@
 # tactic-timeline
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/tactic-timeline/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/tactic-timeline/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

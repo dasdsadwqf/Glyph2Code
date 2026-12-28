@@ -1,6 +1,6 @@
 # on-tube-sign
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/on-tube-sign/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/on-tube-sign/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

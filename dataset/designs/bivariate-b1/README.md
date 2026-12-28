@@ -1,6 +1,6 @@
 # bivariate-b1
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/bivariate-b1/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/bivariate-b1/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

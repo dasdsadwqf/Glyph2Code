@@ -1,6 +1,6 @@
 # eminds-pattern
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/eminds-pattern/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/eminds-pattern/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

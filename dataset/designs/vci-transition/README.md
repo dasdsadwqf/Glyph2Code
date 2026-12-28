@@ -1,6 +1,6 @@
 # vci-transition
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/vci-transition/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/vci-transition/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

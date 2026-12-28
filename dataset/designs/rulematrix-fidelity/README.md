@@ -1,6 +1,6 @@
 # rulematrix-fidelity
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/rulematrix-fidelity/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/rulematrix-fidelity/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

@@ -1,6 +1,6 @@
 # discussion-flows
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/discussion-flows/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/discussion-flows/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

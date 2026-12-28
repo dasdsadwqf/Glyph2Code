@@ -1,6 +1,6 @@
 # maico-voice-lines
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/maico-voice-lines/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/maico-voice-lines/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

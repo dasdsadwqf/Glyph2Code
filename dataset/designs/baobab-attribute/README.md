@@ -1,6 +1,6 @@
 # baobab-attribute
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/baobab-attribute/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/baobab-attribute/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

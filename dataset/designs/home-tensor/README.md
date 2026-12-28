@@ -1,6 +1,6 @@
 # home-tensor
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/home-tensor/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/home-tensor/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

@@ -1,6 +1,6 @@
 # time-wheel
 
-[Design index](../) · [Source annotations](../../glyphs/time-wheel/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/time-wheel/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
 ![Component preview](public-example/example.png)
 

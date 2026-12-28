@@ -1,6 +1,6 @@
 # moba-tower
 
-[Design index](../) · [Source annotations](../../glyphs/moba-tower/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/moba-tower/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
 ![Component preview](public-example/example.png)
 

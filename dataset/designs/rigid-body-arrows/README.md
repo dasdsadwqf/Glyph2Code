@@ -1,6 +1,6 @@
 # rigid-body-arrows
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/rigid-body-arrows/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/rigid-body-arrows/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

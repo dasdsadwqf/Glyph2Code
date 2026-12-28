@@ -1,6 +1,6 @@
 # dataquilt-texture-ring
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/dataquilt-texture-ring/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/dataquilt-texture-ring/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 This example uses source artwork. [Restore it locally](../../../PROTOCOL.md#local-artwork) with your own document.
 

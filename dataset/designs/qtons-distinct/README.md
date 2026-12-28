@@ -1,6 +1,6 @@
 # qtons-distinct
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/qtons-distinct/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/qtons-distinct/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

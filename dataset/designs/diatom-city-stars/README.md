@@ -1,6 +1,6 @@
 # diatom-city-stars
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/diatom-city-stars/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/diatom-city-stars/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

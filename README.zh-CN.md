@@ -18,7 +18,7 @@
 
 ## 从实例找到代码
 
-1. 打开 [glyphs 下的设计目录](dataset/glyphs/C/)，用裁图文件名前 12 位查论文、页码、图号和分图。私有研究副本可直接打开同目录的 `00-来源.html`。机器读取 [实例索引](dataset/glyphs/index.json) 中的 `designId` 和 `localImage`。14,826 条标注对应 612 个设计，原文与裁图不随仓库发布。
+1. 打开裁图所在目录的 [sources.json](dataset/glyphs/C/sources.json)，在 `images` 中按完整 WebP 文件名查出处。每张裁图对应一组标注，包含实例 ID、论文、页码、图表编号、已知分图和标注框。可用 `instanceId` 回查 [实例索引](dataset/glyphs/index.json)。14,826 条标注对应 612 个设计，原文与裁图不随仓库发布。
 2. 在 [设计索引](dataset/designs/) 或 [index.json](dataset/designs/index.json) 里定位该设计。569 个设计进入正式评测，Ovis 和 LBSN 各拆成两项，共 571 项任务。另有 43 个设计只有案例记录，没有正式得分。
 3. 打开设计页查看源码链接。`source` 指向本设计的绘图代码或 [共用组件](dataset/designs/_shared/)，`related` 列出相关实现。以 [SmartAdP C](dataset/designs/C/) 为例，[公开示例](dataset/designs/C/public-example/) 中的 `contract.json` 给出公开输入、接口和绘制要求，`example.png` 是参考组件用这份输入画出的示例，模型生成代码时会看到这张图。仅收录的设计用 `input.json` 保存示例输入。
 4. [metadata](dataset/designs/C/metadata/) 中的 `description.json` 说明字段与视觉编码，`domain.json` 规定采样范围，`reference.json` 记录出处、固定设置和冻结参考程序的位置。有多个变体时，各变体共用设计说明，分别提供示例和评测设置。

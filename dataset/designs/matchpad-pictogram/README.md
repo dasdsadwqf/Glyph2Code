@@ -1,6 +1,6 @@
 # matchpad-pictogram
 
-[Design index](../) · [Source annotations](../../glyphs/matchpad-pictogram/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/matchpad-pictogram/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
 ![Component preview](public-example/example.png)
 

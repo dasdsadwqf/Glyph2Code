@@ -1,6 +1,6 @@
 # geo-propagation
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/geo-propagation/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/geo-propagation/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 

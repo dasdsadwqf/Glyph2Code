@@ -1,8 +1,10 @@
 # wind-barb
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/wind-barb/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `wind-barb` · **Catalog anchor** `4af1c4d354fc-p019-efa9d5a0ac:1`
 
@@ -10,7 +12,7 @@ Glyphs for visualizing uncertainty in vector fields, p. 19, Fig. 17, panel 时�
 
 **Drawing source**  [WindBarbRecordGlyph.vue](WindBarbRecordGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -23,7 +25,7 @@ Glyphs for visualizing uncertainty in vector fields, p. 19, Fig. 17, panel 时�
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

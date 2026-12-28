@@ -1,12 +1,14 @@
 # tactic-circle
 
-[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations](../../glyphs/tactic-circle/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
-![Component rendering](example.png)
+![Component preview](public-example/example.png)
+
+*Component rendering for this catalog entry. See the source annotations for the original figure locations.*
 
 **Component**  [TacticFlowGlyph.vue](../_shared/tactic-flow/TacticFlowGlyph.vue)
 
-**Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+**Example**  [input.json](public-example/input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
 ~~~json
 {
@@ -38,6 +40,6 @@
 }
 ~~~
 
-**Instance**  `f7e5f1a3bffe-p005-16b047bcc7:2` · [Instance metadata](../../glyphs/index.json)
+**Instance**  `f7e5f1a3bffe-p005-16b047bcc7:2` · [Instance metadata](../../glyphs/tactic-circle/)
 
 TacticFlow: Visual Analytics of Ever-Changing Tactics in Racket Sports, p. 5, Fig. 6, panel B

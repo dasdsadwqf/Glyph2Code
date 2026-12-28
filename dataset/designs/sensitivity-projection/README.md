@@ -1,8 +1,10 @@
 # sensitivity-projection
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/sensitivity-projection/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `sensitivity-projection` · **Catalog anchor** `50d879ca0371-p009-9db9c2b2be:1`
 
@@ -10,7 +12,7 @@ The Generalized Sensitivity Scatterplot, p. 9, Fig. 10
 
 **Drawing source**  [SensitivityProjectionGlyph.vue](SensitivityProjectionGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -33,7 +35,7 @@ The Generalized Sensitivity Scatterplot, p. 9, Fig. 10
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

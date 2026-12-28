@@ -1,8 +1,10 @@
 # baobab-node
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/baobab-node/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `baobab-node` · **Catalog anchor** `8070aad398c5-p008-f89d2e3d97:1`
 
@@ -10,7 +12,7 @@ BaobabView: Interactive construction and analysis of decision trees, p. 8, Fig. 
 
 **Drawing source**  [BaobabGlyph.vue](../_shared/baobab/BaobabGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -27,7 +29,7 @@ BaobabView: Interactive construction and analysis of decision trees, p. 8, Fig. 
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

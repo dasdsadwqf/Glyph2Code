@@ -1,8 +1,10 @@
 # amino-pattern
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/amino-pattern/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `amino-pattern` · **Catalog anchor** `553b4ceda95c-p006-b29888dd93:1`
 
@@ -10,7 +12,7 @@ Visual Analysis of Patterns in Multiple Amino Acid Mutation Graphs, p. 6, Fig. 8
 
 **Drawing source**  [AminoPatternGlyph.vue](AminoPatternGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -61,7 +63,7 @@ Visual Analysis of Patterns in Multiple Amino Acid Mutation Graphs, p. 6, Fig. 8
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

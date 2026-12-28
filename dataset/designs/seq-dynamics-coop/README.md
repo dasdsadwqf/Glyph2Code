@@ -1,8 +1,10 @@
 # seq-dynamics-coop
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/seq-dynamics-coop/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `seq-dynamics-coop` · **Catalog anchor** `42e1c9c7ff93-p008-a82067b1db:1`
 
@@ -10,7 +12,7 @@ SeqDynamics: Visual Analytics for Evaluating Online Problem-solving Dynamics, p.
 
 **Drawing source**  [native-polar-reference.js](../_shared/seq-dynamics-radar/native-polar-reference.js) · [SeqDynamicsGlyph.vue](../_shared/seq-dynamics/SeqDynamicsGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -41,7 +43,7 @@ SeqDynamics: Visual Analytics for Evaluating Online Problem-solving Dynamics, p.
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

@@ -1,8 +1,10 @@
 # weather-brush
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/weather-brush/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `weather-brush` · **Catalog anchor** `1d286c6228c9-p007-adaeae3e4e:1`
 
@@ -10,7 +12,7 @@ Attribute preserving dataset simplification, p. 7, Fig. 4
 
 **Drawing source**  [WeatherBrushGlyph.vue](WeatherBrushGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -25,7 +27,7 @@ Attribute preserving dataset simplification, p. 7, Fig. 4
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

@@ -1,8 +1,10 @@
 # tender-orientation
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/tender-orientation/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `tender-orientation` · **Catalog anchor** `e23865f571da-p005-e7c2821397:1`
 
@@ -10,7 +12,7 @@ Glyph-Based Comparative Visualization for Diffusion Tensor Fields, p. 5, Fig. 7,
 
 **Drawing source**  [TenderOrientationGlyph.vue](TenderOrientationGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -20,7 +22,7 @@ Glyph-Based Comparative Visualization for Diffusion Tensor Fields, p. 5, Fig. 7,
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

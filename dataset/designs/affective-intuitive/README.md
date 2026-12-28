@@ -1,8 +1,10 @@
 # affective-intuitive
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/affective-intuitive/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `affective-intuitive` · **Catalog anchor** `775ea7330c3f-p003-31bfc23567:1`
 
@@ -10,7 +12,7 @@ Glyph-Based Visualization of Affective States, p. 3, Fig. 3
 
 **Drawing source**  [AffectiveIntuitiveGlyph.vue](AffectiveIntuitiveGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -19,7 +21,7 @@ Glyph-Based Visualization of Affective States, p. 3, Fig. 3
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

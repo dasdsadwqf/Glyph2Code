@@ -1,8 +1,10 @@
 # pareto-radial
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/pareto-radial/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `pareto-radial` · **Catalog anchor** `680f0b3b9dba-p004-4c74cc48a4:1`
 
@@ -10,7 +12,7 @@ Self-organizing maps for multi-objective pareto frontiers, p. 4, Fig. 1, panel p
 
 **Drawing source**  [ParetoRadialGlyph.vue](ParetoRadialGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -24,7 +26,7 @@ Self-organizing maps for multi-objective pareto frontiers, p. 4, Fig. 1, panel p
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

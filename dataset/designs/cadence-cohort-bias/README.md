@@ -1,8 +1,10 @@
 # cadence-cohort-bias
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/cadence-cohort-bias/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `cadence-cohort-bias` · **Catalog anchor** `32b782afa65d-p004-f1e1933c5a:1`
 
@@ -10,7 +12,7 @@ Selection-Bias-Corrected Visualization via Dynamic Reweighting, p. 4, Fig. 3, pa
 
 **Drawing source**  [CadenceCohortBiasGlyph.vue](CadenceCohortBiasGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -23,7 +25,7 @@ Selection-Bias-Corrected Visualization via Dynamic Reweighting, p. 4, Fig. 3, pa
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

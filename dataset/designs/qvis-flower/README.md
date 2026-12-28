@@ -1,8 +1,10 @@
 # qvis-flower
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/qvis-flower/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `qvis-flower` · **Catalog anchor** `1625d003ee36-p008-810825fb21:1`
 
@@ -10,7 +12,7 @@ QVis: Query-Based Visual Analysis of Multiscale Patterns in Spatiotemporal Ensem
 
 **Drawing source**  [QvisFlowerGlyph.vue](QvisFlowerGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -37,7 +39,7 @@ QVis: Query-Based Visual Analysis of Multiscale Patterns in Spatiotemporal Ensem
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

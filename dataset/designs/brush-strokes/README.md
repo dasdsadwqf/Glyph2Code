@@ -1,12 +1,14 @@
 # brush-strokes
 
-[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations](../../glyphs/brush-strokes/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
-![Component rendering](example.png)
+![Component preview](public-example/example.png)
+
+*Component rendering for this catalog entry. See the source annotations for the original figure locations.*
 
 **Component**  [BrushStrokesGlyph.vue](BrushStrokesGlyph.vue)
 
-**Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+**Example**  [input.json](public-example/input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
 ~~~json
 {
@@ -32,6 +34,6 @@
 }
 ~~~
 
-**Instance**  `302a6b9627fc-p003-c8dacfe727:1` · [Instance metadata](../../glyphs/index.json)
+**Instance**  `302a6b9627fc-p003-c8dacfe727:1` · [Instance metadata](../../glyphs/brush-strokes/)
 
 Evaluation of Trend Localization with Multi-Variate Visualizations, p. 3, Fig. 2

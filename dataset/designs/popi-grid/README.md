@@ -1,8 +1,10 @@
 # popi-grid
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/popi-grid/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `popi-grid` · **Catalog anchor** `86bb935fcc81-p002-963bcb41f2:1`
 
@@ -10,7 +12,7 @@ PoPI: Glyph Designs for Collaborative Filtering on Interactive Tabletops, p. 2, 
 
 **Drawing source**  [PopiGlyph.vue](../_shared/popi/PopiGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -39,7 +41,7 @@ PoPI: Glyph Designs for Collaborative Filtering on Interactive Tabletops, p. 2, 
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

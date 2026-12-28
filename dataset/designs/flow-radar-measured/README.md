@@ -1,8 +1,10 @@
 # flow-radar-measured
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/flow-radar-measured/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `flow-radar-measured` · **Catalog anchor** `c9dc32cfb64b-p001-1e38e38aae:1`
 
@@ -10,9 +12,9 @@ Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty, p. 1
 
 **Drawing source**  [FlowRadarGlyph.vue](../_shared/flow-radar/FlowRadarGlyph.vue)
 
-**Public record**  Open the full example field in [contract.json](contract.json). The record is too long to display here.
+**Public record**  Open the full example field in [contract.json](public-example/contract.json). The record is too long to display here.
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

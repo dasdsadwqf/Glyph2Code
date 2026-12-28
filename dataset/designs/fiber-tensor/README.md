@@ -1,8 +1,10 @@
 # fiber-tensor
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/fiber-tensor/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `fiber-tensor` · **Catalog anchor** `c0b8eb5baa13-p006-8f281a4c15:1`
 
@@ -10,7 +12,7 @@ Feature-Based Tensor Field Visualization for Fiber Reinforced Polymers, p. 6, Fi
 
 **Drawing source**  [FiberTensorGlyph.vue](FiberTensorGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -20,7 +22,7 @@ Feature-Based Tensor Field Visualization for Fiber Reinforced Polymers, p. 6, Fi
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

@@ -1,12 +1,14 @@
 # dataquilt-planet
 
-[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations](../../glyphs/dataquilt-planet/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
-![Component rendering](example.png)
+![Component preview](public-example/example.png)
+
+*Component rendering for this catalog entry. See the source annotations for the original figure locations.*
 
 **Component**  [DataQuiltPlanetGlyph.vue](DataQuiltPlanetGlyph.vue)
 
-**Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+**Example**  [input.json](public-example/input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
 ~~~json
 {
@@ -21,6 +23,6 @@
 }
 ~~~
 
-**Instance**  `bac1fe61d714-p005-db1435158d:1` · [Instance metadata](../../glyphs/index.json)
+**Instance**  `bac1fe61d714-p005-db1435158d:1` · [Instance metadata](../../glyphs/dataquilt-planet/)
 
 DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizations, p. 5, Fig. 3, panel c

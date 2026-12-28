@@ -1,8 +1,10 @@
 # material-hue
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/material-hue/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `material-hue` · **Catalog anchor** `f808b556a873-p004-25f07821d8:32`
 
@@ -10,7 +12,7 @@ Multi-Criteria Decision Analysis for Aiding Glyph Design, p. 4, Fig. 2
 
 **Drawing source**  [MaterialGranularityGlyph.vue](../_shared/material-granularity/MaterialGranularityGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -18,7 +20,7 @@ Multi-Criteria Decision Analysis for Aiding Glyph Design, p. 4, Fig. 2
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

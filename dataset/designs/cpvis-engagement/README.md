@@ -1,8 +1,10 @@
 # cpvis-engagement
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/cpvis-engagement/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `cpvis-engagement` · **Catalog anchor** `640a080aa051-p007-d7590c0398:2`
 
@@ -10,7 +12,7 @@ CPVis: Evidence-based Multimodal Learning Analytics for Evaluation in Collaborat
 
 **Drawing source**  [CPVisEngagementGlyph.vue](CPVisEngagementGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -31,7 +33,7 @@ CPVis: Evidence-based Multimodal Learning Analytics for Evaluation in Collaborat
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

@@ -1,8 +1,10 @@
 # chartseer-summary
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/chartseer-summary/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `chartseer-summary` · **Catalog anchor** `5ebbba6ebe0b-p008-50377f488f:1`
 
@@ -10,7 +12,7 @@ ChartSeer: Interactive Steering Exploratory Visual Analysis With Machine Intelli
 
 **Drawing source**  [ChartSeerGlyph.vue](ChartSeerGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -23,7 +25,7 @@ ChartSeer: Interactive Steering Exploratory Visual Analysis With Machine Intelli
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

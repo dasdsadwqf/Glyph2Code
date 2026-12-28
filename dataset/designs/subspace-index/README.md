@@ -1,8 +1,10 @@
 # subspace-index
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/subspace-index/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `subspace-index` · **Catalog anchor** `34c1f87626b4-p004-c454d70616:1`
 
@@ -10,7 +12,7 @@ Subspace search and visualization to make sense of alternative clusterings in hi
 
 **Drawing source**  [SubspaceIndexGlyph.vue](SubspaceIndexGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -28,7 +30,7 @@ Subspace search and visualization to make sense of alternative clusterings in hi
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

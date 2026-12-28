@@ -1,8 +1,10 @@
 # lod-spherical-harmonic
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/lod-spherical-harmonic/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `lod-spherical-harmonic` · **Catalog anchor** `77b50e5c3c5e-p002-4a1d11fb4d:1`
 
@@ -10,7 +12,7 @@ Real-Time Rendering Methods With Adaptive Levels of Detail for Fast Rendering of
 
 **Drawing source**  [LodSphericalHarmonicGlyph.vue](LodSphericalHarmonicGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -24,7 +26,7 @@ Real-Time Rendering Methods With Adaptive Levels of Detail for Fast Rendering of
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

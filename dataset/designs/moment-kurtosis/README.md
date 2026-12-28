@@ -1,8 +1,10 @@
 # moment-kurtosis
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/moment-kurtosis/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `moment-kurtosis` · **Catalog anchor** `32e928484015-p004-f2f047574f:4`
 
@@ -10,9 +12,9 @@ Visualizing Summary Statistics and Uncertainty, p. 4, Fig. 5, panel b
 
 **Drawing source**  [MomentKurtosisAnchored.vue](MomentKurtosisAnchored.vue)
 
-**Public record**  Open the full example field in [contract.json](contract.json). The record is too long to display here.
+**Public record**  Open the full example field in [contract.json](public-example/contract.json). The record is too long to display here.
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

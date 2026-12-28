@@ -5,13 +5,13 @@ Generate a glyph component once, then test whether it preserves the specified vi
 [**Run a component with npm**](#render-a-component) · [**Browse 571 tasks**](benchmark/) · [All 612 designs](dataset/) · [SmartAdP walkthrough](examples/smartadp/) · [中文说明](README.zh-CN.md) · [Archived v1.2.0 code and data](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip)
 
 <p>
-  <a href="dataset/designs/C/"><img src="dataset/designs/C/example.png" width="113" alt="C"></a>
-  <a href="dataset/designs/D/"><img src="dataset/designs/D/example.png" width="113" alt="D"></a>
-  <a href="dataset/designs/E/"><img src="dataset/designs/E/example.png" width="113" alt="E"></a>
-  <a href="dataset/designs/agent-pie/"><img src="dataset/designs/agent-pie/example.png" width="113" alt="agent-pie"></a>
-  <a href="dataset/designs/tangram-duration/"><img src="dataset/designs/tangram-duration/example.png" width="113" alt="tangram-duration"></a>
-  <a href="dataset/designs/ovis/sea-level-threshold/"><img src="dataset/designs/ovis/sea-level-threshold/example.png" width="113" alt="ovis-sea-level-threshold"></a>
-  <a href="dataset/designs/maico-flower/"><img src="dataset/designs/maico-flower/example.png" width="113" alt="maico-flower"></a>
+  <a href="dataset/designs/C/"><img src="dataset/designs/C/public-example/example.png" width="113" alt="C"></a>
+  <a href="dataset/designs/D/"><img src="dataset/designs/D/public-example/example.png" width="113" alt="D"></a>
+  <a href="dataset/designs/E/"><img src="dataset/designs/E/public-example/example.png" width="113" alt="E"></a>
+  <a href="dataset/designs/agent-pie/"><img src="dataset/designs/agent-pie/public-example/example.png" width="113" alt="agent-pie"></a>
+  <a href="dataset/designs/tangram-duration/"><img src="dataset/designs/tangram-duration/public-example/example.png" width="113" alt="tangram-duration"></a>
+  <a href="dataset/designs/ovis/sea-level-threshold/"><img src="dataset/designs/ovis/sea-level-threshold/public-example/example.png" width="113" alt="ovis-sea-level-threshold"></a>
+  <a href="dataset/designs/maico-flower/"><img src="dataset/designs/maico-flower/public-example/example.png" width="113" alt="maico-flower"></a>
 </p>
 
 Click an example to open its **input, drawing code and source location**. SmartAdP [C](dataset/designs/C/), [D](dataset/designs/D/) and [E](dataset/designs/E/) share [one Vue component](dataset/designs/_shared/smartadp/SmartAdpGlyph.vue). A layout setting selects the design. [Geometry functions](dataset/designs/_shared/smartadp.ts) map the input fields to marks.
@@ -29,7 +29,7 @@ Click an example to open its **input, drawing code and source location**. SmartA
 
 Only the chosen task's `contract.json`, `example.png` and method instructions go to the generation model. Keep the evaluation records, reference code and results separate. Historical test records are public for reproduction.
 
-For example, [task C](benchmark/tasks.json) selects [design C](dataset/designs/C/). Its [contract](dataset/designs/C/contract.json), [example](dataset/designs/C/example.png), [legal domain](dataset/designs/C/domain.json) and [reference settings](dataset/designs/C/reference.json) live together. Run `python evaluation/protocol.py C output/C` to export just the two public inputs. Three examples require [local artwork](PROTOCOL.md#local-artwork).
+For example, [task C](benchmark/tasks.json) selects [design C](dataset/designs/C/). Its [contract](dataset/designs/C/public-example/contract.json), [example](dataset/designs/C/public-example/example.png), [legal domain](dataset/designs/C/metadata/domain.json) and [reference settings](dataset/designs/C/metadata/reference.json) live together. Run `python evaluation/protocol.py C output/C` to export just the two public inputs. Three examples require [local artwork](PROTOCOL.md#local-artwork).
 
 ## Reproduce the results
 

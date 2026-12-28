@@ -1,8 +1,10 @@
 # missig
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/missig/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `missig` · **Catalog anchor** `47c9e6fc3072-p004-ba35abb586:1`
 
@@ -10,7 +12,7 @@ To Explore What Isn't There—Glyph-Based Visualization for Analysis of Missing 
 
 **Drawing source**  [MissiGlyph.vue](../_shared/missi/MissiGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -22,7 +24,7 @@ To Explore What Isn't There—Glyph-Based Visualization for Analysis of Missing 
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

@@ -1,8 +1,10 @@
 # cluster-scatter-z
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/cluster-scatter-z/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `cluster-scatter-z` · **Catalog anchor** `ed7d039a1adf-p005-46f5db1d4e:2`
 
@@ -10,7 +12,7 @@ Cluster-Based Visual Abstraction for Multivariate Scatterplots, p. 5, Fig. 3, pa
 
 **Drawing source**  [ClusterScatterGlyph.vue](../_shared/cluster-scatter/ClusterScatterGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -27,7 +29,7 @@ Cluster-Based Visual Abstraction for Multivariate Scatterplots, p. 5, Fig. 3, pa
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

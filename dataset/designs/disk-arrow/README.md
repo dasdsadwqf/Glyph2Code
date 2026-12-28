@@ -1,8 +1,10 @@
 # disk-arrow
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/disk-arrow/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `disk-arrow` · **Catalog anchor** `71c6546287f1-p002-014d10fb13:2`
 
@@ -10,7 +12,7 @@ Perception-Aware Uncertainty Glyphs in the 3D Vector Fields, p. 2, Fig. 1
 
 **Drawing source**  [DiskArrowGlyph.vue](DiskArrowGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -45,7 +47,7 @@ Perception-Aware Uncertainty Glyphs in the 3D Vector Fields, p. 2, Fig. 1
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

@@ -1,8 +1,10 @@
 # network-pile
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/network-pile/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `network-pile` · **Catalog anchor** `e9cb7b36e28d-p006-1c37cfada9:1`
 
@@ -10,7 +12,7 @@ Towards Efficient Visual Simplification of Computational Graphs in Deep Neural N
 
 **Drawing source**  [NetworkPileGlyph.vue](NetworkPileGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -24,7 +26,7 @@ Towards Efficient Visual Simplification of Computational Graphs in Deep Neural N
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

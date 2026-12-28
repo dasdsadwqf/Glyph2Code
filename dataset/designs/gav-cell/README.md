@@ -1,8 +1,10 @@
 # gav-cell
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/gav-cell/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `gav-cell` · **Catalog anchor** `1285b923d0fa-p004-f24a182e20:2`
 
@@ -10,7 +12,7 @@ Geovisual analytics for self-organizing network data, p. 4, Fig. 5, panel b
 
 **Drawing source**  [GavCellGlyph.vue](GavCellGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -33,7 +35,7 @@ Geovisual analytics for self-organizing network data, p. 4, Fig. 5, panel b
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

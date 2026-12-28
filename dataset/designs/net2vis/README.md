@@ -1,8 +1,10 @@
 # net2vis
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/net2vis/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `net2vis` · **Catalog anchor** `447d2ed8ce5c-p001-c377a28b24:1`
 
@@ -10,7 +12,7 @@ Net2Vis – A Visual Grammar for Automatically Generating Publication-Tailored C
 
 **Drawing source**  [Net2VisGlyph.vue](Net2VisGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -19,7 +21,7 @@ Net2Vis – A Visual Grammar for Automatically Generating Publication-Tailored C
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

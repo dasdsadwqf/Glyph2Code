@@ -1,8 +1,10 @@
 # innovation-node
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/innovation-node/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `innovation-node` · **Catalog anchor** `d371142cef15-p006-836752f2a0:1`
 
@@ -10,7 +12,7 @@ InnovationInsights: A Visual Analytics Approach for Understanding the Dual Front
 
 **Drawing source**  [InnovationNodeGlyph.vue](InnovationNodeGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -20,7 +22,7 @@ InnovationInsights: A Visual Analytics Approach for Understanding the Dual Front
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

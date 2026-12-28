@@ -1,8 +1,10 @@
 # spring-functions
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/spring-functions/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `spring-functions` · **Catalog anchor** `1aef892c7da7-p009-afb33759f2:1`
 
@@ -10,7 +12,7 @@ Spring Level Sets: A Deformable Model Representation to Provide Interoperability
 
 **Drawing source**  [SpringFunctionGlyph.vue](SpringFunctionGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -19,7 +21,7 @@ Spring Level Sets: A Deformable Model Representation to Provide Interoperability
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

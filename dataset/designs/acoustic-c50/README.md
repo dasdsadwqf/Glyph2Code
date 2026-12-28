@@ -1,8 +1,10 @@
 # acoustic-c50
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/acoustic-c50/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `acoustic-c50` · **Catalog anchor** `e1db29e73470-p005-b2cbe52849:1`
 
@@ -10,7 +12,7 @@ Listener-based Analysis of Surface Importance for Acoustic Metrics, p. 5, Fig. 5
 
 **Drawing source**  [ClarityGlyph.vue](ClarityGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -19,7 +21,7 @@ Listener-based Analysis of Surface Importance for Acoustic Metrics, p. 5, Fig. 5
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

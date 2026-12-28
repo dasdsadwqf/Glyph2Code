@@ -1,8 +1,10 @@
 # wall-shear-stress
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/wall-shear-stress/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `wall-shear-stress` · **Catalog anchor** `7b26a96f2ad8-p005-dc61cdb951:1`
 
@@ -10,7 +12,7 @@ Comparative Blood Flow Visualization for Cerebral Aneurysm Treatment Assessment,
 
 **Drawing source**  [WallShearStressGlyph.vue](WallShearStressGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -19,7 +21,7 @@ Comparative Blood Flow Visualization for Cerebral Aneurysm Treatment Assessment,
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

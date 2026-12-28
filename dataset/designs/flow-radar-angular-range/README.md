@@ -1,8 +1,10 @@
 # flow-radar-angular-range
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/flow-radar-angular-range/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `flow-radar-angular-range` · **Catalog anchor** `c9dc32cfb64b-p004-b6b257975b:3`
 
@@ -10,7 +12,7 @@ Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty, p. 4
 
 **Drawing source**  [FlowRadarGlyph.vue](../_shared/flow-radar/FlowRadarGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -20,7 +22,7 @@ Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty, p. 4
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

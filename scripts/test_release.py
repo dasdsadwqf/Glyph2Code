@@ -45,11 +45,18 @@ class ReleaseTests(unittest.TestCase):
         counts = Counter(row["designId"] for row in instances.values())
         owners = {}
         for design, entry in index.items():
-            self.assertEqual(entry["description"], f"dataset/designs/{design}/description.json")
+            self.assertEqual(entry["description"], f"dataset/designs/{design}/metadata/description.json")
             desc = read(entry["description"])
             self.assertEqual(counts[design], desc["verifiedInstances"])
             self.assertIn("semantics", desc)
             for obj in (entry["variants"].values() if entry["variants"] else [entry]):
+                record = Path(obj.get("contract") or obj["input"])
+                self.assertEqual(record.parent.name, "public-example")
+                if obj["example"]:
+                    self.assertEqual(Path(obj["example"]), record.with_name("example.png"))
+                if "contract" in obj:
+                    for key in ("domain", "reference"):
+                        self.assertEqual(Path(obj[key]), record.parents[1] / "metadata" / (key + ".json"))
                 owners.setdefault(obj["source"], set()).add(design)
                 for file in [obj["source"], *obj.get("related", [])]:
                     self.assertTrue(file.startswith("dataset/designs/"), file)
@@ -97,13 +104,29 @@ class ReleaseTests(unittest.TestCase):
                 self.assertIsNone(obj["example"])
             else:
                 self.assertEqual(hashlib.sha256((ROOT / obj["example"]).read_bytes()).hexdigest(), task["imageSHA256"])
-            page = (ROOT / obj["contract"]).with_name("README.md").read_text("utf8")
+            page = ((ROOT / obj["contract"]).parents[1] / "README.md").read_text("utf8")
             self.assertIn(Path(obj["source"]).name, page)
             self.assertIn("contract.json", page)
             self.assertIn(key, page)
-            self.assertIn("](contract.json)", page)
+            self.assertIn("](public-example/contract.json)", page)
             if obj["example"]:
-                self.assertIn("](example.png)", page)
+                self.assertIn("](public-example/example.png)", page)
+
+    def test_crop_sources(self):
+        instances = read("dataset/glyphs/index.json")
+        pages = {}
+        for key, row in instances.items():
+            design = row["designId"]
+            if design not in pages:
+                folder = ROOT / "dataset/glyphs" / design
+                self.assertTrue((folder / "README.md").is_file(), design)
+                pages[design] = {line.split("|")[1].strip(): line
+                                 for line in (folder / "README.md").read_text("utf8").splitlines()
+                                 if line.startswith("| ") and "|" in line[1:]}
+            line = pages[design]["`" + key + "`"]
+            self.assertIn(row["imageAssetId"][:12], line)
+            self.assertIn(f'| {row["source"]["page"]} |', line)
+        self.assertEqual(len(pages), 612)
 
     def test_archive_boundaries(self):
         with tempfile.TemporaryDirectory() as tmp:

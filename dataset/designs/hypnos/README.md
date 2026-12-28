@@ -1,8 +1,10 @@
 # hypnos
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/hypnos/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `hypnos` · **Reference source** `4742efa5c9df-p006-29058fb5a0:3` · **Catalog anchor** `4742efa5c9df-p006-29058fb5a0:1`
 
@@ -10,7 +12,7 @@ HYPNOS: Interactive Data Lineage Tracing for Data Transformation Scripts, p. 6, 
 
 **Drawing source**  [HypnosGlyph.vue](HypnosGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -24,7 +26,7 @@ HYPNOS: Interactive Data Lineage Tracing for Data Transformation Scripts, p. 6, 
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

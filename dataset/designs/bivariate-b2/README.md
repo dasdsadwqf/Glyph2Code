@@ -1,8 +1,10 @@
 # bivariate-b2
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/bivariate-b2/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `bivariate-b2` · **Catalog anchor** `f808b556a873-p006-4729dadecb:126`
 
@@ -10,7 +12,7 @@ Multi-Criteria Decision Analysis for Aiding Glyph Design, p. 6, Fig. 4, panel b2
 
 **Drawing source**  [BivariateGlyph.vue](../_shared/bivariate/BivariateGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -19,7 +21,7 @@ Multi-Criteria Decision Analysis for Aiding Glyph Design, p. 6, Fig. 4, panel b2
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

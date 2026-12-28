@@ -1,8 +1,10 @@
 # fsds-membership
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/fsds-membership/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `fsds-membership` · **Catalog anchor** `3a0260c0e306-p005-bcfa98f566:1`
 
@@ -10,7 +12,7 @@ FS/DS: A Theoretical Framework for the Dual Analysis of Feature Space and Data S
 
 **Drawing source**  [FsdsMembershipGlyph.vue](FsdsMembershipGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -26,7 +28,7 @@ FS/DS: A Theoretical Framework for the Dual Analysis of Feature Space and Data S
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

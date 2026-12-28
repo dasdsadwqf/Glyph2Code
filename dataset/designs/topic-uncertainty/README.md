@@ -1,8 +1,10 @@
 # topic-uncertainty
 
-[All tasks](../../../benchmark/) 路 [Design index](../) 路 [Semantics](description.json) 路 [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) 路 [Design index](../) 路 [Source annotations](../../glyphs/topic-uncertainty/) 路 [Field meanings](metadata/description.json) 路 [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `topic-uncertainty` 路 **Catalog anchor** `98004c067764-p006-42969d1dd0:1`
 
@@ -10,7 +12,7 @@ TopicPanorama: A Full Picture of Relevant Topics, p. 6, Fig. 9, panel 涓嶇‘瀹氭
 
 **Drawing source**  [TopicUncertaintyGlyph.vue](TopicUncertaintyGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -55,7 +57,7 @@ TopicPanorama: A Full Picture of Relevant Topics, p. 6, Fig. 9, panel 涓嶇‘瀹氭
 }
 ~~~
 
-[Legal domain](domain.json) 路 [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) 路 [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

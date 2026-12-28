@@ -1,8 +1,10 @@
 # wind-arrow
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/wind-arrow/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `wind-arrow` · **Catalog anchor** `4af1c4d354fc-p020-5f862c14bb:9`
 
@@ -10,7 +12,7 @@ Glyphs for visualizing uncertainty in vector fields, p. 20, Fig. 19, panel 图�
 
 **Drawing source**  [WindGlyph.vue](../_shared/wind/WindGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -22,7 +24,7 @@ Glyphs for visualizing uncertainty in vector fields, p. 20, Fig. 19, panel 图�
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

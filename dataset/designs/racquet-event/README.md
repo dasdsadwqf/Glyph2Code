@@ -1,8 +1,10 @@
 # racquet-event
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/racquet-event/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `racquet-event` · **Catalog anchor** `f2d6abe2aa65-p007-f4d23e79e0:1`
 
@@ -10,7 +12,7 @@ Visual Analytics of Multivariate Event Sequence Data in Racquet Sports, p. 7, Fi
 
 **Drawing source**  [RacquetEventGlyph.vue](RacquetEventGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -23,7 +25,7 @@ Visual Analytics of Multivariate Event Sequence Data in Racquet Sports, p. 7, Fi
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

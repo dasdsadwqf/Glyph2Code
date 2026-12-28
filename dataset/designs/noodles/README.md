@@ -1,8 +1,10 @@
 # noodles
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/noodles/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `noodles` · **Reference source** `cad7aa6d8b6a-p006-51573d6747:5` · **Catalog anchor** `cad7aa6d8b6a-p006-51573d6747:1`
 
@@ -10,7 +12,7 @@ Visualization and Visual Analysis of Ensemble Data: A Survey, p. 6, Fig. 7, pane
 
 **Drawing source**  [projection-reference.js](projection-reference.js) · [NoodlesGlyph.vue](NoodlesGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -47,7 +49,7 @@ Visualization and Visual Analysis of Ensemble Data: A Survey, p. 6, Fig. 7, pane
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

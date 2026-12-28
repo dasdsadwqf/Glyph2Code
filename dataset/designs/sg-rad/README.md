@@ -1,8 +1,10 @@
 # sg-rad
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/sg-rad/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `sg-rad` · **Catalog anchor** `d79e90591aa8-p004-a41ef7fcc6:1`
 
@@ -10,7 +12,7 @@ SG-RAD: A Visual Analytics System in Subgroup and Risk Factors Analysis and Disc
 
 **Drawing source**  [SgRadGlyph.vue](SgRadGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -42,7 +44,7 @@ SG-RAD: A Visual Analytics System in Subgroup and Risk Factors Analysis and Disc
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

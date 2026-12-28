@@ -1,8 +1,10 @@
 # stream-seed
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/stream-seed/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `stream-seed` · **Catalog anchor** `ba80062e5f35-p005-f6759d09c3:1`
 
@@ -10,7 +12,7 @@ Automatic Stream Surface Seeding: A Feature Centered Approach, p. 5, Fig. 4
 
 **Drawing source**  [StreamSeedGlyph.vue](StreamSeedGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -35,7 +37,7 @@ Automatic Stream Surface Seeding: A Feature Centered Approach, p. 5, Fig. 4
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

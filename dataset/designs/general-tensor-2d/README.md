@@ -1,8 +1,10 @@
 # general-tensor-2d
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/general-tensor-2d/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `general-tensor-2d` · **Catalog anchor** `4b53d729ee41-p006-0e24d23d1a:17`
 
@@ -10,7 +12,7 @@ Glyphs for General Second-Order 2D and 3D Tensors, p. 6, Fig. 6, panel 左侧参
 
 **Drawing source**  [GeneralTensor2dGlyph.vue](GeneralTensor2dGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -20,7 +22,7 @@ Glyphs for General Second-Order 2D and 3D Tensors, p. 6, Fig. 6, panel 左侧参
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

@@ -1,8 +1,10 @@
 # sbss-kernel
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/sbss-kernel/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `sbss-kernel` · **Catalog anchor** `89e6215af2b0-p008-905b883dd5:2`
 
@@ -10,7 +12,7 @@ Data Type Agnostic Visual Sensitivity Analysis, p. 8, Fig. 10
 
 **Drawing source**  [ScoredSbssKernelGlyph.vue](ScoredSbssKernelGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -23,7 +25,7 @@ Data Type Agnostic Visual Sensitivity Analysis, p. 8, Fig. 10
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

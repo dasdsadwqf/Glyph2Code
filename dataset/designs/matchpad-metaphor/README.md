@@ -1,12 +1,12 @@
 # matchpad-metaphor
 
-[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations](../../glyphs/matchpad-metaphor/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
 The event icon is external artwork. The example record is provided without the raster preview.
 
 **Component**  [MatchpadGlyph.vue](../_shared/matchpad/MatchpadGlyph.vue)
 
-**Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+**Example**  [input.json](public-example/input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
 ~~~json
 {
@@ -25,6 +25,6 @@ The event icon is external artwork. The example record is provided without the r
 }
 ~~~
 
-**Instance**  `9168c810025e-p003-686d529209:1` · [Instance metadata](../../glyphs/index.json)
+**Instance**  `9168c810025e-p003-686d529209:1` · [Instance metadata](../../glyphs/matchpad-metaphor/)
 
 MatchPad: Interactive Glyph-Based Visualization for Real-Time Sports Performance Analysis, p. 3, Fig. 1, panel 流水线的事件映射，重开球／主队

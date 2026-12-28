@@ -1,8 +1,10 @@
 # serendip-aggregate
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/serendip-aggregate/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `serendip-aggregate` · **Catalog anchor** `771d10b83a08-p005-4e64cfc29a:2`
 
@@ -10,7 +12,7 @@ Serendip: Topic Model-Driven Visual Exploration of Text Corpora, p. 5, Fig. 3
 
 **Drawing source**  [visible-radius-reference.js](visible-radius-reference.js) · [SerendipGlyph.vue](SerendipGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -23,7 +25,7 @@ Serendip: Topic Model-Driven Visual Exploration of Text Corpora, p. 5, Fig. 3
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

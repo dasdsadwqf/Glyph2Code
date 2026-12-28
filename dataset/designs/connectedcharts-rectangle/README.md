@@ -1,8 +1,10 @@
 # connectedcharts-rectangle
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/connectedcharts-rectangle/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `connectedcharts-rectangle` · **Catalog anchor** `c9fc7ec2e4e2-p006-3aa0f72117:1`
 
@@ -10,7 +12,7 @@ ConnectedCharts: Explicit Visualization of Relationships between Data Graphics, 
 
 **Drawing source**  [ConnectedChartsRectangleGlyph.vue](ConnectedChartsRectangleGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -57,7 +59,7 @@ ConnectedCharts: Explicit Visualization of Relationships between Data Graphics, 
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

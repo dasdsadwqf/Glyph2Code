@@ -1,8 +1,10 @@
 # animated-edge
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/animated-edge/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `animated-edge` · **Catalog anchor** `5c72c97e4dbb-p002-c54e56050d:1`
 
@@ -10,7 +12,7 @@ Animated Edge Textures in Node-Link Diagrams: a Design Space and Initial Evaluat
 
 **Drawing source**  [AnimatedEdgeGlyph.vue](AnimatedEdgeGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -26,7 +28,7 @@ Animated Edge Textures in Node-Link Diagrams: a Design Space and Initial Evaluat
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

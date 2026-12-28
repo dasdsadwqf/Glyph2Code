@@ -1,8 +1,10 @@
 # critical-point-4d
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/critical-point-4d/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `critical-point-4d` · **Catalog anchor** `831a47c500f0-p005-de149afc45:16`
 
@@ -10,7 +12,7 @@ Visualization of 4D Vector Field Topology, p. 5, Fig. Table 4, panel p (restored
 
 **Drawing source**  [CriticalPoint4dGlyph.vue](CriticalPoint4dGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -38,7 +40,7 @@ Visualization of 4D Vector Field Topology, p. 5, Fig. Table 4, panel p (restored
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

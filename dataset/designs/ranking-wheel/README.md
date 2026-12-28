@@ -1,12 +1,14 @@
 # ranking-wheel
 
-[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations](../../glyphs/ranking-wheel/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
-![Component rendering](example.png)
+![Component preview](public-example/example.png)
+
+*Component rendering for this catalog entry. See the source annotations for the original figure locations.*
 
 **Component**  [RankingWheelGlyph.vue](RankingWheelGlyph.vue)
 
-**Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+**Example**  [input.json](public-example/input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
 ~~~json
 {
@@ -49,6 +51,6 @@
 }
 ~~~
 
-**Instance**  `dfcac2381ae8-p004-6e6f2fd933:1` · [Instance metadata](../../glyphs/index.json)
+**Instance**  `dfcac2381ae8-p004-6e6f2fd933:1` · [Instance metadata](../../glyphs/ranking-wheel/)
 
 Visual Comparison of Orderings and Rankings, p. 4, Fig. 2, panel b

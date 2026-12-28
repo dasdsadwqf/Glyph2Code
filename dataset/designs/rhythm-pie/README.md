@@ -1,8 +1,10 @@
 # rhythm-pie
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/rhythm-pie/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `rhythm-pie` · **Catalog anchor** `d29387e09875-p005-bd9cb9360b:4`
 
@@ -10,7 +12,7 @@ MAICO: A Visualization Design Study on AI-Assisted Music Composition, p. 5, Fig.
 
 **Drawing source**  [RhythmPieGlyph.vue](RhythmPieGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -20,7 +22,7 @@ MAICO: A Visualization Design Study on AI-Assisted Music Composition, p. 5, Fig.
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

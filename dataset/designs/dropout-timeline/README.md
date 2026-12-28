@@ -1,8 +1,10 @@
 # dropout-timeline
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/dropout-timeline/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `dropout-timeline` · **Catalog anchor** `71d3e58d2fd6-p008-50622199fd:1`
 
@@ -10,7 +12,7 @@ DropoutSeer: Visualizing learning patterns in Massive Open Online Courses for dr
 
 **Drawing source**  [DropoutGlyph.vue](DropoutGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -30,7 +32,7 @@ DropoutSeer: Visualizing learning patterns in Massive Open Online Courses for dr
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

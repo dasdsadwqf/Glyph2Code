@@ -1,8 +1,10 @@
 # ensemble-ranking-table
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/ensemble-ranking-table/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `ensemble-ranking-table` · **Catalog anchor** `e53f4a04ab2d-p007-aa591418e3:7`
 
@@ -10,7 +12,7 @@ EnsembleLens: Ensemble-based Visual Exploration of Anomaly Detection Algorithms 
 
 **Drawing source**  [PublishedEnsembleTableGlyph.vue](PublishedEnsembleTableGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -31,7 +33,7 @@ EnsembleLens: Ensemble-based Visual Exploration of Anomaly Detection Algorithms 
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

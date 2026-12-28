@@ -1,8 +1,10 @@
 # smartadp-dashboard
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/smartadp-dashboard/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `smartadp-dashboard` · **Catalog anchor** `4151f1421203-p001-975c881fe7:1`
 
@@ -10,7 +12,7 @@ SmartAdP: Visual Analytics of Large-scale Taxi Trajectories for Selecting Billbo
 
 **Drawing source**  [SmartAdpDashboardSource.vue](SmartAdpDashboardSource.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -38,7 +40,7 @@ SmartAdP: Visual Analytics of Large-scale Taxi Trajectories for Selecting Billbo
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

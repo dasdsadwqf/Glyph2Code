@@ -1,8 +1,10 @@
 # dicon
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/dicon/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `dicon` · **Catalog anchor** `a62736974090-p003-dd892a69d3:1`
 
@@ -10,7 +12,7 @@ DICON: Interactive Visual Analysis of Multidimensional Clusters, p. 3, Fig. 2
 
 **Drawing source**  [DiconFig2PrintPlate.vue](DiconFig2PrintPlate.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -23,7 +25,7 @@ DICON: Interactive Visual Analysis of Multidimensional Clusters, p. 3, Fig. 2
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

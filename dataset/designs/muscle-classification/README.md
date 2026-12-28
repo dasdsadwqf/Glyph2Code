@@ -1,8 +1,10 @@
 # muscle-classification
 
-[All tasks](../../../benchmark/) 路 [Design index](../) 路 [Semantics](description.json) 路 [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) 路 [Design index](../) 路 [Source annotations](../../glyphs/muscle-classification/) 路 [Field meanings](metadata/description.json) 路 [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `muscle-classification` 路 **Catalog anchor** `f5740d4a1fc2-p004-3557cc8d35:1`
 
@@ -10,7 +12,7 @@ Context-aware Volume Modeling of Skeletal Muscles, p. 4, Fig. 3, panel a锛屽浐瀹
 
 **Drawing source**  [MuscleClassificationGlyph.vue](MuscleClassificationGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -18,7 +20,7 @@ Context-aware Volume Modeling of Skeletal Muscles, p. 4, Fig. 3, panel a锛屽浐瀹
 }
 ~~~
 
-[Legal domain](domain.json) 路 [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) 路 [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

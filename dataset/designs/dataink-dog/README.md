@@ -1,8 +1,10 @@
 # dataink-dog
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/dataink-dog/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `dataink-dog` · **Catalog anchor** `c165ad1393ab-p007-b35f0bd971:1`
 
@@ -10,7 +12,7 @@ DataInk: Direct and Creative Data-Oriented Drawing, p. 7, Fig. 10, panel 项目�
 
 **Drawing source**  [DataInkDogGlyph.vue](DataInkDogGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -19,7 +21,7 @@ DataInk: Direct and Creative Data-Oriented Drawing, p. 7, Fig. 10, panel 项目�
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

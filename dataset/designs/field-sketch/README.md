@@ -1,8 +1,10 @@
 # field-sketch
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/field-sketch/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `field-sketch` · **Reference source** `92a97ebde971-p005-f09-isolated-fork-30` · **Catalog anchor** `92a97ebde971-p005-6be3f79c2f:1`
 
@@ -10,7 +12,7 @@ Interactive Exploratory Visualization of 2D Vector Fields, p. 5, Fig. 9, panel �
 
 **Drawing source**  [FieldSketchGlyph.vue](FieldSketchGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -19,7 +21,7 @@ Interactive Exploratory Visualization of 2D Vector Fields, p. 5, Fig. 9, panel �
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

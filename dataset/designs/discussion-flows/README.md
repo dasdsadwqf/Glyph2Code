@@ -1,8 +1,10 @@
 # discussion-flows
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/discussion-flows/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `discussion-flows` · **Catalog anchor** `e63a0c1fc35d-p003-4c1923a5e4:1`
 
@@ -10,7 +12,7 @@ Discussion Flows: An Interactive Visualization for Analyzing Engagement in Multi
 
 **Drawing source**  [DiscussionFlowsGlyph.vue](DiscussionFlowsGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -70,7 +72,7 @@ Discussion Flows: An Interactive Visualization for Analyzing Engagement in Multi
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

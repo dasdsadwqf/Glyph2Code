@@ -1,8 +1,10 @@
 # finger-linear
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/finger-linear/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `finger-linear` · **Catalog anchor** `50d1d9d2c766-p007-459e6868f5:2`
 
@@ -10,9 +12,9 @@ Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitati
 
 **Drawing source**  [FingerLinearGlyph.vue](FingerLinearGlyph.vue)
 
-**Public record**  Open the full example field in [contract.json](contract.json). The record is too long to display here.
+**Public record**  Open the full example field in [contract.json](public-example/contract.json). The record is too long to display here.
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

@@ -1,8 +1,10 @@
 # texture-line
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/texture-line/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `texture-line` · **Catalog anchor** `ff0d467737ad-p003-53ed3e513e:3`
 
@@ -10,13 +12,13 @@ Design Characterization for Black-and-White Textures in Visualization, p. 3, Fig
 
 **Drawing source**  [TextureTableGlyph.vue](../_shared/texture-table/TextureTableGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {"data":{"mode":"lines","frame":[20,20],"background":"#ffffff","families":[{"angle":0,"spacing":1.07,"phase":5.55,"width":0.48,"color":"#231f20","lines":[{"drift":0,"segments":[[4.25,15.8,0,1]],"wobble":[0,0,0],"opacity":1},{"drift":0,"segments":[[4.25,15.8,0,1]],"wobble":[0,0,0],"opacity":1},{"drift":0,"segments":[[4.25,15.8,0,1]],"wobble":[0,0,0],"opacity":1},{"drift":0,"segments":[[4.25,15.8,0,1]],"wobble":[0,0,0],"opacity":1},{"drift":0,"segments":[[4.25,15.8,0,1]],"wobble":[0,0,0],"opacity":1},{"drift":0,"segments":[[4.25,15.8,0,1]],"wobble":[0,0,0],"opacity":1},{"drift":0,"segments":[[4.25,15.8,0,1]],"wobble":[0,0,0],"opacity":1},{"drift":0,"segments":[[4.25,15.8,0,1]],"wobble":[0,0,0],"opacity":1}]}]},"variation":0}
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

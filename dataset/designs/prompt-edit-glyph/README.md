@@ -1,8 +1,10 @@
 # prompt-edit-glyph
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/prompt-edit-glyph/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `prompt-edit-glyph` · **Catalog anchor** `12e21d4aee15-p005-dc068eafb5:1`
 
@@ -10,7 +12,7 @@ PrompTHis: Visualizing the Process and Influence of Prompt Editing During Text-t
 
 **Drawing source**  [RegisteredPromptEditGlyph.vue](RegisteredPromptEditGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -31,7 +33,7 @@ PrompTHis: Visualizing the Process and Influence of Prompt Editing During Text-t
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

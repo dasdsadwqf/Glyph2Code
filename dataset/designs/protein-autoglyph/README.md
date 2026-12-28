@@ -1,8 +1,10 @@
 # protein-autoglyph
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/protein-autoglyph/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `protein-autoglyph` · **Catalog anchor** `82e51f55aaf1-p007-5783ae1077:1`
 
@@ -10,7 +12,7 @@ Multivariate visualization using metric scaling, p. 7, Fig. 9
 
 **Drawing source**  [ProteinAutoglyph.vue](ProteinAutoglyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -28,7 +30,7 @@ Multivariate visualization using metric scaling, p. 7, Fig. 9
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

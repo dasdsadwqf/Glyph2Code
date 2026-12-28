@@ -1,8 +1,10 @@
 # motion-glyph
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/motion-glyph/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `motion-glyph` · **Catalog anchor** `b4582be1afcc-p005-2772932113:1`
 
@@ -10,7 +12,7 @@ MotionGlyphs: Visual Abstraction of Spatio-Temporal Networks in Collective Anima
 
 **Drawing source**  [native-composite-reference.js](native-composite-reference.js) · [MotionGlyphView.vue](MotionGlyphView.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -69,7 +71,7 @@ MotionGlyphs: Visual Abstraction of Spatio-Temporal Networks in Collective Anima
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

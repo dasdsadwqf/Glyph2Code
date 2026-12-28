@@ -1,8 +1,10 @@
 # helveg-code-node
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/helveg-code-node/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `helveg-code-node` · **Catalog anchor** `c0481de4a2df-p006-6b0fced197:2`
 
@@ -10,7 +12,7 @@ Helveg: Diagrams for Software Documentation, p. 6, Fig. 3, panel B
 
 **Drawing source**  [HelvegCodeNodeGlyph.vue](HelvegCodeNodeGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -21,7 +23,7 @@ Helveg: Diagrams for Software Documentation, p. 6, Fig. 3, panel B
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

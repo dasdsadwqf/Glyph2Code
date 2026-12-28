@@ -5,23 +5,24 @@
 [**用 npm 启动评分**](#渲染和评分) · [**571 项任务**](benchmark/) · [612 个设计](dataset/) · [SmartAdP 示例](examples/smartadp/) · [v1.2.0 离线归档](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip) · [英文主页](README.md)
 
 <p>
-  <a href="dataset/designs/C/"><img src="dataset/designs/C/example.png" width="113" alt="C"></a>
-  <a href="dataset/designs/D/"><img src="dataset/designs/D/example.png" width="113" alt="D"></a>
-  <a href="dataset/designs/E/"><img src="dataset/designs/E/example.png" width="113" alt="E"></a>
-  <a href="dataset/designs/agent-pie/"><img src="dataset/designs/agent-pie/example.png" width="113" alt="agent-pie"></a>
-  <a href="dataset/designs/tangram-duration/"><img src="dataset/designs/tangram-duration/example.png" width="113" alt="tangram-duration"></a>
-  <a href="dataset/designs/ovis/sea-level-threshold/"><img src="dataset/designs/ovis/sea-level-threshold/example.png" width="113" alt="ovis-sea-level-threshold"></a>
-  <a href="dataset/designs/maico-flower/"><img src="dataset/designs/maico-flower/example.png" width="113" alt="maico-flower"></a>
+  <a href="dataset/designs/C/"><img src="dataset/designs/C/public-example/example.png" width="113" alt="C"></a>
+  <a href="dataset/designs/D/"><img src="dataset/designs/D/public-example/example.png" width="113" alt="D"></a>
+  <a href="dataset/designs/E/"><img src="dataset/designs/E/public-example/example.png" width="113" alt="E"></a>
+  <a href="dataset/designs/agent-pie/"><img src="dataset/designs/agent-pie/public-example/example.png" width="113" alt="agent-pie"></a>
+  <a href="dataset/designs/tangram-duration/"><img src="dataset/designs/tangram-duration/public-example/example.png" width="113" alt="tangram-duration"></a>
+  <a href="dataset/designs/ovis/sea-level-threshold/"><img src="dataset/designs/ovis/sea-level-threshold/public-example/example.png" width="113" alt="ovis-sea-level-threshold"></a>
+  <a href="dataset/designs/maico-flower/"><img src="dataset/designs/maico-flower/public-example/example.png" width="113" alt="maico-flower"></a>
 </p>
 
 点击图形即可查看公开输入、对应源码、论文页图定位和运行命令。以 SmartAdP 为例，[C](dataset/designs/C/)、[D](dataset/designs/D/) 和 [E](dataset/designs/E/) 共用[绘图组件](dataset/designs/_shared/smartadp/SmartAdpGlyph.vue)。布局由配置选择，[几何函数](dataset/designs/_shared/smartadp.ts)负责将输入转成视觉标记。
 
 ## 从实例找到代码
 
-1. 在 [glyphs/index.json](dataset/glyphs/index.json) 找到标注实例，读取 `designId`。14,826 个实例对应 612 个设计。`localImage` 指向本地审阅裁图，公开仓库只含标注和可分发的组件渲染示例。
+1. 打开 [glyphs 下的设计目录](dataset/glyphs/C/)，用裁图文件名前 12 位查论文、页码、图号和分图。私有研究副本可直接打开同目录的 `00-来源.html`。机器读取 [实例索引](dataset/glyphs/index.json) 中的 `designId` 和 `localImage`。14,826 条标注对应 612 个设计，原文与裁图不随仓库发布。
 2. 在 [设计索引](dataset/designs/) 或 [index.json](dataset/designs/index.json) 里定位该设计。569 个设计进入正式评测，Ovis 和 LBSN 各拆成两项，共 571 项任务。另有 43 个设计只有案例记录，没有正式得分。
-3. 每个设计目录的 `description.json` 说明字段与视觉编码。`source` 指向本设计的绘图代码或 [共用组件](dataset/designs/_shared/)，`related` 列出相关实现。任务的 `contract.json` 包含公开输入、接口和绘制规范。精确复现时，评测程序按 [任务清单](benchmark/tasks.json) 加载冻结程序和对应设置。
-4. 生成时仅使用当项题面、示例图和方法指令。参考代码、留出输入与得分只供评测。公开后的历史留出输入已无法作为保密测试集。
+3. 打开设计页查看源码链接。`source` 指向本设计的绘图代码或 [共用组件](dataset/designs/_shared/)，`related` 列出相关实现。以 [SmartAdP C](dataset/designs/C/) 为例，[公开示例](dataset/designs/C/public-example/) 中的 `contract.json` 给出公开输入、接口和绘制要求，`example.png` 是参考组件用这份输入画出的示例，模型生成代码时会看到这张图。仅收录的设计用 `input.json` 保存示例输入。
+4. [metadata](dataset/designs/C/metadata/) 中的 `description.json` 说明字段与视觉编码，`domain.json` 规定采样范围，`reference.json` 记录出处、固定设置和冻结参考程序的位置。有多个变体时，各变体共用设计说明，分别提供示例和评测设置。
+5. 生成时仅使用当项题面、示例图和方法指令。参考代码、留出输入与得分只供评测。公开后的历史留出输入已无法作为保密测试集。
 
 运行 `python evaluation/protocol.py C output/C` 可单独导出题面和示例图。Benchmark 指定[生成要求](benchmark/generation.json)、[采样策略](benchmark/sampling.json)与[评分参数](benchmark/scoring.json)，执行程序放在 [evaluation](evaluation/)。
 

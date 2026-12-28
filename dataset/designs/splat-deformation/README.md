@@ -1,8 +1,10 @@
 # splat-deformation
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/splat-deformation/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `splat-deformation` · **Catalog anchor** `658c13232ca0-p003-1102b297ee:1`
 
@@ -10,7 +12,7 @@ Analysis of the Near-Wall Flow in a Turbine Cascade by Splat Visualization, p. 3
 
 **Drawing source**  [SplatDeformationGlyph.vue](SplatDeformationGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -51,7 +53,7 @@ Analysis of the Near-Wall Flow in a Turbine Cascade by Splat Visualization, p. 3
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

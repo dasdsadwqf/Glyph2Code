@@ -1,12 +1,12 @@
 # chung-rugby-sorting
 
-[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations](../../glyphs/chung-rugby-sorting/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
 The event icon is external artwork. The example record is provided without the raster preview.
 
 **Component**  [RugbySortingGlyph.vue](RugbySortingGlyph.vue)
 
-**Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+**Example**  [input.json](public-example/input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
 ~~~json
 {
@@ -28,6 +28,6 @@ The event icon is external artwork. The example record is provided without the r
 }
 ~~~
 
-**Instance**  `f808b556a873-p010-0464401e00:5` · [Instance metadata](../../glyphs/index.json)
+**Instance**  `f808b556a873-p010-0464401e00:5` · [Instance metadata](../../glyphs/chung-rugby-sorting/)
 
 Multi-Criteria Decision Analysis for Aiding Glyph Design, p. 10, Fig. I, panel E

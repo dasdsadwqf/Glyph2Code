@@ -1,8 +1,10 @@
 # tac-trainer
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/tac-trainer/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `tac-trainer` · **Catalog anchor** `4d2c38040daf-p007-31bc689ee2:1`
 
@@ -10,7 +12,7 @@ Tac-Trainer: A Visual Analytics System for IoT-based Racket Sports Training, p. 
 
 **Drawing source**  [TacTrainerGlyph.vue](TacTrainerGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -20,7 +22,7 @@ Tac-Trainer: A Visual Analytics System for IoT-based Racket Sports Training, p. 
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

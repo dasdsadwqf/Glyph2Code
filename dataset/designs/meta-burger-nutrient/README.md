@@ -1,8 +1,10 @@
 # meta-burger-nutrient
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/meta-burger-nutrient/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `meta-burger-nutrient` · **Catalog anchor** `edf2b597bc53-p008-1567f4ed28:1`
 
@@ -10,7 +12,7 @@ MetaGlyph: Automatic Generation of Metaphoric Glyph-based Visualization, p. 8, F
 
 **Drawing source**  [MetaNutrientAnchored.vue](MetaNutrientAnchored.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -26,7 +28,7 @@ MetaGlyph: Automatic Generation of Metaphoric Glyph-based Visualization, p. 8, F
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

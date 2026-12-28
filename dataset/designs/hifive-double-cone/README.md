@@ -1,8 +1,10 @@
 # hifive-double-cone
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/hifive-double-cone/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `hifive-double-cone` · **Catalog anchor** `fc5b9a60abac-p001-10e97ffcc1:9`
 
@@ -10,7 +12,7 @@ HiFiVE: A Hilbert Space Embedding of Fiber Variability Estimates for Uncertainty
 
 **Drawing source**  [HiFiveGlyph.vue](../_shared/hi-five/HiFiveGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -37,7 +39,7 @@ HiFiVE: A Hilbert Space Embedding of Fiber Variability Estimates for Uncertainty
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

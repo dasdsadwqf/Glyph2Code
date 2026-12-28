@@ -1,8 +1,10 @@
 # temporal-line
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/temporal-line/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `temporal-line` · **Catalog anchor** `fb7d2d132085-p003-015c67a2f5:2`
 
@@ -10,7 +12,7 @@ Evaluation of alternative glyph designs for time series data in a small multiple
 
 **Drawing source**  [TemporalGlyph.vue](../_shared/temporal/TemporalGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -39,7 +41,7 @@ Evaluation of alternative glyph designs for time series data in a small multiple
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

@@ -1,8 +1,10 @@
 # riseer-importance
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/riseer-importance/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `riseer-importance` · **Catalog anchor** `d7b8f5a8cb10-p005-661d0285d9:1`
 
@@ -10,7 +12,7 @@ RISeer: Inspecting the Status and Dynamics of Regional Industrial Structure via 
 
 **Drawing source**  [RiSeerImportanceGlyph.vue](RiSeerImportanceGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -31,7 +33,7 @@ RISeer: Inspecting the Status and Dynamics of Regional Industrial Structure via 
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

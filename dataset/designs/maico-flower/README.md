@@ -1,8 +1,10 @@
 # maico-flower
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/maico-flower/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `maico-flower` · **Reference source** `d29387e09875-p011-bbfec6f69a:216` · **Catalog anchor** `d29387e09875-p011-bbfec6f69a:1`
 
@@ -10,7 +12,7 @@ MAICO: A Visualization Design Study on AI-Assisted Music Composition, p. 11, Fig
 
 **Drawing source**  [FlowerGlyph.vue](FlowerGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -25,7 +27,7 @@ MAICO: A Visualization Design Study on AI-Assisted Music Composition, p. 11, Fig
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

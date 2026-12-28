@@ -1,8 +1,10 @@
 # hypermooc-element
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/hypermooc-element/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `hypermooc-element` · **Catalog anchor** `abd93d21537a-p010-861bf0ee72:5`
 
@@ -10,7 +12,7 @@ HyperMOOC: Augmenting MOOC Videos with Concept-based Embedded Visualizations, p.
 
 **Drawing source**  [HyperMoocElementGlyph.vue](HyperMoocElementGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -21,7 +23,7 @@ HyperMOOC: Augmenting MOOC Videos with Concept-based Embedded Visualizations, p.
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

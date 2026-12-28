@@ -1,8 +1,10 @@
 # dfseer-circle
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/dfseer-circle/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `dfseer-circle` · **Catalog anchor** `706b0c694b58-p005-027be79deb:1`
 
@@ -10,7 +12,7 @@ DFSeer: A Visual Analytics Approach to Facilitate Model Selection for Demand For
 
 **Drawing source**  [DFSeerGlyph.vue](../_shared/df-seer/DFSeerGlyph.vue) · [fixed-density-reference.js](../_shared/df-seer/fixed-density-reference.js)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -66,7 +68,7 @@ DFSeer: A Visual Analytics Approach to Facilitate Model Selection for Demand For
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

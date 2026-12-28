@@ -1,8 +1,10 @@
 # medicine-rrg
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/medicine-rrg/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `medicine-rrg` · **Catalog anchor** `f2659782a724-p004-19666c5a21:1`
 
@@ -10,7 +12,7 @@ Visualization of Medicine Prescription Behavior, p. 4, Fig. 4
 
 **Drawing source**  [MedicineRrgGlyph.vue](MedicineRrgGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -49,7 +51,7 @@ Visualization of Medicine Prescription Behavior, p. 4, Fig. 4
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

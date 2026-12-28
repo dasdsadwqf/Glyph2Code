@@ -1,8 +1,10 @@
 # poetry-radial
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/poetry-radial/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `poetry-radial` · **Catalog anchor** `65c555fb304b-p003-a4ae973b81:1`
 
@@ -10,7 +12,7 @@ Comparing Three Designs of Macro-Glyphs for Poetry Visualization, p. 3, Fig. 2, 
 
 **Drawing source**  [PoetryRadialGlyph.vue](PoetryRadialGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -60,7 +62,7 @@ Comparing Three Designs of Macro-Glyphs for Poetry Visualization, p. 3, Fig. 2, 
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

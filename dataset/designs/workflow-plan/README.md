@@ -1,8 +1,10 @@
 # workflow-plan
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/workflow-plan/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `workflow-plan` · **Catalog anchor** `d4f281d26eb7-p001-8b7b03f6e4:2`
 
@@ -10,7 +12,7 @@ FlowForge: Guiding the Creation of Multi-Agent Workflows with Design Space Visua
 
 **Drawing source**  [WorkflowGlyph.vue](../_shared/workflow/WorkflowGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -22,7 +24,7 @@ FlowForge: Guiding the Creation of Multi-Agent Workflows with Design Space Visua
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

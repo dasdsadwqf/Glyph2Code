@@ -1,8 +1,10 @@
 # viscitr-hotel
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/viscitr-hotel/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `viscitr-hotel` · **Reference source** `21b0be17ab8e-p006-4a34ebb9cd:1` · **Catalog anchor** `21b0be17ab8e-p004-c40710d0f5:1`
 
@@ -10,7 +12,7 @@ ViSCitR: Visual Summarization and Comparison of Hotel Reviews, p. 6, Fig. 4, pan
 
 **Drawing source**  [ViSCitRGlyph.vue](../_shared/vi-s-cit-r/ViSCitRGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -43,7 +45,7 @@ ViSCitR: Visual Summarization and Comparison of Hotel Reviews, p. 6, Fig. 4, pan
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

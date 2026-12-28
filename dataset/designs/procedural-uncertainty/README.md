@@ -1,12 +1,14 @@
 # procedural-uncertainty
 
-[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations](../../glyphs/procedural-uncertainty/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
-![Component rendering](example.png)
+![Component preview](public-example/example.png)
+
+*Component rendering for this catalog entry. See the source annotations for the original figure locations.*
 
 **Component**  [ProceduralUncertaintyGlyph.vue](ProceduralUncertaintyGlyph.vue)
 
-**Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+**Example**  [input.json](public-example/input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
 ~~~json
 {
@@ -28,6 +30,6 @@
 }
 ~~~
 
-**Instance**  `ecd7e58a5890-p008-d5638f718d:1` · [Instance metadata](../../glyphs/index.json)
+**Instance**  `ecd7e58a5890-p008-d5638f718d:1` · [Instance metadata](../../glyphs/procedural-uncertainty/)
 
 Procedural annotation of uncertain information, p. 8, Fig. 13, panel 第 1 行第 1 列

@@ -1,8 +1,10 @@
 # havior-topic
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/havior-topic/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `havior-topic` · **Catalog anchor** `dedf5b86fff8-p006-72ee6da733:1`
 
@@ -10,7 +12,7 @@ Save It for the “Hot” Day: An LLM-Empowered Visual Analytics System for Heat
 
 **Drawing source**  [HaviorTopicGlyph.vue](HaviorTopicGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -25,7 +27,7 @@ Save It for the “Hot” Day: An LLM-Empowered Visual Analytics System for Heat
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

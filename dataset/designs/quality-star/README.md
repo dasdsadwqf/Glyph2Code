@@ -1,8 +1,10 @@
 # quality-star
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/quality-star/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `quality-star` · **Catalog anchor** `75fee6a26451-p006-7db1b5f5b8:1`
 
@@ -10,7 +12,7 @@ Exploratory Visualization of Multivariate Data with Variable Quality, p. 6, Fig.
 
 **Drawing source**  [QualityStarGlyph.vue](QualityStarGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -28,7 +30,7 @@ Exploratory Visualization of Multivariate Data with Variable Quality, p. 6, Fig.
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

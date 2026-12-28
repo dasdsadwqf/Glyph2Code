@@ -1,8 +1,10 @@
 # staging-prediction
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/staging-prediction/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `staging-prediction` · **Catalog anchor** `9082b6073af1-p007-d4bc568825:5`
 
@@ -10,7 +12,7 @@ Visual Verification of Cancer Staging for Therapy Decision Support, p. 7, Fig. 5
 
 **Drawing source**  [StagingGlyph.vue](../_shared/staging/StagingGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -28,7 +30,7 @@ Visual Verification of Cancer Staging for Therapy Decision Support, p. 7, Fig. 5
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

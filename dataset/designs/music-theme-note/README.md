@@ -1,8 +1,10 @@
 # music-theme-note
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/music-theme-note/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `music-theme-note` · **Catalog anchor** `75c58c7c0f2e-p006-27578a5004:1`
 
@@ -10,7 +12,7 @@ Visualizing the Semantic Structure in Classical Music Works, p. 6, Fig. 9
 
 **Drawing source**  [MusicThemeVerticalReference.ts](MusicThemeVerticalReference.ts)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -23,7 +25,7 @@ Visualizing the Semantic Structure in Classical Music Works, p. 6, Fig. 9
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

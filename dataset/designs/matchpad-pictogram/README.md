@@ -1,12 +1,14 @@
 # matchpad-pictogram
 
-[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations](../../glyphs/matchpad-pictogram/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
-![Component rendering](example.png)
+![Component preview](public-example/example.png)
+
+*Component rendering for this catalog entry. See the source annotations for the original figure locations.*
 
 **Component**  [MatchpadPictogram.vue](MatchpadPictogram.vue)
 
-**Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+**Example**  [input.json](public-example/input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
 ~~~json
 {
@@ -20,6 +22,6 @@
 }
 ~~~
 
-**Instance**  `9168c810025e-p005-c564094ee6:1` · [Instance metadata](../../glyphs/index.json)
+**Instance**  `9168c810025e-p005-c564094ee6:1` · [Instance metadata](../../glyphs/matchpad-pictogram/)
 
 MatchPad: Interactive Glyph-Based Visualization for Real-Time Sports Performance Analysis, p. 5, Fig. 2, panel a

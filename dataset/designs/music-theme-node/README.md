@@ -1,12 +1,14 @@
 # music-theme-node
 
-[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations](../../glyphs/music-theme-node/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
-![Component rendering](example.png)
+![Component preview](public-example/example.png)
+
+*Component rendering for this catalog entry. See the source annotations for the original figure locations.*
 
 **Component**  [MusicThemeGlyph.vue](MusicThemeGlyph.vue)
 
-**Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+**Example**  [input.json](public-example/input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
 ~~~json
 {
@@ -54,6 +56,6 @@
 }
 ~~~
 
-**Instance**  `75c58c7c0f2e-p008-854180b677:1` · [Instance metadata](../../glyphs/index.json)
+**Instance**  `75c58c7c0f2e-p008-854180b677:1` · [Instance metadata](../../glyphs/music-theme-node/)
 
 Visualizing the Semantic Structure in Classical Music Works, p. 8, Fig. 14

@@ -1,8 +1,10 @@
 # qball-odf
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/qball-odf/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `qball-odf` · **Catalog anchor** `0d76f296386a-p008-69b7924b83:1`
 
@@ -10,7 +12,7 @@ Sparse q-ball imaging towards efficient visual exploration of HARDI data, p. 8, 
 
 **Drawing source**  [QBallOdfGlyph.vue](QBallOdfGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -64,7 +66,7 @@ Sparse q-ball imaging towards efficient visual exploration of HARDI data, p. 8, 
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

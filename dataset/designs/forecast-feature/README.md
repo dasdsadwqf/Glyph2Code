@@ -1,8 +1,10 @@
 # forecast-feature
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/forecast-feature/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `forecast-feature` · **Catalog anchor** `1171e1069971-p006-6a461f6cb6:1`
 
@@ -10,7 +12,7 @@ Visual Interpretation of Recurrent Neural Network on Multi-dimensional Time-seri
 
 **Drawing source**  [ForecastFeatureGlyph.vue](ForecastFeatureGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -20,7 +22,7 @@ Visual Interpretation of Recurrent Neural Network on Multi-dimensional Time-seri
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

@@ -1,12 +1,14 @@
 # diatom-variants
 
-[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations](../../glyphs/diatom-variants/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
-![Component rendering](example.png)
+![Component preview](public-example/example.png)
+
+*Component rendering for this catalog entry. See the source annotations for the original figure locations.*
 
 **Component**  [DiatomVariantGlyph.vue](DiatomVariantGlyph.vue)
 
-**Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+**Example**  [input.json](public-example/input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
 ~~~json
 {
@@ -29,6 +31,6 @@
 }
 ~~~
 
-**Instance**  `d1a0672e7e14-p001-af3ce17e64:1` · [Instance metadata](../../glyphs/index.json)
+**Instance**  `d1a0672e7e14-p001-af3ce17e64:1` · [Instance metadata](../../glyphs/diatom-variants/)
 
 Generative Design Inspiration for Glyphs with Diatoms, p. 1, Fig. 1

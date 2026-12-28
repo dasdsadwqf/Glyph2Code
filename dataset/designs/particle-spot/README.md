@@ -1,8 +1,10 @@
 # particle-spot
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/particle-spot/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `particle-spot` · **Catalog anchor** `022ea6dd8eb3-p004-e77f872632:1`
 
@@ -10,7 +12,7 @@ Pointillist and Glyph-based Visualization of Nanoparticles in Formation, p. 4, F
 
 **Drawing source**  [ParticleSpotGlyph.vue](ParticleSpotGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -19,7 +21,7 @@ Pointillist and Glyph-based Visualization of Nanoparticles in Formation, p. 4, F
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

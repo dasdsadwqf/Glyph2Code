@@ -1,10 +1,12 @@
 # ovis-sea-level-threshold
 
-[All tasks](../../../../benchmark/) · [Design index](../../) · [Semantics](../description.json) · [Protocol](../../../../PROTOCOL.md)
+[All tasks](../../../../benchmark/) · [Design index](../../) · [Source annotations](../../../glyphs/ovis/) · [Field meanings](../metadata/description.json) · [Protocol](../../../../PROTOCOL.md)
 
 Other tasks for this design · [ovis](../eddy-classification/)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `ovis` · **Reference source** `d7002d7c1572-p004-5b9d7a2630:1` · **Catalog anchor** `281638b43de0-p006-0b9b02eeca:1`
 
@@ -12,7 +14,7 @@ Visual analysis of uncertainties in ocean forecasts for planning and operation o
 
 **Drawing source**  [OvisGlyph.vue](../OvisGlyph.vue) · [ovis.ts](../ovis.ts) · [adaptRiskRecord.mjs](../adaptRiskRecord.mjs)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -42,7 +44,7 @@ Visual analysis of uncertainties in ocean forecasts for planning and operation o
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

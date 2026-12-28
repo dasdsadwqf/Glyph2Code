@@ -1,10 +1,12 @@
 # lbsn-anonymization-displacement
 
-[All tasks](../../../../benchmark/) · [Design index](../../) · [Semantics](../description.json) · [Protocol](../../../../PROTOCOL.md)
+[All tasks](../../../../benchmark/) · [Design index](../../) · [Source annotations](../../../glyphs/lbsn-anonymization/) · [Field meanings](../metadata/description.json) · [Protocol](../../../../PROTOCOL.md)
 
 Other tasks for this design · [lbsn-anonymization-degree](../degree/)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `lbsn-anonymization` · **Reference source** `24d6fe98c5b3-p006-16d43323fe:4` · **Catalog anchor** `24d6fe98c5b3-p006-16d43323fe:1`
 
@@ -12,7 +14,7 @@ Using Visualization to Explore Original and Anonymized LBSN Data, p. 6, Fig. 5, 
 
 **Drawing source**  [LbsnAnonymizationGlyph.vue](../LbsnAnonymizationGlyph.vue) · [lbsn-anonymization.ts](../lbsn-anonymization.ts)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -67,7 +69,7 @@ Using Visualization to Explore Original and Anonymized LBSN Data, p. 6, Fig. 5, 
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

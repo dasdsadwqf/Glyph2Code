@@ -1,8 +1,10 @@
 # concept-eva-glyph
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/concept-eva-glyph/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `concept-eva-glyph` · **Catalog anchor** `43b033a2e31f-p002-3d4de6785c:1`
 
@@ -10,7 +12,7 @@ ConceptEVA: Concept-Based Interactive Exploration and Customization of Document 
 
 **Drawing source**  [ConceptEvaGlyph.vue](ConceptEvaGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -27,7 +29,7 @@ ConceptEVA: Concept-Based Interactive Exploration and Customization of Document 
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

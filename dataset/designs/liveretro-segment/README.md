@@ -1,13 +1,15 @@
 # liveretro-segment
 
-[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations](../../glyphs/liveretro-segment/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
-![Component rendering](example.png)
+![Component preview](public-example/example.png)
+
+*Component rendering for this catalog entry. See the source annotations for the original figure locations.*
 
 **Component**  [LiveRetroSegmentGlyph.vue](LiveRetroSegmentGlyph.vue)
 
-**Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+**Example**  [input.json](public-example/input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
-**Instance**  `7a6e2613fd71-p006-05dc088318:1` · [Instance metadata](../../glyphs/index.json)
+**Instance**  `7a6e2613fd71-p006-05dc088318:1` · [Instance metadata](../../glyphs/liveretro-segment/)
 
 LiveRetro: Visual Analytics for Strategic Retrospect in Livestream E-Commerce, p. 6, Fig. 4, panel A

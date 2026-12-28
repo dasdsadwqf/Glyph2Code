@@ -1,8 +1,10 @@
 # finger-treemap
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/finger-treemap/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `finger-treemap` · **Catalog anchor** `50d1d9d2c766-p011-457493ba11:15`
 
@@ -10,7 +12,7 @@ Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitati
 
 **Drawing source**  [FingerTreemapGlyph.vue](FingerTreemapGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -26,7 +28,7 @@ Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitati
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

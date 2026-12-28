@@ -1,8 +1,10 @@
 # targetvue-thread
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/targetvue-thread/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `targetvue-thread` · **Catalog anchor** `14bb89116ad2-p015-edb5669e05:3`
 
@@ -10,7 +12,7 @@ Survey on Visual Analysis of Event Sequence Data, p. 15, Fig. 9
 
 **Drawing source**  [TargetVueThreadGlyph.vue](TargetVueThreadGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -22,7 +24,7 @@ Survey on Visual Analysis of Event Sequence Data, p. 15, Fig. 9
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

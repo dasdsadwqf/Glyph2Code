@@ -1,8 +1,10 @@
 # tensor-superellipsoid
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/tensor-superellipsoid/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `tensor-superellipsoid` · **Catalog anchor** `6fa79f5d4fde-p002-e17656f384:145`
 
@@ -10,7 +12,7 @@ An Evaluation of Glyph Perception for Real Symmetric Traceless Tensor Properties
 
 **Drawing source**  [PositiveTensorGlyph.vue](PositiveTensorGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -20,7 +22,7 @@ An Evaluation of Glyph Perception for Real Symmetric Traceless Tensor Properties
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

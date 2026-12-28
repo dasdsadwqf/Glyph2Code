@@ -1,8 +1,10 @@
 # schultz-reynolds
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/schultz-reynolds/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `schultz-reynolds` · **Catalog anchor** `e1a9ebb01b47-p007-4a6184388c:2`
 
@@ -10,7 +12,7 @@ Superquadric Glyphs for Symmetric Second-Order Tensors, p. 7, Fig. 7
 
 **Drawing source**  [SchultzTensorGlyph.vue](../_shared/schultz-tensor/SchultzTensorGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -22,7 +24,7 @@ Superquadric Glyphs for Symmetric Second-Order Tensors, p. 7, Fig. 7
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

@@ -1,12 +1,14 @@
 # biofabric-motif-graph
 
-[Design index](../) · [Semantics](description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations](../../glyphs/biofabric-motif-graph/) · [Field meanings](metadata/description.json) · Catalog only · No scored task
 
-![Component rendering](example.png)
+![Component preview](public-example/example.png)
+
+*Component rendering for this catalog entry. See the source annotations for the original figure locations.*
 
 **Component**  [BioFabricMotifGlyph.vue](../_shared/bio-fabric-motif/BioFabricMotifGlyph.vue)
 
-**Example**  [input.json](input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+**Example**  [input.json](public-example/input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
 ~~~json
 {
@@ -57,6 +59,6 @@
 }
 ~~~
 
-**Instance**  `6c6cebf05c99-p003-f61507d3d8:1` · [Instance metadata](../../glyphs/index.json)
+**Instance**  `6c6cebf05c99-p003-f61507d3d8:1` · [Instance metadata](../../glyphs/biofabric-motif-graph/)
 
 Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation, p. 3, Fig. 4, panel a

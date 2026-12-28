@@ -1,8 +1,10 @@
 # shortcutlens-blocks
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/shortcutlens-blocks/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `shortcutlens-blocks` · **Catalog anchor** `9926799e074c-p005-9533d032a9:1`
 
@@ -10,7 +12,7 @@ ShortcutLens: A Visual Analytics Approach for Exploring Shortcuts in Natural Lan
 
 **Drawing source**  [ShortcutLensBlocksGlyph.vue](ShortcutLensBlocksGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -20,7 +22,7 @@ ShortcutLens: A Visual Analytics Approach for Exploring Shortcuts in Natural Lan
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

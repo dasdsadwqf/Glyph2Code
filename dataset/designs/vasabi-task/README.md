@@ -1,8 +1,10 @@
 # vasabi-task
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/vasabi-task/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `vasabi-task` · **Catalog anchor** `c3aab5bf8178-p006-cbe7ddce0d:1`
 
@@ -10,7 +12,7 @@ VASABI: Hierarchical User Profiles for Interactive Visual User Behaviour Analyti
 
 **Drawing source**  [VasabiTaskGlyph.vue](VasabiTaskGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -29,7 +31,7 @@ VASABI: Hierarchical User Profiles for Interactive Visual User Behaviour Analyti
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

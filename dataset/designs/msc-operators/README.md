@@ -1,8 +1,10 @@
 # msc-operators
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Semantics](description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations](../../glyphs/msc-operators/) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
 
-![Reference rendering](example.png)
+![Rendered example](public-example/example.png)
+
+*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
 
 **Design** `msc-operators` · **Catalog anchor** `f9cac1fbd889-p005-71bc335285:2`
 
@@ -10,7 +12,7 @@ Manipulable Semantic Components: a Computational Representation of Data Visualiz
 
 **Drawing source**  [MscOperatorsGlyph.vue](MscOperatorsGlyph.vue)
 
-**Public record**  [contract.json](contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
 
 ~~~json
 {
@@ -42,7 +44,7 @@ Manipulable Semantic Components: a Computational Representation of Data Visualiz
 }
 ~~~
 
-[Legal domain](domain.json) · [Source, fixed settings and runtime](reference.json)
+[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
 
 ### Run from the repository root
 

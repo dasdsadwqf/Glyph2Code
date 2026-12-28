@@ -45,23 +45,23 @@ python evaluation/test_protocol.py
 
 ## 渲染和评分
 
-评分入口为 Node.js 24.14+，使用 Playwright Core 和 C++17 原生扩展。已在 Windows Edge 159.0.4402.78 验证。评分所需的 `runtime` 和 `inputs` 分包可以按上文安装，也可以核对[压缩包校验值](scripts/assets.json)后直接解压到仓库根目录。评分进程直接读取冻结输入，不启动 Python。
+安装 Node.js 24.14+ 和 npm 后，第一条命令安装软件依赖。安装程序优先使用本机 Edge，否则下载 Playwright 匹配的 Chromium 无头浏览器。可在安装和运行时均设置 `GLYPH_BROWSER=chromium` 或 `msedge` 固定选择。Linux 可能另需系统库。浏览器已自行配好时可用 `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` 跳过浏览器准备和检查。
 
-Windows 在 Visual Studio x64 开发者命令提示符下编译。编译脚本查找本机头文件与 node-gyp 缓存，找不到时将 `NODE_SDK` 设为含 `include/node/node_api.h` 和 `x64/node.lib` 的对应版本 SDK 目录。仅在隔离环境运行审查过的提交。
+第二条命令安装评分用的冻结数据包，核对压缩包和文件树的 SHA-256。已有本地包时可追加 `--local 路径`。中断后重新运行即可，已有且被修改的文件会保留并报错。省略包名会同时安装历史数值归档。仅在隔离环境运行审查过的提交。
 
 ```sh
-npm ci --ignore-scripts
-npm run build:metric
+npm ci
+npm run setup -- runtime inputs
 npm test
 node evaluation/evaluate.mjs C --reference target.png --index 0
 node evaluation/evaluate.mjs C --vue examples/smartadp/Complete.vue --vue examples/smartadp/Incomplete.vue
 ```
 
-同一任务下可重复传入 `--vue` 或 `--piccl`，单份输出对象，多份按顺序输出数组。默认最多 4 个浏览器，`--workers 1` 切回串行。多次调用可共用 [EvaluationSession](PROTOCOL.md)，按任务连续运行。最多缓存当前任务的 128 张参考图，像素占用上限 512 MiB。
+同一任务下可重复传入 `--vue` 或 `--piccl`，单份输出对象，多份按顺序输出数组。默认最多 4 个浏览器，`--workers 1 --depth 1` 切回串行。多次调用可共用 [EvaluationSession](PROTOCOL.md)，按任务连续运行。默认最多两份提交在途。相邻同任务共享参考缓存，完整 128 张占 512 MiB。跨任务交接时可能短暂持有两套缓存。使用 `--depth 1` 限制在途提交，`--policy static|queue|steal` 选择静态分组、共享队列或工作窃取。
 
 每份确定性提交单独检查一次公开样例。对含随机数或时间等信号的提交保留逐组检查，其他有状态组件可显式加 `--repeat-public`。每组最多 16 条，在浏览器内依次重新挂载，分小批回传，保留逐组背景判断及失败编号。
 
-扩展自动选择 AVX2，源码或平台变化后需重编。设置 `GLYPH_RENDER_TEST=1` 后运行 `npm test` 可加测真实浏览器。比较时请统一渲染版本。历史表格仍从原始误差归档复算。三个依赖原刊素材的任务可按[操作说明](PROTOCOL.md#local-artwork)用独立工具在内存中准备素材。
+在线程内使用仓库自带的 WebAssembly SIMD 算子，不支持时回退纯 JS，也可以设置 `GLYPH_KERNEL=js`。实时评分无需 Python、本机编译器或 GPU。设置 `GLYPH_RENDER_TEST=1` 后运行 `npm test` 可加测真实浏览器。比较时请统一渲染版本。历史表格仍从原始误差归档复算。三个依赖原刊素材的任务可按[操作说明](PROTOCOL.md#local-artwork)用独立工具在内存中准备素材。
 
 每条输入按 1024 × 1024 透明底渲染，比较前景覆盖和重叠部分的颜色。失败位置误差记为 1。每项先对 128 条误差做指数聚合，再对 571 项等权平均。详见[复现协议](PROTOCOL.md)。
 

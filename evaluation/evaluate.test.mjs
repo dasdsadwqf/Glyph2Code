@@ -186,3 +186,19 @@ test('one reference writer, waiting jobs recover from failure',async()=>{
   assert.equal(results[1].value.hit,false)
   assert.equal(results[2].value.hit,true)
 })
+test('a changed browser cannot contribute public or cached evidence', async()=>{
+  const s=new EvaluationSession()
+  const reply=v=>({browser:v,stats:{referencePages:0,submissionPages:0,publicPages:1,transfers:1,hits:0}})
+  s.collect(reply('159'))
+  assert.throws(()=>s.collect(reply('160')),/version mismatch/)
+  assert.equal(s.stats.publicPages,1)
+  await s.close()
+})
+test('a version mismatch never publishes a cache entry',async()=>{
+  const {Dispatch}=await import('./rendering/dispatch.mjs')
+  const slot={owner:0}
+  const lane={async send(){return {target:new SharedArrayBuffer(16)}}}
+  const pool=new Dispatch([lane],'static',()=>{throw Error('version mismatch')})
+  await assert.rejects(pool.send({},slot),/version mismatch/)
+  assert.equal(slot.images,undefined)
+})

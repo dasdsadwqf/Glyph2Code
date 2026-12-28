@@ -1,6 +1,6 @@
 import {endianness} from 'node:os'
-if(endianness()!=='LE')throw Error('Little-endian RGBA required')
 import {portable} from './portable.mjs'
+if(endianness()!=='LE')throw Error('Little-endian RGBA required')
 export const kernel=portable
 const size=1024*1024*4
 export function decode(data) {

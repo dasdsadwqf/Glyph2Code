@@ -22,7 +22,7 @@ For each task and zero-based draw index, the generator derives its random stream
 
 The check against [ordered hashes](experiments/input-digests.json) protects the published run. For an independent sampling experiment, pass a policy dictionary to `sample(design, policy)` in [sampler.py](evaluation/sampling/sampler.py) and use a separate output directory. Changing a policy does not change the archived comparison.
 
-The scoring path `direct-rgba-v1` reads both sides through Canvas. SVG uses Chromium's `drawElementImage` and `requestPaint`. Canvas references use a fitted `drawImage` with snapped edges. Pixel transfer uses raw RGBA or lossless run lengths. Unsupported readout raises an error. The C++ kernel uses integer sums with AVX2 where available. The JSON fields `renderer`, `kernel` and `browser` identify the configuration. Compilation can fail before a browser starts.
+The scoring path `direct-rgba-v1` reads both sides through Canvas. SVG uses Chromium's `drawElementImage` and `requestPaint`. Canvas references use a fitted `drawImage` with snapped edges. Pixel transfer uses raw RGBA or lossless run lengths. Unsupported readout raises an error. A bundled [WebAssembly SIMD module](evaluation/scoring/metric.wasm) computes the three integer sums. Alpha sums fit in 32 bits and weighted color uses 64-bit accumulation. The JS fallback uses exact integers below 2^53. The [WAT source](evaluation/scoring/metric.wat) can be rebuilt by maintainers with wabt 1.0.39 (`wat2wasm metric.wat -o metric.wasm`). Exponential terms and the final logarithm use 40 decimal digits internally and round to binary64 before compensated summation and final division, respectively. The JSON fields `renderer`, `kernel` and `browser` identify the configuration. Compilation can fail before a browser starts.
 
 The v1.2.0 evaluator used transparent PNG screenshots. Direct readout can change edge coverage, particularly for thin strokes. Compare submissions using the same renderer, browser and fonts. To reproduce archived tables use the stored losses. To inspect the older rendering code check out tag `v1.2.0`.
 
@@ -32,16 +32,19 @@ The scoring entry point uses a persistent Node.js compiler and a pool of Node wo
 import { EvaluationSession } from './evaluation/evaluate.mjs'
 const session = new EvaluationSession({ workers: 4 })
 try {
-  for (const file of ['Complete.vue', 'Incomplete.vue']) {
-    const result = await session.score('C', 'examples/smartadp/' + file)
-    console.log(file, result.score, result.failed)
-  }
+  const files = ['Complete.vue', 'Incomplete.vue']
+  const results = await session.scoreMany(files.map(file => ({
+    task: 'C', path: 'examples/smartadp/' + file
+  })))
+  results.forEach((r,i) => console.log(files[i], r.score, r.failed))
 } finally {
   await session.close()
 }
 ```
 
-Submit a PiCCL factory with `session.score(task, path, {piccl:true})`. The session checks the frozen input pack, contract and program hashes. It caches only the current task's reference frames by task, payload, bundle, group position and ordered records. The public submission page provides immutable evidence for that submission only. Each group decides independently whether to remove the background. The evaluator repeats the probe for common time and random APIs. This source check cannot prove determinism. Use `--repeat-public` or `{reusePublic:false}` for any other stateful code.
+Submit a PiCCL factory with `session.score(task, path, {piccl:true})`. The session checks the frozen input pack, contract and program hashes. Consecutive tasks with the same reference share immutable, session-local frames keyed by task, payload, bundle, group offset and ordered records. Each full task needs up to 512 MiB of cached pixels. Changing designs with two active submissions can briefly keep both sets. A browser version change aborts the call. Restart the session with a consistent browser. The public submission page provides immutable evidence for that submission only. Each group decides independently whether to remove the background. The evaluator repeats the probe for common time and random APIs. This source check cannot prove determinism. Use `--repeat-public` or `{reusePublic:false}` for any other stateful code.
+
+Use `scoreMany` or repeated CLI file options to overlap preparation and compilation with active rendering. `depth` (CLI `--depth`) bounds in-flight submissions to 1 or 2. `policy` (`--policy`) accepts `static` (assigned lanes), `queue` (first eligible group), or `steal` (own groups first, then the longest pending queue). A single compiler prepares submissions in order. Rendering workers score their own groups and only completed reference frames cross worker boundaries. Results follow input order. Separate API calls are serialized. Save returned batches outside the evaluator and resume at the first unsaved batch. The CLI has no persistent checkpoint.
 
 Each page receives at most 16 inputs at once. It processes them in order with the original per-record unmount, mount, font and paint barriers. Responses carry local indices and return at most four frames at a time, with an earlier flush for large transfers. A failed render keeps its position. Invalid transfers stop the evaluation.
 
@@ -53,7 +56,7 @@ $$
 \ell=\frac{\sum_p (u_p-m_p)+\sum_p m_p\lVert R_p-G_p\rVert_1/3}{\sum_p u_p}.
 $$
 
-If both foregrounds are empty the error is zero. A failed frame receives 1. An invalid submission receives 1 at every position. A reference or infrastructure error should be investigated separately. See [native metric](evaluation/scoring/metric.cpp) and [group policy](evaluation/rendering/groups.mjs).
+If both foregrounds are empty the error is zero. A failed frame receives 1. An invalid submission receives 1 at every position. A reference or infrastructure error should be investigated separately. See [portable metric](evaluation/scoring/portable.mjs) and [group policy](evaluation/rendering/groups.mjs).
 
 $$
 E_d=\frac{1}{8}\log\!\left(\frac{1}{128}\sum_{i=1}^{128}\exp(8\ell_{d,i})\right),\qquad

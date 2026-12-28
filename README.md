@@ -59,13 +59,13 @@ For the main table alone, install NumPy and run `python scripts/setup.py --only 
 
 ## Render a component
 
-The evaluator runs in Node.js 24.14+ with a C++17 Node-API addon and Playwright Core. Use the installed Edge browser (tested on Windows with 159.0.4402.78). Install the pinned runtime and input packs first. If you skipped the full setup, extract [runtime](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.1.0/glyph2code-runtime-v1.1.0.zip) and [inputs](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.1.0/glyph2code-inputs-v1.1.0.zip) at the repository root after checking [their SHA-256 digests](scripts/assets.json). The scoring process reads the frozen draws and verifies their digests. It never starts Python.
+Use Node.js 24.14+ and npm. The first command installs the software. It uses installed Microsoft Edge when detected, otherwise it downloads Playwright's matching Chromium headless shell. To choose explicitly, set `GLYPH_BROWSER=msedge` or `GLYPH_BROWSER=chromium` for both installation and scoring. Linux may require browser system libraries. With a pre-provisioned browser, `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` skips the installation probe.
 
-Run the build in the x64 Visual Studio Developer Command Prompt on Windows. On Linux, use `c++` or set `CXX`. The build looks for Node development files in the standard header or node-gyp cache directories. If needed, set `NODE_SDK` to a directory containing `include/node/node_api.h` and, on Windows, `x64/node.lib` for the installed Node version.
+The second command installs the frozen data, checking archive and extracted tree hashes. Add `--local /path/to/zips` for offline setup. Rerun after a network interruption. Existing modified packs are preserved. Omit the pack names to also install historical results.
 
 ```sh
-npm ci --ignore-scripts
-npm run build:metric
+npm ci
+npm run setup -- runtime inputs
 npm test
 node evaluation/evaluate.mjs C --example public.png
 node evaluation/evaluate.mjs C --reference target.png --index 0
@@ -74,9 +74,9 @@ node evaluation/evaluate.mjs C --vue examples/smartadp/Complete.vue --vue exampl
 
 Use `--piccl factory.js` for a PiCCL factory. Run only reviewed submissions in an isolated environment. Browser contexts do not safely sandbox arbitrary code. Use `--repeat-public` if output may depend on time, random state or side effects. Use `--channel chromium` with a compatible Playwright Chromium installation. Pixel results depend on browser and fonts.
 
-Repeat `--vue` or `--piccl` for multiple submissions of the same kind. A single submission returns a JSON object. Multiple submissions return an ordered array. The default pool runs up to four workers. Use `--workers 1` for serial scoring. For a long run keep one [EvaluationSession](PROTOCOL.md) open and group submissions by task. It retains up to 128 reference frames (512 MiB) for one task. Each group uses a fresh offline context.
+Repeat `--vue` or `--piccl` for multiple submissions of the same kind. A single submission returns a JSON object. Multiple submissions return an ordered array. The default pool runs up to four workers. Use `--workers 1 --depth 1` for serial scoring. For a long run keep one [EvaluationSession](PROTOCOL.md) open and group submissions by task. Up to two submissions overlap by default. Consecutive submissions for the same task share up to 128 reference frames (512 MiB). Each group uses a fresh offline context.
 
-The kernel selects AVX2 on supported CPUs. Rebuild after a source or platform change. Set `GLYPH_RENDER_TEST=1` before `npm test` for a real browser test. Direct readout requires `drawElementImage`, `requestPaint` and `Uint8Array.toBase64`. Three tasks need [private artwork](PROTOCOL.md#local-artwork) prepared separately. Sampling experiments and historical table reproduction are offline Python tools.
+The live scorer uses a bundled WebAssembly SIMD module with a JavaScript fallback. Set `GLYPH_KERNEL=js` to force JavaScript. Scoring requires no local compiler, GPU or Python. Set `GLYPH_RENDER_TEST=1` before `npm test` for a real browser test. Direct readout requires `drawElementImage`, `requestPaint` and `Uint8Array.toBase64`. Three tasks need [private artwork](PROTOCOL.md#local-artwork) prepared separately. Sampling experiments and historical table reproduction are offline Python tools.
 
 ## Reproduction scope
 

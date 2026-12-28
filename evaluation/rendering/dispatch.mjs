@@ -1,13 +1,14 @@
 // Queue only complete groups. A running browser page never changes owners.
 export class Dispatch {
-  constructor(lanes,policy) {
+  constructor(lanes,policy,accept=()=>{}) {
+    this.accept=accept
     this.lanes=lanes
     this.policy=policy
     this.queue=[]
     this.busy=new Set()
     this.writing=new Set()
     this.metrics={busyMs:lanes.map(()=>0),groups:lanes.map(()=>0),steals:0,
-      compileMs:0,overlapMs:0,waitMs:0,peakPending:0,tailMs:[]}
+      compileMs:0,overlapMs:0,waitMs:0,peakPending:0,completionSpreadMs:[]}
   }
   updateClock(){
     const now=performance.now()
@@ -63,13 +64,14 @@ export class Dispatch {
       this.pump()
     }
     this.lanes[i].send(message).then(reply=>{
+      // Validate the browser before publishing immutable reference bytes.
+      this.accept(reply)
       if(slot&&reply.target){
         slot.images=reply.target
         slot.owner=i
         delete reply.target
       }
-      done()
       job.resolve(reply)
-    },error=>{done();job.reject(error)})
+    }).catch(job.reject).finally(done)
   }
 }

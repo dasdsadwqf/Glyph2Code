@@ -119,6 +119,8 @@ export class EvaluationSession {
     return this.lanes.slice(0,wanted)
   }
   collect(reply){
+    this.browser??=reply.browser
+    if(!reply.browser||reply.browser!==this.browser)throw Error('Browser version mismatch. Start a new session.')
     for(const k of Object.keys(this.stats))this.stats[k]+=reply.stats[k]
     return reply
   }
@@ -135,8 +137,8 @@ export class EvaluationSession {
       if(!Number.isInteger(count)||count<1||count>samples)throw Error('Invalid sample count')
       return Math.ceil(count/group)
     })
-    const lanes=await this.workers(sizes.reduce((a,b)=>Math.max(a,b),0))
-    const dispatch=new Dispatch(lanes,this.policy)
+    const lanes=await this.workers(sizes.reduce((a,b)=>Math.max(a,b),Math.min(this.depth,requests.length)))
+    const dispatch=new Dispatch(lanes,this.policy,r=>this.collect(r))
     const start=performance.now()
     const pending=new Set(),results=[]
     let fault
@@ -197,7 +199,7 @@ export class EvaluationSession {
     try {
       if(reusePublic && canShare(source)){
         const reply=await dispatch.send({...submission,kind:'public'})
-        const probe=this.collect(reply).probe
+        const probe=reply.probe
         if(probe.evidence.timedOut)parts[0].part.probe=probe
         else submission.publicProbe=probe
       }
@@ -205,10 +207,9 @@ export class EvaluationSession {
       const replies=await settle(parts.map(async({part,slot})=>{
         const reply=await dispatch.send({...ref,...submission,kind:'score',parts:[part]},slot)
         ends.push(performance.now())
-        return this.collect(reply)
+        return reply
       }))
-      dispatch.metrics.tailMs.push(ends.at(-1)-ends[0])
-      if(new Set(replies.map(r=>r.browser)).size!==1)throw Error('Browser version mismatch')
+      dispatch.metrics.completionSpreadMs.push(ends.at(-1)-ends[0])
       const row=combine(name,count,replies.flatMap(r=>r.parts))
       if(this.config.trace){
         row.refs=replies.flatMap(r=>r.refs)

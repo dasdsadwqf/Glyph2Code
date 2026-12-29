@@ -32,7 +32,7 @@ The paper uses grouped resampling of 317 sources with 10,000 replicates. The mai
 
 ## Replay archived code
 
-The local distribution includes `artifacts/Glyph2Code-English-20261229-submissions.zip`. A source checkout alone has the inventory. Supply the matching ZIP at that path or use `--archive PATH`. The ZIP must have SHA-256 `1e3eb22993b9da54216378d70248f76e7996d375c7649e5bca44d83786c192c2`. A submission lives at `submissions/<model>/<method>/<task>.vue` or `.js` for PiCCL. For example, `submissions/glm-5.4/direct/C.vue` pairs with [SmartAdP C](../dataset/designs/C/). Use `npm run replay` or `npm run verify:paper -- --archive PATH` to verify every source without executing it.
+The [complete reproduction kit](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.3.0-rc.1/Glyph2Code-1.3.0-rc.1-English.zip) includes `artifacts/Glyph2Code-English-20261229-submissions.zip`. A source checkout alone has the inventory. Supply the [matching ZIP](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.3.0-rc.1/Glyph2Code-English-20261229-submissions.zip) at that path or use `--archive PATH`. The ZIP must have SHA-256 `1e3eb22993b9da54216378d70248f76e7996d375c7649e5bca44d83786c192c2`. A submission lives at `submissions/<model>/<method>/<task>.vue` or `.js` for PiCCL. For example, `submissions/glm-5.4/direct/C.vue` pairs with [SmartAdP C](../dataset/designs/C/). Use `npm run replay` or `npm run verify:paper -- --archive PATH` to verify every source without executing it.
 
 | Generation outcome | Count | Treatment |
 | --- | ---: | --- |

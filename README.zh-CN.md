@@ -28,6 +28,10 @@
 
 ## 复算四个模型和七种方法
 
+[**完整复现包**](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.3.0-rc.1/Glyph2Code-1.3.0-rc.1-English.zip) · [单独下载模型源码](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.3.0-rc.1/Glyph2Code-English-20261229-submissions.zip) · [校验值与版本说明](https://github.com/dasdsadwqf/Glyph2Code/releases/tag/v1.3.0-rc.1)
+
+完整包已包含仓库、参考程序、留出输入和模型源码，下载这一份即可。GitHub 自动生成的源码压缩包不含上述配套资源。
+
 默认使用 **english-20261229** 英文实验。请在仓库根目录使用 Node.js 24.14+ 和 npm。下列命令都不调用模型。
 
 ```sh

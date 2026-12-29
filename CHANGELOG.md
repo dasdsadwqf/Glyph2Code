@@ -1,6 +1,6 @@
 # Changes
 
-## 1.3.0-rc.1 · local candidate
+## [1.3.0-rc.1](https://github.com/dasdsadwqf/Glyph2Code/releases/tag/v1.3.0-rc.1) · release candidate
 
 - The default comparison uses the English 571-task run of 2026-12-29. Archived measurements, probe losses, submission identities, example panels and expected paper outputs are tracked separately from new results.
 - The Node.js runner can verify aggregate statistics, replay code from a checked source ZIP and evaluate a directory of third-party submissions. Resume checks bind configuration, inputs and browser version.

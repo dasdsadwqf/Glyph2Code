@@ -33,6 +33,10 @@ For example, [task C](benchmark/tasks.json) selects [design C](dataset/designs/C
 
 ## Reproduce the results
 
+[**Complete reproduction kit**](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.3.0-rc.1/Glyph2Code-1.3.0-rc.1-English.zip) · [Model submissions only](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.3.0-rc.1/Glyph2Code-English-20261229-submissions.zip) · [Checksums and release notes](https://github.com/dasdsadwqf/Glyph2Code/releases/tag/v1.3.0-rc.1)
+
+The complete kit includes the repository, reference runtime, held-out inputs and the submissions ZIP. Download it once. GitHub's automatic source archive omits the additional assets.
+
 The default run is **english-20261229**. Use Node.js 24.14+ and npm. Run commands at the repository root. None of the commands below makes a model request.
 
 ```sh

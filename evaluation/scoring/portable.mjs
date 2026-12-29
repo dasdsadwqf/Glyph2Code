@@ -100,8 +100,10 @@ function probable(buf){
   for(let y=up+1;y<down;y++)for(let x=left+1;x<right;x++)if(a[side*y+x]>>>24!==255)return false
   return true
 }
-function aggregate(values,lambda){
-  if(!Array.isArray(values)||!values.length||values.length>128||!(lambda>0&&lambda<=700))throw Error('Invalid aggregation')
+function aggregate(values,lambda,diagnosticSize=0){
+  // The archived qball-raw diagnostic has 129 probes. Ordinary draws stay capped at 128.
+  const limit=diagnosticSize===129?129:128
+  if(!Array.isArray(values)||!values.length||values.length>limit||!(lambda>0&&lambda<=700))throw Error('Invalid aggregation')
   const partials=[]
   for(const v of values){
     if(typeof v!=='number'||!(v>=0&&v<=1))throw Error('Invalid loss')

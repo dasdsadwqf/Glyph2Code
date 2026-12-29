@@ -1,19 +1,23 @@
 import {existsSync,mkdirSync,readFileSync} from 'node:fs'
 import {join} from 'node:path'
-import {checkEnglish,LanguageHold,methods,models,parents,request,sha} from './requests.mjs'
+import {checkEnglish,LanguageHold,models,request,sha} from './requests.mjs'
+import {methodFor,methodIds} from '../methods/registry.mjs'
 import {parseStage} from './responses.mjs'
 import {withLedger,jobPath,pin,record,read} from './ledger.mjs'
 
-const twoStages=k=>k==='plan'||k==='critique'
 export function expand(selected){
-  const required=new Set([...selected,...selected.map(k=>parents[k])])
-  return methods.filter(k=>required.has(k))
+  const required=new Set(selected)
+  for(const id of selected){
+    const {parent}=methodFor(id)
+    if(parent)required.add(parent)
+  }
+  return methodIds().filter(k=>required.has(k))
 }
 export function plan({tasks,models:chosen,methods:selected}){
   const work=expand(selected)
   const pairs=tasks.length*chosen.length
   return {tasks:tasks.length,models:chosen,methods:work,configurations:pairs*work.length,
-    maxRequests:pairs*work.reduce((sum,k)=>sum+(twoStages(k)?2:1),0)}
+    maxRequests:pairs*work.reduce((sum,k)=>sum+(methodFor(k).parseNote?2:1),0)}
 }
 function approvals(out){
   const path=join(out,'approved-images.json')
@@ -26,7 +30,7 @@ function validate(options){
   const count=(n,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=1&&n<=max
   if(!count(options.rpm,60000)||!count(options.budget)||!count(options.maxCalls)||!count(options.concurrency,32))
     throw Error('Invalid generation limits')
-  for(const [selected,known] of [[options.models,models],[options.methods,methods],[options.tasks,null]]){
+  for(const [selected,known] of [[options.models,models],[options.methods,methodIds()],[options.tasks,null]]){
     if(!Array.isArray(selected)||selected.length<1||new Set(selected).size!==selected.length||
        selected.some(x=>typeof x!=='string'||(known?!known.includes(x):!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(x))))
       throw Error('Invalid selection')
@@ -36,7 +40,8 @@ function validate(options){
 
 async function draftFor({files,job,parent,options,approved,pending}){
   const {task,model,method}=job
-  const dir=jobPath(options.out,{task,model,method:parents[method]})
+  const draftMethod=methodFor(method).parent
+  const dir=jobPath(options.out,{task,model,method:draftMethod})
   const memo=join(dir,'preview.json'), png=join(dir,'feedback.png')
   const {example,options:fixed,fixedOptions,propsType}=JSON.parse(files['contract.json'])
   let meta
@@ -73,7 +78,7 @@ async function draftFor({files,job,parent,options,approved,pending}){
     if(check.sha!==meta.screen)throw Error('Mismatched screen check')
     if(check.result!=='clear'&&!approved.has(meta.screen)){
       pending.push({...job,reason:'image review',sha:meta.screen,
-        image:[model,'jobs',task,parents[method],'feedback.png'].join('/')})
+        image:[model,'jobs',task,draftMethod,'feedback.png'].join('/')})
       return
     }
     draft.image=image
@@ -87,8 +92,9 @@ async function block(state,task,model){
   for(const method of expand(options.methods)){
     ledger.stopIfHeld()
     const job={task,model,method}, dir=jobPath(options.out,job)
-    const parent=completed.get(parents[method])
-    if(parents[method]&&!parent)continue // language hold on the parent
+    const adapter=methodFor(method)
+    const parent=completed.get(adapter.parent)
+    if(adapter.parent&&!parent)continue // language hold on the parent
     mkdirSync(dir,{recursive:true,mode:0o700})
     const entry={...job,stages:[],source:null}
     let draft,outcome
@@ -110,7 +116,7 @@ async function block(state,task,model){
         const response=await ledger.call(job,stage,payload)
         const {text,...summary}=response
         entry.stages.push(summary)
-        outcome=parseStage(method,response,{intermediate:stage==='a'&&twoStages(method),mode:draft?.mode})
+        outcome=parseStage(method,response,{intermediate:stage==='a'&&!!adapter.parseNote,mode:draft?.mode})
       }
       entry.status=outcome.status
       // Both archival generators wrote with CRLF translation. These same
@@ -118,7 +124,7 @@ async function block(state,task,model){
       const code=outcome.source?.replaceAll('\n','\r\n')
       if(outcome.source){
         entry.source=sha(code)
-        pin(join(dir,method==='piccl'?'factory.js':'Submission.vue'),code)
+        pin(join(dir,adapter.target==='piccl'?'factory.js':'Submission.vue'),code)
       }
       record(join(dir,'generation.json'),entry)
       completed.set(method,{...entry,code})

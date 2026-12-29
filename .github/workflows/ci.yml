@@ -1,0 +1,23 @@
+name: Check benchmark
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      GLYPH_STATS_FULL: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.14.0"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run setup -- inputs results --generate
+      - run: npm run sample -- --check --workers 4
+      - run: npm test
+      - run: npm run verify:paper
+      - run: npm run generate -- --task public --model all --method all

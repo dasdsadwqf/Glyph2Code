@@ -99,7 +99,11 @@ function verifySensitivity(d) {
 }
 
 export function checkSampling(data) {
-  const d=loadArchive(data), {scores,loss,ok,none,fixed}=d
+  return samplingReport(loadArchive(data),data)
+}
+
+export function samplingReport(d,data) {
+  const {scores,loss,ok,none,fixed}=d
   const reference=d.historical?loadDiagnostics(data):null
   let T90=0,ever=0,final=0,complete=0,common=0,zero=0,zeroUpper=0,minPassing=Infinity
   let drift=reference?0:null
@@ -149,7 +153,7 @@ export function checkSampling(data) {
     assert.equal(minPassing.toFixed(4),'0.8320')
   }
   const i=d.task.indexOf('C')*cells
-  return {details,drift,best:verifySensitivity(d),example:[loss[i*samples],scores[i]]}
+  return {details,drift,best:d.rendered?null:verifySensitivity(d),example:[loss[i*samples],scores[i]]}
 }
 
 if(import.meta.main) {

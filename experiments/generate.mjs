@@ -5,22 +5,24 @@ import * as protocol from '../evaluation/protocol.mjs'
 import {browserChannel} from '../scripts/browser.mjs'
 import {models,methods,request,payloadHash} from './generation/requests.mjs'
 import {generate,plan} from './generation/run.mjs'
-import {configureProvider} from './generation/provider.mjs'
+import {configureProvider} from './models/dashscope.mjs'
+import {methodFor,methodIds} from './methods/registry.mjs'
 import {renderPublic,screen} from './generation/preview.mjs'
 
 const usage=[
   'node experiments/generate.mjs [--task C] [--model qwen3.8-flash] [--method direct]',
   'Use comma-separated IDs or all. --task public selects tasks without local artwork.',
   'Models: '+models.join(', '),
-  'Methods: '+methods.join(', ')+' (critique = Feedback, nocode = NoCodeGPT)',
+  'Methods: '+methodIds().join(', ')+' (critique = Feedback, nocode = NoCodeGPT)',
+  '--method all includes only the seven paper methods. Select registered extensions by ID.',
   'Optional: --artwork-dir DIR --channel msedge|chromium --concurrency 1 --rpm 30',
   'Default: offline validation only. No requests or files are created.',
   'Paid run: --paid --out DIR --budget TOKENS --max-calls N',
   'Set DASHSCOPE_BASE_URL and DASHSCOPE_API_KEY in the environment. Limits include prior usage in DIR.',
   'Review pending PNGs offline and list approved hashes in DIR/approved-images.json before resuming.'
 ].join('\n')
-function select(text,allowed){
-  const chosen=text==='all'?allowed:text.split(',')
+function select(text,allowed,all=allowed){
+  const chosen=text==='all'?all:text.split(',')
   if(new Set(chosen).size!==chosen.length||chosen.some(name=>!allowed.includes(name)))throw Error('Unknown or duplicate selection')
   return chosen
 }
@@ -41,7 +43,7 @@ async function main(){
   const selected=v.task==='public'?names.filter(n=>!protocol.settings(n).localAssets.length):select(v.task??'C',names)
   const files=name=>v['artwork-dir']&&protocol.settings(name).localAssets.length?
     protocol.generationFilesWithArtwork(name,resolve(v['artwork-dir']),channel):protocol.generationFiles(name)
-  const run={tasks:selected,models:select(v.model??models[0],models),methods:select(v.method??'direct',methods),files,
+  const run={tasks:selected,models:select(v.model??models[0],models),methods:select(v.method??'direct',methodIds(),methods),files,
     rpm:integer(v.rpm??'30',60000),concurrency:integer(v.concurrency??'1',32)}
   const summary=plan(run)
   if(v.paid&&(!v.out||!v.budget||!v['max-calls']))throw Error('Paid use requires --out, --budget and --max-calls')
@@ -53,7 +55,7 @@ async function main(){
     for(const task of selected){
       const packet=await files(task)
       for(const model of run.models)for(const method of summary.methods){
-        if(method==='critique'||method==='repair')continue
+        if(methodFor(method).parent)continue
         requests.push(payloadHash(request(packet,model,method)))
       }
     }

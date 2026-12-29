@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {existsSync, readFileSync, mkdirSync, writeFileSync} from 'node:fs'
+import {existsSync, readFileSync, mkdirSync, writeFileSync, realpathSync} from 'node:fs'
 import {endianness} from 'node:os'
-import {join, resolve} from 'node:path'
+import {join, resolve, sep, relative, isAbsolute, dirname, basename} from 'node:path'
 import {parseArgs} from 'node:util'
 import {unzipSync} from 'fflate'
 
@@ -19,16 +19,28 @@ export const strategies = Object.freeze(['Direct','DB','NoCodeGPT','Plan','Feedb
 export const cells = models.length*strategies.length
 const shape = [571,models.length,strategies.length]
 const sha = bytes=>createHash('sha256').update(bytes).digest('hex')
+export const englishDir=join(experiments,'results','english')
 const historical = '19bc701087968de1d97f406574f378e4d33ef53f02e1b43cf89024d8cb0aa8f0'
 const english = 'c695e63193f2db92a564db6842b27e36c47eec6474f5fa5243eb1cff5931eb2b'
 const diagnostics = 'b912b0f7ea0616cdc04a0649ea786f00f0ccf0f29ea63be0dcc843c21ea1c938'
 
+function canonical(path){
+  const parent=dirname(path)
+  if(existsSync(path))return realpathSync.native(path)
+  return parent===path?path:join(canonical(parent),basename(path))
+}
+function inside(root,dest){
+  const r=relative(canonical(root),canonical(dest))
+  return !isAbsolute(r)&&r!=='..'&&!r.startsWith('..'+sep)
+}
 export function options(args) {
   const {values} = parseArgs({args,options:{data:{type:'string'},output:{type:'string'}}})
-  const installed = join(experiments,'data')
-  const data = resolve(values.data??installed)
-  const output = resolve(values.output??(data===installed?join(experiments,'generated'):join(data,'reproduced')))
-  if(data===output) throw Error('Use a separate output directory to preserve the input pack')
+  const data = resolve(values.data??englishDir)
+  const old=join(experiments,'data'),generated=join(experiments,'generated')
+  const output=resolve(values.output??(inside(englishDir,data)?generated:
+    inside(old,data)?join(generated,'historical'):join(data,'reproduced')))
+  if(!relative(canonical(data),canonical(output))||inside(join(experiments,'results'),output)||inside(old,output))
+    throw Error('Use a separate output directory to preserve the input pack')
   return {data,output}
 }
 export function writeFiles(output,files) {
@@ -75,7 +87,7 @@ export function readMeasurements(bytes) {
 
 export function loadDiagnostics(data) {
   const path=join(data,'diagnostics.npz')
-  if(!existsSync(path)) throw Error('The historical checks require diagnostics.npz. Run npm run setup -- results.')
+  if(!existsSync(path)) throw Error('The historical checks require diagnostics.npz. Run npm run setup -- historical.')
   const bytes=readFileSync(path)
   assert.equal(sha(bytes),diagnostics,'Incorrect diagnostics.npz digest')
   return unpack(bytes,{low:['<f8',shape],high:['<f8',shape],empty:['|b1',shape],
@@ -117,6 +129,7 @@ export function loadArchive(data) {
   const path=join(data,'measurements.npz')
   if(!existsSync(path)) throw Error('Missing measurements.npz. Run npm run setup -- results or use --data DIR.')
   const d=readMeasurements(readFileSync(path)), {loss,failed,fixed}=d
+  if(resolve(data)===englishDir&&d.historical) throw Error('Expected the English experiment archive')
   verifyManifest(d)
   const scores=new Float64Array(fixed.length), ok=new Uint8Array(fixed.length), none=ok.slice()
   let failures=0

@@ -1,6 +1,6 @@
 # Reproduction guide
 
-Use Node.js 24.14+ and run `npm ci`, then [install the benchmark data](README.md#reproduce-the-results). The three v1.1.0 data packs supply reference programs, ordered records and archived results. The current design records provide the English contracts. Keep the measurement archive paired with the run you want to reproduce.
+Use Node.js 24.14+ and [install the dependencies](README.md#reproduce-the-results). The current checkout includes the English measurements and comparison targets. A new rendering run also needs the pinned reference runtime and ordered records. Use `npm run setup -- --generate` to fetch the runtime and generate the inputs when absent.
 
 ## Identifiers and inputs
 
@@ -103,7 +103,7 @@ Each `DIR/<model>/jobs/<task>/<method>/generation.json` records the source diges
 
 ## Archived results
 
-The result axes are task ID (see the task array in measurements.npz), model, method and draw. [results.json](experiments/results.json) specifies the model and method order. Do not infer the order from directory listings. Arrays include per-draw loss and failure masks, public example scores where available, diagnostic scores, counts of distinct records, and source-group indices. The diagnostic archive contains sequential endpoints and failure summaries. The paired intervals use 317 source groups, 10,000 resamples and seed 18536.
+[The English run](experiments/) is the default. The result axes are task ID in the archived order, [model and method](experiments/configs/english.json), then draw. Arrays include per-draw loss and failure masks, public example scores where available, diagnostic scores, distinct-record counts and source-group indices. Paired intervals use 317 source groups, 10,000 resamples and seed 18536. The maximum calls in the table include any parent draft. Shared drafts count once when multiple methods run together.
 
 | Method | Implementation in the comparison | Maximum calls |
 | --- | --- | ---: |
@@ -116,19 +116,12 @@ The result axes are task ID (see the task array in measurements.npz), model, met
 | PiCCL | Authors' renderer with a custom factory prompt | 1 |
 
 ```sh
-npm run setup -- results
+npm run verify:paper
 npm run reproduce
 npm run precision
 npm run cases
 ```
 
-`reproduce` recomputes the historical aggregate errors, completion counts, paired comparisons and table fragments. It checks the pinned `results.json` and writes JSON and TeX files to `experiments/generated/`. Six raster-density annotations are carried forward from the earlier diagnostic study. The pack does not contain those raw observations. `precision` checks sampling diagnostics and `cases` verifies historical examples. The earlier quality audit does not estimate residual error in this release.
+The first command covers all three analyses. They write to `experiments/generated/`. The [experiment guide](experiments/) distinguishes statistical verification, rerendering the submitted programs, and generating new programs. See [batch evaluation](evaluation/) to compare a new method.
 
-If you have the English run’s separate `measurements.npz`, supply its containing directory. The loader checks the archive digest and uses its fixed task, model and method order. Keep outputs separate. The historical case diagnostics are unavailable for this pack.
-
-```sh
-npm run reproduce -- --data /path/to/english --output output/english
-npm run precision -- --data /path/to/english --output output/english
-```
-
-New Vue submissions must be a single component with a TypeScript script setup block, a single SVG root and no external resources. For PiCCL, supply a JavaScript function expression accepting the PiCCL library, the record and options, returning an array of native objects. The host provides the library. Browser versions and typefaces can affect new renders. The historical environment used Edge 159.0.4402.72 on Windows with GPU rasterization disabled.
+New Vue submissions must be a single component with a TypeScript script setup block, a single SVG root and no external resources. For PiCCL, supply a JavaScript function expression accepting the PiCCL library, the record and options, returning an array of native objects. The host provides the library. Browser versions and typefaces can affect new renders.

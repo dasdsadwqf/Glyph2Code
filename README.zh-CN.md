@@ -2,7 +2,7 @@
 
 给定一个公开示例、绘制要求和数据接口，生成一份组件代码。固定这份代码，依次换入 128 条留出记录，与参考组件在同一输入下的渲染结果配对比较。
 
-[**用 npm 启动评分**](#渲染和评分) · [**571 项任务**](benchmark/) · [612 个设计](dataset/) · [SmartAdP 示例](examples/smartadp/) · [v1.2.0 离线归档](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip) · [英文主页](README.md)
+[**用 npm 启动评分**](#渲染和评分) · [**571 项任务**](benchmark/) · [612 个设计](dataset/) · [SmartAdP 示例](examples/smartadp/) · [复算论文](#复算四个模型和七种方法) · [英文主页](README.md)
 
 <p>
   <a href="dataset/designs/C/"><img src="dataset/designs/C/public-example/example.png" width="113" alt="C"></a>
@@ -28,48 +28,47 @@
 
 ## 复算四个模型和七种方法
 
-在仓库根目录使用 Node.js 24.14+ 和 npm。以下命令不需要 API 凭据，也不会调用模型。
+默认使用 **english-20261229** 英文实验。请在仓库根目录使用 Node.js 24.14+ 和 npm。下列命令都不调用模型。
 
 ```sh
 npm ci
-npm run setup -- --generate
-npm run setup -- --verify
-npm test
-npm run evaluate
-npm run generate
-npm run reproduce
-npm run precision
-npm run cases
+npm run verify:paper
 ```
 
-`npm ci` 安装依赖并检查浏览器。`setup` 校验数据包，缺少输入时按种子在本地重建。去掉 `--generate` 可直接下载输入。可追加 `--local 路径` 从本地 ZIP 安装，校验不通过的已有文件会保留。用 `npm run sample -- --check` 将全部 73,088 条输入与已安装的文件逐一比对。
+程序读取[逐条误差与失败标记](experiments/results/english/)，重算图 4、表 3、表 4 和附录采样诊断等八份输出，并核对图 5 的两组案例。查看 `experiments/generated/verification.json` 和 `experiments/generated/figure5.svg`。安装时会检查 Edge 或下载 Chromium。仅做统计可在安装前设置 `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`。
 
-`npm run evaluate` 用同一组 128 条输入评测两份 SmartAdP 示例。`npm run generate` 默认离线检查一份英文请求。用 `npm run generate -- --task public --model all --method all` 检查无需自备素材的 568 题。付费调用、预算和断点规则见[生成说明](PROTOCOL.md#generation-and-resumption)。
+下表给出各组合在 571 题上的平均误差，包含失败罚分。越低越好，每行最优加粗。[完整渲染计数](experiments/results/english/expected/figure4.csv) · [方法来源与适配](experiments/methods/) · [模型标识](experiments/models/)
 
-只复算已发布的历史主表时，依次运行 `npm ci`、`npm run setup -- results`、`npm run reproduce`。若持有独立英文实验归档，用 `npm run reproduce -- --data 归档目录 --output output/english` 显式选择。`precision` 也接受这两个参数。`cases` 使用历史归档中的案例证据。
+| 模型 | Direct | DB | NoCodeGPT | Plan | Feedback | Repair | PiCCL |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| GLM-5.4 | 0.3990 | 0.3550 | 0.4133 | 0.3703 | 0.3447 | **0.3054** | 0.7726 |
+| Kimi K3.1 Pro | 0.3856 | 0.4045 | 0.4270 | 0.3822 | **0.3496** | 0.4136 | 0.7485 |
+| Qwen3.8 Flash | 0.4990 | **0.4755** | 0.9713 | 0.5085 | 0.4837 | 0.8512 | 0.9000 |
+| Qwen4-35B-A3B | 0.6071 | 0.5842 | 0.8367 | 0.5630 | **0.5395** | 0.8717 | 0.9342 |
 
-复算覆盖 15,988 份提交、2,046,464 个评分位置，含失败项。脚本将结果与[发布数据](experiments/results.json)核对，新表格写入 `experiments/generated/`。复算无需原始文献和模型 API。归档保留逐条误差和失败标记，未收录历史模型回复和全部生成代码，无法仅凭该包重绘每份历史提交。
+15,988 个配置中，12,806 个完成全部 128 条渲染，225 个仅完成部分，2,957 个没有有效输出。每个失败位置计 1 分，任务内按指数公式聚合，任务间取算术平均。详见[评测协议](PROTOCOL.md)。
 
 ## 渲染和评分
 
-安装 Node.js 24.14+ 和 npm 后，第一条命令安装软件依赖。安装程序优先使用本机 Edge，否则下载 Playwright 匹配的 Chromium 无头浏览器。可在安装和运行时均设置 `GLYPH_BROWSER=chromium` 或 `msedge` 固定选择。Linux 可能另需系统库。浏览器已自行配好时可用 `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` 跳过浏览器准备和检查。
-
-第二条命令安装评分用的冻结数据包，核对压缩包和文件树的 SHA-256。已有本地包时可追加 `--local 路径`。中断后重新运行即可，已有且被修改的文件会保留并报错。省略包名会同时安装历史数值归档。仅在隔离环境运行审查过的提交。
-
 ```sh
-npm ci
-npm run setup -- runtime inputs
-npm test
-node evaluation/evaluate.mjs C --reference target.png --index 0
-node evaluation/evaluate.mjs C --vue examples/smartadp/Complete.vue --vue examples/smartadp/Incomplete.vue
+npm run setup -- --generate
+npm run sample -- --check
+npm run evaluate
 ```
 
-同一任务下可重复传入 `--vue` 或 `--piccl`，单份输出对象，多份按顺序输出数组。默认最多 4 个浏览器，`--workers 1 --depth 1` 切回串行。多次调用可共用 [EvaluationSession](PROTOCOL.md)，按任务连续运行。默认最多两份提交在途。相邻同任务共享参考缓存，完整 128 张占 512 MiB。跨任务交接时可能短暂持有两套缓存。使用 `--depth 1` 限制在途提交，`--policy static|queue|steal` 选择静态分组、共享队列或工作窃取。
+第一条会安装缺失的参考程序、从种子重建缺失的留出输入。完整复现包已包含两项。最后一条比较两份 SmartAdP 代码。要[评测自有方法](evaluation/)，在单独目录为每道题放置 `任务ID.vue` 或 PiCCL 的 `任务ID.js`。
 
-每份确定性提交单独检查一次公开样例。对含随机数或时间等信号的提交保留逐组检查，其他有状态组件可显式加 `--repeat-public`。每组最多 16 条，在浏览器内依次重新挂载，分小批回传，保留逐组背景判断及失败编号。
+```sh
+npm run evaluate -- --submissions my-method --tasks C,D --output output/my-method
+```
 
-在线程内使用仓库自带的 WebAssembly SIMD 算子，不支持时回退纯 JS，也可以设置 `GLYPH_KERNEL=js`。图像处理使用 npm 分发的预编译依赖，安装时需保留平台相关的可选包。无需本机编译器或 GPU。设置 `GLYPH_RENDER_TEST=1` 后运行 `npm test` 可加测真实浏览器。比较时请统一渲染版本。历史表格仍从原始误差归档复算。三个依赖原刊素材的任务可按[操作说明](PROTOCOL.md#local-artwork)用独立工具在内存中准备素材。
+要从模型源码[重绘英文实验](experiments/#replay-archived-code)，请使用完整包中 `artifacts/` 下的源码 ZIP，或指定 `--archive 路径`。第一条只校验源码。请先审查代码，再在隔离且没有凭据的环境执行第二条，浏览器上下文不能提供完整的系统隔离。
 
-每条输入按 1024 × 1024 透明底渲染，比较前景覆盖和重叠部分的颜色。失败位置误差记为 1。每项先对 128 条误差做指数聚合，再对 571 项等权平均。详见[复现协议](PROTOCOL.md)。
+```sh
+npm run replay
+npm run replay -- --render --tasks C --output output/replay-c
+```
 
-正式任务中 568 张示例图随仓库提供。DataQuilt 两项及 EyeFlower 一项需[自备原文](PROTOCOL.md#local-artwork)，在内存中恢复素材。仅收录的设计中 41 项提供组件渲染图，另两项依赖外部图标，只展示实例数据与代码。所有版本均不附原论文、原刊裁图、密钥或服务日志。浏览器版本和字体可能影响新渲染的像素。
+全量重绘有三道题需要[自备原刊素材](PROTOCOL.md#local-artwork)。原刊和私有裁图不随包分发。复算统计无需原刊。重绘可能受浏览器版本、字体和光栅化差异影响，核对论文数据请使用存档误差。
+
+[数据集与字段规范](dataset/) · [实验说明](experiments/) · [引用](CITATION.cff) · [权利说明](LICENSE) · [第三方声明](NOTICE) · [变更记录](CHANGELOG.md)

@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "design.schema.json",
+  "title": "Glyph2Code design record",
+  "type": "object",
+  "required": ["designId", "description", "variants"],
+  "properties": {
+    "designId": { "$ref": "common.schema.json#/$defs/id" },
+    "description": {
+      "type": "object",
+      "required": ["label", "checkedComponent", "verifiedInstances", "semantics"],
+      "properties": {
+        "label": { "$ref": "common.schema.json#/$defs/text" },
+        "checkedComponent": { "$ref": "common.schema.json#/$defs/text" },
+        "verifiedInstances": { "$ref": "common.schema.json#/$defs/positiveInteger" },
+        "semantics": { "$ref": "#/$defs/semantics" }
+      },
+      "additionalProperties": false
+    },
+    "variants": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/variant" }
+    },
+    "input": {
+      "description": "Catalog-only example. Remaining properties are specific to its component.",
+      "type": "object",
+      "required": ["design", "instance", "input_origin"],
+      "properties": {
+        "design": { "$ref": "common.schema.json#/$defs/id" },
+        "instance": { "$ref": "common.schema.json#/$defs/instanceId" },
+        "input_origin": { "$ref": "common.schema.json#/$defs/text" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false,
+  "if": {
+    "type": "object",
+    "properties": { "input": true },
+    "required": ["input"]
+  },
+  "then": {
+    "properties": {
+      "variants": { "type": "object", "maxProperties": 0 }
+    }
+  },
+  "else": {
+    "properties": {
+      "variants": { "type": "object", "minProperties": 1 }
+    }
+  },
+  "$defs": {
+    "variant": {
+      "type": "object",
+      "required": ["contract", "domain", "reference"],
+      "properties": {
+        "contract": { "$ref": "contract.schema.json" },
+        "domain": { "$ref": "domain.schema.json" },
+        "reference": { "$ref": "reference.schema.json" }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "contract": {
+            "type": "object",
+            "properties": { "propsType": true },
+            "required": ["propsType"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reference": {
+            "type": "object",
+            "properties": { "recordKeys": true },
+            "required": ["recordKeys"]
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "properties": {
+            "reference": {
+              "type": "object",
+              "properties": { "recordKeys": true },
+              "required": ["recordKeys"]
+            }
+          }
+        }
+      }
+    },
+    "semantics": {
+      "type": "object",
+      "required": ["summary", "entity", "fields", "encodings", "nonEncodings", "sources"],
+      "properties": {
+        "summary": { "$ref": "common.schema.json#/$defs/text" },
+        "entity": {
+          "type": "object",
+          "required": ["evidence", "text"],
+          "properties": {
+            "evidence": { "$ref": "common.schema.json#/$defs/evidence" },
+            "text": { "$ref": "common.schema.json#/$defs/text" }
+          },
+          "additionalProperties": false
+        },
+        "fields": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "common.schema.json#/$defs/text" },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["evidence", "meaning", "unit"],
+            "properties": {
+              "evidence": { "$ref": "common.schema.json#/$defs/evidence" },
+              "meaning": { "$ref": "common.schema.json#/$defs/text" },
+              "unit": { "type": ["string", "null"], "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "encodings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["channel", "evidence", "fields", "mapping"],
+            "properties": {
+              "channel": { "$ref": "common.schema.json#/$defs/text" },
+              "evidence": { "$ref": "common.schema.json#/$defs/evidence" },
+              "fields": { "$ref": "common.schema.json#/$defs/keys" },
+              "mapping": { "$ref": "common.schema.json#/$defs/text" },
+              "source": {
+                "type": "object",
+                "required": ["pdfPage", "figurePage", "figure", "url"],
+                "properties": {
+                  "pdfPage": { "$ref": "common.schema.json#/$defs/positiveInteger" },
+                  "figurePage": { "$ref": "common.schema.json#/$defs/positiveInteger" },
+                  "figure": { "$ref": "common.schema.json#/$defs/figure" },
+                  "url": { "type": "string", "pattern": "^https?://" }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "nonEncodings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["evidence", "meaning", "role"],
+            "properties": {
+              "evidence": { "$ref": "common.schema.json#/$defs/evidence" },
+              "meaning": { "$ref": "common.schema.json#/$defs/text" },
+              "role": { "$ref": "common.schema.json#/$defs/text" },
+              "fields": { "$ref": "common.schema.json#/$defs/keys" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["paper", "page"],
+            "properties": {
+              "paper": { "$ref": "common.schema.json#/$defs/text" },
+              "page": { "$ref": "common.schema.json#/$defs/positiveInteger" },
+              "figure": {
+                "anyOf": [
+                  { "$ref": "common.schema.json#/$defs/figure" },
+                  { "type": "null" }
+                ]
+              },
+              "pdfSha256": { "$ref": "common.schema.json#/$defs/digest" },
+              "panel": { "$ref": "common.schema.json#/$defs/panel" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

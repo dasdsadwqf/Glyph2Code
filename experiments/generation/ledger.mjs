@@ -3,7 +3,8 @@
 import {appendFileSync, existsSync, globSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {setTimeout as sleep} from 'node:timers/promises'
-import {models,methods,payloadHash,sha} from './requests.mjs'
+import {models,payloadHash,sha} from './requests.mjs'
+import {methodIds} from '../methods/registry.mjs'
 import {receipt} from './responses.mjs'
 
 export const read=file=>JSON.parse(readFileSync(file))
@@ -82,7 +83,7 @@ class Ledger {
   }
   register(claim){
     const {model,method,task,stage,payload,reserve:size}=claim
-    if(!models.includes(model)||!methods.includes(method)||!/^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(task)||
+    if(!models.includes(model)||!methodIds().includes(method)||!/^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(task)||
       !['a','b'].includes(stage)||!digest.test(payload)||!Number.isSafeInteger(size)||size<=0||
       this.claims.has(key(claim))||this.payloads.has(payload)||Object.hasOwn(claim,'received'))
       throw Error('Invalid or duplicate claim')

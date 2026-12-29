@@ -1,4 +1,4 @@
-// Trace the seven historical examples back to their diagnostic and random draws.
+// Check Figure 5, or trace the seven historical examples in the older pack.
 import assert from 'node:assert/strict'
 import {join} from 'node:path'
 import {records, protocol} from '../../evaluation/sampling/regenerate.mjs'
@@ -124,9 +124,9 @@ function checkRepeats(d,domains) {
   return {repeatTasks,differences}
 }
 
-export function checkCases(data) {
+export function checkCases(data,output) {
   const d=loadArchive(data)
-  if(!d.historical) throw Error('The seven example cases belong to the historical pack. Use npm run setup -- results.')
+  if(!d.historical) return import('./figure5.mjs').then(({checkFigure5})=>checkFigure5({archive:d,output}))
   const diag=loadDiagnostics(data)
   const domains=Object.fromEntries(d.task.map(name=>[name,protocol.domain(name)]))
   return {randomIssues:qualitySample(),cases:checkExamples(d,diag,domains),
@@ -134,5 +134,6 @@ export function checkCases(data) {
 }
 
 if(import.meta.main) {
-  console.log(JSON.stringify(checkCases(options().data),null,2))
+  const {data,output}=options()
+  console.log(JSON.stringify(await checkCases(data,output),null,2))
 }

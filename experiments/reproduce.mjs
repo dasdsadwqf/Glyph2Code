@@ -60,7 +60,10 @@ function stability({scores,loss,historical},means) {
 }
 
 export function reproduce(data) {
-  const d=loadArchive(data)
+  return report(loadArchive(data),data)
+}
+
+export function report(d,data) {
   const {task,ok,none,scores,units,old}=d
   const means=cellMeans(scores)
   const match=ok.map((v,i)=>Number(v && d.public[i]===0))
@@ -137,7 +140,7 @@ export function reproduce(data) {
   assert.deepEqual(checks.block_inversions,[0,0,0,0])
   assert.deepEqual([checks.split_above_01,checks.split_above_10],[2622,112])
   if(existsSync(join(data,'diagnostics.npz'))) historicalDiagnostics(d,data,means)
-  const expected=readJson(join(experiments,'results.json'))
+  const expected=readJson(join(experiments,'results','historical','results.json'))
   const total=v=>sum(v.filter(vue))
   const done=sel=>mean(tasksOf(ok).filter((_,t)=>sel[t]).map(mean))
   const percent=x=>(100*x).toFixed(1)+'\\%'

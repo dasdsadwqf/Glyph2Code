@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contract.schema.json",
+  "title": "Glyph2Code public generation contract",
+  "description": "The design field here identifies the benchmark task. Nested public contracts use record and context, including the public names of adapted fields.",
+  "oneOf": [
+    { "$ref": "#/$defs/flat" },
+    { "$ref": "#/$defs/nested" }
+  ],
+  "$defs": {
+    "flat": {
+      "type": "object",
+      "required": ["design", "example", "encoding", "input", "options"],
+      "properties": {
+        "design": { "$ref": "common.schema.json#/$defs/id" },
+        "example": { "type": "object", "minProperties": 1 },
+        "encoding": { "$ref": "common.schema.json#/$defs/text" },
+        "input": { "$ref": "common.schema.json#/$defs/text" },
+        "options": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "nested": {
+      "type": "object",
+      "required": ["design", "example", "encoding", "propsType", "fixedOptions", "domain", "fields"],
+      "properties": {
+        "design": { "$ref": "common.schema.json#/$defs/id" },
+        "example": {
+          "type": "object",
+          "required": ["record", "context"],
+          "properties": {
+            "record": { "type": "object" },
+            "context": { "type": "object" }
+          },
+          "additionalProperties": false
+        },
+        "encoding": { "$ref": "common.schema.json#/$defs/text" },
+        "propsType": { "$ref": "common.schema.json#/$defs/text" },
+        "fixedOptions": { "type": "object" },
+        "domain": { "$ref": "domain.schema.json" },
+        "fields": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "common.schema.json#/$defs/text" },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["meaning"],
+            "properties": {
+              "meaning": { "$ref": "common.schema.json#/$defs/text" },
+              "unit": { "type": ["string", "null"], "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

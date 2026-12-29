@@ -66,7 +66,7 @@ function reference(task,artwork,example=false){
   const {name,semantic,spec}=task
   return {key,payload,refCode:code,refMode:{name,semantic,spec},options:settings(task)}
 }
-function invalid(task,count,why){
+export function invalid(task,count,why){
   return {task,count,score:failure,loss:Array(count).fill(failure),
     failed:Array.from({length:count},(_,i)=>i),browser:null,...backend,...why}
 }
@@ -118,9 +118,12 @@ export class EvaluationSession {
     }
     return this.lanes.slice(0,wanted)
   }
+  checkBrowser(browser){
+    this.browser??=browser
+    if(!browser||browser!==this.browser)throw Error('Browser version mismatch. Start a new session.')
+  }
   collect(reply){
-    this.browser??=reply.browser
-    if(!reply.browser||reply.browser!==this.browser)throw Error('Browser version mismatch. Start a new session.')
+    this.checkBrowser(reply.browser)
     for(const k of Object.keys(this.stats))this.stats[k]+=reply.stats[k]
     return reply
   }
@@ -154,7 +157,9 @@ export class EvaluationSession {
         const {task:name,path,count=samples,piccl=false,reusePublic=this.share}=req
         const task=loadTask(name)
         const records=heldout(name).slice(0,count)
-        const source=readFileSync(path,'utf8').replace(/^\uFEFF/,'')
+        const bytes=readFileSync(path)
+        if(req.sourceSHA256!==undefined&&sha(bytes)!==req.sourceSHA256)throw Error('Submission changed for '+name)
+        const source=bytes.toString('utf8').replace(/^\uFEFF/,'')
         dispatch.updateClock()
         dispatch.compiling=true
         const compiled=piccl?{code:source}:await this.compile(source)
@@ -259,18 +264,41 @@ async function main(){
   const demo=process.argv.length===2
   const example=file=>join(root,'examples','smartadp',file+'.vue')
   const args=demo?['C','--vue',example('Complete'),'--vue',example('Incomplete')]:process.argv.slice(2)
-  const {values:v,positionals}=parseArgs({args,allowPositionals:true,options:{
+  const {values:v,positionals,tokens}=parseArgs({args,allowPositionals:true,tokens:true,options:{
     vue:files,piccl:files,example:str,reference:str,index:str,draws:bool,workers:str,count:str,
+    submissions:str,output:str,tasks:str,resume:bool,
     depth:str,policy:str,channel:str,'artwork-stdin':bool,'artwork-dir':str,'repeat-public':bool,help:bool}})
-  const usage='node evaluation/evaluate.mjs TASK (--vue file.vue ... | --piccl factory.js ... | --draws | --example out.png | --reference out.png) [--index 0] [--count 128] [--workers 4] [--depth 1|2] [--policy static|queue|steal] [--channel msedge|chromium] [--artwork-stdin | --artwork-dir DIR] [--repeat-public]'
+  const usage='node evaluation/evaluate.mjs TASK (--vue file.vue ... | --piccl factory.js ... | --draws | --example out.png | --reference out.png) [--index 0] [--count 128] [--workers 4] [--depth 1|2] [--policy static|queue|steal] [--channel msedge|chromium] [--artwork-stdin | --artwork-dir DIR] [--repeat-public]\n'+
+    'npm run evaluate -- --submissions DIR --output DIR [--tasks C,D] [--resume] [--artwork-dir DIR] [--workers 4] [--depth 1|2] [--policy static|queue|steal] [--channel msedge|chromium] [--repeat-public]'
   if(v.help){console.log(usage);return}
+  const settings={channel:v.channel,workers:Number(v.workers??4),depth:Number(v.depth??2),policy:v.policy,reusePublic:!v['repeat-public']}
+  if(['submissions','output','tasks','resume'].some(k=>Object.hasOwn(v,k))){
+    if(!v.submissions||!v.output||positionals.length)throw Error(usage)
+    const seen=new Set()
+    for(const {name} of tokens){
+      if(seen.has(name))throw Error('Duplicate option --'+name)
+      seen.add(name)
+      if(['vue','piccl','draws','index','reference','example','count','artwork-stdin'].includes(name))
+        throw Error('Cannot combine --'+name+' with --submissions')
+    }
+    const {evaluateBatch}=await import('./batch.mjs')
+    const {tasks,...summary}=await evaluateBatch({...settings,submissions:v.submissions,output:v.output,
+      tasks:v.tasks?.split(',').map(x=>x.trim()),resume:v.resume,artworkDir:v['artwork-dir'],
+      onProgress(done,total){if(done%10===0)console.error('Saved '+done+'/'+total+' tasks')}})
+    console.log(JSON.stringify({...summary,report:join(v.output,'summary.json')},null,2))
+    if(summary.unavailable){
+      console.error('Missing private artwork. Add --artwork-dir DIR --resume to score unavailable tasks.')
+      process.exitCode=2
+    }
+    return
+  }
   if(positionals.length!==1||[v.vue,v.piccl,v.example,v.reference,v.draws].filter(Boolean).length!==1)throw Error(usage)
   const [name]=positionals
   if(v.draws){console.log(JSON.stringify(heldout(name)));return}
   if(v['artwork-stdin']&&v['artwork-dir'])throw Error('Choose one artwork source')
   const artwork=v['artwork-dir']?await (await import('./rendering/assets.mjs')).localArtwork(v['artwork-dir'],[name]):
     v['artwork-stdin']?JSON.parse(readFileSync(0,'utf8').replace(/^\uFEFF/,'')):{}
-  const session=new EvaluationSession({channel:v.channel,workers:Number(v.workers??4),depth:Number(v.depth??2),policy:v.policy,artwork,reusePublic:!v['repeat-public']})
+  const session=new EvaluationSession({...settings,artwork})
   try {
     if(v.vue||v.piccl){
       const paths=v.vue??v.piccl

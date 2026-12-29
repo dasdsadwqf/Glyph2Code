@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reference.schema.json",
+  "title": "Glyph2Code evaluator reference",
+  "type": "object",
+  "required": ["frozenAnchor", "referenceSource", "referenceRectangle", "bundle", "adapter", "surface", "inlineImages", "payload", "localAssets", "contractSHA256", "imageSHA256"],
+  "properties": {
+    "frozenAnchor": {
+      "description": "Instance ID for the catalog join.",
+      "$ref": "common.schema.json#/$defs/instanceId"
+    },
+    "referenceSource": {
+      "type": "object",
+      "required": ["id", "paper", "page", "figure"],
+      "properties": {
+        "id": {
+          "description": "Reviewed source identifier. This may differ from the anchor or use a separate identifier scheme.",
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "paper": { "$ref": "common.schema.json#/$defs/text" },
+        "page": { "$ref": "common.schema.json#/$defs/positiveInteger" },
+        "figure": { "$ref": "common.schema.json#/$defs/figure" },
+        "panel": { "$ref": "common.schema.json#/$defs/panel" }
+      },
+      "additionalProperties": false
+    },
+    "referenceRectangle": { "$ref": "common.schema.json#/$defs/rectangle" },
+    "bundle": { "type": "string", "pattern": "^bundles/[a-f0-9]{64}\\.js$" },
+    "adapter": { "enum": ["direct", "existing"] },
+    "surface": { "enum": ["svg", "canvas"] },
+    "inlineImages": { "type": "boolean" },
+    "payload": {
+      "type": "object",
+      "required": ["design", "style", "options"],
+      "properties": {
+        "design": { "$ref": "common.schema.json#/$defs/id" },
+        "style": { "type": "object" },
+        "options": { "type": "object" },
+        "auditSurface": { "const": "canvas" }
+      },
+      "additionalProperties": false
+    },
+    "localAssets": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.(?:jpg|webp)$" }
+    },
+    "contractSHA256": { "$ref": "common.schema.json#/$defs/digest" },
+    "imageSHA256": { "$ref": "common.schema.json#/$defs/digest" },
+    "recordKeys": {
+      "type": "array",
+      "$ref": "common.schema.json#/$defs/keys",
+      "contains": { "const": "record" }
+    },
+    "recordLiteral": { "type": "object" },
+    "extraPublic": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "object" }
+    }
+  },
+  "additionalProperties": false,
+  "dependentRequired": { "recordLiteral": ["recordKeys"] }
+}

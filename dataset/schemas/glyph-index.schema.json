@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "glyph-index.schema.json",
+  "title": "Glyph2Code instance index",
+  "type": "object",
+  "minProperties": 1,
+  "propertyNames": { "$ref": "common.schema.json#/$defs/instanceId" },
+  "additionalProperties": {
+    "type": "object",
+    "required": ["designId", "state", "source", "bbox", "imageAssetId", "annotationVersion", "localImage"],
+    "properties": {
+      "designId": { "$ref": "common.schema.json#/$defs/id" },
+      "state": { "const": "mapped" },
+      "source": { "$ref": "common.schema.json#/$defs/source" },
+      "bbox": { "$ref": "common.schema.json#/$defs/rectangle" },
+      "imageAssetId": {
+        "description": "Catalog crop identifier. The WebP bytes have a separate identity.",
+        "$ref": "common.schema.json#/$defs/digest"
+      },
+      "annotationVersion": { "$ref": "common.schema.json#/$defs/digest" },
+      "localImage": { "type": "string", "pattern": "^dataset/glyphs/[A-Za-z0-9-]+/[a-f0-9]{64}\\.webp$" }
+    },
+    "additionalProperties": false
+  }
+}

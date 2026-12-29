@@ -2,7 +2,7 @@
 
 Generate a glyph component once, then test whether it preserves the specified visual encodings as its input changes. Each task pairs a public example with a drawing specification, a typed interface and an executable reference.
 
-[**Run a component with npm**](#render-a-component) · [**Browse 571 tasks**](benchmark/) · [All 612 designs](dataset/) · [SmartAdP walkthrough](examples/smartadp/) · [中文说明](README.zh-CN.md) · [Archived v1.2.0 code and data](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip)
+[**Run a component with npm**](#render-a-component) · [**Browse 571 tasks**](benchmark/) · [All 612 designs](dataset/) · [SmartAdP walkthrough](examples/smartadp/) · [中文说明](README.zh-CN.md) · [Reproduce the paper](#reproduce-the-results)
 
 <p>
   <a href="dataset/designs/C/"><img src="dataset/designs/C/public-example/example.png" width="113" alt="C"></a>
@@ -33,72 +33,51 @@ For example, [task C](benchmark/tasks.json) selects [design C](dataset/designs/C
 
 ## Reproduce the results
 
-Run these commands at the repository root with Node.js 24.14+ and npm. The commands below use no API key and make no model requests.
+The default run is **english-20261229**. Use Node.js 24.14+ and npm. Run commands at the repository root. None of the commands below makes a model request.
 
 ```sh
 npm ci
-npm run setup -- --generate
-npm run setup -- --verify
-npm test
-npm run evaluate
-npm run generate
-npm run reproduce
-npm run precision
-npm run cases
+npm run verify:paper
 ```
 
-`npm ci` installs the software and checks the [browser](#render-a-component). Setup verifies the data packs and generates the 571 ordered input files locally when missing. Omit `--generate` to download the inputs instead. Use `npm run sample -- --check` to regenerate in memory and compare every record with an installed pack.
-
-`npm run evaluate` compares the two [SmartAdP examples](examples/smartadp/) on all 128 draws. `npm run generate` checks an English request offline. See [generation and resumption](PROTOCOL.md#generation-and-resumption) for all four models, seven strategies and explicit paid controls.
-
-For the published table alone, run `npm ci`, `npm run setup -- results` and `npm run reproduce`. The last command recomputes the historical comparison from the installed losses, checks [the published numbers](experiments/results.json) and writes to `experiments/generated/`. The [reproduction guide](PROTOCOL.md#archived-results) also covers the separate English-run archive.
-
-| Pack | Installed location | Contents |
-|---|---|---|
-| `inputs` | `benchmark/heldout/` | 571 ordered JSON files with 128 draws each |
-| `runtime` | `evaluation/rendering/bundles/` | 264 frozen JavaScript programs linked from the [dataset](dataset/) |
-| `results` | `experiments/data/` | Two NPZ files covering 15,988 submissions and 2,046,464 scored positions, including failures |
-
-`npm run setup -- --local /path/to/zips` uses local packs. `npm run setup -- inputs --generate` regenerates the inputs without a download. Checksums for each ZIP and its extracted tree are pinned in [assets.json](scripts/assets.json). Existing files that differ are never overwritten by the installer.
-
-## Render a component
-
-Use Node.js 24.14+ and npm. The first command installs the software. It uses installed Microsoft Edge when detected, otherwise it downloads Playwright's matching Chromium headless shell. To choose explicitly, set `GLYPH_BROWSER=msedge` or `GLYPH_BROWSER=chromium` for both installation and scoring. Linux may require browser system libraries. With a pre-provisioned browser, `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` skips the installation probe.
-
-The second command installs the frozen data, checking archive and extracted tree hashes. Add `--local /path/to/zips` for offline setup. Rerun after a network interruption. Existing modified packs are preserved. Omit the pack names to also install historical results.
-
-```sh
-npm ci
-npm run setup -- runtime inputs
-npm test
-node evaluation/evaluate.mjs C --example public.png
-node evaluation/evaluate.mjs C --reference target.png --index 0
-node evaluation/evaluate.mjs C --vue examples/smartadp/Complete.vue --vue examples/smartadp/Incomplete.vue
-```
-
-Use `--piccl factory.js` for a PiCCL factory. Run only reviewed submissions in an isolated environment. Browser contexts do not safely sandbox arbitrary code. Use `--repeat-public` if output may depend on time, random state or side effects. Use `--channel chromium` with a compatible Playwright Chromium installation. Pixel results depend on browser and fonts.
-
-Repeat `--vue` or `--piccl` for multiple submissions of the same kind. A single submission returns a JSON object. Multiple submissions return an ordered array. The default pool runs up to four workers. Use `--workers 1 --depth 1` for serial scoring. For a long run keep one [EvaluationSession](PROTOCOL.md) open and group submissions by task. Up to two submissions overlap by default. Consecutive submissions for the same task share up to 128 reference frames (512 MiB). Each group uses a fresh offline context.
-
-The live scorer uses a bundled WebAssembly SIMD module with a JavaScript fallback. Set `GLYPH_KERNEL=js` to force JavaScript. All commands use Node.js. Keep the platform-specific npm packages enabled for image processing. No local compiler or GPU is required. Set `GLYPH_RENDER_TEST=1` before `npm test` for a real browser test. Direct readout requires `drawElementImage`, `requestPaint` and `Uint8Array.toBase64`. Three tasks need [private artwork](PROTOCOL.md#local-artwork) prepared separately.
-
-## Reproduction scope
-
-The release supports regenerating the ordered draws, rendering reference components, scoring new submissions and recomputing the published numerical comparison from archived losses. The model providers' responses and the 15,988 original submission files are excluded. Replaying every historical rendering would also require those submissions.
+This recomputes the comparison from [per-draw measurements](experiments/results/english/), checks eight outputs against the paper, and validates the Figure 5 panels. Open `experiments/generated/verification.json` and `experiments/generated/figure5.svg`. Installation checks Edge or downloads Chromium. For statistics only, set `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` before installation.
 
 ## Main comparison
 
-Mean task error, lower is better. Failures are included. PiCCL uses a different output interface. These results describe the tested implementations, including their call budgets.
+Mean task error over 571 tasks, including failures. Lower is better. The best method for each model is bold. [Full counts](experiments/results/english/expected/figure4.csv) · [Method implementations and adaptations](experiments/methods/) · [Model IDs](experiments/models/)
 
 | Model | Direct | DB | NoCodeGPT | Plan | Feedback | Repair | PiCCL |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GLM-5.4 | 0.3819 | 0.3573 | 0.4065 | 0.3836 | 0.3291 | **0.2992** | 0.7132 |
-| Kimi K3.1 Pro | 0.3847 | 0.3755 | 0.4101 | 0.3865 | **0.3613** | 0.3728 | 0.7436 |
-| Qwen3.8 Flash | 0.4955 | 0.4858 | 0.9720 | 0.5372 | **0.4730** | 0.8567 | 0.8703 |
-| Qwen4-35B-A3B | 0.5911 | 0.5970 | 0.8482 | 0.5747 | **0.5333** | 0.7478 | 0.9245 |
+| GLM-5.4 | 0.3990 | 0.3550 | 0.4133 | 0.3703 | 0.3447 | **0.3054** | 0.7726 |
+| Kimi K3.1 Pro | 0.3856 | 0.4045 | 0.4270 | 0.3822 | **0.3496** | 0.4136 | 0.7485 |
+| Qwen3.8 Flash | 0.4990 | **0.4755** | 0.9713 | 0.5085 | 0.4837 | 0.8512 | 0.9000 |
+| Qwen4-35B-A3B | 0.6071 | 0.5842 | 0.8367 | 0.5630 | **0.5395** | 0.8717 | 0.9342 |
+
+Of 15,988 configurations, 12,806 rendered all 128 records, 225 rendered some records, and 2,957 rendered none. A failed record receives loss 1. [Scoring and sampling](PROTOCOL.md) describe the within-task exponential aggregation and the across-task mean.
+
+## Render a component
+
+```sh
+npm run setup -- --generate
+npm run sample -- --check
+npm run evaluate
+```
+
+Setup installs the pinned runtime if missing and regenerates missing input data. The complete offline distribution already includes both. The last command compares two SmartAdP submissions. To [evaluate another method](evaluation/), place one `TASK.vue` or PiCCL `TASK.js` per task in a directory.
+
+```sh
+npm run evaluate -- --submissions my-method --tasks C,D --output output/my-method
+```
+
+To [replay the paper from model code](experiments/#replay-archived-code), use the matching source ZIP under `artifacts/` or pass `--archive PATH`. The first command only verifies the code. Execute reviewed submissions in an isolated environment without credentials. A browser context alone cannot safely sandbox arbitrary code.
+
+```sh
+npm run replay
+npm run replay -- --render --tasks C --output output/replay-c
+```
 
 ## Source material
 
-No source papers, scanned pages or original figure crops are redistributed. The tasks `dataquilt-coffee`, `dataquilt-texture-ring` and `eye-flower` use ten pieces of source artwork. Their metadata, inputs, code, scores and local reconstruction instructions are included. See [local artwork](PROTOCOL.md#local-artwork) for exact reproduction with your own documents. The aggregate results can be reproduced without them.
+Three tasks need [artwork from local copies](PROTOCOL.md#local-artwork) for fresh rendering. Papers and private crops are excluded. Statistical verification requires neither. Browser builds, fonts and rasterization can change new pixels. The archived measurements anchor the published comparison.
 
-See [third-party notices](NOTICE). The archive does not contain model credentials, provider logs, original model responses or a blanket license for the underlying publications.
+[Dataset card and schemas](dataset/) · [Experiment guide](experiments/) · [Citation](CITATION.cff) · [Terms](LICENSE) · [Third-party notices](NOTICE) · [Changes](CHANGELOG.md)

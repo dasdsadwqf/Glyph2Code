@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "Glyph2Code identifiers, labels and provenance",
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$" },
+    "text": { "type": "string", "minLength": 1 },
+    "positiveInteger": { "type": "integer", "minimum": 1 },
+    "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "scene": { "type": "string", "pattern": "^[0-9a-f]{12}-p[0-9]{3}-[0-9a-f]{10}$" },
+    "instanceId": { "type": "string", "pattern": "^[0-9a-f]{12}-p[0-9]{3}-[0-9a-f]{10}:[1-9][0-9]*$" },
+    "rectangle": {
+      "description": "Two corners [x1, y1, x2, y2] in source scene coordinates. Fractional values are permitted.",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "type": "number", "minimum": 0 }
+    },
+    "figure": {
+      "description": "A figure or table locator as recorded in the paper.",
+      "anyOf": [
+        { "$ref": "common.schema.json#/$defs/positiveInteger" },
+        { "$ref": "common.schema.json#/$defs/text" }
+      ]
+    },
+    "panel": {
+      "anyOf": [
+        { "$ref": "common.schema.json#/$defs/positiveInteger" },
+        { "type": ["string", "null"], "minLength": 1 }
+      ]
+    },
+    "evidence": { "enum": ["paper", "observed", "inferred", "implementation", "unknown"] },
+    "keys": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/text" }
+    },
+    "source": {
+      "type": "object",
+      "required": ["paper", "page", "scene", "figure"],
+      "properties": {
+        "paper": { "$ref": "common.schema.json#/$defs/text" },
+        "page": { "$ref": "common.schema.json#/$defs/positiveInteger" },
+        "figure": { "$ref": "common.schema.json#/$defs/figure" },
+        "scene": { "$ref": "common.schema.json#/$defs/scene" },
+        "panel": { "$ref": "common.schema.json#/$defs/panel" },
+        "pdfSha256": { "$ref": "common.schema.json#/$defs/digest" }
+      },
+      "additionalProperties": false
+    },
+    "annotation": {
+      "type": "object",
+      "required": ["instanceId", "paper", "page", "scene", "figure", "bbox"],
+      "properties": {
+        "instanceId": { "$ref": "common.schema.json#/$defs/instanceId" },
+        "paper": { "$ref": "common.schema.json#/$defs/text" },
+        "page": { "$ref": "common.schema.json#/$defs/positiveInteger" },
+        "figure": { "$ref": "common.schema.json#/$defs/figure" },
+        "scene": { "$ref": "common.schema.json#/$defs/scene" },
+        "panel": { "$ref": "common.schema.json#/$defs/panel" },
+        "pdfSha256": { "$ref": "common.schema.json#/$defs/digest" },
+        "bbox": { "$ref": "common.schema.json#/$defs/rectangle" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

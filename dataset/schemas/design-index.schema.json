@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "design-index.schema.json",
+  "title": "Glyph2Code design catalog and repository paths",
+  "type": "object",
+  "minProperties": 1,
+  "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+  "additionalProperties": {
+    "oneOf": [
+      { "$ref": "#/$defs/evaluated" },
+      { "$ref": "#/$defs/catalogOnly" }
+    ]
+  },
+  "$defs": {
+    "evaluated": {
+      "type": "object",
+      "required": ["file", "variants"],
+      "properties": {
+        "file": { "type": "string", "pattern": "^dataset/designs/[A-Za-z0-9-]+/design\\.json$" },
+        "variants": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["source", "related", "example"],
+            "properties": {
+              "source": { "$ref": "#/$defs/code" },
+              "related": {
+                "type": "array",
+                "minItems": 0,
+                "uniqueItems": true,
+                "items": { "$ref": "#/$defs/code" }
+              },
+              "example": { "$ref": "#/$defs/example" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "catalogOnly": {
+      "type": "object",
+      "required": ["file", "variants", "instance", "source", "example"],
+      "properties": {
+        "file": { "type": "string", "pattern": "^dataset/designs/[A-Za-z0-9-]+/design\\.json$" },
+        "variants": { "type": "object", "maxProperties": 0 },
+        "instance": { "$ref": "common.schema.json#/$defs/instanceId" },
+        "source": { "$ref": "#/$defs/code" },
+        "example": { "$ref": "#/$defs/example" }
+      },
+      "additionalProperties": false
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^dataset/designs/(?:[A-Za-z0-9_-]+/)+[A-Za-z0-9_-]+\\.(?:vue|ts|m?js)$"
+    },
+    "example": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^dataset/designs/[A-Za-z0-9-]+/(?:[A-Za-z0-9-]+/)?public-example/example\\.png$"
+        },
+        { "type": "null" }
+      ]
+    }
+  }
+}

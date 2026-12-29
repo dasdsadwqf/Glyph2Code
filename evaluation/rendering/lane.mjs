@@ -96,11 +96,11 @@ function foreground(mode,pixels){
 function evidence({error,timedOut,sign,edit,signal}){
   return {error,timedOut,sign,edit,signal}
 }
-async function publicCheck(job) {
+async function publicCheck(job,keepPixels=false) {
   stats.publicPages++
   const hashes=[]
   const [row]=await frames(job.mode,job.code,job.options,[job.example],hashes)
-  return {evidence:evidence(row),hashes}
+  return {evidence:keepPixels?row:evidence(row),hashes}
 }
 async function reference(job,inputs){
   const hashes=[]
@@ -126,11 +126,15 @@ async function scoreGroup(job,part) {
     images.forEach((frame,i)=>dst.set(frame,i*bytes))
     job.created=target
   }
-  const pub=part.probe??job.publicProbe??await publicCheck(job)
+  const diagnostic=job.kind==='diagnostic'
+  const pub=diagnostic?await publicCheck(job,true):part.probe??job.publicProbe??await publicCheck(job)
   const hashes=pub.hashes.slice()
   stats.submissionPages++
-  const rows=await frames(job.mode,job.code,job.options,submitted,hashes)
-  const edit=useEdits(job.mode,[pub.evidence,...rows])
+  const draws=await frames(job.mode,job.code,job.options,submitted,hashes)
+  const all=[pub.evidence,...draws]
+  const edit=useEdits(job.mode,all)
+  // Only diagnostics include a reference and a scored frame for the public input.
+  const rows=diagnostic?all:draws
   const failed=[], final=[]
   const loss=rows.map((row,i)=>{
     if(row.error){
@@ -170,7 +174,11 @@ async function run(job){
   } else {
     result.parts=[]
     for(const part of job.parts){
-      if(!part.records.length||part.records.length>group)throw Error('Invalid group size')
+      if(job.kind==='diagnostic'){
+        if(job.parts.length!==1||part.start!==0||!part.submitted.length||
+           part.records.length!==part.submitted.length+1||part.records.length>130)
+          throw Error('Invalid diagnostic group')
+      }else if(!part.records.length||part.records.length>group)throw Error('Invalid group size')
       result.parts.push(await scoreGroup(job,part))
     }
   }

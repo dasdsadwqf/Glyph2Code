@@ -94,7 +94,14 @@ if(import.meta.main){
   const {values,positionals}=parseArgs({allowPositionals:true,options:{
     only:{type:'string',multiple:true},local:{type:'string'},verify:{type:'boolean'},generate:{type:'boolean'}
   }})
-  const names=values.only?[...values.only,...positionals]:positionals.length?positionals:Object.keys(manifest)
-  if(names.some(n=>!Object.hasOwn(manifest,n)))throw Error('Choose from runtime, inputs and results')
-  for(const name of new Set(names))await install(name,manifest[name],values)
+  const names=values.only?[...values.only,...positionals]:positionals.length?positionals:['runtime','inputs','results']
+  if(names.some(n=>n!=='results'&&!Object.hasOwn(manifest,n)))
+    throw Error('Choose from runtime, inputs, results or historical')
+  for(const name of new Set(names)){
+    if(name==='results'){
+      const {verifyRun}=await import('../experiments/analysis/submissions.mjs')
+      const {run,configurations}=verifyRun()
+      console.log('results verified',run,configurations,'configurations')
+    }else await install(name,manifest[name],values)
+  }
 }

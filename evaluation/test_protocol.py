@@ -1,5 +1,6 @@
 """Protocol boundary tests. No browser or installed packs required."""
 import json
+import re
 import unittest
 import tempfile
 from pathlib import Path
@@ -23,7 +24,10 @@ class ProtocolTests(unittest.TestCase):
             with self.subTest(name=name):
                 packet = p.contract(name)
                 self.assertEqual(packet['design'], name)
-                self.assertNotRegex(json.dumps(packet, ensure_ascii=False), r'[\u3400-\u9fff]')
+                # Encoding instructions may contain JSON literals with escaped labels.
+                text = re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m[1], 16)),
+                              json.dumps(packet, ensure_ascii=False))
+                self.assertNotRegex(text, r'[\u3400-\u9fff\uf900-\ufaff\U00020000-\U000323af]')
                 if 'input' in packet:
                     json.loads(packet['input'].split('Field definitions and legal input domain: ', 1)[1])
                 if p.settings(name)['localAssets']:

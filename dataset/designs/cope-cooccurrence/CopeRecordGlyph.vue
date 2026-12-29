@@ -26,7 +26,7 @@ const transform = computed(() => {
     :viewBox="snapshot.viewBox"
     :overflow="snapshot.clipToFrame ? 'hidden' : 'visible'"
     role="img"
-    aria-label="COPE 原始数据 glyph"
+    aria-label="COPE raw data glyph"
     :data-input-kind="snapshot.inputKind"
     :data-state="snapshot.state"
     :data-record-id="snapshot.recordId ?? undefined"

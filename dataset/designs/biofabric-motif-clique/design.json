@@ -1,0 +1,222 @@
+{
+  "designId": "biofabric-motif-clique",
+  "description": {
+    "label": "BioFabric motifs · Cliques",
+    "checkedComponent": "BioFabricMotifGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "Use rectangles, squares, and white gaps for missing edges to represent densely connected cliques.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A complete clique or a semi-clique with missing edges in BioFabric."
+      },
+      "fields": {
+        "color": {
+          "evidence": "observed",
+          "meaning": "Yellow fill of the source clique block.",
+          "unit": "sRGB"
+        },
+        "edgeCount": {
+          "evidence": "implementation",
+          "meaning": "Edge count supported by the visible illustration. A complete clique has n(n−1)/2 edges. Subtract the missing edges shown in white.",
+          "unit": "Edges"
+        },
+        "edges.columns[].from": {
+          "evidence": "implementation",
+          "meaning": "First row index of the missing edge.",
+          "unit": "Row index"
+        },
+        "edges.columns[].to": {
+          "evidence": "implementation",
+          "meaning": "Other row index of the missing edge.",
+          "unit": "Row index"
+        },
+        "edges.columns[].x": {
+          "evidence": "observed",
+          "meaning": "Displayed column position of each missing edge in white.",
+          "unit": "PDF user units"
+        },
+        "edges.rows[]": {
+          "evidence": "observed",
+          "meaning": "Node row positions of the white missing-edge endpoints.",
+          "unit": "PDF user units"
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Select the paper’s representation of the relationship motif.",
+          "unit": null
+        },
+        "nodes": {
+          "evidence": "paper",
+          "meaning": "Number of nodes in the cluster.",
+          "unit": "Count"
+        },
+        "origin": {
+          "evidence": "observed",
+          "meaning": "Displayed origin of the rounded block.",
+          "unit": "PDF user units"
+        },
+        "scale": {
+          "evidence": "implementation",
+          "meaning": "Scales on both axes converting node count and, when needed, edge count to displayed dimensions.",
+          "unit": "PDF user units/count"
+        },
+        "sourceEvidence.originalNetwork": {
+          "evidence": "unknown",
+          "meaning": "Complete network records beyond the illustrated box and the original ordering algorithm’s state.",
+          "unit": null
+        },
+        "square": {
+          "evidence": "paper",
+          "meaning": "Whether to use the optimized square compression mode.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Clique block height and width",
+          "evidence": "paper",
+          "fields": [
+            "nodes",
+            "edgeCount",
+            "square",
+            "origin",
+            "scale"
+          ],
+          "mapping": "Node count determines height. The rectangular candidate uses edge count for width. Square compression uses node count for both dimensions."
+        },
+        {
+          "channel": "White gaps and line ends inside the square",
+          "evidence": "paper",
+          "fields": [
+            "edges.rows[]",
+            "edges.columns[].x",
+            "edges.columns[].from",
+            "edges.columns[].to",
+            "color"
+          ],
+          "mapping": "A yellow square denotes a clique. The two ends of a white gap identify the node pair whose expected edge is missing."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "For display and comparison. Node and edge count annotations on the original rectangle belong to the reference figure.",
+          "role": "Rounded corners and external annotations"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation",
+          "page": 1,
+          "figure": 1,
+          "pdfSha256": "6c6cebf05c997a58e57327c697061ef4424bc5974ec8b593c70c7db9e69bc89b"
+        },
+        {
+          "paper": "Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation",
+          "page": 4,
+          "figure": 6,
+          "pdfSha256": "6c6cebf05c997a58e57327c697061ef4424bc5974ec8b593c70c7db9e69bc89b"
+        },
+        {
+          "paper": "Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation",
+          "page": 5,
+          "figure": 9,
+          "pdfSha256": "6c6cebf05c997a58e57327c697061ef4424bc5974ec8b593c70c7db9e69bc89b"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "biofabric-motif-clique",
+        "options": {},
+        "example": {
+          "nodes": 5,
+          "edgeCount": 10,
+          "square": false
+        },
+        "encoding": "The rectangular stage in Figure 6. Keep the origin, yellow fill, and corner radius fixed. Width equals the layout unit times the edge count and height equals the layout unit times the node count.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"origin\":[6.579654,1.124011],\"color\":\"#f9c351\",\"corner\":1.215118,\"scale\":[3.145416,4.227356]}. The public example uses viewBox 0 0 38.8 27.2. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"nodes\": 5 | 6; \"edgeCount\": number; \"square\": false } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { nodes: number; edgeCount: number; square: boolean }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Evaluate only the middle rectangular stage in Figure 6. Fix the corner style. Allow 5–6 nodes and 8–10 displayed edges up to the limit for a simple undirected graph.\",\"fields\":{\"edgeCount\":{\"max\":10,\"min\":8,\"type\":\"integer\"},\"nodes\":{\"type\":\"enum\",\"values\":[5,6]},\"square\":{\"type\":\"enum\",\"values\":[false]}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero nodes or zero edges are outside this implementation’s domain.\"}},\"fields\":{\"edgeCount\":{\"meaning\":\"Edge count in the illustrated clique\",\"unit\":\"Edges\"},\"nodes\":{\"meaning\":\"Number of nodes in the clique\",\"unit\":\"Count\"},\"square\":{\"meaning\":\"Fixed at false. Only the version with width driven by edge count is evaluated.\",\"unit\":\"Layout switch\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "nodes": {
+            "type": "enum",
+            "values": [
+              5,
+              6
+            ]
+          },
+          "edgeCount": {
+            "type": "integer",
+            "min": 8,
+            "max": 10
+          },
+          "square": {
+            "type": "enum",
+            "values": [
+              false
+            ]
+          }
+        },
+        "constraints": "Evaluate only the middle rectangular stage in Figure 6. Fix the corner style. Allow 5–6 nodes and 8–10 displayed edges up to the limit for a simple undirected graph.",
+        "states": {
+          "zero": "Zero nodes or zero edges are outside this implementation’s domain.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "6c6cebf05c99-p004-3cec81283b:3",
+        "referenceSource": {
+          "id": "6c6cebf05c99-p004-3cec81283b:3",
+          "paper": "Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation",
+          "page": 4,
+          "figure": 6,
+          "panel": "simplified"
+        },
+        "referenceRectangle": [
+          276,
+          40,
+          373,
+          98
+        ],
+        "bundle": "bundles/791f25603833c8bd6ccca06e973c59f45866edc29760e8b8e5cdca84afdad2ad.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "biofabric-motif-clique",
+          "style": {
+            "data": {
+              "frame": [
+                38.8,
+                27.2
+              ],
+              "mode": "clique",
+              "origin": [
+                6.579653930664051,
+                1.1240112304687386
+              ],
+              "color": "#f9c351",
+              "corner": 1.215118408203125,
+              "scale": [
+                3.145416259765625,
+                4.22735595703125
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "8bded55a92b9855c6d6b3b689613666301588ce6fac4a36fb918d8e2cfaecb15",
+        "imageSHA256": "576abe58d5b130b66324ca851bfab58013b40b31b82633c32e3f0ff9083060e3"
+      }
+    }
+  }
+}

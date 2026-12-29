@@ -1,0 +1,180 @@
+{
+  "designId": "splom",
+  "description": {
+    "label": "Glyph SPLOM · Logical dependencies",
+    "checkedComponent": "SplomGlyph.vue",
+    "verifiedInstances": 211,
+    "semantics": {
+      "summary": "Four quadrants show the logical dependency category between two variables. Color intensity conveys strength.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A dependency between two variables in a scatterplot matrix or a schematic symbol for the same rule."
+      },
+      "fields": {
+        "classCode": {
+          "evidence": "paper",
+          "meaning": "The paper's logical dependency code, determining occupied quadrants and hue.",
+          "unit": null
+        },
+        "palette": {
+          "evidence": "implementation",
+          "meaning": "The matrix and legend use separate fixed palettes.",
+          "unit": null
+        },
+        "strength": {
+          "evidence": "observed",
+          "meaning": "Normalized estimate of visible fill intensity. The paper describes dependency strength in terms of distance correlation.",
+          "unit": "Dimensionless"
+        },
+        "rowGene": {
+          "evidence": "paper",
+          "meaning": "Row gene label to the right of the corresponding source matrix cell.",
+          "unit": null
+        },
+        "columnGene": {
+          "evidence": "paper",
+          "meaning": "Column gene label below the corresponding source matrix cell.",
+          "unit": null
+        },
+        "rawDistanceCorrelation": {
+          "evidence": "unknown",
+          "meaning": "Distance correlation coefficient before color mapping.",
+          "unit": "Dimensionless"
+        },
+        "usedExpressionSamples": {
+          "evidence": "unknown",
+          "meaning": "SCAN-UPC processed expression series, exact sample rows and parameters used to compute this cell.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "position, color",
+          "evidence": "paper",
+          "fields": [
+            "classCode"
+          ],
+          "mapping": "Quadrant occupancy and hue jointly distinguish logical dependency categories."
+        },
+        {
+          "channel": "lightness",
+          "evidence": "implementation",
+          "fields": [
+            "strength",
+            "palette"
+          ],
+          "mapping": "Use visible intensity to interpolate between white and the category's base color."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Scatterplots and their titles aid interpretation and lie outside the quadrant encoding.",
+          "role": "context"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualizing Multidimensional Data with Glyph SPLOMs",
+          "page": 2,
+          "figure": 2
+        },
+        {
+          "paper": "Visualizing Multidimensional Data with Glyph SPLOMs",
+          "page": 4,
+          "figure": 3
+        },
+        {
+          "paper": "Visualizing Multidimensional Data with Glyph SPLOMs",
+          "page": 6,
+          "figure": 5
+        },
+        {
+          "paper": "Visualizing Multidimensional Data with Glyph SPLOMs",
+          "page": 7,
+          "figure": 7,
+          "pdfSha256": "b8312769baca69f78271e30b0a4d499eb22a6e6c809e58320bd64a6f839ccae3"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "splom",
+        "options": {},
+        "example": {
+          "classCode": "YX",
+          "strength": 1.0,
+          "palette": "legend"
+        },
+        "encoding": "Summarize the logical dependency between two variables in a scatterplot matrix and its visible strength with a four-quadrant glyph.\nLook up a four-bit mask by category to determine whether to fill the upper right, upper left, lower left and lower right quadrants, respectively. The category also selects the base color.\nInterpolate RGB linearly from white toward the category's base color according to the proportion, rounding each channel to an integer.\nChoose the matrix or legend base color for the same dependency category according to usage. The category still determines the quadrant mask.\nUse a 2×2 layout of equal quadrants on white without strokes. Legend titles, gene names and external scatterplots are context. At the white end of the intensity scale, masks are visually indistinguishable. The palette leaves quadrant positions unchanged. UNL, NC and OR also retain their respective base colors across both layouts.\nScope. The YX legend reference in Fig. 2 covers seven category masks. The matrix palettes in Figs. 5 and 7 use the same encoding. The input dependency strength is already dimensionless. Do not reconstruct the paper's source matrix.\nAdditional rendering rules. From left to right, mask denotes the upper right, upper left, lower left and lower right quadrants. A 1 enables that quadrant. matrix and legend are the RGB intensity endpoints for the matrix and legend, respectively. Fixed calibration {\"categories\":{\"YX\":{\"mask\":\"1110\",\"matrix\":[0,178,113],\"legend\":[64,161,133]},\"PC\":{\"mask\":\"1010\",\"matrix\":[0,137,217],\"legend\":[38,136,191]},\"XY\":{\"mask\":\"1011\",\"matrix\":[51,36,179],\"legend\":[91,81,165]},\"UNL\":{\"mask\":\"1111\",\"matrix\":[0,0,0],\"legend\":[0,0,0]},\"MX\":{\"mask\":\"0111\",\"matrix\":[163,3,61],\"legend\":[158,0,93]},\"NC\":{\"mask\":\"0101\",\"matrix\":[215,66,76],\"legend\":[215,66,76]},\"OR\":{\"mask\":\"1101\",\"matrix\":[235,101,50],\"legend\":[235,101,50]}}}.",
+        "input": "{ \"classCode\": \"YX\" | \"PC\" | \"XY\" | \"UNL\" | \"MX\" | \"NC\" | \"OR\"; \"strength\": number; \"palette\": \"matrix\" | \"legend\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { classCode: \"YX\" | \"PC\" | \"XY\" | \"UNL\" | \"MX\" | \"NC\" | \"OR\"; strength: number; palette: \"matrix\" | \"legend\" }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use one of seven visible category codes. strength is finite in [0,1]. palette selects an appearance mode.\",\"fields\":{\"classCode\":{\"type\":\"enum\",\"values\":[\"YX\",\"PC\",\"XY\",\"UNL\",\"MX\",\"NC\",\"OR\"]},\"palette\":{\"type\":\"enum\",\"values\":[\"matrix\",\"legend\"]},\"strength\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"strength=0 makes all fillable quadrants white, hiding the mask.\"}},\"fields\":{\"classCode\":{\"meaning\":\"Logical dependency class code\",\"unit\":\"Category\"},\"palette\":{\"meaning\":\"Matrix or legend styling\",\"unit\":\"Category\"},\"strength\":{\"meaning\":\"Display intensity representing dependency strength\",\"unit\":\"Normalized display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "classCode": {
+            "type": "enum",
+            "values": [
+              "YX",
+              "PC",
+              "XY",
+              "UNL",
+              "MX",
+              "NC",
+              "OR"
+            ]
+          },
+          "strength": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "palette": {
+            "type": "enum",
+            "values": [
+              "matrix",
+              "legend"
+            ]
+          }
+        },
+        "constraints": "Use one of seven visible category codes. strength is finite in [0,1]. palette selects an appearance mode.",
+        "states": {
+          "zero": "strength=0 makes all fillable quadrants white, hiding the mask.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "b8312769baca-p002-d9bdef0978:1",
+        "referenceSource": {
+          "id": "b8312769baca-p002-d9bdef0978:1",
+          "paper": "Visualizing Multidimensional Data with Glyph SPLOMs",
+          "page": 2,
+          "figure": 2
+        },
+        "referenceRectangle": [
+          48,
+          17,
+          85,
+          54
+        ],
+        "bundle": "bundles/6e1814de89262a6887b4ee1eb936d724c390d405fab612461a278bed4b698b76.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "splom",
+          "style": {},
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "326c22e03a766ea516fc81f2e4d937e1d831757f3e3b5fae8b28c22ed54bdf4e",
+        "imageSHA256": "b4738fea7dfaba46d1e42195d8204a69283a1e393aa7b2b8578e8b0ac56a7fe9"
+      }
+    }
+  }
+}

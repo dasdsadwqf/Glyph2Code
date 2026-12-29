@@ -18,7 +18,7 @@ const points = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="viewport" role="img" aria-label="时序网络 glyph">
+  <svg :viewBox="viewport" role="img" aria-label="Temporal network glyph">
     <g :transform="transform">
       <g v-if="data.mode==='node'" data-network-node="" v-bind="appearance">
         <ellipse v-if="data.shape==='ellipse'" :rx="data.width/2" :ry="data.height/2" />

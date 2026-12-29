@@ -7,11 +7,11 @@ export interface TimeWheelData{
   reference?:readonly[number,number,number,number];atlasSize?:readonly[number,number];
 }
 export function timeWheelGeometry(d:TimeWheelData){
-  if(!d.series.length||![...d.frame,...d.center,d.baseRadius,d.valueScale,d.startAngle,d.labelSize,d.arrowRadius,d.arrowSize].every(Number.isFinite)||d.frame.some(v=>v<=0)||d.baseRadius<0||d.valueScale<=0)throw new Error('请提供有效的多属性时序和显示比例。');
+  if(!d.series.length||![...d.frame,...d.center,d.baseRadius,d.valueScale,d.startAngle,d.labelSize,d.arrowRadius,d.arrowSize].every(Number.isFinite)||d.frame.some(v=>v<=0)||d.baseRadius<0||d.valueScale<=0)throw new Error('Provide valid multivariate time series and display scales.');
   const series=d.series.map((s,i)=>{
-    if(s.samples.length<2||![s.timeOffset,s.timeSpan,s.strokeWidth,s.angleOffset??0].every(Number.isFinite)||s.timeSpan<=0||s.strokeWidth<=0)throw new Error('每个属性至少需要两个有效时刻及正数显示跨度。');
+    if(s.samples.length<2||![s.timeOffset,s.timeSpan,s.strokeWidth,s.angleOffset??0].every(Number.isFinite)||s.timeSpan<=0||s.strokeWidth<=0)throw new Error('Each attribute requires at least two valid times and a positive display span.');
     for(let j=0;j<s.samples.length;j++){
-      const p=s.samples[j]!;if(!Number.isFinite(p.time)||!Number.isFinite(p.value)||p.time<0||p.time>1||p.value<0||(j>0&&p.time<=s.samples[j-1]!.time))throw new Error('时刻必须在0–1内严格递增，数值须为非负有限数。');
+      const p=s.samples[j]!;if(!Number.isFinite(p.time)||!Number.isFinite(p.value)||p.time<0||p.time>1||p.value<0||(j>0&&p.time<=s.samples[j-1]!.time))throw new Error('Times must increase strictly in 0–1. Values must be finite and nonnegative.');
     }
     const angle=d.startAngle+i*360/d.series.length+(s.angleOffset??0),r=angle*Math.PI/180;
     const points=s.samples.map(p=>{const t=s.timeOffset+p.time*s.timeSpan,value=d.baseRadius+p.value*d.valueScale;return{x:d.center[0]-Math.sin(r)*t+Math.cos(r)*value,y:d.center[1]+Math.cos(r)*t+Math.sin(r)*value};});

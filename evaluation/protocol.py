@@ -24,18 +24,28 @@ def draw_checks():
     return read('experiments/input-digests.json')
 
 
+@lru_cache(maxsize=None)
 def entry(task):
     spec = tasks[task]
-    return index[spec['designId']]['variants'][spec.get('variant', 'default')]
+    design = index[spec['designId']]
+    doc = read(design['file'])
+    if doc['designId'] != spec['designId']:
+        raise ValueError('Inconsistent design: ' + task)
+    key = spec.get('variant', 'default')
+    return {**design['variants'][key], **doc['variants'][key]}
 
 
 @lru_cache(maxsize=None)
 def settings(task):
-    return read(entry(task)['reference'])
+    return entry(task)['reference']
 
 
 def reference(task):
     data = settings(task)
+    # Match the status text emitted by the pinned reference bundle.
+    audit = read('scripts/assets.json')['runtime']['auditStatus'].get(task)
+    if audit:
+        data = dict(data, payload=dict(data['payload'], auditStatus=audit))
     return dict(designId=tasks[task]['designId'],
                 **{k:v for k,v in data.items() if k not in ('recordKeys','recordLiteral','extraPublic')})
 
@@ -47,11 +57,19 @@ def checked(path, expected):
     return data
 
 
+def contract_bytes(task):
+    packet = entry(task)['contract']
+    data = (json.dumps(packet, ensure_ascii=False, indent=1) + '\n').encode()
+    if hashlib.sha256(data).hexdigest() != settings(task)['contractSHA256']:
+        raise ValueError('Changed contract: ' + task)
+    return data
+
+
 def contract(task):
     meta = settings(task)
-    packet = json.loads(checked(entry(task)['contract'], meta['contractSHA256']))
+    packet = json.loads(contract_bytes(task))
     schema = 'nested' if 'recordKeys' in meta else 'flat'
-    if set(packet) != set(generation['contractKeys'][schema]):
+    if packet.get('design') != task or set(packet) != set(generation['contractKeys'][schema]):
         raise ValueError('Unexpected public fields: ' + task)
     return packet
 
@@ -76,7 +94,7 @@ def domain(task):
         published = {k: inner[k] for k in meta['recordKeys']}
         if public_value(True, published) != example:
             raise ValueError('Inconsistent public example: ' + task)
-    return dict(design=task, domain=read(entry(task)['domain']), nested=nested,
+    return dict(design=task, domain=entry(task)['domain'], nested=nested,
                 published_record=published, extraPublic=meta.get('extraPublic', []))
 
 
@@ -88,8 +106,8 @@ def generation_files(task):
         raise ValueError('Local artwork required. See PROTOCOL.md for private reconstruction.')
     if generation['input'] != ['contract.json', 'example.png']:
         raise ValueError('Invalid generation file list')
-    return {name: checked(obj[name.split('.')[0]], settings(task)[pin])
-            for name,pin in zip(generation['input'], ('contractSHA256','imageSHA256'), strict=True)}
+    return {'contract.json': contract_bytes(task),
+            'example.png': checked(obj['example'], settings(task)['imageSHA256'])}
 
 
 if __name__ == '__main__':

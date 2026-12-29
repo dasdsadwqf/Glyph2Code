@@ -44,7 +44,7 @@ function numbers(input: unknown, count: number) {
 
 function axis(sourceLength: number, start: number, end: number, first: number, last: number) {
   const zoom = (end - start) / sourceLength;
-  if (zoom <= .5 || zoom > 1) throw Error('SBSS 出版采样只支持已验证的单级缩放。');
+  if (zoom <= .5 || zoom > 1) throw Error('SBSS sampling supports only verified single-stage scaling.');
   const samples: (Weight | null)[] = [];
   let patchStart = sourceLength, patchEnd = 0;
   for (let target = first; target < last; target++) {
@@ -69,7 +69,7 @@ function axis(sourceLength: number, start: number, end: number, first: number, l
     patchEnd = Math.max(patchEnd, right);
     samples.push({ start: left, weights });
   }
-  if (patchStart >= patchEnd) throw Error('SBSS 固定框与出版图像没有可用交集。');
+  if (patchStart >= patchEnd) throw Error('No usable intersection between SBSS frame and published image.');
   return { start: patchStart, end: patchEnd, samples: samples.map(sample =>
     sample ? { start: sample.start - patchStart, weights: sample.weights } : null) };
 }
@@ -79,23 +79,23 @@ export function planSbssKernelImageSampling(input: SbssKernelPublicationRegistra
   if (!numbers(nativeImageSize, 2) || !numbers(nativeToPage4x, 6) || !numbers(fixedPage4xBounds, 4) ||
       ![...nativeImageSize, ...fixedPage4xBounds].every(Number.isSafeInteger) ||
       nativeImageSize.some(size => size <= 0 || size > maxDimension)) {
-    throw Error('SBSS 原生图像和固定框须有有限且有效的尺寸。');
+    throw Error('SBSS native image and fixed frame require valid finite dimensions.');
   }
   const [w, h] = nativeImageSize, [sx, b, c, sy, tx, ty] = nativeToPage4x;
   const [x, y, right, bottom] = fixedPage4xBounds;
   if (b !== 0 || c !== 0 || sx <= .5 || sx > 1 || sy <= .5 || sy > 1) {
-    throw Error('SBSS 出版采样只支持已验证的无旋转单级缩放。');
+    throw Error('SBSS sampling supports only verified single-stage scaling without rotation.');
   }
   const width = right - x, height = bottom - y;
   const boundaries = [Math.floor(tx), Math.floor(ty), Math.ceil(tx + sx * w), Math.ceil(ty + sy * h)] as const;
   if (!boundaries.every(Number.isSafeInteger) || width <= 0 || height <= 0 ||
       width > maxDimension || height > maxDimension || width * height > pixelBudget) {
-    throw Error('SBSS 出版固定框超出可采样范围。');
+    throw Error('SBSS fixed source frame outside sampling bounds.');
   }
   const horizontal = axis(w, boundaries[0], boundaries[2], x, right);
   const vertical = axis(h, boundaries[1], boundaries[3], y, bottom);
   if ((horizontal.end - horizontal.start) * (vertical.end - vertical.start) > pixelBudget) {
-    throw Error('SBSS 出版原生采样窗超出范围。');
+    throw Error('SBSS native sampling window out of range.');
   }
   return { outputSize: [width, height], publicationBounds: boundaries,
     nativePatch: [horizontal.start, vertical.start, horizontal.end, vertical.end],
@@ -106,7 +106,7 @@ export function sampleSbssKernelGray(plan: SbssKernelImageSamplingPlan, patch: U
   const [l, t, r, b] = plan.nativePatch;
   const pw = r - l, ph = b - t;
   const [w, h] = plan.outputSize;
-  if (patch.length !== pw * ph) throw Error('SBSS 原生采样像素数与注册不符。');
+  if (patch.length !== pw * ph) throw Error('SBSS native pixel count differs from registration.');
   const rows = new Uint8Array(w * ph).fill(255);
   for (let y = 0; y < ph; y++) {
     for (const [x, contribution] of plan.horizontal.entries()) {
@@ -137,14 +137,14 @@ export function planSbssKernelPublication(
   registration: SbssKernelPublicationRegistration,
 ): SbssKernelPublicationPlan {
   if (data?.inputKind !== 'display-proxy' || !registration || data.display?.sourceKey !== registration.sourceKey) {
-    throw Error('SBSS 出版采样须匹配确定的来源原窗。');
+    throw Error('SBSS sampling must match the verified source window.');
   }
   const geometry = sbssKernelGeometry(data);
   const sampling = planSbssKernelImageSampling(registration);
   const [sx, , , sy, tx, ty] = registration.nativeToPage4x;
   if (sampling.outputSize[0] !== geometry.viewBox[2] || sampling.outputSize[1] !== geometry.viewBox[3] ||
       Math.abs(sx - geometry.scale[0]) > 1e-10 || Math.abs(sy - geometry.scale[1]) > 1e-10) {
-    throw Error('SBSS 原生注册与来源固定框不一致。');
+    throw Error('SBSS native registration differs from the fixed source frame.');
   }
   const [px, py] = registration.fixedPage4xBounds;
   const [x, y] = geometry.center;
@@ -152,7 +152,7 @@ export function planSbssKernelPublication(
   const extent = Math.max(geometry.outer! + geometry.outerStroke / 2, geometry.inner! + geometry.innerStroke / 2);
   const [w, h] = registration.nativeImageSize;
   if (extent > Math.min(nativeCenter[0], nativeCenter[1], w - nativeCenter[0], h - nativeCenter[1])) {
-    throw Error('SBSS 原生图像裁切了来源空间核。');
+    throw Error('SBSS native image clips the source spatial kernel.');
   }
   return { ...sampling, sourceKey: registration.sourceKey, nativeCenter,
     innerRadius: geometry.inner!, outerRadius: geometry.outer!,
@@ -213,7 +213,7 @@ export function renderSbssKernelPublication(plan: SbssKernelPublicationPlan, omi
 
 export function paintSbssKernelPublication(canvas: HTMLCanvasElement, plan: SbssKernelPublicationPlan): void {
   const context = canvas.getContext('2d', { alpha: false });
-  if (!context) throw Error('SBSS 出版采样画布不可用。');
+  if (!context) throw Error('SBSS source sampling canvas unavailable.');
   const [width, height] = plan.outputSize;
   const image = context.createImageData(width, height);
   image.data.set(renderSbssKernelPublication(plan));

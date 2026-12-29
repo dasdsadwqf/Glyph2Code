@@ -6,7 +6,7 @@ const geometry = computed(() => segmentGeometry(props.data));
 </script>
 
 <template>
-  <svg :viewBox="geometry.frame.join(' ')" role="img" aria-label="局部线性分类分段 glyph" xmlns="http://www.w3.org/2000/svg">
+  <svg :viewBox="geometry.frame.join(' ')" role="img" aria-label="Local linear classification segment glyph" xmlns="http://www.w3.org/2000/svg">
     <g :stroke="data.border" :stroke-width="data.borderWidth" stroke-linejoin="round">
       <path v-for="sector in geometry.sectors" :key="sector.index" :d="sector.path" :fill="sector.color" />
       <circle :cx="data.center[0]" :cy="data.center[1]" :r="geometry.seedRadius" :fill="geometry.seedColor" />

@@ -23,9 +23,9 @@ const points=(vertices:readonly (readonly number[])[])=>vertices.map(p=>p.join('
 
 <template>
   <canvas v-if="publication" ref="canvas" :width="publication.frame[0]" :height="publication.frame[1]"
-    role="img" aria-label="切向形变的刊载参考球" :data-input-kind="data.inputKind" data-splat-state="ready"
+    role="img" aria-label="Published reference sphere for tangential deformation" :data-input-kind="data.inputKind" data-splat-state="ready"
     :data-splat-stage="data.stage" :data-splat-publication="publicationReady?'ready':'pending'"/>
-  <svg v-else :viewBox="`0 0 ${g.frame.join(' ')}`" role="img" aria-label="切向形变张量 glyph" xmlns="http://www.w3.org/2000/svg"
+  <svg v-else :viewBox="`0 0 ${g.frame.join(' ')}`" role="img" aria-label="Tangential deformation tensor glyph" xmlns="http://www.w3.org/2000/svg"
     overflow="hidden" :data-input-kind="data.inputKind" :data-splat-state="g.state" :data-splat-stage="data.stage">
     <polygon v-if="g.plane" :points="points(g.plane.vertices)" :fill="g.plane.fill" data-splat-role="tangent-plane" />
     <g v-if="g.body" :transform="`translate(${g.center.join(' ')}) rotate(${g.body.angle})`">

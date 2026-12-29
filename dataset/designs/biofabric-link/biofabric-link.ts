@@ -15,20 +15,20 @@ export interface BiofabricLinkData{
  reference?:[number,number,number,number];atlasSize?:P;sourceEvidence?:any;
 }
 const kinds=['line','gradient','dash','parallel','curves','wave','dots','opacity','arrow','blur','taper','symbol','bars'],directions=['forward','reverse','both','none'],symbols=['star','diamond','circle','none','unknown'];
-const finite=(v:number)=>{if(typeof v!=='number'||!Number.isFinite(v))throw Error('需要有限数值');};
-const color=(v:string)=>{if(typeof v!=='string'||!/^#[\da-f]{6}$/i.test(v))throw Error('颜色需要#RRGGBB');};
-const pair=(p:readonly number[])=>{if(!Array.isArray(p)||p.length!==2)throw Error('需要二维坐标／量程');p.forEach(finite);};
-const fraction=(v:number|null)=>{if(v!==null){finite(v);if(v<0||v>1)throw Error('显示值需要0–1或null');}};
+const finite=(v:number)=>{if(typeof v!=='number'||!Number.isFinite(v))throw Error('Provide a finite value');};
+const color=(v:string)=>{if(typeof v!=='string'||!/^#[\da-f]{6}$/i.test(v))throw Error('Use #RRGGBB colors');};
+const pair=(p:readonly number[])=>{if(!Array.isArray(p)||p.length!==2)throw Error('Provide two-dimensional coordinates or ranges');p.forEach(finite);};
+const fraction=(v:number|null)=>{if(v!==null){finite(v);if(v<0||v>1)throw Error('Display values must lie in 0–1 or be null');}};
 function validate(d:BiofabricLinkData){
- if(!d||!kinds.includes(d.kind)||!['schema','edge-data'].includes(d.inputKind)||!directions.includes(d.direction)||!symbols.includes(d.symbol))throw Error('连接编码结构无效');
- [d.frame,d.from,d.to].forEach(pair);if(d.frame.some(v=>v<=0)||Math.hypot(d.to[0]-d.from[0],d.to[1]-d.from[1])===0)throw Error('画布须为正，两个端点不能重合');finite(d.nodeRadius);if(d.nodeRadius<=0)throw Error('节点半径须为正');
- [d.nodeColor,d.color,d.gradientEnd,d.style?.contextColor].forEach(color);if(!Array.isArray(d.values)||!Array.isArray(d.palette))throw Error('属性值和调色表须为数组');fraction(d.value);d.values.forEach(fraction);d.palette.forEach(color);if(['parallel','curves','bars'].includes(d.kind)&&d.palette.length<d.values.length)throw Error('每个属性需要显式颜色');
- if(typeof d.empty!=='boolean'||typeof d.unknownCategory!=='boolean')throw Error('空记录／未知类别状态无效');
- const s=d.style;if(!s)throw Error('缺少显示设置');[s.width,s.curveControl,s.curveY].forEach(pair);if(s.width[0]<0||s.width[1]<s.width[0]||s.curveControl.some(v=>v<0)||s.curveY.some(v=>v<0||v>1)||s.curveY[1]<s.curveY[0])throw Error('宽度和曲线设置无效');
- for(const k of['plainWidth','strandWidth','parallelStep','curveAnchor','curveInset','waveAmplitude','dashPeriod','dotRadius','blurMax','taperWidth','headLength','headWidth','barMax','barHeight','barStep','symbolRadius','symbolInner']as const){finite(s[k]);if(s[k]<0)throw Error('显示尺寸不能为负');}
- if(!s.plainWidth||!s.dashPeriod||s.symbolInner>1||!Number.isInteger(s.waveSteps)||s.waveSteps<1||!Number.isInteger(s.dotCount)||s.dotCount<0)throw Error('线宽／周期／数量设置无效');
+ if(!d||!kinds.includes(d.kind)||!['schema','edge-data'].includes(d.inputKind)||!directions.includes(d.direction)||!symbols.includes(d.symbol))throw Error('Invalid connection encoding structure');
+ [d.frame,d.from,d.to].forEach(pair);if(d.frame.some(v=>v<=0)||Math.hypot(d.to[0]-d.from[0],d.to[1]-d.from[1])===0)throw Error('Canvas dimensions must be positive and endpoints distinct');finite(d.nodeRadius);if(d.nodeRadius<=0)throw Error('Node radius must be positive');
+ [d.nodeColor,d.color,d.gradientEnd,d.style?.contextColor].forEach(color);if(!Array.isArray(d.values)||!Array.isArray(d.palette))throw Error('Attributes and palette must be arrays');fraction(d.value);d.values.forEach(fraction);d.palette.forEach(color);if(['parallel','curves','bars'].includes(d.kind)&&d.palette.length<d.values.length)throw Error('Each attribute needs an explicit color');
+ if(typeof d.empty!=='boolean'||typeof d.unknownCategory!=='boolean')throw Error('Invalid empty record or unknown category state');
+ const s=d.style;if(!s)throw Error('Missing display settings');[s.width,s.curveControl,s.curveY].forEach(pair);if(s.width[0]<0||s.width[1]<s.width[0]||s.curveControl.some(v=>v<0)||s.curveY.some(v=>v<0||v>1)||s.curveY[1]<s.curveY[0])throw Error('Invalid width or curve settings');
+ for(const k of['plainWidth','strandWidth','parallelStep','curveAnchor','curveInset','waveAmplitude','dashPeriod','dotRadius','blurMax','taperWidth','headLength','headWidth','barMax','barHeight','barStep','symbolRadius','symbolInner']as const){finite(s[k]);if(s[k]<0)throw Error('Display dimensions cannot be negative');}
+ if(!s.plainWidth||!s.dashPeriod||s.symbolInner>1||!Number.isInteger(s.waveSteps)||s.waveSteps<1||!Number.isInteger(s.dotCount)||s.dotCount<0)throw Error('Invalid stroke width, period or count');
  if(s.dashPhase!==undefined)finite(s.dashPhase);if(s.taperShift!==undefined)finite(s.taperShift);if(s.symbolOffset!==undefined)pair(s.symbolOffset);
- for(const c of Object.values(d.categoryStyles??{})){color(c.color);if(!symbols.includes(c.symbol))throw Error('类别符号无效');}
+ for(const c of Object.values(d.categoryStyles??{})){color(c.color);if(!symbols.includes(c.symbol))throw Error('Invalid category symbol');}
 }
 export function biofabricLinkGeometry(d:BiofabricLinkData){
  validate(d);const s=d.style,dx=d.to[0]-d.from[0],dy=d.to[1]-d.from[1],length=Math.hypot(dx,dy),value=d.value??0;
@@ -91,13 +91,13 @@ export function biofabricLinkGeometry(d:BiofabricLinkData){
  return{length,worldNodes:d.empty?[]:[d.from,d.to],nodes,paths,polygons,dots,bars,unknownMarks,opacity,blur,gradient:d.kind==='gradient'&&!unknown,endColor:agentVisColor([{at:0,color:d.color},{at:1,color:d.gradientEnd}],value),transform:`translate(${d.from.join(' ')}) rotate(${angle})`,bounds,viewBox:bounds.join(' '),filterBox,status:d.empty?'empty':unknown||unknownMarks.length?'unknown':'ready'};
 }
 export function biofabricLinkFromRecord(base:BiofabricLinkData,record:BiofabricLinkRecord|null,domains:LinkDomains):BiofabricLinkData{
- validate(base);if(!domains||!Array.isArray(domains.attributes))throw Error('需要主值和逐属性量程');const domain=(p:Domain)=>{pair(p);if(p[1]<=p[0])throw Error('量程须递增');};domain(domains.value);for(const a of domains.attributes){domain(a.domain);color(a.color);}
+ validate(base);if(!domains||!Array.isArray(domains.attributes))throw Error('Provide primary values and per-attribute ranges');const domain=(p:Domain)=>{pair(p);if(p[1]<=p[0])throw Error('Scale range must increase');};domain(domains.value);for(const a of domains.attributes){domain(a.domain);color(a.color);}
  const d=structuredClone(base);d.inputKind='edge-data';d.values=[];d.palette=[];d.empty=record===null;d.unknownCategory=false;
  if(record===null){d.value=null;d.observation={record:null,domains:structuredClone(domains),clipped:{value:false,values:[]}};return d;}
- for(const s of[record.id,record.source,record.target])if(typeof s!=='string'||!s.trim())throw Error('记录和端点ID须非空');if(!directions.includes(record.direction)||!Array.isArray(record.values)||record.values.length!==domains.attributes.length)throw Error('方向/属性/量程数量不符');
+ for(const s of[record.id,record.source,record.target])if(typeof s!=='string'||!s.trim())throw Error('Record and endpoint IDs must be nonempty');if(!directions.includes(record.direction)||!Array.isArray(record.values)||record.values.length!==domains.attributes.length)throw Error('Direction, attribute and range counts differ');
  const normalize=(v:number|null,p:Domain)=>{if(v===null)return{value:null,clipped:false};finite(v);return{value:Math.max(0,Math.min(1,(v-p[0])/(p[1]-p[0]))),clipped:v<p[0]||v>p[1]};};
  const main=normalize(record.value,domains.value),attrs=record.values.map((v,i)=>normalize(v,domains.attributes[i].domain));d.value=main.value;d.values=attrs.map(v=>v.value);d.palette=domains.attributes.map(v=>v.color);d.direction=record.direction;
- if(record.category===null){d.unknownCategory=true;d.symbol='unknown';d.color='#a0a0a0';}else{if(!Object.hasOwn(d.categoryStyles,record.category))throw Error('类别未在显式样式表中定义');const c=d.categoryStyles[record.category];d.color=c.color;d.symbol=c.symbol;}
+ if(record.category===null){d.unknownCategory=true;d.symbol='unknown';d.color='#a0a0a0';}else{if(!Object.hasOwn(d.categoryStyles,record.category))throw Error('Category absent from the specified style sheet');const c=d.categoryStyles[record.category];d.color=c.color;d.symbol=c.symbol;}
  if(record.from){pair(record.from);d.from=[...record.from];}if(record.to){pair(record.to);d.to=[...record.to];}
  d.observation={record:structuredClone(record),domains:structuredClone(domains),clipped:{value:main.clipped,values:attrs.map(v=>v.clipped)}};validate(d);return d;
 }

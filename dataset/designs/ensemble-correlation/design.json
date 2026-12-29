@@ -1,0 +1,302 @@
+{
+  "designId": "ensemble-correlation",
+  "description": {
+    "label": "EnsembleLens · Radial rank comparison",
+    "checkedComponent": "EnsembleCorrelationGlyph.vue",
+    "verifiedInstances": 31,
+    "semantics": {
+      "summary": "Symmetric radial bars, links between shared entries and inner disk color compare rankings from two anomaly detection components.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A comparison of top-ranked outliers from two components in an anomaly detection ensemble."
+      },
+      "fields": {
+        "data.barScale": {
+          "evidence": "implementation",
+          "meaning": "Drawing scale from the magnitude of a signed rank difference to radial bar length.",
+          "unit": "Display pixels per input unit"
+        },
+        "data.colorCalibration": {
+          "evidence": "implementation",
+          "meaning": "Three-channel display adjustment to the published background color.",
+          "unit": "RGB channel increments"
+        },
+        "data.correlation": {
+          "evidence": "inferred",
+          "meaning": "Correlation measuring similarity between the two components. Frozen values are estimated from the visible disk color.",
+          "unit": "Dimensionless"
+        },
+        "data.diskTone": {
+          "evidence": "observed",
+          "meaning": "Optional directly supplied RGB of the published inner disk, used only as a display proxy.",
+          "unit": "RGB color"
+        },
+        "data.left": {
+          "evidence": "inferred",
+          "meaning": "Signed rank changes in left-side rank order. Frozen instances are fitted from color and length.",
+          "unit": "Relative display value when frozen"
+        },
+        "data.matches": {
+          "evidence": "paper",
+          "meaning": "Rank index pairs for the same outlier appearing on both sides.",
+          "unit": "Indices on both sides"
+        },
+        "data.right": {
+          "evidence": "inferred",
+          "meaning": "Signed rank changes in right-side rank order.",
+          "unit": "Relative display value when frozen"
+        },
+        "source.originalAlgorithmsAndRanks": {
+          "evidence": "unknown",
+          "meaning": "Original detector instances, identifiers and scores of the top 20 outliers, actual relative rank differences and correlation values.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Semicircle order, colors and radial bar lengths",
+          "evidence": "paper",
+          "fields": [
+            "data.left",
+            "data.right",
+            "data.barScale"
+          ],
+          "mapping": "Each side lists up to 20 outliers in order around a semicircle. Color distinguishes the direction of the rank difference and bar length shows its magnitude."
+        },
+        {
+          "channel": "Links across semicircles",
+          "evidence": "paper",
+          "fields": [
+            "data.matches"
+          ],
+          "mapping": "Links connect only the positions of the same outlier in the two component rankings."
+        },
+        {
+          "channel": "Inner disk fill",
+          "evidence": "paper",
+          "fields": [
+            "data.correlation",
+            "data.diskTone",
+            "data.colorCalibration"
+          ],
+          "mapping": "Inner disk color shows the correlation between components. Frozen colors may be specified directly or calibrated."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Circular outlines organize rank positions. Matrix row and column labels identify the two components.",
+          "role": "Semicircular tracks and surrounding matrix layout"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "EnsembleLens: Ensemble-based Visual Exploration of Anomaly Detection Algorithms with Multidimensional Data",
+          "page": 6,
+          "figure": 5
+        },
+        {
+          "paper": "EnsembleLens: Ensemble-based Visual Exploration of Anomaly Detection Algorithms with Multidimensional Data",
+          "page": 8,
+          "figure": 7
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ensemble-correlation",
+        "options": {},
+        "example": {
+          "left": [
+            1.053191489361702,
+            0.5425531914893617,
+            0.031914893617021274,
+            1.053191489361702,
+            0.5744680851063829,
+            0.8617021276595744,
+            0.44680851063829785,
+            0.0,
+            1.1489361702127658,
+            1.053191489361702,
+            -0.28723404255319146,
+            0.8617021276595744,
+            1.0851063829787233,
+            0.7659574468085106,
+            -0.1276595744680851,
+            0.19148936170212766,
+            -0.09574468085106383,
+            0.9574468085106382,
+            0.351063829787234,
+            0.6702127659574467
+          ],
+          "right": [
+            1.0212765957446808,
+            0.28723404255319146,
+            1.3085106382978722,
+            -0.031914893617021274,
+            0.9574468085106382,
+            0.5744680851063829,
+            0.44680851063829785,
+            0.0,
+            0.9893617021276595,
+            0.6063829787234042,
+            0.1276595744680851,
+            0.702127659574468,
+            0.7659574468085106,
+            0.09574468085106383,
+            0.7659574468085106,
+            0.3191489361702127,
+            0.8297872340425532,
+            0.8617021276595744,
+            -0.5425531914893617,
+            0.8297872340425532
+          ],
+          "matches": [
+            [
+              1,
+              18
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              14,
+              10
+            ],
+            [
+              16,
+              13
+            ]
+          ],
+          "correlation": -0.08156028368794321
+        },
+        "encoding": "Compare rank deviations, shared outliers, and correlation for two anomaly detectors.\nSpace bars equally over the left half-ring’s angular range. Use red for positive and blue for negative deviations. Radial length equals absolute value times barScale.\nMirror the arrangement on the right half-ring and draw signed radial bars at the same scale.\nConnect matching outliers in both top 20 rankings at the disk edge. Each rank on either side may connect at most once. Clip excess link geometry to the disk.\nMap [−1,1] to an RGB gradient from white to warm yellow and apply the layout’s fixed small color correction.\nTwo gray half-rings flank the central disk. Place links in the disk foreground and rank bars outside the rings. Reuse the reference start and end angles and length scale. If valid long bars extend beyond the fixed source frame, expand the evaluation viewport to include outer endpoints and stroke widths. Preserve the original publication box and clip matching lines to the disk.\nBar length units are normalized rank differences. The offline example uses two complete rankings without ties from the same synthetic dataset.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"frame\":[180,180],\"center\":[92.2281,87.6198],\"radius\":60.9133,\"ringWidth\":10.2,\"diskRadius\":53.5693,\"rankWidth\":4.2639,\"startAngle\":-63.9106,\"endAngle\":74.0894,\"barScale\":30.4567}.",
+        "input": "{ \"left\": Array<number>; \"right\": Array<number>; \"matches\": Array<[number, number]>; \"correlation\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { left: number[]; right: number[]; matches: [number,number][]; correlation: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply 20 entries per side. Both columns of matches require distinct indices. Each line links the same outlier across rankings.\",\"fields\":{\"correlation\":{\"max\":1,\"min\":-1,\"type\":\"number\"},\"left\":{\"items\":{\"max\":1.5,\"min\":-1.5,\"type\":\"number\"},\"maxItems\":20,\"minItems\":20,\"type\":\"array\"},\"matches\":{\"items\":{\"items\":[{\"max\":19,\"min\":0,\"type\":\"integer\"},{\"max\":19,\"min\":0,\"type\":\"integer\"}],\"type\":\"tuple\"},\"maxItems\":20,\"minItems\":0,\"type\":\"array\",\"uniqueTupleColumns\":[0,1]},\"right\":{\"items\":{\"max\":1.5,\"min\":-1.5,\"type\":\"number\"},\"maxItems\":20,\"minItems\":20,\"type\":\"array\"}},\"states\":{\"empty\":\"Empty matches omit links between semicircles.\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Omit bars for zero deviation. Zero correlation uses the middle color.\"}},\"fields\":{\"correlation\":{\"meaning\":\"Kendall τ correlation between two component rankings of the same outlier candidates\",\"unit\":\"Normalized correlation\"},\"left\":{\"meaning\":\"Relative rank changes in left rank order. Positive values indicate higher rank on the left\",\"unit\":\"Relative display value\"},\"matches\":{\"meaning\":\"Paired zero-based ranks of shared outliers in both top 20 lists. Use each rank at most once per side\",\"unit\":\"Paired indices\"},\"right\":{\"meaning\":\"Relative rank changes in right rank order. Positive values indicate higher rank on the right\",\"unit\":\"Relative display value\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "left": {
+            "type": "array",
+            "minItems": 20,
+            "maxItems": 20,
+            "items": {
+              "type": "number",
+              "min": -1.5,
+              "max": 1.5
+            }
+          },
+          "right": {
+            "type": "array",
+            "minItems": 20,
+            "maxItems": 20,
+            "items": {
+              "type": "number",
+              "min": -1.5,
+              "max": 1.5
+            }
+          },
+          "matches": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 20,
+            "items": {
+              "type": "tuple",
+              "items": [
+                {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 19
+                },
+                {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 19
+                }
+              ]
+            },
+            "uniqueTupleColumns": [
+              0,
+              1
+            ]
+          },
+          "correlation": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          }
+        },
+        "constraints": "Supply 20 entries per side. Both columns of matches require distinct indices. Each line links the same outlier across rankings.",
+        "states": {
+          "zero": "Omit bars for zero deviation. Zero correlation uses the middle color.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Empty matches omit links between semicircles."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e53f4a04ab2d-p006-008c3483b7:2",
+        "referenceSource": {
+          "id": "e53f4a04ab2d-p006-008c3483b7:2",
+          "paper": "EnsembleLens: Ensemble-based Visual Exploration of Anomaly Detection Algorithms with Multidimensional Data",
+          "page": 6,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          16,
+          82,
+          76,
+          142
+        ],
+        "bundle": "bundles/50c83365729f158c5e452b38af0e6bbda98bc66315a99f3ce1c6dccfcad89ec5.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ensemble-correlation",
+          "style": {
+            "data": {
+              "frame": [
+                180,
+                180
+              ],
+              "center": [
+                92.2281,
+                87.6198
+              ],
+              "radius": 60.9133,
+              "diskRadius": 53.5693,
+              "ringWidth": 10.2,
+              "rankWidth": 4.2639,
+              "startAngle": -63.9106,
+              "endAngle": 74.0894,
+              "barScale": 30.4567,
+              "colorCalibration": [
+                -3.1811,
+                1.2835,
+                0.0
+              ]
+            },
+            "autoExtent": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "2ae0f39e506205f01f674f77db07a67197ad3f677e8beb74bbe3cee7e29887cf",
+        "imageSHA256": "8eb0de3544fd2920ea004852b7b592b8c75aca0b37b51d9df680add8edf78bb1"
+      }
+    }
+  }
+}

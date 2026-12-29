@@ -1,0 +1,246 @@
+{
+  "designId": "seq-dynamics-split",
+  "description": {
+    "label": "SeqDynamics · Paired semicircles",
+    "checkedComponent": "SeqDynamicsGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Left and right semicircles compare solved problems with submission activity, each with a hard-problem region.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A summary of an online learner's submissions, solved problems and behavior on hard problems."
+      },
+      "fields": {
+        "activity": {
+          "evidence": "observed",
+          "meaning": "Active day fraction proxy displayed by the outer arc.",
+          "unit": "Display ratio"
+        },
+        "delay": {
+          "evidence": "observed",
+          "meaning": "Relative angular position read from the beginning of the hard-problem submission region.",
+          "unit": "Display ratio"
+        },
+        "hardShare": {
+          "evidence": "observed",
+          "meaning": "Share of the submission semicircle occupied by the hard-problem sector.",
+          "unit": "Display ratio"
+        },
+        "originalCounts": {
+          "evidence": "unknown",
+          "meaning": "Exact counts of submissions, problems solved and hard problems in the paper's example.",
+          "unit": null
+        },
+        "originalLearner": {
+          "evidence": "unknown",
+          "meaning": "Actual learner identity in online judge logs.",
+          "unit": null
+        },
+        "originalScale": {
+          "evidence": "unknown",
+          "meaning": "Calibration from relative displays to actual values on each original axis or area.",
+          "unit": null
+        },
+        "originalTimeline": {
+          "evidence": "unknown",
+          "meaning": "Actual logs, measurement interval and dates.",
+          "unit": null
+        },
+        "solved": {
+          "evidence": "observed",
+          "meaning": "Area reading for solved problems on the left.",
+          "unit": "Relative area"
+        },
+        "solvedHardShare": {
+          "evidence": "observed",
+          "meaning": "Hard-problem sector fraction of the solved-problem semicircle.",
+          "unit": "Display ratio"
+        },
+        "submissions": {
+          "evidence": "observed",
+          "meaning": "Area reading for submissions on the right.",
+          "unit": "Relative area"
+        },
+        "variety": {
+          "evidence": "observed",
+          "meaning": "Display level of problem-type diversity recovered from the background color.",
+          "unit": "Level"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Sizes of the left and right semicircles",
+          "evidence": "paper",
+          "fields": [
+            "submissions",
+            "solved"
+          ],
+          "mapping": "The left semicircle represents solved problems and the right represents submissions. The implementation takes square roots of relative areas to obtain both radii."
+        },
+        {
+          "channel": "Yellow sectors and starting positions",
+          "evidence": "paper",
+          "fields": [
+            "hardShare",
+            "solvedHardShare",
+            "delay"
+          ],
+          "mapping": "The right sector represents hard-problem submissions and the left represents hard problems solved. The start angle indicates when work on hard problems began."
+        },
+        {
+          "channel": "Outer arc sweep and background color",
+          "evidence": "paper",
+          "fields": [
+            "activity",
+            "variety"
+          ],
+          "mapping": "The outer arc represents active day share. The background follows the learner glyph's problem-type diversity scheme."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Explanatory words outside the ring identify the two sides and variables. They serve as publication annotations in the current display.",
+          "role": "Captions and reading guides"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "SeqDynamics: Visual Analytics for Evaluating Online Problem-solving Dynamics",
+          "page": 6,
+          "figure": 4,
+          "pdfSha256": "42e1c9c7ff93cffd2a2458833cc6ae7122944a7989fe4d04b76f77ca422f803f"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "seq-dynamics-split",
+        "options": {},
+        "example": {
+          "submissions": 3.0044444,
+          "solved": 1.500625,
+          "hardShare": 0.11667,
+          "delay": 0.16944,
+          "activity": 0.28611,
+          "variety": 7
+        },
+        "encoding": "One glyph represents one learner. Measure times and proportions clockwise from due north at 0. Convert each displayed area value v to radius 120√v. The left half-disk shows problems solved and the right half-disk shows submissions. The yellow sector in the left half retains the illustrative angle of 54° from Fig. 4(b) and scales with the left half-disk radius. The yellow sector for hard-problem submissions spans 360°×hardShare starting at 360°×delay. The orange outer arc spans 360°×activity from due north. Select the background by variety, from light to dark: #b5decf, #a4d6dd, #86d0e7, #73c1dd, #6dadcc, #6799bf, #6884b8, #5e66a4. Page text, vector scales and dashed annotations lie outside the comparison area. The public record is estimated from the displayed geometry.\nScope. The paragraph preceding §6.3 on p. 7 and Fig. 4(b) on p. 6 specify solved problems on the left and submissions on the right. Use the shared colors, orange arc, northern origin and hard-problem sector as described locally in Fig. 4(b).\nThe following rendering rules take precedence over the summary. Start with frame 0 0 412 476 and expand each side as needed for both half-disks and the outer arc. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[155.0,254.0],\"radiusUnit\":120,\"arcWidth\":0.16}.",
+        "input": "{ \"submissions\": number; \"solved\": number; \"hardShare\": number; \"delay\": number; \"activity\": number; \"variety\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { submissions: number; solved: number; hardShare: number; delay: number; activity: number; variety: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Displayed solved count ≤ displayed submissions. Do not infer unknown raw records from the figure. Delay and difficult submission shares together cannot exceed half a turn. Keep the yellow sector in the right half.\",\"fields\":{\"activity\":{\"max\":0.47,\"min\":0,\"type\":\"number\"},\"delay\":{\"max\":0.32,\"min\":0,\"type\":\"number\"},\"hardShare\":{\"max\":0.42,\"min\":0,\"type\":\"number\"},\"solved\":{\"max\":1.55,\"min\":0.4,\"type\":\"number\"},\"submissions\":{\"max\":3.35,\"min\":0.8,\"type\":\"number\"},\"variety\":{\"max\":8,\"min\":1,\"type\":\"integer\"}},\"orderedPairs\":[[\"solved\",\"submissions\"]],\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject.\",\"zero\":\"Omit sectors or outer arcs for zero fractions. Submission area must be positive. The fixed left sector requires visible area in the left half.\"},\"sumUpperBounds\":[{\"fields\":[\"delay\",\"hardShare\"],\"max\":0.5}]},\"fields\":{\"activity\":{\"meaning\":\"Activity fraction\",\"unit\":\"Normalized proportion\"},\"delay\":{\"meaning\":\"Normalized display value for delay\",\"unit\":\"Normalized proportion\"},\"hardShare\":{\"meaning\":\"Fraction of submissions for difficult problems\",\"unit\":\"Normalized proportion\"},\"solved\":{\"meaning\":\"Displayed volume of solved problems\",\"unit\":\"Area proxy\"},\"submissions\":{\"meaning\":\"Normalized submission volume\",\"unit\":\"Area proxy\"},\"variety\":{\"meaning\":\"Eight display levels for number of problem types solved, from lightest 1 to darkest 8.\",\"unit\":\"Levels 1–8\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "submissions": {
+            "type": "number",
+            "min": 0.8,
+            "max": 3.35
+          },
+          "solved": {
+            "type": "number",
+            "min": 0.4,
+            "max": 1.55
+          },
+          "hardShare": {
+            "type": "number",
+            "min": 0,
+            "max": 0.42
+          },
+          "delay": {
+            "type": "number",
+            "min": 0,
+            "max": 0.32
+          },
+          "activity": {
+            "type": "number",
+            "min": 0,
+            "max": 0.47
+          },
+          "variety": {
+            "type": "integer",
+            "min": 1,
+            "max": 8
+          }
+        },
+        "constraints": "Displayed solved count ≤ displayed submissions. Do not infer unknown raw records from the figure. Delay and difficult submission shares together cannot exceed half a turn. Keep the yellow sector in the right half.",
+        "states": {
+          "zero": "Omit sectors or outer arcs for zero fractions. Submission area must be positive. The fixed left sector requires visible area in the left half.",
+          "null": "Reject.",
+          "missing": "Reject",
+          "empty": "Reject"
+        },
+        "orderedPairs": [
+          [
+            "solved",
+            "submissions"
+          ]
+        ],
+        "sumUpperBounds": [
+          {
+            "fields": [
+              "delay",
+              "hardShare"
+            ],
+            "max": 0.5
+          }
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "42e1c9c7ff93-p006-c923c26311:2",
+        "referenceSource": {
+          "id": "42e1c9c7ff93-p006-c923c26311:2",
+          "paper": "SeqDynamics: Visual Analytics for Evaluating Online Problem-solving Dynamics",
+          "page": 6,
+          "figure": 4,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          251,
+          22,
+          354,
+          141
+        ],
+        "bundle": "bundles/e18e5b7d4b60d5048adcf1538127a6ae9d05af4ea5d6f3a07294951b66307d15.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "seq-dynamics-split",
+          "style": {
+            "data": {
+              "mode": "split",
+              "radiusUnit": 120,
+              "innerOpacity": 1,
+              "arcWidth": 0.16,
+              "ink": "figure",
+              "panel": "alternatives",
+              "reference": [
+                638,
+                30,
+                412,
+                476
+              ],
+              "atlasSize": [
+                1080,
+                536
+              ],
+              "center": [
+                155.0,
+                254.0
+              ],
+              "solvedHardShare": 0.3
+            },
+            "fitViewport": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "17472880b1f55c857ce84702bc15377ad522575b499b36f0e88ce647e1f38328",
+        "imageSHA256": "f45ff4f0520895b7269c9f1acf46b1a86519a313d0e77de2a8d58937fd178e4f"
+      }
+    }
+  }
+}

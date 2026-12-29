@@ -1,0 +1,563 @@
+{
+  "designId": "graph-set-relation",
+  "description": {
+    "label": "Graph relations · Distance and set overlap",
+    "checkedComponent": "GraphSetRelationGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "Compare set overlap and graph distance using scatterplots, layered bars or stacked areas.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A focal node with an item set and its relationships to other nodes in the graph."
+      },
+      "fields": {
+        "display.bands[].bounds": {
+          "evidence": "observed",
+          "meaning": "Original PDF rectangle positions and dimensions in the stacked bar crop.",
+          "unit": "PDF points"
+        },
+        "display.bands[].level": {
+          "evidence": "observed",
+          "meaning": "Index of the overlap gray level visible in the source crop.",
+          "unit": null
+        },
+        "display.bands[].top": {
+          "evidence": "observed",
+          "meaning": "Vertical coordinates of cumulative boundaries by level in the stacked area crop.",
+          "unit": "PDF points"
+        },
+        "display.bands[].x": {
+          "evidence": "observed",
+          "meaning": "Horizontal anchors for each level in the original PDF stacked area crop.",
+          "unit": "PDF points"
+        },
+        "display.centers": {
+          "evidence": "observed",
+          "meaning": "Visible point centers recovered from original PDF arcs.",
+          "unit": "PDF points"
+        },
+        "display.style.fillOpacity": {
+          "evidence": "inferred",
+          "meaning": "The original scatterplot has flattened overlapping colors. The reproduction uses an approximate opacity.",
+          "unit": "Fraction (0–1)"
+        },
+        "layout.mode": {
+          "evidence": "paper",
+          "meaning": "Three representations in Fig. 2 of the paper.",
+          "unit": null
+        },
+        "layout.overlapCuts": {
+          "evidence": "implementation",
+          "meaning": "Three ascending overlap thresholds defining four gray levels in editable examples. The original thresholds are unknown.",
+          "unit": "Fraction (0–1)"
+        },
+        "record.egoId": {
+          "evidence": "implementation",
+          "meaning": "Focal node ID.",
+          "unit": null
+        },
+        "record.focalItems": {
+          "evidence": "paper",
+          "meaning": "Item set of the focal node. Its size is the denominator of the asymmetric overlap ratio.",
+          "unit": null
+        },
+        "record.neighbors": {
+          "evidence": "paper",
+          "meaning": "Other nodes compared to the focal node, potentially including nonadjacent nodes.",
+          "unit": null
+        },
+        "record.neighbors[].distance": {
+          "evidence": "paper",
+          "meaning": "Shortest path distance from the focal node to this node. Editable inputs use positive integer distances.",
+          "unit": "Edge count"
+        },
+        "record.neighbors[].items": {
+          "evidence": "paper",
+          "meaning": "Item set of the comparison node for intersection with the focal set.",
+          "unit": null
+        },
+        "record.neighbors[].nodeId": {
+          "evidence": "implementation",
+          "meaning": "Comparison node ID.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Horizontal position or distance bin",
+          "evidence": "paper",
+          "fields": [
+            "record.neighbors[].distance"
+          ],
+          "mapping": "Shortest path distance from the focal node increases from left to right."
+        },
+        {
+          "channel": "Scatterplot vertical position",
+          "evidence": "paper",
+          "fields": [
+            "record.focalItems",
+            "record.neighbors[].items"
+          ],
+          "mapping": "Divide intersection size by focal set size to obtain overlap. Greater overlap places a point higher."
+        },
+        {
+          "channel": "Stacked height and gray level per distance bin",
+          "evidence": "implementation",
+          "fields": [
+            "record.neighbors[].distance",
+            "record.focalItems",
+            "record.neighbors[].items",
+            "layout.overlapCuts"
+          ],
+          "mapping": "Group by distance and calculate the share of each overlap bin within the group. Darker gray indicates greater overlap. Area mode connects cumulative heights linearly between distance anchors."
+        },
+        {
+          "channel": "Points, rectangles and cumulative areas in the original crop",
+          "evidence": "observed",
+          "fields": [
+            "display.centers",
+            "display.bands[].level",
+            "display.bands[].bounds",
+            "display.bands[].x",
+            "display.bands[].top"
+          ],
+          "mapping": "Visible point centers, bar dimensions and area contours come directly from observations of the original PDF graphics."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Explain the gray levels and axes.",
+          "role": "Legend, gray grid and distance / overlap labels"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "Identify focal and comparison nodes. Distance and set contents drive component geometry.",
+          "role": "Node IDs"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The paper also describes scaling by set size and using red and blue hues for relative set size. The component follows the three grayscale examples in Fig. 2.",
+          "role": "Extended encodings in the paper's full network view"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual Analysis of Set Relations in a Graph",
+          "page": 4,
+          "figure": 2
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "graph-set-relation",
+        "options": {},
+        "example": {
+          "points": [
+            {
+              "distance": 0.41662944418263487,
+              "overlap": 0.4511504012074596
+            },
+            {
+              "distance": 0.32497861648573495,
+              "overlap": 0.6146200983169561
+            },
+            {
+              "distance": 0.37075936001219595,
+              "overlap": 0.8634103263944896
+            },
+            {
+              "distance": 0.08557864012657773,
+              "overlap": 0.2712855685741769
+            },
+            {
+              "distance": 0.41663202284626627,
+              "overlap": 0.5659457437529617
+            },
+            {
+              "distance": 0.15223457612474497,
+              "overlap": 0.18688989435780318
+            },
+            {
+              "distance": 0.08567404264135879,
+              "overlap": 0.16334843948805672
+            },
+            {
+              "distance": 0.08566794800848417,
+              "overlap": 0.0854108978367773
+            },
+            {
+              "distance": 0.17707227929536365,
+              "overlap": 0.09725052150265663
+            },
+            {
+              "distance": 0.3250095986422201,
+              "overlap": 0.45112787539157123
+            },
+            {
+              "distance": 0.5793093474006179,
+              "overlap": 0.2713149000156491
+            },
+            {
+              "distance": 0.6708109412386487,
+              "overlap": 0.16348784734659383
+            },
+            {
+              "distance": 0.8805458625149399,
+              "overlap": 0.23847256113910795
+            },
+            {
+              "distance": 0.8807106237136583,
+              "overlap": 0.07366456167969078
+            },
+            {
+              "distance": 0.8349702813037637,
+              "overlap": 0.21230689228589986
+            },
+            {
+              "distance": 0.1770835235964751,
+              "overlap": 0.260932761835442
+            },
+            {
+              "distance": 0.13139499441288913,
+              "overlap": 0.07356531570994564
+            }
+          ]
+        },
+        "encoding": "On white, draw the static grid rectangles and axis arrows in the published figure's coordinates. Plot each point (d,o) at (xZero+d·xSpan, yZero−o·ySpan), drawing the circular core before its concentric outer ring. Layer points in input order with uniform color and size. Finally draw the labels distance and overlap, rotating overlap by 90°. Omit the panel border and figure number. Map all original PDF point coordinates to the canvas with the six affine parameters in layout. Measured layout and colors {\"layout\": {\"frame\": [188, 185], \"nativeToViewport\": [4, 0, 0, 4, -342, -2169], \"mode\": \"scatter\"}, \"display\": {\"kind\": \"scatter\", \"style\": {\"radius\": 1.313, \"fill\": \"#9c9696\", \"fillOpacity\": 0.43, \"rimFill\": \"#9c9999\", \"rimWidth\": 0.155, \"rimOpacity\": 0.73}, \"guides\": [{\"bounds\": [92.65340423583984, 581.4446411132812, 36.84557342529297, 0.0625], \"fill\": \"#9e9e9e\"}, {\"bounds\": [92.57404327392578, 544.6761474609375, 0.0620574951171875, 36.9332275390625], \"fill\": \"#9e9e9e\"}, {\"bounds\": [92.60478210449219, 581.398193359375, 30.379798889160156, 0.1552734375], \"fill\": \"#bcbec0\"}, {\"bounds\": [92.60478210449219, 571.9053955078125, 30.379798889160156, 0.1552734375], \"fill\": \"#bcbec0\"}, {\"bounds\": [92.60478210449219, 562.4115600585938, 30.379798889160156, 0.1552734375], \"fill\": \"#bcbec0\"}, {\"bounds\": [92.60478210449219, 552.9181518554688, 30.379798889160156, 0.1558837890625], \"fill\": \"#bcbec0\"}, {\"bounds\": [122.90693664550781, 571.982421875, 0.1552886962890625, 9.493408203125], \"fill\": \"#bcbec0\"}, {\"bounds\": [122.90693664550781, 562.4890747070312, 0.1552886962890625, 9.49334716796875], \"fill\": \"#bcbec0\"}, {\"bounds\": [122.90693664550781, 552.9957885742188, 0.1552886962890625, 9.493408203125], \"fill\": \"#bcbec0\"}, {\"bounds\": [115.31402587890625, 552.9957885742188, 0.1558685302734375, 28.48004150390625], \"fill\": \"#bcbec0\"}, {\"bounds\": [107.7125244140625, 552.9957885742188, 0.15587615966796875, 28.48004150390625], \"fill\": \"#bcbec0\"}, {\"bounds\": [100.12019348144531, 552.9957885742188, 0.15529632568359375, 28.48004150390625], \"fill\": \"#bcbec0\"}], \"arrows\": [{\"points\": [[130.6256866455078, 581.475830078125], [130.21001482009888, 581.6475419998169], [129.78176879882812, 581.8602523803711], [129.37636518478394, 582.1027975082397], [129.0292205810547, 582.364013671875], [129.35098266601562, 581.475830078125], [129.0292205810547, 580.587646484375], [129.37636518478394, 580.8488626480103], [129.78176879882812, 581.0914077758789], [130.21001482009888, 581.3041181564331], [130.6256866455078, 581.475830078125]], \"fill\": \"#9e9e9e\"}, {\"points\": [[92.60477447509766, 543.5487670898438], [92.77655172348022, 543.9647731781006], [92.98939323425293, 544.3931274414062], [93.23196935653687, 544.7984104156494], [93.49295043945312, 545.1452026367188], [92.60477447509766, 544.8240356445312], [91.71717071533203, 545.1452026367188], [91.97830379009247, 544.7984104156494], [92.2206563949585, 544.3931274414062], [92.4331670999527, 543.9647731781006], [92.60477447509766, 543.5487670898438]], \"fill\": \"#9e9e9e\"}], \"labels\": [{\"text\": \"distance\", \"at\": [102.86395263671875, 586.974609375], \"angle\": 0, \"size\": 4.97998046875, \"advance\": 17.454833984375, \"color\": \"#231f20\"}, {\"text\": \"overlap\", \"at\": [86.48423767089844, 557.5606079101562], \"angle\": 90, \"size\": 4.97998046875, \"advance\": 15.59735107421875, \"color\": \"#231f20\"}]}, \"xZero\": 92.60507202148438, \"yZero\": 581.4758911132812, \"xSpan\": 30.379798889160156, \"ySpan\": 28.47979736328125}\nScope. Scatterplot in Fig. 2(a). The horizontal axis represents shortest graph distance and the vertical axis the intersection as a proportion of the focal set. The published axes have no numerical labels. Use normalized display coordinates directly on both axes. Retain the 17 measured dots without inferring original hop counts, point IDs or membership sets. Points may overdraw one another. The bar strips and area chart in Fig. 2(b/c) are separate designs.",
+        "input": "{ \"points\": Array<{ \"distance\": number; \"overlap\": number }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { points: Array<{ distance: number; overlap: number }> }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply 0–18 points with two normalized display coordinates each. Coincident points are allowed.\",\"fields\":{\"points\":{\"items\":{\"fields\":{\"distance\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"overlap\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":18,\"minItems\":0,\"type\":\"array\"}},\"states\":{\"empty\":\"Draw only axes, grid and labels.\",\"missing\":\"Both coordinates are required.\",\"null\":\"Reject.\",\"zero\":\"Place the point at the corresponding axis origin.\"}},\"fields\":{\"points\":{\"meaning\":\"Normalized display coordinates on the distance and overlap axes\",\"unit\":\"Dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "points": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 18,
+            "items": {
+              "type": "object",
+              "fields": {
+                "distance": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                },
+                "overlap": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                }
+              }
+            }
+          }
+        },
+        "constraints": "Supply 0–18 points with two normalized display coordinates each. Coincident points are allowed.",
+        "states": {
+          "zero": "Place the point at the corresponding axis origin.",
+          "null": "Reject.",
+          "missing": "Both coordinates are required.",
+          "empty": "Draw only axes, grid and labels."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "b7227eb66d38-p004-7021473dfb:1",
+        "referenceSource": {
+          "id": "b7227eb66d38-p004-7021473dfb:1",
+          "paper": "Visual Analysis of Set Relations in a Graph",
+          "page": 4,
+          "figure": 2,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          31,
+          35,
+          148,
+          150
+        ],
+        "bundle": "bundles/03c1a7cc89b8a78ef492a02378a2dfc53ec7dcfb534663a085c4442e7719475b.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "graph-set-relation",
+          "style": {
+            "data": {
+              "layout": {
+                "frame": [
+                  188,
+                  185
+                ],
+                "nativeToViewport": [
+                  4,
+                  0,
+                  0,
+                  4,
+                  -342,
+                  -2169
+                ],
+                "mode": "scatter"
+              },
+              "display": {
+                "kind": "scatter",
+                "style": {
+                  "radius": 1.313,
+                  "fill": "#9c9696",
+                  "fillOpacity": 0.43,
+                  "rimFill": "#9c9999",
+                  "rimWidth": 0.155,
+                  "rimOpacity": 0.73
+                },
+                "guides": [
+                  {
+                    "bounds": [
+                      92.65340423583984,
+                      581.4446411132812,
+                      36.84557342529297,
+                      0.0625
+                    ],
+                    "fill": "#9e9e9e"
+                  },
+                  {
+                    "bounds": [
+                      92.57404327392578,
+                      544.6761474609375,
+                      0.0620574951171875,
+                      36.9332275390625
+                    ],
+                    "fill": "#9e9e9e"
+                  },
+                  {
+                    "bounds": [
+                      92.60478210449219,
+                      581.398193359375,
+                      30.379798889160156,
+                      0.1552734375
+                    ],
+                    "fill": "#bcbec0"
+                  },
+                  {
+                    "bounds": [
+                      92.60478210449219,
+                      571.9053955078125,
+                      30.379798889160156,
+                      0.1552734375
+                    ],
+                    "fill": "#bcbec0"
+                  },
+                  {
+                    "bounds": [
+                      92.60478210449219,
+                      562.4115600585938,
+                      30.379798889160156,
+                      0.1552734375
+                    ],
+                    "fill": "#bcbec0"
+                  },
+                  {
+                    "bounds": [
+                      92.60478210449219,
+                      552.9181518554688,
+                      30.379798889160156,
+                      0.1558837890625
+                    ],
+                    "fill": "#bcbec0"
+                  },
+                  {
+                    "bounds": [
+                      122.90693664550781,
+                      571.982421875,
+                      0.1552886962890625,
+                      9.493408203125
+                    ],
+                    "fill": "#bcbec0"
+                  },
+                  {
+                    "bounds": [
+                      122.90693664550781,
+                      562.4890747070312,
+                      0.1552886962890625,
+                      9.49334716796875
+                    ],
+                    "fill": "#bcbec0"
+                  },
+                  {
+                    "bounds": [
+                      122.90693664550781,
+                      552.9957885742188,
+                      0.1552886962890625,
+                      9.493408203125
+                    ],
+                    "fill": "#bcbec0"
+                  },
+                  {
+                    "bounds": [
+                      115.31402587890625,
+                      552.9957885742188,
+                      0.1558685302734375,
+                      28.48004150390625
+                    ],
+                    "fill": "#bcbec0"
+                  },
+                  {
+                    "bounds": [
+                      107.7125244140625,
+                      552.9957885742188,
+                      0.15587615966796875,
+                      28.48004150390625
+                    ],
+                    "fill": "#bcbec0"
+                  },
+                  {
+                    "bounds": [
+                      100.12019348144531,
+                      552.9957885742188,
+                      0.15529632568359375,
+                      28.48004150390625
+                    ],
+                    "fill": "#bcbec0"
+                  }
+                ],
+                "arrows": [
+                  {
+                    "points": [
+                      [
+                        130.6256866455078,
+                        581.475830078125
+                      ],
+                      [
+                        130.21001482009888,
+                        581.6475419998169
+                      ],
+                      [
+                        129.78176879882812,
+                        581.8602523803711
+                      ],
+                      [
+                        129.37636518478394,
+                        582.1027975082397
+                      ],
+                      [
+                        129.0292205810547,
+                        582.364013671875
+                      ],
+                      [
+                        129.35098266601562,
+                        581.475830078125
+                      ],
+                      [
+                        129.0292205810547,
+                        580.587646484375
+                      ],
+                      [
+                        129.37636518478394,
+                        580.8488626480103
+                      ],
+                      [
+                        129.78176879882812,
+                        581.0914077758789
+                      ],
+                      [
+                        130.21001482009888,
+                        581.3041181564331
+                      ],
+                      [
+                        130.6256866455078,
+                        581.475830078125
+                      ]
+                    ],
+                    "fill": "#9e9e9e"
+                  },
+                  {
+                    "points": [
+                      [
+                        92.60477447509766,
+                        543.5487670898438
+                      ],
+                      [
+                        92.77655172348022,
+                        543.9647731781006
+                      ],
+                      [
+                        92.98939323425293,
+                        544.3931274414062
+                      ],
+                      [
+                        93.23196935653687,
+                        544.7984104156494
+                      ],
+                      [
+                        93.49295043945312,
+                        545.1452026367188
+                      ],
+                      [
+                        92.60477447509766,
+                        544.8240356445312
+                      ],
+                      [
+                        91.71717071533203,
+                        545.1452026367188
+                      ],
+                      [
+                        91.97830379009247,
+                        544.7984104156494
+                      ],
+                      [
+                        92.2206563949585,
+                        544.3931274414062
+                      ],
+                      [
+                        92.4331670999527,
+                        543.9647731781006
+                      ],
+                      [
+                        92.60477447509766,
+                        543.5487670898438
+                      ]
+                    ],
+                    "fill": "#9e9e9e"
+                  }
+                ],
+                "labels": [
+                  {
+                    "text": "distance",
+                    "at": [
+                      102.86395263671875,
+                      586.974609375
+                    ],
+                    "angle": 0,
+                    "size": 4.97998046875,
+                    "advance": 17.454833984375,
+                    "color": "#231f20"
+                  },
+                  {
+                    "text": "overlap",
+                    "at": [
+                      86.48423767089844,
+                      557.5606079101562
+                    ],
+                    "angle": 90,
+                    "size": 4.97998046875,
+                    "advance": 15.59735107421875,
+                    "color": "#231f20"
+                  }
+                ]
+              },
+              "xZero": 92.60507202148438,
+              "yZero": 581.4758911132812,
+              "xSpan": 30.379798889160156,
+              "ySpan": 28.47979736328125
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "557037e0bff6b9453b15b058fef8280ab31552c3d1549e0ce1e3705ce3f584c6",
+        "imageSHA256": "6e2d88adaac9587aaa9ebcb4098d4013006ff0085b8f7eeb1497e8443f4f7a57"
+      }
+    }
+  }
+}

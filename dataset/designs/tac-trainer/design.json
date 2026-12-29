@@ -1,0 +1,224 @@
+{
+  "designId": "tac-trainer",
+  "description": {
+    "label": "Tac-Trainer · Stroke dashboard",
+    "checkedComponent": "TacTrainerGlyph.vue",
+    "verifiedInstances": 21,
+    "semantics": {
+      "summary": "Concentric arcs and an abbreviated technique label record one stroke in table tennis training.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One stroke in a training rally."
+      },
+      "fields": {
+        "position": {
+          "evidence": "observed",
+          "meaning": "Zero-based index of the visible dark arc among four position arcs.",
+          "unit": "Segment index 0–3"
+        },
+        "sourceEvidence.originalStroke": {
+          "evidence": "unknown",
+          "meaning": "Original speed and spin values, exact mapping of position categories to displayed segments, and original action.",
+          "unit": null
+        },
+        "speed": {
+          "evidence": "observed",
+          "meaning": "Normalized display reading of the yellow arc representing ball speed.",
+          "unit": "Arc length fraction 0–1"
+        },
+        "speedDomain": {
+          "evidence": "implementation",
+          "meaning": "Endpoint of the component's speed range corresponding to a full sweep.",
+          "unit": "Display input units"
+        },
+        "spin": {
+          "evidence": "observed",
+          "meaning": "Normalized display reading of the red arc representing spin magnitude.",
+          "unit": "Arc length fraction 0–1"
+        },
+        "spinDomain": {
+          "evidence": "implementation",
+          "meaning": "Endpoint of the component's spin range corresponding to a full sweep.",
+          "unit": "Display input units"
+        },
+        "sweep": {
+          "evidence": "implementation",
+          "meaning": "Permitted angular extent of the ring.",
+          "unit": "Degrees"
+        },
+        "technique": {
+          "evidence": "observed",
+          "meaning": "Visible stroke technique abbreviation at the center.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Lengths of yellow outer and red inner arcs",
+          "evidence": "paper",
+          "fields": [
+            "speed",
+            "spin",
+            "speedDomain",
+            "spinDomain",
+            "sweep"
+          ],
+          "mapping": "Yellow denotes speed and red spin magnitude. Arc length encodes each quantity."
+        },
+        {
+          "channel": "Center text",
+          "evidence": "paper",
+          "fields": [
+            "technique"
+          ],
+          "mapping": "Use abbreviations for stroke techniques, such as top for topspin."
+        },
+        {
+          "channel": "Highlighted segment of the position ring",
+          "evidence": "paper",
+          "fields": [
+            "position"
+          ],
+          "mapping": "The four segments correspond to forehand, backhand, side-on and turning-back positions. Dark fill indicates the current category. Existing instances establish only the highlighted segment index."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "These are display or interaction indicators. The colored inner and outer arcs still represent spin and speed.",
+          "role": "Selection border, label background and external guides"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Tac-Trainer: A Visual Analytics System for IoT-based Racket Sports Training",
+          "page": 7,
+          "figure": 6,
+          "pdfSha256": "4d2c38040daf49721dc727875b8b5b052206eda6e6e826fae2fd65d68ec22a3e"
+        },
+        {
+          "paper": "Tac-Trainer: A Visual Analytics System for IoT-based Racket Sports Training",
+          "page": 7,
+          "figure": 7,
+          "pdfSha256": "4d2c38040daf49721dc727875b8b5b052206eda6e6e826fae2fd65d68ec22a3e"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tac-trainer",
+        "options": {},
+        "example": {
+          "speed": 0.8818217534681011,
+          "spin": 0.6897630150979047,
+          "position": 1
+        },
+        "encoding": "Use a standalone white 97×95 canvas with center (45.7561,48.1174). The speed ring's centerline radius is 34.1349 and its width is 0.18670 times that radius. The spin ring's radius and width are 0.68989 and 0.18750 times the same radius, respectively. Use yellow #e6ab55 for speed and red #a63b38 for spin magnitude. Each arc starts on the left and sweeps clockwise toward the top through the input fraction×360°. Segment at 45° intervals with internal gaps of about 1.34° on the outer scale and round caps at the start and end. Use equal arc-length gaps on the inner spin ring. Set the position ring's centerline radius and width to 0.48924 and 0.21093 times the original radius. With right at 0°, slot i runs clockwise from (45i+2)° to (45(i+1)−2)°. Color only the selected slot #343838 and all others #c7c9c9. Use a fixed central white disk with radius ratio 0.346, a light gray border and the label top in Arial. Omit the training flow, numbering and selection cues.\nScope. The first single-stroke gauge in the top row of Fig. 6. Fig. 7 A–C defines the encoding. Evaluate the lengths of the two colored arcs and the selection among four fixed position slots. Input speed and spin as fractions of a full displayed circle and position as the actual display slot number. The paper gives no numerical scale for this stroke or posture mapping for every slot. Keep the source technique label top. The surrounding training session, selection box, threshold state and descriptions are interface context.",
+        "input": "{ \"speed\": number; \"spin\": number; \"position\": 0 | 1 | 2 | 3 } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { speed: number; spin: number; position: number | null }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Speed and spin use independent full-turn fractions on their own scales. Use four numbered position slots without inferring category labels.\",\"fields\":{\"position\":{\"type\":\"enum\",\"values\":[0,1,2,3]},\"speed\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"spin\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Fraction 0 hides the arc. Position 0 is the first slot.\"}},\"fields\":{\"position\":{\"meaning\":\"Four hit positions numbered 0 to 3 clockwise from the lower right. The two bottom slots are in the middle.\",\"unit\":\"Display slot index\"},\"speed\":{\"meaning\":\"Relative ball speed on the source scale\",\"unit\":\"0–1 display ratio\"},\"spin\":{\"meaning\":\"Relative spin on the source scale\",\"unit\":\"0–1 display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "speed": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "spin": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "position": {
+            "type": "enum",
+            "values": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "constraints": "Speed and spin use independent full-turn fractions on their own scales. Use four numbered position slots without inferring category labels.",
+        "states": {
+          "zero": "Fraction 0 hides the arc. Position 0 is the first slot.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "4d2c38040daf-p007-31bc689ee2:1",
+        "referenceSource": {
+          "id": "4d2c38040daf-p007-31bc689ee2:1",
+          "paper": "Tac-Trainer: A Visual Analytics System for IoT-based Racket Sports Training",
+          "page": 7,
+          "figure": 6
+        },
+        "referenceRectangle": [
+          289.2,
+          121.915,
+          350.4,
+          182.24
+        ],
+        "bundle": "bundles/731492844d5df34477a37d8aff8b3cff2d412707e3a68aed7bee42bf246833ad.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tac-trainer",
+          "style": {
+            "data": {
+              "frame": [
+                97,
+                95
+              ],
+              "center": [
+                45.75610776342768,
+                48.11744482447827
+              ],
+              "radius": 34.134877889295055,
+              "speedDomain": [
+                0,
+                1
+              ],
+              "spinDomain": [
+                0,
+                1
+              ],
+              "sweep": 360,
+              "technique": "top",
+              "highlighted": false,
+              "selected": false,
+              "layout": {
+                "speedWidth": 0.18669778446096325,
+                "spinRadius": 0.6898924222033392,
+                "spinWidth": 0.18750336156348832,
+                "positionRadius": 0.48923567426140524,
+                "positionWidth": 0.21092795537018671,
+                "labelRadius": 0.346,
+                "fontSize": 0.395,
+                "gap": 1.3410597109396933
+              },
+              "colors": {
+                "speed": "#e6ab55",
+                "spin": "#a63b38",
+                "inactive": "#c7c9c9",
+                "active": "#343838",
+                "background": "#e3e2e1",
+                "selection": "#40516a"
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "50d7de551e29005ec865e1d4b53e725517c6fd5cf6e9c02c272e1833e8d3474c",
+        "imageSHA256": "39d0694562684fb9b3407ccfccdf41fc48f7093c2b1fbf9492f3851980236fe0"
+      }
+    }
+  }
+}

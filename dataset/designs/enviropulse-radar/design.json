@@ -1,0 +1,187 @@
+{
+  "designId": "enviropulse-radar",
+  "description": {
+    "label": "EnviroPulse · Six-axis star",
+    "checkedComponent": "EnviroPulseGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "A six-axis star shows measured components of the emotional response an environment may evoke.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Six environmental feedback components for one camera scene."
+      },
+      "fields": {
+        "factors": {
+          "evidence": "paper",
+          "meaning": "The six components are shape, contour, complexity, hue, saturation and brightness. The original axis order is unconfirmed.",
+          "unit": null
+        },
+        "originalFactorOrder": {
+          "evidence": "unknown",
+          "meaning": "Exact original axis order mapping the default star to the named components.",
+          "unit": null
+        },
+        "originalScores": {
+          "evidence": "unknown",
+          "meaning": "Image or video analysis scores underlying the source figure and the original color mapping.",
+          "unit": null
+        },
+        "valence": {
+          "evidence": "paper",
+          "meaning": "Overall emotional valence expected from the current scene. New inputs are normalized from −1 to 1.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Lengths along six axes",
+          "evidence": "paper",
+          "fields": [
+            "factors"
+          ],
+          "mapping": "Each component value determines the star's endpoint on its axis. All six readings are retained separately."
+        },
+        {
+          "channel": "Color",
+          "evidence": "paper",
+          "fields": [
+            "valence"
+          ],
+          "mapping": "Negative, neutral and positive valence tend toward red, white and green, respectively."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The outline and reference axes distinguish the six directions.",
+          "role": "Reference axes and outline"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "EnviroPulse: Providing Feedback about the Expected Affective Valence of the Environment",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "7c058a6de7fa8134e8cf67a9a4ec2fdeed3385535fdad5f94466c19404e7905d"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "enviropulse-radar",
+        "options": {},
+        "example": {
+          "valence": 0.51,
+          "factors": [
+            0.8975210690846448,
+            0.8334286719535748,
+            0.9824575790846817,
+            0.8702725703223959,
+            0.8784844547006606,
+            0.8693085542855792
+          ]
+        },
+        "encoding": "Six values control radial lengths on six axes, clockwise from the top axis. Each radius equals display fraction times fixed axis length. Draw triangular patches between adjacent axes. Use the published red, white, green sequence. For the evaluation palette, round the light channel value 255×(1−√|valence|) to the nearest integer, as calibrated from the figure.\nScope. Lower left of Figure 5 and Glyphs. The six axes represent six measurement dimensions used to estimate environmental valence. Overall color shows total valence. Number axes clockwise from the top as shown.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[83.880241,93.20962],\"radius\":87.89,\"strokeWidth\":2.8}. The public example uses viewBox 0 0 166 187. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"valence\": number; \"factors\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { valence: number; factors: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Valence lies in [−1,1]. Other relative measures follow the component's editable ranges. The contract specifies this variant's encoding. External time or the component clock advances the displayed frame.\",\"fields\":{\"factors\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"valence\":{\"max\":1,\"min\":-1,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero valence gives white. A zero axis value collapses adjacent triangles.\"}},\"fields\":{\"factors\":{\"meaning\":\"Relative values of six measurements in their existing order\",\"unit\":\"Proportion\"},\"valence\":{\"meaning\":\"Overall emotional valence\",\"unit\":\"Signed normalized value\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "valence": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          },
+          "factors": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 6,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "constraints": "Valence lies in [−1,1]. Other relative measures follow the component's editable ranges. The contract specifies this variant's encoding. External time or the component clock advances the displayed frame.",
+        "states": {
+          "zero": "Zero valence gives white. A zero axis value collapses adjacent triangles.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "7c058a6de7fa-p006-1533648af0:13",
+        "referenceSource": {
+          "id": "7c058a6de7fa-p006-1533648af0:13",
+          "paper": "EnviroPulse: Providing Feedback about the Expected Affective Valence of the Environment",
+          "page": 6,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          86.72,
+          302.64,
+          235.77,
+          472.002
+        ],
+        "bundle": "bundles/a71a5761e0b3357b20cb99e3a03707c38fdb0447ae1ccbe31c276d0dad2b7156.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "enviropulse-radar",
+          "style": {
+            "data": {
+              "kind": "radar",
+              "frame": [
+                166,
+                187
+              ],
+              "center": [
+                83.88024124096606,
+                93.2096200630958
+              ],
+              "radius": 87.89,
+              "arousal": 0.5,
+              "phase": 0,
+              "time": 0,
+              "playing": false,
+              "seed": 17,
+              "strokeWidth": 2.8,
+              "trackWidth": 400,
+              "trackHeight": 9,
+              "fontSize": 14,
+              "amplitudeScale": 1,
+              "cycleBase": 1.25,
+              "cycleGain": 0.45,
+              "shapePhase": 0,
+              "contourCount": 40,
+              "contourStrength": 1,
+              "contourRadius": 0.84,
+              "pulseRate": 1,
+              "opacity": 1,
+              "reference": [
+                1160,
+                460,
+                166,
+                187
+              ],
+              "atlasSize": [
+                2900,
+                690
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "6218764e9ac5d503dac86ddc53c8b0368d79aca7b45f228e520d0508e1a206e3",
+        "imageSHA256": "7fd56c4264653877a4446cde17aa0ddf858a28aea1330063538e9af527d31391"
+      }
+    }
+  }
+}

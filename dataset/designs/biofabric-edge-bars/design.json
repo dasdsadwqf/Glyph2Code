@@ -1,0 +1,218 @@
+{
+  "designId": "biofabric-edge-bars",
+  "description": {
+    "label": "BioFabric · Three-attribute edges",
+    "checkedComponent": "BioFabricBarsGlyph.vue",
+    "verifiedInstances": 26,
+    "semantics": {
+      "summary": "Compare three attributes of the same edge using embedded horizontal bars alongside vertical bars in an adjacent table.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Three attributes of a network edge, encoded twice in different positions."
+      },
+      "fields": {
+        "bars[].color": {
+          "evidence": "observed",
+          "meaning": "Fixed colors distinguishing the three attributes.",
+          "unit": "sRGB"
+        },
+        "bars[].thickness": {
+          "evidence": "observed",
+          "meaning": "Bar thickness in the existing layout.",
+          "unit": "PDF display coordinates"
+        },
+        "bars[].value": {
+          "evidence": "observed",
+          "meaning": "Display length obtained from bar endpoints or heights in the source vector figure.",
+          "unit": "PDF display coordinates"
+        },
+        "edge": {
+          "evidence": "observed",
+          "meaning": "Edge identifier read from its two endpoints in Figure 2.",
+          "unit": null
+        },
+        "mode": {
+          "evidence": "paper",
+          "meaning": "Horizontal bars embedded in a BioFabric edge or vertical bars in a juxtaposed table.",
+          "unit": null
+        },
+        "sourceEvidence.rawEdgeAttributes": {
+          "evidence": "unknown",
+          "meaning": "Original edge attribute values, dimensions, and shared scale for both layouts.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Horizontal bar length or vertical bar height",
+          "evidence": "paper",
+          "fields": [
+            "mode",
+            "bars[].value"
+          ],
+          "mapping": "Each bar represents one edge attribute. The embedded layout uses horizontal length and the juxtaposed layout extends bars upward from a baseline for the same attributes."
+        },
+        {
+          "channel": "Bar color",
+          "evidence": "observed",
+          "fields": [
+            "bars[].color"
+          ],
+          "mapping": "The illustration distinguishes attributes with cyan, red, and yellow bars."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Identify edges or organize the layout. Repeated encodings show the same edge attributes. Read display lengths on their respective layout scales.",
+          "role": "Edge names, grid, and bar thickness"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Exploring the Design Space of BioFabric Visualization for Multivariate Network Analysis",
+          "page": 3,
+          "figure": 2,
+          "pdfSha256": "52164a640ed092d8eb654f5b28e313e98482d93d26131c60b07dab7696db8bbc"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "biofabric-edge-bars",
+        "options": {},
+        "example": {
+          "mode": "embedded",
+          "edge": "A–F",
+          "bars": [
+            {
+              "value": 4.4373779296875,
+              "x": 6.903228759765625,
+              "y": 0.019796752929693184,
+              "thickness": 3.806304931640625,
+              "color": "#7ec2d1"
+            },
+            {
+              "value": 13.56231689453125,
+              "x": 6.85601806640625,
+              "y": 3.8185485839843807,
+              "thickness": 3.80645751953125,
+              "color": "#ec6e82"
+            },
+            {
+              "value": 5.444549560546875,
+              "x": 6.8560333251953125,
+              "y": 7.602178955078131,
+              "thickness": 3.80645751953125,
+              "color": "#ffc820"
+            }
+          ]
+        },
+        "encoding": "Embed a short horizontal bar for each attribute at the network edge. Set its width from value, center it horizontally at x, and place its top at y. The thickness field controls vertical thickness, color identifies the attribute, and the edge ID determines only auxiliary text. Use rounded corners and a white outline for ordinary bars. The external network edge provides source context only.\nScope. The three embedded attribute bars in Figure 2 (A–F). Source inputs are estimated display lengths and positions. A separate task covers the tabular layout.\nThe following rendering rules take precedence over the summary. Use the bounding union of the initial frame and all bar rectangles expanded by half their stroke width as the viewBox. Stroke width is 0.7744 in embedded mode and 1.8583 in the other mode. Add no marks when there are no entries. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"frame\":[13.6,11.6]}.",
+        "input": "{ \"mode\": \"embedded\"; \"bars\": Array<{ \"value\": number; \"x\": number; \"y\": number; \"thickness\": number; \"color\": \"#7ec2d1\" | \"#ec6e82\" | \"#ffc820\" | \"#356987\" }>; \"edge\": \"A–F\" | \"B–F\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<BioFabricBarData, 'mode' | 'bars' | 'edge'>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Evaluate only embedded. Each short bar uses color to identify an attribute and length to encode its scaled value.\",\"fields\":{\"bars\":{\"items\":{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#7ec2d1\",\"#ec6e82\",\"#ffc820\",\"#356987\"]},\"thickness\":{\"max\":5,\"min\":0.5,\"type\":\"number\"},\"value\":{\"max\":18,\"min\":0,\"type\":\"number\"},\"x\":{\"max\":14,\"min\":0,\"type\":\"number\"},\"y\":{\"max\":12,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":6,\"minItems\":0,\"type\":\"array\"},\"edge\":{\"type\":\"enum\",\"values\":[\"A–F\",\"B–F\"]},\"mode\":{\"type\":\"enum\",\"values\":[\"embedded\"]}},\"states\":{\"empty\":\"Omit attribute bars when bars is empty.\",\"missing\":\"Apply component defaults to optional fields. Missing required fields invalidate the input.\",\"null\":\"Reject nulls unless explicitly allowed.\",\"zero\":\"Do not draw zero-length bars.\"}},\"fields\":{\"bars\":{\"meaning\":\"Displayed value, anchor, thickness and color of each bar.\",\"unit\":\"SVG coordinates and colors\"},\"edge\":{\"meaning\":\"Identifier of the associated edge.\",\"unit\":\"Identifier\",\"visual\":false},\"mode\":{\"meaning\":\"Fixed at embedded.\",\"unit\":\"Layout\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "mode": {
+            "type": "enum",
+            "values": [
+              "embedded"
+            ]
+          },
+          "bars": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "fields": {
+                "value": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 18
+                },
+                "x": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 14
+                },
+                "y": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 12
+                },
+                "thickness": {
+                  "type": "number",
+                  "min": 0.5,
+                  "max": 5
+                },
+                "color": {
+                  "type": "enum",
+                  "values": [
+                    "#7ec2d1",
+                    "#ec6e82",
+                    "#ffc820",
+                    "#356987"
+                  ]
+                }
+              }
+            }
+          },
+          "edge": {
+            "type": "enum",
+            "values": [
+              "A–F",
+              "B–F"
+            ]
+          }
+        },
+        "constraints": "Evaluate only embedded. Each short bar uses color to identify an attribute and length to encode its scaled value.",
+        "states": {
+          "zero": "Do not draw zero-length bars.",
+          "null": "Reject nulls unless explicitly allowed.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Omit attribute bars when bars is empty."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "52164a640ed0-p003-707a254058:1",
+        "referenceSource": {
+          "id": "52164a640ed0-p003-707a254058:1",
+          "paper": "Exploring the Design Space of BioFabric Visualization for Multivariate Network Analysis",
+          "page": 3,
+          "figure": 2
+        },
+        "referenceRectangle": [
+          40,
+          68,
+          74,
+          97
+        ],
+        "bundle": "bundles/cc496df9952d4956eab9c8eb151d494d9b6df94dbccf43a9f8040fecacd8f480.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "biofabric-edge-bars",
+          "style": {
+            "data": {
+              "frame": [
+                13.600000000000023,
+                11.600000000000009
+              ]
+            },
+            "autoExtent": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ae0dc1c79591110d5c9297b0bd8fb57e01f2da4eef562e66ab5dd3cfa95b3121",
+        "imageSHA256": "9ea73749ef51e5af5ea9dbe8dc3bdbeb30343667c613d2bb6ecdc51f28b40b8a"
+      }
+    }
+  }
+}

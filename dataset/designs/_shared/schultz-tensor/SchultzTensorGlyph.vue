@@ -13,7 +13,7 @@ watchPostEffect(()=>{
 </script>
 <template>
   <canvas ref="canvas" :width="image.width" :height="image.height" :data-origin="image.origin.join(' ')"
-    role="img" aria-label="Schultz–Kindlmann 有符号张量 glyph" class="signed-tensor" />
+    role="img" aria-label="Schultz–Kindlmann signed tensor glyph" class="signed-tensor" />
 </template>
 <style scoped>
 .signed-tensor{display:block;width:100%;max-height:100%;object-fit:contain}

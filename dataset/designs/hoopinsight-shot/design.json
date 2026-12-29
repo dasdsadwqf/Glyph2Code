@@ -1,0 +1,533 @@
+{
+  "designId": "hoopinsight-shot",
+  "description": {
+    "label": "HoopInSight · Shot comparison by zone",
+    "checkedComponent": "HoopInsightShotGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Compare two selections in the same court cell. Length and direction indicate change in shot share, width indicates mean share and color indicates change in effective field goal percentage.",
+      "entity": {
+        "evidence": "paper",
+        "text": "The same court cell under two shot filters. The two panels in Fig. 4a illustrate encoding alternatives."
+      },
+      "fields": {
+        "data.display.anchor": {
+          "evidence": "observed",
+          "meaning": "Midpoint of the arrow base or center of the pin's round head in the original crop.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.bearing": {
+          "evidence": "observed",
+          "meaning": "Fixed inclination of the pin axis from horizontal.",
+          "unit": "Degrees"
+        },
+        "data.display.context": {
+          "evidence": "observed",
+          "meaning": "Dimension guides and text in the fixed source illustration.",
+          "unit": null
+        },
+        "data.display.direction": {
+          "evidence": "observed",
+          "meaning": "Comparison direction measured from the original illustration.",
+          "unit": null
+        },
+        "data.display.fill": {
+          "evidence": "observed",
+          "meaning": "Visible solid fill color in the original illustration.",
+          "unit": null
+        },
+        "data.display.frame": {
+          "evidence": "observed",
+          "meaning": "Fixed dimensions of the original review crop.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.length": {
+          "evidence": "observed",
+          "meaning": "Triangle height or axial pin length in the original illustration.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.outlineWidth": {
+          "evidence": "observed",
+          "meaning": "Original display width of the black stroke.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.tipRadius": {
+          "evidence": "observed",
+          "meaning": "Original displayed radius of the pin's lower round head.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.width": {
+          "evidence": "observed",
+          "meaning": "Triangle base width or pin shaft width in the original illustration.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.inputKind": {
+          "evidence": "implementation",
+          "meaning": "Select display proxies from the source illustration or statistics from new selections.",
+          "unit": null
+        },
+        "data.options.averageReference": {
+          "evidence": "implementation",
+          "meaning": "Reference mean shot share for new records.",
+          "unit": "Shot share"
+        },
+        "data.options.differenceReference": {
+          "evidence": "implementation",
+          "meaning": "Reference absolute difference in shot shares for new records.",
+          "unit": "Shot share"
+        },
+        "data.options.efficiencyReference": {
+          "evidence": "implementation",
+          "meaning": "Reference absolute difference in effective field goal percentages for new records. Color saturates beyond either endpoint.",
+          "unit": "Difference in effective field goal percentages"
+        },
+        "data.record.after.allAttempts": {
+          "evidence": "paper",
+          "meaning": "Total shot attempts in selection 2, used to calculate frequency in this cell.",
+          "unit": "Count"
+        },
+        "data.record.after.madeThree": {
+          "evidence": "paper",
+          "meaning": "Three-point shots made in this cell in selection 2.",
+          "unit": "Count"
+        },
+        "data.record.after.madeTwo": {
+          "evidence": "paper",
+          "meaning": "Two-point shots made in this cell in selection 2.",
+          "unit": "Count"
+        },
+        "data.record.after.regionAttempts": {
+          "evidence": "paper",
+          "meaning": "Shot attempts in the same court cell in selection 2.",
+          "unit": "Count"
+        },
+        "data.record.before.allAttempts": {
+          "evidence": "paper",
+          "meaning": "Total shot attempts in selection 1, used to calculate frequency in this cell.",
+          "unit": "Count"
+        },
+        "data.record.before.madeThree": {
+          "evidence": "paper",
+          "meaning": "Three-point shots made in this cell in selection 1.",
+          "unit": "Count"
+        },
+        "data.record.before.madeTwo": {
+          "evidence": "paper",
+          "meaning": "Two-point shots made in this cell in selection 1.",
+          "unit": "Count"
+        },
+        "data.record.before.regionAttempts": {
+          "evidence": "paper",
+          "meaning": "Shot attempts in this court cell in selection 1.",
+          "unit": "Count"
+        },
+        "data.variant": {
+          "evidence": "paper",
+          "meaning": "Arrow or pin comparison mark.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Triangle height or pin shaft length",
+          "evidence": "paper",
+          "fields": [
+            "data.record.before.regionAttempts",
+            "data.record.after.regionAttempts",
+            "data.record.before.allAttempts",
+            "data.record.after.allAttempts",
+            "data.display.length"
+          ],
+          "mapping": "Absolute difference in shot shares between selections. Cell frequency equals cell attempts divided by total attempts in the current selection."
+        },
+        {
+          "channel": "Triangle direction or pin slope",
+          "evidence": "paper",
+          "fields": [
+            "data.record.before.regionAttempts",
+            "data.record.after.regionAttempts",
+            "data.record.before.allAttempts",
+            "data.record.after.allAttempts",
+            "data.display.direction"
+          ],
+          "mapping": "Subtract selection 1 from selection 2. For an increase the triangle points up and the pin upper right. For a decrease the triangle points down and the pin upper left."
+        },
+        {
+          "channel": "Base width or pin thickness",
+          "evidence": "paper",
+          "fields": [
+            "data.record.before.regionAttempts",
+            "data.record.after.regionAttempts",
+            "data.record.before.allAttempts",
+            "data.record.after.allAttempts",
+            "data.display.width"
+          ],
+          "mapping": "Greater width indicates a higher mean shot share across the two selections for this cell."
+        },
+        {
+          "channel": "Diverging red–green color",
+          "evidence": "paper",
+          "fields": [
+            "data.record.before.regionAttempts",
+            "data.record.after.regionAttempts",
+            "data.record.before.madeTwo",
+            "data.record.after.madeTwo",
+            "data.record.before.madeThree",
+            "data.record.after.madeThree",
+            "data.display.fill"
+          ],
+          "mapping": "Effective field goal percentage equals (two-point makes + 1.5 × three-point makes) divided by cell attempts. Green indicates improvement over selection 1 and red a decline."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "External dimension arrows and text explain the channels. The court diagram shows application context.",
+          "role": "Dimension guides and labels"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Round heads and outlines are shape features. The paper assigns neither an independent statistical channel.",
+          "role": "Round pin head and black outline"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Fig. 4a illustrates only two encodings. The original player, filters, court cell and values of the numerators and denominators are unpublished.",
+          "role": "Original statistics"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "HoopInSight: Analyzing and Comparing Basketball Shooting Performance Through Visualization",
+          "page": 5,
+          "figure": 4,
+          "panel": "a"
+        },
+        {
+          "paper": "HoopInSight: Analyzing and Comparing Basketball Shooting Performance Through Visualization",
+          "page": 4
+        },
+        {
+          "paper": "HoopInSight: Analyzing and Comparing Basketball Shooting Performance Through Visualization",
+          "page": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "hoopinsight-shot",
+        "propsType": "{ record: { \"before\": { \"regionAttempts\": number; \"allAttempts\": number; \"madeTwo\": number; \"madeThree\": number }; \"after\": { \"regionAttempts\": number; \"allAttempts\": number; \"madeTwo\": number; \"madeThree\": number } }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "before": {
+              "regionAttempts": 40,
+              "allAttempts": 94,
+              "madeTwo": 27,
+              "madeThree": 3
+            },
+            "after": {
+              "regionAttempts": 49,
+              "allAttempts": 70,
+              "madeTwo": 15,
+              "madeThree": 26
+            }
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Zone attempts cannot exceed total attempts. Combined makes cannot exceed zone attempts. For each selection divide two-point makes plus 1.5 times three-point makes by zone attempts to get the effective rate.",
+          "fields": {
+            "record": {
+              "fields": {
+                "after": {
+                  "fields": {
+                    "allAttempts": {
+                      "max": 160,
+                      "min": 0,
+                      "type": "integer"
+                    },
+                    "madeThree": {
+                      "max": 160,
+                      "min": 0,
+                      "type": "integer"
+                    },
+                    "madeTwo": {
+                      "max": 160,
+                      "min": 0,
+                      "type": "integer"
+                    },
+                    "regionAttempts": {
+                      "max": 160,
+                      "min": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "relativeCaps": [
+                    {
+                      "maxFrom": [
+                        "allAttempts"
+                      ],
+                      "paths": [
+                        [
+                          "regionAttempts"
+                        ]
+                      ]
+                    },
+                    {
+                      "maxFrom": [
+                        "regionAttempts"
+                      ],
+                      "paths": [
+                        [
+                          "madeTwo"
+                        ],
+                        [
+                          "madeThree"
+                        ]
+                      ],
+                      "sum": true
+                    }
+                  ],
+                  "type": "object"
+                },
+                "before": {
+                  "fields": {
+                    "allAttempts": {
+                      "max": 160,
+                      "min": 0,
+                      "type": "integer"
+                    },
+                    "madeThree": {
+                      "max": 160,
+                      "min": 0,
+                      "type": "integer"
+                    },
+                    "madeTwo": {
+                      "max": 160,
+                      "min": 0,
+                      "type": "integer"
+                    },
+                    "regionAttempts": {
+                      "max": 160,
+                      "min": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "relativeCaps": [
+                    {
+                      "maxFrom": [
+                        "allAttempts"
+                      ],
+                      "paths": [
+                        [
+                          "regionAttempts"
+                        ]
+                      ]
+                    },
+                    {
+                      "maxFrom": [
+                        "regionAttempts"
+                      ],
+                      "paths": [
+                        [
+                          "madeTwo"
+                        ],
+                        [
+                          "madeThree"
+                        ]
+                      ],
+                      "sum": true
+                    }
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Declare four entries per group, including zeros.",
+            "missing": "All four counts are required for both windows.",
+            "null": "This count domain requires known values. Original unknowns can use a separate empirical display state.",
+            "zero": "Zero makes are valid. The component cannot infer an actual rate for a zero denominator."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Zone attempts, total attempts, two-point makes and three-point makes for the earlier and later selections.",
+            "unit": "Count"
+          }
+        },
+        "encoding": "Compare shot share and efficiency in the same court region across two basketball shot selection windows.\nHeight tracks the absolute difference in regional shot shares. Orientation indicates increase or decrease and width scales with mean share. Change in effective field goal percentage controls the red–green scale.\nUse the fixed width and efficiency scales of the original arrow variant. Exclude surrounding court context from local inputs.\nAdditional rendering rules. Let clamp restrict values to [0,1]. Set length to 35+77×clamp(|share difference|/0.25) and width to 3+35×clamp(mean share/0.30). Interpolate from white by clamp(|efficiency difference|/0.24) toward RGB(105,158,34) for a nonnegative difference or (202,38,45) for a negative one. Round channels to integers. Use #858586 for unknown efficiency.\nThe following rendering rules take precedence over the summary. Draw only an isosceles triangle. For an increase in shot share, place the base midpoint at (121,144) and the apex directly above it. For a decrease, place the base midpoint at (121,45) and the apex directly below. Width is the full base length. Use a black outline of width 0.92. Draw nothing if the share difference or mean is unknown or the difference is zero. The public example uses viewBox 0 0 242 190. Apply any specified data-dependent frame expansion."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "before": {
+                "type": "object",
+                "fields": {
+                  "regionAttempts": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 160
+                  },
+                  "allAttempts": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 160
+                  },
+                  "madeTwo": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 160
+                  },
+                  "madeThree": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 160
+                  }
+                },
+                "relativeCaps": [
+                  {
+                    "paths": [
+                      [
+                        "regionAttempts"
+                      ]
+                    ],
+                    "maxFrom": [
+                      "allAttempts"
+                    ]
+                  },
+                  {
+                    "paths": [
+                      [
+                        "madeTwo"
+                      ],
+                      [
+                        "madeThree"
+                      ]
+                    ],
+                    "maxFrom": [
+                      "regionAttempts"
+                    ],
+                    "sum": true
+                  }
+                ]
+              },
+              "after": {
+                "type": "object",
+                "fields": {
+                  "regionAttempts": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 160
+                  },
+                  "allAttempts": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 160
+                  },
+                  "madeTwo": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 160
+                  },
+                  "madeThree": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 160
+                  }
+                },
+                "relativeCaps": [
+                  {
+                    "paths": [
+                      [
+                        "regionAttempts"
+                      ]
+                    ],
+                    "maxFrom": [
+                      "allAttempts"
+                    ]
+                  },
+                  {
+                    "paths": [
+                      [
+                        "madeTwo"
+                      ],
+                      [
+                        "madeThree"
+                      ]
+                    ],
+                    "maxFrom": [
+                      "regionAttempts"
+                    ],
+                    "sum": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "states": {
+          "zero": "Zero makes are valid. The component cannot infer an actual rate for a zero denominator.",
+          "null": "This count domain requires known values. Original unknowns can use a separate empirical display state.",
+          "missing": "All four counts are required for both windows.",
+          "empty": "Declare four entries per group, including zeros."
+        },
+        "constraints": "Zone attempts cannot exceed total attempts. Combined makes cannot exceed zone attempts. For each selection divide two-point makes plus 1.5 times three-point makes by zone attempts to get the effective rate."
+      },
+      "reference": {
+        "frozenAnchor": "21d5e59ba400-p005-f96d65e90e:1",
+        "referenceSource": {
+          "id": "21d5e59ba400-p005-f96d65e90e:1",
+          "paper": "HoopInSight: Analyzing and Comparing Basketball Shooting Performance Through Visualization",
+          "page": 5,
+          "figure": 4,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          30,
+          16,
+          217,
+          184
+        ],
+        "bundle": "bundles/0ac93207cd3c56f925a01472402de55647bb949275994e26579d442f7508993b.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "hoopinsight-shot",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "variant": "arrowhead",
+              "options": {
+                "differenceReference": 0.25,
+                "averageReference": 0.3,
+                "efficiencyReference": 0.24
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "cecf98c0a623fceef891f8359fce6f7e1e28e49a82662d9e89f9fd286135d55b",
+        "imageSHA256": "55a7097ddc46411f196a65f99fe81244064c85cc439de1b5ad1f172e0c267457",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

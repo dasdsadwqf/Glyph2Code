@@ -1,0 +1,270 @@
+{
+  "designId": "seq-dynamics-coop",
+  "description": {
+    "label": "SeqDynamics · Comparison and collaboration",
+    "checkedComponent": "SeqDynamicsGlyph.vue",
+    "verifiedInstances": 6,
+    "semantics": {
+      "summary": "Overlaid six-axis polygons compare learners' problem-solving performance and collaboration outcomes.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A learner comparison or collaboration scenario. Each current instance shows two learners."
+      },
+      "fields": {
+        "originalRanks": {
+          "evidence": "unknown",
+          "meaning": "Unrecovered per-problem data, exact rank values on six axes and individual identities in each default window.",
+          "unit": null
+        },
+        "panel": {
+          "evidence": "paper",
+          "meaning": "Known context of use, either a comparison or a team example.",
+          "unit": null
+        },
+        "series[].values": {
+          "evidence": "observed",
+          "meaning": "Relative vertex distances read along six axes for redrawing new data with the same structure.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Axis radius",
+          "evidence": "paper",
+          "fields": [
+            "series[].values"
+          ],
+          "mapping": "Six axes carry relative ranks for problem-solving metrics. Printed defaults use observed relative vertex positions."
+        },
+        {
+          "channel": "Overlaid fills",
+          "evidence": "paper",
+          "fields": [
+            "series[].values",
+            "panel"
+          ],
+          "mapping": "Gray represents the joint result, purple and orange the individual learners. Semi-transparent polygons facilitate comparison."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "External labels, legends and other neighboring marks remain publication context.",
+          "role": "Background and labels"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "SeqDynamics: Visual Analytics for Evaluating Online Problem-solving Dynamics",
+          "page": 8,
+          "figure": 7,
+          "pdfSha256": "42e1c9c7ff93cffd2a2458833cc6ae7122944a7989fe4d04b76f77ca422f803f"
+        },
+        {
+          "paper": "SeqDynamics: Visual Analytics for Evaluating Online Problem-solving Dynamics",
+          "page": 10,
+          "figure": 12,
+          "pdfSha256": "42e1c9c7ff93cffd2a2458833cc6ae7122944a7989fe4d04b76f77ca422f803f"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "seq-dynamics-coop",
+        "options": {},
+        "example": {
+          "series": [
+            {
+              "label": "Learner A",
+              "values": [
+                0.17348314606741572,
+                0.5257135632329235,
+                0.1020150456743686,
+                0.4943820224719101,
+                0.41908208742927583,
+                0.4834813667541171
+              ]
+            },
+            {
+              "label": "Learner B",
+              "values": [
+                0.44353932584269656,
+                0.5149824572494232,
+                0.5043050858172393,
+                0.03089887640449438,
+                0.502040964693239,
+                0.5038404399911496
+              ]
+            }
+          ]
+        },
+        "encoding": "Compare two learners as in Fig. 7(a). Each learner has six display proportions for rank, ordered clockwise from the top, with 0 at the center and 1 at the midpoint of the corresponding outer edge. Use a fixed flat-topped hexagon with six colored radial axes. Place six purple points for A and six orange points for B on the corresponding axes. Connect each set in order to form a translucent polygon. Fill A first and B second at opacity about .29, then overlay both sets of colored points. Numeric ranks and the legend outside the original figure are annotations. Evaluate only the display values after rank conversion. Raw ranks and conversion rules are unavailable. The joint layer in Fig. 7(b) belongs to a different panel.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[214.5,210.5],\"axes\":[[0,-178],[154,-89],[154,89],[0,178],[-154,89],[-154,-89]]}. The public example uses viewBox 0 0 433 414. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"series\": [{ \"label\": \"Learner A\"; \"values\": Array<number> }, { \"label\": \"Learner B\"; \"values\": Array<number> }] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { series: [{label:\"Learner A\"; values:number[]},{label:\"Learner B\"; values:number[]}] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Two learners in fixed order with six displayed rank fractions each. The source does not specify conversion from edge ranks to radial fractions. Each axis spans [0,1]. Fix the group ID.\",\"fields\":{\"series\":{\"items\":[{\"fields\":{\"label\":{\"type\":\"enum\",\"values\":[\"Learner A\"]},\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"}},\"type\":\"object\"},{\"fields\":{\"label\":{\"type\":\"enum\",\"values\":[\"Learner B\"]},\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero places the vertex at the center.\"}},\"fields\":{\"series\":{\"meaning\":\"Two learners in fixed order with six displayed rank fractions each. The source does not specify conversion from edge ranks to radial fractions.\",\"unit\":\"Unitless display fractions\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "series": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "label": {
+                    "type": "enum",
+                    "values": [
+                      "Learner A"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "minItems": 6,
+                    "maxItems": 6,
+                    "items": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "label": {
+                    "type": "enum",
+                    "values": [
+                      "Learner B"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "minItems": 6,
+                    "maxItems": 6,
+                    "items": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Two learners in fixed order with six displayed rank fractions each. The source does not specify conversion from edge ranks to radial fractions. Each axis spans [0,1]. Fix the group ID.",
+        "states": {
+          "zero": "Zero places the vertex at the center.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "42e1c9c7ff93-p008-a82067b1db:1",
+        "referenceSource": {
+          "id": "42e1c9c7ff93-p008-a82067b1db:1",
+          "paper": "SeqDynamics: Visual Analytics for Evaluating Online Problem-solving Dynamics",
+          "page": 8,
+          "figure": 7
+        },
+        "referenceRectangle": [
+          14,
+          37,
+          194,
+          209
+        ],
+        "bundle": "bundles/15106ace8baa042fbdf7a10c9cd3d862be4ffc34eca02802e55ec93d53d91233.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "seq-dynamics-coop",
+          "style": {
+            "data": {
+              "mode": "coop",
+              "panel": "comparison",
+              "reference": [
+                30,
+                30,
+                720,
+                688
+              ],
+              "atlasSize": [
+                1644,
+                748
+              ],
+              "center": [
+                214.5,
+                210.5
+              ],
+              "viewport": [
+                433,
+                414
+              ],
+              "axes": [
+                [
+                  0,
+                  -178
+                ],
+                [
+                  154,
+                  -89
+                ],
+                [
+                  154,
+                  89
+                ],
+                [
+                  0,
+                  178
+                ],
+                [
+                  -154,
+                  89
+                ],
+                [
+                  -154,
+                  -89
+                ]
+              ],
+              "frame": [
+                [
+                  112,
+                  32.5
+                ],
+                [
+                  317,
+                  32.5
+                ],
+                [
+                  419.5,
+                  210.5
+                ],
+                [
+                  317,
+                  388.5
+                ],
+                [
+                  112,
+                  388.5
+                ],
+                [
+                  9.5,
+                  210.5
+                ]
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "d7c8efbde32c2457d884725de78c6e25235fdaa52481360c05af2d04846c3ae1",
+        "imageSHA256": "a4c455ed78d47a4b9f326187792932464a8d5c3f2c690fcad9ac13987173d581"
+      }
+    }
+  }
+}

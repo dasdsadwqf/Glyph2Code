@@ -1,0 +1,345 @@
+{
+  "designId": "xmdv-star",
+  "description": {
+    "label": "XmdvTool · Detroit star",
+    "checkedComponent": "OrderedStarGlyph.vue",
+    "verifiedInstances": 12,
+    "semantics": {
+      "summary": "Each star represents one seven-dimensional Detroit record. Figure 6 uses shades of red on the same star to illustrate brushing with graded boundaries.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One seven-dimensional record from the Detroit dataset."
+      },
+      "fields": {
+        "axisAngles": {
+          "evidence": "implementation",
+          "meaning": "Angles of the seven spokes in the selected layout, ordered by field position. The color version is calibrated with seven equal angular divisions.",
+          "unit": "Degrees"
+        },
+        "dataClass": {
+          "evidence": "observed",
+          "meaning": "Display colors for star spokes and contours. The authors' color version of Figure 6 shows five shades of red and a single green.",
+          "unit": null
+        },
+        "labels": {
+          "evidence": "observed",
+          "meaning": "Variable names and field order in the official Detroit data file.",
+          "unit": null
+        },
+        "radius": {
+          "evidence": "implementation",
+          "meaning": "Reference spoke length for a normalized field value of 1.",
+          "unit": "Layout units"
+        },
+        "valueDomains": {
+          "evidence": "observed",
+          "meaning": "Lower and upper bounds specified for each field in the official data file. The star uses these explicit domains for normalization.",
+          "unit": null
+        },
+        "values": {
+          "evidence": "observed",
+          "meaning": "Seven field values in a Detroit record, in the order of labels.",
+          "unit": null
+        },
+        "values[0]": {
+          "meaning": "Full-time police officers per one hundred thousand residents (ft_police).",
+          "unit": "Officers per 100,000 residents",
+          "evidence": "observed"
+        },
+        "values[1]": {
+          "meaning": "Proportion of the population unemployed (unemp).",
+          "unit": "%",
+          "evidence": "observed"
+        },
+        "values[2]": {
+          "meaning": "Number of people employed in manufacturing (manu_wrkrs).",
+          "unit": "Thousands of people",
+          "evidence": "observed"
+        },
+        "values[3]": {
+          "meaning": "Handgun licenses per one hundred thousand residents (handgun_lcs).",
+          "unit": "Licenses per 100,000 residents",
+          "evidence": "observed"
+        },
+        "values[4]": {
+          "meaning": "Number of people employed by the government (gov_wrkrs).",
+          "unit": "Thousands of people",
+          "evidence": "observed"
+        },
+        "values[5]": {
+          "meaning": "Proportion of homicides cleared by arrest (cleared).",
+          "unit": "%",
+          "evidence": "observed"
+        },
+        "values[6]": {
+          "meaning": "Homicides per one hundred thousand residents (homicides).",
+          "unit": "Cases per 100,000 residents",
+          "evidence": "observed"
+        },
+        "brush": {
+          "evidence": "paper",
+          "unit": null,
+          "meaning": "Outer lower, inner lower, inner upper and outer upper bounds for each field, in that field's units. The brush boundaries in the original window are unknown."
+        },
+        "colors": {
+          "evidence": "implementation",
+          "unit": null,
+          "meaning": "New inputs specify an unselected color and two endpoints of a continuous color scale. The authors' numerical mapping from coverage to RGB is unknown."
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Spoke length",
+          "evidence": "paper",
+          "fields": [
+            "values",
+            "valueDomains"
+          ],
+          "mapping": "Normalize each field independently using its declared bounds. Larger values yield longer spokes in the direction of that field."
+        },
+        {
+          "channel": "Spoke direction",
+          "evidence": "inferred",
+          "fields": [
+            "labels",
+            "axisAngles"
+          ],
+          "mapping": "The field index determines spoke direction. Shared geometry confirms the orientation of the seven equal angular divisions in the authors' color version."
+        },
+        {
+          "channel": "Closed contour",
+          "evidence": "observed",
+          "fields": [
+            "values",
+            "valueDomains",
+            "axisAngles"
+          ],
+          "mapping": "Connect the seven spoke endpoints in axis order. The contour changes with field values."
+        },
+        {
+          "channel": "Spoke and contour colors",
+          "evidence": "paper",
+          "fields": [
+            "dataClass"
+          ],
+          "mapping": "The paper's graded brushing method first computes coverage by dimension. Coverage is 1 within the inner bounds, 0 at and beyond the outer bounds, and decreases linearly with distance in between. By default, coverage is averaged across dimensions. Figure 6 shows higher coverage in darker red. The per-dimension bounds, continuous coverage values and discrete color scale settings in Figure 6 are unknown.",
+          "source": {
+            "pdfPage": 5,
+            "figurePage": 8,
+            "figure": 6,
+            "url": "https://davis.wpi.edu/~xmdv/doc_vis95.html"
+          }
+        },
+        {
+          "channel": "Discrete color scale in the authors' color version",
+          "evidence": "observed",
+          "fields": [
+            "dataClass"
+          ],
+          "mapping": "Five shades of red and one green are visible in the original color version. Each window retains the observed RGB values."
+        },
+        {
+          "evidence": "paper",
+          "channel": "Contour color intensity",
+          "fields": [
+            "values",
+            "brush",
+            "colors"
+          ],
+          "mapping": "For each dimension, coverage is 1 in the inner interval, 0 at and beyond the outer bounds and linear in between. The arithmetic mean across seven dimensions is displayed on the caller's color scale."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Position arranges different records. Read lengths from the center of each star.",
+          "role": "Grid position"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "The archived publication's binary scan, broken edges and outer frame reflect publication and layout. Colors from the color version are retained separately.",
+          "role": "Black-and-white scan and figure frame"
+        },
+        {
+          "evidence": "implementation",
+          "role": "PostScript grayscale device fallback",
+          "meaning": "The authors' PS fallback for grayscale devices truncates 0.299R+0.587G+0.114B downward. The method used to generate the archived single-bit image and the original brush boundaries are unknown."
+        }
+      ],
+      "sources": [
+        {
+          "paper": "High Dimensional Brushing for Interactive Exploration of Multivariate Data",
+          "page": 8,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "xmdv-star",
+        "options": {},
+        "example": {
+          "values": [
+            260.35,
+            11.0,
+            455.5,
+            178.15,
+            133.9,
+            93.4,
+            8.6
+          ]
+        },
+        "encoding": "On a white 200×200 canvas centered at (100,100), compute (raw value−lower bound)/(upper bound−lower bound) for seven attributes in the given order. Multiply the normalized fractions by 90.866806 and position the endpoints along [0,−51,−102,−154,−205,−257,−308]° in screen coordinates. Right is 0° and the remaining axes proceed counterclockwise. Further multiply vertical displacement by 1.011087642. Draw black spokes from the center to the data endpoints with width 2.3. Connect and close the endpoints in the same order with an unfilled black outline of width 2.6 and round joins. The viewport adds fixed padding. The legend and other records lie outside the single star.\nScope. The upper-left star in Ward's Fig. 2 corresponds to record 1 of WPI's official Detroit data. Table 1 gives seven physical quantities and their bounds. The Fig. 2 legend binds each field to a fixed direction. Each spoke length encodes the normalized proportion of the corresponding value. Join adjacent endpoints into a closed contour. The display scale comes from pixel measurements of the paper. The OKC file supplies no year column.",
+        "input": "{ \"values\": [number, number, number, number, number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {values:[number,number,number,number,number,number,number]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use the anchor's official seven-dimensional domain. Do not clamp invalid inputs into range. Fix black display mode from Fig. 2.\",\"fields\":{\"values\":{\"items\":[{\"max\":400.0,\"min\":255.0,\"type\":\"number\"},{\"max\":12.0,\"min\":0.0,\"type\":\"number\"},{\"max\":620.0,\"min\":450.0,\"type\":\"number\"},{\"max\":1200.0,\"min\":100.0,\"type\":\"number\"},{\"max\":250.0,\"min\":120.0,\"type\":\"number\"},{\"max\":100.0,\"min\":50.0,\"type\":\"number\"},{\"max\":60.0,\"min\":0.0,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject empty tuples.\",\"missing\":\"Supply all seven fields in the official order.\",\"null\":\"None of the seven original fields accepts null.\",\"zero\":\"A normalized zero denotes the field minimum. Raw zero is valid only if the corresponding domain includes it.\"}},\"fields\":{\"values\":{\"meaning\":\"Seven fields in order of ft_police, unemp, manu_wrkrs, handgun_lcs, gov_wrkrs, cleared, homicides.\",\"unit\":\"Officers per 100,000 residents, %, thousands of people, licenses per 100,000 residents, thousands of people, %, cases per 100,000 residents\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 255.0,
+                "max": 400.0
+              },
+              {
+                "type": "number",
+                "min": 0.0,
+                "max": 12.0
+              },
+              {
+                "type": "number",
+                "min": 450.0,
+                "max": 620.0
+              },
+              {
+                "type": "number",
+                "min": 100.0,
+                "max": 1200.0
+              },
+              {
+                "type": "number",
+                "min": 120.0,
+                "max": 250.0
+              },
+              {
+                "type": "number",
+                "min": 50.0,
+                "max": 100.0
+              },
+              {
+                "type": "number",
+                "min": 0.0,
+                "max": 60.0
+              }
+            ]
+          }
+        },
+        "states": {
+          "zero": "A normalized zero denotes the field minimum. Raw zero is valid only if the corresponding domain includes it.",
+          "null": "None of the seven original fields accepts null.",
+          "missing": "Supply all seven fields in the official order.",
+          "empty": "Reject empty tuples."
+        },
+        "constraints": "Use the anchor's official seven-dimensional domain. Do not clamp invalid inputs into range. Fix black display mode from Fig. 2."
+      },
+      "reference": {
+        "frozenAnchor": "dbf171f7f585-p007-7d56951ee2:1",
+        "referenceSource": {
+          "id": "dbf171f7f585-p007-7d56951ee2:1",
+          "paper": "XmdvTool: integrating multiple methods for visualizing multivariate data",
+          "page": 7,
+          "figure": 2
+        },
+        "referenceRectangle": [
+          48,
+          16,
+          96,
+          108
+        ],
+        "bundle": "bundles/e18e5b7d4b60d5048adcf1538127a6ae9d05af4ea5d6f3a07294951b66307d15.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "xmdv-star",
+          "style": {
+            "radius": 90.86680622957506,
+            "verticalRatio": 1.01108764248674,
+            "rotation": 0,
+            "strokeWidth": 2.6,
+            "axisStrokeWidth": 2.3,
+            "dataClass": "#000000",
+            "renderStyle": "dosfa",
+            "shapeRendering": "crispEdges",
+            "axisAngles": [
+              0,
+              -51,
+              -102,
+              -154,
+              -205,
+              -257,
+              -308
+            ],
+            "showContour": true,
+            "valueDomains": [
+              [
+                255.0,
+                400.0
+              ],
+              [
+                0.0,
+                12.0
+              ],
+              [
+                450.0,
+                620.0
+              ],
+              [
+                100.0,
+                1200.0
+              ],
+              [
+                120.0,
+                250.0
+              ],
+              [
+                50.0,
+                100.0
+              ],
+              [
+                0.0,
+                60.0
+              ]
+            ],
+            "labels": [
+              "ft_police",
+              "unemp",
+              "manu_wrkrs",
+              "handgun_lcs",
+              "gov_wrkrs",
+              "cleared",
+              "homicides"
+            ],
+            "size": [
+              200,
+              200
+            ],
+            "center": [
+              100,
+              100
+            ]
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "4b41e8d4ff2257ba73435e5a00f35c0b64448da04c7878cec2d6116b48be3e15",
+        "imageSHA256": "9684de8a6c0d210040722fad88ebe500081abfd7b021736318bac6c766c75f51"
+      }
+    }
+  }
+}

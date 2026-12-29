@@ -1,0 +1,242 @@
+{
+  "designId": "aggre-set-relative",
+  "description": {
+    "label": "AggreSet · Relative intersection sizes",
+    "checkedComponent": "AggreSetGlyph.vue",
+    "verifiedInstances": 79,
+    "semantics": {
+      "summary": "Relative mode uses equal disks for intersections, purple for relationship strength, an orange sector for selected fraction, and blue borders for containment.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One nonempty intersection between two sets in a set matrix."
+      },
+      "fields": {
+        "aggreSet.sourceEvidence.center": {
+          "evidence": "observed",
+          "meaning": "Center of the intersection disk in the source image, used to match the original window.",
+          "unit": "Embedded image pixels"
+        },
+        "aggreSet.sourceEvidence.radius": {
+          "evidence": "observed",
+          "meaning": "Display radius inferred from the visible filled region.",
+          "unit": "Embedded image pixels"
+        },
+        "aggreSet.sourceEvidence.subsetBorderCoverage": {
+          "evidence": "observed",
+          "meaning": "Sampled fraction of the circumference with a discernible blue stroke, used to confirm border type.",
+          "unit": "0–1 fraction"
+        },
+        "values.areaRatio": {
+          "evidence": "implementation",
+          "meaning": "Relative mode fixes the disk area scale, historically at 1. The shared component uses this field to vary area only in absolute mode.",
+          "unit": "Dimensionless fraction"
+        },
+        "values.figure": {
+          "evidence": "observed",
+          "meaning": "Paper figure number cited in the review.",
+          "unit": null
+        },
+        "values.mode": {
+          "evidence": "observed",
+          "meaning": "All 79 historical windows use relative mode.",
+          "unit": null
+        },
+        "values.relation": {
+          "evidence": "observed",
+          "meaning": "Blue outline type visible in the historical source, absent, upper half, right half, or full circle.",
+          "unit": null
+        },
+        "values.selectedRatio": {
+          "evidence": "observed",
+          "meaning": "Fraction of the intersection currently selected, estimated from orange sector angle for historical inputs.",
+          "unit": "0–1 fraction"
+        },
+        "values.strength": {
+          "evidence": "observed",
+          "meaning": "Relationship strength between the sets. Historical values are estimated from visible purple. Retain null if full orange coverage obscures the underlying color.",
+          "unit": "0–1 fraction"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Fixed disk area",
+          "evidence": "paper",
+          "fields": [
+            "values.mode",
+            "values.areaRatio"
+          ],
+          "mapping": "Relative mode scales all nonempty intersections to a common disk size. Area no longer compares element counts."
+        },
+        {
+          "channel": "Purple lightness",
+          "evidence": "paper",
+          "fields": [
+            "values.strength"
+          ],
+          "mapping": "The authors define strength as |A∩B| divided by min(|A|,|B|). Darker purple indicates a stronger relationship. Historical disks use observed shade estimates. The component generates the purple gradient from explicit values without reconstructing sets or counts from screenshots."
+        },
+        {
+          "channel": "Orange sector angle",
+          "evidence": "paper",
+          "fields": [
+            "values.selectedRatio"
+          ],
+          "mapping": "The orange angle represents the selected share of the intersection, sweeping clockwise from the top. A fully orange disk indicates selection of the entire intersection."
+        },
+        {
+          "channel": "Blue semicircle or full circle",
+          "evidence": "paper",
+          "fields": [
+            "values.relation"
+          ],
+          "mapping": "A blue semicircle denotes a proper subset, facing the larger set above or to the right. A complete circle denotes identical sets."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Original disk positions and surrounding set names belong to the matrix context. Individual set identities are unreliable for the current 79 crops.",
+          "role": "Matrix rows, columns, and text"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Crop measurements support only display geometry and source location. Dataset members, intersection counts, and the authors’ exact color scale constants remain unknown.",
+          "role": "Historical radius and border measurements"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "AggreSet: Rich and Scalable Set Exploration using Visualizations of Element Aggregations",
+          "page": 2,
+          "figure": null
+        },
+        {
+          "paper": "AggreSet: Rich and Scalable Set Exploration using Visualizations of Element Aggregations",
+          "page": 4,
+          "figure": 5
+        },
+        {
+          "paper": "AggreSet: Rich and Scalable Set Exploration using Visualizations of Element Aggregations",
+          "page": 5,
+          "figure": 6,
+          "panel": "right"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "aggre-set-relative",
+        "options": {
+          "mode": "relative",
+          "figure": 5,
+          "maximumIntersection": 100
+        },
+        "example": {
+          "intersection": 90,
+          "selected": 20,
+          "topSize": 491,
+          "rightSize": 530
+        },
+        "encoding": "Section 3 on p. 3, §5.2 on p. 5, Figure 5, and Figure 6 (right) of the paper. Use a fixed radius for nonempty intersections. Intensity is the intersection size divided by the smaller set size. An orange sector shows the selected fraction. For a proper subset, draw a blue semicircular outline facing the larger set. For identical sets, draw a full blue ring.\nFor a nonempty intersection use radius 40 and purple intensity intersection/min(topSize,rightSize). At intensity 1, draw a complete blue ring for equal sizes and otherwise a semicircle facing the larger set. Draw nothing for an empty intersection. The orange sector spans 360°×selected/intersection clockwise from 12 o’clock. The publication gives no absolute data for the reference example. The demonstration uses integers matching the visible proportions.\nAdditional rendering rules. For intensity 0 to 1, vary the disk fill from RGB (230,230,248) to (159,157,225). Interpolate linearly per channel between consecutive stops, round to the nearest integer, and clamp out-of-range values to the nearest endpoint. Overlay the selected sector in #ff6a25 and use #3f00ff for the set relationship outline, radius 39 and width 3.\nThe following rendering rules take precedence over the summary. Center the disk at the origin. The sector and disk share this origin. Keep the framing independent of intersection size. The public example uses viewBox -44 -44 88 88. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"intersection\": number; \"selected\": number; \"topSize\": number; \"rightSize\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { intersection: number; selected: number; topSize: number; rightSize: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Nonnegative integers satisfying selected ≤ intersection, intersection ≤ topSize and intersection ≤ rightSize.\",\"fields\":{\"intersection\":{\"max\":1000,\"min\":0,\"type\":\"integer\"},\"rightSize\":{\"max\":1000,\"min\":0,\"type\":\"integer\"},\"selected\":{\"max\":1000,\"min\":0,\"type\":\"integer\"},\"topSize\":{\"max\":1000,\"min\":0,\"type\":\"integer\"}},\"relativeCaps\":[{\"maxFrom\":[\"topSize\"],\"paths\":[[\"intersection\"]]},{\"maxFrom\":[\"rightSize\"],\"paths\":[[\"intersection\"]]},{\"maxFrom\":[\"intersection\"],\"paths\":[[\"selected\"]]}],\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"An empty intersection has no visible area. Membership mode excludes all-zero inputs.\"}},\"fields\":{\"intersection\":{\"meaning\":\"Number of elements shared by the two sets.\",\"unit\":\"Count\"},\"rightSize\":{\"meaning\":\"Size of the set on the right.\",\"unit\":\"Count\"},\"selected\":{\"meaning\":\"Number of selected elements in the intersection.\",\"unit\":\"Count\"},\"topSize\":{\"meaning\":\"Size of the set above.\",\"unit\":\"Count\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "intersection": {
+            "type": "integer",
+            "min": 0,
+            "max": 1000
+          },
+          "selected": {
+            "type": "integer",
+            "min": 0,
+            "max": 1000
+          },
+          "topSize": {
+            "type": "integer",
+            "min": 0,
+            "max": 1000
+          },
+          "rightSize": {
+            "type": "integer",
+            "min": 0,
+            "max": 1000
+          }
+        },
+        "constraints": "Nonnegative integers satisfying selected ≤ intersection, intersection ≤ topSize and intersection ≤ rightSize.",
+        "states": {
+          "zero": "An empty intersection has no visible area. Membership mode excludes all-zero inputs.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        },
+        "relativeCaps": [
+          {
+            "paths": [
+              [
+                "intersection"
+              ]
+            ],
+            "maxFrom": [
+              "topSize"
+            ]
+          },
+          {
+            "paths": [
+              [
+                "intersection"
+              ]
+            ],
+            "maxFrom": [
+              "rightSize"
+            ]
+          },
+          {
+            "paths": [
+              [
+                "selected"
+              ]
+            ],
+            "maxFrom": [
+              "intersection"
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "1c5c5efea99e-p004-ce8f2eb401:1",
+        "referenceSource": {
+          "id": "1c5c5efea99e-p004-ce8f2eb401:1",
+          "paper": "AggreSet: Rich and Scalable Set Exploration using Visualizations of Element Aggregations",
+          "page": 4,
+          "figure": 5,
+          "panel": "relative mode matrix"
+        },
+        "referenceRectangle": [
+          139.3,
+          98.3,
+          160.7,
+          119.7
+        ],
+        "bundle": "bundles/452e8234f8a121f28e97f6e0b5e7424fc12a951d466a7700ca980e15d50eb911.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "aggre-set-relative",
+          "style": {},
+          "options": {
+            "mode": "relative",
+            "figure": 5,
+            "maximumIntersection": 100
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "c2029ff5cea202a3c6e455f8748a143f0b6becf69f3d7f31a6b3303b99e2068d",
+        "imageSHA256": "fbe1af05c4ba80ac233332130bc3f5d019372d28a6a57e6798bcf0c044828b47"
+      }
+    }
+  }
+}

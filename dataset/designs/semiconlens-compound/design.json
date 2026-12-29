@@ -1,0 +1,232 @@
+{
+  "designId": "semiconlens-compound",
+  "description": {
+    "label": "SemiConLens · Compound properties",
+    "checkedComponent": "SemiConLensGlyph.vue",
+    "verifiedInstances": 34,
+    "semantics": {
+      "summary": "Inner sectors and directional outer radial bars compare compound attributes, cluster membership and influencing factors.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One two-dimensional semiconductor compound."
+      },
+      "fields": {
+        "data.baseRadius": {
+          "evidence": "implementation",
+          "meaning": "Geometric radius of the baseline circle for outer bars.",
+          "unit": "Display pixels"
+        },
+        "data.clusterColor": {
+          "evidence": "paper",
+          "meaning": "Category color of the compound's cluster.",
+          "unit": "RGB color"
+        },
+        "data.properties[].influences": {
+          "evidence": "paper",
+          "meaning": "Ranked signed normalized influences on this key attribute.",
+          "unit": "Dimensionless"
+        },
+        "data.properties[].name": {
+          "evidence": "paper",
+          "meaning": "Selected key attribute in the inner layer.",
+          "unit": "Name"
+        },
+        "data.properties[].radius": {
+          "evidence": "implementation",
+          "meaning": "Normalized display length for the inner key attribute.",
+          "unit": "Proportion"
+        },
+        "data.rotation": {
+          "evidence": "implementation",
+          "meaning": "Radial view rotation set for the printed window.",
+          "unit": "Degrees"
+        },
+        "source.originalCompoundAndFeatures": {
+          "evidence": "unknown",
+          "meaning": "Exact compound ID, original attribute values and units, attribute names for the outer bars and raw SHAP values or correlation coefficients.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Inner sectors and radii",
+          "evidence": "paper",
+          "fields": [
+            "data.properties[].name",
+            "data.properties[].radius"
+          ],
+          "mapping": "Each sector represents a user-selected key attribute. Its size varies with the value. The current component scales radius by a normalized value."
+        },
+        {
+          "channel": "Inner fill",
+          "evidence": "paper",
+          "fields": [
+            "data.clusterColor"
+          ],
+          "mapping": "Color distinguishes compound clusters."
+        },
+        {
+          "channel": "Outer bar angular order, length and inward or outward direction",
+          "evidence": "paper",
+          "fields": [
+            "data.properties[].influences",
+            "data.baseRadius"
+          ],
+          "mapping": "The paper places related attributes in decreasing importance within each sector, at most ⌊15/n⌋ per sector for n key attributes. Normalized magnitude sets length. Negative values point inward and positive values outward. Predicted attributes use SHAP and others Pearson correlation."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Separate the inner attribute display from the directional radial bars. The original system provides precise attributes and their sources in interactive tooltips or comparison views.",
+          "role": "White space and radial reference circle"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "SemiConLens: Visual Analytics for 2D Semiconductor Discovery",
+          "page": 6,
+          "figure": 3
+        },
+        {
+          "paper": "SemiConLens: Visual Analytics for 2D Semiconductor Discovery",
+          "page": 7,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "semiconlens-compound",
+        "options": {},
+        "example": {
+          "clusterColor": "#a0cbe8",
+          "properties": [
+            {
+              "radius": 0.43304,
+              "influences": [
+                -0.29458,
+                -0.3983,
+                0.16309,
+                0.33164,
+                0.34461
+              ]
+            },
+            {
+              "radius": 0.28394,
+              "influences": [
+                -0.20382,
+                -0.17141,
+                0.28626,
+                -0.52147,
+                0.2733
+              ]
+            },
+            {
+              "radius": 0.25152,
+              "influences": [
+                0.20847,
+                0.16309,
+                0.26033,
+                0.20847,
+                0.34461
+              ]
+            }
+          ]
+        },
+        "encoding": "Divide the interior into three equal sectors clockwise from the top. Use radial length for the normalized attribute value and the cluster color for all inner sectors. Draw five neutral gray influence bars per sector. Positive influences extend outward from the baseline and negative ones inward. Radial length equals the baseline radius times the absolute value.\nScope. Figs. 3 and 4(A) and the paper's Glyph Design section. Each of three key attributes occupies one sector. Sector size encodes value and color identifies the cluster. For each attribute, the five leading influence bars encode sign by outward or inward direction and normalized magnitude by height.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[154.85,155.74],\"strokeWidth\":3.8,\"baseRadius\":77.13,\"barColor\":\"#999999\"}. The public example uses viewBox 0 0 372 299. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"clusterColor\": \"#a0cbe8\" | \"#ff9da7\" | \"#4e79a7\" | \"#d4a6c8\"; \"properties\": Array<{ \"radius\": number; \"influences\": Array<number> }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { clusterColor: string; properties: { radius: number; influences: number[] }[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Three fixed attributes each take five effects in clockwise display order. Reverse each sector's five entries first if supplied in the paper's counterclockwise order of descending importance.\",\"fields\":{\"clusterColor\":{\"type\":\"enum\",\"values\":[\"#a0cbe8\",\"#ff9da7\",\"#4e79a7\",\"#d4a6c8\"]},\"properties\":{\"items\":{\"fields\":{\"influences\":{\"items\":{\"max\":0.84,\"min\":-0.68,\"type\":\"number\"},\"maxItems\":5,\"minItems\":5,\"type\":\"array\"},\"radius\":{\"max\":0.88,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":3,\"minItems\":3,\"type\":\"array\"}},\"states\":{\"empty\":\"Provide five slots for each of three sectors.\",\"missing\":\"Apply component defaults to optional fields. Missing required fields invalidate the input.\",\"null\":\"Reject nulls unless explicitly allowed.\",\"zero\":\"Zero attribute radius hides the inner sector. Zero effect maps to the baseline.\"}},\"fields\":{\"clusterColor\":{\"meaning\":\"Fill identifying the compound cluster.\",\"unit\":\"Hexadecimal RGB\"},\"properties\":{\"meaning\":\"Names of key attributes, relative sector radii and signed effects for each attribute.\",\"unit\":\"Field names and normalized proxies\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "clusterColor": {
+            "type": "enum",
+            "values": [
+              "#a0cbe8",
+              "#ff9da7",
+              "#4e79a7",
+              "#d4a6c8"
+            ]
+          },
+          "properties": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "fields": {
+                "radius": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 0.88
+                },
+                "influences": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "items": {
+                    "type": "number",
+                    "min": -0.68,
+                    "max": 0.84
+                  }
+                }
+              }
+            }
+          }
+        },
+        "constraints": "Three fixed attributes each take five effects in clockwise display order. Reverse each sector's five entries first if supplied in the paper's counterclockwise order of descending importance.",
+        "states": {
+          "zero": "Zero attribute radius hides the inner sector. Zero effect maps to the baseline.",
+          "null": "Reject nulls unless explicitly allowed.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Provide five slots for each of three sectors."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "bf2ff82bfc5a-p006-37eeaf277e:1",
+        "referenceSource": {
+          "id": "bf2ff82bfc5a-p006-37eeaf277e:1",
+          "paper": "SemiConLens: Visual Analytics for 2D Semiconductor Discovery",
+          "page": 6,
+          "figure": 3
+        },
+        "referenceRectangle": [
+          1173.8228759765625,
+          181.69236755371094,
+          1240.6029052734375,
+          235.3444061279297
+        ],
+        "bundle": "bundles/47dca9c30b016d2730cab1bcdd6203406006e9d4221e440702d6e6e45c9e5e57.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "semiconlens-compound",
+          "style": {
+            "data": {
+              "frame": [
+                372,
+                299
+              ],
+              "center": [
+                154.85,
+                155.74
+              ],
+              "strokeWidth": 3.8,
+              "baseRadius": 77.13,
+              "barColor": "#999999"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "d9e7829182623b0bb79fb0adc535faf938dcb01b66307563a8afb77c026febc9",
+        "imageSHA256": "6c454363cbc9527ae86a0cd7ac268a3080b58a1046d93391b7c2c49eaea57fd0"
+      }
+    }
+  }
+}

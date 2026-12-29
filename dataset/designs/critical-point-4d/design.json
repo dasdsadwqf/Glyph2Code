@@ -1,0 +1,292 @@
+{
+  "designId": "critical-point-4d",
+  "description": {
+    "label": "4D vector field · Critical points",
+    "checkedComponent": "CriticalPoint4dGlyph.vue",
+    "verifiedInstances": 24,
+    "semantics": {
+      "summary": "Project and draw attracting, repelling, and rotating structures near a critical point in a four-dimensional vector field.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A linearization type and one view of a critical point in a four-dimensional vector field."
+      },
+      "fields": {
+        "basis": {
+          "evidence": "observed",
+          "meaning": "Four basis vectors for the screen camera after projection from four to three dimensions.",
+          "unit": null
+        },
+        "blocks[].axes": {
+          "evidence": "paper",
+          "meaning": "One axis records a real eigendirection. Two axes record the plane of a complex conjugate block.",
+          "unit": null
+        },
+        "blocks[].real": {
+          "evidence": "observed",
+          "meaning": "Signs follow the published table definitions. Magnitudes are normalized or fitted reconstruction values.",
+          "unit": null
+        },
+        "cameraDistance": {
+          "evidence": "observed",
+          "meaning": "Camera display distance inferred from the publication.",
+          "unit": null
+        },
+        "gap": {
+          "evidence": "implementation",
+          "meaning": "Display parameter for gaps between manifolds. When the gap is unobservable in the source, this parameter serves only as a rendering setting.",
+          "unit": null
+        },
+        "sourceEvidence.originalJacobian": {
+          "evidence": "unknown",
+          "meaning": "Original Jacobian, exact eigenvalue magnitudes, four-dimensional view settings, and original clipping algorithm.",
+          "unit": null
+        },
+        "sourceEvidence.viewFamily": {
+          "evidence": "paper",
+          "meaning": "One of three views provided in the table for a single critical point type.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Attraction and repulsion colors",
+          "evidence": "paper",
+          "fields": [
+            "blocks[].real"
+          ],
+          "mapping": "Red denotes repulsion for positive real parts. Blue denotes attraction for negative real parts."
+        },
+        {
+          "channel": "Tubes, rings, and separating surfaces",
+          "evidence": "paper",
+          "fields": [
+            "blocks[].axes",
+            "blocks[].real"
+          ],
+          "mapping": "Use tubes for real directions and rings for complex planes. Construct disks, quadrilaterals, octahedra, or double cones according to same-sign manifold dimension and real or complex block structure."
+        },
+        {
+          "channel": "Shape under the selected viewpoint",
+          "evidence": "paper",
+          "fields": [
+            "basis",
+            "cameraDistance",
+            "sourceEvidence.viewFamily"
+          ],
+          "mapping": "A standard view and two specialized degenerate views illustrate differing projections of the same type of point."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The legend lies outside the individual glyph. Current lighting, gaps, and local occlusion reconstruct display appearance.",
+          "role": "Four-dimensional coordinate legend and panel descriptions"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualization of 4D Vector Field Topology",
+          "page": 5,
+          "figure": "Table 4",
+          "pdfSha256": "831a47c500f0b64c83a595e871584368684601df9df3ee449dc41e4a3fddcd84"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "critical-point-4d",
+        "options": {},
+        "example": {
+          "blocks": [
+            {
+              "axes": [
+                0
+              ],
+              "real": -1
+            },
+            {
+              "axes": [
+                1
+              ],
+              "real": 1
+            },
+            {
+              "axes": [
+                2,
+                3
+              ],
+              "real": 1
+            }
+          ]
+        },
+        "encoding": "The original 436×473 reference box missed one column at the left tube edge. The revised version restores the complete mark from an independent publication asset. Use a fixed camera on a white 450×490 background with the four publicly supplied projection vectors, center, and scale. Scale axes and rings by the absolute real part, using red for positive and blue for negative. When both colors occur, join two real axes of the same sign with a quadrilateral surface, a complex conjugate pair with a disk, and a real axis and complex ring of the same sign with a double cone. Draw no separating surfaces if all four axes share a sign. Use common tube radius, central sphere, perspective, and lighting throughout. Approximate projection gaps are stylistic. Fixed styling parameters {\"frame\":[450,490],\"center\":[228.5,247.5],\"scale\":250,\"cameraDistance\":3,\"basis\":[[0.0008114326735528237,0.8864487503880476,0.13408786433615863],[0.8044664888018538,-0.23269642335734397,-0.2035580900983659],[0.6549347458888191,0.17868883383976533,0.37522449363367205],[0.14856375115769851,0.47757190182136344,-0.41247349518906967]],\"tubeRadius\":0.025,\"sphereRadius\":0.106,\"gap\":0.08}.\nScope. The ordinary projection in Table 4(p). Color encodes the sign of each real eigenaxis and length is proportional to the absolute real eigenvalue. Represent a complex conjugate pair by a ring in its eigenplane, using the magnitude and sign of the real part for radius and color, respectively. A same-sign three-dimensional rotational branch forms a double cone. The original Jacobian and exact projection matrix are unpublished. Public values are normalized display examples calibrated to the figure.",
+        "input": "{ \"blocks\": [{ \"axes\": [0]; \"real\": number }, { \"axes\": [1]; \"real\": number }, { \"axes\": [2, 3]; \"real\": number }] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { blocks: [{axes:[0];real:number},{axes:[1];real:number},{axes:[2,3];real:number}] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Keep the fixed partition into two real axes and one complex conjugate plane. The three signed normalized readings range from −1 to +1, excluding nonhyperbolic zero cases.\",\"fields\":{\"blocks\":{\"items\":[{\"fields\":{\"axes\":{\"items\":[{\"type\":\"enum\",\"values\":[0]}],\"type\":\"tuple\"},\"real\":{\"excludedValues\":[0],\"max\":1.0,\"min\":-1.0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"axes\":{\"items\":[{\"type\":\"enum\",\"values\":[1]}],\"type\":\"tuple\"},\"real\":{\"excludedValues\":[0],\"max\":1.0,\"min\":-1.0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"axes\":{\"items\":[{\"type\":\"enum\",\"values\":[2]},{\"type\":\"enum\",\"values\":[3]}],\"type\":\"tuple\"},\"real\":{\"excludedValues\":[0],\"max\":1.0,\"min\":-1.0,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject empty blocks.\",\"missing\":\"Provide all three blocks and the fixed axis partition.\",\"null\":\"Never replace an unknown spectrum with zero.\",\"zero\":\"Zero real parts fall outside this hyperbolic classification sample.\"}},\"fields\":{\"blocks\":{\"meaning\":\"Two real axes and one complex conjugate plane in a 4D spectrum. Each slot records the signed display value of the real part of an eigenvalue.\",\"unit\":\"Relative real part\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "blocks": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "axes": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  "real": {
+                    "type": "number",
+                    "min": -1.0,
+                    "max": 1.0,
+                    "excludedValues": [
+                      0
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "axes": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "enum",
+                        "values": [
+                          1
+                        ]
+                      }
+                    ]
+                  },
+                  "real": {
+                    "type": "number",
+                    "min": -1.0,
+                    "max": 1.0,
+                    "excludedValues": [
+                      0
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "axes": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "enum",
+                        "values": [
+                          2
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          3
+                        ]
+                      }
+                    ]
+                  },
+                  "real": {
+                    "type": "number",
+                    "min": -1.0,
+                    "max": 1.0,
+                    "excludedValues": [
+                      0
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Keep the fixed partition into two real axes and one complex conjugate plane. The three signed normalized readings range from −1 to +1, excluding nonhyperbolic zero cases.",
+        "states": {
+          "zero": "Zero real parts fall outside this hyperbolic classification sample.",
+          "null": "Never replace an unknown spectrum with zero.",
+          "missing": "Provide all three blocks and the fixed axis partition.",
+          "empty": "Reject empty blocks."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "831a47c500f0-p005-de149afc45:16",
+        "referenceSource": {
+          "id": "831a47c500f0-p005-de149afc45:16",
+          "paper": "Visualization of 4D Vector Field Topology",
+          "page": 5,
+          "figure": "Table 4",
+          "panel": "p (restored complete owned glyph)"
+        },
+        "referenceRectangle": [
+          680.52,
+          473.195,
+          811.488,
+          615.315
+        ],
+        "bundle": "bundles/528d150e857720f8605a9539edd415e86e4365d3770981fee2879923a2b25932.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "critical-point-4d",
+          "style": {
+            "data": {
+              "frame": [
+                450,
+                490
+              ],
+              "center": [
+                228.5,
+                247.5
+              ],
+              "scale": 250,
+              "cameraDistance": 3,
+              "basis": [
+                [
+                  0.0008114326735528237,
+                  0.8864487503880476,
+                  0.13408786433615863
+                ],
+                [
+                  0.8044664888018538,
+                  -0.23269642335734397,
+                  -0.2035580900983659
+                ],
+                [
+                  0.6549347458888191,
+                  0.17868883383976533,
+                  0.37522449363367205
+                ],
+                [
+                  0.14856375115769851,
+                  0.47757190182136344,
+                  -0.41247349518906967
+                ]
+              ],
+              "tubeRadius": 0.025,
+              "sphereRadius": 0.106,
+              "gap": 0.08
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "cb1d6b1d0aa4dfe1e567ca0abcfb851e8c7868c5ce34bb63acd50baa160e2248",
+        "imageSHA256": "232bcd7591e5d058951ed1a27b98c58b90435905fe605485a7240f5f1efd5b32"
+      }
+    }
+  }
+}

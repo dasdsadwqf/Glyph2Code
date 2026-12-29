@@ -1,0 +1,222 @@
+{
+  "designId": "music-theme-note",
+  "description": {
+    "label": "Classical music · Theme variations",
+    "checkedComponent": "MusicThemeGlyph.vue",
+    "verifiedInstances": 9,
+    "semantics": {
+      "summary": "Note-like marks record theme occurrences, forms, transformations, relative durations and special labels.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One occurrence of a musical theme, possibly repeated across participating parts."
+      },
+      "fields": {
+        "augmentation": {
+          "evidence": "implementation",
+          "meaning": "Notehead size ratio for thematic augmentation or diminution.",
+          "unit": "Display ratio"
+        },
+        "decoration": {
+          "evidence": "implementation",
+          "meaning": "Special theme variant label. The component supports echo and different key.",
+          "unit": null
+        },
+        "duration": {
+          "evidence": "implementation",
+          "meaning": "Flag length multiplier for a longer or shorter theme.",
+          "unit": "Display ratio"
+        },
+        "form": {
+          "evidence": "paper",
+          "meaning": "Notehead shape corresponding to theme form.",
+          "unit": null
+        },
+        "inverted": {
+          "evidence": "paper",
+          "meaning": "Whether this is an inversion, represented by flipping the entire symbol.",
+          "unit": null
+        },
+        "sourceEvidence.originalMusicData": {
+          "evidence": "unknown",
+          "meaning": "Score or MIDI, original time signature or absolute duration and raw performance layer data.",
+          "unit": null
+        },
+        "theme": {
+          "evidence": "paper",
+          "meaning": "Theme number encoded by the number of upper flags.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Flag count",
+          "evidence": "paper",
+          "fields": [
+            "theme"
+          ],
+          "mapping": "One flag identifies the first theme, two the second and so on."
+        },
+        {
+          "channel": "Notehead shape, area and overall inversion",
+          "evidence": "paper",
+          "fields": [
+            "form",
+            "augmentation",
+            "inverted"
+          ],
+          "mapping": "Head shape indicates form, size indicates augmentation or diminution and flipping indicates an inverted variant."
+        },
+        {
+          "channel": "Flag length",
+          "evidence": "paper",
+          "fields": [
+            "duration"
+          ],
+          "mapping": "Longer or shorter flags correspond to changes in relative theme duration."
+        },
+        {
+          "channel": "Additional arcs or star",
+          "evidence": "paper",
+          "fields": [
+            "decoration"
+          ],
+          "mapping": "Extra marks indicate special variants such as echo or a change of key."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The stem supports the symbol. Its position in the parent view gives timing and participating parts. Flag count encodes neither ordinary note pitch nor note value.",
+          "role": "Stem, external time and part positions"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualizing the Semantic Structure in Classical Music Works",
+          "page": 6,
+          "figure": 9,
+          "pdfSha256": "75c58c7c0f2e5ca1adea8032f40a98b0824e1e75c635b2be1c8f4a7c4bc64448"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "music-theme-note",
+        "options": {},
+        "example": {
+          "theme": 1,
+          "form": "round",
+          "augmentation": 1,
+          "duration": 1,
+          "inverted": false,
+          "decoration": "none"
+        },
+        "encoding": "Use black. The elliptical head has base radii 14.146 and 9.865 and rotation −21.456°. For the other two shapes use a regular quadrilateral or pentagon starting at -90° with circumradius 14.146. Multiply all head radii by augmentation. Keep the stem and flags independent of head scaling. Draw the stem vertically from (11.784,-65.139) to y=0 at width 5.007. For flag i draw a quadratic curve from (9.784,-63.139+10i) to (11.784+L,-54.978+10i) with control point (11.784+.444748L,-64.639+10i), L=27.453×duration and stroke width 5.244. Use round caps. Set flag count by theme. If inverted is true, reflect across the horizontal axis through the head center without reversing left and right. Use symbols for additional variations. For echo draw two gray #aaa7b0 arcs with paths M -32 -14 Q -34 -35 -12 -32 and M -26 -5 Q -27 -25 -3 -21 at width 4. For different-key draw a #99969f star centered at (-17,-31), alternating radii 14 and 5.4 every 15° from -80°. For transposed draw a #a6a0aa double-headed arrow with path M -13 -48 L -20 -39 H -16 V -25 H -20 L -13 -16 L -6 -25 H -10 V -39 H -6 Z. Translate the entire mark to the given center. Use a transparent canvas at least as large as frame and expand outward. Fixed layout {\"center\":[19.018164000000013,72.249565],\"color\":\"#000000\",\"frame\":[65,89],\"mode\":\"note\",\"page\":6,\"reference\":[155,12,65,89],\"scale\":1}.\nScope. Theme notation in §4.2 and Fig. 4. The public example is the ordinary single-flag theme in Fig. 9. Flag count identifies the theme and flag length encodes relative duration. Head shape and size, vertical inversion and decorative symbols encode distinct theme variations. The original score and time values are unknown.",
+        "input": "{ \"theme\": number; \"form\": \"round\" | \"diamond\" | \"pentagon\"; \"augmentation\": number; \"duration\": number; \"inverted\": true | false; \"decoration\": \"none\" | \"echo\" | \"different-key\" | \"transposed\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { theme: number; form: 'round'|'diamond'|'pentagon'; augmentation: number; duration: number; inverted: boolean; decoration: 'none'|'echo'|'different-key'|'transposed' }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Four theme IDs and three notehead types. Curve length and notehead scale use approximate calibration from the paper.\",\"fields\":{\"augmentation\":{\"max\":2,\"min\":0.1,\"type\":\"number\"},\"decoration\":{\"type\":\"enum\",\"values\":[\"none\",\"echo\",\"different-key\",\"transposed\"]},\"duration\":{\"max\":2,\"min\":0.1,\"type\":\"number\"},\"form\":{\"type\":\"enum\",\"values\":[\"round\",\"diamond\",\"pentagon\"]},\"inverted\":{\"type\":\"enum\",\"values\":[true,false]},\"theme\":{\"max\":4,\"min\":1,\"type\":\"integer\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero is invalid for theme index, head scale and duration ratio.\"}},\"fields\":{\"augmentation\":{\"meaning\":\"Relative embellishment or reduction of the theme occurrence\",\"unit\":\"Normalized drawing scale\"},\"decoration\":{\"meaning\":\"Whether the occurrence includes an echo or modulation cue\",\"unit\":\"Discrete state\"},\"duration\":{\"meaning\":\"Relative duration change of the theme\",\"unit\":\"Normalized length ratio\"},\"form\":{\"meaning\":\"Notehead contour category\",\"unit\":\"Discrete shape\"},\"inverted\":{\"meaning\":\"Whether to show an inverted variant\",\"unit\":\"Boolean state\"},\"theme\":{\"meaning\":\"Theme ID\",\"unit\":\"One-based theme index\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "theme": {
+            "type": "integer",
+            "min": 1,
+            "max": 4
+          },
+          "form": {
+            "type": "enum",
+            "values": [
+              "round",
+              "diamond",
+              "pentagon"
+            ]
+          },
+          "augmentation": {
+            "type": "number",
+            "min": 0.1,
+            "max": 2
+          },
+          "duration": {
+            "type": "number",
+            "min": 0.1,
+            "max": 2
+          },
+          "inverted": {
+            "type": "enum",
+            "values": [
+              true,
+              false
+            ]
+          },
+          "decoration": {
+            "type": "enum",
+            "values": [
+              "none",
+              "echo",
+              "different-key",
+              "transposed"
+            ]
+          }
+        },
+        "constraints": "Four theme IDs and three notehead types. Curve length and notehead scale use approximate calibration from the paper.",
+        "states": {
+          "zero": "Zero is invalid for theme index, head scale and duration ratio.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "75c58c7c0f2e-p006-27578a5004:1",
+        "referenceSource": {
+          "id": "75c58c7c0f2e-p006-27578a5004:1",
+          "paper": "Visualizing the Semantic Structure in Classical Music Works",
+          "page": 6,
+          "figure": 9
+        },
+        "referenceRectangle": [
+          104,
+          19,
+          144,
+          76
+        ],
+        "bundle": "bundles/d223c548a0f69198a4427d75cf74af540f98fc40fe20e8b912daa0283067a463.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "music-theme-note",
+          "style": {
+            "data": {
+              "mode": "note",
+              "frame": [
+                65,
+                89
+              ],
+              "center": [
+                19.018164000000013,
+                72.249565
+              ],
+              "scale": 1,
+              "color": "#000000",
+              "reference": [
+                155,
+                12,
+                65,
+                89
+              ],
+              "page": 6
+            },
+            "autoExtent": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "815d31b62c402c04ae9294fee533f434d45ccc8fb38ab4b65fa78f38ea04b9bb",
+        "imageSHA256": "a9ba42a3362d2b26af23f4635544bdb888b3fd6b5a7d6d34140d1453c3c43047"
+      }
+    }
+  }
+}

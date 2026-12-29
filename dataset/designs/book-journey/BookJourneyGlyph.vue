@@ -7,7 +7,7 @@ const shape = computed(() => bookJourneyEncoding(props.data));
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.frame[0]} ${data.frame[1]}`" role="img" aria-label="图书流转阶段 glyph">
+  <svg :viewBox="`0 0 ${data.frame[0]} ${data.frame[1]}`" role="img" aria-label="Book circulation phase glyph">
     <rect width="100%" height="100%" fill="#fff" />
     <g :transform="`translate(${data.center[0]} ${data.center[1]})`">
       <circle v-if="!shape.slices.length" :r="data.radius" :fill="shape.color" data-book-fill />

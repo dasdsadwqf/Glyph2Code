@@ -30,7 +30,7 @@ const viewport = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="viewport.join(' ')" role="img" aria-label="癌症风险圆环 glyph">
+  <svg :viewBox="viewport.join(' ')" role="img" aria-label="Cancer risk ring glyph">
     <title>{{ data.name }}</title>
     <rect :x="viewport[0]" :y="viewport[1]" :width="viewport[2]" :height="viewport[3]" fill="white" />
     <path v-for="{ index, path } in geometry.sectors" :key="index" :d="path" :fill="data.barColor" :data-case-sector="index" />

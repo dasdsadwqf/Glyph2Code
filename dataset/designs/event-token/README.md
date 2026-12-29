@@ -1,10 +1,10 @@
 # event-token
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/event-token/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/event-token/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `event-token` · **Reference source** `c1765afb8d2e-p007-3f20728bde:1` · **Catalog anchor** `c1765afb8d2e-p003-743e741e07:1`
 
@@ -12,7 +12,7 @@ Exploring Multivariate Event Sequences Using Rules, Aggregations, and Selections
 
 **Drawing source**  [PublishedEventSequenceTile.vue](PublishedEventSequenceTile.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -20,7 +20,7 @@ Exploring Multivariate Event Sequences Using Rules, Aggregations, and Selections
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

@@ -1,0 +1,166 @@
+{
+  "designId": "network-timeseries-line",
+  "description": {
+    "label": "Temporal networks · Node line charts",
+    "checkedComponent": "NetworkTimeseriesGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "A line shows network node values across conditions.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One graph node and its data under multiple conditions."
+      },
+      "fields": {
+        "data.name": {
+          "evidence": "paper",
+          "meaning": "Display name of the network node.",
+          "unit": null
+        },
+        "data.values": {
+          "evidence": "observed",
+          "meaning": "Node values in condition or time order. The ten values in Fig. 6 are normalized display estimates.",
+          "unit": null
+        },
+        "source.originalMeasurements": {
+          "evidence": "unknown",
+          "meaning": "Original condition names, time intervals, observation units, full measurements and normalization model.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Horizontal order",
+          "evidence": "implementation",
+          "fields": [
+            "data.values"
+          ],
+          "mapping": "Arrange conditions at equal intervals from left to right in input order."
+        },
+        {
+          "channel": "Vertical position",
+          "evidence": "implementation",
+          "fields": [
+            "data.values"
+          ],
+          "mapping": "Line height varies with value. Zero corresponds to the plot centerline."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Identify graph nodes and network relationships without representing sequence values.",
+          "role": "Outer frame and node links"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualization of graphs with associated timeseries data",
+          "page": 3,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "network-timeseries-line",
+        "options": {},
+        "example": {
+          "values": [
+            2.414,
+            3.103,
+            3.793,
+            4.828,
+            6.152,
+            4.828,
+            3.448,
+            1.447,
+            -1.259,
+            -3.685
+          ]
+        },
+        "encoding": "Show measurements of one network node under ten ordered conditions or at ten ordered time points using a line chart.\nSpace x coordinates equally by index across the available width. Set y to height×(0.5−value/20) and connect the points with a blue line.\nRetain the node name as a fixed header and use pale beige for the data region. The strip and line use separate horizontal mappings and share the container height. Retain the left axis, ±10 labels and midline in the line layer.\nScope. Fig. 6(A) and §4. Connect the ten measurement positions for N14 in order with a blue line. Calibrate using the printed ±10 ticks.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"width\":432.000046,\"height\":161.828591,\"header\":49.371435,\"leftPadding\":13.584907,\"anchor\":[7.2,74.5133]}. The public example uses viewBox 0 0 444 248. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"values\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: (number)[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Convert observations to the listed display scales first. The fixed layout supplies appearance parameters.\",\"fields\":{\"values\":{\"items\":{\"max\":10,\"min\":-10,\"type\":\"number\"},\"maxItems\":10,\"minItems\":10,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero lies on the line chart midline and is pure yellow in the color strip. Synchronize both when shown together.\"}},\"fields\":{\"values\":{\"meaning\":\"Display values at ten ordered conditions or times\",\"unit\":\"Signed display units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 10,
+            "maxItems": 10,
+            "items": {
+              "type": "number",
+              "min": -10,
+              "max": 10
+            }
+          }
+        },
+        "constraints": "Convert observations to the listed display scales first. The fixed layout supplies appearance parameters.",
+        "states": {
+          "zero": "Zero lies on the line chart midline and is pure yellow in the color strip. Synchronize both when shown together.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "a6118dc12986-p003-7f660ef812:1",
+        "referenceSource": {
+          "id": "a6118dc12986-p003-7f660ef812:1",
+          "paper": "Visualization of graphs with associated timeseries data",
+          "page": 3,
+          "figure": 6,
+          "panel": "A"
+        },
+        "referenceRectangle": [
+          16,
+          18,
+          127,
+          80
+        ],
+        "bundle": "bundles/7419fb92d49c45a4e0b910b93048a8483f6ed0c056584a0905076a1a0183a13f.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "network-timeseries-line",
+          "style": {
+            "data": {
+              "mode": "line",
+              "name": "N14",
+              "slope": [
+                27.95943,
+                31.5793
+              ],
+              "width": 432.0000457763672,
+              "height": 161.8285908938375,
+              "header": 49.37143450998431,
+              "leftPadding": 13.584907099885761,
+              "reference": [
+                20,
+                20,
+                444,
+                248
+              ],
+              "atlasSize": [
+                1492,
+                764
+              ],
+              "anchor": [
+                7.2,
+                74.5133
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "e8bb20bc694818ab573c8a7598bfd07ebce402a42dbacb9231bb3e6e061d5ae9",
+        "imageSHA256": "2110eace6b11804866bb15868e1916b84df8314fe46aba6c30725c3650995117"
+      }
+    }
+  }
+}

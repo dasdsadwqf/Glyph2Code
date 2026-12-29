@@ -52,7 +52,7 @@ watchPostEffect(onCleanup => {
     error => {
       if (isCurrent()) {
         const message = error instanceof Error ? error.message : String(error)
-        painted.value = { plan, ready: false, error: message || 'MSC 出版图采样失败。' }
+        painted.value = { plan, ready: false, error: message || 'MSC source sampling failed.' }
       }
     },
   )
@@ -79,7 +79,7 @@ defineExpose({ exportVectorSvg })
     v-bind="sampledReady ? {hidden: true, style: 'display: none !important', 'aria-hidden': 'true', 'data-msc-vector-export': ''} : $attrs"
     :viewBox="result.snapshot.viewBox"
     role="img"
-    aria-label="MSC 图元算子"
+    aria-label="MSC mark operators"
     :data-input-kind="result.snapshot.inputKind"
     :data-msc-state="result.snapshot.state"
     :data-msc-count="result.snapshot.count"
@@ -112,7 +112,7 @@ defineExpose({ exportVectorSvg })
     :height="publication.plan.outputSize[1]"
     :hidden="!sampledReady"
     role="img"
-    aria-label="MSC 图元算子"
+    aria-label="MSC mark operators"
     data-msc-sampled
     :data-input-kind="result.snapshot.inputKind"
     :data-msc-state="result.snapshot.state"

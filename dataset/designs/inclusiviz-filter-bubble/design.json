@@ -1,0 +1,388 @@
+{
+  "designId": "inclusiviz-filter-bubble",
+  "description": {
+    "label": "InclusiViz · Community demographics and visits",
+    "checkedComponent": "InclusiVizFilterBubbleGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "Three designs show the resident composition of a census block group and visits to a target group. Fig. 5(a) is the final Filter Bubble Glyph.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One census block group and its visitation relationship to the selected target group."
+      },
+      "fields": {
+        "data.display.flow": {
+          "evidence": "inferred",
+          "meaning": "Estimated dimensions, colors and paths of the outer arc or two-tone link visible in the original crop.",
+          "unit": null
+        },
+        "data.display.groups[]": {
+          "evidence": "observed",
+          "meaning": "Display estimates of distinguishable arcs, sectors or bars. Group identities and actual proportions are null.",
+          "unit": null
+        },
+        "data.display.territory.points": {
+          "evidence": "inferred",
+          "meaning": "Estimated two-dimensional vertices of the visible boundary in the original crop.",
+          "unit": "Fixed-window pixels"
+        },
+        "data.options.areaPerResident": {
+          "evidence": "implementation",
+          "meaning": "Caller-calibrated population-to-area mapping for new inputs in A.",
+          "unit": "Pixels² per resident"
+        },
+        "data.options.flowArcLimitDegrees": {
+          "evidence": "implementation",
+          "meaning": "Angular domain available for the visitation arc in new inputs for C.",
+          "unit": "Degrees"
+        },
+        "data.options.maxFlowWidth": {
+          "evidence": "implementation",
+          "meaning": "Caller-supplied maximum width for the dark interior of a link in new inputs for B.",
+          "unit": "Pixels"
+        },
+        "data.record.boundary": {
+          "evidence": "paper",
+          "meaning": "Geographic CBG outline placed in the figure. New inputs use normalized local coordinates.",
+          "unit": null
+        },
+        "data.record.community.color": {
+          "evidence": "implementation",
+          "meaning": "Caller-supplied community category color for the background in A.",
+          "unit": null
+        },
+        "data.record.community.id": {
+          "evidence": "paper",
+          "meaning": "Community of the current CBG.",
+          "unit": null
+        },
+        "data.record.groups[].color": {
+          "evidence": "implementation",
+          "meaning": "Display colors assigned to groups in new inputs. All proportion arcs in A are white.",
+          "unit": null
+        },
+        "data.record.groups[].id": {
+          "evidence": "paper",
+          "meaning": "Resident social group ID.",
+          "unit": null
+        },
+        "data.record.groups[].share": {
+          "evidence": "paper",
+          "meaning": "Fraction of this CBG's residents belonging to the social group.",
+          "unit": "0–1 fraction"
+        },
+        "data.record.population": {
+          "evidence": "paper",
+          "meaning": "Total residents in the current census block group (CBG), used in A.",
+          "unit": "People"
+        },
+        "data.record.visitShare": {
+          "evidence": "paper",
+          "meaning": "Fraction of visits from the current CBG to the target CBG. The original crop in Fig. 5 gives no exact value.",
+          "unit": "0–1 fraction"
+        },
+        "data.variant": {
+          "evidence": "paper",
+          "meaning": "Variants in Fig. 5 include final design A, pie and visitation link B, and proportional bars and visitation arc C.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Bubble area in A",
+          "evidence": "paper",
+          "fields": [
+            "data.record.population",
+            "data.options.areaPerResident"
+          ],
+          "mapping": "Disk area increases with population. For new inputs multiply population by area per resident and derive the radius from disk area."
+        },
+        {
+          "channel": "Bubble background color in A",
+          "evidence": "paper",
+          "fields": [
+            "data.record.community.id",
+            "data.record.community.color"
+          ],
+          "mapping": "Use the same categorical background for the same community."
+        },
+        {
+          "channel": "Internal geographic outline",
+          "evidence": "paper",
+          "fields": [
+            "data.record.boundary",
+            "data.display.territory.points"
+          ],
+          "mapping": "The CBG boundary helps match the map to the ranking table."
+        },
+        {
+          "channel": "Resident group composition",
+          "evidence": "paper",
+          "fields": [
+            "data.variant",
+            "data.record.groups[].id",
+            "data.record.groups[].share",
+            "data.display.groups[]"
+          ],
+          "mapping": "A uses white arc length, B uses pie sector angle and C uses bar height. Short white arcs in A can appear nearly pointlike."
+        },
+        {
+          "channel": "Visits",
+          "evidence": "paper",
+          "fields": [
+            "data.variant",
+            "data.record.visitShare",
+            "data.display.flow"
+          ],
+          "mapping": "A uses thick outer arc length, B uses the width of the dark inner visitation link and C uses arc length on an available boundary shorter than a full circle."
+        },
+        {
+          "channel": "Visitation scale for new inputs",
+          "evidence": "implementation",
+          "fields": [
+            "data.options.maxFlowWidth",
+            "data.options.flowArcLimitDegrees"
+          ],
+          "mapping": "Convert to inner link width in B and visitation arc angle in C using the caller's respective upper limits."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Annotations appear with the fixed source crop and help identify visual roles.",
+          "role": "Explanatory text, gray guides and panel letters in Fig. 5"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Actual CBGs, target CBGs, communities, social groups, populations and visitation proportions were not individually disclosed for the three crops.",
+          "role": "Original crop identities and data"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "<i>InclusiViz</i> : Visual Analytics of Human Mobility Data for Understanding and Mitigating Urban Segregation",
+          "page": 8,
+          "figure": 5
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "inclusiviz-filter-bubble",
+        "options": {},
+        "example": {
+          "populationArea": 1.0,
+          "demographicArcDegrees": [
+            84.5,
+            0,
+            0,
+            6.7295765254972455
+          ],
+          "visitArcDegrees": 103.5
+        },
+        "encoding": "On white, scale the disk, its two concentric borders, geographic polygon, four white arcs and outer blue arc uniformly by sqrt(populationArea) about the fixed center. Scale stroke widths by the same factor. Measure angles clockwise from the right. Sweep each arc by the specified amount from its specified start. Give white arcs round caps and show a cap disk for a zero sweep. Hide a blue arc of zero sweep. Draw the light blue disk and both borders, central geographic outline, four white arcs and thick blue arc in that order. Omit annotations and adjacent alternatives. Fixed base layout {\"frame\": [265, 266], \"background\": \"#ffffff\", \"bubble\": {\"center\": [119.62168, 146.71099], \"radius\": 113.01388, \"fill\": \"#c8d6f1\", \"stroke\": \"#b6caed\", \"strokeWidth\": 7.50203, \"rim\": {\"radius\": 107.47905, \"width\": 4.50122, \"color\": \"#95b2e5\"}}, \"territory\": {\"points\": [[89.581, 131.22334], [125.6932, 118.1434], [147.961, 117.72684], [147.961, 166.38088], [137.536, 165.29783], [110.5144, 176.21167]], \"color\": \"#4878d0\"}, \"groups\": [{\"kind\": \"arc\", \"center\": [119.62168, 146.71099], \"radius\": 76.93746, \"start\": -87.5, \"sweep\": 84.5, \"width\": 18.75507, \"color\": \"#ffffff\", \"id\": null, \"value\": null}, {\"kind\": \"arc\", \"center\": [119.62168, 146.71099], \"radius\": 77.10143, \"start\": -134.9255387429583, \"sweep\": 0, \"width\": 18.92178, \"color\": \"#ffffff\", \"id\": null, \"value\": null}, {\"kind\": \"arc\", \"center\": [119.62168, 146.71099], \"radius\": 76.81864, \"start\": 134.87251017696306, \"sweep\": 0, \"width\": 19.17185, \"color\": \"#ffffff\", \"id\": null, \"value\": null}, {\"kind\": \"arc\", \"center\": [119.62168, 146.71099], \"radius\": 77.23725610931251, \"start\": 41.52531961072744, \"sweep\": 6.7295765254972455, \"width\": 19.273305595647447, \"color\": \"#ffffff\", \"id\": null, \"value\": null}], \"flow\": {\"kind\": \"arc\", \"center\": [119.62168, 146.71099], \"radius\": 110.11309, \"start\": -90, \"sweep\": 103.5, \"width\": 27.7575, \"color\": \"#4878d0\"}}\nScope. Final Filter Bubble Glyph in Fig. 5(a). Disk area represents population and the light fill identifies community membership. The geographic boundary appears at the center. Four short white arcs show resident group composition and a thick blue arc shows the proportion visiting the target neighborhood. Score only the visible disk area multiplier and arc angles. Fix the community fill and geographic outline from the figure. Actual resident counts, proportions and neighborhood identity are unknown. External dots, leaders, dashed lines and text explain the design in the paper.",
+        "input": "{ \"populationArea\": number; \"demographicArcDegrees\": [number, number, number, number]; \"visitArcDegrees\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { populationArea:number; demographicArcDegrees:[number,number,number,number]; visitArcDegrees:number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Area multiplier 0.55–1. Restrict four white arcs to nonoverlapping ranges and the blue arc to at most 145° to fit the frame.\",\"fields\":{\"demographicArcDegrees\":{\"items\":[{\"max\":100,\"min\":0,\"type\":\"number\"},{\"max\":24,\"min\":0,\"type\":\"number\"},{\"max\":30,\"min\":0,\"type\":\"number\"},{\"max\":65,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"populationArea\":{\"max\":1,\"min\":0.55,\"type\":\"number\"},\"visitArcDegrees\":{\"max\":145,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"All three fields are required.\",\"null\":\"Reject.\",\"zero\":\"Zero sweep retains a cap dot on white arcs and leaves the blue arc blank.\"}},\"fields\":{\"demographicArcDegrees\":{\"meaning\":\"Visible sweeps of four white arcs in fixed slot order\",\"unit\":\"Degrees\"},\"populationArea\":{\"meaning\":\"Area relative to the illustrated source disc\",\"unit\":\"Area multiplier\"},\"visitArcDegrees\":{\"meaning\":\"Displayed sweep of the blue outer visit arc\",\"unit\":\"Degrees\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "populationArea": {
+            "type": "number",
+            "min": 0.55,
+            "max": 1
+          },
+          "demographicArcDegrees": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 100
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 24
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 30
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 65
+              }
+            ]
+          },
+          "visitArcDegrees": {
+            "type": "number",
+            "min": 0,
+            "max": 145
+          }
+        },
+        "constraints": "Area multiplier 0.55–1. Restrict four white arcs to nonoverlapping ranges and the blue arc to at most 145° to fit the frame.",
+        "states": {
+          "zero": "Zero sweep retains a cap dot on white arcs and leaves the blue arc blank.",
+          "null": "Reject.",
+          "missing": "All three fields are required.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f44ed867dd29-p008-9d0a2ceb74:1",
+        "referenceSource": {
+          "id": "f44ed867dd29-p008-9d0a2ceb74:1",
+          "paper": "<i>InclusiViz</i> : Visual Analytics of Human Mobility Data for Understanding and Mitigating Urban Segregation",
+          "page": 8,
+          "figure": 5,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          17,
+          19,
+          182,
+          185
+        ],
+        "bundle": "bundles/02e78d213ff9998a230809d0da8b562e90f45bd6809ad9274894f4e29b70cb10.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "inclusiviz-filter-bubble",
+          "style": {
+            "data": {
+              "frame": [
+                265,
+                266
+              ],
+              "background": "#ffffff",
+              "bubble": {
+                "center": [
+                  119.62168,
+                  146.71099
+                ],
+                "radius": 113.01388,
+                "fill": "#c8d6f1",
+                "stroke": "#b6caed",
+                "strokeWidth": 7.50203,
+                "rim": {
+                  "radius": 107.47905,
+                  "width": 4.50122,
+                  "color": "#95b2e5"
+                }
+              },
+              "territory": {
+                "points": [
+                  [
+                    89.581,
+                    131.22334
+                  ],
+                  [
+                    125.6932,
+                    118.1434
+                  ],
+                  [
+                    147.961,
+                    117.72684
+                  ],
+                  [
+                    147.961,
+                    166.38088
+                  ],
+                  [
+                    137.536,
+                    165.29783
+                  ],
+                  [
+                    110.5144,
+                    176.21167
+                  ]
+                ],
+                "color": "#4878d0"
+              },
+              "groups": [
+                {
+                  "kind": "arc",
+                  "center": [
+                    119.62168,
+                    146.71099
+                  ],
+                  "radius": 76.93746,
+                  "start": -87.5,
+                  "sweep": 84.5,
+                  "width": 18.75507,
+                  "color": "#ffffff",
+                  "id": null,
+                  "value": null
+                },
+                {
+                  "kind": "arc",
+                  "center": [
+                    119.62168,
+                    146.71099
+                  ],
+                  "radius": 77.10143,
+                  "start": -134.9255387429583,
+                  "sweep": 0,
+                  "width": 18.92178,
+                  "color": "#ffffff",
+                  "id": null,
+                  "value": null
+                },
+                {
+                  "kind": "arc",
+                  "center": [
+                    119.62168,
+                    146.71099
+                  ],
+                  "radius": 76.81864,
+                  "start": 134.87251017696306,
+                  "sweep": 0,
+                  "width": 19.17185,
+                  "color": "#ffffff",
+                  "id": null,
+                  "value": null
+                },
+                {
+                  "kind": "arc",
+                  "center": [
+                    119.62168,
+                    146.71099
+                  ],
+                  "radius": 77.23725610931251,
+                  "start": 41.52531961072744,
+                  "sweep": 6.7295765254972455,
+                  "width": 19.273305595647447,
+                  "color": "#ffffff",
+                  "id": null,
+                  "value": null
+                }
+              ],
+              "flow": {
+                "kind": "arc",
+                "center": [
+                  119.62168,
+                  146.71099
+                ],
+                "radius": 110.11309,
+                "start": -90,
+                "sweep": 103.5,
+                "width": 27.7575,
+                "color": "#4878d0"
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "2042c86e45372d44b1540bb5fd3688d4330bc45096ac0374627183fb198a27d0",
+        "imageSHA256": "ca50fb1e199e4352fe21804f9d1677dc0df1f474c01d986b93f4508ce2bba1d0"
+      }
+    }
+  }
+}

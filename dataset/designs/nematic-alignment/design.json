@@ -1,0 +1,201 @@
+{
+  "designId": "nematic-alignment",
+  "description": {
+    "label": "Aligned superellipsoids for traceless tensors",
+    "checkedComponent": "NematicGlyph.vue",
+    "verifiedInstances": 36,
+    "semantics": {
+      "summary": "Superellipsoid axis ratios and curvature express uniaxial order and biaxiality of a real symmetric traceless tensor.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A liquid crystal order tensor at a sample point or a traceless tensor in a quantitative demonstration."
+      },
+      "fields": {
+        "data.alignment": {
+          "evidence": "paper",
+          "meaning": "Signed uniaxial order parameter. Positive and negative liquid crystal order correspond to alignment along and perpendicular to the director respectively.",
+          "unit": "Dimensionless"
+        },
+        "data.azimuth": {
+          "evidence": "inferred",
+          "meaning": "Viewing azimuth for generation, calibrated to the published projection for fixed crops.",
+          "unit": "Degrees"
+        },
+        "data.biaxiality": {
+          "evidence": "paper",
+          "meaning": "Biaxiality relative to pure uniaxial order.",
+          "unit": "Dimensionless"
+        },
+        "data.elevation": {
+          "evidence": "inferred",
+          "meaning": "Viewing elevation for generation, calibrated to the published projection for fixed crops.",
+          "unit": "Degrees"
+        },
+        "data.minimumRadius": {
+          "evidence": "implementation",
+          "meaning": "Minimum axis scale in the implementation.",
+          "unit": "Relative scale"
+        },
+        "data.normalization": {
+          "evidence": "implementation",
+          "meaning": "Liquid crystal or general traceless tensor parameterization of the shape.",
+          "unit": "Category"
+        },
+        "data.sharpnessB": {
+          "evidence": "implementation",
+          "meaning": "Configurable exponent mapping biaxiality to a superellipsoid exponent.",
+          "unit": "Dimensionless"
+        },
+        "data.sharpnessU": {
+          "evidence": "implementation",
+          "meaning": "Configurable exponent mapping uniaxial order magnitude to a superellipsoid exponent.",
+          "unit": "Dimensionless"
+        },
+        "source.originalTensorAndCamera": {
+          "evidence": "unknown",
+          "meaning": "Unpublished original tensor spectrum, orientation, camera and scale.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Polar curvature, axis ratio and sign",
+          "evidence": "paper",
+          "fields": [
+            "data.alignment",
+            "data.sharpnessU",
+            "data.normalization"
+          ],
+          "mapping": "Uniaxial order maps to longitudinal superellipsoid curvature. Positive and negative order use different shape branches influenced by normalization."
+        },
+        {
+          "channel": "Cross-sectional curvature and axis scales",
+          "evidence": "paper",
+          "fields": [
+            "data.biaxiality",
+            "data.sharpnessB",
+            "data.minimumRadius",
+            "data.normalization"
+          ],
+          "mapping": "Biaxiality changes the transverse shape exponent and relative axis scales. Isotropy accounts for the remainder."
+        },
+        {
+          "channel": "Rendering viewpoint",
+          "evidence": "implementation",
+          "fields": [
+            "data.azimuth",
+            "data.elevation"
+          ],
+          "mapping": "Use a reference camera to view the projected texture and axes."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Fixed shading aids surface perception. Grid positions in Fig. 4 support parameter comparisons.",
+          "role": "Lighting and figure grid"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Superellipsoid-based, Real Symmetric Traceless Tensor Glyphs Motivated by Nematic Liquid Crystal Alignment Visualization",
+          "page": 4,
+          "figure": 4
+        },
+        {
+          "paper": "Superellipsoid-based, Real Symmetric Traceless Tensor Glyphs Motivated by Nematic Liquid Crystal Alignment Visualization",
+          "page": 6,
+          "figure": 7
+        },
+        {
+          "paper": "Superellipsoid-based, Real Symmetric Traceless Tensor Glyphs Motivated by Nematic Liquid Crystal Alignment Visualization",
+          "page": 6,
+          "figure": 8
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "nematic-alignment",
+        "options": {},
+        "example": {
+          "alignment": 1,
+          "biaxialFraction": 0,
+          "azimuth": 44.16,
+          "elevation": 32.36
+        },
+        "encoding": "Set A=alignment and q=biaxialFraction. Compute B=q·min(1,k·(1−|A|)), with k=2 for nonnegative alignment and k=1 for negative alignment. Set I=1−|A|−B/k. Fix both sharpness parameters in Eq. (8) at 1. Set α=1−B, with β=1−A for A≥0 and β=1+3|A| for A<0. Use the same units for all semiaxes. For A≥0 the axes are (0.1+0.4I, 0.1+0.4(1−A), 0.5). For A<0 they are (0.1+0.4(1−B/2), 0.5, 0.5). World coordinates are x=sₓ·Cα(θ)·Cβ(φ), y=sᵧ·Sα(θ)·Cβ(φ) and z=s_z·Sβ(φ). Set Sᵖ(t)=sgn(sin t)·|sin t|ᵖ and define Cᵖ analogously using cos. Zero trigonometric values of magnitude below 10⁻¹⁰. In the projection formulas only, A denotes the azimuth angle, distinct from alignment. First rotate world points around z by azimuth A to obtain x′=x cos A−y sin A and d=x sin A+y cos A. Then project at elevation E to SVG coordinates (44x′,−44(z cos E−d sin E)) with depth d cos E+z sin E. Input angles in degrees and compute in radians. Use a fixed white viewport -36 -34 72 68 and uniform scale. Add no legend, labels or background elements. Use equal angular subdivisions into 20 latitude bands and 36 longitude sectors, with triangles at the poles and quadrilaterals elsewhere. Draw only faces whose outward unit normal n satisfies n_z>10⁻⁸. Sort by increasing mean depth. Use the same gray for fill and thin stroke, with level round(49+144·max(0,n·(−.24,.5,.83))) and width .12.\nScope. Liquid crystal alignment tensor parameterization in Fig. 4 and Eqs. (4)–(10) of the paper. The public example is the upper endpoint of pure positive uniaxial alignment. The ordered endpoint is known from the figure. Azimuth, elevation and lighting are display approximations. Exclude the general traceless tensor parameterization in Figs. 7 and 8.",
+        "input": "{ \"alignment\": number; \"azimuth\": number; \"elevation\": number; \"biaxialFraction\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: NematicAlignmentDisplay\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"A∈[−1,1] and biaxial fraction q∈[0,1]. Decode q relative to the allowed maximum at A so every combination renders.\",\"fields\":{\"alignment\":{\"max\":1,\"min\":-1,\"type\":\"number\"},\"azimuth\":{\"max\":70,\"min\":20,\"type\":\"number\"},\"biaxialFraction\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"elevation\":{\"max\":48,\"min\":12,\"type\":\"number\"}},\"states\":{\"empty\":\"Disallowed.\",\"missing\":\"All four values are required.\",\"null\":\"Disallowed.\",\"zero\":\"Two zero shape coefficients give isotropy. Pure uniaxial endpoints have a biaxial upper bound of zero.\"}},\"fields\":{\"alignment\":{\"meaning\":\"Signed normalized uniaxial coefficient μu+−μu−.\",\"unit\":\"Dimensionless\"},\"azimuth\":{\"meaning\":\"Viewing azimuth.\",\"unit\":\"Degrees\"},\"biaxialFraction\":{\"meaning\":\"Biaxial coefficient as a fraction of the physical maximum at this order parameter.\",\"unit\":\"Dimensionless\"},\"elevation\":{\"meaning\":\"Viewing elevation.\",\"unit\":\"Degrees\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "alignment": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          },
+          "azimuth": {
+            "type": "number",
+            "min": 20,
+            "max": 70
+          },
+          "elevation": {
+            "type": "number",
+            "min": 12,
+            "max": 48
+          },
+          "biaxialFraction": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "states": {
+          "zero": "Two zero shape coefficients give isotropy. Pure uniaxial endpoints have a biaxial upper bound of zero.",
+          "missing": "All four values are required.",
+          "null": "Disallowed.",
+          "empty": "Disallowed."
+        },
+        "constraints": "A∈[−1,1] and biaxial fraction q∈[0,1]. Decode q relative to the allowed maximum at A so every combination renders."
+      },
+      "reference": {
+        "frozenAnchor": "7e83955a46d9-p004-78ec543226:1",
+        "referenceSource": {
+          "id": "7e83955a46d9-p004-78ec543226:1",
+          "paper": "Superellipsoid-based, Real Symmetric Traceless Tensor Glyphs Motivated by Nematic Liquid Crystal Alignment Visualization",
+          "page": 4,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          41,
+          8,
+          61,
+          81
+        ],
+        "bundle": "bundles/266a2af088dff6a72fdf8c223e5b122bb0ac727301170fd4765bcabdc75955cd.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "nematic-alignment",
+          "style": {
+            "values": {
+              "mode": "alignment",
+              "sharpnessU": 1,
+              "sharpnessB": 1,
+              "minimumRadius": 0.1
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "a82c1d3405ca8a1bcdcf8b0527ac6fc8efe818b90e201881b5f836660e142dff",
+        "imageSHA256": "81870532dc872e99a3e02a9f45db53002c23f2e1a624615a10a43d903cde38f4"
+      }
+    }
+  }
+}

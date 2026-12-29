@@ -1,0 +1,369 @@
+{
+  "designId": "tensor-base-plane",
+  "description": {
+    "label": "General tensor · 3D base plane",
+    "checkedComponent": "TensorBasePlaneGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "A colored rational surface shows the invariant plane and real axis of a general three-dimensional second-order tensor.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A second-order tensor representing a three-dimensional linear transformation."
+      },
+      "fields": {
+        "options.eigensticks": {
+          "evidence": "implementation",
+          "meaning": "Whether to draw auxiliary eigendirection lines.",
+          "unit": null
+        },
+        "originalTensorAndCamera": {
+          "evidence": "unknown",
+          "meaning": "Original matrix, eigenvectors, viewpoint, lighting and physical units.",
+          "unit": null
+        },
+        "record.axialDirection": {
+          "evidence": "paper",
+          "meaning": "Direction of the real eigenvector outside the plane.",
+          "unit": null
+        },
+        "record.axialValue": {
+          "evidence": "paper",
+          "meaning": "Eigenvalue corresponding to the real eigendirection.",
+          "unit": null
+        },
+        "record.baseMatrix": {
+          "evidence": "paper",
+          "meaning": "A 2×2 linear matrix in the invariant plane, allowing complex conjugate eigenvalues.",
+          "unit": null
+        },
+        "record.planeFrame": {
+          "evidence": "paper",
+          "meaning": "Plane basis embedded in three-dimensional space.",
+          "unit": null
+        },
+        "tensor": {
+          "evidence": "observed",
+          "meaning": "Tensor components and plane direction stored in the default fit.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Shape and orientation",
+          "evidence": "paper",
+          "fields": [
+            "record.baseMatrix",
+            "record.planeFrame",
+            "record.axialDirection",
+            "record.axialValue"
+          ],
+          "mapping": "The planar section shows the two-dimensional transformation. The surface extends along the real eigendirection, scaled by the corresponding eigenvalue strength."
+        },
+        {
+          "channel": "Surface hue",
+          "evidence": "paper",
+          "fields": [
+            "record.baseMatrix",
+            "record.axialValue"
+          ],
+          "mapping": "Near the plane, color follows a projected two-dimensional angular parameter. At the far axial ends, color distinguishes inflow and outflow."
+        },
+        {
+          "channel": "Eigendirection lines",
+          "evidence": "paper",
+          "fields": [
+            "record.axialDirection",
+            "options.eigensticks"
+          ],
+          "mapping": "Reveal eigendirections difficult to see on the surface in certain rank-degenerate cases."
+        },
+        {
+          "channel": "Default shape",
+          "evidence": "implementation",
+          "fields": [
+            "tensor"
+          ],
+          "mapping": "Use fitted values as editable display approximations."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Lighting, palette transitions and camera follow display settings. The current implementation uses absolute axial magnitude for the color transition facing the negative axis.",
+          "role": "Surface rendering"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Glyphs for General Second-Order 2D and 3D Tensors",
+          "page": 1,
+          "figure": 1,
+          "pdfSha256": "4b53d729ee4144254f92bb5baee100c46485f2eb664b9d008c50d61f33db80b6"
+        },
+        {
+          "paper": "Glyphs for General Second-Order 2D and 3D Tensors",
+          "page": 5,
+          "figure": 5,
+          "pdfSha256": "4b53d729ee4144254f92bb5baee100c46485f2eb664b9d008c50d61f33db80b6"
+        },
+        {
+          "paper": "Glyphs for General Second-Order 2D and 3D Tensors",
+          "page": 7,
+          "figure": 8,
+          "pdfSha256": "4b53d729ee4144254f92bb5baee100c46485f2eb664b9d008c50d61f33db80b6"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tensor-base-plane",
+        "options": {},
+        "example": {
+          "tensor": {
+            "tensorId": "DISPLAY-ESTIMATE-1",
+            "baseMatrix": [
+              [
+                6.123233995736766e-17,
+                1
+              ],
+              [
+                -1,
+                6.123233995736766e-17
+              ]
+            ],
+            "planeFrame": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "axialDirection": [
+              0,
+              0.12575140068573346,
+              0.9920617849839677
+            ],
+            "axialValue": 1.0034022034687402
+          }
+        },
+        "encoding": "Use a colored rational surface to show the invariant plane and real axis of a general three-dimensional second-order tensor.\nCombine a planar block and real eigenaxis into a 3D linear operator. The polar decomposition of the planar block determines the base-plane outline. The axial eigenvalue sets the height of the asymmetric surface and the color boundary.\nUse the 232×227 reference geometry and projection of Fig. 1. The original implementation displays a runtime-generated PNG through an SVG image element. Other components show other conjugate or positive-definite cases.\nScope. The third example in Fig. 1. A complex conjugate pair corresponds to the invariant plane and one real eigenvalue to the tilted axis.\nThe following rendering rules take precedence over the summary. PNG is internal to the original renderer. Submit SVG only. Approximate the continuous surface with locally projected facets in depth order. Do not use image elements, bitmaps or external resources. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"frame\":[232,227],\"center\":[116.094345,113.504668],\"scale\":102.62852,\"yaw\":0,\"pitch\":-79.596456,\"roll\":0.026559,\"palette\":[\"#e04d49\",\"#d4d665\",\"#3727fc\",\"#46b84e\"],\"light\":[0.0,0.08272,1],\"ambient\":0.259052,\"diffuse\":0.877693,\"specular\":0.085313,\"stickWidth\":1.3}.",
+        "input": "{ \"tensor\": { \"tensorId\": \"DISPLAY-ESTIMATE-1\"; \"baseMatrix\": [[number, number], [number, number]]; \"planeFrame\": [[1, 0, 0], [0, 1, 0]]; \"axialDirection\": [0, number, number]; \"axialValue\": number } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {tensor:BasePlaneRecord}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Retain the conjugate plane block bounds, fixed orthogonal plane basis and independent unit axis with y in range. Derive z from unit length. Use other components for positive definite or singular plane blocks.\",\"fields\":{\"tensor\":{\"fields\":{\"axialDirection\":{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"max\":0.19,\"min\":0.05,\"type\":\"number\"},{\"max\":1.0,\"min\":0.97,\"type\":\"number\"}],\"type\":\"tuple\",\"unitLength\":{\"solvedIndex\":2,\"tolerance\":1e-08}},\"axialValue\":{\"max\":1.4,\"min\":-1.4,\"type\":\"number\"},\"baseMatrix\":{\"items\":[{\"items\":[{\"max\":0.2,\"min\":-0.2,\"type\":\"number\"},{\"max\":1.4,\"min\":0.5,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":-0.5,\"min\":-1.4,\"type\":\"number\"},{\"max\":0.2,\"min\":-0.2,\"type\":\"number\"}],\"type\":\"tuple\"}],\"type\":\"tuple\"},\"planeFrame\":{\"items\":[{\"items\":[{\"type\":\"enum\",\"values\":[1]},{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[0]}],\"type\":\"tuple\"},{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[1]},{\"type\":\"enum\",\"values\":[0]}],\"type\":\"tuple\"}],\"type\":\"tuple\"},\"tensorId\":{\"type\":\"enum\",\"values\":[\"DISPLAY-ESTIMATE-1\"]}},\"type\":\"object\"}},\"states\":{\"empty\":\"No empty matrices.\",\"missing\":\"All four structural entries are required.\",\"null\":\"Do not replace unknown axes or plane blocks with zero.\",\"zero\":\"A zero axis eigenvalue gives rank 2. The plane block is invertible. Reject the all-zero tensor.\"}},\"fields\":{\"tensor\":{\"meaning\":\"An invertible conjugate plane block, plane frame, independent unit axis and its eigenvalue.\",\"unit\":\"Relative tensor scale and direction\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "tensor": {
+            "type": "object",
+            "fields": {
+              "tensorId": {
+                "type": "enum",
+                "values": [
+                  "DISPLAY-ESTIMATE-1"
+                ]
+              },
+              "baseMatrix": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": -0.2,
+                        "max": 0.2
+                      },
+                      {
+                        "type": "number",
+                        "min": 0.5,
+                        "max": 1.4
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": -1.4,
+                        "max": -0.5
+                      },
+                      {
+                        "type": "number",
+                        "min": -0.2,
+                        "max": 0.2
+                      }
+                    ]
+                  }
+                ]
+              },
+              "planeFrame": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "enum",
+                        "values": [
+                          1
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          1
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "axialDirection": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.05,
+                    "max": 0.19
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.97,
+                    "max": 1.0
+                  }
+                ],
+                "unitLength": {
+                  "solvedIndex": 2,
+                  "tolerance": 1e-08
+                }
+              },
+              "axialValue": {
+                "type": "number",
+                "min": -1.4,
+                "max": 1.4
+              }
+            }
+          }
+        },
+        "constraints": "Retain the conjugate plane block bounds, fixed orthogonal plane basis and independent unit axis with y in range. Derive z from unit length. Use other components for positive definite or singular plane blocks.",
+        "states": {
+          "zero": "A zero axis eigenvalue gives rank 2. The plane block is invertible. Reject the all-zero tensor.",
+          "null": "Do not replace unknown axes or plane blocks with zero.",
+          "missing": "All four structural entries are required.",
+          "empty": "No empty matrices."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "4b53d729ee41-p001-e6efd3b527:3",
+        "referenceSource": {
+          "id": "4b53d729ee41-p001-e6efd3b527:3",
+          "paper": "Glyphs for General Second-Order 2D and 3D Tensors",
+          "page": 1,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          497,
+          19,
+          634,
+          153
+        ],
+        "bundle": "bundles/2ca7d86b7b04bb23e8ca92401bd502900a838f7ab1af0fc48de6fb6a819bfcc9.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": true,
+        "payload": {
+          "design": "tensor-base-plane",
+          "style": {
+            "data": {
+              "inputKind": "display-proxy",
+              "displayOptions": {
+                "scaleMode": "raw",
+                "sharpness": 2,
+                "eigensticks": false
+              },
+              "record": null,
+              "options": null,
+              "frame": [
+                232,
+                227
+              ],
+              "center": [
+                116.09434519661754,
+                113.50466763313797
+              ],
+              "scale": 102.62852041006667,
+              "yaw": 0,
+              "pitch": -79.59645599455321,
+              "roll": 0.026558734200942347,
+              "palette": [
+                "#e04d49",
+                "#d4d665",
+                "#3727fc",
+                "#46b84e"
+              ],
+              "light": [
+                0.0,
+                0.08272013453023573,
+                1
+              ],
+              "ambient": 0.2590518107684975,
+              "diffuse": 0.8776927845232749,
+              "specular": 0.08531330969061547,
+              "shininess": 34.22182627631712,
+              "stickColor": "#7b8385",
+              "stickWidth": 1.3,
+              "softness": 0.1
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "9ce459bfef50df89de36b91b8bf0d76a5e7660e386bb76510dd4dd54911fc9a9",
+        "imageSHA256": "339fa6cfa514a940fb96e15aca45c6e1d9d36a64ad9943ec0a3d25e7e49033a1"
+      }
+    }
+  }
+}

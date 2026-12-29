@@ -1,0 +1,306 @@
+{
+  "designId": "microblog-uncertainty",
+  "description": {
+    "label": "Microblogs · Rank and uncertainty",
+    "checkedComponent": "MicroblogUncertaintyGlyph.vue",
+    "verifiedInstances": 29,
+    "semantics": {
+      "summary": "An aggregate node uses disk area and upper semicircle statistics to show ranking score and uncertainty.",
+      "entity": {
+        "evidence": "paper",
+        "text": "An aggregate node in a microblog retrieval graph or the same node before and after reranking."
+      },
+      "fields": {
+        "previousRank": {
+          "evidence": "observed",
+          "meaning": "Relative area of the dashed previous-score circle if visible in the original crop.",
+          "unit": "Relative area fraction"
+        },
+        "rank": {
+          "evidence": "observed",
+          "meaning": "Relative aggregate ranking score recovered from current disk area.",
+          "unit": "Relative area fraction"
+        },
+        "rankScale": {
+          "evidence": "implementation",
+          "meaning": "Shared display scale mapping square-root fractions to radius.",
+          "unit": "Display coordinates"
+        },
+        "sourceEvidence.originalRanking": {
+          "evidence": "unknown",
+          "meaning": "Original aggregate score, score before adjustment and component node scores.",
+          "unit": null
+        },
+        "sourceEvidence.originalUncertainty": {
+          "evidence": "unknown",
+          "meaning": "Original item scores used to compute aggregate uncertainty.",
+          "unit": null
+        },
+        "uncertainty.extremes": {
+          "evidence": "observed",
+          "meaning": "Lower and upper extremes read from the semicircular reference scale.",
+          "unit": "0–1 normalized display fraction"
+        },
+        "uncertainty.hinges": {
+          "evidence": "observed",
+          "meaning": "Angular positions and dimensions of the two triangle markers. Positions correspond to the first and third quartiles.",
+          "unit": "0–1 normalized display fraction and display coordinates"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Sizes of the current disk and historical dashed circle",
+          "evidence": "paper",
+          "fields": [
+            "rank",
+            "previousRank"
+          ],
+          "mapping": "The original design encodes aggregate ranking score by disk size. An orange dashed circle represents the previous score and the filled disk boundary the new score."
+        },
+        {
+          "channel": "Score-to-radius conversion",
+          "evidence": "implementation",
+          "fields": [
+            "rank",
+            "previousRank",
+            "rankScale"
+          ],
+          "mapping": "Multiply the square root of the score by rankScale to make area proportional to input score."
+        },
+        {
+          "channel": "Extremes and quartiles on the semicircle",
+          "evidence": "paper",
+          "fields": [
+            "uncertainty.extremes",
+            "uncertainty.hinges"
+          ],
+          "mapping": "Read 0–1 along the upper semicircle from left to right. The arc spans the extremes. Triangles mark the 25% and 75% quantiles respectively."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Distinguish the current disk, historical circle and semicircular reference.",
+          "role": "Gray, orange and dotted line styles"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Represent relationships in the search results graph and are excluded from node state.",
+          "role": "Propagation streamlines between nodes and labels"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "An Uncertainty-Aware Approach for Exploratory Microblog Retrieval",
+          "page": 1,
+          "figure": 1,
+          "pdfSha256": "d455ad09f7c6875fb22dd66433e309eac93f34c25ec6ce8fe665d0e255a54191"
+        },
+        {
+          "paper": "An Uncertainty-Aware Approach for Exploratory Microblog Retrieval",
+          "page": 7,
+          "figure": 8,
+          "pdfSha256": "d455ad09f7c6875fb22dd66433e309eac93f34c25ec6ce8fe665d0e255a54191"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "microblog-uncertainty",
+        "options": {},
+        "example": {
+          "rank": 1.13829171,
+          "rankScale": 20,
+          "previousRank": 0.53317784,
+          "uncertainty": {
+            "radius": 34.13599,
+            "extremes": [
+              0.101508,
+              0.71367
+            ],
+            "width": 6.73427,
+            "dotWidth": 3.37101,
+            "dotPeriod": 6.73427,
+            "dotOffset": 0.0,
+            "hinges": [
+              {
+                "value": 0.333588,
+                "length": 12.98061,
+                "halfWidth": 3.74774,
+                "lean": 0.00311,
+                "width": 2.69293
+              },
+              {
+                "value": 0.482374,
+                "length": 12.99418,
+                "halfWidth": 3.73882,
+                "lean": 0.00439,
+                "width": 2.69293
+              }
+            ]
+          }
+        },
+        "encoding": "One query result node. Show the current rank as a gray disk and the previous rank as a dashed circle. Each radius equals rankScale times the square root of its displayed rank. Map [0,1] from left to right along the upper semicircle for quantile positions. Use the two endpoints for the solid arc and a dotted upper semicircle as the full baseline. Place triangular quantile hinge markers at their positions using display parameters for orientation and stroke width. The paper specifies the current and previous outlines and uncertainty on the upper semicircle. It gives no actual anchor ranks, probabilities or square-root conversion.\nScope. A single ranking node with historical outline and two hinges in Fig. 1. The public example estimates visible bands, radii and hinges from the display. The detached black label at upper left and background relationship lines remain in the source context and are excluded from scoring.\nThe following rendering rules take precedence over the summary. Start the original frame at (0,0). When the mark expands, take the union of its outer bounds and the original frame, keeping the center fixed. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"frame\":[72,87],\"center\":[36.6452,57.1397],\"color\":\"#b9b9b9\",\"previousWidth\":2.69293,\"previousDashes\":[8.08268,8.08268],\"previousOffset\":0}.",
+        "input": "{ \"rank\": number; \"rankScale\": number; \"previousRank\"?: number; \"uncertainty\"?: { \"radius\": number; \"extremes\": [number, number]; \"width\": number; \"dotWidth\": number; \"dotPeriod\": number; \"dotOffset\": number; \"hinges\": Array<{ \"value\": number; \"length\": number; \"halfWidth\": number; \"lean\": number; \"width\": number }> } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<MicroblogUncertaintyData, 'rank' | 'rankScale' | 'previousRank' | 'uncertainty'>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Follow marks visible in Fig. 1. Old and new ranks and positions on the upper semicircle are display proxies. Order interval bounds from low to high. Numeric ranges and line styling are explicit evaluation choices.\",\"fields\":{\"previousRank\":{\"max\":2,\"min\":0,\"optional\":true,\"type\":\"number\"},\"rank\":{\"max\":2,\"min\":0,\"type\":\"number\"},\"rankScale\":{\"max\":26,\"min\":12,\"type\":\"number\"},\"uncertainty\":{\"fields\":{\"dotOffset\":{\"max\":8,\"min\":-8,\"type\":\"number\"},\"dotPeriod\":{\"max\":12,\"min\":1,\"type\":\"number\"},\"dotWidth\":{\"max\":10,\"min\":1,\"type\":\"number\"},\"extremes\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"hinges\":{\"items\":{\"fields\":{\"halfWidth\":{\"max\":8,\"min\":0,\"type\":\"number\"},\"lean\":{\"max\":6,\"min\":-6,\"type\":\"number\"},\"length\":{\"max\":22,\"min\":0,\"type\":\"number\"},\"value\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"width\":{\"max\":6,\"min\":0.5,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":2,\"minItems\":0,\"type\":\"array\"},\"radius\":{\"max\":42,\"min\":18,\"type\":\"number\"},\"width\":{\"max\":10,\"min\":1,\"type\":\"number\"}},\"optional\":true,\"type\":\"object\"}},\"states\":{\"empty\":\"Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them.\",\"missing\":\"Previous score and uncertainty band are optional.\",\"null\":\"Reject nulls unless explicitly allowed.\",\"zero\":\"Zero rank collapses the circle. Interval position zero is the left end of the upper semicircle.\"}},\"fields\":{\"previousRank\":{\"meaning\":\"Display proxy for the score before adjustment.\",\"unit\":\"Nonnegative relative score\"},\"rank\":{\"meaning\":\"Display proxy for the current ranking score.\",\"unit\":\"Nonnegative relative score\"},\"rankScale\":{\"meaning\":\"Radius factor mapping score to screen area.\",\"unit\":\"SVG coordinate units\"},\"uncertainty\":{\"meaning\":\"Upper semicircle radial size, interval endpoints, two quantile marks and line style.\",\"unit\":\"Normalized proportions and SVG coordinates\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "rank": {
+            "type": "number",
+            "min": 0,
+            "max": 2
+          },
+          "rankScale": {
+            "type": "number",
+            "min": 12,
+            "max": 26
+          },
+          "previousRank": {
+            "type": "number",
+            "min": 0,
+            "max": 2,
+            "optional": true
+          },
+          "uncertainty": {
+            "type": "object",
+            "fields": {
+              "radius": {
+                "type": "number",
+                "min": 18,
+                "max": 42
+              },
+              "extremes": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  }
+                ]
+              },
+              "width": {
+                "type": "number",
+                "min": 1,
+                "max": 10
+              },
+              "dotWidth": {
+                "type": "number",
+                "min": 1,
+                "max": 10
+              },
+              "dotPeriod": {
+                "type": "number",
+                "min": 1,
+                "max": 12
+              },
+              "dotOffset": {
+                "type": "number",
+                "min": -8,
+                "max": 8
+              },
+              "hinges": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 2,
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "value": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1
+                    },
+                    "length": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 22
+                    },
+                    "halfWidth": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 8
+                    },
+                    "lean": {
+                      "type": "number",
+                      "min": -6,
+                      "max": 6
+                    },
+                    "width": {
+                      "type": "number",
+                      "min": 0.5,
+                      "max": 6
+                    }
+                  }
+                }
+              }
+            },
+            "optional": true
+          }
+        },
+        "constraints": "Follow marks visible in Fig. 1. Old and new ranks and positions on the upper semicircle are display proxies. Order interval bounds from low to high. Numeric ranges and line styling are explicit evaluation choices.",
+        "states": {
+          "zero": "Zero rank collapses the circle. Interval position zero is the left end of the upper semicircle.",
+          "null": "Reject nulls unless explicitly allowed.",
+          "missing": "Previous score and uncertainty band are optional.",
+          "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "d455ad09f7c6-p001-e2c26e5485:19",
+        "referenceSource": {
+          "id": "d455ad09f7c6-p001-e2c26e5485:19",
+          "paper": "An Uncertainty-Aware Approach for Exploratory Microblog Retrieval",
+          "page": 1,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          831,
+          684,
+          855,
+          713
+        ],
+        "bundle": "bundles/8eb2e03e1589ee3ec2132aedea373c5867e71f37a701b9fc3af7932183a1ac80.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "microblog-uncertainty",
+          "style": {
+            "data": {
+              "frame": [
+                72,
+                87
+              ],
+              "center": [
+                36.6452,
+                57.1397
+              ],
+              "color": "#b9b9b9",
+              "previousWidth": 2.69293,
+              "previousDashes": [
+                8.08268,
+                8.08268
+              ],
+              "previousOffset": 0
+            },
+            "autoExtent": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "5d40cf561974fd7563de1c8283b632ff04eadf2aac5a5dd6e15e235e25ccc3e1",
+        "imageSHA256": "db9af3aa9d626674cb7e40c17edd2577ac197fbd15ce17572c80e5d078b9d164"
+      }
+    }
+  }
+}

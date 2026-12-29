@@ -1,0 +1,202 @@
+{
+  "designId": "diatom-city-stars",
+  "description": {
+    "label": "Diatoms · City stars",
+    "checkedComponent": "DiatomCityGlyph.vue",
+    "verifiedInstances": 17,
+    "semantics": {
+      "summary": "A hexagon and three stars rotated by score show one city’s region and mobility scores.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One city in the data table in Figure 2."
+      },
+      "fields": {
+        "area": {
+          "evidence": "paper",
+          "meaning": "City area in the Figure 2 data table.",
+          "unit": "km²"
+        },
+        "bike": {
+          "evidence": "paper",
+          "meaning": "City cycling score.",
+          "unit": "Points"
+        },
+        "name": {
+          "evidence": "paper",
+          "meaning": "City name in the Figure 2 data table.",
+          "unit": null
+        },
+        "population": {
+          "evidence": "paper",
+          "meaning": "Total city population in the Figure 2 data table.",
+          "unit": "People"
+        },
+        "region": {
+          "evidence": "paper",
+          "meaning": "Region in the Figure 2 data table.",
+          "unit": null
+        },
+        "sourceEvidence.originalTransfer": {
+          "evidence": "unknown",
+          "meaning": "Full mapping functions, angular scales, and detailed layout parameters omitted by the authors.",
+          "unit": null
+        },
+        "transit": {
+          "evidence": "paper",
+          "meaning": "City public transit score.",
+          "unit": "Points"
+        },
+        "variant": {
+          "evidence": "implementation",
+          "meaning": "Switch between the paper’s wave design A and star design B.",
+          "unit": null
+        },
+        "walk": {
+          "evidence": "paper",
+          "meaning": "City walking score.",
+          "unit": "Points"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Hexagon fill, rotation, and opacity",
+          "evidence": "paper",
+          "fields": [
+            "region",
+            "area",
+            "population"
+          ],
+          "mapping": "Region sets color, city area sets hexagon rotation, and population sets fill opacity."
+        },
+        {
+          "channel": "Rotation of purple, brown, and pink stars",
+          "evidence": "paper",
+          "fields": [
+            "bike",
+            "transit",
+            "walk"
+          ],
+          "mapping": "Purple, brown, and pink represent cycling, public transit, and walking, respectively. Rotation reflects each score."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The triangular scaffold positions marks. White circles inside stars aid direction reading.",
+          "role": "Light gray triangular scaffold and white orientation cues"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Generative Design Inspiration for Glyphs with Diatoms",
+          "page": 1,
+          "figure": 1,
+          "pdfSha256": "d1a0672e7e1438234437ffedeb0ae737af7c5ff36cd501b04e7319a8b48159ba"
+        },
+        {
+          "paper": "Generative Design Inspiration for Glyphs with Diatoms",
+          "page": 4,
+          "figure": 2,
+          "pdfSha256": "d1a0672e7e1438234437ffedeb0ae737af7c5ff36cd501b04e7319a8b48159ba"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "diatom-city-stars",
+        "options": {},
+        "example": {
+          "region": "northeast",
+          "area": 1213,
+          "population": 8537673,
+          "bike": 65,
+          "transit": 85,
+          "walk": 89
+        },
+        "encoding": "Compare a city’s region, area, population, and three mobility scores with a hexagon and stars.\nFill the central hexagon from the existing regional palette.\nRotate it by 180°×normalized area.\nUse opacity 0.3+0.4×normalized population for the hexagon.\nRotate the purple seven-pointed star by 180°×score normalized over 29–89.\nRotate the brown seven-pointed star by 180°×score normalized over 29–89.\nRotate the pink seven-pointed star by 180°×score normalized over 29–89.\nUse a fixed light gray triangular base. Fix the positions of the three colored stars and regional hexagon. Light dots inside the shapes aid orientation reading.\nScope. The published New York table record in Figure 1 B. Test region, area, population, and the three transportation scores separately. Exclude the waveform semantics of A.\nAdditional rendering rules. Color the central hexagon by region using northeast #1f77b4, midwest #ff7f0e, southwest #2ca02c, and west-coast #d62728.\nThe following rendering rules take precedence over the summary. Use gray triangle vertices (42,21), (122,70), and (42,118). Center the regional hexagon at (66.4,88.7) with radius 19.5. Use the following star centers, sizes, and colors by mode. Transit (66.4,50.5) 19.2 #8c564b, bike (55,69.9) 18 #9467bd, and walk (99.3,69.8) 18.1 #e377c2. The public example uses viewBox 0 0 140 140. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"region\": \"northeast\" | \"midwest\" | \"southwest\" | \"west-coast\"; \"area\": number; \"population\": number; \"bike\": number; \"transit\": number; \"walk\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { region: string; area: number; population: number; bike: number; transit: number; walk: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Sample within each quantity's normalized range in the reference code. Use city names for accessible labels and store the paper's actual tabular data by instance.\",\"fields\":{\"area\":{\"max\":1345,\"min\":214,\"type\":\"number\"},\"bike\":{\"max\":89,\"min\":29,\"type\":\"number\"},\"population\":{\"max\":8537673,\"min\":385810,\"type\":\"integer\"},\"region\":{\"type\":\"enum\",\"values\":[\"northeast\",\"midwest\",\"southwest\",\"west-coast\"]},\"transit\":{\"max\":89,\"min\":29,\"type\":\"number\"},\"walk\":{\"max\":89,\"min\":29,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"This layout excludes zero for city area, population and each of the three travel scores.\"}},\"fields\":{\"area\":{\"meaning\":\"City area\",\"unit\":\"km²\"},\"bike\":{\"meaning\":\"Bike score\",\"unit\":\"Points\"},\"population\":{\"meaning\":\"Total city population\",\"unit\":\"People\"},\"region\":{\"meaning\":\"City region\",\"unit\":\"Category\"},\"transit\":{\"meaning\":\"Transit score\",\"unit\":\"Points\"},\"walk\":{\"meaning\":\"Walk score\",\"unit\":\"Points\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "region": {
+            "type": "enum",
+            "values": [
+              "northeast",
+              "midwest",
+              "southwest",
+              "west-coast"
+            ]
+          },
+          "area": {
+            "type": "number",
+            "min": 214,
+            "max": 1345
+          },
+          "population": {
+            "type": "integer",
+            "min": 385810,
+            "max": 8537673
+          },
+          "bike": {
+            "type": "number",
+            "min": 29,
+            "max": 89
+          },
+          "transit": {
+            "type": "number",
+            "min": 29,
+            "max": 89
+          },
+          "walk": {
+            "type": "number",
+            "min": 29,
+            "max": 89
+          }
+        },
+        "constraints": "Sample within each quantity's normalized range in the reference code. Use city names for accessible labels and store the paper's actual tabular data by instance.",
+        "states": {
+          "zero": "This layout excludes zero for city area, population and each of the three travel scores.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "d1a0672e7e14-p001-af3ce17e64:12",
+        "referenceSource": {
+          "id": "d1a0672e7e14-p001-af3ce17e64:12",
+          "paper": "Generative Design Inspiration for Glyphs with Diatoms",
+          "page": 1,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          314,
+          281,
+          441,
+          411
+        ],
+        "bundle": "bundles/2f36a538d32d4ed60fe065fadda4e5760b8a638a822f444c1c0133b4486537e4.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "diatom-city-stars",
+          "style": {
+            "data": {
+              "variant": "stars",
+              "name": "New York City, NY"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "bb5855dfab49e8c5cf783b68e0aaeea0891c2368428e107fa3e9a78e89c36c17",
+        "imageSHA256": "411495a48f67cf5e3101ae3c1a4b05c6fcdae818b340554dcd3ba2e0ad26765b"
+      }
+    }
+  }
+}

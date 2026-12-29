@@ -14,7 +14,7 @@ const glyph = computed(() => snapshot.value?.glyph);
 </script>
 
 <template>
-  <svg xmlns="http://www.w3.org/2000/svg" role="img" :aria-label="glyph?.route ? `${glyph.route} 转乘份额` : '公交转乘份额'"
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" :aria-label="glyph?.route ? `${glyph.route} Transfer share` : 'Transit transfer share'"
     :viewBox="`0 0 ${glyph?.frame.join(' ') ?? '60 55'}`" overflow="hidden" :data-input-kind="snapshot?.kind"
     :data-bus-transfer-share="glyph?.share" :data-bus-transfer-direction="glyph?.direction ?? 'unknown'"
     :data-state="glyph?.state ?? 'invalid'">
@@ -31,7 +31,7 @@ const glyph = computed(() => snapshot.value?.glyph);
         :stroke-width="glyph.context.enclosure.width" :stroke-dasharray="glyph.context.enclosure.dash.join(' ')"
         data-bus-transfer-role="context-enclosure" />
       <text v-if="glyph.state === 'unknown'" x="50%" y="50%" text-anchor="middle" dominant-baseline="middle"
-        aria-label="份额未知">?</text>
+        aria-label="Unknown share">?</text>
     </template>
   </svg>
 </template>

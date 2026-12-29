@@ -1,0 +1,229 @@
+{
+  "designId": "rulematrix-fidelity",
+  "description": {
+    "label": "RuleMatrix · Fidelity",
+    "checkedComponent": "RuleMatrixFidelityGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "A number, circular arc and three color levels show rule fidelity to the original classifier among covered samples.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One rule in a classifier explanation matrix."
+      },
+      "fields": {
+        "display.observedSweepDegrees": {
+          "evidence": "observed",
+          "meaning": "Measured sweep of the corresponding source arc.",
+          "unit": "°"
+        },
+        "display.printedPercent": {
+          "evidence": "observed",
+          "meaning": "Integer percentage printed in the source.",
+          "unit": "%"
+        },
+        "originalCoverageAndRatio": {
+          "evidence": "unknown",
+          "meaning": "Original coverage count, agreement count and unrounded score for the source example.",
+          "unit": null
+        },
+        "record.reading": {
+          "evidence": "paper",
+          "meaning": "Agreement fraction between input rule and model, or counts of agreements and samples covered by the rule.",
+          "unit": "Proportion or samples"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Number inside the circle and arc length",
+          "evidence": "paper",
+          "fields": [
+            "record.reading"
+          ],
+          "mapping": "Divide agreements by coverage. Display the percentage and sweep the same fraction of a full turn."
+        },
+        {
+          "channel": "Green, yellow and red levels",
+          "evidence": "paper",
+          "fields": [
+            "record.reading"
+          ],
+          "mapping": "High above 80%, medium from 50% through 80%, low below 50%."
+        },
+        {
+          "channel": "Historical display",
+          "evidence": "observed",
+          "fields": [
+            "display.printedPercent",
+            "display.observedSweepDegrees"
+          ],
+          "mapping": "Retain the legible integer and actual graphical sweep separately."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Sample coverage evidence and comparisons of data and model predictions in other columns are matrix context.",
+          "role": "Adjacent rule information"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "RuleMatrix: Visualizing and Understanding Classifiers with Rules",
+          "page": 7,
+          "figure": 5,
+          "pdfSha256": "b8202879fc822107351a0722000445067529721506110c3cfd0b57531c2006e7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "rulematrix-fidelity",
+        "options": {
+          "frame": [
+            47,
+            50
+          ],
+          "center": [
+            21.2373046875,
+            26.76806640625
+          ],
+          "outerRadius": 17.3623046875,
+          "innerRadius": 14.827880859375,
+          "background": "#ffffff",
+          "label": {
+            "baseline": [
+              12.07421875,
+              33.3580322265625
+            ],
+            "fontSize": 16.475383758544922,
+            "anchor": "start"
+          },
+          "palette": {
+            "high": "#5cba47",
+            "medium": "#e1d91c",
+            "low": "#ee2730"
+          }
+        },
+        "example": {
+          "reading": {
+            "kind": "ratio",
+            "value": 0.9909893651416102
+          }
+        },
+        "encoding": "Let p be reading.value or agreements/covered. Using the fixed center and inner and outer radii, draw an annular sector spanning 360p° clockwise from 12 o'clock. Draw no arc for p=0 and a full ring for p=1. Display Math.round(100p) as an integer without a percent sign. Give the arc and number the same color. Use low-tier red for p<0.50, middle-tier yellow for 0.50≤p≤0.80 and high-tier green for p>0.80. Use a white background and Arial text with the given start anchor and baseline for x/y. Layout and colors sampled from the original figure {\"frame\": [47, 50], \"center\": [21.2373046875, 26.76806640625], \"outerRadius\": 17.3623046875, \"innerRadius\": 14.827880859375, \"background\": \"#ffffff\", \"label\": {\"baseline\": [12.07421875, 33.3580322265625], \"fontSize\": 16.475383758544922, \"anchor\": \"start\"}, \"palette\": {\"high\": \"#5cba47\", \"medium\": \"#e1d91c\", \"low\": \"#ee2730\"}}.\nScope. The standalone fidelity mark for the first rule in Fig. 5. Callout 2 in Fig. 4 specifies the three color levels. Fidelity is the fraction of samples meeting the rule conditions for which the rule and original model agree in their predictions. The arc and matching integer both encode this proportion. The public input for the fixed Fig. 5 window is estimated from the visible arc. The original agreement count, coverage count and unrounded value are unknown. Exclude evidence bars and variable distributions. Exclude rules with zero coverage because the paper does not specify their handling.",
+        "input": "{ \"reading\": { \"kind\": \"counts\"; \"agreements\": number; \"covered\": number } | { \"kind\": \"ratio\"; \"value\": number } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { reading:{kind:'counts';agreements:number;covered:number}|{kind:'ratio';value:number} }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply a positive coverage count and an agreement count no larger than coverage, or a direct 0–1 ratio.\",\"fields\":{\"reading\":{\"type\":\"union\",\"variants\":[{\"fields\":{\"agreements\":{\"max\":1000,\"min\":1,\"type\":\"integer\"},\"covered\":{\"max\":1000,\"min\":1,\"type\":\"integer\"},\"kind\":{\"type\":\"enum\",\"values\":[\"counts\"]}},\"orderedKeys\":[\"agreements\",\"covered\"],\"type\":\"object\"},{\"fields\":{\"kind\":{\"type\":\"enum\",\"values\":[\"ratio\"]},\"value\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"}]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"ratio=0 draws the integer 0 in the same color without an arc. Exclude zero coverage.\"}},\"fields\":{\"reading\":{\"meaning\":\"Supply the agreement ratio directly, or give the number of samples matching the rule and the number of those samples for which the predictions agree.\",\"unit\":\"Ratio or sample counts\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "reading": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "object",
+                "fields": {
+                  "kind": {
+                    "type": "enum",
+                    "values": [
+                      "counts"
+                    ]
+                  },
+                  "agreements": {
+                    "type": "integer",
+                    "min": 1,
+                    "max": 1000
+                  },
+                  "covered": {
+                    "type": "integer",
+                    "min": 1,
+                    "max": 1000
+                  }
+                },
+                "orderedKeys": [
+                  "agreements",
+                  "covered"
+                ]
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "kind": {
+                    "type": "enum",
+                    "values": [
+                      "ratio"
+                    ]
+                  },
+                  "value": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Supply a positive coverage count and an agreement count no larger than coverage, or a direct 0–1 ratio.",
+        "states": {
+          "zero": "ratio=0 draws the integer 0 in the same color without an arc. Exclude zero coverage.",
+          "null": "Reject.",
+          "empty": "Reject.",
+          "missing": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "b8202879fc82-p007-5db22b4491:1",
+        "referenceSource": {
+          "id": "b8202879fc82-p007-5db22b4491:1",
+          "paper": "RuleMatrix: Visualizing and Understanding Classifiers with Rules",
+          "page": 7,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          472,
+          144,
+          501,
+          175
+        ],
+        "bundle": "bundles/1c0c0867ab14e24c1790f80d1a699a39531512c0d233be87fe8a0544d704c824.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "rulematrix-fidelity",
+          "style": {},
+          "options": {
+            "frame": [
+              47,
+              50
+            ],
+            "center": [
+              21.2373046875,
+              26.76806640625
+            ],
+            "outerRadius": 17.3623046875,
+            "innerRadius": 14.827880859375,
+            "background": "#ffffff",
+            "label": {
+              "baseline": [
+                12.07421875,
+                33.3580322265625
+              ],
+              "fontSize": 16.475383758544922,
+              "anchor": "start"
+            },
+            "palette": {
+              "high": "#5cba47",
+              "medium": "#e1d91c",
+              "low": "#ee2730"
+            }
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "a8b4efc5ccf43d04a6e31d0407f46dcc635912fefebfe4e866ff775d3549b9a2",
+        "imageSHA256": "24ecfe0c8c4124d2eee5cdad74f5c3b17a9ba79955452445b75b8ce88d08a809"
+      }
+    }
+  }
+}

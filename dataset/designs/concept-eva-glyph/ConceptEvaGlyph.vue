@@ -18,7 +18,7 @@ watch(() => props.data, data => {
 
 <template>
   <svg v-if="glyph" xmlns="http://www.w3.org/2000/svg" :viewBox="`0 0 ${glyph.layout.frame.join(' ')}`"
-    role="img" :aria-label="glyph.concept ? `概念分布 ${glyph.concept}` : '文档与摘要概念分布'"
+    role="img" :aria-label="glyph.concept ? `Concept distribution ${glyph.concept}` : 'Concept distribution in document and summary'"
     :data-input-kind="glyph.inputKind" :data-concept-eva-document="glyph.documentState"
     :data-concept-eva-summary="glyph.summaryState" :data-concept-eva-dominance="glyph.dominanceState"
     :data-concept-eva-radius="glyph.radius">

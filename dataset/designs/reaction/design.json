@@ -1,0 +1,220 @@
+{
+  "designId": "reaction",
+  "description": {
+    "label": "SynthLens · Figure 5",
+    "checkedComponent": "SynthReactionGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Two pairs of overlaid bars and three ring segments show step values, cumulative values and difficulty annotations for a synthesis reaction node.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One reaction node in a synthesis route tree."
+      },
+      "fields": {
+        "data.difficulty[0]": {
+          "evidence": "inferred",
+          "meaning": "Estimated intensity of the first sector's annotation for difficulty obtaining reactants.",
+          "unit": "0–1 display ratio"
+        },
+        "data.difficulty[1]": {
+          "evidence": "inferred",
+          "meaning": "Estimated intensity of the second sector's annotation for difficulty obtaining and using equipment.",
+          "unit": "0–1 display ratio"
+        },
+        "data.difficulty[2]": {
+          "evidence": "inferred",
+          "meaning": "Estimated color intensity for operational complexity in the third sector.",
+          "unit": "0–1 display ratio"
+        },
+        "data.duration": {
+          "evidence": "inferred",
+          "meaning": "Displayed bar length fraction for the current reaction time.",
+          "unit": "0–1 display ratio"
+        },
+        "data.totalDuration": {
+          "evidence": "inferred",
+          "meaning": "Displayed fraction for total elapsed time from the root to this node.",
+          "unit": "0–1 display ratio"
+        },
+        "data.totalYield": {
+          "evidence": "inferred",
+          "meaning": "Displayed fraction for cumulative yield from the root to this node.",
+          "unit": "0–1 display ratio"
+        },
+        "data.yield": {
+          "evidence": "inferred",
+          "meaning": "Displayed bar length fraction for the current reaction yield.",
+          "unit": "0–1 display ratio"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Lengths of upper light and dark green bars",
+          "evidence": "paper",
+          "fields": [
+            "data.duration",
+            "data.totalDuration"
+          ],
+          "mapping": "The text assigns the pale color to current reaction time and the dark color to cumulative time."
+        },
+        {
+          "channel": "Lengths of lower dark and light blue bars",
+          "evidence": "paper",
+          "fields": [
+            "data.yield",
+            "data.totalYield"
+          ],
+          "mapping": "The text assigns the dark color to current yield and the pale color to cumulative yield. The component preserves that relationship."
+        },
+        {
+          "channel": "Color intensity of equal-angle ring segments",
+          "evidence": "paper",
+          "fields": [
+            "data.difficulty[0]",
+            "data.difficulty[1]",
+            "data.difficulty[2]"
+          ],
+          "mapping": "The segments annotate reactants, equipment and operations. The paper uses discrete difficulty levels. The component adjusts each segment's opacity using estimated display values."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The border encloses the node. Callouts A–E and tooltip F lie outside the fixed node.",
+          "role": "Fixed border, panel callouts and tooltip"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Actual times, yields and the three difficulty values are unavailable for this window. The paper's levels are 1 difficult, 2 moderate and 3 easy.",
+          "role": "Original experimental values and difficulty levels"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "SynthLens: Visual Analytics for Facilitating Multi-Step Synthetic Route Design",
+          "page": 7,
+          "figure": null
+        },
+        {
+          "paper": "SynthLens: Visual Analytics for Facilitating Multi-Step Synthetic Route Design",
+          "page": 8,
+          "figure": 5
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "reaction",
+        "options": {},
+        "example": {
+          "duration": 0.425,
+          "totalDuration": 0.64375,
+          "yield": 0.9955290844535033,
+          "totalYield": 0.544723461304747,
+          "difficulty": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "encoding": "Draw the node as in SynthLens Fig. 4, centered and uniformly scaled within a white 193×33 reference frame. The gray border runs approximately from (2,2) to (190,31), with visible width 1–2 and color near #bfbfbf. Start all bars at x=2.8. In the top row, draw the dark green #8db596 outer bar at y=2.9 with height 13.1 and width 160×totalDuration. Draw the pale green #cee3bc inner bar at y=5.5 with height 7.9 and width 160×duration. In the bottom row, draw the dark blue #1f78b4 outer bar at y=17 with height 14 and width 159.71×yield. Draw the pale blue #a6cee3 inner bar at y=20 with height 9 and width 159.71×totalYield. The printed reference in Fig. 4 has gradual transitions at the top and bottom edges of the blue bars. Use the listed dominant colors inside. Center the difficulty ring at (176.2,17.1), with outer radius 11.35 and inner radius 5.1. Starting at 12 o'clock, allocate 120° clockwise to each of materials, equipment and operation, leaving 3.7° clear at both ends of each interval. Multiply difficulty by 2 and round to the nearest integer to select the color level from #f7cf72, #f3a261 and #e66f51. Leave the center open. Exclude printed text, external links and the control block to the left of the card.",
+        "input": "{ \"duration\": number; \"totalDuration\": number; \"yield\": number; \"totalYield\": number; \"difficulty\": [number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { duration: number; totalDuration: number; yield: number; totalYield: number; difficulty: [number, number, number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Durations and yields are fractions in 0–1. Cumulative duration is at least the step duration and cumulative yield at most the step yield. Require exactly three difficulty entries.\",\"fields\":{\"difficulty\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"duration\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"totalDuration\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"totalYield\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"yield\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"orderedPairs\":[[\"duration\",\"totalDuration\"],[\"totalYield\",\"yield\"]],\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Omit zero-length bars. Zero difficulty selects the first color.\"}},\"fields\":{\"difficulty\":{\"meaning\":\"Normalized color levels for materials, equipment and operations, in order\",\"unit\":\"0–1\"},\"duration\":{\"meaning\":\"Step duration as a fraction of the common display duration, controlling light green inner bar width\",\"unit\":\"0–1\"},\"totalDuration\":{\"meaning\":\"Cumulative duration as a fraction of the common display duration, controlling dark green outer bar width\",\"unit\":\"0–1\"},\"totalYield\":{\"meaning\":\"Cumulative yield fraction controlling light blue inner bar width\",\"unit\":\"0–1\"},\"yield\":{\"meaning\":\"Step yield fraction controlling dark blue outer bar width\",\"unit\":\"0–1\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "duration": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "totalDuration": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "yield": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "totalYield": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "difficulty": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            ]
+          }
+        },
+        "orderedPairs": [
+          [
+            "duration",
+            "totalDuration"
+          ],
+          [
+            "totalYield",
+            "yield"
+          ]
+        ],
+        "constraints": "Durations and yields are fractions in 0–1. Cumulative duration is at least the step duration and cumulative yield at most the step yield. Require exactly three difficulty entries.",
+        "states": {
+          "zero": "Omit zero-length bars. Zero difficulty selects the first color.",
+          "missing": "Reject.",
+          "empty": "Reject.",
+          "null": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "2a765d8d8e21-p008-255a436c06:1",
+        "referenceSource": {
+          "id": "8543e6aef0b2-p006-f04-public-reaction62",
+          "paper": "SynthLens: Visual Analytics for Facilitating Multi-Step Synthetic Route Design",
+          "page": 6,
+          "figure": 4,
+          "panel": "D3, Reaction 62"
+        },
+        "referenceRectangle": [
+          1592,
+          350,
+          1785,
+          383
+        ],
+        "bundle": "bundles/7dd4f0fac828ef5493e8ef9be5159bdeee4c43241a7a2bdd9a4bae778145ac0d.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "reaction",
+          "style": {
+            "overview": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "801593e72772cebb9e0250e7778b7aa9ce91be5ab3506d0d79a65c79a87547b6",
+        "imageSHA256": "708916fd03bf7e4c4c5a2b24b613cbf5d0d85737bd95ab69e2ff973cec3d2cdb"
+      }
+    }
+  }
+}

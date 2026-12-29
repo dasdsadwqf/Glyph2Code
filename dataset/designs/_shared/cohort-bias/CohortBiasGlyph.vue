@@ -8,7 +8,7 @@ const overlapGeometry = computed(() => props.overlap && cohortOverlapGeometry(pr
 </script>
 
 <template>
-  <svg v-if="node && nodeGeometry" :viewBox="nodeGeometry.viewport.join(' ')" role="img" aria-label="群体人数与选择漂移">
+  <svg v-if="node && nodeGeometry" :viewBox="nodeGeometry.viewport.join(' ')" role="img" aria-label="Group size and selection drift">
     <rect :x="nodeGeometry.viewport[0]" :y="nodeGeometry.viewport[1]" :width="nodeGeometry.viewport[2]" :height="nodeGeometry.viewport[3]" fill="white" />
     <circle :cx="node.center[0]" :cy="node.center[1]" :r="node.radius" fill="white" />
     <circle data-cohort-size :cx="node.center[0]" :cy="node.center[1]" :r="nodeGeometry.innerRadius" :fill="nodeGeometry.fill" />
@@ -20,7 +20,7 @@ const overlapGeometry = computed(() => props.overlap && cohortOverlapGeometry(pr
     <line v-if="node.excluded" data-cohort-excluded :x1="node.center[0]-node.radius*.8" :y1="node.center[1]-node.radius*.8"
           :x2="node.center[0]+node.radius*.8" :y2="node.center[1]+node.radius*.8" stroke="#333333" :stroke-width="node.radius*.12" />
   </svg>
-  <svg v-else-if="filter && filterGeometry" :viewBox="`0 0 ${filter.frame.join(' ')}`" role="img" aria-label="过滤步骤漂移">
+  <svg v-else-if="filter && filterGeometry" :viewBox="`0 0 ${filter.frame.join(' ')}`" role="img" aria-label="Filter step drift">
     <rect width="100%" height="100%" fill="white" />
     <g :fill="filterGeometry.fill">
       <g v-if="filter.excludedShown" :transform="`translate(${filter.center.join(' ')})`" data-filter-branch>
@@ -35,7 +35,7 @@ const overlapGeometry = computed(() => props.overlap && cohortOverlapGeometry(pr
             :stroke="filterGeometry.outgoingStyles[i].fill" :stroke-width="filterGeometry.outgoingStyles[i].width" />
     </g>
   </svg>
-  <svg v-else-if="overlap && overlapGeometry" :viewBox="`0 0 ${overlap.frame.join(' ')}`" role="img" aria-label="群体集合重叠">
+  <svg v-else-if="overlap && overlapGeometry" :viewBox="`0 0 ${overlap.frame.join(' ')}`" role="img" aria-label="Group overlap">
     <rect width="100%" height="100%" fill="white" />
     <path data-cohort-union :d="overlapGeometry.outline" fill="#cccccc" stroke="#999999" :stroke-width="overlap.strokeWidth" />
     <line v-if="overlapGeometry.sharedWidth > 0" data-cohort-intersection

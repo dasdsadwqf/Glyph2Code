@@ -1,0 +1,644 @@
+{
+  "designId": "role-seer-rings",
+  "description": {
+    "label": "RoleSeer · Transition ring",
+    "checkedComponent": "RoleSeerGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "The inner radar chart shows mean role metrics. Arc lengths and colors on concentric outer rings show role transitions.",
+      "entity": {
+        "evidence": "paper",
+        "text": "An informal role cluster in one snapshot and its transitions across adjacent times. Fig. 6(c) is the authors' adopted design."
+      },
+      "fields": {
+        "data.display.marks[]": {
+          "evidence": "observed",
+          "meaning": "Visible geometry and stroke colors of circles, sectors and vertices read from the published image. The original window has record set to null.",
+          "unit": null
+        },
+        "data.record.comparison.color": {
+          "evidence": "implementation",
+          "meaning": "Display color distinguishing the target radar in comparison mode.",
+          "unit": null
+        },
+        "data.record.comparison.metrics[].id": {
+          "evidence": "paper",
+          "meaning": "Metric axis identifier shared with the source radar in comparison mode.",
+          "unit": null
+        },
+        "data.record.comparison.metrics[].value": {
+          "evidence": "paper",
+          "meaning": "Target role value of the same metric in comparison mode, using the same domain as the source.",
+          "unit": null
+        },
+        "data.record.metrics[].domain": {
+          "evidence": "implementation",
+          "meaning": "Metric range used to map new records. The paper's window omits the original scale.",
+          "unit": null
+        },
+        "data.record.metrics[].id": {
+          "evidence": "paper",
+          "meaning": "Metric identity determining its slot in the ordered list.",
+          "unit": null
+        },
+        "data.record.metrics[].value": {
+          "evidence": "paper",
+          "meaning": "Value of the specified metric, in the units defined for that metric.",
+          "unit": null
+        },
+        "data.record.outgoing[].color": {
+          "evidence": "paper",
+          "meaning": "Target role category color.",
+          "unit": null
+        },
+        "data.record.outgoing[].players": {
+          "evidence": "paper",
+          "meaning": "Number of players moving from the current role to the corresponding target role.",
+          "unit": "Players"
+        },
+        "data.record.outgoing[].roleId": {
+          "evidence": "paper",
+          "meaning": "Target role cluster identifier after transition.",
+          "unit": null
+        },
+        "data.record.playerCount": {
+          "evidence": "paper",
+          "meaning": "Number of players belonging to this informal role cluster in the snapshot.",
+          "unit": "Players"
+        },
+        "data.record.roleColor": {
+          "evidence": "paper",
+          "meaning": "Category color used for the current role cluster background.",
+          "unit": null
+        },
+        "data.scales.playerMax": {
+          "evidence": "implementation",
+          "meaning": "Upper player count for size scaling in new records.",
+          "unit": "Players"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Glyph size",
+          "evidence": "implementation",
+          "fields": [
+            "data.record.playerCount",
+            "data.scales.playerMax"
+          ],
+          "mapping": "The paper varies glyph size by the number of players in the role. The component applies square-root scaling to radius so area is proportional to player count."
+        },
+        {
+          "channel": "Inner disk background",
+          "evidence": "paper",
+          "fields": [
+            "data.record.roleColor"
+          ],
+          "mapping": "Inner disk color distinguishes role clusters."
+        },
+        {
+          "channel": "Inner radar axis length",
+          "evidence": "paper",
+          "fields": [
+            "data.record.metrics[].id",
+            "data.record.metrics[].value",
+            "data.record.metrics[].domain"
+          ],
+          "mapping": "Each axis corresponds to one metric. Distance shows the role cluster's mean for that metric."
+        },
+        {
+          "channel": "Outer ring color and arc angle",
+          "evidence": "paper",
+          "fields": [
+            "data.record.playerCount",
+            "data.record.outgoing[].roleId",
+            "data.record.outgoing[].players",
+            "data.record.outgoing[].color"
+          ],
+          "mapping": "Color identifies the target role cluster. Clockwise sweep = 360° × players moving to that target ÷ total players in the current role."
+        },
+        {
+          "channel": "Two-radar comparison",
+          "evidence": "paper",
+          "fields": [
+            "data.record.comparison.metrics[].id",
+            "data.record.comparison.metrics[].value",
+            "data.record.comparison.color"
+          ],
+          "mapping": "In the enlarged comparison described in the paper, remove the outer rings and overlay the source and target role radars. The fixed Fig. 6(c) window retains the rings."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Pale gray outer rings provide concentric angular tracks. Gray inner rings and white axes aid reading.",
+          "role": "Outer tracks and radar guides"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Soft shadows around the printed outer rings and the rectangular border are presentation styles.",
+          "role": "Printed shadows and border"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "RoleSeer: Understanding Informal Social Role Changes in MMORPGs via Visual Analytics",
+          "page": 8,
+          "figure": null
+        },
+        {
+          "paper": "RoleSeer: Understanding Informal Social Role Changes in MMORPGs via Visual Analytics",
+          "page": 9,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "role-seer-rings",
+        "options": {},
+        "example": {
+          "metrics": [
+            0.3216678394736248,
+            0.3186894626885446,
+            0.06775881211401424,
+            0.454207065513782,
+            0.31794493431820253,
+            0.4311243144389035
+          ],
+          "outgoingA": 0.10333333333333335,
+          "outgoingB": 0.10055555555555556
+        },
+        "encoding": "Draw one informal role group from Fig. 6(c). The core has a fixed warm orange background, gray circles and white axes. Six means move green dots along the axes, ordered clockwise from due north. Connect the dots to form a green radar polygon. Retain two fixed gray tracks around the core. The pink inner arc #f69599 and pale purple outer arc #e5d8e9 represent two fixed target role slots. Each sweeps clockwise from due north through 360° times its transfer share. Omit colored arcs for zero transfers and keep the gray tracks. Fix role size, target identity colors and gray guides to the reference. The example uses estimates of radial lengths and arc angles from the printed figure. Original metrics, player counts and role names are unknown.\nThe following rendering rules take precedence over the summary. Use center (143.11532,137.67977), radar base radius 76.63793 and fill #ffdeb9, point radius 2.34664 and green #79be82 lines of width 2.51835. The two rings have inner and outer radius pairs (93.1789,107.316) and (111.83758,126.08914). The public example uses viewBox 0 0 279 273. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"metrics\": Array<number>; \"outgoingA\": number; \"outgoingB\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { metrics:number[]; outgoingA:number; outgoingB:number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use normalized means for six role metrics in fixed axis order. The inner and outer colored rings denote two destination roles. Transition shares are nonnegative and sum to at most 1.\",\"fields\":{\"metrics\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"outgoingA\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"outgoingB\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Reject missing fields.\",\"null\":\"Reject\",\"zero\":\"Zero metrics lie at the center. Omit colored arcs for zero transition shares.\"},\"sumUpperBounds\":[{\"fields\":[\"outgoingA\",\"outgoingB\"],\"max\":1}]},\"fields\":{\"metrics\":{\"meaning\":\"Normalized means of six role metrics clockwise from north\",\"unit\":\"Radial fraction\"},\"outgoingA\":{\"meaning\":\"Fraction of players moving to the pink inner ring role\",\"unit\":\"0–1\"},\"outgoingB\":{\"meaning\":\"Fraction of players moving to the pale purple outer ring role\",\"unit\":\"0–1\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "metrics": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 6,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "outgoingA": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "outgoingB": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Use normalized means for six role metrics in fixed axis order. The inner and outer colored rings denote two destination roles. Transition shares are nonnegative and sum to at most 1.",
+        "states": {
+          "zero": "Zero metrics lie at the center. Omit colored arcs for zero transition shares.",
+          "null": "Reject",
+          "missing": "Reject missing fields.",
+          "empty": "Reject empty records."
+        },
+        "sumUpperBounds": [
+          {
+            "fields": [
+              "outgoingA",
+              "outgoingB"
+            ],
+            "max": 1
+          }
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "8e729ab7cd6a-p009-bc818fc8db:3",
+        "referenceSource": {
+          "id": "8e729ab7cd6a-p009-bc818fc8db:3",
+          "paper": "RoleSeer: Understanding Informal Social Role Changes in MMORPGs via Visual Analytics",
+          "page": 9,
+          "figure": 6,
+          "panel": "c"
+        },
+        "referenceRectangle": [
+          449,
+          17,
+          623,
+          187
+        ],
+        "bundle": "bundles/ae946088f1ba54dacd77ae482c57d4d90e612d92bbc096960e408d71096ebff7.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "role-seer-rings",
+          "style": {
+            "calibrated": {
+              "variant": "rings",
+              "frame": [
+                279,
+                273
+              ],
+              "marks": [
+                {
+                  "kind": "annulus",
+                  "role": "ring-track",
+                  "center": [
+                    143.11532,
+                    137.67977
+                  ],
+                  "inner": 100.67671,
+                  "outer": 105.08382,
+                  "start": 0,
+                  "sweep": 360,
+                  "fill": "#e9e9e9"
+                },
+                {
+                  "kind": "annulus",
+                  "role": "ring-track",
+                  "center": [
+                    143.11532,
+                    137.67977
+                  ],
+                  "inner": 119.39262,
+                  "outer": 123.79973,
+                  "start": 0,
+                  "sweep": 360,
+                  "fill": "#e9e9e9"
+                },
+                {
+                  "kind": "annulus",
+                  "role": "transition-ring",
+                  "center": [
+                    143.11532,
+                    137.67977
+                  ],
+                  "inner": 93.1789,
+                  "outer": 107.316,
+                  "start": -90,
+                  "sweep": 37.2,
+                  "fill": "#f69599"
+                },
+                {
+                  "kind": "annulus",
+                  "role": "transition-ring",
+                  "center": [
+                    143.11532,
+                    137.67977
+                  ],
+                  "inner": 111.83758,
+                  "outer": 126.08914,
+                  "start": -90,
+                  "sweep": 36.2,
+                  "fill": "#e5d8e9"
+                },
+                {
+                  "kind": "circle",
+                  "role": "role-fill",
+                  "center": [
+                    143.11532,
+                    137.67977
+                  ],
+                  "radius": 76.63793,
+                  "fill": "#ffdeb9"
+                },
+                {
+                  "kind": "annulus",
+                  "role": "radar-guide",
+                  "center": [
+                    143.11532,
+                    137.67977
+                  ],
+                  "inner": 17.80015,
+                  "outer": 25.64137,
+                  "start": 0,
+                  "sweep": 360,
+                  "fill": "#7f7f7f"
+                },
+                {
+                  "kind": "annulus",
+                  "role": "radar-guide",
+                  "center": [
+                    143.11532,
+                    137.67977
+                  ],
+                  "inner": 43.38428,
+                  "outer": 50.99656,
+                  "start": 0,
+                  "sweep": 360,
+                  "fill": "#7f7f7f"
+                },
+                {
+                  "kind": "annulus",
+                  "role": "radar-guide",
+                  "center": [
+                    143.11532,
+                    137.67977
+                  ],
+                  "inner": 68.68224,
+                  "outer": 76.63793,
+                  "start": 0,
+                  "sweep": 360,
+                  "fill": "#7f7f7f"
+                },
+                {
+                  "kind": "segment",
+                  "role": "radar-axis",
+                  "from": [
+                    143.11532,
+                    137.67977
+                  ],
+                  "to": [
+                    143.11532,
+                    60.8129
+                  ],
+                  "width": 2.63282,
+                  "fill": "none",
+                  "stroke": "#ffffff"
+                },
+                {
+                  "kind": "segment",
+                  "role": "radar-axis",
+                  "from": [
+                    143.11532,
+                    137.67977
+                  ],
+                  "to": [
+                    209.68398,
+                    99.24634
+                  ],
+                  "width": 2.63282,
+                  "fill": "none",
+                  "stroke": "#ffffff"
+                },
+                {
+                  "kind": "segment",
+                  "role": "radar-axis",
+                  "from": [
+                    143.11532,
+                    137.67977
+                  ],
+                  "to": [
+                    209.68398,
+                    176.11321
+                  ],
+                  "width": 2.63282,
+                  "fill": "none",
+                  "stroke": "#ffffff"
+                },
+                {
+                  "kind": "segment",
+                  "role": "radar-axis",
+                  "from": [
+                    143.11532,
+                    137.67977
+                  ],
+                  "to": [
+                    143.11532,
+                    214.54665
+                  ],
+                  "width": 2.63282,
+                  "fill": "none",
+                  "stroke": "#ffffff"
+                },
+                {
+                  "kind": "segment",
+                  "role": "radar-axis",
+                  "from": [
+                    143.11532,
+                    137.67977
+                  ],
+                  "to": [
+                    76.54665,
+                    176.11321
+                  ],
+                  "width": 2.63282,
+                  "fill": "none",
+                  "stroke": "#ffffff"
+                },
+                {
+                  "kind": "segment",
+                  "role": "radar-axis",
+                  "from": [
+                    143.11532,
+                    137.67977
+                  ],
+                  "to": [
+                    76.54665,
+                    99.24634
+                  ],
+                  "width": 2.63282,
+                  "fill": "none",
+                  "stroke": "#ffffff"
+                },
+                {
+                  "kind": "polygon",
+                  "role": "source-radar",
+                  "points": [
+                    [
+                      143.11532,
+                      112.95417
+                    ],
+                    [
+                      164.33005,
+                      125.43144
+                    ],
+                    [
+                      147.62593,
+                      140.28398
+                    ],
+                    [
+                      143.11532,
+                      172.59325
+                    ],
+                    [
+                      121.95015,
+                      149.89949
+                    ],
+                    [
+                      114.41595,
+                      121.11018
+                    ]
+                  ],
+                  "fill": "#79be82",
+                  "fillOpacity": 0.6,
+                  "stroke": "#79be82",
+                  "width": 2.51835
+                },
+                {
+                  "kind": "circle",
+                  "role": "radar-node",
+                  "center": [
+                    143.11532,
+                    112.95417
+                  ],
+                  "radius": 2.34664,
+                  "fill": "#79be82"
+                },
+                {
+                  "kind": "circle",
+                  "role": "radar-node",
+                  "center": [
+                    164.33005,
+                    125.43144
+                  ],
+                  "radius": 2.34664,
+                  "fill": "#79be82"
+                },
+                {
+                  "kind": "circle",
+                  "role": "radar-node",
+                  "center": [
+                    147.62593,
+                    140.28398
+                  ],
+                  "radius": 2.34664,
+                  "fill": "#79be82"
+                },
+                {
+                  "kind": "circle",
+                  "role": "radar-node",
+                  "center": [
+                    143.11532,
+                    172.59325
+                  ],
+                  "radius": 2.34664,
+                  "fill": "#79be82"
+                },
+                {
+                  "kind": "circle",
+                  "role": "radar-node",
+                  "center": [
+                    121.95015,
+                    149.89949
+                  ],
+                  "radius": 2.34664,
+                  "fill": "#79be82"
+                },
+                {
+                  "kind": "circle",
+                  "role": "radar-node",
+                  "center": [
+                    114.41595,
+                    121.11018
+                  ],
+                  "radius": 2.34664,
+                  "fill": "#79be82"
+                },
+                {
+                  "kind": "rect",
+                  "role": "source-context",
+                  "corner": [
+                    3,
+                    2
+                  ],
+                  "size": [
+                    1,
+                    266
+                  ],
+                  "fill": "#dedede"
+                },
+                {
+                  "kind": "rect",
+                  "role": "source-context",
+                  "corner": [
+                    3,
+                    2
+                  ],
+                  "size": [
+                    271,
+                    1
+                  ],
+                  "fill": "#d6d6d6"
+                },
+                {
+                  "kind": "rect",
+                  "role": "source-context",
+                  "corner": [
+                    3,
+                    267
+                  ],
+                  "size": [
+                    271,
+                    1
+                  ],
+                  "fill": "#dcdcdc"
+                }
+              ],
+              "axes": [
+                [
+                  [
+                    143.11532,
+                    137.67977
+                  ],
+                  [
+                    143.11532,
+                    60.8129
+                  ]
+                ],
+                [
+                  [
+                    143.11532,
+                    137.67977
+                  ],
+                  [
+                    209.68398,
+                    99.24634
+                  ]
+                ],
+                [
+                  [
+                    143.11532,
+                    137.67977
+                  ],
+                  [
+                    209.68398,
+                    176.11321
+                  ]
+                ],
+                [
+                  [
+                    143.11532,
+                    137.67977
+                  ],
+                  [
+                    143.11532,
+                    214.54665
+                  ]
+                ],
+                [
+                  [
+                    143.11532,
+                    137.67977
+                  ],
+                  [
+                    76.54665,
+                    176.11321
+                  ]
+                ],
+                [
+                  [
+                    143.11532,
+                    137.67977
+                  ],
+                  [
+                    76.54665,
+                    99.24634
+                  ]
+                ]
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "3ae9c863e3281ae913662b50a0f1b3d3276668572554c1d922178fe837ce02bb",
+        "imageSHA256": "2c1593b913b1b2e5443377a0ea6ebf29db5897b83bf9459b18e87b72f7e5b7d4"
+      }
+    }
+  }
+}

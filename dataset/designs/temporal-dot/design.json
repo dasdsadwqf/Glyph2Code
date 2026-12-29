@@ -1,0 +1,243 @@
+{
+  "designId": "temporal-dot",
+  "description": {
+    "label": "Temporal glyph · Dots",
+    "checkedComponent": "TemporalGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Point positions show a time series in small multiples.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One time series."
+      },
+      "fields": {
+        "samples[].time": {
+          "evidence": "implementation",
+          "meaning": "Normalized time position in a shared display interval.",
+          "unit": "Proportion"
+        },
+        "samples[].value": {
+          "evidence": "observed",
+          "meaning": "Value at each time point. Example values are normalized display measurements from the figure.",
+          "unit": null
+        },
+        "source.originalSeries": {
+          "evidence": "unknown",
+          "meaning": "Original observation dates, units and value range.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Horizontal position",
+          "evidence": "paper",
+          "fields": [
+            "samples[].time"
+          ],
+          "mapping": "Later times lie farther right."
+        },
+        {
+          "channel": "Vertical point coordinate",
+          "evidence": "paper",
+          "fields": [
+            "samples[].value"
+          ],
+          "mapping": "Higher values appear higher or yield longer bars."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Reading dividers and interaction indicators.",
+          "role": "Frame and highlight stroke"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Evaluation of alternative glyph designs for time series data in a small multiple setting",
+          "page": 3,
+          "figure": "table 1"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "temporal-dot",
+        "options": {
+          "min": -10,
+          "max": 30
+        },
+        "example": {
+          "samples": [
+            {
+              "time": 0.0,
+              "value": 7.848
+            },
+            {
+              "time": 0.0401,
+              "value": 7.848
+            },
+            {
+              "time": 0.0843,
+              "value": 19.004
+            },
+            {
+              "time": 0.1275,
+              "value": 7.848
+            },
+            {
+              "time": 0.1708,
+              "value": 27.92
+            },
+            {
+              "time": 0.215,
+              "value": -3.352
+            },
+            {
+              "time": 0.2592,
+              "value": -3.352
+            },
+            {
+              "time": 0.3025,
+              "value": 1.084
+            },
+            {
+              "time": 0.3457,
+              "value": -10.0
+            },
+            {
+              "time": 0.3899,
+              "value": 1.084
+            },
+            {
+              "time": 0.4342,
+              "value": 1.084
+            },
+            {
+              "time": 0.4774,
+              "value": 30.0
+            },
+            {
+              "time": 0.5206,
+              "value": 12.284
+            },
+            {
+              "time": 0.5649,
+              "value": 12.284
+            },
+            {
+              "time": 0.6091,
+              "value": 16.72
+            },
+            {
+              "time": 0.6523,
+              "value": 14.524
+            },
+            {
+              "time": 0.6956,
+              "value": 30.0
+            },
+            {
+              "time": 0.7408,
+              "value": 19.004
+            },
+            {
+              "time": 0.784,
+              "value": 19.004
+            },
+            {
+              "time": 0.8273,
+              "value": 27.92
+            },
+            {
+              "time": 0.8715,
+              "value": 23.484
+            },
+            {
+              "time": 0.9157,
+              "value": 19.004
+            },
+            {
+              "time": 0.959,
+              "value": 27.92
+            },
+            {
+              "time": 1.0,
+              "value": 16.72
+            }
+          ]
+        },
+        "encoding": "One time series.\nSort by time in ascending order, then compute the normalized magnitude v=clamp((value+10)/40,0,1). Center a #000 square of side 1.34 at each (4+92t, 96−92v) without connecting lines.\nIn a 100×100 viewport place a white 98×98 panel at (1,1) with a gray #c8c8c8 outline. Center a #000 square of side 1.34 at each (4+92t, 96−92v) without connecting lines.\nThe Dot Plot in Table 1 uses isolated small squares. Each represents a time-value pair. Keep them unconnected. The fixed square size is derived from the median area in the native illustration, converted to the 100×100 evaluation viewport. Align edges with the coordinate axes.",
+        "input": "{ \"samples\": Array<{ \"time\": number; \"value\": number }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { samples: Array<{ time: number; value: number }> }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use a fixed display range −10 to 30. Clamp valid out-of-range values to the endpoints. Draw distinct times in ascending order. Normalized times need not be evenly spaced.\",\"fields\":{\"samples\":{\"items\":{\"fields\":{\"time\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"value\":{\"max\":38,\"min\":-18,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":24,\"minItems\":3,\"type\":\"array\",\"uniqueBy\":[\"time\"]}},\"states\":{\"empty\":\"Require at least three records. Exclude empty sequences from scoring.\",\"missing\":\"Each record requires a time and a value.\",\"null\":\"Reject null. The paper does not define missing observations.\",\"zero\":\"time=0 is the start. Map value=0 to .25 on the fixed domain first.\"}},\"fields\":{\"samples\":{\"meaning\":\"Three to twenty-four samples with required times and values. Times must be unique.\",\"unit\":\"time is a fraction. value uses the example's fixed range without physical units.\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "samples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "fields": {
+                "time": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                },
+                "value": {
+                  "type": "number",
+                  "min": -18,
+                  "max": 38
+                }
+              }
+            },
+            "minItems": 3,
+            "maxItems": 24,
+            "uniqueBy": [
+              "time"
+            ]
+          }
+        },
+        "constraints": "Use a fixed display range −10 to 30. Clamp valid out-of-range values to the endpoints. Draw distinct times in ascending order. Normalized times need not be evenly spaced.",
+        "states": {
+          "zero": "time=0 is the start. Map value=0 to .25 on the fixed domain first.",
+          "null": "Reject null. The paper does not define missing observations.",
+          "missing": "Each record requires a time and a value.",
+          "empty": "Require at least three records. Exclude empty sequences from scoring."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "fb7d2d132085-p003-015c67a2f5:1",
+        "referenceSource": {
+          "id": "fb7d2d132085-p003-015c67a2f5:1",
+          "paper": "Evaluation of alternative glyph designs for time series data in a small multiple setting",
+          "page": 3,
+          "figure": "table 1"
+        },
+        "referenceRectangle": [
+          24,
+          67,
+          95,
+          132
+        ],
+        "bundle": "bundles/bb2f18ecded05285e18a5b7c4880ee1fc9fbbe32d0208f28f3e06d8518c46cfa.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "temporal-dot",
+          "style": {
+            "variant": "dot"
+          },
+          "options": {
+            "min": -10,
+            "max": 30
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "2202a33294c9af68b631576755a4b988c1a4887986627c4794162e8fc2f4a0d2",
+        "imageSHA256": "79ab4b0cc0f369ab06451c5abd5a370f0e169fc29807084105ce6daa9014f438"
+      }
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "designId": "flow-radar-analytic",
+  "description": {
+    "label": "Flow Radar · Analytical flow field",
+    "checkedComponent": "FlowRadarGlyph.vue",
+    "verifiedInstances": 16,
+    "semantics": {
+      "summary": "The paper's analytic flow field generates directional trajectories whose rotation varies by position over normalized time.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Complete direction sequence at one spatial sample in an analytic two-dimensional flow field."
+      },
+      "fields": {
+        "values.exponent": {
+          "evidence": "paper",
+          "meaning": "Spatial parameter y in the paper's equation. It is the exponent of time and decreases from 3 to 1 down the grid.",
+          "unit": "Dimensionless"
+        },
+        "values.spatialX": {
+          "evidence": "paper",
+          "meaning": "Spatial parameter x in the paper's equation. Observed grid columns are 0.1, 0.4, 0.7 and 1.0.",
+          "unit": "Dimensionless"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Direction angle over time",
+          "evidence": "paper",
+          "fields": [
+            "values.spatialX",
+            "values.exponent"
+          ],
+          "mapping": "Unit velocity vector v=(cos(x·tʸ),sin(x·tʸ)). x controls cumulative rotation and y controls how much rotation accelerates over time."
+        },
+        {
+          "channel": "Time order along the curve",
+          "evidence": "paper",
+          "fields": [
+            "values.spatialX",
+            "values.exponent"
+          ],
+          "mapping": "Normalized time increases radially outward from the center. A common time color scale assigns each time point its color."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The 4×4 arrangement and color bar are external references for this analytic example.",
+          "role": "Analytic grid and color scale"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+          "page": 2,
+          "figure": 3
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "flow-radar-analytic",
+        "options": {},
+        "example": {
+          "spatialX": 0.1,
+          "exponent": 3.0
+        },
+        "encoding": "Draw the direction trajectory of the paper’s analytic flow field over normalized time, with rotation varying by location.\nAt normalized time u use direction angle θ=x×(2πu)^exponent radians. Multiply the entire angle function by x.\nVary the angular displacement accumulated with u while retaining a linear relationship between u, radius, and the time color scale.\nUse a white 256² Canvas centered at (128,128) with maximum display radius 117.76. Screen position equals the center plus (r cosθ,−r sinθ). Draw a line of 96 segments using the continuous time color scale.\nScope. Figure 3(b), row 1, column 1. In the authors’ analytic field the normalized position is x=.1 and the time exponent is y=3.",
+        "input": "{ \"spatialX\": number; \"exponent\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { spatialX: number; exponent: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"The frozen analytic rendering accepts x∈[0.1,1] and exponent∈[1,3], matching the reference component. The renderer covers time progress u in [0,1].\",\"fields\":{\"exponent\":{\"max\":3,\"min\":1,\"type\":\"number\"},\"spatialX\":{\"max\":1,\"min\":0.1,\"type\":\"number\"}},\"states\":{\"empty\":\"No empty-record rendering.\",\"missing\":\"Provide both entries.\",\"null\":\"No null state.\",\"zero\":\"At u=0 the curve is at the center. Position and exponent have positive lower bounds.\"}},\"fields\":{\"exponent\":{\"meaning\":\"Time exponent in the analytic field.\",\"unit\":\"Dimensionless\"},\"spatialX\":{\"meaning\":\"Normalized position x in the analytic field.\",\"unit\":\"Dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "spatialX": {
+            "type": "number",
+            "min": 0.1,
+            "max": 1
+          },
+          "exponent": {
+            "type": "number",
+            "min": 1,
+            "max": 3
+          }
+        },
+        "constraints": "The frozen analytic rendering accepts x∈[0.1,1] and exponent∈[1,3], matching the reference component. The renderer covers time progress u in [0,1].",
+        "states": {
+          "zero": "At u=0 the curve is at the center. Position and exponent have positive lower bounds.",
+          "null": "No null state.",
+          "missing": "Provide both entries.",
+          "empty": "No empty-record rendering."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "c9dc32cfb64b-p002-e85d31d334:2",
+        "referenceSource": {
+          "id": "c9dc32cfb64b-p002-e85d31d334:2",
+          "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+          "page": 2,
+          "figure": 3,
+          "panel": "b, row 1, column 1"
+        },
+        "referenceRectangle": [
+          320,
+          19,
+          384,
+          83
+        ],
+        "bundle": "bundles/247bedf5bc2463b98b6c031e046e8e7360298d00ab50b3c977c83e3a38033a3a.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "flow-radar-analytic",
+          "style": {
+            "values": {}
+          },
+          "options": {
+            "recordProp": "values"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "169074234fbd5ee37c0e1022930db53a7f8c847bf5da636eedd82e540a205d32",
+        "imageSHA256": "80cbbf8d73744891bda97617466b851787df827f5b3c284360e4c3e423667458"
+      }
+    }
+  }
+}

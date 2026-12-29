@@ -65,9 +65,9 @@ export function coiLeaf(width: number,height: number) {
 }
 
 export const coiFeatureNames = {
-  attention: '注意力三角形高宽比',
-  load: '认知负荷液面比例',
-  interest: '兴趣嘴形弧度',
-  preference: '左叶片相对长度',
-  sync: '同步指针角度（度）',
+  attention: 'Attention triangle aspect ratio',
+  load: 'Cognitive load fill level',
+  interest: 'Mouth curvature for interest',
+  preference: 'Relative left blade length',
+  sync: 'Synchronized pointer angle in degrees',
 } as const;

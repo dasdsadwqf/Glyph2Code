@@ -1,0 +1,297 @@
+{
+  "designId": "viscas-location",
+  "description": {
+    "label": "VisCas · Event distribution by location",
+    "checkedComponent": "VisCasLocationGlyph.vue",
+    "verifiedInstances": 7,
+    "semantics": {
+      "summary": "A central circle shows a station's annual hours above the threshold, and equal-angle sectors around it show the distribution over 12 months.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One monitoring station on an air quality map."
+      },
+      "fields": {
+        "color": {
+          "evidence": "implementation",
+          "meaning": "The authors' published station colors identify the same location through matching markers on the map and in the enlarged view.",
+          "unit": null
+        },
+        "display": {
+          "evidence": "observed",
+          "meaning": "Center size and opacity and sector opacity read from the original frame in the same paper.",
+          "unit": null
+        },
+        "options.binLabels": {
+          "evidence": "implementation",
+          "meaning": "Time interval labels, covering the twelve months of a year in this example.",
+          "unit": null
+        },
+        "options.decemberDaysObserved": {
+          "evidence": "implementation",
+          "meaning": "The source implementation compensates for records covering only 23 days in month 12.",
+          "unit": "Days"
+        },
+        "options.totalDomain": {
+          "evidence": "implementation",
+          "meaning": "The range of annual hours above the threshold is 9–5129 across the 482 stations in the authors' data.",
+          "unit": "Hours"
+        },
+        "publicationRasterization": {
+          "evidence": "unknown",
+          "meaning": "Exact resampling, background compositing and compression steps between the authors' system display and the published raster.",
+          "unit": null
+        },
+        "record.binCounts": {
+          "evidence": "implementation",
+          "meaning": "The authors' public index of station hours is counted by calendar month in 2018, retaining unadjusted frequencies.",
+          "unit": "Hours"
+        },
+        "record.id": {
+          "evidence": "implementation",
+          "meaning": "Station number assigned by the authors. Monthly distributions and map position alignment link each window to a number.",
+          "unit": null
+        },
+        "record.totalEvents": {
+          "evidence": "implementation",
+          "meaning": "Annual observed hours at the station when PM2.5 exceeded 75 micrograms per cubic meter in the authors' published data.",
+          "unit": "Hours"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Central circle radius in the close-up",
+          "evidence": "implementation",
+          "fields": [
+            "record.totalEvents",
+            "options.totalDomain"
+          ],
+          "mapping": "Map the unadjusted annual total of hours above the threshold linearly to the center radius over the full data domain. The center in the authors' close-up uses a solid fill."
+        },
+        {
+          "channel": "Angular position and opacity of monthly sectors",
+          "evidence": "implementation",
+          "fields": [
+            "record.binCounts",
+            "options.binLabels",
+            "options.decemberDaysObserved"
+          ],
+          "mapping": "Months occupy equal angles clockwise from the top. Multiply the frequency for month 12 by 31/23 and round down first. Opacity equals 0.1 plus 0.8 times the square of the monthly frequency after min–max normalization within the station."
+        },
+        {
+          "channel": "Hue",
+          "evidence": "implementation",
+          "fields": [
+            "record.id",
+            "color"
+          ],
+          "mapping": "Fixed colors for station roles link the map and enlarged view."
+        },
+        {
+          "channel": "Position and size in the fixed window",
+          "evidence": "observed",
+          "fields": [
+            "display"
+          ],
+          "mapping": "Retain each original frame's center, ring radius and approximation of the published appearance separately. Inputs from the authors' records can regenerate the glyph from actual data."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "These provide geographic and cascade context. The current annotation covers the station circle and time sectors.",
+          "role": "Map, cascade arrows and neighboring points"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual Cascade Analytics of Large-Scale Spatiotemporal Data",
+          "page": 10,
+          "figure": 8,
+          "pdfSha256": "a195cfb7c98b91ecf54c6e68220d32eede715c777f40c6ea09dd97df13ebcef9"
+        },
+        {
+          "paper": "Visual Cascade Analytics of Large-Scale Spatiotemporal Data",
+          "page": 10,
+          "figure": 8
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "viscas-location",
+        "options": {},
+        "example": {
+          "counts": [
+            398,
+            369,
+            276,
+            277,
+            175,
+            63,
+            61,
+            41,
+            37,
+            90,
+            256,
+            204
+          ]
+        },
+        "encoding": "First sum the twelve original counts to obtain S and use radius ringOuterRadius×(16/24)×(.4+.6×(S−9)/5120) for the solid center disk at opacity 1. Divide the ring into twelve equal fixed angular segments clockwise from the top. For the ring, replace the December count with floor(count×31/23) and leave the other months unchanged. Let m and M be the minimum and maximum of the adjusted array. For a month with count c, use sector opacity .1+.8×((c−m)/(M−m))², or .1 if M=m. Use the original site color, white background and no border. Fixed geometry {\"background\":\"#ffffff\",\"center\":[30.75,31.19],\"frame\":[61,59],\"locationColor\":\"#d36b07\",\"ringInnerRadius\":19.7,\"ringOuterRadius\":26.38,\"separationColor\":\"#ffffff\",\"separationWidth\":0,\"softness\":0,\"startAngle\":-90,\"strokeColor\":\"#d36b07\",\"strokeWidth\":0}.\nScope. Site 1230 in Fig. 8B2. The printed inset, position of the corresponding map example and the authors' 2018 records jointly establish the site identity. Score only the single site's ring and solid center disk in the enlarged view.",
+        "input": "{ \"counts\": [number, number, number, number, number, number, number, number, number, number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { counts: [number,number,number,number,number,number,number,number,number,number,number,number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Provide 12 complete monthly counts of observed hours above the pollution threshold, from month 1 through month 12. January requires at least 9 hours, and each month allows at most 426 hours.\",\"fields\":{\"counts\":{\"items\":[{\"max\":426,\"min\":9,\"type\":\"integer\"},{\"max\":426,\"min\":0,\"type\":\"integer\"},{\"max\":426,\"min\":0,\"type\":\"integer\"},{\"max\":426,\"min\":0,\"type\":\"integer\"},{\"max\":426,\"min\":0,\"type\":\"integer\"},{\"max\":426,\"min\":0,\"type\":\"integer\"},{\"max\":426,\"min\":0,\"type\":\"integer\"},{\"max\":426,\"min\":0,\"type\":\"integer\"},{\"max\":426,\"min\":0,\"type\":\"integer\"},{\"max\":426,\"min\":0,\"type\":\"integer\"},{\"max\":426,\"min\":0,\"type\":\"integer\"},{\"max\":426,\"min\":0,\"type\":\"integer\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Months other than January may have zero hours. Use sector opacity 0.1 if all months tie after compensation.\"}},\"fields\":{\"counts\":{\"meaning\":\"Hours with air pollution above the limit in months 1–12\",\"unit\":\"Hours\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "counts": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "integer",
+                "min": 9,
+                "max": 426
+              },
+              {
+                "type": "integer",
+                "min": 0,
+                "max": 426
+              },
+              {
+                "type": "integer",
+                "min": 0,
+                "max": 426
+              },
+              {
+                "type": "integer",
+                "min": 0,
+                "max": 426
+              },
+              {
+                "type": "integer",
+                "min": 0,
+                "max": 426
+              },
+              {
+                "type": "integer",
+                "min": 0,
+                "max": 426
+              },
+              {
+                "type": "integer",
+                "min": 0,
+                "max": 426
+              },
+              {
+                "type": "integer",
+                "min": 0,
+                "max": 426
+              },
+              {
+                "type": "integer",
+                "min": 0,
+                "max": 426
+              },
+              {
+                "type": "integer",
+                "min": 0,
+                "max": 426
+              },
+              {
+                "type": "integer",
+                "min": 0,
+                "max": 426
+              },
+              {
+                "type": "integer",
+                "min": 0,
+                "max": 426
+              }
+            ]
+          }
+        },
+        "constraints": "Provide 12 complete monthly counts of observed hours above the pollution threshold, from month 1 through month 12. January requires at least 9 hours, and each month allows at most 426 hours.",
+        "states": {
+          "zero": "Months other than January may have zero hours. Use sector opacity 0.1 if all months tie after compensation.",
+          "empty": "Reject.",
+          "null": "Reject.",
+          "missing": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "a195cfb7c98b-p010-61630c3b64:1",
+        "referenceSource": {
+          "id": "a195cfb7c98b-p010-61630c3b64:1",
+          "paper": "Visual Cascade Analytics of Large-Scale Spatiotemporal Data",
+          "page": 10,
+          "figure": 8
+        },
+        "referenceRectangle": [
+          167,
+          94,
+          197,
+          123
+        ],
+        "bundle": "bundles/467df8d88217e8851600f858f4ddf171db367036afd5aa8036af3693f8327f08.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "viscas-location",
+          "style": {
+            "data": {
+              "frame": [
+                61,
+                59
+              ],
+              "center": [
+                30.75,
+                31.19
+              ],
+              "startAngle": -90,
+              "ringOuterRadius": 26.38,
+              "ringInnerRadius": 19.7,
+              "locationColor": "#d36b07",
+              "strokeColor": "#d36b07",
+              "strokeWidth": 0,
+              "separationColor": "#ffffff",
+              "separationWidth": 0,
+              "softness": 0,
+              "background": "#ffffff",
+              "inputKind": "display-proxy",
+              "display": null,
+              "options": null,
+              "record": null
+            },
+            "author": {
+              "binLabels": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12"
+              ],
+              "totalDomain": [
+                9,
+                5129
+              ],
+              "decemberDaysObserved": 23
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "71ae8c8a939e421fd1802e6cb7024ea7a789c9a128f7056a1c8db52f555347b9",
+        "imageSHA256": "fd66a246699c8c7555cd96a1513217312c3a008f40a8a9ee4e61ab37947f5854"
+      }
+    }
+  }
+}

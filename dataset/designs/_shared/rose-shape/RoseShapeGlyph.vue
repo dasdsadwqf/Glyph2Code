@@ -12,7 +12,7 @@ const scanClipId = useId();
 
 <template>
   <svg :viewBox="`${-limit} ${-limit} ${limit*2} ${limit*2}`" role="img"
-    aria-label="RoseShape 极坐标 glyph" data-rose-shape>
+    aria-label="RoseShape polar glyph" data-rose-shape>
     <template v-if="scan">
       <defs v-if="scan.turns < 1">
         <clipPath :id="scanClipId"><path :d="roseScanClip(scan.turns,limit)" /></clipPath>

@@ -1,0 +1,524 @@
+{
+  "designId": "routevis",
+  "description": {
+    "label": "RouteVis · Daily trajectory summary",
+    "checkedComponent": "RouteVisGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "Hourly travel distances, phase counts and anomaly score summarize mobility over one day.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A daily aggregate of trajectory data."
+      },
+      "fields": {
+        "display.barLengths": {
+          "evidence": "observed",
+          "meaning": "Relative hourly bar lengths read from the window. Leave missing entries empty.",
+          "unit": null
+        },
+        "display.scoreColor": {
+          "evidence": "observed",
+          "meaning": "Anomaly score color in the source.",
+          "unit": null
+        },
+        "display.stageRadii": {
+          "evidence": "observed",
+          "meaning": "Phase sector radii read from the multilevel design.",
+          "unit": null
+        },
+        "display.stageSweeps": {
+          "evidence": "observed",
+          "meaning": "Arc spans in the alternative design.",
+          "unit": null
+        },
+        "options.distanceMax": {
+          "evidence": "implementation",
+          "meaning": "Common upper limit for hourly distances in new data.",
+          "unit": null
+        },
+        "options.scoreDomain": {
+          "evidence": "implementation",
+          "meaning": "Anomaly score domain specified by the caller.",
+          "unit": null
+        },
+        "options.stageCountMax": {
+          "evidence": "implementation",
+          "meaning": "Common upper limit for phase counts in new data.",
+          "unit": "Edges"
+        },
+        "originalScales": {
+          "meaning": "Procedure and parameters converting actual distances, counts or anomaly scores to the authors' normalized statistics, and the numerical scale of the alternative concentric arcs.",
+          "unit": null,
+          "evidence": "unknown"
+        },
+        "originalTrips": {
+          "meaning": "Unnormalized hourly distances, phase trajectory counts, daily anomaly score and individual trajectory records.",
+          "unit": null,
+          "evidence": "unknown"
+        },
+        "record.abnormalScore": {
+          "evidence": "paper",
+          "meaning": "Anomaly score for the day.",
+          "unit": null
+        },
+        "record.date": {
+          "evidence": "paper",
+          "meaning": "Date of the daily summary.",
+          "unit": null
+        },
+        "record.hourly[].hour": {
+          "evidence": "paper",
+          "meaning": "Hour index within a day.",
+          "unit": "Hours"
+        },
+        "record.hourly[].meanDistance": {
+          "evidence": "paper",
+          "meaning": "Mean distance for the corresponding hour, in units determined by the data source.",
+          "unit": null
+        },
+        "record.stageCounts": {
+          "evidence": "paper",
+          "meaning": "Trajectory count for each travel phase.",
+          "unit": "Edges"
+        },
+        "authorSummary.date": {
+          "meaning": "Daily summary date in the authors' data.",
+          "unit": null,
+          "evidence": "observed"
+        },
+        "authorSummary.hourlyNormalizedMeanDistance": {
+          "meaning": "Published daily statistics disavg0–23, the normalized mean travel distances for each hour.",
+          "unit": "Dimensionless",
+          "evidence": "observed"
+        },
+        "authorSummary.normalizedStageCounts": {
+          "meaning": "Published daily statistics drew, morning, afternoon and night, the four normalized phase trajectory counts in drawing order.",
+          "unit": "Dimensionless",
+          "evidence": "observed"
+        },
+        "authorSummary.normalizedAbnormalScore": {
+          "meaning": "Published daily statistic ascore. The paper computes the anomaly score from daily trajectory counts using Isolation Forest.",
+          "unit": "Dimensionless",
+          "evidence": "observed"
+        },
+        "authorUnitsToFrame": {
+          "meaning": "Conversion from published drawing units to fixed reference window units, derived from two guide ring radii measured independently in the PDF.",
+          "unit": "Reference window pixels per drawing unit",
+          "evidence": "implementation"
+        },
+        "alternativeSourceData": {
+          "meaning": "Date, four phase inputs, original anomaly score and actual drawing scale of the early design in Fig. 5C.",
+          "unit": null,
+          "evidence": "unknown"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Clock position around the ring and outer bar height",
+          "fields": [
+            "record.hourly[].hour",
+            "record.hourly[].meanDistance",
+            "display.barLengths",
+            "options.distanceMax"
+          ],
+          "mapping": "The paper uses radial bar length for mean distance each hour. New records map linearly over the input distance range. Source display estimates use the observed lengths.",
+          "evidence": "paper"
+        },
+        {
+          "channel": "Pie sector area or alternative arc length",
+          "fields": [
+            "record.stageCounts",
+            "display.stageRadii",
+            "display.stageSweeps",
+            "options.stageCountMax"
+          ],
+          "mapping": "The paper describes middle-layer sector area and the alternative layered arc length as channels for phase trajectory counts. New records use proportional area or physical arc length.",
+          "evidence": "paper"
+        },
+        {
+          "channel": "Color saturation",
+          "fields": [
+            "record.abnormalScore",
+            "display.scoreColor",
+            "options.scoreDomain"
+          ],
+          "mapping": "Center disk intensity encodes the daily anomaly score in the paper. The alternative uses the outermost ring's intensity.",
+          "evidence": "paper"
+        },
+        {
+          "channel": "Radial line direction and length",
+          "fields": [
+            "authorSummary.hourlyNormalizedMeanDistance",
+            "authorUnitsToFrame"
+          ],
+          "mapping": "The published code advances clockwise by 15° per hour from midnight at the top. Normalized distances of 0–1 map linearly to radial lengths up to 3.2 drawing units.",
+          "evidence": "observed"
+        },
+        {
+          "channel": "Outer radius of equal-angle annular sectors",
+          "fields": [
+            "authorSummary.normalizedStageCounts",
+            "authorUnitsToFrame"
+          ],
+          "mapping": "The published code draws four equal-angle annular sectors in order for drew, morning, afternoon and night. The outer radius maps breakpoints 0, 0.02 and 1 to 6, 9 and 16.4. The nominal inner radius is 6.5. The paper describes area as the encoding channel, but the implementation has no fixed proportionality between area and normalized count.",
+          "evidence": "observed"
+        },
+        {
+          "channel": "Opacity of the black central disk",
+          "fields": [
+            "authorSummary.normalizedAbnormalScore"
+          ],
+          "mapping": "The published code maps daily anomaly scores of 0–1 linearly to black disk opacity of 0.5–0.8. Higher values give a darker disk against white.",
+          "evidence": "observed"
+        }
+      ],
+      "nonEncodings": [
+        {
+          "role": "Guide rings and spokes",
+          "meaning": "Two gray outer rings and the grid of the alternative concentric arcs provide scale and alignment references.",
+          "evidence": "observed"
+        },
+        {
+          "role": "Row headings, labels and leaders",
+          "meaning": "Printed dates, A1/B/C labels and explanatory leaders belong to row headings or publication annotations. Shadows from leaders and labels may obscure individual marks.",
+          "evidence": "observed"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "RouteVis: Quantitative Visual Analytics of Various Factors to Understand Route Choice Preferences",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "0f38711322c7f8876b161dd112540c838bd0361e101f6095aee5d188e0c452d5"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "routevis",
+        "options": {},
+        "example": {
+          "authorSummary": {
+            "id": "20161102",
+            "date": "2016-11-02",
+            "hourlyNormalizedMeanDistance": [
+              0.418680272,
+              0.351321091,
+              0.408499034,
+              0.007016315,
+              0.265569294,
+              1.0,
+              0.652390075,
+              0.832005957,
+              0.152435421,
+              0.453205006,
+              0.365965075,
+              0.412475173,
+              0.367911679,
+              0.336810046,
+              0.314929762,
+              0.193148411,
+              0.347175092,
+              0.283419122,
+              0.170664857,
+              0.085824465,
+              0.24284066,
+              0.324916214,
+              0.403772037,
+              0.0
+            ],
+            "normalizedStageCounts": [
+              0.0,
+              0.559562158,
+              0.825953171,
+              0.640142956
+            ],
+            "normalizedAbnormalScore": 0.556564507
+          }
+        },
+        "encoding": "In daily mode, the outer ring assigns 15° to each hour. Bar length equals normalized mean travel distance times a fixed scale. The middle ring forms sectors from normalized trajectory counts for four phases. The edge radii follow the authors' piecewise radial mapping, so area varies with radius. The innermost circle is always black with opacity 0.5 plus 0.3 times the normalized anomaly score.\nScope. The three-layer daily trajectory glyph in Fig. 5(A). The public example uses the authors' archived normalized values for 2016-11-02 and the common scale of the illustration. Actual distance units and original ordering are unknown. All hidden test inputs are synthetic interventions. The concentric arcs in Fig. 5(C) are separate.\nAdditional rendering rules. The four phases each span 90° clockwise starting at −90°. For normalized count t, interpolate piecewise linearly through (0,6), (0.02,9) and (1,16.4), then multiply by authorUnitsToFrame. The outer radius of each hourly bar is barBaseRadius plus normalized distance times barMaxLength. Fixed calibration {\"frame\":[0,0,53,51],\"layout\":{\"center\":[26.741153,26.856278],\"scoreRadius\":7.41362454,\"sectorMaxRadius\":17.36875226,\"sectorGap\":0.49575488,\"rails\":[[18.50927548,19.6050723],[20.35796671,21.13322432]],\"barBaseRadius\":21.13322432,\"barMaxLength\":4.54718407,\"barWidth\":2.21395683,\"arcRadii\":[1.86360003,3.72720006,5.59080008,7.45440011],\"arcWidth\":1,\"gridRadii\":[],\"gridSpokesCount\":24,\"startAngle\":-90},\"authorUnitsToFrame\":1.12119689}.",
+        "input": "{ \"authorSummary\": { \"id\": \"20161102\"; \"date\": \"2016-11-02\"; \"hourlyNormalizedMeanDistance\": Array<number>; \"normalizedStageCounts\": [number, number, number, number]; \"normalizedAbnormalScore\": number } | { \"id\": \"20161103\"; \"date\": \"2016-11-03\"; \"hourlyNormalizedMeanDistance\": Array<number>; \"normalizedStageCounts\": [number, number, number, number]; \"normalizedAbnormalScore\": number } | { \"id\": \"20161105\"; \"date\": \"2016-11-05\"; \"hourlyNormalizedMeanDistance\": Array<number>; \"normalizedStageCounts\": [number, number, number, number]; \"normalizedAbnormalScore\": number } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: RouteVisAuthorData.authorSummary (published summary mode)\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Render in the authors' fixed daily mode using their stored normalized ratios. Samples follow clock hours. The four phases follow the paper's order.\",\"fields\":{\"authorSummary\":{\"type\":\"union\",\"variants\":[{\"fields\":{\"date\":{\"type\":\"enum\",\"values\":[\"2016-11-02\"]},\"hourlyNormalizedMeanDistance\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":24,\"minItems\":24,\"type\":\"array\"},\"id\":{\"type\":\"enum\",\"values\":[\"20161102\"]},\"normalizedAbnormalScore\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"normalizedStageCounts\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"}},\"type\":\"object\"},{\"fields\":{\"date\":{\"type\":\"enum\",\"values\":[\"2016-11-03\"]},\"hourlyNormalizedMeanDistance\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":24,\"minItems\":24,\"type\":\"array\"},\"id\":{\"type\":\"enum\",\"values\":[\"20161103\"]},\"normalizedAbnormalScore\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"normalizedStageCounts\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"}},\"type\":\"object\"},{\"fields\":{\"date\":{\"type\":\"enum\",\"values\":[\"2016-11-05\"]},\"hourlyNormalizedMeanDistance\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":24,\"minItems\":24,\"type\":\"array\"},\"id\":{\"type\":\"enum\",\"values\":[\"20161105\"]},\"normalizedAbnormalScore\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"normalizedStageCounts\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"}},\"type\":\"object\"}]}},\"states\":{\"empty\":\"Empty bins are unsupported here. Use record mode to represent missing observations.\",\"missing\":\"Supply every hour, all four phases and the score for the same day.\",\"null\":\"The authors' summary mode requires complete values. Use the component's record mode for unknown observations.\",\"zero\":\"Omit hourly bars for zero distance. Apply the authors' radial baseline even to zero phase amounts. Zero anomaly score gives the palest shade without removing the inner disc.\"}},\"fields\":{\"authorSummary\":{\"meaning\":\"Date, 24 normalized mean distances, four normalized phase trajectory volumes and normalized anomaly score for one day\",\"unit\":\"Dimensionless normalized author summary\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "authorSummary": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "enum",
+                    "values": [
+                      "20161102"
+                    ]
+                  },
+                  "date": {
+                    "type": "enum",
+                    "values": [
+                      "2016-11-02"
+                    ]
+                  },
+                  "hourlyNormalizedMeanDistance": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1
+                    },
+                    "minItems": 24,
+                    "maxItems": 24
+                  },
+                  "normalizedStageCounts": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    ]
+                  },
+                  "normalizedAbnormalScore": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "enum",
+                    "values": [
+                      "20161103"
+                    ]
+                  },
+                  "date": {
+                    "type": "enum",
+                    "values": [
+                      "2016-11-03"
+                    ]
+                  },
+                  "hourlyNormalizedMeanDistance": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1
+                    },
+                    "minItems": 24,
+                    "maxItems": 24
+                  },
+                  "normalizedStageCounts": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    ]
+                  },
+                  "normalizedAbnormalScore": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "enum",
+                    "values": [
+                      "20161105"
+                    ]
+                  },
+                  "date": {
+                    "type": "enum",
+                    "values": [
+                      "2016-11-05"
+                    ]
+                  },
+                  "hourlyNormalizedMeanDistance": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1
+                    },
+                    "minItems": 24,
+                    "maxItems": 24
+                  },
+                  "normalizedStageCounts": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    ]
+                  },
+                  "normalizedAbnormalScore": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Render in the authors' fixed daily mode using their stored normalized ratios. Samples follow clock hours. The four phases follow the paper's order.",
+        "states": {
+          "zero": "Omit hourly bars for zero distance. Apply the authors' radial baseline even to zero phase amounts. Zero anomaly score gives the palest shade without removing the inner disc.",
+          "null": "The authors' summary mode requires complete values. Use the component's record mode for unknown observations.",
+          "missing": "Supply every hour, all four phases and the score for the same day.",
+          "empty": "Empty bins are unsupported here. Use record mode to represent missing observations."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "0f38711322c7-p006-755638c4ce:2",
+        "referenceSource": {
+          "id": "0f38711322c7-p006-755638c4ce:2",
+          "paper": "RouteVis: Quantitative Visual Analytics of Various Factors to Understand Route Choice Preferences",
+          "page": 6,
+          "figure": 5,
+          "panel": "A1"
+        },
+        "referenceRectangle": [
+          24,
+          108,
+          57,
+          140
+        ],
+        "bundle": "bundles/95fac1848dafd3e5e56e30c8c6b4ee74bfead8a52d6178416d0a01db226191b2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "routevis",
+          "style": {
+            "data": {
+              "inputKind": "author-summary",
+              "frame": [
+                0,
+                0,
+                53,
+                51
+              ],
+              "mode": "daily",
+              "layout": {
+                "center": [
+                  26.741153,
+                  26.856278
+                ],
+                "scoreRadius": 7.413624544381889,
+                "sectorMaxRadius": 17.36875226329,
+                "sectorGap": 0.495754879515065,
+                "rails": [
+                  [
+                    18.509275480578996,
+                    19.60507229719
+                  ],
+                  [
+                    20.357966708602998,
+                    21.133224320354998
+                  ]
+                ],
+                "barBaseRadius": 21.133224320354998,
+                "barMaxLength": 4.547184068929999,
+                "barWidth": 2.213956833561,
+                "arcRadii": [
+                  1.8636000282499998,
+                  3.7272000564999996,
+                  5.59080008475,
+                  7.454400112999999
+                ],
+                "arcWidth": 1,
+                "gridRadii": [],
+                "gridSpokesCount": 24,
+                "startAngle": -90
+              },
+              "style": {
+                "background": "#ffffff",
+                "railColor": "#bfbfbf",
+                "barColor": "#bdbdbd",
+                "sectorColor": "#acaaaa",
+                "arcColor": "#ff7e00",
+                "gridColor": "#cbcccc",
+                "gridWidth": 0.37272000564999996,
+                "scorePalette": [
+                  "#ffffff",
+                  "#000000"
+                ],
+                "unknownColor": "#777777"
+              },
+              "record": null,
+              "options": null,
+              "display": null,
+              "authorUnitsToFrame": 1.1211968850405505
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "f3c7aa4add33627cef1e807ed2256863c4a86fca0523c24b7adb71badb2b566f",
+        "imageSHA256": "a52332a22357d22262083ce254bce62c2bc69abe30c336dde330d3938efe683e"
+      }
+    }
+  }
+}

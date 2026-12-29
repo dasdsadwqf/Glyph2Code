@@ -1,0 +1,357 @@
+{
+  "designId": "strain-tensor",
+  "description": {
+    "label": "Strain tensor · Ellipsoid and eigenlines",
+    "checkedComponent": "StrainTensorGlyph.vue",
+    "verifiedInstances": 6,
+    "semantics": {
+      "summary": "Eigenlines, ellipsoids or wireframes show principal directions, magnitudes and signs of symmetric tensors.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One three-dimensional second-order symmetric tensor at a spatial location."
+      },
+      "fields": {
+        "display.axes": {
+          "evidence": "observed",
+          "meaning": "Relative directions and lengths recovered from the printed projection.",
+          "unit": null
+        },
+        "display.signs": {
+          "evidence": "observed",
+          "meaning": "Signs identified from printed eigenline colors. Leave null when obscured or uncertain.",
+          "unit": null
+        },
+        "options.camera": {
+          "evidence": "implementation",
+          "meaning": "Explicit viewing direction for rendering new data.",
+          "unit": "°"
+        },
+        "originalTensorAndView": {
+          "evidence": "unknown",
+          "meaning": "Original tensor matrix, full three-dimensional eigenbasis, actual projection view and physical scale.",
+          "unit": null
+        },
+        "record.matrix": {
+          "evidence": "paper",
+          "meaning": "Three-dimensional symmetric tensor matrix to decompose.",
+          "unit": null
+        },
+        "spectrum.axial": {
+          "evidence": "paper",
+          "meaning": "Eigenvalue along the axis of symmetry in the paper's synthetic example.",
+          "unit": null
+        },
+        "spectrum.transverse": {
+          "evidence": "paper",
+          "meaning": "Two equal transverse eigenvalues in the paper's synthetic example.",
+          "unit": null
+        },
+        "spectrum.axis": {
+          "evidence": "implementation",
+          "meaning": "User-specified three-dimensional symmetry axis direction, normalized before calculation.",
+          "unit": null
+        },
+        "publicationSurface.axes": {
+          "evidence": "observed",
+          "meaning": "Three projected semiaxes of the regular ellipsoid mesh in the original print.",
+          "unit": "Original PDF pixels at 4×"
+        },
+        "publicationSurface.intervals": {
+          "evidence": "observed",
+          "meaning": "Numbers of longitude and latitude intervals recovered from adjacency in the original vector graphic.",
+          "unit": null
+        },
+        "publicationSurface.diffuse": {
+          "evidence": "implementation",
+          "meaning": "Fitted diffuse gray parameters for reproducing the lighting.",
+          "unit": null
+        },
+        "publicationSurface.highlight": {
+          "evidence": "implementation",
+          "meaning": "Fitted specular direction parameters. The original light source is unknown.",
+          "unit": null
+        },
+        "publicationSurface.lighting": {
+          "evidence": "implementation",
+          "meaning": "Optional rendering mode with front and back specular components and six-bit print grayscale.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Principal axis direction and length",
+          "evidence": "paper",
+          "fields": [
+            "record.matrix"
+          ],
+          "mapping": "Eigenvectors give principal directions. Eigenvalue magnitudes determine eigenline lengths or ellipsoid semiaxes."
+        },
+        {
+          "channel": "Red and blue eigenlines",
+          "evidence": "paper",
+          "fields": [
+            "record.matrix",
+            "display.signs"
+          ],
+          "mapping": "Red denotes positive and blue negative. Missing axis signs must not be filled with zero."
+        },
+        {
+          "channel": "Display projection",
+          "evidence": "implementation",
+          "fields": [
+            "display.axes",
+            "options.camera"
+          ],
+          "mapping": "Default to the projection discernible in the image. A viewing direction can be specified for a new matrix."
+        },
+        {
+          "channel": "Eigenaxes and wireframe",
+          "evidence": "implementation",
+          "fields": [
+            "spectrum.axis",
+            "spectrum.axial",
+            "spectrum.transverse"
+          ],
+          "mapping": "Form a symmetric matrix from the axial and transverse spectra. After eigendecomposition, project and draw eigenlines, an ellipsoid or a wireframe."
+        },
+        {
+          "channel": "Printed ellipsoid outline and mesh",
+          "fields": [
+            "publicationSurface.axes",
+            "publicationSurface.intervals"
+          ],
+          "mapping": "Regular longitude and latitude lines form facets on the three projected semiaxes.",
+          "evidence": "implementation"
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The grayscale volume field, interaction cursor, adjacent structures and caption are outside the tensor glyph.",
+          "role": "Volume field and three-dimensional cursor"
+        },
+        {
+          "role": "Printed shading",
+          "meaning": "Gray diffuse lighting and highlights help reveal the three-dimensional shape.",
+          "evidence": "observed"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Tensor field visualisation using adaptive filtering of noise fields combined with glyph rendering",
+          "page": 4,
+          "figure": 5,
+          "pdfSha256": "17ab098ab020f754f164022fcd1bb8e37f5dfb41c341f66c8e0434680fbfa4db"
+        },
+        {
+          "paper": "Tensor field visualisation using adaptive filtering of noise fields combined with glyph rendering",
+          "page": 5,
+          "figure": 6,
+          "pdfSha256": "17ab098ab020f754f164022fcd1bb8e37f5dfb41c341f66c8e0434680fbfa4db"
+        },
+        {
+          "paper": "Tensor field visualisation using adaptive filtering of noise fields combined with glyph rendering",
+          "page": 6,
+          "figure": 8,
+          "pdfSha256": "17ab098ab020f754f164022fcd1bb8e37f5dfb41c341f66c8e0434680fbfa4db"
+        },
+        {
+          "paper": "Tensor field visualisation using adaptive filtering of noise fields combined with glyph rendering",
+          "page": 6,
+          "figure": 9,
+          "pdfSha256": "17ab098ab020f754f164022fcd1bb8e37f5dfb41c341f66c8e0434680fbfa4db"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "strain-tensor",
+        "options": {},
+        "example": {
+          "display": {
+            "axes": [
+              [
+                0.0,
+                11.79710910496631
+              ],
+              [
+                101.77223072394969,
+                -160.63032546322924
+              ],
+              [
+                19.097035823387017,
+                8.572871453760454
+              ]
+            ],
+            "signs": [
+              -1,
+              1,
+              -1
+            ]
+          }
+        },
+        "encoding": "Use a 232×345 frame centered at (111.47044116,166.83177865), perspective distance 1000, no blur or background and stroke width 6.11039972. Fix the respective display depths z of the axes at 1.8540618486205356, 27.671690909541912 and -0.7263409328359884. For each input axis [x,y], obtain the two endpoints by adding (−x,y)/(1+z/1000) and (x,−y)/(1−z/1000) to the center. Use solid red #ff0000 for sign 1 and solid blue #0000ff for −1, with butt caps. Draw in array order. The input describes visible eigenline geometry from a fixed 3D view. The original three-dimensional matrix, camera units and physical depths are unknown.\nScope. The eigenline design in Fig. 5(b). Each line follows an eigenvector and its length varies with the absolute value of the corresponding eigenvalue. Positive signs use pure red and negative signs pure blue. Inputs are visible directions and lengths from an existing projection. The original three-dimensional matrix is unknown.",
+        "input": "{ \"display\": { \"axes\": [[number, number], [number, number], [number, number]]; \"signs\": [-1 | 1, -1 | 1, -1 | 1] } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { display: { axes:[[number,number],[number,number],[number,number]]; signs:[-1|1,-1|1,-1|1] } }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Three nonzero projected axes. Display coordinates stay within the domain and signs vary independently by axis.\",\"fields\":{\"display\":{\"fields\":{\"axes\":{\"items\":[{\"items\":[{\"max\":3,\"min\":-0.5,\"type\":\"number\"},{\"max\":17,\"min\":7,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":109,\"min\":85,\"type\":\"number\"},{\"max\":-120,\"min\":-163,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":26,\"min\":14,\"type\":\"number\"},{\"max\":12,\"min\":5,\"type\":\"number\"}],\"type\":\"tuple\"}],\"type\":\"tuple\"},\"signs\":{\"items\":[{\"type\":\"enum\",\"values\":[-1,1]},{\"type\":\"enum\",\"values\":[-1,1]},{\"type\":\"enum\",\"values\":[-1,1]}],\"type\":\"tuple\"}},\"type\":\"object\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Require all fields.\",\"null\":\"No nullable fields.\",\"zero\":\"Valid only within the domain declared for an individual coordinate.\"}},\"fields\":{\"display\":{\"meaning\":\"Three projected half-vectors with signs in source drawing order.\",\"unit\":\"Screen lengths and eigenvalue signs\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "display": {
+            "type": "object",
+            "fields": {
+              "axes": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": -0.5,
+                        "max": 3
+                      },
+                      {
+                        "type": "number",
+                        "min": 7,
+                        "max": 17
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 85,
+                        "max": 109
+                      },
+                      {
+                        "type": "number",
+                        "min": -163,
+                        "max": -120
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 14,
+                        "max": 26
+                      },
+                      {
+                        "type": "number",
+                        "min": 5,
+                        "max": 12
+                      }
+                    ]
+                  }
+                ]
+              },
+              "signs": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      -1,
+                      1
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      -1,
+                      1
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      -1,
+                      1
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "constraints": "Three nonzero projected axes. Display coordinates stay within the domain and signs vary independently by axis.",
+        "states": {
+          "zero": "Valid only within the domain declared for an individual coordinate.",
+          "null": "No nullable fields.",
+          "missing": "Require all fields.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "17ab098ab020-p004-a2fdb0b6b8:2",
+        "referenceSource": {
+          "id": "17ab098ab020-p004-a2fdb0b6b8:2",
+          "paper": "Tensor field visualisation using adaptive filtering of noise fields combined with glyph rendering",
+          "page": 4,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          317,
+          15,
+          454,
+          223
+        ],
+        "bundle": "bundles/1706ead8cdf48b8d566bc0e45206dc5a010be62e7d15e07e4dbf6453165c4da4.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "strain-tensor",
+          "style": {
+            "data": {
+              "inputKind": "display-projection",
+              "mode": "lines",
+              "frame": [
+                232,
+                345
+              ],
+              "center": [
+                111.47044115976335,
+                166.83177865096312
+              ],
+              "record": null,
+              "options": null,
+              "lineWidth": 6.1103997230529785,
+              "meshWidth": 0.65,
+              "softness": 0,
+              "colors": {
+                "positive": "#ff0000",
+                "negative": "#0000ff",
+                "zero": "#777777",
+                "wire": "#111111",
+                "unknown": "#999999"
+              },
+              "light": [
+                -0.3,
+                0.6,
+                1
+              ],
+              "projectionDistance": 1000
+            },
+            "displayDepths": [
+              1.8540618486205356,
+              27.671690909541912,
+              -0.7263409328359884
+            ]
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "130f97b03169d62e1bf8479ec8590fa709a7f416a3167532c3683cdc93cf26f0",
+        "imageSHA256": "f9fd7975bd81ba8d0f8fce2bf28c1a123d746be5fb9f1dc172664d82a5a12df4"
+      }
+    }
+  }
+}

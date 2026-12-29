@@ -19,7 +19,7 @@ const beatOpacity = (index: number, count: number) =>
 </script>
 
 <template>
-  <svg class="poetry-transition" :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="元音过渡图">
+  <svg class="poetry-transition" :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="Vowel transition diagram">
     <rect width="100%" height="100%" fill="white" />
     <defs>
       <linearGradient v-for="edge in layout.edges" :key="edge.index" :id="gradient(edge.index)"

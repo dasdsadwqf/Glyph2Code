@@ -1,0 +1,183 @@
+{
+  "designId": "E",
+  "description": {
+    "label": "SmartAdP · Figure 3E",
+    "checkedComponent": "SmartAdpGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Compare weekday and weekend reach, mean traffic speed, and cost of billboard plans using a reach arc and colored speed segments.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A siting plan comprising one or more billboard locations."
+      },
+      "fields": {
+        "data.circleColor": {
+          "evidence": "observed",
+          "meaning": "Orange used for the example circle and plan identifier.",
+          "unit": null
+        },
+        "data.relativeCost": {
+          "evidence": "inferred",
+          "meaning": "Total cost calibrated to the central mark’s relative radius.",
+          "unit": "0–1 display ratio"
+        },
+        "data.speed": {
+          "evidence": "inferred",
+          "meaning": "Mean traffic speed of trajectories passing the selected sites, calibrated to the current dial.",
+          "unit": "0–1 display ratio"
+        },
+        "data.weekdayReach": {
+          "evidence": "inferred",
+          "meaning": "Estimated fraction of weekday target trajectories reached, read from the display.",
+          "unit": "0–1 display ratio"
+        },
+        "data.weekendReach": {
+          "evidence": "inferred",
+          "meaning": "Estimated fraction of weekend target trajectories reached, read from the display.",
+          "unit": "0–1 display ratio"
+        },
+        "design": {
+          "evidence": "paper",
+          "meaning": "Alternative solution design C, D, or E in Figure 3.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Outer arc length",
+          "evidence": "paper",
+          "fields": [
+            "data.weekdayReach",
+            "data.weekendReach"
+          ],
+          "mapping": "The two parts of the blue arc compare weekday and weekend reach."
+        },
+        {
+          "channel": "Inner segment count and radial color scale",
+          "evidence": "paper",
+          "fields": [
+            "data.speed"
+          ],
+          "mapping": "The paper uses the number of colored inner segments for mean traffic speed. The component also draws the fractional last segment."
+        },
+        {
+          "channel": "Central disk radius",
+          "evidence": "paper",
+          "fields": [
+            "data.relativeCost"
+          ],
+          "mapping": "The paper’s default design maps total cost to the central disk radius."
+        },
+        {
+          "channel": "Plan color",
+          "evidence": "paper",
+          "fields": [
+            "data.circleColor"
+          ],
+          "mapping": "Central disk color identifies the plan. Historical examples use fixed orange."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Provide a reference range and separate the two time categories.",
+          "role": "Gray ticks and dashed line"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The original target trajectory total, actual counts reached in each period, speed, and monetary cost are unknown. Normalization only calibrates the scale of historical windows.",
+          "role": "Source values and normalization"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "SmartAdP: Visual Analytics of Large-scale Taxi Trajectories for Selecting Billboard Locations",
+          "page": 6,
+          "figure": 3
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "E",
+        "options": {},
+        "example": {
+          "weekdayReach": 0.3330737578998173,
+          "weekendReach": 0.40113188280176865,
+          "speed": 0.6837360717275051,
+          "relativeCost": 1
+        },
+        "encoding": "Compare weekday reach, weekend reach, average traffic speed, and cost for a single billboard candidate using the layout in Figure 3(E) of the paper.\nFrom the −90° divider, extend counterclockwise by 135°×weekdayReach.\nFrom the −90° divider, extend clockwise by 45°×weekendReach.\nStarting at −210°, draw 12×speed colored segments of the inner ring toward the right at a pitch of 20° with 18° of fill per segment. Draw the last segment in proportion to any fractional remainder.\nSet the radius of the filled central circle to 45.228×relativeCost.\nInclude a reach arc at the top, a circular speed display, a central cost circle, and a dashed reference line along the divider. In E the inner ring runs from light gray to red, with speed controlling how much is filled. The original candidate color is #f47c34.\nThe following rendering rules take precedence over the summary. Use center (125.48,136.458), dial radius 90.454, and outer reach radius 120.612. The reach track spans −225° to −45°, with zero at the right and positive angles clockwise. Use a gray track #e8e7e6 and blue bars #5aa9d9, with 11 ticks every 15° starting at −210°. The dashed divider has width 3.02, dash length 9.2, and gap 6.1. The outer radius of the inner speed ring is the frame radius minus 6.25. Cell i (starting at 0) starts at −209+20i degrees and spans at most 18 degrees. Use this scale from low to high #d4d4d5 #ccc5c7 #c7b4b8 #c4a4a7 #c19296 #c18185 #c37074 #c55c61 #ca464a #d03233 #c72b2c #be272e. The white dial has stroke width 1.36 and the speed ring is 15.076 thick. Fill 12×speed cells, using only the corresponding fraction of the last cell for a noninteger value. Omit the pointer. The public example uses viewBox 0 0 224 236. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"weekdayReach\": number; \"weekendReach\": number; \"speed\": number; \"relativeCost\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { weekdayReach: number; weekendReach: number; speed: number; relativeCost: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"All four inputs are independent finite ratios in [0,1]. The fixed plan color is the orange used in the source example. Other plan colors are configurable style settings. Angles and display values are calibrated to the published layout. Actual mean traffic speed, currency units and reach counts are unknown.\",\"fields\":{\"relativeCost\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"speed\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"weekdayReach\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"weekendReach\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"The corresponding mark degenerates when reach length or cost radius is zero. At speed 0 the pointer stays at its starting position and the segmented variant fills no segments.\"}},\"fields\":{\"relativeCost\":{\"meaning\":\"Total cost of the billboard plan normalized to the reference cost scale\",\"unit\":\"Normalized proportion\"},\"speed\":{\"meaning\":\"Mean traffic speed normalized to the reference speed range\",\"unit\":\"Normalized proportion\"},\"weekdayReach\":{\"meaning\":\"Weekday reach ratio measured from the published figure\",\"unit\":\"Proportion\"},\"weekendReach\":{\"meaning\":\"Weekend reach ratio measured from the published figure\",\"unit\":\"Proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "weekdayReach": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "weekendReach": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "speed": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "relativeCost": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "All four inputs are independent finite ratios in [0,1]. The fixed plan color is the orange used in the source example. Other plan colors are configurable style settings. Angles and display values are calibrated to the published layout. Actual mean traffic speed, currency units and reach counts are unknown.",
+        "states": {
+          "zero": "The corresponding mark degenerates when reach length or cost radius is zero. At speed 0 the pointer stays at its starting position and the segmented variant fills no segments.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "4151f1421203-p006-1ff30d0e74:5",
+        "referenceSource": {
+          "id": "4151f1421203-p006-1ff30d0e74:5",
+          "paper": "SmartAdP: Visual Analytics of Large-scale Taxi Trajectories for Selecting Billboard Locations",
+          "page": 6,
+          "figure": 3,
+          "panel": "E"
+        },
+        "referenceRectangle": [
+          416,
+          274,
+          558,
+          420
+        ],
+        "bundle": "bundles/1920adf0f9a393b6c0a2bbd3c73dfca9ae4e763cc1f4b0fcac9f7fe96a221a49.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "E",
+          "style": {
+            "design": "E",
+            "data": {
+              "circleColor": "#f47c34"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "286887d4cd08ae4c7f99769282c4a8cc9ee1138082474be7fef820265cb7a68f",
+        "imageSHA256": "07742697c77095c987e24e496d3a4dd9f7263217b5a06030f881fad55f3c2f2d"
+      }
+    }
+  }
+}

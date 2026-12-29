@@ -1,0 +1,346 @@
+{
+  "designId": "lod-spherical-harmonic",
+  "description": {
+    "label": "Spherical harmonic orientation distribution",
+    "checkedComponent": "LodSphericalHarmonicGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "A spherical harmonic expansion generates a three-dimensional orientation distribution glyph. Weighted sums set radial lengths and absolute direction components set base color.",
+      "entity": {
+        "evidence": "paper",
+        "text": "An orientation distribution represented by real spherical harmonic coefficients. Both fixed crops use the same individual example from the authors' implementation."
+      },
+      "fields": {
+        "data.layout.axisPixels": {
+          "evidence": "implementation",
+          "meaning": "Horizontal and vertical pixel scales for orientation distribution model lengths.",
+          "unit": "Pixels per model unit"
+        },
+        "data.layout.camera": {
+          "evidence": "implementation",
+          "meaning": "Display yaw, pitch and roll. Defaults are reproduction parameters estimated from the printed outline.",
+          "unit": "Degrees"
+        },
+        "data.layout.inverseCameraDistance": {
+          "evidence": "implementation",
+          "meaning": "Reciprocal of camera distance to glyph center. Zero selects orthographic projection.",
+          "unit": "1/model unit"
+        },
+        "data.record.coefficients": {
+          "evidence": "paper",
+          "meaning": "Real spherical harmonic coefficients grouped by even degree. Within each degree, the coefficients run from negative to positive order, following the authors' shader conventions for the cosine sign and the sine terms.",
+          "unit": null
+        },
+        "data.record.order": {
+          "evidence": "paper",
+          "meaning": "Highest even spherical harmonic degree. Retaining only even degrees gives antipodal symmetry.",
+          "unit": null
+        },
+        "data.sourceEvidence.authorCoefficientsSource": {
+          "evidence": "observed",
+          "meaning": "Original coefficients of the individual example in the authors' public implementation. Fig. 1(a) and the right side of Fig. 2 share these 91 values.",
+          "unit": null
+        },
+        "data.sourceEvidence.originalCamera": {
+          "evidence": "unknown",
+          "meaning": "Original camera parameters for the printed figure.",
+          "unit": null
+        },
+        "data.sourceEvidence.originalLighting": {
+          "evidence": "unknown",
+          "meaning": "Original light positions and orientations for the printed figure.",
+          "unit": null
+        },
+        "data.sourceEvidence.originalScanValues": {
+          "evidence": "unknown",
+          "meaning": "Original diffusion signal and units used to fit the example coefficients.",
+          "unit": null
+        },
+        "data.sourceEvidence.originalSourceVoxel": {
+          "evidence": "unknown",
+          "meaning": "Original scan voxel ID for the public individual example.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Radial length by spherical direction",
+          "evidence": "paper",
+          "fields": [
+            "data.record.order",
+            "data.record.coefficients"
+          ],
+          "mapping": "For each direction sum the real spherical harmonic basis functions weighted by their coefficients to obtain the visual radius. In an even-degree expansion negative radial points move to the antipodal direction, yielding the same geometry as absolute radii."
+        },
+        {
+          "channel": "Directional base color",
+          "evidence": "paper",
+          "fields": [
+            "data.record.coefficients"
+          ],
+          "mapping": "Use absolute direction components, with red, green and blue corresponding to the authors' world x, z and y respectively. Lighting and tone mapping alter final brightness."
+        },
+        {
+          "channel": "View and perspective",
+          "evidence": "implementation",
+          "fields": [
+            "data.layout.camera",
+            "data.layout.axisPixels",
+            "data.layout.inverseCameraDistance"
+          ],
+          "mapping": "The camera affects only projection of the three-dimensional surface. Horizontal and vertical pixel scales set reproduction size."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "An appearance layer combining directional base color with illumination to reveal surface shading.",
+          "role": "Shadows and highlights"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The sinusoidal surface, bare sphere, grouped brain scans and other renderings are separate panels retained for source comparison.",
+          "role": "Neighboring parametric surfaces and multivoxel views"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Real-Time Rendering Methods With Adaptive Levels of Detail for Fast Rendering of Parametric Objects on Modern GPUs",
+          "page": 2,
+          "figure": 1,
+          "panel": "a"
+        },
+        {
+          "paper": "Real-Time Rendering Methods With Adaptive Levels of Detail for Fast Rendering of Parametric Objects on Modern GPUs",
+          "page": 2,
+          "figure": 2,
+          "panel": "right SH glyph"
+        },
+        {
+          "paper": "FastRenderingOfParametricObjects accompanying implementation",
+          "page": 1
+        },
+        {
+          "paper": "Ray Tracing Spherical Harmonics Glyphs",
+          "page": 1
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "lod-spherical-harmonic",
+        "options": {},
+        "example": {
+          "selectedCoefficients": [
+            -0.2739740312099,
+            1.8922271728516,
+            -0.2620058953762,
+            0.7941166162491,
+            -0.0505947662525
+          ]
+        },
+        "encoding": "Start from the authors' 91 constants below and replace the entries at zero-based indices [0, 2, 5, 15, 90] with the supplied values. Order by l=0,2,…,12 and within each degree by m=−l,…,l. Use spherical direction u=(sinθ cosφ,cosθ,sinθ sinφ). For the real basis use Condon–Shortley P_l^|m|(cosθ). Multiply by (−1)^|m|cos(−|m|φ) for m<0, by sin(−mφ) for m>0 and by 1 for m=0. Normalize by sqrt((2l+1)(l−|m|)!/(4π(l+|m|)!)) and additionally multiply by sqrt(2) for nonzero m. Take the absolute value of the sum of the 91 terms as the radius along u to form the surface. Sample 60 polar and 120 azimuthal intervals, splitting each cell into two triangles. Use directional base color abs(u_x,u_z,u_y), primary light vector (1.23,7.89,4.56), averaged face normals and dielectric diffuse and specular shading. Apply yaw, pitch and roll about y, x and z in that order. Divide x and y by (1−z×inverse camera distance), then scale the horizontal and vertical axes, invert screen y and translate to the frame center. Use a white canvas. Fixed view settings {'frame': [384, 343], 'center': [206.397676, 178.798507], 'axisPixels': [85.266853, 85.266853], 'camera': [0.731312, 0.930616, -0.148105], 'inverseCameraDistance': 0.1662714}. The authors' spherical harmonic coefficients are [-0.2739740312099, 0.2526670396328, 1.8922271728516, 0.2878578901291, -0.5339795947075, -0.2620058953762, 0.1580424904823, 0.0329004973173, -0.1322413831949, -0.1332057565451, 1.0894461870193, -0.6319401264191, -0.0416776277125, -1.0772529840469, 0.1423762738705, 0.7941166162491, 0.7490307092667, -0.3428381681442, 0.102484755218, -0.0219132602215, 0.0499043911695, 0.2162453681231, 0.092105999589, -0.2611238956451, 0.254930138588, -0.4534865319729, 0.1922748684883, -0.6200597286224, -0.0532187558711, -0.3569841980934, 0.0293972902, -0.1977960765362, -0.1058669015765, 0.2372217923403, -0.1856198310852, -0.3373193442822, -0.0750469490886, 0.214657664299, -0.0490148440003, 0.1288588196039, 0.3173974752426, 0.199008539319, -0.1736343950033, -0.0482443645597, 0.1749017387629, -0.015184742566, 0.0418366046081, 0.0863263587216, -0.064921124449, 0.0126096132283, 0.0545089217982, -0.0275142164626, 0.0399986574832, -0.046824426161, -0.1292105653111, -0.0786858322658, -0.0663828464882, 0.0382439706831, -0.0041550330365, -0.0502800566338, -0.0732471630735, 0.0181751900972, -0.0090119333757, -0.0604443282359, -0.1469985252752, -0.0534046899715, -0.0896672753415, -0.0130841364808, -0.0112942893801, 0.0272257498541, 0.0626717616331, -0.022219798305, -0.0018541504308, -0.1653251944056, 0.0409697402846, 0.0749921454327, -0.0282830872616, 0.0006909458525, 0.0625599842287, 0.0812529816082, 0.0914693020772, -0.1197222726745, 0.0376277453183, -0.0832617004142, -0.0482175038043, -0.0839003635737, -0.03494239084, 0.1204519568256, 0.0783745984003, 0.0297401205976, -0.0505947662525].\nScope. Fig. 1(a) on page 2 and the authors' code use the same degree-12 example. The 91 public coefficients come from a fixed commit. Edit the five specified coefficients independently and keep the others at their original values. Radius is the absolute value of the real spherical harmonic expansion. Directional base color uses absolute x, z and y. The original camera, lighting and scan data are unknown. Use fixed display settings for reproduction.",
+        "input": "{ \"selectedCoefficients\": [number, number, number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { selectedCoefficients: [number,number,number,number,number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use order (0,0), (2,−1), (2,2), (6,−6), (12,12). Other terms use the authors' public example constants.\",\"fields\":{\"selectedCoefficients\":{\"items\":[{\"max\":-0.09397403121,\"min\":-0.45397403121,\"type\":\"number\"},{\"max\":2.072227172852,\"min\":1.712227172852,\"type\":\"number\"},{\"max\":-0.082005895376,\"min\":-0.442005895376,\"type\":\"number\"},{\"max\":0.974116616249,\"min\":0.614116616249,\"type\":\"number\"},{\"max\":0.129405233747,\"min\":-0.230594766252,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Where allowed, zero means a zero coefficient for that basis function.\"}},\"fields\":{\"selectedCoefficients\":{\"meaning\":\"Coefficients of five specified real spherical harmonics.\",\"unit\":\"Dimensionless relative coefficients\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "selectedCoefficients": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -0.45397403121,
+                "max": -0.09397403121
+              },
+              {
+                "type": "number",
+                "min": 1.712227172852,
+                "max": 2.072227172852
+              },
+              {
+                "type": "number",
+                "min": -0.442005895376,
+                "max": -0.082005895376
+              },
+              {
+                "type": "number",
+                "min": 0.614116616249,
+                "max": 0.974116616249
+              },
+              {
+                "type": "number",
+                "min": -0.230594766252,
+                "max": 0.129405233747
+              }
+            ]
+          }
+        },
+        "constraints": "Use order (0,0), (2,−1), (2,2), (6,−6), (12,12). Other terms use the authors' public example constants.",
+        "states": {
+          "zero": "Where allowed, zero means a zero coefficient for that basis function.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "77b50e5c3c5e-p002-4a1d11fb4d:1",
+        "referenceSource": {
+          "id": "77b50e5c3c5e-p002-4a1d11fb4d:1",
+          "paper": "Real-Time Rendering Methods With Adaptive Levels of Detail for Fast Rendering of Parametric Objects on Modern GPUs",
+          "page": 2,
+          "figure": 1,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          13,
+          31,
+          217,
+          209
+        ],
+        "bundle": "bundles/3daf9213f4dc83bd271657d76c43701cb7d5c08547ea534b08cd7bd392eaa968.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "lod-spherical-harmonic",
+          "style": {
+            "data": {
+              "inputKind": "display-proxy",
+              "layout": {
+                "frame": [
+                  384,
+                  343
+                ],
+                "center": [
+                  206.397676,
+                  178.798507
+                ],
+                "axisPixels": [
+                  85.266853,
+                  85.266853
+                ],
+                "camera": [
+                  0.731312,
+                  0.930616,
+                  -0.148105
+                ],
+                "inverseCameraDistance": 0.1662714
+              },
+              "record": null
+            },
+            "baseCoefficients": [
+              -0.2739740312099,
+              0.2526670396328,
+              1.8922271728516,
+              0.2878578901291,
+              -0.5339795947075,
+              -0.2620058953762,
+              0.1580424904823,
+              0.0329004973173,
+              -0.1322413831949,
+              -0.1332057565451,
+              1.0894461870193,
+              -0.6319401264191,
+              -0.0416776277125,
+              -1.0772529840469,
+              0.1423762738705,
+              0.7941166162491,
+              0.7490307092667,
+              -0.3428381681442,
+              0.102484755218,
+              -0.0219132602215,
+              0.0499043911695,
+              0.2162453681231,
+              0.092105999589,
+              -0.2611238956451,
+              0.254930138588,
+              -0.4534865319729,
+              0.1922748684883,
+              -0.6200597286224,
+              -0.0532187558711,
+              -0.3569841980934,
+              0.0293972902,
+              -0.1977960765362,
+              -0.1058669015765,
+              0.2372217923403,
+              -0.1856198310852,
+              -0.3373193442822,
+              -0.0750469490886,
+              0.214657664299,
+              -0.0490148440003,
+              0.1288588196039,
+              0.3173974752426,
+              0.199008539319,
+              -0.1736343950033,
+              -0.0482443645597,
+              0.1749017387629,
+              -0.015184742566,
+              0.0418366046081,
+              0.0863263587216,
+              -0.064921124449,
+              0.0126096132283,
+              0.0545089217982,
+              -0.0275142164626,
+              0.0399986574832,
+              -0.046824426161,
+              -0.1292105653111,
+              -0.0786858322658,
+              -0.0663828464882,
+              0.0382439706831,
+              -0.0041550330365,
+              -0.0502800566338,
+              -0.0732471630735,
+              0.0181751900972,
+              -0.0090119333757,
+              -0.0604443282359,
+              -0.1469985252752,
+              -0.0534046899715,
+              -0.0896672753415,
+              -0.0130841364808,
+              -0.0112942893801,
+              0.0272257498541,
+              0.0626717616331,
+              -0.022219798305,
+              -0.0018541504308,
+              -0.1653251944056,
+              0.0409697402846,
+              0.0749921454327,
+              -0.0282830872616,
+              0.0006909458525,
+              0.0625599842287,
+              0.0812529816082,
+              0.0914693020772,
+              -0.1197222726745,
+              0.0376277453183,
+              -0.0832617004142,
+              -0.0482175038043,
+              -0.0839003635737,
+              -0.03494239084,
+              0.1204519568256,
+              0.0783745984003,
+              0.0297401205976,
+              -0.0505947662525
+            ],
+            "editableIndices": [
+              0,
+              2,
+              5,
+              15,
+              90
+            ]
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "17b583dfe37e9cc5b1fd0480b0c0600748e07d929504ffade9c01baf404f5d25",
+        "imageSHA256": "facd8db1574af211538bd7e6532655c87ba85bf19dad85dd9eb1617600fcd8f1"
+      }
+    }
+  }
+}

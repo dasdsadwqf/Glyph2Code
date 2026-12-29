@@ -27,7 +27,7 @@ const viewBox=computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" aria-label="Chung 橄榄球排序 glyph">
+  <svg :viewBox="viewBox" role="img" aria-label="Chung rugby ranking glyph">
     <defs>
       <radialGradient :id="id"><stop offset=".72" stop-color="white" /><stop offset="1" :stop-color="data.gainColor" /></radialGradient>
     </defs>

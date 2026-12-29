@@ -1,0 +1,312 @@
+{
+  "designId": "meta-burger-nutrient",
+  "description": {
+    "label": "MetaGlyph burger · Four nutrition regions",
+    "checkedComponent": "MetaBurgerGlyph.vue",
+    "verifiedInstances": 13,
+    "semantics": {
+      "summary": "Four orange-shaded regions on the top bun combine with bottom bun width and filling counts.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One burger product labeled in the source figure."
+      },
+      "fields": {
+        "counts[]": {
+          "evidence": "implementation",
+          "meaning": "Editable counts by part index. The component repeats parts and rearranges the stack accordingly.",
+          "unit": "Displayed layer count"
+        },
+        "metaBurger.name": {
+          "evidence": "observed",
+          "meaning": "Printed product label.",
+          "unit": null
+        },
+        "sugar": {
+          "evidence": "implementation",
+          "meaning": "Relative size multiplier applied to this bun in the interface. Initial value is 1. Actual grams of sugar and full scale are unknown.",
+          "unit": "Dimensionless scale factor"
+        },
+        "values.nutrients[0]": {
+          "evidence": "observed",
+          "meaning": "Iron color intensity at upper left of the top bun.",
+          "unit": "0–1 display color intensity"
+        },
+        "values.nutrients[1]": {
+          "evidence": "observed",
+          "meaning": "Vitamin A color intensity at upper right of the top bun.",
+          "unit": "0–1 display color intensity"
+        },
+        "values.nutrients[2]": {
+          "evidence": "observed",
+          "meaning": "Calcium color intensity at lower left of the top bun.",
+          "unit": "0–1 display color intensity"
+        },
+        "values.nutrients[3]": {
+          "evidence": "observed",
+          "meaning": "Vitamin C color intensity at lower right of the top bun.",
+          "unit": "0–1 display color intensity"
+        },
+        "values.parts[].color": {
+          "evidence": "observed",
+          "meaning": "Displayed colors of visible parts.",
+          "unit": null
+        },
+        "values.parts[].count": {
+          "evidence": "observed",
+          "meaning": "Default repetition count estimated from printed layers and depth. Zero means no visible layer for this record.",
+          "unit": "Displayed layer count"
+        },
+        "values.parts[].curvature": {
+          "evidence": "inferred",
+          "meaning": "Fitted shape exponent of the current dome curve.",
+          "unit": "Dimensionless"
+        },
+        "values.parts[].cx": {
+          "evidence": "observed",
+          "meaning": "Horizontal offset of a part from the top bun center.",
+          "unit": "Relative display coordinates"
+        },
+        "values.parts[].height": {
+          "evidence": "observed",
+          "meaning": "Layer height calibrated from the published appearance.",
+          "unit": "Relative display length"
+        },
+        "values.parts[].role": {
+          "evidence": "implementation",
+          "meaning": "Component tags for part shapes and semantic categories, including buns, fillings and decorations. Some green bars in Fig. 5 have different names in the text and interface legend.",
+          "unit": null
+        },
+        "values.parts[].shape": {
+          "evidence": "observed",
+          "meaning": "Base shape category, such as dome, elongated rounded rectangle, rectangular bar, wave or triangle.",
+          "unit": null
+        },
+        "values.parts[].width": {
+          "evidence": "observed",
+          "meaning": "Part width calibrated from the published appearance.",
+          "unit": "Relative display length"
+        },
+        "values.parts[].y": {
+          "evidence": "observed",
+          "meaning": "Vertical position of a part relative to the top of the upper bun.",
+          "unit": "Relative display coordinates"
+        },
+        "values.sugarRole": {
+          "evidence": "paper",
+          "meaning": "Bun whose displayed length or size represents sugar. The main design in Fig. 5 uses the top bun and Fig. 6 the bottom one.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Base shape, color and part assignment",
+          "evidence": "implementation",
+          "fields": [
+            "values.parts[].role",
+            "values.parts[].shape",
+            "values.parts[].color"
+          ],
+          "mapping": "Each visual part represents a layer of the metaphor. Observed colors and geometry distinguish buns, fillings and triangular accents."
+        },
+        {
+          "channel": "Counts of green and red bars",
+          "evidence": "paper",
+          "fields": [
+            "values.parts[].count",
+            "counts[]"
+          ],
+          "mapping": "The lower legend in Fig. 6 explicitly identifies green bars as lettuce layers and red bars as bacon layers."
+        },
+        {
+          "channel": "Bottom bun width",
+          "evidence": "paper",
+          "fields": [
+            "values.sugarRole",
+            "sugar",
+            "values.parts[].width"
+          ],
+          "mapping": "Horizontal length of the lower bun encodes Sugars. Current inputs use relative display length and a multiplier."
+        },
+        {
+          "channel": "Positions and orange scale of four top bun regions",
+          "evidence": "paper",
+          "fields": [
+            "values.nutrients[0]",
+            "values.nutrients[1]",
+            "values.nutrients[2]",
+            "values.nutrients[3]"
+          ],
+          "mapping": "In Fig. 6(a) upper left is iron, upper right vitamin A, lower left calcium and lower right vitamin C. Visible intensity parameters determine colors on an orange gradient."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Product names, dashed arrows and the legend in (a) explain the glyph externally.",
+          "role": "Product names and legend callouts"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Original values for each region require the data table. Current intensities are normalized display calibrations of orange tones.",
+          "role": "Four regions and original units"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "MetaGlyph: Automatic Generation of Metaphoric Glyph-based Visualization",
+          "page": 8,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "meta-burger-nutrient",
+        "options": {},
+        "example": {
+          "nutrients": [
+            1.0,
+            0.18056,
+            1.0,
+            0.0
+          ],
+          "lettuce": 2,
+          "bacon": 1,
+          "sugar": 1
+        },
+        "encoding": "Redraw a burger record from Fig. 6. The upper-left, upper-right, lower-left and lower-right color blocks of the domed top bun represent iron, vitamin A, calcium and vitamin C respectively. Interpolate each channel linearly from (251,220,178) to (245,170,70) and round to the nearest integer. Clip all blocks to the same dome. Use the upper half of a superellipse of order 2.7 centered at x=0 with top y=0, width 82.22222 and height 32.22222. Use lettuce green #90c75d, layer width 93.88889 and height 8.61111, starting at y=32.22222. Use bacon red #e9502c, width 81.66667 and height 11.38889. For the baseline of 2 lettuce layers and 1 bacon layer, set bacon y=49.72222 and bottom bun y=61.38889. Adding or removing a layer shifts everything below by that layer's height. Use bottom bun color #f5a844, height 17.77778 and width 87.22222×sugar. Center the fillings and bottom bun horizontally and set each corner radius to half its own height. Use one top bun and one bottom bun. Their positions, colors and geometry follow the display conventions of the selected example. Multipliers, nutrient color scales and layer counts are comparable display parameters. They do not recover actual nutrient quantities or units. The separate legend in Fig. 6(a), product names, dashed arrows and explanations remain contextual.",
+        "input": "{ \"nutrients\": [number, number, number, number]; \"lettuce\": number; \"bacon\": number; \"sugar\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { nutrients:[number,number,number,number]; lettuce:number; bacon:number; sugar:number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply four comparable display intensities for iron, vitamin A, calcium and vitamin C in that order. Lettuce and bacon each have 0 to 5 layers. Sugar uses a normalized display multiplier in [0.1,2]. Do not supply grams. All layout dimensions are constants fitted to the printed figure.\",\"fields\":{\"bacon\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"lettuce\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"nutrients\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"sugar\":{\"max\":2,\"min\":0.1,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero nutrient level gives the palest shade. Omit layers with zero count.\"}},\"fields\":{\"bacon\":{\"meaning\":\"Displayed bacon layers.\",\"unit\":\"Layers\"},\"lettuce\":{\"meaning\":\"Displayed lettuce layers.\",\"unit\":\"Layers\"},\"nutrients\":{\"meaning\":\"Standardized color intensities for iron, vitamin A, calcium and vitamin C.\",\"unit\":\"Display intensity from 0 to 1\"},\"sugar\":{\"meaning\":\"Bottom bun width multiplier derived from sugar in the original design and used here as a display proxy.\",\"unit\":\"Dimensionless scale factor\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "nutrients": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            ]
+          },
+          "lettuce": {
+            "type": "integer",
+            "min": 0,
+            "max": 5
+          },
+          "bacon": {
+            "type": "integer",
+            "min": 0,
+            "max": 5
+          },
+          "sugar": {
+            "type": "number",
+            "min": 0.1,
+            "max": 2
+          }
+        },
+        "states": {
+          "zero": "Zero nutrient level gives the palest shade. Omit layers with zero count.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        },
+        "constraints": "Supply four comparable display intensities for iron, vitamin A, calcium and vitamin C in that order. Lettuce and bacon each have 0 to 5 layers. Sugar uses a normalized display multiplier in [0.1,2]. Do not supply grams. All layout dimensions are constants fitted to the printed figure."
+      },
+      "reference": {
+        "frozenAnchor": "edf2b597bc53-p008-1567f4ed28:1",
+        "referenceSource": {
+          "id": "edf2b597bc53-p008-1567f4ed28:1",
+          "paper": "MetaGlyph: Automatic Generation of Metaphoric Glyph-based Visualization",
+          "page": 8,
+          "figure": 6,
+          "panel": "generated example row 1, column 1"
+        },
+        "referenceRectangle": [
+          35,
+          36,
+          98,
+          91
+        ],
+        "bundle": "bundles/f0274a5a23098dee7b22071ba0c097c3cfbee636c8134bb1a073c71bef43bc5e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "meta-burger-nutrient",
+          "style": {
+            "template": {
+              "parts": [
+                {
+                  "role": "top",
+                  "shape": "dome",
+                  "cx": 0.0,
+                  "y": 0.0,
+                  "width": 82.22222,
+                  "height": 32.22222,
+                  "color": "#f5aa46",
+                  "count": 1,
+                  "curvature": 2.7
+                },
+                {
+                  "role": "lettuce",
+                  "shape": "pill",
+                  "cx": 0.0,
+                  "y": 32.22222,
+                  "width": 93.88889,
+                  "height": 8.61111,
+                  "color": "#90c75d",
+                  "count": 2
+                },
+                {
+                  "role": "bacon",
+                  "shape": "pill",
+                  "cx": 0.0,
+                  "y": 49.72222,
+                  "width": 81.66667,
+                  "height": 11.38889,
+                  "color": "#e9502c",
+                  "count": 1
+                },
+                {
+                  "role": "base",
+                  "shape": "pill",
+                  "cx": 0.0,
+                  "y": 61.38889,
+                  "width": 87.22222,
+                  "height": 17.77778,
+                  "color": "#f5a844",
+                  "count": 1
+                }
+              ],
+              "sugarRole": "base"
+            }
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "4b5c002c407a15741e7b9a41f6eb3c0d21c297a9778441bd96340f9fff5d0a37",
+        "imageSHA256": "c666e58152918b48499e34f35c565c716c7e5a0b85ca710c2ae4137df4792179"
+      }
+    }
+  }
+}

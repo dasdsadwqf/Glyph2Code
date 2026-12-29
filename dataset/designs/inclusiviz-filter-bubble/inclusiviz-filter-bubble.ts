@@ -73,7 +73,7 @@ function contextOf(context:Context={}) {
     (!p.dash||(point(p.dash)&&p.dash.every(positive))))&&
     Array.isArray(dots)&&dots.length<=16&&dots.every(p=>point(p.center)&&positive(p.radius)&&color(p.color))&&
     Array.isArray(texts)&&texts.length<=16&&texts.every(p=>text(p.text)&&point(p.position)&&positive(p.size)&&color(p.color)),
-  '原图引线或注释无效。');
+  'Invalid source leader or annotation.');
   return {leaders,dots,texts};
 }
 
@@ -124,7 +124,7 @@ function layoutEdge(start:Point,target:Point,width:number,share:number):Edge {
   const rise=ty-y, dx=tx-x;
   const mid:Point=[x+dx*.42,y+rise*.70];
   const distance=Math.hypot(tx-mid[0],ty-mid[1]);
-  ensure(distance>0,'目标位置必须区别于链接起点。');
+  ensure(distance>0,'Target must differ from the link origin.');
   const unit=[(tx-mid[0])/distance,(ty-mid[1])/distance] as const;
   const base:Point=[tx-unit[0]*width*1.25,ty-unit[1]*width*1.25];
   const left:Point=[base[0]-unit[1]*width*.90,base[1]+unit[0]*width*.90];
@@ -135,32 +135,32 @@ function layoutEdge(start:Point,target:Point,width:number,share:number):Edge {
 
 export function inclusiVizGeometry(input:InclusiVizData) {
   const variant=input?.variant;
-  ensure(variant==='bubble'||variant==='pie-link'||variant==='bar-arc','必须指定图 5 的一种设计。');
-  ensure(input.inputKind==='record'||input.inputKind==='display-proxy','输入来源无效。');
+  ensure(variant==='bubble'||variant==='pie-link'||variant==='bar-arc','Choose a design from Fig. 5.');
+  ensure(input.inputKind==='record'||input.inputKind==='display-proxy','Invalid input source.');
   const layout=input.inputKind==='record'?input.options:input.display;
-  ensure(layout&&point(layout.frame)&&layout.frame.every(positive),'画框无效。');
+  ensure(layout&&point(layout.frame)&&layout.frame.every(positive),'Invalid frame.');
   const blank={inputKind:input.inputKind,variant,frame:layout.frame,background:'#ffffff',
     bubble:null as Bubble|null, territory:null as Territory|null, groups:[] as Group[],
     flow:null as Arc|Edge|null, context:contextOf(), unknown:[] as (keyof RecordData)[]};
   if(input.inputKind==='display-proxy'){
     const m=input.display;
     ensure(input.record===null&&color(m.background)&&m.territory&&points(m.territory.points,3,256)&&
-      color(m.territory.color)&&Array.isArray(m.groups)&&m.groups.length<=24,'原窗的外形或显示数据无效。');
+      color(m.territory.color)&&Array.isArray(m.groups)&&m.groups.length<=24,'Invalid source shape or display data.');
     const kind=variant==='bubble'?'arc':variant==='pie-link'?'sector':'bar';
     ensure(m.groups.every(g=>g&&g.id===null&&g.value===null&&groupShape(kind,g)),
-      '原窗几何无效，显示估计不得指定未公开的原始比例或身份。');
+      'Invalid source geometry. Display estimates cannot specify unpublished ratios or identities.');
     const bubble=m.bubble;
     ensure((variant==='pie-link'&&!bubble)||(variant!=='pie-link'&&bubble&&point(bubble.center)&&
       positive(bubble.radius)&&color(bubble.fill)&&color(bubble.stroke)&&positive(bubble.strokeWidth)&&
       (!bubble.rim||(positive(bubble.rim.radius)&&positive(bubble.rim.width)&&color(bubble.rim.color)))&&
       (!bubble.outline||(coord(bubble.outline.start)&&positive(bubble.outline.sweep)&&bubble.outline.sweep<360))),
-    '原窗圆盘无效。');
+    'Invalid source window disc.');
     const flow=m.flow;
     ensure(flow&&(variant==='pie-link'&&flow.kind==='edge'&&points(flow.points,4,4)&&points(flow.head,3,3)&&
       (!flow.innerPoints||points(flow.innerPoints,4,4))&&
       positive(flow.outerWidth)&&positive(flow.innerWidth)&&flow.innerWidth<=flow.outerWidth&&
       color(flow.outerColor)&&color(flow.innerColor)||variant!=='pie-link'&&flow.kind==='arc'&&
-      groupShape('arc',{...flow,id:null,value:null})), '原窗访问弧或访问边无效。');
+      groupShape('arc',{...flow,id:null,value:null})), 'Invalid source visit arc or edge.');
     return {...blank,background:m.background,bubble:bubble??null,territory:m.territory,
       groups:[...m.groups],flow,context:contextOf(m.context)};
   }
@@ -169,13 +169,13 @@ export function inclusiVizGeometry(input:InclusiVizData) {
     (record.population===null||Number.isSafeInteger(record.population)&&record.population>=0)&&
     (record.community===null||text(record.community.id)&&color(record.community.color))&&
     (record.boundary===null||points(record.boundary,3,256)&&record.boundary.every(x=>x.every(c=>Math.abs(c)<=1))),
-  '人口、社区、归一边界或访问比例无效。');
+  'Invalid population, community, normalization bounds or visit share.');
   const shares=record.groups;
   if(shares!==null){
     ensure(Array.isArray(shares)&&shares.length>0&&shares.length<=24&&shares.every(g=>
       g&&text(g.id)&&fraction(g.share)&&color(g.color))&&new Set(shares.map(g=>g.id)).size===shares.length,
-    '群体份额、颜色或标识无效。');
-    ensure(Math.abs(shares.reduce((a,b)=>a+b.share,0)-1)<=1e-6,'群体份额的总和须为 1。');
+    'Invalid group share, color or ID.');
+    ensure(Math.abs(shares.reduce((a,b)=>a+b.share,0)-1)<=1e-6,'Group shares must sum to 1.');
   }
   const {population,community,boundary,visitShare}=record;
   const {center,areaPerResident,maxFlowWidth,flowArcLimitDegrees,target}=options;
@@ -184,12 +184,12 @@ export function inclusiVizGeometry(input:InclusiVizData) {
   const unknown=required.filter(k=>record[k]===null);
   let radius=options.radius??0;
   if(variant==='bubble'){
-    ensure(positive(areaPerResident),'气泡需要清晰的每居民面积尺度。');
+    ensure(positive(areaPerResident),'Specify bubble area per resident.');
     radius=population===null?0:Math.sqrt(population*areaPerResident/Math.PI);
-  }else ensure(positive(radius),'备选设计需要独立的显示半径。');
-  ensure(coord(radius),'人口与面积尺度使布局超出支持范围。');
-  if(variant==='pie-link')ensure(positive(maxFlowWidth)&&point(target),'饼图变体需要访问链接宽度上限和目标位置。');
-  if(variant==='bar-arc')ensure(positive(flowArcLimitDegrees)&&flowArcLimitDegrees<360,'比例条变体需要小于一周的可用访问角度。');
+  }else ensure(positive(radius),'Alternative design requires an independent display radius.');
+  ensure(coord(radius),'Population and area scales exceed layout limits.');
+  if(variant==='pie-link')ensure(positive(maxFlowWidth)&&point(target),'The pie variant requires an upper limit for visit link width and a target position.');
+  if(variant==='bar-arc')ensure(positive(flowArcLimitDegrees)&&flowArcLimitDegrees<360,'The proportional bar variant requires an available access angle of less than one revolution.');
   if(radius===0)return {...blank,unknown};
   const [cx,cy]=center;
   const bubble:Bubble|null=variant==='pie-link'?null:{center,radius,

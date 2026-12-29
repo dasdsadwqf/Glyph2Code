@@ -6,7 +6,7 @@ const result=computed(()=>{try{return {model:summaryGeometry(props.data),error:'
 const model=computed(()=>result.value.model);
 </script>
 <template>
- <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="数据驱动统计概括 glyph">
+ <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="Data-driven statistical summary glyph">
   <rect :width="data.frame[0]" :height="data.frame[1]" fill="white" />
   <template v-if="model?.kind==='bullet' && data.kind==='bullet'">
    <rect v-for="(band,i) in model.bands" :key="i" v-bind="band" />
@@ -24,6 +24,6 @@ const model=computed(()=>result.value.model);
    <rect v-bind="model.summary.box" fill="black" />
    <circle :cx="model.medianPoint[0]" :cy="model.medianPoint[1]" :r="data.medianRadius" fill="white" />
   </template>
-  <text v-if="result.error" :data-reference-error="result.error" x="4" y="18" font-size="12" fill="#a22">请检查数值顺序与有效范围</text>
+  <text v-if="result.error" :data-reference-error="result.error" x="4" y="18" font-size="12" fill="#a22">Check value order and range</text>
  </svg>
 </template>

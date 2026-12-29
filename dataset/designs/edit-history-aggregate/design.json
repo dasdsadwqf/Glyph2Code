@@ -1,0 +1,548 @@
+{
+  "designId": "edit-history-aggregate",
+  "description": {
+    "label": "Editing history · Aggregated revisions",
+    "checkedComponent": "EditHistoryAggregateGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Aggregate revisions with identical results and nearby timestamps, then group them by editor. For each editor, an inner disk depicts the representative revision and a halo shows the revision count.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A set of sentence revisions with identical outcomes and nearby times, subdivided by editor."
+      },
+      "fields": {
+        "data.options.byteArea": {
+          "evidence": "implementation",
+          "meaning": "Caller-specified disk area per byte.",
+          "unit": "Layout area units/byte"
+        },
+        "data.options.gap": {
+          "evidence": "implementation",
+          "meaning": "Minimum spacing between editor groups in new records.",
+          "unit": "Layout units"
+        },
+        "data.options.minMarkRadius": {
+          "evidence": "implementation",
+          "meaning": "Minimum visible radius of a representative disk with a known byte change.",
+          "unit": "Layout units"
+        },
+        "data.options.padding": {
+          "evidence": "implementation",
+          "meaning": "Space reserved between a new aggregate’s enclosing circle and its editor groups.",
+          "unit": "Layout units"
+        },
+        "data.options.revisionArea": {
+          "evidence": "implementation",
+          "meaning": "Caller-specified halo area per additional revision.",
+          "unit": "Layout area units/revision"
+        },
+        "data.record.editors": {
+          "evidence": "paper",
+          "meaning": "List of child records grouped by editor within the aggregate.",
+          "unit": null
+        },
+        "data.record.editors[].id": {
+          "evidence": "implementation",
+          "meaning": "Identifier distinguishing editor groups within one aggregate.",
+          "unit": null
+        },
+        "data.record.editors[].representative.byteDelta": {
+          "evidence": "paper",
+          "meaning": "Signed byte change in the representative revision. Positive means an increase and negative a decrease.",
+          "unit": "Bytes"
+        },
+        "data.record.editors[].representative.type": {
+          "evidence": "paper",
+          "meaning": "Representative edit type, including insertion, deletion, modification, and move.",
+          "unit": null
+        },
+        "data.record.editors[].revisionCount": {
+          "evidence": "paper",
+          "meaning": "Revision count for this editor in the aggregate.",
+          "unit": "Count"
+        },
+        "data.record.id": {
+          "evidence": "implementation",
+          "meaning": "Revision aggregate record ID.",
+          "unit": null
+        },
+        "data.source.cluster.radius": {
+          "evidence": "observed",
+          "meaning": "Displayed outer radius in the final schematic window, observed from PDF vectors.",
+          "unit": "Pixels"
+        },
+        "data.source.editors[].halo.radius": {
+          "evidence": "observed",
+          "meaning": "Displayed radius of a visible editor halo in the schematic window.",
+          "unit": "Pixels"
+        },
+        "data.source.editors[].representative.radius": {
+          "evidence": "observed",
+          "meaning": "Display radius of the inner disk for the representative revision in the schematic window.",
+          "unit": "Pixels"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Inner disk size for the representative revision",
+          "evidence": "paper",
+          "fields": [
+            "data.record.editors[].representative.byteDelta"
+          ],
+          "mapping": "Disk size encodes the magnitude of byte change in the representative revision. Color independently indicates direction."
+        },
+        {
+          "channel": "Inner disk color and center symbol",
+          "evidence": "paper",
+          "fields": [
+            "data.record.editors[].representative.byteDelta",
+            "data.record.editors[].representative.type"
+          ],
+          "mapping": "Red indicates an increase in bytes, blue a decrease, and green a move. Insertions carry a plus and deletions a cross. Ordinary modifications retain color alone."
+        },
+        {
+          "channel": "Editor halo",
+          "evidence": "paper",
+          "fields": [
+            "data.record.editors[].revisionCount"
+          ],
+          "mapping": "The halo encodes this editor’s revision count within the aggregate."
+        },
+        {
+          "channel": "Containment",
+          "evidence": "paper",
+          "fields": [
+            "data.record.editors"
+          ],
+          "mapping": "Enclose all editor groups in one aggregate circle."
+        },
+        {
+          "channel": "Inner disk area for new records",
+          "evidence": "implementation",
+          "fields": [
+            "data.record.editors[].representative.byteDelta",
+            "data.options.byteArea",
+            "data.options.minMarkRadius"
+          ],
+          "mapping": "Multiply absolute byte change by the area scale, convert to radius, and enforce the explicit minimum radius."
+        },
+        {
+          "channel": "Halo area for new records",
+          "evidence": "implementation",
+          "fields": [
+            "data.record.editors[].revisionCount",
+            "data.options.revisionArea"
+          ],
+          "mapping": "Add the specified area for each revision after the first. Omit the count halo if the revision count is unknown."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Arrange new records at equal angles while maintaining gaps. Group positions prevent overlaps.",
+          "role": "Editor group coordinates within the outer circle"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Process arrows and headings in Figure 4 explain the steps outside the corresponding source windows.",
+          "role": "Stage arrows and headings"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Edit-History Vis: An Interactive Visual Exploration and Analysis on Wikipedia Edit History",
+          "page": 4,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "edit-history-aggregate",
+        "propsType": "{ record: { \"id\": \"caller-edit-aggregate-4\"; \"editors\": Array<{ \"id\": \"example-editor-insert\" | \"example-editor-delete\" | \"example-editor-move\"; \"revisionCount\": number | null; \"representative\": { \"type\": \"insert\"; \"byteDelta\": number | null } | { \"type\": \"delete\"; \"byteDelta\": number | null } | { \"type\": \"modify\" | \"move\" | null; \"byteDelta\": number | null } | null }> | null } | null; context: { parameters: { \"byteArea\": number; \"revisionArea\": number; \"minMarkRadius\": number; \"gap\": number; \"padding\": number } }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "id": "caller-edit-aggregate-4",
+            "editors": [
+              {
+                "id": "example-editor-insert",
+                "revisionCount": 8,
+                "representative": {
+                  "type": "insert",
+                  "byteDelta": 347
+                }
+              },
+              {
+                "id": "example-editor-delete",
+                "revisionCount": 6,
+                "representative": {
+                  "type": "delete",
+                  "byteDelta": -229
+                }
+              },
+              {
+                "id": "example-editor-move",
+                "revisionCount": 9,
+                "representative": {
+                  "type": "move",
+                  "byteDelta": 0
+                }
+              }
+            ]
+          },
+          "context": {
+            "parameters": {
+              "byteArea": 2,
+              "revisionArea": 25,
+              "minMarkRadius": 2,
+              "gap": 2,
+              "padding": 5
+            }
+          }
+        },
+        "domain": {
+          "constraints": "Editor IDs are unique. Insertions have nonnegative changes and deletions nonpositive changes. Moves retain the zero-byte case. Keep the original grouping. Representative actions in the paper do not enumerate every revision.",
+          "fields": {
+            "record": {
+              "fields": {
+                "editors": {
+                  "items": {
+                    "fields": {
+                      "id": {
+                        "type": "enum",
+                        "values": [
+                          "example-editor-insert",
+                          "example-editor-delete",
+                          "example-editor-move"
+                        ]
+                      },
+                      "representative": {
+                        "nullable": true,
+                        "type": "union",
+                        "variants": [
+                          {
+                            "fields": {
+                              "byteDelta": {
+                                "max": 800,
+                                "min": 0,
+                                "nullable": true,
+                                "type": "integer"
+                              },
+                              "type": {
+                                "type": "enum",
+                                "values": [
+                                  "insert"
+                                ]
+                              }
+                            },
+                            "type": "object"
+                          },
+                          {
+                            "fields": {
+                              "byteDelta": {
+                                "max": 0,
+                                "min": -800,
+                                "nullable": true,
+                                "type": "integer"
+                              },
+                              "type": {
+                                "type": "enum",
+                                "values": [
+                                  "delete"
+                                ]
+                              }
+                            },
+                            "type": "object"
+                          },
+                          {
+                            "fields": {
+                              "byteDelta": {
+                                "max": 800,
+                                "min": -800,
+                                "nullable": true,
+                                "type": "integer"
+                              },
+                              "type": {
+                                "type": "enum",
+                                "values": [
+                                  "modify",
+                                  "move",
+                                  null
+                                ]
+                              }
+                            },
+                            "type": "object"
+                          }
+                        ]
+                      },
+                      "revisionCount": {
+                        "max": 20,
+                        "min": 0,
+                        "nullable": true,
+                        "type": "integer"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "maxItems": 3,
+                  "minItems": 0,
+                  "nullable": true,
+                  "sampleWithoutReplacement": true,
+                  "type": "array",
+                  "uniqueBy": [
+                    "id"
+                  ]
+                },
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "caller-edit-aggregate-4"
+                  ]
+                }
+              },
+              "nullable": true,
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {
+                "parameters": {
+                  "fields": {
+                    "byteArea": {
+                      "max": 4,
+                      "min": 0.8,
+                      "type": "number"
+                    },
+                    "gap": {
+                      "max": 6,
+                      "min": 1,
+                      "type": "number"
+                    },
+                    "minMarkRadius": {
+                      "max": 4,
+                      "min": 1,
+                      "type": "number"
+                    },
+                    "padding": {
+                      "max": 8,
+                      "min": 2,
+                      "type": "number"
+                    },
+                    "revisionArea": {
+                      "max": 75,
+                      "min": 10,
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "referenceGuard": "edit-history-aggregate",
+          "states": {
+            "empty": "Show the empty-set state for no editors.",
+            "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+            "null": "Counts, representative revisions or an entire record may be unknown.",
+            "zero": "Zero change indicates no bytes added or removed. Moves retain their category color."
+          }
+        },
+        "fields": {
+          "context.parameters": {
+            "meaning": "Explicit area scales for bytes and counts, minimum radius and margin.",
+            "unit": "SVG areas or lengths"
+          },
+          "record": {
+            "meaning": "Editors in the aggregate, revision counts, and categories and byte changes of representative edits.",
+            "unit": "IDs, counts and bytes"
+          }
+        },
+        "encoding": "Use one enclosing circle to show representative edits and cumulative revision volume for a group of editors.\nInner disk area varies with byte change for a representative action. Symbols distinguish insertion from deletion, red and blue show change direction, and green denotes moves. More revisions enlarge the halo.\nCalibrate inner disks, outer halos, and compact layout together.\nShow each editor as an inner disk and larger halo. Arrange multiple editors inside a common enclosing shape.\nAdditional rendering rules. Preserve editor array order. Zero-radius editors occupy no angular slot. Let n count occupied slots and R be the largest visible outer radius. For n≤1 use orbit radius 0, otherwise (R+gap/2)/sin(π/n). Space slots evenly clockwise from the top. Set enclosing radius to orbit radius plus R plus padding. Use fill #f1f7fb and include the outline in the frame. Fill halos #c7daeb and stroke the enclosing circle #4e83a6 at the smaller of one sixth of its radius and 0.35.\nThe display window is 256×256. Set the root SVG viewBox in the design coordinates below, center with xMidYMid meet, scale uniformly once, and leave margins transparent. If record or editors is null, the list is empty, or all visible radii are zero, return an empty SVG with viewBox -1 -1 2 2 and no enclosing circle, text, or placeholder. Take the following quantities from context.parameters. If the representative action or byteDelta is unknown, set inner radius r=0, otherwise r=max(minMarkRadius,√(|byteDelta|×byteArea/π)). Set additional revisions a=max(0,revisionCount−1), defaulting to 0 if unknown. For positive a×revisionArea draw a halo of radius √(r²+a×revisionArea/π). A halo without a representative action can still occupy a slot.\nCenter the enclosing circle at the origin with radius E and stroke width w. Use stroke centerline radius E−w/2 and a square viewBox centered at the origin with half-width and half-height E+w. At each position draw the halo before the inner disk. Use green #458b58 for moves, red #c85051 for insertions, and blue #4381ad for deletions. For other types use red for positive bytes, blue for negative, and #657184 for zero. Overlay a white + for insertion and a + rotated 45° for deletion, with arm length 0.36r, stroke width 0.13r, and round caps."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "caller-edit-aggregate-4"
+                ]
+              },
+              "editors": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "enum",
+                      "values": [
+                        "example-editor-insert",
+                        "example-editor-delete",
+                        "example-editor-move"
+                      ]
+                    },
+                    "revisionCount": {
+                      "type": "integer",
+                      "min": 0,
+                      "max": 20,
+                      "nullable": true
+                    },
+                    "representative": {
+                      "type": "union",
+                      "variants": [
+                        {
+                          "type": "object",
+                          "fields": {
+                            "type": {
+                              "type": "enum",
+                              "values": [
+                                "insert"
+                              ]
+                            },
+                            "byteDelta": {
+                              "type": "integer",
+                              "min": 0,
+                              "max": 800,
+                              "nullable": true
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "fields": {
+                            "type": {
+                              "type": "enum",
+                              "values": [
+                                "delete"
+                              ]
+                            },
+                            "byteDelta": {
+                              "type": "integer",
+                              "min": -800,
+                              "max": 0,
+                              "nullable": true
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "fields": {
+                            "type": {
+                              "type": "enum",
+                              "values": [
+                                "modify",
+                                "move",
+                                null
+                              ]
+                            },
+                            "byteDelta": {
+                              "type": "integer",
+                              "min": -800,
+                              "max": 800,
+                              "nullable": true
+                            }
+                          }
+                        }
+                      ],
+                      "nullable": true
+                    }
+                  }
+                },
+                "nullable": true,
+                "uniqueBy": [
+                  "id"
+                ],
+                "sampleWithoutReplacement": true
+              }
+            },
+            "nullable": true
+          },
+          "options": {
+            "type": "object",
+            "fields": {
+              "byteArea": {
+                "type": "number",
+                "min": 0.8,
+                "max": 4
+              },
+              "revisionArea": {
+                "type": "number",
+                "min": 10,
+                "max": 75
+              },
+              "minMarkRadius": {
+                "type": "number",
+                "min": 1,
+                "max": 4
+              },
+              "gap": {
+                "type": "number",
+                "min": 1,
+                "max": 6
+              },
+              "padding": {
+                "type": "number",
+                "min": 2,
+                "max": 8
+              }
+            }
+          }
+        },
+        "constraints": "Editor IDs are unique. Insertions have nonnegative changes and deletions nonpositive changes. Moves retain the zero-byte case. Keep the original grouping. Representative actions in the paper do not enumerate every revision.",
+        "states": {
+          "zero": "Zero change indicates no bytes added or removed. Moves retain their category color.",
+          "null": "Counts, representative revisions or an entire record may be unknown.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Show the empty-set state for no editors."
+        },
+        "referenceGuard": "edit-history-aggregate"
+      },
+      "reference": {
+        "frozenAnchor": "59e3422e90d2-p004-43eb59deb1:4",
+        "referenceSource": {
+          "id": "59e3422e90d2-p004-43eb59deb1:4",
+          "paper": "Edit-History Vis: An Interactive Visual Exploration and Analysis on Wikipedia Edit History",
+          "page": 4,
+          "figure": 4,
+          "panel": "Aggregation glyph"
+        },
+        "referenceRectangle": [
+          484,
+          18,
+          583,
+          119
+        ],
+        "bundle": "bundles/95fac1848dafd3e5e56e30c8c6b4ee74bfead8a52d6178416d0a01db226191b2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "edit-history-aggregate",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "source": null
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "c9b7c2d00d75b343fd8a70e7cafde5fabaa04c8a55b4980a353338aa9736f42d",
+        "imageSHA256": "2fa024d67c061c023ab94bf13eccd458bf81c71347030b0423f41d0eef485b88",
+        "recordKeys": [
+          "record",
+          "options"
+        ]
+      }
+    }
+  }
+}

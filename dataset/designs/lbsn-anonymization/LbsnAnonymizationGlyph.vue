@@ -12,7 +12,7 @@ watch(()=>props.data,data=>{
 </script>
 
 <template>
-  <svg v-if="model" :viewBox="'0 0 '+model.frame.join(' ')" role="img" aria-label="匿名化前后节点度或匿名位置位移"
+  <svg v-if="model" :viewBox="'0 0 '+model.frame.join(' ')" role="img" aria-label="Node degree before and after anonymization or location displacement"
     data-lbsn-anonymization :data-input-kind="model.inputKind" :data-lbsn-variant="model.variant"
     :data-lbsn-degree-change="model.change" :data-unknown-fields="model.unknown.join(',')" style="overflow:hidden">
     <rect :width="model.frame[0]" :height="model.frame[1]" :fill="model.background" />

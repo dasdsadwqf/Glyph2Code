@@ -1,0 +1,213 @@
+{
+  "designId": "eye-flower",
+  "description": {
+    "label": "EyeFlower · Classification confidence",
+    "checkedComponent": "EyeFlowerGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "Category petals and a fixation thumbnail depict classifier output for one fixation.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One fixation and its candidate classes."
+      },
+      "fields": {
+        "colors": {
+          "evidence": "paper",
+          "meaning": "Palette in the same order as the classes.",
+          "unit": null
+        },
+        "confidence": {
+          "evidence": "observed",
+          "meaning": "Classification confidence by class. Current display values are inferred from petal extension.",
+          "unit": "Relative value"
+        },
+        "originalClassifierOutputs": {
+          "evidence": "unknown",
+          "meaning": "Original model probabilities by class, class index mapping and actual threshold.",
+          "unit": null
+        },
+        "threshold": {
+          "evidence": "implementation",
+          "meaning": "Current preset threshold for displaying inner petals.",
+          "unit": null
+        },
+        "thumbnail": {
+          "evidence": "paper",
+          "meaning": "Local image at the fixation point.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Angular position and color of petals",
+          "evidence": "paper",
+          "fields": [
+            "colors"
+          ],
+          "mapping": "Each petal represents one class. Angular slots and colors distinguish classes."
+        },
+        {
+          "channel": "Radial extent of inner petals",
+          "evidence": "paper",
+          "fields": [
+            "confidence",
+            "threshold"
+          ],
+          "mapping": "Higher confidence extends the visible inner region farther outward. Inner petals are hidden below the threshold."
+        },
+        {
+          "channel": "Central image",
+          "evidence": "paper",
+          "fields": [
+            "thumbnail"
+          ],
+          "mapping": "The center shows a thumbnail of the image at this fixation."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Empty outer petals reserve class slots. The schematic and interface variants use scaled or clipped inner petals.",
+          "role": "Outer petals and clipping style"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Active Gaze Labeling: Visualization for Trust Building",
+          "page": 2,
+          "figure": 1,
+          "pdfSha256": "091e4e05570d8b8e14b89c3375741282d88afc118f7c7df27dcfe8fd00e7ffd5"
+        },
+        {
+          "paper": "Active Gaze Labeling: Visualization for Trust Building",
+          "page": 6,
+          "figure": 7,
+          "pdfSha256": "091e4e05570d8b8e14b89c3375741282d88afc118f7c7df27dcfe8fd00e7ffd5"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "eye-flower",
+        "options": {},
+        "example": {
+          "confidence": [
+            0.2784,
+            0.102,
+            0.2405,
+            0.0602,
+            0.0,
+            0.0,
+            0.0,
+            0.0649,
+            0.2517
+          ],
+          "threshold": 0.02,
+          "rotation": 0.074,
+          "innerMode": "clipped"
+        },
+        "encoding": "Reconstruct one fixation using category petals and a fixation thumbnail.\nMultiply confidence by the distance from the thumbnail edge to the outer petal tip to locate the inner petal endpoint. Space slots equally by angle. Hide inner petals below the visibility threshold.\nDraw the petal only for values greater than or equal to the threshold.\nRotate all petals together while preserving equal-angle slot order.\nBoth forms share the same radial limit. Truncation retains the corresponding cross section of the outer petal outline.\nRetain fixed gray outer petals and overlay their bases with a circular crop of the original thumbnail at the center. Use the project’s frozen reference thumbnail as an offline fixture. Fit the outer petals and strokes completely within the evaluation viewport for every valid rotation.\nScope. Only the nine-slot display proxy and frozen fixation thumbnail from Figure 1(B). Figure 7 confirms the categories, inner petal growth with intensity, and hiding below threshold. Actual model probabilities and threshold are unknown. Do not interpret independent inputs as normalized joint probabilities.\nThe following rendering rules take precedence over the summary. The fixation thumbnail is a fixed layer independent of input. Only the reference side has the original image. Approximate the central pattern of the public example with local SVG primitives clipped to a circle. Do not link or embed bitmaps. Keep each petal independently responsive to data. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[110,110.166],\"radius\":106.109,\"thumbnailRadius\":52.1,\"colors\":[\"#fb8072\",\"#b4d770\",\"#773f11\",\"#efc9db\",\"#8ab6af\",\"#aea4c9\",\"#9ea2b6\",\"#9bbacf\",\"#ffffb3\"],\"backdrop\":\"#cccccc\",\"outline\":\"#aaaaaa\"}. The public example uses viewBox 0 0 220 225. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"confidence\": Array<number>; \"threshold\": number; \"rotation\": number; \"innerMode\"?: \"scaled\" | \"clipped\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: EyeFlowerData, with a fixed central gaze thumbnail and nine-category palette\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Provide independent display intensities in [0,1] for nine fixed color slots. Do not interpret them as actual classification probabilities.\",\"fields\":{\"confidence\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":9,\"minItems\":9,\"type\":\"array\"},\"innerMode\":{\"optional\":true,\"type\":\"enum\",\"values\":[\"scaled\",\"clipped\"]},\"rotation\":{\"max\":360,\"min\":-360,\"type\":\"number\"},\"threshold\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Use an array of exactly nine categories.\",\"missing\":\"Default to scaled when shape is omitted. Supply all other inputs explicitly.\",\"null\":\"The renderer requires normalized confidence values. Record unknown source probabilities in the provenance qualifiers.\",\"zero\":\"At positive thresholds hide petals of zero confidence. At threshold zero apply the component's equality rule.\"}},\"fields\":{\"confidence\":{\"meaning\":\"Independent inner petal intensities for nine fixed slots. These are visual proxies rather than a joint class probability distribution.\",\"unit\":\"Dimensionless normalized fraction\"},\"innerMode\":{\"meaning\":\"Inner petal shape by uniform scaling or truncation of the outer petal\",\"unit\":\"Category\"},\"rotation\":{\"meaning\":\"Overall starting angle for the fixed category color slots\",\"unit\":\"Degrees\"},\"threshold\":{\"meaning\":\"Minimum visible confidence for an inner petal\",\"unit\":\"Dimensionless normalized fraction\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "confidence": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            },
+            "minItems": 9,
+            "maxItems": 9
+          },
+          "threshold": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "rotation": {
+            "type": "number",
+            "min": -360,
+            "max": 360
+          },
+          "innerMode": {
+            "type": "enum",
+            "values": [
+              "scaled",
+              "clipped"
+            ],
+            "optional": true
+          }
+        },
+        "constraints": "Provide independent display intensities in [0,1] for nine fixed color slots. Do not interpret them as actual classification probabilities.",
+        "states": {
+          "zero": "At positive thresholds hide petals of zero confidence. At threshold zero apply the component's equality rule.",
+          "null": "The renderer requires normalized confidence values. Record unknown source probabilities in the provenance qualifiers.",
+          "missing": "Default to scaled when shape is omitted. Supply all other inputs explicitly.",
+          "empty": "Use an array of exactly nine categories."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "091e4e05570d-p002-8c63a7d821:1",
+        "referenceSource": {
+          "id": "091e4e05570d-p002-8c63a7d821:1",
+          "paper": "Active Gaze Labeling: Visualization for Trust Building",
+          "page": 2,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          49,
+          118,
+          121,
+          193
+        ],
+        "bundle": "bundles/d39aa3c57a5933cc7e1eee7bfa6e8e8cf4dbd7a885ba803487645f42038d744b.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": true,
+        "payload": {
+          "design": "eye-flower",
+          "style": {
+            "data": {
+              "frame": [
+                220,
+                225
+              ],
+              "center": [
+                110,
+                110.166
+              ],
+              "radius": 106.109,
+              "thumbnailRadius": 52.1,
+              "colors": [
+                "#fb8072",
+                "#b4d770",
+                "#773f11",
+                "#efc9db",
+                "#8ab6af",
+                "#aea4c9",
+                "#9ea2b6",
+                "#9bbacf",
+                "#ffffb3"
+              ],
+              "backdrop": "#cccccc",
+              "outline": "#aaaaaa",
+              "thumbnail": "__LOCAL__eye-flower.webp__"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [
+          "eye-flower.webp"
+        ],
+        "contractSHA256": "c46e06ee7b692fcecb68eeb076abf8c0863aef4ccb144d36c7c8023b2ed10d53",
+        "imageSHA256": "a91542a0a067e522cf084a1f9001f733cf71a15b74ee57e5803b5b67d60873d5"
+      }
+    }
+  }
+}

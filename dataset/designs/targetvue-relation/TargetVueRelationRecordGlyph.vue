@@ -38,7 +38,7 @@ const matrix = computed(() => {
     :viewBox="geometry.viewBox"
     :overflow="geometry.clipToFrame ? 'hidden' : undefined"
     role="img"
-    :aria-label="geometry.focusId === null ? 'TargetVue 用户关系' : `TargetVue 用户 ${geometry.focusId} 的关系`"
+    :aria-label="geometry.focusId === null ? 'TargetVue user relationships' : `TargetVue User ${geometry.focusId} ’s relationships`"
     :data-input-kind="geometry.inputKind"
     :data-state="geometry.state"
     :data-record-id="geometry.recordId ?? undefined"

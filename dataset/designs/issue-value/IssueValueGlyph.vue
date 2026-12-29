@@ -14,7 +14,7 @@ const viewBox = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" aria-label="缺陷传播判据 glyph">
+  <svg :viewBox="viewBox" role="img" aria-label="Defect propagation criterion glyph">
     <g data-issue-state :transform="`translate(${data.center[0]} ${data.center[1]})`">
       <circle :r="data.radius*.93" fill="white" stroke="#888" :stroke-width="data.radius*.213" />
       <circle v-if="!shape.symbol" :r="data.radius*.748" :fill="shape.fill" data-issue-fill />

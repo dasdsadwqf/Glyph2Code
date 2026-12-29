@@ -50,7 +50,7 @@ const sectors = computed(() => {
 
 <template>
   <svg class="rnnvis-glyph" :viewBox="`0 0 ${data.frame.join(' ')}`" role="img"
-    aria-label="RNNVis 隐藏状态">
+    aria-label="RNNVis hidden state">
     <template v-if="'clusters' in data">
       <rect v-bind="plot" fill="white" :stroke="data.barStyle.stroke"
         :stroke-width="data.barStyle.strokeWidth" :stroke-opacity="data.borderOpacity" />

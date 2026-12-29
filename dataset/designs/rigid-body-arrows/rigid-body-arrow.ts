@@ -86,32 +86,32 @@ export interface RigidBodyArrowGeometry {
 
 function vector2(v: Point): Point {
   if (!Array.isArray(v) || v.length !== 2 || ![v[0],v[1]].every(Number.isFinite)) {
-    throw new Error('二维几何需要两个有限坐标');
+    throw new Error('Planar geometry requires two finite coordinates');
   }
   return [v[0],v[1]];
 }
 
 function vector3(v: Vec3): Vec3 {
   if (!Array.isArray(v) || v.length !== 3 || ![v[0],v[1],v[2]].every(Number.isFinite)) {
-    throw new Error('三维记录需要三个有限分量');
+    throw new Error('Three-dimensional records require three finite components');
   }
   return [v[0],v[1],v[2]];
 }
 
 function frameView(frame: Point): RigidBodyArrowGeometry['viewBox'] {
   const [w,h] = vector2(frame);
-  if (w <= 0 || h <= 0) throw new Error('箭头画布宽高须为正数');
+  if (w <= 0 || h <= 0) throw new Error('Arrow canvas dimensions must be positive');
   return [0,0,w,h];
 }
 
 function paintOptions(p: Paint): Required<Paint> {
   if (!p || typeof p.stroke !== 'string' || !/^#[0-9a-f]{6}$/i.test(p.stroke)) {
-    throw new Error('箭头线条颜色须是六位十六进制 RGB');
+    throw new Error('Arrow strokes require six-digit hexadecimal RGB colors');
   }
   const hiddenDash = p.hiddenDash ?? p.strokeWidth*2;
   const tailDash = p.tailDash ?? hiddenDash*2;
   if (![p.strokeWidth,hiddenDash,tailDash].every(n => Number.isFinite(n) && n > 0)) {
-    throw new Error('线宽与隐藏边虚线尺寸须有限且为正');
+    throw new Error('Stroke width and hidden edge dash size must be finite and positive');
   }
   return { stroke: p.stroke, strokeWidth: p.strokeWidth, hiddenDash, tailDash };
 }
@@ -123,7 +123,7 @@ const cross = (a: Vec3,b: Vec3): Vec3 => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2
 const norm = (v: Vec3) => Math.hypot(...v);
 
 function coord([x,y]: Point): string {
-  if (!Number.isFinite(x) || !Number.isFinite(y)) throw new Error('箭头投影超出可显示范围');
+  if (!Number.isFinite(x) || !Number.isFinite(y)) throw new Error('Arrow projection exceeds the display range');
   return `${x} ${y}`;
 }
 
@@ -156,7 +156,7 @@ function observedMarks(data: RigidBodyArrowDisplay, tail: Point, tip: Point, len
     const hiddenTip = shape.hiddenTipInset ?? 0;
     if (!Number.isFinite(hiddenTip) || hiddenTip < 0 || hiddenTip >= length
       || !Number.isFinite(al*bb-ab*bl) || al*bb-ab*bl === 0) {
-      throw new Error('金字塔观测底面和隐藏边终点无效');
+      throw new Error('Invalid observed pyramid base or hidden edge endpoints');
     }
     const left = local(tail,-(al+bl)/2,-(ab+bb)/2);
     const near = local(tail,(al-bl)/2,(ab-bb)/2);
@@ -168,7 +168,7 @@ function observedMarks(data: RigidBodyArrowDisplay, tail: Point, tip: Point, len
   }
   const { headLength,headWidth } = shape;
   if (![headLength,headWidth].every(v => Number.isFinite(v) && v > 0) || headLength > length) {
-    throw new Error('观测箭头头部长度或宽度无效');
+    throw new Error('Invalid observed arrowhead length or width');
   }
   const base = local(tip,0,headLength);
   const radius = headWidth/2;
@@ -177,7 +177,7 @@ function observedMarks(data: RigidBodyArrowDisplay, tail: Point, tip: Point, len
   } else if (shape.kind === 'cross-head') {
     const { frontDrop,backRise,backWidth } = shape;
     if (![frontDrop,backRise,backWidth].every(v => Number.isFinite(v) && v >= 0) || backWidth <= 0) {
-      throw new Error('十字箭头的观测前后折面尺寸无效');
+      throw new Error('Invalid observed front or rear facet dimensions for cross arrow');
     }
     segment(marks,'cross-rear',polylines([base,local(base,-backWidth/2,-backRise),tip,local(base,backWidth/2,-backRise),base]),paint.hiddenDash);
     segment(marks,'cross-front',polylines([tail,base,local(base,-radius,frontDrop),tip,local(base,radius,frontDrop),base,tip]));
@@ -185,7 +185,7 @@ function observedMarks(data: RigidBodyArrowDisplay, tail: Point, tip: Point, len
     const { shaftDiameter,headRimDepth,shaftCapDepth } = shape;
     if (![shaftDiameter,headRimDepth,shaftCapDepth].every(v => Number.isFinite(v) && v >= 0)
       || shaftDiameter <= 0 || shaftDiameter > headWidth) {
-      throw new Error('锥形箭头的观测边缘和轴径无效');
+      throw new Error('Invalid observed conical arrow edges or shaft diameter');
     }
     const shaftRadius = shaftDiameter/2;
     segment(marks,'cone-rim-rear',lensHalf((x,y) => local(base,x,y),radius,-headRimDepth),paint.hiddenDash);
@@ -202,14 +202,14 @@ function observedMarks(data: RigidBodyArrowDisplay, tail: Point, tip: Point, len
 
 function displayGeometry(data: RigidBodyArrowDisplay): RigidBodyArrowGeometry {
   const variant = data.shape?.kind;
-  if (!VARIANTS.includes(variant)) throw new Error('需要四种之一的观测箭头样式');
+  if (!VARIANTS.includes(variant)) throw new Error('Choose one of the four observed arrow styles');
   if (data.sourceKey !== undefined && (typeof data.sourceKey !== 'string' || !data.sourceKey.trim())) {
-    throw new Error('来源标识符无效');
+    throw new Error('Invalid source ID');
   }
   const viewBox = frameView(data.frame);
   const tail = vector2(data.tail), tip = vector2(data.tip);
   const apparentLength = Math.hypot(tip[0]-tail[0],tip[1]-tail[1]);
-  if (!Number.isFinite(apparentLength) || apparentLength <= 0) throw new Error('观测箭头需要非零有限轴线');
+  if (!Number.isFinite(apparentLength) || apparentLength <= 0) throw new Error('Observed arrow requires a finite nonzero axis');
   const paint = paintOptions(data.paint);
   return {
     inputKind: 'display-proxy', variant, viewBox, state: 'display-observed', tail, tip, magnitude: null,
@@ -218,8 +218,8 @@ function displayGeometry(data: RigidBodyArrowDisplay): RigidBodyArrowGeometry {
 }
 
 function rawOptions(o: RigidBodyArrowOptions) {
-  if (!o || !VARIANTS.includes(o.variant)) throw new Error('选择有效的箭头样式');
-  if (!o.camera || !Number.isFinite(o.camera.scale) || o.camera.scale <= 0) throw new Error('相机需要有限的正投影缩放');
+  if (!o || !VARIANTS.includes(o.variant)) throw new Error('Choose a valid arrow style');
+  if (!o.camera || !Number.isFinite(o.camera.scale) || o.camera.scale <= 0) throw new Error('Camera requires a finite positive orthographic scale');
   const viewBox = frameView(o.camera.frame);
   const center = vector2(o.camera.center);
   const angles = vector3(o.camera.anglesDeg);
@@ -227,17 +227,17 @@ function rawOptions(o: RigidBodyArrowOptions) {
   const headWidth = o.headWidthFraction;
   const shaftDiameter = o.shaftDiameterFraction ?? headWidth/4;
   const roll = o.headRollDeg ?? (o.variant === 'cross-head' || o.variant === 'pyramid-shaped' ? 45 : 0);
-  if (!Number.isFinite(headLength) || headLength <= 0 || headLength > 1) throw new Error('相对头部长度须在 (0,1] 内');
-  if (!Number.isFinite(headWidth) || headWidth <= 0 || !Number.isFinite(roll)) throw new Error('头部宽度和滚转角须有效');
+  if (!Number.isFinite(headLength) || headLength <= 0 || headLength > 1) throw new Error('Relative head length must be in (0,1]');
+  if (!Number.isFinite(headWidth) || headWidth <= 0 || !Number.isFinite(roll)) throw new Error('Require valid head width and roll angle');
   if (o.variant === 'cone-head' && (!Number.isFinite(shaftDiameter) || shaftDiameter <= 0 || shaftDiameter > headWidth)) {
-    throw new Error('锥形箭轴直径须为正且不宽于头部');
+    throw new Error('Conical arrow shaft diameter must be positive and no wider than the head');
   }
   const rotate = tensorCamera(angles[0]%360,angles[1]%360,angles[2]%360);
   const scale = o.camera.scale;
   const project = (v: Vec3): Point => {
     const [x,y,z] = rotate(v);
     const pt: Point = [center[0]+scale*x,center[1]-scale*y];
-    if (![...pt,z].every(Number.isFinite)) throw new Error('箭头相机投影超出可显示范围');
+    if (![...pt,z].every(Number.isFinite)) throw new Error('Arrow camera projection exceeds the display range');
     return pt;
   };
   return { variant:o.variant, viewBox, paint:paintOptions(o.paint), project, rotate, scale,
@@ -263,7 +263,7 @@ function rawMarks(
   const a = plus(times(u,Math.cos(roll)),times(v,Math.sin(roll)));
   const b = plus(times(v,Math.cos(roll)),times(u,-Math.sin(roll)));
   const radius = magnitude*(config.headWidth/2);
-  if (!Number.isFinite(radius) || radius <= 0) throw new Error('箭头尺寸超出可显示范围');
+  if (!Number.isFinite(radius) || radius <= 0) throw new Error('Arrow dimensions exceed the display range');
   const marks: Mark[] = [];
   if (variant === 'pyramid-shaped') {
     const corners = [[-1,-1],[1,-1],[1,1],[-1,1]].map(([s,t]) => plus(times(a,s!*radius),times(b,t!*radius)));
@@ -310,7 +310,7 @@ function rawMarks(
 }
 
 function recordGeometry({ record,options }: RigidBodyArrowRecordInput): RigidBodyArrowGeometry {
-  if (!record) throw new Error('需要箭头起点和向量记录');
+  if (!record) throw new Error('Provide an arrow origin and vector record');
   const config = rawOptions(options);
   const origin = vector3(record.origin);
   const direction = record.vector === null ? null : vector3(record.vector);
@@ -321,11 +321,11 @@ function recordGeometry({ record,options }: RigidBodyArrowRecordInput): RigidBod
   };
   if (direction === null) return initial;
   const magnitude = norm(direction);
-  if (!Number.isFinite(magnitude)) throw new Error('向量幅度超出可显示范围');
+  if (!Number.isFinite(magnitude)) throw new Error('Vector magnitude outside display range');
   if (magnitude === 0) return { ...initial,state:'zero',tip:tail,magnitude,apparentLength:0 };
   const tip = config.project(plus(origin,direction));
   const apparentLength = Math.hypot(tip[0]-tail[0],tip[1]-tail[1]);
-  if (!Number.isFinite(apparentLength) || !Number.isFinite(magnitude*config.scale)) throw new Error('箭头长度超出可显示范围');
+  if (!Number.isFinite(apparentLength) || !Number.isFinite(magnitude*config.scale)) throw new Error('Arrow length exceeds the display range');
   const state = apparentLength <= magnitude*config.scale*1e-12 ? 'end-on' : 'ready';
   return { ...initial,state,tip,magnitude,apparentLength,marks:rawMarks(origin,direction,magnitude,config,tail,tip) };
 }
@@ -333,7 +333,7 @@ function recordGeometry({ record,options }: RigidBodyArrowRecordInput): RigidBod
 export function rigidBodyArrowGeometry(data: RigidBodyArrowInput): RigidBodyArrowGeometry {
   if (data?.inputKind === 'record') return recordGeometry(data);
   if (data?.inputKind === 'display-proxy') return displayGeometry(data);
-  throw new Error('需要三维向量记录或原窗投影观测');
+  throw new Error('Provide a three-dimensional vector record or projection observations from the source window');
 }
 
 export function rigidBodyArrowViewport(model: RigidBodyArrowGeometry) {

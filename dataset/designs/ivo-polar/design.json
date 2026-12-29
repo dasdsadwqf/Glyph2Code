@@ -1,0 +1,321 @@
+{
+  "designId": "ivo-polar",
+  "description": {
+    "label": "GPUVis · Polar bars",
+    "checkedComponent": "IvoPolarGlyph.vue",
+    "verifiedInstances": 55,
+    "semantics": {
+      "summary": "A polar bar glyph for a file hierarchy node uses sector, radius and cyan intensity to encode four interface fields.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One node in a file hierarchy or several such nodes side by side in a fixed crop."
+      },
+      "fields": {
+        "radius": {
+          "evidence": "implementation",
+          "meaning": "Displayed outer circle radius, also the maximum radius of the component's four bars.",
+          "unit": "Pixels"
+        },
+        "values[]": {
+          "evidence": "observed",
+          "meaning": "The four polar bars' 8-bit display codes. The dataflow panel in Fig. 11 labels all four fields Integer. Original file values, units and functions and ranges mapping values to codes were not recovered.",
+          "unit": "0–255 display code"
+        },
+        "values[0]": {
+          "evidence": "inferred",
+          "meaning": "Display code for size in the 0–78.75° screen sector. Original value and units are unknown.",
+          "unit": "0–255 display code"
+        },
+        "values[1]": {
+          "evidence": "inferred",
+          "meaning": "Display code for index in the 78.75–168.75° screen sector. Original value and units are unknown.",
+          "unit": "0–255 display code"
+        },
+        "values[2]": {
+          "evidence": "inferred",
+          "meaning": "Display code for namesize in the 168.75–258.75° screen sector. Original value and units are unknown.",
+          "unit": "0–255 display code"
+        },
+        "values[3]": {
+          "evidence": "inferred",
+          "meaning": "Display code for last in the 258.75–360° screen sector. Original value and units are unknown.",
+          "unit": "0–255 display code"
+        },
+        "nativeProjection.center": {
+          "evidence": "observed",
+          "meaning": "Node center registered to the original native grid.",
+          "unit": "Native pixels"
+        },
+        "nativeProjection.barScale": {
+          "evidence": "inferred",
+          "meaning": "Common radius scale for published cyan sectors, calibrated from other complete source crops.",
+          "unit": "Native pixels"
+        },
+        "nativeProjection.outlineRadius": {
+          "evidence": "observed",
+          "meaning": "Node outline radius, retaining the existing independent measurement.",
+          "unit": "Native pixels"
+        },
+        "nativeContext.center": {
+          "evidence": "observed",
+          "meaning": "Native center of a neighboring node behind the current node in this crop.",
+          "unit": "Native pixels"
+        },
+        "nativeContext.outlineRadius": {
+          "evidence": "observed",
+          "meaning": "Radius of the neighboring node's circular outline.",
+          "unit": "Native pixels"
+        },
+        "nativeContext.values[]": {
+          "evidence": "observed",
+          "meaning": "Display codes for visible attributes of the neighboring node. Nulls remain unknown.",
+          "unit": "0–255 display code"
+        },
+        "nativeEdges[]": {
+          "evidence": "observed",
+          "unit": "Pixels in the original embedded figure",
+          "meaning": "Segment endpoints mark verifiable links visible outside node circles. Generate uniform black lines using the published pixel centers."
+        },
+        "nativeStack[]": {
+          "evidence": "observed",
+          "unit": null,
+          "meaning": "Infer the confirmed order of rear neighboring circles from the lightness of black rims under pale gray masks. Retain visible codes for each circle."
+        },
+        "nativeRefinement.rimProfile": {
+          "evidence": "inferred",
+          "unit": "Pixels in the original embedded figure",
+          "meaning": "Center correction, contour radius offset and rim half-width calibrated from eight independent control nodes."
+        },
+        "nativeRefinement.maskedEdges[]": {
+          "evidence": "observed",
+          "unit": "Pixels in the original embedded figure",
+          "meaning": "For links visible through light gray disks record only verifiable endpoints and half-widths. Reserve interleaved sample columns on the same segment for validation."
+        },
+        "nativeStack[].fadedSectorCode": {
+          "evidence": "inferred",
+          "unit": "0–255 display code",
+          "meaning": "Reconstruct visible cyan per crop using neighboring radii and overlying light gray disks. Fill only when both interleaved pixel groups yield a unique matching result."
+        },
+        "ivoNativeStacks[].equivalentDisplayCodeRanges": {
+          "meaning": "Neighbor layer code range verified from published ink colors and radii. Display only code intervals verified in frozen viewports.",
+          "unit": "0–255 display code",
+          "evidence": "inferred"
+        },
+        "ivoNativeRefinements.primaryStackIndex": {
+          "meaning": "Number of neighboring layers drawn before the editable main node. Black lines turn gray through translucent disks, allowing local depth order checks.",
+          "unit": null,
+          "evidence": "observed"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Fixed sector positions",
+          "evidence": "inferred",
+          "fields": [
+            "values[0]",
+            "values[1]",
+            "values[2]",
+            "values[3]"
+          ],
+          "mapping": "Fig. 11 sets screen right to 0°. The four clockwise sectors correspond to size, index, namesize and last. The order is inferred by comparing bar display values for the same file hierarchy in Fig. 12."
+        },
+        {
+          "channel": "Radii of the four directional bars",
+          "evidence": "implementation",
+          "fields": [
+            "values[]",
+            "radius"
+          ],
+          "mapping": "Each display code linearly controls its sector radius relative to the outer circle."
+        },
+        {
+          "channel": "Cyan brightness",
+          "evidence": "implementation",
+          "fields": [
+            "values[]"
+          ],
+          "mapping": "Each display code sets both the green and blue channel values."
+        },
+        {
+          "channel": "Native discrete position and radius of cyan sectors",
+          "evidence": "inferred",
+          "fields": [
+            "nativeProjection.center",
+            "nativeProjection.barScale",
+            "values[]"
+          ],
+          "mapping": "Assign sectors by native pixel center relative to node center. Divide the code by 255 and multiply by the shared radius. Retain the outer radius separately from this scale."
+        },
+        {
+          "evidence": "observed",
+          "channel": "Neighboring sector lengths and fills",
+          "fields": [
+            "nativeContext.values[]"
+          ],
+          "mapping": "Draw neighboring nodes using the same radius and cyan brightness rules. Edit the main node independently."
+        },
+        {
+          "channel": "Cyan and visible radius under the mask",
+          "fields": [
+            "ivoNativeStacks[].equivalentDisplayCodeRanges"
+          ],
+          "mapping": "Generate neighboring layers using verified code intervals on the same visible color scale. Display the lower bound of each interval. Exact original codes and file attributes are unknown.",
+          "evidence": "inferred"
+        },
+        {
+          "channel": "Local depth order",
+          "fields": [
+            "ivoNativeRefinements.primaryStackIndex"
+          ],
+          "mapping": "Draw translucent disks, outlines and sectors in verified overlap order. Edit the main node independently.",
+          "evidence": "observed"
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The outer circle bounds the node and links show file hierarchy relationships. Both provide visual context for one node.",
+          "role": "Node outline and background links"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Panel D0–D3 in Fig. 11 lists index, size, last, namesize. Fig. 12 lists size, last, namesize, index. All four fields are Integer. This is the dataflow selector order. Display slot order requires visual cross-checking.",
+          "role": "Dataflow configuration panel"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The file path, raw values of all four fields, units, normalization and relationship between rendering quantization across views remain unrecovered.",
+          "role": "File path and original fields"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Leave the code unknown when no bar is visible. Do not interpret missing ink due to occlusion or quantization as 0.",
+          "role": "No visible ink"
+        },
+        {
+          "evidence": "observed",
+          "role": "Observed local depth relationships",
+          "meaning": "In five fixed source crops draw neighboring circles confirmed by held-out pixels to lie behind the main node."
+        },
+        {
+          "role": "Visible background links",
+          "evidence": "observed",
+          "meaning": "Draw the original file hierarchy links separately beneath the nodes. Exposed fragments do not encode any of the four data sectors."
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Towards Utilizing GPUs in Information Visualization: A Model and Implementation of Image-Space Operations",
+          "page": 7,
+          "figure": 11,
+          "pdfSha256": "573ce6eff8d468345792fbc16d9fff08b29443725ecf3d5c065bcded4d52cbc4"
+        },
+        {
+          "paper": "Towards Utilizing GPUs in Information Visualization: A Model and Implementation of Image-Space Operations",
+          "page": 7,
+          "figure": 12,
+          "pdfSha256": "573ce6eff8d468345792fbc16d9fff08b29443725ecf3d5c065bcded4d52cbc4"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ivo-polar",
+        "options": {},
+        "example": {
+          "values": [
+            228,
+            0,
+            196,
+            29
+          ]
+        },
+        "encoding": "For each integer v use sector color RGB(0,v,v) and outer radius 54v/255. Measure angular boundaries clockwise on screen from the right at 0°, 78.75°, 168.75°, 258.75° and 360°. Cover a native pixel at its integer coordinates if its angle is in the interval including the lower bound and excluding the upper, and its radius does not exceed the corresponding value. On white draw one gray disk centered at (1587.5,366.5) with radius 53, fill RGB(234,234,234) and black outline of width 1. Set viewport to 1532 309 117 119.\nScope. Polar bar chart for a file node in Fig. 11 on page 7. The paper mentions possible attributes including file size, modification time and creation time without assigning them to specific sectors in this figure. Define the four inputs as 8-bit display codes in clockwise screen order. Black links, overlapping layers and gray ruled panels provide network context.",
+        "input": "{ \"values\": [number, number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: [number, number, number, number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply four 8-bit display codes in clockwise window order.\",\"fields\":{\"values\":{\"items\":[{\"max\":255,\"min\":0,\"type\":\"integer\"},{\"max\":255,\"min\":0,\"type\":\"integer\"},{\"max\":255,\"min\":0,\"type\":\"integer\"},{\"max\":255,\"min\":0,\"type\":\"integer\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Use the background color to fill the sector.\"}},\"fields\":{\"values\":{\"meaning\":\"Four polar display codes in clockwise order from 0° at the right.\",\"unit\":\"Dimensionless 8-bit display code\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "integer",
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "integer",
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "integer",
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "integer",
+                "min": 0,
+                "max": 255
+              }
+            ]
+          }
+        },
+        "constraints": "Supply four 8-bit display codes in clockwise window order.",
+        "states": {
+          "zero": "Use the background color to fill the sector.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "573ce6eff8d4-p007-6eabbef641:1",
+        "referenceSource": {
+          "id": "573ce6eff8d4-p007-6eabbef641:1",
+          "paper": "Towards Utilizing GPUs in Information Visualization: A Model and Implementation of Image-Space Operations",
+          "page": 7,
+          "figure": 11
+        },
+        "referenceRectangle": [
+          510.7969665527344,
+          115.5662841796875,
+          548.3223876953125,
+          153.65232849121094
+        ],
+        "bundle": "bundles/50c83365729f158c5e452b38af0e6bbda98bc66315a99f3ce1c6dccfcad89ec5.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ivo-polar",
+          "style": {
+            "radius": 53,
+            "nativeProjection": {
+              "center": [
+                1587.0,
+                366.0
+              ],
+              "clip": [
+                1532,
+                309,
+                1649,
+                428
+              ],
+              "barScale": 54,
+              "outlineRadius": 53
+            }
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "3f7b89f715a2689ed8f5c04007a0863484cc381866a4a7f79f871469226cf0c5",
+        "imageSHA256": "730460b239a2b1ea1f7f745cd7eb52922642cb9e4097eb21818551043351171e"
+      }
+    }
+  }
+}

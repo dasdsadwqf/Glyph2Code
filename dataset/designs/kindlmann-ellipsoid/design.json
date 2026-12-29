@@ -1,0 +1,262 @@
+{
+  "designId": "kindlmann-ellipsoid",
+  "description": {
+    "label": "Kindlmann · Tensor ellipsoid",
+    "checkedComponent": "KindlmannGlyph.vue",
+    "verifiedInstances": 40,
+    "semantics": {
+      "summary": "Scale a sphere by normalized nonnegative eigenvalues to compare ambiguities in ellipsoid orientation and appearance across viewpoints.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A three-dimensional symmetric tensor with nonnegative eigenvalues or different projections of that tensor."
+      },
+      "fields": {
+        "kindlmann.column": {
+          "evidence": "observed",
+          "meaning": "Column position from left to right within a row of the triangular parameter grid.",
+          "unit": "Column index starting at 1"
+        },
+        "kindlmann.isotropic": {
+          "evidence": "paper",
+          "meaning": "Sphericity cₛ, equal to 3 times the smallest eigenvalue divided by the sum of eigenvalues. For regular grid entries derive it as 1−cₗ−cₚ.",
+          "unit": "0–1 fraction"
+        },
+        "kindlmann.row": {
+          "evidence": "observed",
+          "meaning": "Row position from top to bottom in the triangular parameter grid.",
+          "unit": "Row index starting at 1"
+        },
+        "kindlmann.sourceBounds": {
+          "evidence": "observed",
+          "meaning": "Width and height of the discernible connected surface in the fixed source crop, used for visual checks.",
+          "unit": "Display pixels"
+        },
+        "linear": {
+          "evidence": "paper",
+          "meaning": "Westin linear anisotropy cₗ, the difference between the two largest eigenvalues divided by the sum of all eigenvalues.",
+          "unit": "0–1 fraction"
+        },
+        "planar": {
+          "evidence": "paper",
+          "meaning": "Westin planar anisotropy cₚ, equal to 2 times the difference between the smaller two eigenvalues divided by the sum of all eigenvalues.",
+          "unit": "0–1 fraction"
+        },
+        "shape": {
+          "evidence": "implementation",
+          "meaning": "Fixed to ellipsoid.",
+          "unit": null
+        },
+        "view.ambient": {
+          "evidence": "inferred",
+          "meaning": "Current ambient light contribution.",
+          "unit": "Display gray levels"
+        },
+        "view.axisLength": {
+          "evidence": "inferred",
+          "meaning": "Reconstructed reference axis length in Fig. 1.",
+          "unit": "Relative length"
+        },
+        "view.axisWidth": {
+          "evidence": "inferred",
+          "meaning": "Reconstructed reference axis stroke width in Fig. 1.",
+          "unit": "Relative width"
+        },
+        "view.camera": {
+          "evidence": "inferred",
+          "meaning": "Estimated display yaw, pitch and roll. Original camera settings were not recovered.",
+          "unit": "Degrees"
+        },
+        "view.center": {
+          "evidence": "observed",
+          "meaning": "Calibrated center of the surface projection within the fixed source crop.",
+          "unit": "Display pixels"
+        },
+        "view.diffuse": {
+          "evidence": "inferred",
+          "meaning": "Current diffuse light contribution.",
+          "unit": "Display gray levels"
+        },
+        "view.frame": {
+          "evidence": "observed",
+          "meaning": "Fixed frame dimensions for the fitted display.",
+          "unit": "Display pixels"
+        },
+        "view.light": {
+          "evidence": "inferred",
+          "meaning": "Reconstructed light vector.",
+          "unit": "Relative direction components"
+        },
+        "view.scale": {
+          "evidence": "inferred",
+          "meaning": "Scale from normalized local size to drawing size, estimated from the published projection.",
+          "unit": "Display pixels per normalized unit"
+        },
+        "view.smooth": {
+          "evidence": "implementation",
+          "meaning": "Toggle rasterized surface rendering with interpolated lighting.",
+          "unit": null
+        },
+        "view.specular": {
+          "evidence": "inferred",
+          "meaning": "Current specular highlight contribution.",
+          "unit": "Display gray levels"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Normalized spectrum and three axis lengths",
+          "evidence": "implementation",
+          "fields": [
+            "linear",
+            "planar",
+            "kindlmann.isotropic"
+          ],
+          "mapping": "Using the three shape coefficients in Eq. (2), reconstruct a spectrum summing to 1 with λ₃=cₛ/3, λ₂=λ₃+cₚ/2 and λ₁=λ₂+cₗ. Apply a numerical lower bound to nearly zero displayed axis lengths."
+        },
+        {
+          "channel": "Ellipsoid outline",
+          "evidence": "paper",
+          "fields": [
+            "shape",
+            "linear",
+            "planar"
+          ],
+          "mapping": "Scale the sphere's three principal axes by the normalized spectrum to preserve tensor symmetry. Viewing direction affects the apparent shape."
+        },
+        {
+          "channel": "Projected outline",
+          "evidence": "inferred",
+          "fields": [
+            "view.camera",
+            "view.center",
+            "view.scale"
+          ],
+          "mapping": "View, center and scale reproduce the published projection. Upper and lower views in each column of Fig. 5 show the same tensor."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The triangular grid corners represent purely linear, planar and spherical shapes. Grid coordinates support shape comparisons.",
+          "role": "Triangular parameter grid"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The examples use normalized spectra. Original diffusivities and absolute tensor norms are unknown.",
+          "role": "Original physical scale"
+        },
+        {
+          "evidence": "inferred",
+          "meaning": "Reference axes in Fig. 1 explain orientation. Surface lighting produces the projected gray levels. View and lighting are fitted to the figure.",
+          "role": "Reference axes and lighting"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The paper specifies a few shape conditions. Most exact spectra, physical eigenvectors and lighting parameters were not recovered.",
+          "role": "Original eigenvectors and spectra in Fig. 5"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Superquadric tensor glyphs",
+          "page": 1,
+          "figure": 1
+        },
+        {
+          "paper": "Superquadric tensor glyphs",
+          "page": 2,
+          "figure": null
+        },
+        {
+          "paper": "Superquadric tensor glyphs",
+          "page": 3,
+          "figure": 4
+        },
+        {
+          "paper": "Superquadric tensor glyphs",
+          "page": 3,
+          "figure": 5
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "kindlmann-ellipsoid",
+        "options": {},
+        "example": {
+          "linear": 0.0,
+          "planar": 0.0
+        },
+        "encoding": "Scale the three axes of a sphere by a normalized spectrum to express the symmetry of the tensor spectrum as an ellipsoid.\nSet the remainder s=1−cₗ−cₚ and the three spectral axes λ₃=s/3, λ₂=λ₃+cₚ/2 and λ₁=λ₂+cₗ. Linearity changes the ellipsoid through the difference between the first two principal axes.\nPlanarity sets the difference between the last two axes to cₚ/2. Fix the spherical exponent at 1 and use max(0.0173,λᵢ) for each displayed axis.\nUse the project's fixed orthographic view and grayscale lighting. The exact camera, lighting and equal-axis sphere mesh orientation in the paper are unknown. Draw visible grayscale facets from a fixed 20×36 mesh in SVG and compute the display extent from the geometry. The explicit camera and smooth Canvas rendering in Figs. 1 and 5 use separate entry points and are excluded from this SVG evaluation.\nUse axis lengths and exponents from the authors' Eqs. 2 and 7 where applicable. Fix the comparison view and retain the printed anchor separately for verification.\nScope. Three-dimensional ellipsoid in Fig. 4. The grid apex is a sphere with equal eigenvalues. Principal axes scale proportionally to the normalized tensor spectrum.\nAdditional rendering rules. Use orthographic projection with right vector X=(0.72517537,0.67574798,0.13223216), up vector U=(−0.37944294,0.55243057,−0.74218833) and depth vector U×X. Dot each point with the basis vectors and use screen coordinates (44x,−44y). Draw faces in order of increasing centroid depth. Use gray level round(49+144×max(0,dot product of the outward unit normal and normalized light direction (0.1,0.75,1.4))).\nThe following rendering rules take precedence over the summary. Center the frame at the origin with half-side length max(22,1.15×maximum extent of the visible facets).",
+        "input": "{ \"linear\": number; \"planar\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { linear: number; planar: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Two finite nonnegative coefficients sum to at most 1. Use the verified Fig. 4 SVG entry.\",\"fields\":{\"linear\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"planar\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Require both shape coefficients.\",\"null\":\"Reject.\",\"zero\":\"Two zeros give a sphere.\"},\"sumUpperBounds\":[{\"fields\":[\"linear\",\"planar\"],\"max\":1}]},\"fields\":{\"linear\":{\"meaning\":\"Linear anisotropy coefficient cₗ.\",\"unit\":\"Unit-trace proportion\"},\"planar\":{\"meaning\":\"Planar anisotropy coefficient cₚ.\",\"unit\":\"Unit-trace proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "linear": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "planar": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "sumUpperBounds": [
+          {
+            "fields": [
+              "linear",
+              "planar"
+            ],
+            "max": 1
+          }
+        ],
+        "constraints": "Two finite nonnegative coefficients sum to at most 1. Use the verified Fig. 4 SVG entry.",
+        "states": {
+          "zero": "Two zeros give a sphere.",
+          "null": "Reject.",
+          "missing": "Require both shape coefficients.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "c0e595e30638-p003-aba6723d37:1",
+        "referenceSource": {
+          "id": "c0e595e30638-p003-aba6723d37:1",
+          "paper": "Superquadric tensor glyphs",
+          "page": 3,
+          "figure": 4,
+          "panel": "row 1, column 1"
+        },
+        "referenceRectangle": [
+          234.654,
+          53.128,
+          295.26,
+          113.584
+        ],
+        "bundle": "bundles/b98d142630382fa5a20b8d6ed86c994f240e8071fc72fcb2fb969144e50bf59e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "kindlmann-ellipsoid",
+          "style": {
+            "shape": "ellipsoid",
+            "gamma": 0,
+            "alpha": 1,
+            "beta": 1
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "9271b7009e06de0fb09c41e1b9886a5287b38c6cc15b971c3a42f01160ad9c49",
+        "imageSHA256": "f0da22be31be99aec6bac5dd1e8e24c582c12073b3b59d7c82adbf24e5ef892f"
+      }
+    }
+  }
+}

@@ -1,18 +1,18 @@
 # bivariate-d1
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/bivariate-d1/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/bivariate-d1/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `bivariate-d1` · **Catalog anchor** `f808b556a873-p006-4729dadecb:76`
 
-Multi-Criteria Decision Analysis for Aiding Glyph Design, p. 6, Fig. 4, panel d1，第 1 行第 1 列
+Multi-Criteria Decision Analysis for Aiding Glyph Design, p. 6, Fig. 4, panel d1, row 1, column 1
 
 **Drawing source**  [BivariateGlyph.vue](../_shared/bivariate/BivariateGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -21,7 +21,7 @@ Multi-Criteria Decision Analysis for Aiding Glyph Design, p. 6, Fig. 4, panel d1
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

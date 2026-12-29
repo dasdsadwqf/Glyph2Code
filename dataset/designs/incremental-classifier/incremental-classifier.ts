@@ -87,7 +87,7 @@ const isColor = (value: unknown) => typeof value === 'string' && /^#[0-9a-f]{6}$
 const isId = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0
 const isDocumentLabel = (value: unknown) => value === null || value === 'positive' || value === 'negative'
 const zeroes = (): Counts => ({ predicted: 0, annotated: 0, correct: 0 })
-const boundsError = '生成的分类器几何超出可表示的画布范围。'
+const boundsError = 'Generated classifier geometry exceeds the representable canvas range.'
 
 function isObject(value: unknown): value is Record<string, unknown> {
   if (typeof value !== 'object' || value === null) return false
@@ -106,33 +106,33 @@ function validLayoutRow(value: unknown) {
 
 function validatePresentation(data: ClassifierPresentation) {
   if (!isObject(data) || !Array.isArray(data.frame) || data.frame.length !== 2 || ![...data.frame].every(isPositive)) {
-    throw new Error('画布宽高须为有限正数。')
+    throw new Error('Canvas dimensions must be finite and positive.')
   }
   const { layout, style } = data
   if (!isObject(layout) || !labels.every(label => validLayoutRow(layout[label]))) {
-    throw new Error('布局须包含正类和负类的有效矩形，薄条和高条的相对高度须满足 0 < 薄条 ≤ 高条 ≤ 1。')
+    throw new Error('Provide valid positive and negative rectangles. Short and tall bar relative heights must satisfy 0 < short bar ≤ tall bar ≤ 1.')
   }
   if (!isObject(style) || ![
     style.background, style.positivePredicted, style.positiveAnnotated,
     style.negativePredicted, style.negativeAnnotated, style.unknownColor,
   ].every(isColor) || !isPositive(style.stateSize) ||
       (style.softness !== undefined && (!isFiniteNumber(style.softness) || style.softness < 0))) {
-    throw new Error('样式须使用六位十六进制颜色、有限正数标记大小和有限非负柔化半径。')
+    throw new Error('Use six-digit hex colors, a finite positive marker size and a finite nonnegative blur radius.')
   }
 }
 
 function validateRecord(record: ClassifierRecord, options: ClassifierOptions) {
   if (!isObject(options) || (options.denominator !== 'prediction' && options.denominator !== 'collection')) {
-    throw new Error('原始记录须明确选择按每类预测数或按文档总数作为分母。')
+    throw new Error('Select predictions per class or total documents as denominator.')
   }
   if (!isObject(record) || !isId(record.id) || !Array.isArray(record.documents)) {
-    throw new Error('原始记录须提供有效编号和文档列表。')
+    throw new Error('Raw record requires a valid ID and document list.')
   }
   const seen = new Set<string>()
   for (const document of record.documents) {
     if (!isObject(document) || !isId(document.id) || seen.has(document.id) ||
         !isDocumentLabel(document.annotation) || !isDocumentLabel(document.prediction)) {
-      throw new Error('原始记录的文档编号须非空且不重复，人工标注和预测须使用正类、负类或空值。')
+      throw new Error('Raw document IDs must be unique and nonempty. Human and predicted labels must be positive, negative or null.')
     }
     seen.add(document.id)
   }
@@ -180,16 +180,16 @@ function proxyValues(value: unknown): RowValues {
       return { fractions, state: fractionState(fractions), counts: null }
     }
   }
-  throw new Error('展示代理的正负两行须提供非负有限比例或空值，已知正确比例不得超过已知预测或人工标注比例。')
+  throw new Error('Supply nonnegative finite ratios or null for both proxy rows. Correct fractions cannot exceed known predicted or annotated fractions.')
 }
 
 function inputValues(data: ClassifierData): InputValues {
   if (data.inputKind === 'record') {
-    if (data.display !== null) throw new Error('原始记录输入的展示代理须为空。')
+    if (data.display !== null) throw new Error('Leave display proxies empty for raw inputs.')
     return recordValues(data.record, data.options)
   }
   if (data.inputKind !== 'display-proxy' || data.record !== null || data.options !== null || !isObject(data.display)) {
-    throw new Error('展示代理须提供正负两行的展示比例，并将原始记录及分母选项设为空。')
+    throw new Error('Supply both positive and negative proxy fractions. Keep raw records and denominator options empty.')
   }
   return {
     positive: proxyValues(data.display.positive),

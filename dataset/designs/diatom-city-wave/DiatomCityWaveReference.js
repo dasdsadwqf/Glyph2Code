@@ -31,7 +31,7 @@ const component={
             'stroke-opacity':shape.opacity,'stroke-width':shape.pipWidth}),
         ]);
       });
-      return Vue.h('svg',{role:'img','aria-label':'Diatoms 城市出行波形 glyph',viewBox: `0 0 ${cfg.frame.join(' ')}`},[
+      return Vue.h('svg',{role:'img','aria-label':'Diatoms urban mobility wave glyph',viewBox: `0 0 ${cfg.frame.join(' ')}`},[
         Vue.h('polygon',{points:scaffold(cfg.scaffold),fill:'#f3f3f3','data-role':'scaffold'}),
         ...waves,
         Vue.h('g',{transform:`translate(${c.join(' ')}) rotate(${angle}) scale(${r})`,'data-role':'drop'},[

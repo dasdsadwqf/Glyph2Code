@@ -1,0 +1,312 @@
+{
+  "designId": "cadence-cohort-bias",
+  "description": {
+    "label": "Cadence · Cohort selection bias",
+    "checkedComponent": "CadenceCohortBiasGlyph.vue",
+    "verifiedInstances": 6,
+    "semantics": {
+      "summary": "Use circle area and a gray-to-red scale to represent cohort size and multidimensional selection bias.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One cohort for comparison."
+      },
+      "fields": {
+        "cohortSize": {
+          "evidence": "paper",
+          "meaning": "Number of records in the cohort.",
+          "unit": "Edges"
+        },
+        "display.fill": {
+          "evidence": "observed",
+          "meaning": "Original fill color.",
+          "unit": null
+        },
+        "display.fillRadius": {
+          "evidence": "observed",
+          "meaning": "Default radius extracted from the original.",
+          "unit": "px"
+        },
+        "distance": {
+          "evidence": "paper",
+          "meaning": "Single-dimension Hellinger distance between reference and selected populations, or an already aggregated distance.",
+          "unit": "Dimensionless"
+        },
+        "originalPhysicalRecord": {
+          "evidence": "unknown",
+          "meaning": "Original record counts, cohort IDs, per-dimension distances, and aggregate distances for the six legend disks.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Area",
+          "evidence": "paper",
+          "fields": [
+            "cohortSize"
+          ],
+          "mapping": "Disk area is proportional to cohort size."
+        },
+        {
+          "channel": "Color",
+          "evidence": "paper",
+          "fields": [
+            "distance"
+          ],
+          "mapping": "Gray to red indicates increasing selection bias. The paper aggregates per-dimension Hellinger distances using the power mean of order 8."
+        },
+        {
+          "channel": "Pixel radius and fill",
+          "evidence": "observed",
+          "fields": [
+            "display.fillRadius",
+            "display.fill"
+          ],
+          "mapping": "The default legend style preserves printed values."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Stroke is independent of area and fill.",
+          "role": "Circle outline"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Other legend text, hazard score marks, arrows, and positional layout lie outside the respective disk.",
+          "role": "Adjacent marks"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Selection-Bias-Corrected Visualization via Dynamic Reweighting",
+          "page": 4,
+          "figure": 3,
+          "pdfSha256": "32b782afa65d46c099db6f3c5f2e5952af3fbbf906ff36f1b894f1c3e18514e7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "cadence-cohort-bias",
+        "propsType": "{ record: { \"id\": \"example-cohort-1\"; \"cohortSize\": number | null; \"distance\": { \"kind\": \"aggregate\"; \"value\": number } | { \"kind\": \"dimensions\"; \"values\": Array<number | null> } | null }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "id": "example-cohort-1",
+            "cohortSize": 341,
+            "distance": null
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Membership cannot exceed the reference population of 1000. Supply either an aggregate or per-dimension Hellinger distance in [0,1].",
+          "fields": {
+            "record": {
+              "fields": {
+                "cohortSize": {
+                  "max": 1000,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "integer"
+                },
+                "distance": {
+                  "nullable": true,
+                  "type": "union",
+                  "variants": [
+                    {
+                      "fields": {
+                        "kind": {
+                          "type": "enum",
+                          "values": [
+                            "aggregate"
+                          ]
+                        },
+                        "value": {
+                          "max": 1,
+                          "min": 0,
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    {
+                      "fields": {
+                        "kind": {
+                          "type": "enum",
+                          "values": [
+                            "dimensions"
+                          ]
+                        },
+                        "values": {
+                          "items": {
+                            "max": 1,
+                            "min": 0,
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "maxItems": 16,
+                          "minItems": 0,
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                },
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "example-cohort-1"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "An empty array of per-dimension distances implies an unknown aggregate distance.",
+            "missing": "The caller may manage IDs. The reference task fixes one ID. Numeric fields are required.",
+            "null": "Use null for missing membership counts. If any distance or dimension is unknown, keep the bias unknown.",
+            "zero": "Zero members give zero area. Zero distance maps to gray."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Cohort ID, membership count and aggregate or per-dimension Hellinger distance",
+            "unit": "People and dimensionless distances"
+          }
+        },
+        "encoding": "Use circle area and a gray-to-red scale to show cohort size and multidimensional selection bias.\nArea is proportional to member count. Aggregate distances across dimensions using the power mean of order eight. Increase saturation from gray toward red as the aggregate distance grows. Match samples by record ID.\nKeep the gray reference outline fixed and center the data disk inside it. Use the example canvas and reference range from the existing reference input.\nAdditional rendering rules. Map distances from 0 to 1 to colors from #999999 to #95302f. Interpolate linearly per channel between consecutive stops, round to the nearest integer, and clamp out-of-range values to the nearest endpoint. Use #c9c9c9 for unknown distances and #001200 for the outline. Fixed calibration {\"options\":{\"frame\":[100,100],\"center\":[50,50],\"outerRadius\":37,\"referenceCohortSize\":1000,\"distanceMax\":1,\"outlineWidth\":2}}"
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "example-cohort-1"
+                ]
+              },
+              "cohortSize": {
+                "type": "integer",
+                "min": 0,
+                "max": 1000,
+                "nullable": true
+              },
+              "distance": {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "kind": {
+                        "type": "enum",
+                        "values": [
+                          "aggregate"
+                        ]
+                      },
+                      "value": {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "kind": {
+                        "type": "enum",
+                        "values": [
+                          "dimensions"
+                        ]
+                      },
+                      "values": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "min": 0,
+                          "max": 1,
+                          "nullable": true
+                        },
+                        "minItems": 0,
+                        "maxItems": 16
+                      }
+                    }
+                  }
+                ],
+                "nullable": true
+              }
+            }
+          }
+        },
+        "constraints": "Membership cannot exceed the reference population of 1000. Supply either an aggregate or per-dimension Hellinger distance in [0,1].",
+        "states": {
+          "zero": "Zero members give zero area. Zero distance maps to gray.",
+          "null": "Use null for missing membership counts. If any distance or dimension is unknown, keep the bias unknown.",
+          "missing": "The caller may manage IDs. The reference task fixes one ID. Numeric fields are required.",
+          "empty": "An empty array of per-dimension distances implies an unknown aggregate distance."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "32b782afa65d-p004-f1e1933c5a:1",
+        "referenceSource": {
+          "id": "32b782afa65d-p004-f1e1933c5a:1",
+          "paper": "Selection-Bias-Corrected Visualization via Dynamic Reweighting",
+          "page": 4,
+          "figure": 3,
+          "panel": "3(a)"
+        },
+        "referenceRectangle": [
+          52,
+          66,
+          88,
+          103
+        ],
+        "bundle": "bundles/731492844d5df34477a37d8aff8b3cff2d412707e3a68aed7bee42bf246833ad.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "cadence-cohort-bias",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "options": {
+                "frame": [
+                  100,
+                  100
+                ],
+                "center": [
+                  50,
+                  50
+                ],
+                "outerRadius": 37,
+                "referenceCohortSize": 1000,
+                "distanceMax": 1,
+                "outlineWidth": 2
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "6c19810dc1aae4307c4bca2e8a04a396cdec28911444c850680e3991ff3e035e",
+        "imageSHA256": "b6f52431b3bb84287069fd5171d3606e294cf8b08823c4a5a953e824bdd7d2a6",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

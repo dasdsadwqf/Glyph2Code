@@ -1,0 +1,163 @@
+{
+  "designId": "tactic-trapezoid",
+  "description": {
+    "label": "TacticFlow · Trapezoidal layout",
+    "checkedComponent": "TacticFlowGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Area partitions within upper and lower trapezoids show win rates before and after a tactic.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A racquet-sport tactic and the outcomes before and after its use."
+      },
+      "fields": {
+        "after": {
+          "evidence": "observed",
+          "meaning": "Displayed area share for the focal player's wins after the tactic.",
+          "unit": "0–1 fraction"
+        },
+        "before": {
+          "evidence": "observed",
+          "meaning": "Displayed area share for the focal player's wins before the tactic.",
+          "unit": "0–1 fraction"
+        },
+        "heights": {
+          "evidence": "observed",
+          "meaning": "Measured display heights at both ends of a trapezoid.",
+          "unit": "px"
+        },
+        "originalContext": {
+          "evidence": "unknown",
+          "meaning": "Actual context of the associated tactic and team rally details.",
+          "unit": null
+        },
+        "originalRates": {
+          "evidence": "unknown",
+          "meaning": "Actual win rates, rally counts and tactical samples.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Upper and lower positions and areas on the left and right",
+          "evidence": "paper",
+          "fields": [
+            "before",
+            "after"
+          ],
+          "mapping": "The upper block shows before the tactic and the lower block after. Left area shows the focal player's win rate and right area the opponent's."
+        },
+        {
+          "channel": "Computing the partition position",
+          "evidence": "implementation",
+          "fields": [
+            "before",
+            "after",
+            "heights"
+          ],
+          "mapping": "The implementation uses both endpoint heights to solve for the divider that yields the requested area share."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The fixed trapezoid shapes and center gap distinguish the structure. Background Sankey flows and the paper's captions lie outside.",
+          "role": "Borders, horizontal gap and neighboring flows"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "TacticFlow: Visual Analytics of Ever-Changing Tactics in Racket Sports",
+          "page": 5,
+          "figure": 6,
+          "panel": "A",
+          "pdfSha256": "f7e5f1a3bffeb08dc32532b0e4e5a8d9244bc7e7495d4a59beae9cc14aed922f"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tactic-trapezoid",
+        "options": {},
+        "example": {
+          "before": 0.784,
+          "after": 0.468
+        },
+        "encoding": "Compare win rates before and after a tactic by area shares in matching trapezoids.\nDetermine the boundary between orange and cyan in the upper trapezoid by area fraction.\nSplit the lower trapezoid with the same area calculation.\nThe trapezoids are symmetric about a shared midline with a fixed gap. If left and right heights differ, solve for the boundary by integrating height as a linear function of horizontal position so that each colored area's share equals the input.\nScope. Fig. 6(A) and §5.1.2. The upper and lower shapes show win rates before and after the tactic, respectively. Orange area represents the focal player's win rate and blue area the opponent's.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"origin\":[115,7],\"width\":260,\"heights\":[203,115],\"gap\":4,\"strokeWidth\":4.5}. The public example uses viewBox 0 0 516 216. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"before\": number; \"after\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { before: number; after: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Two independent finite fractions in [0,1]. The fixed style sets the frame slope.\",\"fields\":{\"after\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"before\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"0 leaves only the cyan region.\"}},\"fields\":{\"after\":{\"meaning\":\"Selected player's win rate after the tactic\",\"unit\":\"Proportion\"},\"before\":{\"meaning\":\"Selected player's win rate before the tactic\",\"unit\":\"Proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "before": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "after": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Two independent finite fractions in [0,1]. The fixed style sets the frame slope.",
+        "states": {
+          "zero": "0 leaves only the cyan region.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f7e5f1a3bffe-p005-16b047bcc7:1",
+        "referenceSource": {
+          "id": "f7e5f1a3bffe-p005-16b047bcc7:1",
+          "paper": "TacticFlow: Visual Analytics of Ever-Changing Tactics in Racket Sports",
+          "page": 5,
+          "figure": 6,
+          "panel": "A"
+        },
+        "referenceRectangle": [
+          60,
+          31,
+          232,
+          103
+        ],
+        "bundle": "bundles/f914f65f44b3bf43bc69d0de9ecdb42d4df4615b3077d51a50e26349a4d592bb.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tactic-trapezoid",
+          "style": {
+            "data": {
+              "mode": "trapezoid",
+              "frame": [
+                516,
+                216
+              ],
+              "origin": [
+                115,
+                7
+              ],
+              "width": 260,
+              "heights": [
+                203,
+                115
+              ],
+              "gap": 4,
+              "strokeWidth": 4.5
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "1c0edd1b96c285d172810417117590eb501e6a15e6d24746e31c1bc36084d7c5",
+        "imageSHA256": "4a1e2b5be5b6050a799e44a8e35c141d6c3bfd78b9232b0d90e894fa43177d87"
+      }
+    }
+  }
+}

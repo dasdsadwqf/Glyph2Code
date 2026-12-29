@@ -1,0 +1,164 @@
+{
+  "designId": "speech-edge",
+  "description": {
+    "label": "SpeechCompass · Edge cue",
+    "checkedComponent": "SpeechCompassGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "A semicircle at the screen edge shows incoming sound direction and localization confidence.",
+      "entity": {
+        "evidence": "paper",
+        "text": "An edge indicator for one mobile sound localization result."
+      },
+      "fields": {
+        "angle": {
+          "evidence": "paper",
+          "meaning": "Interface angle of the incoming sound.",
+          "unit": "°"
+        },
+        "baseRadius": {
+          "evidence": "implementation",
+          "meaning": "Reference radius for relative scaling in the component.",
+          "unit": "px"
+        },
+        "confidence": {
+          "evidence": "paper",
+          "meaning": "Displayed localization confidence, linked to the KDE peak in the paper.",
+          "unit": null
+        },
+        "originalLocalization": {
+          "evidence": "unknown",
+          "meaning": "Source recording, actual KDE peak, physical bearing and microphone orientation calibration.",
+          "unit": null
+        },
+        "paletteOffset": {
+          "evidence": "implementation",
+          "meaning": "Display palette angle offset calibrated from the screenshot.",
+          "unit": "°"
+        },
+        "suppressed": {
+          "evidence": "paper",
+          "meaning": "Directions masked by the user.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Semicircle position and color",
+          "evidence": "paper",
+          "fields": [
+            "angle",
+            "paletteOffset"
+          ],
+          "mapping": "The semicircle lies on the side facing the sound source. Its color is calibrated from the screenshot."
+        },
+        {
+          "channel": "Radius",
+          "evidence": "paper",
+          "fields": [
+            "confidence",
+            "baseRadius"
+          ],
+          "mapping": "Higher confidence yields a larger radius. The project multiplies the input proportion by the reference radius."
+        },
+        {
+          "channel": "Visibility conditions",
+          "evidence": "paper",
+          "fields": [
+            "suppressed"
+          ],
+          "mapping": "Hide indicators in masked directions."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The screen edge and interface content provide orientation without encoding sound data.",
+          "role": "Screen and caption background"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "SpeechCompass: Enhancing Mobile Captioning with Diarization and Directional Guidance via Multi-Microphone Localization",
+          "page": 8,
+          "figure": 7,
+          "pdfSha256": "eeafe97c3404427972032757693c1e2908ed7a44e5c71c1916053aeaf5687a19"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "speech-edge",
+        "options": {},
+        "example": {
+          "azimuth": 180,
+          "confidence": 0.86353569481581
+        },
+        "encoding": "Cast a ray from the screen center toward the sound source and find its first intersection with the rectangular screen boundary. At a corner, choose the left or right side. Draw a semicircle at the intersection with its diameter along the edge and its arc facing into the screen. Set the radius to maxRadius×confidence. Clip all overflow to the screen and fix the color to that in Fig. 7B. Equally spaced rays, clipping, fixed color and linear calibration are explicit display conventions for this evaluation. Fixed style {\"background\":\"#191616\",\"frame\":[100,222],\"ink\":\"#d0857e\",\"maxRadius\":7.12}.\nScope. The paper's real-time sound source visualization section and Fig. 7B. Bearing determines the position along the screen edge, and higher localization confidence produces a larger semicircle. Use the forward two-dimensional display and evaluate only the edge indicator. Exclude screenshot text, other controls and speaker filtering.\nThe following rendering rules take precedence over the summary. The fixed full-frame background is for the original display only. Leave the submitted root canvas transparent. Omit only the full-frame color, preserving local panels, fills, outlines and white marks. The public example uses viewBox 0 0 100 222. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"azimuth\": number; \"confidence\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { azimuth: number; confidence: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Measure angles counterclockwise from 0° at the right, with 360° equivalent to 0°.\",\"fields\":{\"azimuth\":{\"max\":360,\"min\":0,\"type\":\"number\"},\"confidence\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Zero confidence leaves only the screen background.\"}},\"fields\":{\"azimuth\":{\"meaning\":\"Direction of incoming sound\",\"unit\":\"Degrees\"},\"confidence\":{\"meaning\":\"Normalized localization confidence\",\"unit\":\"Dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "azimuth": {
+            "type": "number",
+            "min": 0,
+            "max": 360
+          },
+          "confidence": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Measure angles counterclockwise from 0° at the right, with 360° equivalent to 0°.",
+        "states": {
+          "zero": "Zero confidence leaves only the screen background.",
+          "empty": "Reject.",
+          "null": "Reject.",
+          "missing": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "eeafe97c3404-p008-e96773408d:17",
+        "referenceSource": {
+          "id": "eeafe97c3404-p008-e96773408d:17",
+          "paper": "SpeechCompass: Enhancing Mobile Captioning with Diarization and Directional Guidance via Multi-Microphone Localization",
+          "page": 8,
+          "figure": 7
+        },
+        "referenceRectangle": [
+          240,
+          243,
+          256,
+          266
+        ],
+        "bundle": "bundles/e9d8a0ef9fc34edd556ddd6ac4090c8de6371718836b62f9f32213ffb4ad96a7.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "speech-edge",
+          "style": {
+            "data": {
+              "frame": [
+                100,
+                222
+              ],
+              "maxRadius": 7.12,
+              "ink": "#d0857e",
+              "background": "#191616"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "7b4f8159835ea552d14e6cf55e07b53f80697c2cd8ca33d9659a7117e0902938",
+        "imageSHA256": "a05fbeebb16bb76cc73de9b997bb8378fef097470861c249312ae978e74f7c6f"
+      }
+    }
+  }
+}

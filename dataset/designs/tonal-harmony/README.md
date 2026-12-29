@@ -1,10 +1,10 @@
 # tonal-harmony
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/tonal-harmony/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/tonal-harmony/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `tonal-harmony` · **Catalog anchor** `1c6d929cac4d-p004-58bfbe319c:1`
 
@@ -12,7 +12,7 @@ Visualization of Tonal Harmony for Jazz Lead Sheets, p. 4, Fig. 5
 
 **Drawing source**  [TonalHarmonyGlyph.vue](TonalHarmonyGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -28,7 +28,7 @@ Visualization of Tonal Harmony for Jazz Lead Sheets, p. 4, Fig. 5
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

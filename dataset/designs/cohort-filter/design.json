@@ -1,0 +1,230 @@
+{
+  "designId": "cohort-filter",
+  "description": {
+    "label": "Selection bias · Filtering steps",
+    "checkedComponent": "CohortBiasGlyph.vue",
+    "verifiedInstances": 7,
+    "semantics": {
+      "summary": "A filter mark, path colors, and widths show the distribution change introduced by one step in cohort provenance.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One cohort filter operation with its incoming path and retained or excluded branches."
+      },
+      "fields": {
+        "baseWidth": {
+          "evidence": "implementation",
+          "meaning": "Default link base width from the original geometry.",
+          "unit": "Display coordinates"
+        },
+        "calibration": {
+          "evidence": "implementation",
+          "meaning": "RGB corrections matching the original colors for the main filter and default path.",
+          "unit": null
+        },
+        "drift": {
+          "evidence": "observed",
+          "meaning": "Filter drift on the main path estimated from the published shade.",
+          "unit": "Relative display value"
+        },
+        "excludedShown": {
+          "evidence": "observed",
+          "meaning": "Whether the interface expands the excluded cohort.",
+          "unit": null
+        },
+        "outgoingBaseWidths": {
+          "evidence": "implementation",
+          "meaning": "Separate base link widths for outgoing paths.",
+          "unit": "Display coordinates"
+        },
+        "outgoingCalibration": {
+          "evidence": "implementation",
+          "meaning": "Separate RGB corrections for outgoing paths.",
+          "unit": null
+        },
+        "outgoingDrift": {
+          "evidence": "observed",
+          "meaning": "Separate outgoing shade estimates where branch differences are visible.",
+          "unit": "Relative display value"
+        },
+        "sourceEvidence.originalFilter": {
+          "evidence": "unknown",
+          "meaning": "Filter criteria, original participant records, original ΔHavg, and original calibration.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Gray-to-red color and link thickness",
+          "evidence": "paper",
+          "fields": [
+            "drift",
+            "outgoingDrift",
+            "calibration",
+            "outgoingCalibration",
+            "baseWidth",
+            "outgoingBaseWidths"
+          ],
+          "mapping": "Filter color, path color, and width show the change in aggregate Hellinger drift introduced by this filter step. Fixed windows store display levels."
+        },
+        {
+          "channel": "Filter mark shape and branching",
+          "evidence": "paper",
+          "fields": [
+            "excludedShown"
+          ],
+          "mapping": "When the excluded cohort is visible, show a branching mark and draw both retained and excluded paths."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Help trace inputs and outputs in the tree. Local geometry is calibrated to the fixed window layout.",
+          "role": "Path endpoints, link curvature, and mark outline"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Selection Bias Tracking and Detailed Subset Comparison for High-Dimensional Data",
+          "page": 5,
+          "figure": 5,
+          "pdfSha256": "7736e76051ac858cfcb94d4168a8b60da26fb0d7d10a13b908a9090848007895"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "cohort-filter",
+        "options": {},
+        "example": {
+          "drift": 0.8479012399309414,
+          "excludedShown": false,
+          "outgoingDrift": [
+            0.45008883216545315,
+            0.07537613012806199
+          ]
+        },
+        "encoding": "Show drift introduced by a filtering step through a process mark and links, expanding or collapsing the excluded branch.\nUse a gray-to-red scale for the process mark and incoming edge fill. Incoming edge width equals baseWidth × (1 + 4 × drift).\nFor true, draw a three-way gate and two separate curves. For false, draw a single gate and one straight line.\nControl gray-to-red color and width separately for each route, scaling by the route’s base width. Default to the overall step drift if omitted.\nFix the gate center, viewport, endpoints, and curve control points. The branch visibility flag determines the overall shape. Base widths and palette calibration follow the original reference. Use the first slot for the sole path or first branch. The second slot applies only when a second branch exists.\nAdditional rendering rules. For gate center (x,y) and dimensions (w,h), end the incoming edge at (x,y−h/2−incomingGap). When expanded, use s=−1,+1 for left and right. Draw each branch as a quadratic curve from (x+sw,y+h/2+gap) via control point (x+sw,(outgoing.y+y)/2) to (x+s×branchSpan,outgoing.y). Multiply each base width by (1+4×drift). For drift t use RGB(153−2t,153−104t,153−104t) plus route-specific corrections, clamping each RGB channel to its valid range and rounding to the nearest integer. Fixed calibration {\"filter\":{\"frame\":[63,51],\"center\":[31.069,17.139],\"calibration\":[10.8077,-1,1],\"gate\":[6.4,19],\"tab\":3,\"baseWidth\":1.7437,\"gap\":0,\"incoming\":[26.5,0],\"outgoing\":[31.21,51],\"branchSpan\":18,\"incomingGap\":3,\"outgoingCalibration\":[[5.0673,-1.5,1.5],[23.5,6,8]],\"outgoingBaseWidths\":[1.7645,3.8083]}}",
+        "input": "{ \"drift\": number; \"excludedShown\": true | false; \"outgoingDrift\"?: [number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { drift: number; excludedShown: boolean; outgoingDrift?: [number, number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"When specified, output drift has two explicit slots. Single-route mode uses only the first. Use the per-example colors and widths calibrated from measurements of multiple branches in the figure.\",\"fields\":{\"drift\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"excludedShown\":{\"type\":\"enum\",\"values\":[true,false]},\"outgoingDrift\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"optional\":true,\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"If outgoingDrift is omitted reuse the step drift. All other fields are required.\",\"null\":\"Reject\",\"zero\":\"At zero drift retain base width, reference color, gate and edges.\"}},\"fields\":{\"drift\":{\"meaning\":\"Normalized display drift of the filter step\",\"unit\":\"0–1 display ratio\"},\"excludedShown\":{\"meaning\":\"Whether to show the excluded group as well\",\"unit\":\"Boolean state\"},\"outgoingDrift\":{\"meaning\":\"Independent drift values for two candidate output routes\",\"unit\":\"0–1 display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "drift": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "excludedShown": {
+            "type": "enum",
+            "values": [
+              true,
+              false
+            ]
+          },
+          "outgoingDrift": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            ],
+            "optional": true
+          }
+        },
+        "constraints": "When specified, output drift has two explicit slots. Single-route mode uses only the first. Use the per-example colors and widths calibrated from measurements of multiple branches in the figure.",
+        "states": {
+          "zero": "At zero drift retain base width, reference color, gate and edges.",
+          "null": "Reject",
+          "missing": "If outgoingDrift is omitted reuse the step drift. All other fields are required.",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "7736e76051ac-p005-4c12c8b3b5:17",
+        "referenceSource": {
+          "id": "7736e76051ac-p005-4c12c8b3b5:17",
+          "paper": "Selection Bias Tracking and Detailed Subset Comparison for High-Dimensional Data",
+          "page": 5,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          120,
+          112,
+          141,
+          129
+        ],
+        "bundle": "bundles/e18e5b7d4b60d5048adcf1538127a6ae9d05af4ea5d6f3a07294951b66307d15.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "cohort-filter",
+          "style": {
+            "filter": {
+              "frame": [
+                63,
+                51
+              ],
+              "center": [
+                31.069,
+                17.139
+              ],
+              "calibration": [
+                10.8077,
+                -1,
+                1
+              ],
+              "gate": [
+                6.4,
+                19
+              ],
+              "tab": 3,
+              "baseWidth": 1.7437,
+              "gap": 0,
+              "incoming": [
+                26.5,
+                0
+              ],
+              "outgoing": [
+                31.21,
+                51
+              ],
+              "branchSpan": 18,
+              "incomingGap": 3,
+              "outgoingCalibration": [
+                [
+                  5.0673,
+                  -1.5,
+                  1.5
+                ],
+                [
+                  23.5,
+                  6,
+                  8
+                ]
+              ],
+              "outgoingBaseWidths": [
+                1.7645,
+                3.8083
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "filter"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "708bc87d3089224706083256a849afad3dbd6c0d692d278c7ffc4589a960a923",
+        "imageSHA256": "e95c376920dfe31596fceb5a7c4548ef4bbf4c9bea535c620bda059b863ac344"
+      }
+    }
+  }
+}

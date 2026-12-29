@@ -18,7 +18,7 @@ watch(() => props.data, data => {
 
 <template>
   <svg v-if="model" :viewBox="model.viewBox.join(' ')" xmlns="http://www.w3.org/2000/svg" role="img"
-    aria-label="DemoWiz 时间引导 glyph" overflow="hidden" :data-input-kind="model.inputKind" :data-mode="model.mode"
+    aria-label="DemoWiz timing cue glyph" overflow="hidden" :data-input-kind="model.inputKind" :data-mode="model.mode"
     :data-state="model.state" :data-source-key="model.sourceKey" :data-progress-fraction="model.progressFraction"
     :data-display-fraction="model.displayFraction" :data-remaining-seconds="model.remainingSeconds" :data-ring-count="model.displayedRingCount">
     <rect :x="model.viewBox[0]" :y="model.viewBox[1]" :width="model.viewBox[2]" :height="model.viewBox[3]" fill="white" />

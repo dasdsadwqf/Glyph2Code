@@ -28,14 +28,14 @@ const clip = computed(() => {
     :viewBox="geometry.viewBox"
     overflow="hidden"
     role="img"
-    aria-label="彩填星形 glyph"
+    aria-label="Filled star glyph"
     :data-input-kind="geometry.inputKind"
     :data-state="geometry.status"
     :data-record-id="geometry.recordId ?? undefined"
     :data-display-id="geometry.displayId ?? undefined"
   >
     <title v-if="geometry.recordId">{{ geometry.recordId }}</title>
-    <desc v-if="geometry.status === 'unknown'">此记录的数值未知。</desc>
+    <desc v-if="geometry.status === 'unknown'">Unknown value for this record.</desc>
     <defs v-if="clip">
       <clipPath :id="clipId" clipPathUnits="userSpaceOnUse"><rect v-bind="clip" /></clipPath>
     </defs>

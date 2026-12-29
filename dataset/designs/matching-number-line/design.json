@@ -1,0 +1,400 @@
+{
+  "designId": "matching-number-line",
+  "description": {
+    "label": "VisMatchmaker · Agent matching comparison",
+    "checkedComponent": "MatchingLineGlyph.vue",
+    "verifiedInstances": 26,
+    "semantics": {
+      "summary": "A number line compares one participant's allocations across matching solutions and shows the queryable range.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One participant in a centralized matching problem and their positions under alternative allocations."
+      },
+      "fields": {
+        "label.popularity": {
+          "evidence": "observed",
+          "meaning": "Name size can indicate how many people rank this participant first. The current field is a display estimate.",
+          "unit": "Display fraction"
+        },
+        "markers[].border": {
+          "evidence": "paper",
+          "meaning": "Circle border gray levels match number line segments to distinguish partner counts.",
+          "unit": null
+        },
+        "markers[].color": {
+          "evidence": "paper",
+          "meaning": "Matching solution color. Yellow circles can represent the algorithmic baseline and query colors the corresponding results.",
+          "unit": null
+        },
+        "markers[].position": {
+          "evidence": "observed",
+          "meaning": "Relative match quality position read from the printed number line.",
+          "unit": "0–1 fraction of axis length"
+        },
+        "markers[].rank": {
+          "evidence": "observed",
+          "meaning": "Display proxy for relative rank among matching solutions inferred from printed circle size.",
+          "unit": "Relative radius"
+        },
+        "possibleRanges": {
+          "evidence": "paper",
+          "meaning": "Gray background marks the personal welfare range with feasible solutions under the current query.",
+          "unit": null
+        },
+        "preference.quotas": {
+          "evidence": "observed",
+          "meaning": "Quota cell fill state.",
+          "unit": null
+        },
+        "preference.states": {
+          "evidence": "paper",
+          "meaning": "Matched, unmatched and unselected states of external preference cells.",
+          "unit": null
+        },
+        "queries": {
+          "evidence": "observed",
+          "meaning": "Visible query range, display color and opacity.",
+          "unit": null
+        },
+        "regions": {
+          "evidence": "observed",
+          "meaning": "Gray levels and boundaries separating regions for no match, one partner, multiple partners and other states.",
+          "unit": null
+        },
+        "sourceEvidence.originalMatching": {
+          "evidence": "unknown",
+          "meaning": "Actual preference lists, individual welfare by candidate, overall welfare and algorithmic query results.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Number line position, segments and circle border gray levels",
+          "evidence": "paper",
+          "fields": [
+            "markers[].position",
+            "markers[].border",
+            "regions"
+          ],
+          "mapping": "Matches improve from left to right. Gray segments and borders encode partner count. The thickened range covers the leftmost to rightmost current solution positions."
+        },
+        {
+          "channel": "Circle size and solution color",
+          "evidence": "paper",
+          "fields": [
+            "markers[].rank",
+            "markers[].color"
+          ],
+          "mapping": "Larger circles indicate higher overall welfare ranks. Colors distinguish solutions. Coincident circles are concentric."
+        },
+        {
+          "channel": "Feasibility background and query bars",
+          "evidence": "paper",
+          "fields": [
+            "possibleRanges",
+            "queries"
+          ],
+          "mapping": "Gray background indicates feasible solutions within a specified welfare range. Query lines show constraints and colors."
+        },
+        {
+          "channel": "Names and state cells at the sides",
+          "evidence": "paper",
+          "fields": [
+            "label.popularity",
+            "preference.states",
+            "preference.quotas"
+          ],
+          "mapping": "The figure also encodes participant popularity by text size. Preference and quota cells remain optional context in the same row."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Number line ticks aid interpretation of individual outcomes. A separate glyph shows overall welfare. The component does not rerun matching searches.",
+          "role": "Position ticks and external overall welfare view"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "VisMatchmaker: Cooperation of the User and the Computer in Centralized Matching Adjustment",
+          "page": 6,
+          "figure": 6,
+          "pdfSha256": "a8292077a65b3638d6cfe36e7ff8019774bd9ec7fe91dd40cb382f9bdcade958"
+        },
+        {
+          "paper": "VisMatchmaker: Cooperation of the User and the Computer in Centralized Matching Adjustment",
+          "page": 7,
+          "figure": 8,
+          "pdfSha256": "a8292077a65b3638d6cfe36e7ff8019774bd9ec7fe91dd40cb382f9bdcade958"
+        },
+        {
+          "paper": "VisMatchmaker: Cooperation of the User and the Computer in Centralized Matching Adjustment",
+          "page": 8,
+          "figure": 9,
+          "pdfSha256": "a8292077a65b3638d6cfe36e7ff8019774bd9ec7fe91dd40cb382f9bdcade958"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "matching-number-line",
+        "options": {},
+        "example": {
+          "markers": [
+            {
+              "position": 0.4,
+              "rank": 0.466667,
+              "color": "#3b92bb",
+              "border": "#787878",
+              "borderWidth": 10.75
+            },
+            {
+              "position": 1.0,
+              "rank": 0.708333,
+              "color": "#ffe63e",
+              "border": "#bfbfbf",
+              "borderWidth": 10.75
+            }
+          ],
+          "rankScale": 60,
+          "possibleRanges": [
+            {
+              "range": [
+                0.4,
+                0.4
+              ],
+              "halfHeight": 45.5
+            }
+          ]
+        },
+        "encoding": "Show current matching solutions, their relative quality and the permitted query interval on a welfare comparison number line.\nMap positions to the linear number line. Set radius to welfare rank times rankScale and draw larger circles first. Extend the band from the minimum to the maximum visible solution position.\nScale all solution circles.\nProject the endpoints onto the number line and draw a light gray polygon extending toward both ends to half the background height.\nDraw the corresponding colored horizontal constraint segment.\nPreset the number line positions, gray levels and comparison band. Layer the feasible background, band, solution circles and query line in that order. Fit the scoring viewport to the largest circle and its stroke, the feasible outline and query endpoints. Retain the published crop. Interval endpoints may coincide. The revised scope covers the comparison of two solutions for one person in Fig. 6. Fill the connecting band with the right-hand solution's color. Fig. 8 uses the same number line mechanism for feasibility and queries. Readings are display estimates. Actual welfare and ranks were not recovered.",
+        "input": "{ \"markers\": [{ \"position\": number; \"rank\": number; \"color\": \"#3b92bb\"; \"border\": \"#787878\" | \"#bfbfbf\"; \"borderWidth\": number }, { \"position\": number; \"rank\": number; \"color\": \"#ffe63e\"; \"border\": \"#787878\" | \"#bfbfbf\"; \"borderWidth\": number }]; \"rankScale\": number; \"possibleRanges\"?: Array<{ \"range\": [number, number]; \"halfHeight\": number }>; \"queries\"?: Array<{ \"range\": [number, number]; \"color\": \"#db8c29\" | \"#4292c6\"; \"y\": number; \"opacity\": number }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<MatchingLineData, 'markers' | 'rankScale' | 'possibleRanges' | 'queries'>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix the blue and yellow alternatives. Order interval endpoints. Coincident positions and zero radii are valid.\",\"fields\":{\"markers\":{\"items\":[{\"fields\":{\"border\":{\"type\":\"enum\",\"values\":[\"#787878\",\"#bfbfbf\"]},\"borderWidth\":{\"max\":12,\"min\":0,\"type\":\"number\"},\"color\":{\"type\":\"enum\",\"values\":[\"#3b92bb\"]},\"position\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"rank\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"border\":{\"type\":\"enum\",\"values\":[\"#787878\",\"#bfbfbf\"]},\"borderWidth\":{\"max\":12,\"min\":0,\"type\":\"number\"},\"color\":{\"type\":\"enum\",\"values\":[\"#ffe63e\"]},\"position\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"rank\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"},\"possibleRanges\":{\"items\":{\"fields\":{\"halfHeight\":{\"max\":49,\"min\":1,\"type\":\"number\"},\"range\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"orderedSpan\":{},\"type\":\"tuple\"}},\"type\":\"object\"},\"maxItems\":2,\"minItems\":0,\"optional\":true,\"type\":\"array\"},\"queries\":{\"items\":{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#db8c29\",\"#4292c6\"]},\"opacity\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"range\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"orderedSpan\":{},\"type\":\"tuple\"},\"y\":{\"max\":93,\"min\":5,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":2,\"minItems\":0,\"optional\":true,\"type\":\"array\"},\"rankScale\":{\"max\":75,\"min\":30,\"type\":\"number\"}},\"states\":{\"empty\":\"An empty alternatives array leaves only the axis and any independent feasibility background or query line.\",\"missing\":\"Apply component defaults to optional fields. Missing required fields invalidate the input.\",\"null\":\"Reject nulls unless explicitly allowed.\",\"zero\":\"Level zero gives zero radius. Number line value zero lies at the left end.\"}},\"fields\":{\"markers\":{\"meaning\":\"Blue and yellow alternatives with independent positions, levels, quota border colors and stroke widths.\",\"unit\":\"Normalized positions and levels, and colors\"},\"possibleRanges\":{\"meaning\":\"Start, end and background half-height of the feasible welfare region.\",\"unit\":\"Normalized position and SVG coordinate units\"},\"queries\":{\"meaning\":\"Query bounds, color, vertical coordinate and opacity.\",\"unit\":\"Normalized positions, color and SVG coordinate units\"},\"rankScale\":{\"meaning\":\"Reference radius for welfare levels.\",\"unit\":\"SVG coordinate units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "markers": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "position": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "rank": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#3b92bb"
+                    ]
+                  },
+                  "border": {
+                    "type": "enum",
+                    "values": [
+                      "#787878",
+                      "#bfbfbf"
+                    ]
+                  },
+                  "borderWidth": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 12
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "position": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "rank": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#ffe63e"
+                    ]
+                  },
+                  "border": {
+                    "type": "enum",
+                    "values": [
+                      "#787878",
+                      "#bfbfbf"
+                    ]
+                  },
+                  "borderWidth": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 12
+                  }
+                }
+              }
+            ]
+          },
+          "rankScale": {
+            "type": "number",
+            "min": 30,
+            "max": 75
+          },
+          "possibleRanges": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "fields": {
+                "range": {
+                  "type": "tuple",
+                  "items": [
+                    {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1
+                    },
+                    {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1
+                    }
+                  ],
+                  "orderedSpan": {}
+                },
+                "halfHeight": {
+                  "type": "number",
+                  "min": 1,
+                  "max": 49
+                }
+              }
+            },
+            "optional": true
+          },
+          "queries": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "fields": {
+                "range": {
+                  "type": "tuple",
+                  "items": [
+                    {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1
+                    },
+                    {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1
+                    }
+                  ],
+                  "orderedSpan": {}
+                },
+                "color": {
+                  "type": "enum",
+                  "values": [
+                    "#db8c29",
+                    "#4292c6"
+                  ]
+                },
+                "y": {
+                  "type": "number",
+                  "min": 5,
+                  "max": 93
+                },
+                "opacity": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                }
+              }
+            },
+            "optional": true
+          }
+        },
+        "constraints": "Fix the blue and yellow alternatives. Order interval endpoints. Coincident positions and zero radii are valid.",
+        "states": {
+          "zero": "Level zero gives zero radius. Number line value zero lies at the left end.",
+          "null": "Reject nulls unless explicitly allowed.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "An empty alternatives array leaves only the axis and any independent feasibility background or query line."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "a8292077a65b-p006-73fb6605ff:1",
+        "referenceSource": {
+          "id": "a8292077a65b-p006-73fb6605ff:1",
+          "paper": "VisMatchmaker: Cooperation of the User and the Computer in Centralized Matching Adjustment",
+          "page": 6,
+          "figure": 6
+        },
+        "referenceRectangle": [
+          24,
+          32,
+          344,
+          65
+        ],
+        "bundle": "bundles/cc496df9952d4956eab9c8eb151d494d9b6df94dbccf43a9f8040fecacd8f480.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "matching-number-line",
+          "style": {
+            "data": {
+              "frame": [
+                960,
+                99
+              ],
+              "axis": [
+                45.6,
+                911.6,
+                51.5
+              ],
+              "tickCount": 11,
+              "tickRadius": 8.4,
+              "regions": [
+                {
+                  "until": 0,
+                  "color": "#222222"
+                },
+                {
+                  "until": 0.5,
+                  "color": "#777777"
+                },
+                {
+                  "until": 1,
+                  "color": "#bfbfbf"
+                }
+              ],
+              "bandHeight": 29.7,
+              "bandColor": "auto"
+            },
+            "autoExtent": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "9cb61074f312eeec5d9595ab786d35fef0982e371d3b2af5688dc39a437c5faf",
+        "imageSHA256": "1713c9091a9e956e7ea83069432da4a92656e452d4560a4df3828e2ba6ee1ecf"
+      }
+    }
+  }
+}

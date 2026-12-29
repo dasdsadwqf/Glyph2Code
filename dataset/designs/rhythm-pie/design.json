@@ -1,0 +1,200 @@
+{
+  "designId": "rhythm-pie",
+  "description": {
+    "label": "MAICO · Rhythmic duration",
+    "checkedComponent": "RhythmPieGlyph.vue",
+    "verifiedInstances": 752,
+    "semantics": {
+      "summary": "Sector angles and colors show the distribution of note durations in a music sample.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One generated music sample and its duration distribution."
+      },
+      "fields": {
+        "background": {
+          "evidence": "observed",
+          "meaning": "Fill matching the local background of the source window. Background meaning varies by instance between the layout and published examples.",
+          "unit": null
+        },
+        "bins": {
+          "evidence": "observed",
+          "meaning": "Categories labeling weight controls in review inputs. Visible color names distinguish unlabeled durations.",
+          "unit": null
+        },
+        "colors": {
+          "evidence": "observed",
+          "meaning": "Fixed duration category color order. Red #a50026 denotes 1/16, vermilion #dd4030 denotes 1/8, pale orange #fed284 denotes 1/4, pale blue #d1ebef denotes 3/8 and blue #5382bb denotes 1/2. Fig. 6 shows four additional duration colors, orange, pale yellow, medium blue and dark blue. Fig. 5 does not label their exact durations.",
+          "unit": null
+        },
+        "weights": {
+          "evidence": "observed",
+          "meaning": "Nonnegative share weights aligned by index with the colors. Historical inputs are estimated from sector angles in fixed source windows.",
+          "unit": "Dimensionless relative weights"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Sector angle",
+          "evidence": "implementation",
+          "fields": [
+            "weights",
+            "colors"
+          ],
+          "mapping": "Divide each display weight by the total and multiply by 360°. The authors' implementation sums durations within quantized duration classes and divides by the total quantized length of the sample. Historical reconstructions use displayed angles."
+        },
+        {
+          "channel": "Sector color",
+          "evidence": "paper",
+          "fields": [
+            "bins",
+            "colors"
+          ],
+          "mapping": "Warm reds denote shorter durations and blues longer ones. Red #a50026 denotes 1/16, vermilion #dd4030 denotes 1/8, pale orange #fed284 denotes 1/4, pale blue #d1ebef denotes 3/8 and blue #5382bb denotes 1/2. Fig. 6 shows four additional duration colors, orange, pale yellow, medium blue and dark blue. Fig. 5 does not label their exact durations."
+        },
+        {
+          "channel": "Black remainder sector",
+          "evidence": "observed",
+          "fields": [
+            "bins",
+            "weights",
+            "colors"
+          ],
+          "mapping": "Some windows in Figs. 3 and 6 show uncovered duration in black. The remainder share can be estimated from the original angle. Original rests, note boundaries and total beat-grid length remain unknown."
+        },
+        {
+          "channel": "Layout background in Fig. 6",
+          "evidence": "paper",
+          "fields": [
+            "background"
+          ],
+          "mapping": "Background color in the gridded similarity layout distinguishes models generating the samples. The source windows do not identify the model names for each color."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "The component draws sectors in order with a common radius and start angle. Size itself conveys no note duration.",
+          "role": "Center and outer frame"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Sample positions, grid and surrounding model regions in Fig. 6 provide layout context independent of the sector distribution in each pie.",
+          "role": "Similarity layout and grid"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "These backgrounds belong to workflow and explanatory examples. The source does not identify models corresponding to the individual white backgrounds.",
+          "role": "White backgrounds in Figs. 3 and 5"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+          "page": 5,
+          "figure": 3
+        },
+        {
+          "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+          "page": 7,
+          "figure": 5,
+          "panel": "b"
+        },
+        {
+          "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+          "page": 8,
+          "figure": 6,
+          "panel": "b"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "rhythm-pie",
+        "options": {
+          "colors": [
+            "#fed284",
+            "#5382bb",
+            "#000000"
+          ]
+        },
+        "example": {
+          "quarterCount": 18,
+          "halfCount": 6,
+          "totalSteps": 128
+        },
+        "encoding": "One pie chart shows the restricted monophonic duration distribution of a standalone sample in MAICO Fig. 3. Use a white 100×100 canvas, center (50,50) and radius 47. Draw clockwise from north. Yellow #fed284 spans 4*quarterCount/totalSteps of the circle, followed by blue #5382bb spanning 8*halfCount/totalSteps. Fill the remaining angle with black #000000. Black has no separate input value. Omit zero shares and draw a full disk for a share of 1. The public values form an independent synthetic example. Exclude other durations, model context, the unknown original step count and the original notes from this task.",
+        "input": "{ \"quarterCount\": number; \"halfCount\": number; \"totalSteps\": 128 | 256 } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { quarterCount: number; halfCount: number; totalSteps: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Synthetic monophonic input with no overlaps and only quarter and half notes. Sample counts independently. Their combined duration is at most 128 steps and never exceeds totalSteps.\",\"fields\":{\"halfCount\":{\"max\":6,\"min\":0,\"type\":\"integer\"},\"quarterCount\":{\"max\":20,\"min\":0,\"type\":\"integer\"},\"totalSteps\":{\"type\":\"enum\",\"values\":[128,256]}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Omit sectors with zero notes. Both zero counts give a black disc.\"}},\"fields\":{\"halfCount\":{\"meaning\":\"Half note count in the interval, each lasting 8 quantized steps\",\"unit\":\"Integer note count\"},\"quarterCount\":{\"meaning\":\"Quarter note count in the interval, each lasting 4 quantized steps\",\"unit\":\"Integer note count\"},\"totalSteps\":{\"meaning\":\"Full interval length including rests\",\"unit\":\"Quantized steps\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "quarterCount": {
+            "type": "integer",
+            "min": 0,
+            "max": 20
+          },
+          "halfCount": {
+            "type": "integer",
+            "min": 0,
+            "max": 6
+          },
+          "totalSteps": {
+            "type": "enum",
+            "values": [
+              128,
+              256
+            ]
+          }
+        },
+        "constraints": "Synthetic monophonic input with no overlaps and only quarter and half notes. Sample counts independently. Their combined duration is at most 128 steps and never exceeds totalSteps.",
+        "states": {
+          "zero": "Omit sectors with zero notes. Both zero counts give a black disc.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "d29387e09875-p005-bd9cb9360b:4",
+        "referenceSource": {
+          "id": "d29387e09875-p005-bd9cb9360b:4",
+          "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+          "page": 5,
+          "figure": 3
+        },
+        "referenceRectangle": [
+          587.169,
+          123.38,
+          633.958,
+          177.11
+        ],
+        "bundle": "bundles/2b1976a600466cca690d4c19f30acef2b791880a78e1ab5c880c1e762bbdaa6f.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "rhythm-pie",
+          "style": {
+            "colors": [
+              "#fed284",
+              "#5382bb",
+              "#000000"
+            ],
+            "background": "#fff"
+          },
+          "options": {
+            "colors": [
+              "#fed284",
+              "#5382bb",
+              "#000000"
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "21939f011aab43bdae7043be0ea73768508c0b7ecdce6edb293e61a0584c9e36",
+        "imageSHA256": "e34828ba298af7bd0804230da4e8b94c86b95b0a100dbd5f7d30a3856adbb617"
+      }
+    }
+  }
+}

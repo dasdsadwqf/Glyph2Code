@@ -23,7 +23,7 @@ watchPostEffect(()=>{
 
 <template>
   <canvas v-if="result.frame" ref="canvas" :width="result.frame.width" :height="result.frame.height" role="img"
-    :aria-label="`${result.frame.order} 阶球谐曲面`" :data-input-kind="result.frame.inputKind"
+    :aria-label="`${result.frame.order}-order spherical harmonic surface`" :data-input-kind="result.frame.inputKind"
     :data-sh-order="result.frame.order" :data-sh-visible-pixels="result.frame.visiblePixels" />
   <p v-if="result.error" role="status">{{ result.error }}</p>
 </template>

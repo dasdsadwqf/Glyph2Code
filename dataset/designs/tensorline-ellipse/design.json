@@ -1,0 +1,223 @@
+{
+  "designId": "tensorline-ellipse",
+  "description": {
+    "label": "Tensorlines · Diffusion ellipse",
+    "checkedComponent": "TensorlineEllipseGlyph.vue",
+    "verifiedInstances": 44,
+    "semantics": {
+      "summary": "Ellipse semiaxis lengths and orientations show the directionality of a two-dimensional diffusion tensor. An unheaded internal line emphasizes the principal direction at the sample. The component allows editing of display geometry measured from print.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Local diffusion tensor at one sample location in the two-dimensional diffusion field of Fig. 3."
+      },
+      "fields": {
+        "data.axisCenter": {
+          "evidence": "observed",
+          "meaning": "Offset of the inner line center from the ellipse center in local coordinates along and normal to the major axis.",
+          "unit": "PDF points"
+        },
+        "data.axisOffset": {
+          "evidence": "observed",
+          "meaning": "Angular offset of the inner line from the major axis, measured independently from the PDF line.",
+          "unit": "Degrees"
+        },
+        "data.axisRatio": {
+          "evidence": "observed",
+          "meaning": "Ratio of inner line half-length to semimajor axis, preserving their relative printed lengths.",
+          "unit": "Proportion"
+        },
+        "data.bearing": {
+          "evidence": "observed",
+          "meaning": "Major axis orientation in page coordinates. Angles increase clockwise on screen from right at zero, with period 180°.",
+          "unit": "Degrees"
+        },
+        "data.frame": {
+          "evidence": "observed",
+          "meaning": "Origin, width and height of the review window in local coordinates centered on the ellipse.",
+          "unit": "PDF points"
+        },
+        "data.major": {
+          "evidence": "observed",
+          "meaning": "Semimajor axis fitted to the original PDF vector outline, representing relative diffusion scale along the corresponding principal axis.",
+          "unit": "PDF points"
+        },
+        "data.minor": {
+          "evidence": "observed",
+          "meaning": "Semiminor axis fitted to the original PDF vector outline, representing relative diffusion scale in the orthogonal direction.",
+          "unit": "PDF points"
+        },
+        "data.sourceEvidence.ellipseFitErrorPt": {
+          "evidence": "implementation",
+          "meaning": "Maximum distance between source cubic Bézier control points and corresponding fitted points, recording geometric error.",
+          "unit": "PDF points"
+        },
+        "data.sourceEvidence.pageCenter": {
+          "evidence": "observed",
+          "meaning": "Ellipse center on the original PDF page.",
+          "unit": "PDF points"
+        },
+        "data.strokeWidth": {
+          "evidence": "observed",
+          "meaning": "Shared stroke width of the outline and inner line.",
+          "unit": "PDF points"
+        },
+        "source.diffusivityUnitAndScale": {
+          "evidence": "unknown",
+          "meaning": "Physical units of the original diffusion quantity and conversion to printed semiaxis dimensions.",
+          "unit": null
+        },
+        "source.rawTensorComponents": {
+          "evidence": "unknown",
+          "meaning": "Original diffusion tensor elements, eigenvalues and principal direction in data coordinates at this sample.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Ellipse semiaxis lengths",
+          "evidence": "paper",
+          "fields": [
+            "data.major",
+            "data.minor"
+          ],
+          "mapping": "The paper constructs tensor ellipse axes from scaled eigenvectors. Closer semiaxis lengths indicate more similar relative diffusion along the orthogonal directions. The input supplies display semiaxes directly for rendering."
+        },
+        {
+          "channel": "Ellipse rotation",
+          "evidence": "paper",
+          "fields": [
+            "data.bearing"
+          ],
+          "mapping": "The two axes show the principal and orthogonal tensor directions. Rotate the outline by the fitted page angle."
+        },
+        {
+          "channel": "Inner line direction and endpoints",
+          "evidence": "observed",
+          "fields": [
+            "data.major",
+            "data.bearing",
+            "data.axisOffset",
+            "data.axisRatio",
+            "data.axisCenter"
+          ],
+          "mapping": "The inner line follows the visible principal direction. Its half-length is the semimajor axis times the line half-length ratio. Add the line offset angle to the major axis angle for direction and rotate the local positional offset to locate the center."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Both the outline and inner line use blue strokes of the published width.",
+          "role": "Fixed styling"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Red dashes form a streamline along the principal eigenvector. Gray lines bound the hyperstreamline, illustrating tracking in nearly isotropic regions.",
+          "role": "Path comparison"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "The original window, the ellipse center in page coordinates and the geometric error support localization and verification.",
+          "role": "Localization and acceptance checks"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Tensorlines: Advection-Diffusion based Propagation through Diffusion Tensor Fields",
+          "page": 1,
+          "figure": null
+        },
+        {
+          "paper": "Tensorlines: Advection-Diffusion based Propagation through Diffusion Tensor Fields",
+          "page": 2,
+          "figure": 3
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tensorline-ellipse",
+        "options": {},
+        "example": {
+          "major": 9.3070068359375,
+          "minor": 4.957000732421875,
+          "bearing": 0.0
+        },
+        "encoding": "Use local origin (0,0), blue #0000ff and stroke width 1.095. First draw an unfilled ellipse with rx=major and ry=minor, rotated by bearing. Then draw a line from (−0.0390015−major,−0.0209961) to (−0.0390015+major,−0.0209961), rotated by the same angle. Use fixed viewBox −10.8559939 −6.4679878 21.612 13.46. The inner line calibration is part of the fixed original style. This task uses display lengths directly from the original vector figure. The raw diffusion tensor and physical scale are unknown.\nScope. The nearly horizontal anisotropic diffusion ellipse in Fig. 3. The ellipse represents a two-dimensional diffusion tensor. The standalone task covers only displayed semiaxes and bearing. Bind the inner line to the ellipse's major axis. Gray hyperstreamline edges and the red path are external context.",
+        "input": "{ \"major\": number; \"minor\": number; \"bearing\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { major:number; minor:number; bearing:number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Semimajor axis 7–9.9, semiminor axis 1–5.5 and angle −8° to 8°. Cover only the near-horizontal, distinctly anisotropic local depiction in the paper.\",\"fields\":{\"bearing\":{\"max\":8,\"min\":-8,\"type\":\"number\"},\"major\":{\"max\":9.9,\"min\":7,\"type\":\"number\"},\"minor\":{\"max\":5.5,\"min\":1,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Require all fields.\",\"null\":\"No nullable fields.\",\"zero\":\"Valid only within the domain declared for an individual coordinate.\"}},\"fields\":{\"bearing\":{\"meaning\":\"Principal axis bearing clockwise from screen right\",\"unit\":\"Degrees\"},\"major\":{\"meaning\":\"Displayed semimajor length along the original local principal direction\",\"unit\":\"PDF points\"},\"minor\":{\"meaning\":\"Displayed semiminor length perpendicular to the principal direction\",\"unit\":\"PDF points\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "major": {
+            "type": "number",
+            "min": 7,
+            "max": 9.9
+          },
+          "minor": {
+            "type": "number",
+            "min": 1,
+            "max": 5.5
+          },
+          "bearing": {
+            "type": "number",
+            "min": -8,
+            "max": 8
+          }
+        },
+        "constraints": "Semimajor axis 7–9.9, semiminor axis 1–5.5 and angle −8° to 8°. Cover only the near-horizontal, distinctly anisotropic local depiction in the paper.",
+        "states": {
+          "zero": "Valid only within the domain declared for an individual coordinate.",
+          "null": "No nullable fields.",
+          "missing": "Require all fields.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "9f98619f06cf-p002-0611c87eb5:1",
+        "referenceSource": {
+          "id": "9f98619f06cf-p002-0611c87eb5:1",
+          "paper": "Tensorlines: Advection-Diffusion based Propagation through Diffusion Tensor Fields",
+          "page": 2,
+          "figure": 3
+        },
+        "referenceRectangle": [
+          28.86,
+          35.08,
+          82.89,
+          68.73
+        ],
+        "bundle": "bundles/f08203f59d77b0ed94a2fbaa202b1f89d8c72ebae15096ad1a525d8b1454a78e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tensorline-ellipse",
+          "style": {
+            "data": {
+              "frame": [
+                -10.855993896484392,
+                -6.467987792968756,
+                21.612000000000023,
+                13.460000000000036
+              ],
+              "strokeWidth": 1.0950000286102295,
+              "axisOffset": 0.0,
+              "axisRatio": 1.0,
+              "axisCenter": [
+                -0.03900146484375,
+                -0.02099609375
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "1a376e9da6bfdd9317deeeb1ad7d48d4899a8a8bf193d67a111c980392092131",
+        "imageSHA256": "4ffc27115b73371e8a475974c79afeb8a93dbdcd473e08aea1550f9cd8fa9e74"
+      }
+    }
+  }
+}

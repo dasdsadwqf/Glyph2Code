@@ -9,7 +9,7 @@ const result=computed<{geometry:ReturnType<typeof spreadsheetParameterGeometry>|
   try {
     const geometry=spreadsheetParameterGeometry(props.data)
     const profile=props.data.inputKind==='display-proxy'?props.data.publication:undefined
-    if (profile && profile.kind!==geometry.variant) throw new Error('原刊采样类型与参数不一致')
+    if (profile && profile.kind!==geometry.variant) throw new Error('Source sampling type and parameters disagree')
     const print=profile?paintSpreadsheetParameterPublication(geometry,profile):null
     return {geometry,print,error:''}
   } catch(error) {
@@ -35,10 +35,10 @@ const box=([x,y,width,height]:readonly [number,number,number,number])=>({x,y,wid
 
 <template>
   <canvas v-if="g&&result.print" ref="canvas" :width="g.frame[0]" :height="g.frame[1]" role="img"
-    style="display:block; max-width:100%; height:auto" aria-label="可视化工作表参数 glyph" :data-input-kind="g.inputKind"
+    style="display:block; max-width:100%; height:auto" aria-label="Visualization worksheet parameter glyph" :data-input-kind="g.inputKind"
     :data-source-key="g.sourceKey" :data-spreadsheet-parameter="g.variant" />
   <svg v-else-if="g" :viewBox="`0 0 ${g.frame.join(' ')}`" xmlns="http://www.w3.org/2000/svg" overflow="hidden"
-    role="img" aria-label="可视化工作表参数 glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey"
+    role="img" aria-label="Visualization worksheet parameter glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey"
     :data-spreadsheet-parameter="g.variant">
     <rect :width="g.frame[0]" :height="g.frame[1]" :fill="g.background" data-spreadsheet-role="header-background" />
     <g :transform="`matrix(${g.transform.join(' ')})`">

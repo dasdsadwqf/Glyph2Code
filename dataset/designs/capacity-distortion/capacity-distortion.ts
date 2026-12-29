@@ -105,7 +105,7 @@ function countTotal(counts: readonly CapacityCount[]): CapacityCount {
   let total = 0;
   for (const count of counts) {
     total += count ?? 0;
-    if (!Number.isSafeInteger(total)) throw Error('Capacity 计数总和超出安全整数范围');
+    if (!Number.isSafeInteger(total)) throw Error('Capacity count sum exceeds the safe integer range');
   }
   return counts.includes(null) ? null : total;
 }
@@ -122,16 +122,16 @@ function copyCountRow([contraction, expansion, neither]: CapacityCountRow): Capa
 function validateRecord(input: unknown): CapacityDistortionRecord {
   const record = input as CapacityDistortionRecord | null;
   if (!record || typeof record.id !== 'string' || !record.id.trim())
-    throw Error('Capacity 记录须提供 id');
+    throw Error('Capacity record requires id');
   if (record.counts === null) return {id: record.id, counts: null};
   if (!Array.isArray(record.counts) || record.counts.length !== 3)
-    throw Error('Capacity 计数须为 3×3 表格或 null');
+    throw Error('Capacity counts require a 3×3 grid or null');
 
   const rows = [...record.counts];
   for (const row of rows) {
     if (!Array.isArray(row) || row.length !== 3 || ![...row].every(count =>
       count === null || (typeof count === 'number' && Number.isSafeInteger(count) && count >= 0)))
-      throw Error('Capacity 每个计数须为非负安全整数或 null');
+      throw Error('Each Capacity count must be a nonnegative safe integer or null');
   }
   countTotal(rows.flat());
   return {id: record.id, counts: [copyCountRow(rows[0]), copyCountRow(rows[1]), copyCountRow(rows[2])]};
@@ -161,12 +161,12 @@ function rim(center: Pair, edge: CapacityObservedEdge): Rim {
 function validateObservations(data: CapacityDistortionDisplayProxy) {
   if (!pair(data.frame) || !data.frame.every(positive) || !pair(data.center) ||
       (data.background !== undefined && !hexColor(data.background)) || !Array.isArray(data.proxy?.sectors))
-    throw Error('Capacity 观测画布或扇区无效');
+    throw Error('Invalid observed Capacity canvas or sector');
   const seen = new Set<CapacityDistanceClass>();
   for (const entry of data.proxy.sectors) {
     if (!entry || seen.has(entry.relative) || !capacityDistanceClasses.includes(entry.relative) ||
         !hexColor(entry.fill) || !positive(entry.radius) || !validAngles(entry) || !Array.isArray(entry.edges))
-      throw Error('Capacity 观测扇区的颜色、角度、半径或类别无效');
+      throw Error('Invalid observed Capacity sector color, angle, radius or category');
     seen.add(entry.relative);
     const seenEdges = new Set<RimClass>();
     for (const edge of entry.edges) {
@@ -174,7 +174,7 @@ function validateObservations(data: CapacityDistortionDisplayProxy) {
           seenEdges.has(edge.absolute) || !hexColor(edge.color) || !validAngles(edge) ||
           edge.start < entry.start || edge.end > entry.end || !finite(edge.innerRadius) ||
           edge.innerRadius < 0 || !positive(edge.outerRadius) || edge.outerRadius <= edge.innerRadius)
-        throw Error('Capacity 观测边带的颜色、角度、半径或类别无效');
+        throw Error('Invalid observed Capacity border band color, angle, radius or category');
       seenEdges.add(edge.absolute);
     }
   }
@@ -214,7 +214,7 @@ function observedGeometry(data: CapacityDistortionDisplayProxy): CapacityDistort
 }
 
 function recordGeometry(record: CapacityDistortionRecord, options: CapacityDistortionOptions): CapacityDistortionGeometry {
-  if (!positive(options?.scale)) throw Error('Capacity 半径比例须为正数');
+  if (!positive(options?.scale)) throw Error('Capacity radius ratio must be positive');
   const groups = capacityDistanceClasses.map(relative => makeGroup(relative, groupCounts(record, relative)));
   for (const group of groups) {
     if (group.total !== null) group.radius = options.scale * Math.sqrt(group.total);
@@ -222,7 +222,7 @@ function recordGeometry(record: CapacityDistortionRecord, options: CapacityDisto
   const maxRadius = Math.max(...groups.map(group => group.radius ?? 0));
   const side = Math.max(200, Math.ceil(2 * maxRadius + 24));
   if (!Number.isSafeInteger(side) || (maxRadius === 0 && groups.some(group => (group.total ?? 0) > 0)))
-    throw Error('Capacity 半径或画布尺寸超出可绘制范围');
+    throw Error('Capacity radius or canvas dimensions out of range');
   const center: Pair = [side / 2, side / 2];
   for (const group of groups) {
     const {radius, relative, total} = group;
@@ -253,7 +253,7 @@ function recordGeometry(record: CapacityDistortionRecord, options: CapacityDisto
 export function capacityDistortionGeometry(data: CapacityDistortionData): CapacityDistortionGeometry {
   if (data?.inputKind === 'display-proxy') return observedGeometry(data);
   if (data?.inputKind === 'record') return recordGeometry(validateRecord(data.record), data.options);
-  throw Error('Capacity 输入类型无效');
+  throw Error('Invalid Capacity input type');
 }
 
 export function capacityDistortionFromRecord(record: unknown, options: unknown): CapacityDistortionRecordInput {

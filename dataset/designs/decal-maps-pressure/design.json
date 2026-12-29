@@ -1,0 +1,161 @@
+{
+  "designId": "decal-maps-pressure",
+  "description": {
+    "label": "Decal-Maps · Pressure ring",
+    "checkedComponent": "DecalMapsGlyph.vue",
+    "verifiedInstances": 23,
+    "semantics": {
+      "summary": "Five levels of circular decals show aneurysm wall pressure on a vessel surface.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A pressure display sample near a point on the vessel surface."
+      },
+      "fields": {
+        "level": {
+          "evidence": "observed",
+          "meaning": "Pressure level identified from visible ring patterns and saturation.",
+          "unit": "Display levels 0–4"
+        },
+        "lightness": {
+          "evidence": "observed",
+          "meaning": "Estimated surface illumination factor.",
+          "unit": "Dimensionless"
+        },
+        "radius": {
+          "evidence": "observed",
+          "meaning": "Two screen radii in the projected view.",
+          "unit": "Display coordinates"
+        },
+        "rotation": {
+          "evidence": "observed",
+          "meaning": "Displayed ellipse rotation angle.",
+          "unit": "Degrees"
+        },
+        "sourceEvidence.originalPressure": {
+          "evidence": "unknown",
+          "meaning": "Original pressure and units for each decal, five-level thresholds, and vessel surface geometry.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Concentric inner ring patterns and color saturation",
+          "evidence": "paper",
+          "fields": [
+            "level"
+          ],
+          "mapping": "The authors encode pressure magnitude through both ordered circular patterns and color saturation. The component draws rings according to the observed level and adds a central dot at higher levels."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Surface projection and illumination affect visible shape. The reconstructed ellipse uses neither actual vessel geometry nor original rendering buffers.",
+          "role": "Ellipse orientation, illumination, and cross-section background"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Decal-Maps: Real-Time Layering of Decals on Surfaces for Multivariate Visualization",
+          "page": 7,
+          "figure": 8,
+          "pdfSha256": "e09951146be34919eee0867c161e6ab1c305ae50553e23f77cdecb6d3a6e4bc2"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "decal-maps-pressure",
+        "options": {},
+        "example": {
+          "level": 2,
+          "lightness": 1.051643
+        },
+        "encoding": "Represent aneurysm wall pressure with five levels of circular decals on the vessel surface.\nVary fill from warm gray to orange and change the border and pattern by level. Ring counts are 0, 1, 2, 3, 3 in order. Only level 4 adds a center dot.\nMultiply the current level’s fill and stroke RGB channels by the given factor, round to the nearest integer, and cap at 255. Lighting does not affect pattern positions.\nUse the 64×64 decal crop in Figure 8, fixing the original elliptical projection center, both radii, and rotation −41.43427°. Use normalized outer radius .975. Illumination modifies the overall shade. Ring geometry and the level 4 center dot remain tied to their level. Figure 8(b) gives the five-level legend and Figure 8(c) the displayed reference. Brightness is an RGB multiplier proxy. Do not quantify physical pressure or solve for surface normals.\nScope. Section 4.6 on p. 7 and Figure 8(b) use five ordered ring patterns and shades to encode aneurysm wall pressure. The reference is an intermediate-level mark from the upper quadrilateral comparison in Figure 8(c).\nAdditional rendering rules. From low to high use fill RGB values (145,145,145), (172,140,119), (201,134,91), (227,129,64), (245,125,40) and border colors (128,128,128), (151,107,103), (194,85,67), (218,70,46), (237,33,11). Add concentric inner patterns progressively from outside inward at radius ratios 0.75, 0.535, and 0.335. The first level has no pattern and the last adds a center dot. Apply the brightness multiplier to both fill and border colors. Use standard radius 0.975, stroke width 0.045 for the first level and 0.087 for others, inner patterns in the border color at width 0.052, and center dot radius 0.095.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[31.74729,31.98399],\"radius\":[26.96785,29.49156],\"rotation\":-41.43427}. The public example uses viewBox 0 0 64 64. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"level\": 0 | 1 | 2 | 3 | 4; \"lightness\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { level: number; lightness: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use original integer display levels 0–4. Limit lighting to 0.65–1.35 around the projected example, independent of pressure.\",\"fields\":{\"level\":{\"type\":\"enum\",\"values\":[0,1,2,3,4]},\"lightness\":{\"max\":1.35,\"min\":0.65,\"type\":\"number\"}},\"states\":{\"empty\":\"An empty record is meaningless.\",\"missing\":\"Both entries are required.\",\"null\":\"There is no symbol for an unknown level.\",\"zero\":\"Level zero retains a gray circle and thin outer stroke. Zero lighting is outside the benchmark range.\"}},\"fields\":{\"level\":{\"meaning\":\"Five relative display levels for pressure decals on a vessel surface.\",\"unit\":\"Levels 0–4\"},\"lightness\":{\"meaning\":\"Color factor used to estimate lighting and redraw the decal.\",\"unit\":\"Dimensionless style value\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "level": {
+            "type": "enum",
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "lightness": {
+            "type": "number",
+            "min": 0.65,
+            "max": 1.35
+          }
+        },
+        "constraints": "Use original integer display levels 0–4. Limit lighting to 0.65–1.35 around the projected example, independent of pressure.",
+        "states": {
+          "zero": "Level zero retains a gray circle and thin outer stroke. Zero lighting is outside the benchmark range.",
+          "null": "There is no symbol for an unknown level.",
+          "missing": "Both entries are required.",
+          "empty": "An empty record is meaningless."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e09951146be3-p007-8548113b97:1",
+        "referenceSource": {
+          "id": "e09951146be3-p007-8548113b97:1",
+          "paper": "Decal-Maps: Real-Time Layering of Decals on Surfaces for Multivariate Visualization",
+          "page": 7,
+          "figure": 8,
+          "panel": "8(c)"
+        },
+        "referenceRectangle": [
+          360.34,
+          17.18,
+          396.91,
+          55.84
+        ],
+        "bundle": "bundles/e18e5b7d4b60d5048adcf1538127a6ae9d05af4ea5d6f3a07294951b66307d15.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "decal-maps-pressure",
+          "style": {
+            "data": {
+              "mode": "pressure",
+              "panel": "pressure",
+              "reference": [
+                569,
+                0,
+                64,
+                64
+              ],
+              "atlasSize": [
+                1014,
+                725
+              ],
+              "center": [
+                31.74729,
+                31.98399
+              ],
+              "radius": [
+                26.96785,
+                29.49156
+              ],
+              "rotation": -41.43427
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "8e8040f4f2c7cce6364e1cf5a6c8e32301fb66a11e9bd64c9c75a156dc382cde",
+        "imageSHA256": "7b2c461b6bd2c6c5bfc322d7f2d6feb4b2c01d67890334d9eb4a25577a8729e7"
+      }
+    }
+  }
+}

@@ -65,7 +65,7 @@ function makeCanvas(width: number, height: number, alpha: boolean) {
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext('2d', { alpha, willReadFrequently: true });
-  if (!context) throw Error('作者出版采样画布不可用。');
+  if (!context) throw Error('Published sampling canvas unavailable.');
   return { canvas, context };
 }
 
@@ -134,7 +134,7 @@ function reduceSourcePatch(registration: RegisteredAuthor, native: Uint8ClampedA
 export function paintPureSuggestAuthorPublication(canvas: HTMLCanvasElement, registration: RegisteredAuthor, rows: Rows,
   visibility: Visibility) {
   const context = canvas.getContext('2d', { alpha: false });
-  if (!context) throw Error('作者出版采样画布不可用。');
+  if (!context) throw Error('Published sampling canvas unavailable.');
   const native = paintNative(rows, visibility);
   const gray = sampleSbssKernelGray(registration.sampling, reduceSourcePatch(registration, native));
   const image = context.createImageData(...registration.sampling.outputSize);

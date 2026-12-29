@@ -5,7 +5,7 @@ const props=defineProps<{data:FlowerStarData}>();
 const axes=computed(()=>flowerStarAxes(props.data));
 </script>
 <template>
- <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="花形与星形属性 glyph">
+ <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="Flower and star attribute glyph">
   <rect :width="data.frame[0]" :height="data.frame[1]" fill="white" />
   <polygon v-if="data.kind==='star'" :points="axes.map(a=>`${a.point.x},${a.point.y}`).join(' ')" :fill="data.color" data-study-star />
   <line v-for="(axis,i) in axes" :key="i" :x1="data.center[0]" :y1="data.center[1]" :x2="axis.end.x" :y2="axis.end.y" stroke="#c7c7c7" :stroke-width="data.axisWidth" :data-study-axis="i" />

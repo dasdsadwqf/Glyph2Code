@@ -25,7 +25,7 @@ function circle(radius: number) {
 
 <template>
   <svg class="dataquilt-texture-glyph" :viewBox="frame.join(' ')" role="img"
-    :aria-label="`${fruitDesigns[data.category].name}，相对显示直径 ${data.sizeRatio}`">
+    :aria-label="`${fruitDesigns[data.category].name}, Relative display diameter ${data.sizeRatio}`">
     <g v-if="ring.radius > 0" :transform="`translate(${data.center.join(' ')})`">
       <defs>
         <clipPath :id="clip">

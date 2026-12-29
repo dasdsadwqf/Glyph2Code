@@ -1,10 +1,10 @@
 # tennivis
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/tennivis/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/tennivis/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `tennivis` · **Catalog anchor** `c91743beaac1-p006-d2e0187c45:1`
 
@@ -12,7 +12,7 @@ TenniVis: Visualization for Tennis Match Analysis, p. 6, Fig. 5
 
 **Drawing source**  [TennisOutcomeGlyph.vue](TennisOutcomeGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -25,7 +25,7 @@ TenniVis: Visualization for Tennis Match Analysis, p. 6, Fig. 5
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

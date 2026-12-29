@@ -41,7 +41,7 @@ const red=(shade: number)=>`rgb(${Math.round(61+shade*.73)},${Math.round(14+shad
 </script>
 
 <template>
-  <svg role="img" aria-label="一般三维张量 glyph" :viewBox="`${-extent/2} ${-extent/2} ${extent} ${extent}`">
+  <svg role="img" aria-label="General three-dimensional tensor glyph" :viewBox="`${-extent/2} ${-extent/2} ${extent} ${extent}`">
     <polygon v-for="(face,i) in faces" :key="i" :points="face.points" :fill="red(face.shade)"
       :stroke="red(face.shade)" stroke-width=".12" data-general-3d-face />
     <polyline v-if="eigenstick" :points="`0,0 ${xy(eigenstick.far)}`" stroke="#89756f" stroke-width=".35" />

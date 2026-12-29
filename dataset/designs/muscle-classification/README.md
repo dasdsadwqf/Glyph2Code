@@ -1,18 +1,18 @@
 # muscle-classification
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/muscle-classification/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/muscle-classification/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `muscle-classification` · **Catalog anchor** `f5740d4a1fc2-p004-3557cc8d35:1`
 
-Context-aware Volume Modeling of Skeletal Muscles, p. 4, Fig. 3, panel a，固定窗 1
+Context-aware Volume Modeling of Skeletal Muscles, p. 4, Fig. 3, panel a, fixed crop 1
 
 **Drawing source**  [MuscleClassificationGlyph.vue](MuscleClassificationGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -20,7 +20,7 @@ Context-aware Volume Modeling of Skeletal Muscles, p. 4, Fig. 3, panel a，固�
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

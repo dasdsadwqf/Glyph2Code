@@ -1,0 +1,202 @@
+{
+  "designId": "contact-filter",
+  "description": {
+    "label": "Industrial contact · Direction filter",
+    "checkedComponent": "ContactCueGlyph.vue",
+    "verifiedInstances": 8,
+    "semantics": {
+      "summary": "Adjust directional arrow visibility using the contact normal and object motion direction.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One contact direction cue on a virtual assembly object, shown or hidden by motion filtering."
+      },
+      "fields": {
+        "angle": {
+          "evidence": "observed",
+          "meaning": "Projected arrow orientation, matching the visible contact direction in the fixed window.",
+          "unit": "Degrees"
+        },
+        "filter": {
+          "evidence": "implementation",
+          "meaning": "Apply directional filtering or show all arrows.",
+          "unit": null
+        },
+        "idleSeconds": {
+          "evidence": "paper",
+          "meaning": "Stationary duration supplied by the caller. The paper restores all arrows after more than five seconds.",
+          "unit": "s"
+        },
+        "normal": {
+          "evidence": "observed",
+          "meaning": "Contact normal vector read from the directional illustration for the fixed window.",
+          "unit": "Normalized two-dimensional direction"
+        },
+        "previousOpacity": {
+          "evidence": "implementation",
+          "meaning": "At zero motion for at most five seconds, reuse the opacity supplied by the caller.",
+          "unit": "0–1 opacity"
+        },
+        "showHidden": {
+          "evidence": "implementation",
+          "meaning": "Whether to retain a faint representation of an otherwise hidden arrow, as in the paper’s illustration.",
+          "unit": null
+        },
+        "sourceEvidence.originalMotionRecord": {
+          "evidence": "unknown",
+          "meaning": "Original simulated positions, time series, speed magnitudes, contact forces, and three-dimensional normals.",
+          "unit": null
+        },
+        "velocity": {
+          "evidence": "observed",
+          "meaning": "Motion direction read from the black motion arrow in the fixed window. Speed magnitude was not retained.",
+          "unit": "Normalized two-dimensional direction"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Arrow orientation",
+          "evidence": "paper",
+          "fields": [
+            "angle",
+            "normal"
+          ],
+          "mapping": "The arrow indicates contact direction. The reconstruction applies a separate display angle in the source’s local coordinates."
+        },
+        {
+          "channel": "Opacity, hiding, and reappearance",
+          "evidence": "paper",
+          "fields": [
+            "normal",
+            "velocity",
+            "filter",
+            "idleSeconds",
+            "previousOpacity",
+            "showHidden"
+          ],
+          "mapping": "During motion compute opacity by max(0, −cos) in equation 4. Restore the outline after more than five stationary seconds. Illustrations may use faint arrows for hidden states."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Explain direction and the affected object. The component redraws only one contact cue.",
+          "role": "Black motion arrow and assembly object outline"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Using Visual Cues of Contact to Improve Interactive Manipulation of Virtual Objects in Industrial Assembly/Maintenance Simulations",
+          "page": 5,
+          "figure": 7,
+          "pdfSha256": "67e8352988e2378b5116e69a7e44471505f350dd0b497053c876a5d5b47606ee"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "contact-filter",
+        "options": {},
+        "example": {
+          "angle": 180,
+          "velocity": [
+            1,
+            0
+          ],
+          "filter": true,
+          "idleSeconds": 0,
+          "previousOpacity": 1
+        },
+        "encoding": "Set 0° to screen right with angles increasing clockwise. Let d=(cosθ,sinθ) be the arrow’s axial unit vector and v the velocity. With filtering enabled and nonzero velocity, use α=max(0,−d·v/|v|). At zero velocity restore α=1 after more than five seconds at rest, otherwise retain previousOpacity. With filtering off use α=1. Apply α to the entire arrow without adding preview elements. Use fill #00a87c and stroke #6caa63 of width 2.5. With the center as origin and arrow length L, set the left and right endpoints at x=±L/2. Use shaft half-height .24×width and place the arrowhead base at x=L/2−.31×L with half-height width/2. Rotate the entire shape, then translate. Add three units on each side of the estimated rotated bounds while retaining at least the given canvas. Fixed dimensions {\"center\":[51,26],\"frame\":[103,52],\"kind\":\"filter-arrow\",\"length\":93,\"width\":43}.\nScope. Figure 7 and equation (4) in §4.3. The contact arrow is most visible when motion opposes its direction and hidden when motion aligns with it. All arrows reappear after more than five seconds at rest. Use one fixed planar arrow and omit the device, orange direction indicator, and explanatory dashed lines.",
+        "input": "{ \"angle\": number; \"velocity\": Array<number>; \"filter\": true | false; \"idleSeconds\": number; \"previousOpacity\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {angle:number; velocity:[number,number]; filter:boolean; idleSeconds:number; previousOpacity:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"The angle gives the contact direction in the current screen plane. Velocity uses the same coordinate basis. Use stationary data only at zero speed.\",\"fields\":{\"angle\":{\"max\":360,\"min\":0,\"type\":\"number\"},\"filter\":{\"type\":\"enum\",\"values\":[true,false]},\"idleSeconds\":{\"max\":10,\"min\":0,\"type\":\"number\"},\"previousOpacity\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"velocity\":{\"items\":{\"max\":1.5,\"min\":-1.5,\"type\":\"number\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"}},\"states\":{\"empty\":\"An empty record is invalid.\",\"missing\":\"Reject omitted required inputs.\",\"null\":\"Do not substitute null for a known value.\",\"zero\":\"At zero speed apply the dwell rule. Zero opacity hides the arrow.\"}},\"fields\":{\"angle\":{\"meaning\":\"Displayed arrow direction.\",\"unit\":\"Degrees\"},\"filter\":{\"meaning\":\"Enable directional filtering.\",\"unit\":\"Boolean\"},\"idleSeconds\":{\"meaning\":\"Time spent stationary.\",\"unit\":\"Seconds\"},\"previousOpacity\":{\"meaning\":\"Opacity recorded before the object stopped.\",\"unit\":\"0–1 fraction\"},\"velocity\":{\"meaning\":\"Direction and components of the object's velocity in the same plane.\",\"unit\":\"Common velocity units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "angle": {
+            "type": "number",
+            "min": 0,
+            "max": 360
+          },
+          "velocity": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "min": -1.5,
+              "max": 1.5
+            }
+          },
+          "filter": {
+            "type": "enum",
+            "values": [
+              true,
+              false
+            ]
+          },
+          "idleSeconds": {
+            "type": "number",
+            "min": 0,
+            "max": 10
+          },
+          "previousOpacity": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "The angle gives the contact direction in the current screen plane. Velocity uses the same coordinate basis. Use stationary data only at zero speed.",
+        "states": {
+          "zero": "At zero speed apply the dwell rule. Zero opacity hides the arrow.",
+          "null": "Do not substitute null for a known value.",
+          "missing": "Reject omitted required inputs.",
+          "empty": "An empty record is invalid."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "67e8352988e2-p005-a186d9d037:1",
+        "referenceSource": {
+          "id": "67e8352988e2-p005-a186d9d037:1",
+          "paper": "Using Visual Cues of Contact to Improve Interactive Manipulation of Virtual Objects in Industrial Assembly/Maintenance Simulations",
+          "page": 5,
+          "figure": 7
+        },
+        "referenceRectangle": [
+          230,
+          120,
+          292,
+          151
+        ],
+        "bundle": "bundles/728a80a235de931796d4edb7d9b6fed988c22679664c76f14edcaf2a28af200b.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "contact-filter",
+          "style": {
+            "data": {
+              "kind": "filter-arrow",
+              "frame": [
+                103,
+                52
+              ],
+              "center": [
+                51,
+                26
+              ],
+              "length": 93,
+              "width": 43
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "a7243706169122f779620ef9a99f0b91021c5a5a2013689f869e9bf1b18c11b6",
+        "imageSHA256": "5b714c402d06dd02a808af963b06aea4978ecc18f15074fa01c081469b065f6c"
+      }
+    }
+  }
+}

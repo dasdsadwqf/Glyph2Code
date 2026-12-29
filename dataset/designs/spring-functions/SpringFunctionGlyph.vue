@@ -9,7 +9,7 @@ const colors: Record<WeightFunction, string> = { a: '#0000b3', b: '#00b300', c: 
 </script>
 
 <template>
-  <svg viewBox="0 0 22 22" role="img" aria-label="SpringLS 参数组合 glyph">
+  <svg viewBox="0 0 22 22" role="img" aria-label="SpringLS parameter combination glyph">
     <polygon v-if="threshold === 'a'" points="11,5 19,17 3,17" :fill="colors[weight]"
       stroke="#fff" stroke-width=".65" data-spring-function />
     <rect v-else x="4.5" y="4.5" width="13" height="13" :fill="colors[weight]"

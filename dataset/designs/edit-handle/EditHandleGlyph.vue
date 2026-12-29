@@ -14,7 +14,7 @@ const color = (role: HandleArrow['role']) => role==='cross' ? 'green' : role==='
 </script>
 
 <template>
-  <svg :viewBox="shape.viewBox.join(' ')" role="img" aria-label="模拟参数编辑柄">
+  <svg :viewBox="shape.viewBox.join(' ')" role="img" aria-label="Simulation parameter handle">
     <defs>
       <radialGradient :id="`${id}-sphere`" cx=".66" cy=".26" r=".82">
         <stop offset="0" stop-color="#fff" />

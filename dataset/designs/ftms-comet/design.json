@@ -1,0 +1,2199 @@
+{
+  "designId": "ftms-comet",
+  "description": {
+    "label": "FTMS · Ion cloud comets",
+    "checkedComponent": "FtmsCometGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Cross sections along an ion cloud trajectory encode ion counts by radius.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A group of ions with shared motion characteristics in an FTMS simulation."
+      },
+      "fields": {
+        "sections[].ionCount": {
+          "evidence": "paper",
+          "meaning": "Ion count in one spatial section after grouping by angular interval. Inputs must already be grouped.",
+          "unit": "Count"
+        },
+        "options.countScale": {
+          "evidence": "implementation",
+          "meaning": "Caller-supplied common scale converting ion counts to section radii.",
+          "unit": "Display units per ion"
+        },
+        "sections[].center": {
+          "evidence": "paper",
+          "meaning": "Section centers along the ion cloud's centroid trajectory. The new component accepts projected positions.",
+          "unit": "Display units"
+        },
+        "sections[].angle": {
+          "evidence": "implementation",
+          "meaning": "Angle of the projected section's major axis from vertical.",
+          "unit": "Degrees"
+        },
+        "sections[].aspect": {
+          "evidence": "implementation",
+          "meaning": "Projected ratio of semiminor to semimajor axis.",
+          "unit": "0–1 fraction"
+        },
+        "observed.sections[].radius": {
+          "evidence": "observed",
+          "meaning": "Display radii measured from four sections in the published vector figure.",
+          "unit": "Display units"
+        },
+        "observed.ions": {
+          "evidence": "observed",
+          "meaning": "Two-dimensional centers of the 28 illustrated points. They do not reconstruct original simulation trajectories.",
+          "unit": "Display units"
+        },
+        "observed.guideRails": {
+          "evidence": "observed",
+          "meaning": "Four sets of section connection endpoints from the published vector artwork.",
+          "unit": "Display units"
+        },
+        "observed.sections[].hiddenArc": {
+          "evidence": "observed",
+          "meaning": "Occluded halves of the two middle sections, shown dashed in print and taken from the original PDF vectors.",
+          "unit": "Display units"
+        },
+        "sourceEvidence.sourceOriginalIonCounts": {
+          "evidence": "unknown",
+          "meaning": "Actual ion counts by angular interval in the figure and original radius scale.",
+          "unit": null
+        },
+        "sourceEvidence.sourceOriginalPosition3D": {
+          "evidence": "unknown",
+          "meaning": "Actual three-dimensional ion samples, physical quantities and paths.",
+          "unit": null
+        },
+        "sourceEvidence.sourceOriginalRotationCenter": {
+          "evidence": "unknown",
+          "meaning": "Actual rotation center and centroid trajectory in the simulation.",
+          "unit": null
+        },
+        "observed.construction.rotationCenter": {
+          "evidence": "observed",
+          "meaning": "Common origin of the explanatory rays, outside the fixed crop.",
+          "unit": "Display units"
+        },
+        "observed.construction.angularBoundaries": {
+          "evidence": "observed",
+          "meaning": "Printed endpoints of the four angular interval guides.",
+          "unit": "Display units"
+        },
+        "observed.construction.projectedCentroid": {
+          "evidence": "observed",
+          "meaning": "Thirteen positions on the printed centroid trajectory, joined by a cubic spline.",
+          "unit": "Display units"
+        }
+      },
+      "encodings": [
+        {
+          "fields": [
+            "sections[].ionCount",
+            "options.countScale"
+          ],
+          "channel": "Section semimajor axes",
+          "evidence": "paper",
+          "mapping": "Radius is proportional to ion count in the section. Each group shares a caller-supplied display scale."
+        },
+        {
+          "fields": [
+            "sections[].center",
+            "sections[].angle",
+            "sections[].aspect"
+          ],
+          "channel": "Positions and projection of sections and four contour lines",
+          "evidence": "implementation",
+          "mapping": "Connect upper, lower and both projected side endpoints of adjacent valid sections. Break connections at unknown sections."
+        },
+        {
+          "fields": [
+            "observed.guideRails",
+            "observed.sections[].hiddenArc"
+          ],
+          "channel": "Solid and dashed outlines",
+          "evidence": "observed",
+          "mapping": "Reproduce the solid upper, near and lower contours. Dash the rear contour and occluded section edges."
+        },
+        {
+          "fields": [
+            "observed.ions"
+          ],
+          "channel": "Displayed point positions",
+          "evidence": "observed",
+          "mapping": "Place illustrative points at their observed two-dimensional centers."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "role": "Published explanatory guides",
+          "meaning": "The rotation center and four angular interval rays explain grouping. Interpolate the centroid trajectory through thirteen printed positions. Section radius encodes ion count.",
+          "evidence": "observed"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Analyzing Complex FTMS Simulations: a Case Study in High-Level Visualization of Ion Motions",
+          "page": 3,
+          "figure": 4,
+          "pdfSha256": "a2c47214f543f315f8fd057464663277d07e129e187196857008155c54932ea3"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ftms-comet",
+        "propsType": "{ record: { \"mode\": \"observed\"; \"sections\": [{ \"center\": [number, number]; \"angle\": number; \"aspect\": number; \"radius\": number }, { \"center\": [number, number]; \"angle\": number; \"aspect\": number; \"radius\": number; \"visibleSide\": \"positive\"; \"hiddenArc\": Array<[[number, number], [number, number], [number, number], [number, number]]> }, { \"center\": [number, number]; \"angle\": number; \"aspect\": number; \"radius\": number; \"visibleSide\": \"negative\"; \"hiddenArc\": Array<[[number, number], [number, number], [number, number], [number, number]]> }, { \"center\": [number, number]; \"angle\": number; \"aspect\": number; \"radius\": number }]; \"ions\": Array<[number, number]>; \"guideRails\": [[[number, number], [number, number], [number, number], [number, number]], [[number, number], [number, number], [number, number], [number, number]], [[number, number], [number, number], [number, number], [number, number]], [[number, number], [number, number], [number, number], [number, number]]] } | { \"mode\": \"record\"; \"sections\": [{ \"center\": [number, number]; \"angle\": number; \"aspect\": number; \"ionCount\": number | null }, { \"center\": [number, number]; \"angle\": number; \"aspect\": number; \"ionCount\": number | null }, { \"center\": [number, number]; \"angle\": number; \"aspect\": number; \"ionCount\": number | null }, { \"center\": [number, number]; \"angle\": number; \"aspect\": number; \"ionCount\": number | null }]; \"ions\": Array<[number, number]> | null }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "mode": "observed",
+            "sections": [
+              {
+                "center": [
+                  46.264038,
+                  221.350037
+                ],
+                "radius": 67.986023,
+                "aspect": 0.6028299,
+                "angle": 0
+              },
+              {
+                "center": [
+                  263.627991,
+                  124.731995
+                ],
+                "radius": 118.83197,
+                "aspect": 0.409351,
+                "angle": 0,
+                "visibleSide": "positive",
+                "hiddenArc": [
+                  [
+                    [
+                      266.94397,
+                      5.927979
+                    ],
+                    [
+                      231.719971,
+                      9.552002
+                    ],
+                    [
+                      221.932007,
+                      100.343994
+                    ],
+                    [
+                      220.599976,
+                      126.491943
+                    ]
+                  ],
+                  [
+                    [
+                      220.599976,
+                      126.491943
+                    ],
+                    [
+                      219.16394,
+                      151.343994
+                    ],
+                    [
+                      222.235962,
+                      179.488037
+                    ],
+                    [
+                      231.323975,
+                      202.812012
+                    ]
+                  ],
+                  [
+                    [
+                      231.323975,
+                      202.812012
+                    ],
+                    [
+                      236.612061,
+                      215.251953
+                    ],
+                    [
+                      248.624023,
+                      243.975952
+                    ],
+                    [
+                      265.31604,
+                      243.604004
+                    ]
+                  ]
+                ]
+              },
+              {
+                "center": [
+                  541.992004,
+                  122.914001
+                ],
+                "radius": 118.834045,
+                "aspect": 0.3271456,
+                "angle": 0,
+                "visibleSide": "negative",
+                "hiddenArc": [
+                  [
+                    [
+                      539.380005,
+                      4.015991
+                    ],
+                    [
+                      568.447998,
+                      7.771973
+                    ],
+                    [
+                      575.631958,
+                      103.027954
+                    ],
+                    [
+                      576.536011,
+                      124.57605
+                    ]
+                  ],
+                  [
+                    [
+                      576.536011,
+                      124.57605
+                    ],
+                    [
+                      577.515991,
+                      149.656006
+                    ],
+                    [
+                      575.391968,
+                      176.823975
+                    ],
+                    [
+                      567.916016,
+                      200.895996
+                    ]
+                  ],
+                  [
+                    [
+                      567.916016,
+                      200.895996
+                    ],
+                    [
+                      564.784058,
+                      210.803955
+                    ],
+                    [
+                      560.947998,
+                      220.55603
+                    ],
+                    [
+                      555.660034,
+                      229.527954
+                    ]
+                  ],
+                  [
+                    [
+                      555.660034,
+                      229.527954
+                    ],
+                    [
+                      551.491943,
+                      236.307983
+                    ],
+                    [
+                      549.271973,
+                      240.387939
+                    ],
+                    [
+                      540.719971,
+                      241.687988
+                    ]
+                  ]
+                ]
+              },
+              {
+                "center": [
+                  738.959961,
+                  244.619995
+                ],
+                "radius": 66.072021,
+                "aspect": 0.5492793,
+                "angle": 0
+              }
+            ],
+            "ions": [
+              [
+                428.712036,
+                165.812012
+              ],
+              [
+                600.018005,
+                162.078003
+              ],
+              [
+                479.176025,
+                144.745972
+              ],
+              [
+                657.929993,
+                246.764038
+              ],
+              [
+                609.667969,
+                162.687988
+              ],
+              [
+                606.796021,
+                94.697998
+              ],
+              [
+                578.929993,
+                229.718018
+              ],
+              [
+                752.062012,
+                288.036011
+              ],
+              [
+                361.937988,
+                195.820007
+              ],
+              [
+                456.932007,
+                186.531982
+              ],
+              [
+                411.160034,
+                198.309998
+              ],
+              [
+                468.80603,
+                67.981995
+              ],
+              [
+                428.780029,
+                58.692017
+              ],
+              [
+                372.952026,
+                67.981995
+              ],
+              [
+                330.817993,
+                73.247986
+              ],
+              [
+                325.453979,
+                39.15802
+              ],
+              [
+                212.937988,
+                76.695984
+              ],
+              [
+                107.124023,
+                200.608032
+              ],
+              [
+                199.721985,
+                166.614014
+              ],
+              [
+                668.94397,
+                200.895996
+              ],
+              [
+                405.702026,
+                132.809998
+              ],
+              [
+                358.203979,
+                145.737976
+              ],
+              [
+                444.866028,
+                128.884033
+              ],
+              [
+                337.807983,
+                176.667969
+              ],
+              [
+                162.855957,
+                209.033997
+              ],
+              [
+                155.674011,
+                130.033997
+              ],
+              [
+                414.223999,
+                36.667969
+              ],
+              [
+                36.070007,
+                167.187988
+              ]
+            ],
+            "guideRails": [
+              [
+                [
+                  44.400024,
+                  155.219971
+                ],
+                [
+                  263.212036,
+                  6.215942
+                ],
+                [
+                  541.680054,
+                  4.395996
+                ],
+                [
+                  739.040039,
+                  177.527954
+                ]
+              ],
+              [
+                [
+                  86.343994,
+                  223.208008
+                ],
+                [
+                  311.66394,
+                  135.68396
+                ],
+                [
+                  503.472046,
+                  132.812012
+                ],
+                [
+                  700.927979,
+                  243.699951
+                ]
+              ],
+              [
+                [
+                  4.371948,
+                  219.472046
+                ],
+                [
+                  223.18396,
+                  103.988037
+                ],
+                [
+                  573.280029,
+                  98.432007
+                ],
+                [
+                  775.427979,
+                  241.784058
+                ]
+              ],
+              [
+                [
+                  50.911987,
+                  289.280029
+                ],
+                [
+                  265.508057,
+                  239.488037
+                ],
+                [
+                  539.764038,
+                  241.784058
+                ],
+                [
+                  734.44397,
+                  308.81604
+                ]
+              ]
+            ]
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "The public figure retains four measurement sections, four tracks and 28 points. Count mode fixes four sections from left to right with 0–13 or null per section and angles from −35 to 35 degrees.",
+          "fields": {
+            "record": {
+              "type": "union",
+              "variants": [
+                {
+                  "fields": {
+                    "guideRails": {
+                      "items": [
+                        {
+                          "items": [
+                            {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            }
+                          ],
+                          "type": "tuple"
+                        },
+                        {
+                          "items": [
+                            {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            }
+                          ],
+                          "type": "tuple"
+                        },
+                        {
+                          "items": [
+                            {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            }
+                          ],
+                          "type": "tuple"
+                        },
+                        {
+                          "items": [
+                            {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            }
+                          ],
+                          "type": "tuple"
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    "ions": {
+                      "items": {
+                        "items": [
+                          {
+                            "max": 801,
+                            "min": 0,
+                            "type": "number"
+                          },
+                          {
+                            "max": 326,
+                            "min": 0,
+                            "type": "number"
+                          }
+                        ],
+                        "type": "tuple"
+                      },
+                      "maxItems": 28,
+                      "minItems": 28,
+                      "nullable": false,
+                      "type": "array"
+                    },
+                    "mode": {
+                      "type": "enum",
+                      "values": [
+                        "observed"
+                      ]
+                    },
+                    "sections": {
+                      "items": [
+                        {
+                          "fields": {
+                            "angle": {
+                              "max": 35,
+                              "min": -30,
+                              "type": "number"
+                            },
+                            "aspect": {
+                              "max": 0.8,
+                              "min": 0.25,
+                              "type": "number"
+                            },
+                            "center": {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            "radius": {
+                              "max": 130,
+                              "min": 40,
+                              "type": "number"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        {
+                          "fields": {
+                            "angle": {
+                              "max": 35,
+                              "min": -30,
+                              "type": "number"
+                            },
+                            "aspect": {
+                              "max": 0.8,
+                              "min": 0.25,
+                              "type": "number"
+                            },
+                            "center": {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            "hiddenArc": {
+                              "items": {
+                                "items": [
+                                  {
+                                    "items": [
+                                      {
+                                        "max": 801,
+                                        "min": 0,
+                                        "type": "number"
+                                      },
+                                      {
+                                        "max": 326,
+                                        "min": 0,
+                                        "type": "number"
+                                      }
+                                    ],
+                                    "type": "tuple"
+                                  },
+                                  {
+                                    "items": [
+                                      {
+                                        "max": 801,
+                                        "min": 0,
+                                        "type": "number"
+                                      },
+                                      {
+                                        "max": 326,
+                                        "min": 0,
+                                        "type": "number"
+                                      }
+                                    ],
+                                    "type": "tuple"
+                                  },
+                                  {
+                                    "items": [
+                                      {
+                                        "max": 801,
+                                        "min": 0,
+                                        "type": "number"
+                                      },
+                                      {
+                                        "max": 326,
+                                        "min": 0,
+                                        "type": "number"
+                                      }
+                                    ],
+                                    "type": "tuple"
+                                  },
+                                  {
+                                    "items": [
+                                      {
+                                        "max": 801,
+                                        "min": 0,
+                                        "type": "number"
+                                      },
+                                      {
+                                        "max": 326,
+                                        "min": 0,
+                                        "type": "number"
+                                      }
+                                    ],
+                                    "type": "tuple"
+                                  }
+                                ],
+                                "type": "tuple"
+                              },
+                              "maxItems": 4,
+                              "minItems": 3,
+                              "nullable": false,
+                              "type": "array"
+                            },
+                            "radius": {
+                              "max": 130,
+                              "min": 40,
+                              "type": "number"
+                            },
+                            "visibleSide": {
+                              "type": "enum",
+                              "values": [
+                                "positive"
+                              ]
+                            }
+                          },
+                          "type": "object"
+                        },
+                        {
+                          "fields": {
+                            "angle": {
+                              "max": 35,
+                              "min": -30,
+                              "type": "number"
+                            },
+                            "aspect": {
+                              "max": 0.8,
+                              "min": 0.25,
+                              "type": "number"
+                            },
+                            "center": {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            "hiddenArc": {
+                              "items": {
+                                "items": [
+                                  {
+                                    "items": [
+                                      {
+                                        "max": 801,
+                                        "min": 0,
+                                        "type": "number"
+                                      },
+                                      {
+                                        "max": 326,
+                                        "min": 0,
+                                        "type": "number"
+                                      }
+                                    ],
+                                    "type": "tuple"
+                                  },
+                                  {
+                                    "items": [
+                                      {
+                                        "max": 801,
+                                        "min": 0,
+                                        "type": "number"
+                                      },
+                                      {
+                                        "max": 326,
+                                        "min": 0,
+                                        "type": "number"
+                                      }
+                                    ],
+                                    "type": "tuple"
+                                  },
+                                  {
+                                    "items": [
+                                      {
+                                        "max": 801,
+                                        "min": 0,
+                                        "type": "number"
+                                      },
+                                      {
+                                        "max": 326,
+                                        "min": 0,
+                                        "type": "number"
+                                      }
+                                    ],
+                                    "type": "tuple"
+                                  },
+                                  {
+                                    "items": [
+                                      {
+                                        "max": 801,
+                                        "min": 0,
+                                        "type": "number"
+                                      },
+                                      {
+                                        "max": 326,
+                                        "min": 0,
+                                        "type": "number"
+                                      }
+                                    ],
+                                    "type": "tuple"
+                                  }
+                                ],
+                                "type": "tuple"
+                              },
+                              "maxItems": 4,
+                              "minItems": 3,
+                              "nullable": false,
+                              "type": "array"
+                            },
+                            "radius": {
+                              "max": 130,
+                              "min": 40,
+                              "type": "number"
+                            },
+                            "visibleSide": {
+                              "type": "enum",
+                              "values": [
+                                "negative"
+                              ]
+                            }
+                          },
+                          "type": "object"
+                        },
+                        {
+                          "fields": {
+                            "angle": {
+                              "max": 35,
+                              "min": -30,
+                              "type": "number"
+                            },
+                            "aspect": {
+                              "max": 0.8,
+                              "min": 0.25,
+                              "type": "number"
+                            },
+                            "center": {
+                              "items": [
+                                {
+                                  "max": 801,
+                                  "min": 0,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 326,
+                                  "min": 0,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            "radius": {
+                              "max": 130,
+                              "min": 40,
+                              "type": "number"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "tuple"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "fields": {
+                    "ions": {
+                      "items": {
+                        "items": [
+                          {
+                            "max": 778,
+                            "min": 16,
+                            "type": "number"
+                          },
+                          {
+                            "max": 306,
+                            "min": 16,
+                            "type": "number"
+                          }
+                        ],
+                        "type": "tuple"
+                      },
+                      "maxItems": 28,
+                      "minItems": 0,
+                      "nullable": true,
+                      "type": "array"
+                    },
+                    "mode": {
+                      "type": "enum",
+                      "values": [
+                        "record"
+                      ]
+                    },
+                    "sections": {
+                      "items": [
+                        {
+                          "fields": {
+                            "angle": {
+                              "max": 35,
+                              "min": -35,
+                              "type": "number"
+                            },
+                            "aspect": {
+                              "max": 0.68,
+                              "min": 0.32,
+                              "type": "number"
+                            },
+                            "center": {
+                              "items": [
+                                {
+                                  "max": 195,
+                                  "min": 116,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 198,
+                                  "min": 130,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            "ionCount": {
+                              "max": 13,
+                              "min": 0,
+                              "nullable": true,
+                              "type": "integer"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        {
+                          "fields": {
+                            "angle": {
+                              "max": 35,
+                              "min": -35,
+                              "type": "number"
+                            },
+                            "aspect": {
+                              "max": 0.68,
+                              "min": 0.32,
+                              "type": "number"
+                            },
+                            "center": {
+                              "items": [
+                                {
+                                  "max": 350,
+                                  "min": 245,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 198,
+                                  "min": 130,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            "ionCount": {
+                              "max": 13,
+                              "min": 0,
+                              "nullable": true,
+                              "type": "integer"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        {
+                          "fields": {
+                            "angle": {
+                              "max": 35,
+                              "min": -35,
+                              "type": "number"
+                            },
+                            "aspect": {
+                              "max": 0.68,
+                              "min": 0.32,
+                              "type": "number"
+                            },
+                            "center": {
+                              "items": [
+                                {
+                                  "max": 565,
+                                  "min": 455,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 198,
+                                  "min": 130,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            "ionCount": {
+                              "max": 13,
+                              "min": 0,
+                              "nullable": true,
+                              "type": "integer"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        {
+                          "fields": {
+                            "angle": {
+                              "max": 35,
+                              "min": -35,
+                              "type": "number"
+                            },
+                            "aspect": {
+                              "max": 0.68,
+                              "min": 0.32,
+                              "type": "number"
+                            },
+                            "center": {
+                              "items": [
+                                {
+                                  "max": 707,
+                                  "min": 635,
+                                  "type": "number"
+                                },
+                                {
+                                  "max": 198,
+                                  "min": 130,
+                                  "type": "number"
+                                }
+                              ],
+                              "type": "tuple"
+                            },
+                            "ionCount": {
+                              "max": 13,
+                              "min": 0,
+                              "nullable": true,
+                              "type": "integer"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "tuple"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "An empty point array is valid. Retain sections and envelope.",
+            "missing": "Provide fields for the selected input mode.",
+            "null": "Mark unknown counts with a question mark and break traversing tracks. Draw no dots for unknown ion positions.",
+            "zero": "Zero radius hides the section line. Known geometric links may converge at the center."
+          }
+        },
+        "fields": {
+          "record.guideRails": {
+            "meaning": "Four endpoints for the upper, near, far and lower source tracks",
+            "unit": "SVG display units"
+          },
+          "record.ions": {
+            "meaning": "Separately supplied projected ion points in 2D",
+            "unit": "SVG display units"
+          },
+          "record.mode": {
+            "meaning": "observed reads source geometry. record projects synthetic binned counts",
+            "unit": null
+          },
+          "record.sections[].angle": {
+            "meaning": "Clockwise rotation of the section's major axis from vertical",
+            "unit": "Degrees"
+          },
+          "record.sections[].aspect": {
+            "meaning": "Projected minor radius divided by major radius",
+            "unit": "Proportion"
+          },
+          "record.sections[].center": {
+            "meaning": "Projected section centers",
+            "unit": "SVG display units"
+          },
+          "record.sections[].hiddenArc": {
+            "meaning": "Cubic Bézier control points for the dashed half in the source",
+            "unit": "SVG display units"
+          },
+          "record.sections[].ionCount": {
+            "meaning": "Ion counts in each section after angular binning",
+            "unit": "Count"
+          },
+          "record.sections[].radius": {
+            "meaning": "Display radii measured directly from the paper without inferring ion counts",
+            "unit": "SVG display units"
+          },
+          "record.sections[].visibleSide": {
+            "meaning": "Solid half of the middle section in the source. Use the supplied cubic curve for the other half",
+            "unit": null
+          }
+        },
+        "encoding": "Use a white 801×326 canvas. Stroke contours in #231f20 at width .72 and draw ion points in the same color with radius 7.468018. Draw the envelope paths first, then the cross sections and ions. In figure-observation mode, connect the given endpoints along each path. Use equal dashes and gaps of 5.7456 on the far path, carrying the dash phase across segments. For each section, use semimajor axis radius and semiminor axis radius×aspect, rotated by angle from vertical. If visibleSide is supplied, draw a solid half-ellipse on that side and use the supplied cubic curve for the other half with equal dashes and gaps of 4.3092. In count mode, use semimajor axis 8×ionCount and draw the full ellipse. Connect sections in sequence, using the rotated major-axis endpoints for the upper and lower paths. Use the positive and negative rotated minor-axis endpoints for the near and far paths respectively, swapping near and far for the last two sections. If a section has an ion count of 0, omit the ellipse and converge the paths at its center. Show an unknown section with a gray question mark and break paths that would cross it. The figure does not disclose the actual center of rotation, three-dimensional positions or original counts. Exclude construction rays and the dotted centroid line from scoring.\nScope. The comet-shaped ion cloud data layer in Fig. 4. The caption states that section radius is proportional to the number of ions in the angular interval and that the sections are then joined into an envelope. The public input consists of four projected sections, their connections and 28 ion points read from the original vector artwork. The original counts, count-to-radius scale and three-dimensional positions are unknown. The dotted construction rays and centroid line provide explanatory context and are excluded. Hidden tests use synthetic data to check positions, section radii, angles, minor-axis ratios and ion locations."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "object",
+                "fields": {
+                  "mode": {
+                    "type": "enum",
+                    "values": [
+                      "observed"
+                    ]
+                  },
+                  "sections": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "object",
+                        "fields": {
+                          "center": {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          },
+                          "angle": {
+                            "type": "number",
+                            "min": -30,
+                            "max": 35
+                          },
+                          "aspect": {
+                            "type": "number",
+                            "min": 0.25,
+                            "max": 0.8
+                          },
+                          "radius": {
+                            "type": "number",
+                            "min": 40,
+                            "max": 130
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "fields": {
+                          "center": {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          },
+                          "angle": {
+                            "type": "number",
+                            "min": -30,
+                            "max": 35
+                          },
+                          "aspect": {
+                            "type": "number",
+                            "min": 0.25,
+                            "max": 0.8
+                          },
+                          "radius": {
+                            "type": "number",
+                            "min": 40,
+                            "max": 130
+                          },
+                          "visibleSide": {
+                            "type": "enum",
+                            "values": [
+                              "positive"
+                            ]
+                          },
+                          "hiddenArc": {
+                            "type": "array",
+                            "items": {
+                              "type": "tuple",
+                              "items": [
+                                {
+                                  "type": "tuple",
+                                  "items": [
+                                    {
+                                      "type": "number",
+                                      "min": 0,
+                                      "max": 801
+                                    },
+                                    {
+                                      "type": "number",
+                                      "min": 0,
+                                      "max": 326
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "tuple",
+                                  "items": [
+                                    {
+                                      "type": "number",
+                                      "min": 0,
+                                      "max": 801
+                                    },
+                                    {
+                                      "type": "number",
+                                      "min": 0,
+                                      "max": 326
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "tuple",
+                                  "items": [
+                                    {
+                                      "type": "number",
+                                      "min": 0,
+                                      "max": 801
+                                    },
+                                    {
+                                      "type": "number",
+                                      "min": 0,
+                                      "max": 326
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "tuple",
+                                  "items": [
+                                    {
+                                      "type": "number",
+                                      "min": 0,
+                                      "max": 801
+                                    },
+                                    {
+                                      "type": "number",
+                                      "min": 0,
+                                      "max": 326
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "minItems": 3,
+                            "maxItems": 4,
+                            "nullable": false
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "fields": {
+                          "center": {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          },
+                          "angle": {
+                            "type": "number",
+                            "min": -30,
+                            "max": 35
+                          },
+                          "aspect": {
+                            "type": "number",
+                            "min": 0.25,
+                            "max": 0.8
+                          },
+                          "radius": {
+                            "type": "number",
+                            "min": 40,
+                            "max": 130
+                          },
+                          "visibleSide": {
+                            "type": "enum",
+                            "values": [
+                              "negative"
+                            ]
+                          },
+                          "hiddenArc": {
+                            "type": "array",
+                            "items": {
+                              "type": "tuple",
+                              "items": [
+                                {
+                                  "type": "tuple",
+                                  "items": [
+                                    {
+                                      "type": "number",
+                                      "min": 0,
+                                      "max": 801
+                                    },
+                                    {
+                                      "type": "number",
+                                      "min": 0,
+                                      "max": 326
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "tuple",
+                                  "items": [
+                                    {
+                                      "type": "number",
+                                      "min": 0,
+                                      "max": 801
+                                    },
+                                    {
+                                      "type": "number",
+                                      "min": 0,
+                                      "max": 326
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "tuple",
+                                  "items": [
+                                    {
+                                      "type": "number",
+                                      "min": 0,
+                                      "max": 801
+                                    },
+                                    {
+                                      "type": "number",
+                                      "min": 0,
+                                      "max": 326
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "tuple",
+                                  "items": [
+                                    {
+                                      "type": "number",
+                                      "min": 0,
+                                      "max": 801
+                                    },
+                                    {
+                                      "type": "number",
+                                      "min": 0,
+                                      "max": 326
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "minItems": 3,
+                            "maxItems": 4,
+                            "nullable": false
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "fields": {
+                          "center": {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          },
+                          "angle": {
+                            "type": "number",
+                            "min": -30,
+                            "max": 35
+                          },
+                          "aspect": {
+                            "type": "number",
+                            "min": 0.25,
+                            "max": 0.8
+                          },
+                          "radius": {
+                            "type": "number",
+                            "min": 40,
+                            "max": 130
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "ions": {
+                    "type": "array",
+                    "items": {
+                      "type": "tuple",
+                      "items": [
+                        {
+                          "type": "number",
+                          "min": 0,
+                          "max": 801
+                        },
+                        {
+                          "type": "number",
+                          "min": 0,
+                          "max": 326
+                        }
+                      ]
+                    },
+                    "minItems": 28,
+                    "maxItems": 28,
+                    "nullable": false
+                  },
+                  "guideRails": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          },
+                          {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          },
+                          {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          },
+                          {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          },
+                          {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          },
+                          {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          },
+                          {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          },
+                          {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          },
+                          {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          },
+                          {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          },
+                          {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          },
+                          {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          },
+                          {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 801
+                              },
+                              {
+                                "type": "number",
+                                "min": 0,
+                                "max": 326
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "mode": {
+                    "type": "enum",
+                    "values": [
+                      "record"
+                    ]
+                  },
+                  "sections": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "object",
+                        "fields": {
+                          "center": {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 116,
+                                "max": 195
+                              },
+                              {
+                                "type": "number",
+                                "min": 130,
+                                "max": 198
+                              }
+                            ]
+                          },
+                          "angle": {
+                            "type": "number",
+                            "min": -35,
+                            "max": 35
+                          },
+                          "aspect": {
+                            "type": "number",
+                            "min": 0.32,
+                            "max": 0.68
+                          },
+                          "ionCount": {
+                            "type": "integer",
+                            "min": 0,
+                            "max": 13,
+                            "nullable": true
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "fields": {
+                          "center": {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 245,
+                                "max": 350
+                              },
+                              {
+                                "type": "number",
+                                "min": 130,
+                                "max": 198
+                              }
+                            ]
+                          },
+                          "angle": {
+                            "type": "number",
+                            "min": -35,
+                            "max": 35
+                          },
+                          "aspect": {
+                            "type": "number",
+                            "min": 0.32,
+                            "max": 0.68
+                          },
+                          "ionCount": {
+                            "type": "integer",
+                            "min": 0,
+                            "max": 13,
+                            "nullable": true
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "fields": {
+                          "center": {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 455,
+                                "max": 565
+                              },
+                              {
+                                "type": "number",
+                                "min": 130,
+                                "max": 198
+                              }
+                            ]
+                          },
+                          "angle": {
+                            "type": "number",
+                            "min": -35,
+                            "max": 35
+                          },
+                          "aspect": {
+                            "type": "number",
+                            "min": 0.32,
+                            "max": 0.68
+                          },
+                          "ionCount": {
+                            "type": "integer",
+                            "min": 0,
+                            "max": 13,
+                            "nullable": true
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "fields": {
+                          "center": {
+                            "type": "tuple",
+                            "items": [
+                              {
+                                "type": "number",
+                                "min": 635,
+                                "max": 707
+                              },
+                              {
+                                "type": "number",
+                                "min": 130,
+                                "max": 198
+                              }
+                            ]
+                          },
+                          "angle": {
+                            "type": "number",
+                            "min": -35,
+                            "max": 35
+                          },
+                          "aspect": {
+                            "type": "number",
+                            "min": 0.32,
+                            "max": 0.68
+                          },
+                          "ionCount": {
+                            "type": "integer",
+                            "min": 0,
+                            "max": 13,
+                            "nullable": true
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "ions": {
+                    "type": "array",
+                    "items": {
+                      "type": "tuple",
+                      "items": [
+                        {
+                          "type": "number",
+                          "min": 16,
+                          "max": 778
+                        },
+                        {
+                          "type": "number",
+                          "min": 16,
+                          "max": 306
+                        }
+                      ]
+                    },
+                    "minItems": 0,
+                    "maxItems": 28,
+                    "nullable": true
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "The public figure retains four measurement sections, four tracks and 28 points. Count mode fixes four sections from left to right with 0–13 or null per section and angles from −35 to 35 degrees.",
+        "states": {
+          "zero": "Zero radius hides the section line. Known geometric links may converge at the center.",
+          "null": "Mark unknown counts with a question mark and break traversing tracks. Draw no dots for unknown ion positions.",
+          "missing": "Provide fields for the selected input mode.",
+          "empty": "An empty point array is valid. Retain sections and envelope."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "a2c47214f543-p003-9d5c32256e:1",
+        "referenceSource": {
+          "id": "a2c47214f543-p003-9d5c32256e:1",
+          "paper": "Analyzing Complex FTMS Simulations: a Case Study in High-Level Visualization of Ion Motions",
+          "page": 3,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          27,
+          17,
+          527,
+          220
+        ],
+        "bundle": "bundles/119ea2855e4244766d202ef382f76ee92f53c6d5bc87be3ed94cc0b8054fddc2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ftms-comet",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "options": {
+                "frame": [
+                  801,
+                  326
+                ],
+                "countScale": 8,
+                "strokeWidth": 0.72,
+                "pointRadius": 7.468018,
+                "color": "#231f20",
+                "sectionDash": 4.3092,
+                "farRailDash": 5.7456
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "7d256772b10b6dfac04d0f3d77524a899460c87452ccd4e49561dc971c3d60c6",
+        "imageSHA256": "09e3987464f29157af254d81788ee74e98a80c779a49bf50af7e4654ff815a06",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

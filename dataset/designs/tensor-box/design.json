@@ -1,0 +1,200 @@
+{
+  "designId": "tensor-box",
+  "description": {
+    "label": "Experimental tensor · Box",
+    "checkedComponent": "TensorGlyph.vue",
+    "verifiedInstances": 48,
+    "semantics": {
+      "summary": "A box represents principal axis orientation, uniaxiality and biaxiality of a real symmetric traceless tensor in a perception experiment.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A liquid crystal alignment tensor example constructed at specified experimental levels. Fig. 2 also shows the same conditions with other base shapes."
+      },
+      "fields": {
+        "biaxiality": {
+          "evidence": "paper",
+          "meaning": "Reflection symmetry strength b in the paper. The experiment selects relative flattening levels at a given S. The inventory records the value of each published cell.",
+          "unit": "Dimensionless"
+        },
+        "orientation": {
+          "evidence": "paper",
+          "meaning": "One of four experimental directions in eye coordinates. The director axis does not distinguish positive and negative ends. At isotropy its physical direction is undefined.",
+          "unit": null
+        },
+        "referenceExtent": {
+          "evidence": "implementation",
+          "meaning": "Optional component canvas range determining crop scale.",
+          "unit": "SVG view units"
+        },
+        "shape": {
+          "evidence": "paper",
+          "meaning": "Base shape selected in the authors' experiment. This design ID uses a box.",
+          "unit": null
+        },
+        "uniaxiality": {
+          "evidence": "paper",
+          "meaning": "Scalar order parameter S in the paper. Positive values indicate molecular alignment along the director, negative values indicate a preference for the orthogonal plane, and zero denotes isotropy.",
+          "unit": "Dimensionless"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Three-dimensional principal axis orientation",
+          "evidence": "paper",
+          "fields": [
+            "orientation"
+          ],
+          "mapping": "Rotate the local principal axis to one of four study orientations B-T, F-N, LBF-RTN or RBF-LTN, then project."
+        },
+        {
+          "channel": "Spectral axis ratios and outline",
+          "evidence": "paper",
+          "fields": [
+            "uniaxiality",
+            "biaxiality"
+          ],
+          "mapping": "Equation (1) defines the traceless spectrum by λ₁=2S/3, λ₂=−S/3−sgn(S)b and λ₃=−S/3+sgn(S)b. Following Table 1, derive the three box axes from the eigenvalues and overall spectral scale √((2/3)Σλᵢ²). The component sets a minimum scale for each axis."
+        },
+        {
+          "channel": "Base shape family",
+          "evidence": "paper",
+          "fields": [
+            "shape"
+          ],
+          "mapping": "The study uses a box as the base shape for this group and compares the same tensor parameters across base shapes."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "The component uses approximate grayscale lighting to clarify three-dimensional shape. Current gray levels are estimated from normals and lighting.",
+          "role": "Grayscale shading"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Horizontal groups distinguish four directions. Vertical levels give S and horizontal levels within each group give b. Blank cells are invalid parameter combinations left undrawn.",
+          "role": "Horizontal groups, level labels and invalid empty cells in Fig. 2"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Cells are controlled parameter examples. User selection error and reaction time are external experimental results. Original spatial records of the liquid crystal field are absent from the symbols.",
+          "role": "Experimental evaluation and original liquid crystal field"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "An Evaluation of Glyph Perception for Real Symmetric Traceless Tensor Properties",
+          "page": 2,
+          "figure": 2
+        },
+        {
+          "paper": "An Evaluation of Glyph Perception for Real Symmetric Traceless Tensor Properties",
+          "page": 3,
+          "figure": "table 1"
+        },
+        {
+          "paper": "An Evaluation of Glyph Perception for Real Symmetric Traceless Tensor Properties",
+          "page": 4,
+          "figure": null
+        },
+        {
+          "paper": "An Evaluation of Glyph Perception for Real Symmetric Traceless Tensor Properties",
+          "page": 5,
+          "figure": null
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tensor-box",
+        "options": {
+          "shape": "box",
+          "referenceExtent": 100
+        },
+        "example": {
+          "uniaxiality": 1.0,
+          "biaxiality": 0.16666666666666666,
+          "orientation": "B-T"
+        },
+        "encoding": "Show the uniaxiality, biaxiality and principal directions of a real symmetric traceless tensor with a grayscale box.\nSet λ₀=2S/3, λ₁=−S/3−sign(S)b and λ₂=−S/3+sign(S)b. Derive semiaxes and outline from the three eigenvalues.\nThe signed difference sign(S)×b enters the last two eigenvalues with opposite signs, affecting shape through this variant's semiaxis or curvature rules.\nFor B-T, F-N, LBF-RTN and RBF-LTN, obtain axis 0 by normalizing (0,1,0), (0,0,1), (1,1,1) and (−1,1,1), respectively. Use up=(1,0,0) for the first orientation, (0,1,0) for the second and (−0.30,0.30×sign(E₀.x),1) for both remaining orientations. Orthogonalize and normalize up to obtain E₂ and set E₁=E₂×E₀.\nUse the eight corners and six planar faces of a cube. Let m=√(2∑λᵢ²/3) and set each semiaxis to max(0.055,(λᵢ+m)/2). Rotate the local model by E₀–E₂ and apply orthographic projection (44x,−44y). Draw only faces with positive normal z, from far to near. Use gray level round(49+144×max(0,n·normalize(−0.65,0.9,1.4))) and stroke width .13. Set the centered square viewport side to the larger of 100 and 2.12 times the largest absolute projected coordinate. Lighting and strokes are fixed.\nScope. One liquid crystal orientation tensor glyph from Fig. 2(a). The magnitude m derived from the mean square and the three eigenvalues jointly determine the box dimensions. The public input is the B–T, S=1, b=1/6 experimental cell in Fig. 2. Hidden inputs interpolate continuously within the paper's absolute biaxiality bound, using Eq. 1 for geometry and covering all four published orientations. S/b combinations generate appearances without assuming physical realizability. Camera pose, gray levels and minimum visible size are fixed measurement conventions for this two-dimensional SVG reference.",
+        "input": "{ \"uniaxiality\": number; \"biaxiality\": number; \"orientation\": \"B-T\" | \"F-N\" | \"LBF-RTN\" | \"RBF-LTN\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { uniaxiality: number; biaxiality: number; orientation: \"B-T\" | \"F-N\" | \"LBF-RTN\" | \"RBF-LTN\" }\nField definitions and legal input domain: {\"domain\":{\"absUpperBounds\":[{\"divisor\":3,\"exception\":[1,6],\"field\":\"biaxiality\",\"relativeTo\":\"uniaxiality\"}],\"constraints\":\"−0.5≤S≤1 and 0≤b≤min(1/6, |S|/3). When S=0 require b=0. Use the project's Eq. 1 drawing inputs for semiaxes. Sample continuous variation with four discrete orientations.\",\"fields\":{\"biaxiality\":{\"max\":0.16666666666666666,\"min\":0,\"type\":\"number\"},\"orientation\":{\"type\":\"enum\",\"values\":[\"B-T\",\"F-N\",\"LBF-RTN\",\"RBF-LTN\"]},\"uniaxiality\":{\"max\":1,\"min\":-0.5,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"When S=0 require b=0. All three eigenvalues are then 0. Draw minimum visible geometry for degenerate or equal-axis shapes. At b=0 the last two eigenvalues coincide.\"}},\"fields\":{\"biaxiality\":{\"meaning\":\"Unsigned normalized biaxiality b\",\"unit\":\"Dimensionless\"},\"orientation\":{\"meaning\":\"Discrete orientation level of the first principal axis\",\"unit\":\"Direction category\"},\"uniaxiality\":{\"meaning\":\"Signed normalized uniaxiality S\",\"unit\":\"Dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "uniaxiality": {
+            "type": "number",
+            "min": -0.5,
+            "max": 1
+          },
+          "biaxiality": {
+            "type": "number",
+            "min": 0,
+            "max": 0.16666666666666666
+          },
+          "orientation": {
+            "type": "enum",
+            "values": [
+              "B-T",
+              "F-N",
+              "LBF-RTN",
+              "RBF-LTN"
+            ]
+          }
+        },
+        "constraints": "−0.5≤S≤1 and 0≤b≤min(1/6, |S|/3). When S=0 require b=0. Use the project's Eq. 1 drawing inputs for semiaxes. Sample continuous variation with four discrete orientations.",
+        "states": {
+          "zero": "When S=0 require b=0. All three eigenvalues are then 0. Draw minimum visible geometry for degenerate or equal-axis shapes. At b=0 the last two eigenvalues coincide.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        },
+        "absUpperBounds": [
+          {
+            "field": "biaxiality",
+            "relativeTo": "uniaxiality",
+            "divisor": 3,
+            "exception": [
+              1,
+              6
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "6fa79f5d4fde-p002-e17656f384:1",
+        "referenceSource": {
+          "id": "6fa79f5d4fde-p002-e17656f384:1",
+          "paper": "An Evaluation of Glyph Perception for Real Symmetric Traceless Tensor Properties",
+          "page": 2,
+          "figure": 2,
+          "panel": "a, B-T group, S level ++, b level −"
+        },
+        "referenceRectangle": [
+          77,
+          45,
+          95,
+          92
+        ],
+        "bundle": "bundles/d94dce9bf09bcfeaa32d26764049d6e22a218a72c61d83128921eb5d39f75987.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tensor-box",
+          "style": {
+            "shape": "box"
+          },
+          "options": {
+            "shape": "box",
+            "referenceExtent": 100
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "b0df2c84bbedea8acec769b39c0a4d8674a2ec8ecddadc4e2e98fa97ed61d1b8",
+        "imageSHA256": "b18b475d026a639cdf2ba4f968ce5b72f4b78be338f126edec78dcdc50f8de7b"
+      }
+    }
+  }
+}

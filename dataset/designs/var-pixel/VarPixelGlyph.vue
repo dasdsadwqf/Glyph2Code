@@ -33,7 +33,7 @@ watchEffect(() => {
 </script>
 
 <template>
-  <canvas ref="canvas" :width="side" :height="side" role="img" aria-label="VaR 维度 glyph" class="var-pixel-glyph" />
+  <canvas ref="canvas" :width="side" :height="side" role="img" aria-label="VaR dimension glyph" class="var-pixel-glyph" />
 </template>
 
 <style scoped>

@@ -14,7 +14,7 @@ const edge = computed(() => 255 - Math.round(145 * eigen.value.minor / (eigen.va
 </script>
 
 <template>
-  <svg viewBox="-50 -50 100 100" role="img" aria-label="Westin 张量椭球 glyph">
+  <svg viewBox="-50 -50 100 100" role="img" aria-label="Westin tensor ellipsoid glyph">
     <defs>
       <radialGradient :id="gradient" cx="38%" cy="31%" r="74%">
         <stop offset="0.38" stop-color="#ff0800" />

@@ -21,11 +21,11 @@ watchPostEffect(() => {
 
 <template>
   <canvas v-if="publication" ref="publicationCanvas" :width="publication.width" :height="publication.height"
-    role="img" aria-label="年度文献数量迷你柱状图" data-publication-timeline-sampling="source-native-linear"
+    role="img" aria-label="Annual publication spark bars" data-publication-timeline-sampling="source-native-linear"
     :data-input-kind="data.inputKind" :data-publication-timeline-first="view.firstYear"
     :data-publication-timeline-last="view.lastYear" />
   <svg v-else xmlns="http://www.w3.org/2000/svg" :viewBox="`0 0 ${view.frame.join(' ')}`" overflow="hidden"
-    role="img" aria-label="年度文献数量迷你柱状图" :data-input-kind="data.inputKind"
+    role="img" aria-label="Annual publication spark bars" :data-input-kind="data.inputKind"
     :data-publication-timeline-first="view.firstYear" :data-publication-timeline-last="view.lastYear">
     <rect width="100%" height="100%" fill="white" />
     <rect v-for="(box, index) in view.print?.periodBands" :key="'period-' + index"

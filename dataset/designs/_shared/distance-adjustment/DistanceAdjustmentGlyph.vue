@@ -6,7 +6,7 @@ const result=computed(()=>{try{return{geometry:adjustmentGeometry(props),error:'
 </script>
 <template>
   <p v-if="result.error" role="status">{{result.error}}</p>
-  <svg v-else :viewBox="`0 0 ${frame.join(' ')}`" role="img" aria-label="地图距离调整 glyph">
+  <svg v-else :viewBox="`0 0 ${frame.join(' ')}`" role="img" aria-label="Map distance adjustment glyph">
     <template v-if="baseline">
       <line :x1="baseline.start[0]" :y1="baseline.start[1]" :x2="baseline.end[0]" :y2="baseline.end[1]" :stroke="baseline.ink" :stroke-width="baseline.strokeWidth"/>
       <circle :cx="baseline.start[0]" :cy="baseline.start[1]" :r="baseline.radius" fill="#343434"/>

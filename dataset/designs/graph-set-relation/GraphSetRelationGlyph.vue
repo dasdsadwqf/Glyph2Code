@@ -15,7 +15,7 @@ const g=computed(()=>result.value.geometry)
 
 <template>
   <svg v-if="g" :viewBox="`0 0 ${g.frame.join(' ')}`" xmlns="http://www.w3.org/2000/svg" overflow="hidden"
-    role="img" aria-label="图距离与集合重叠 glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey" :data-graph-set-mode="g.mode">
+    role="img" aria-label="Graph distance and set overlap glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey" :data-graph-set-mode="g.mode">
     <rect :width="g.frame[0]" :height="g.frame[1]" fill="white" data-graph-set-background="true" />
     <g :transform="`matrix(${g.transform.join(' ')})`">
       <rect v-for="(r,i) of g.guides" :key="i" :x="r.bounds[0]" :y="r.bounds[1]" :width="r.bounds[2]" :height="r.bounds[3]"

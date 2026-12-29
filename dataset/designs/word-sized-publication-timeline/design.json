@@ -1,0 +1,387 @@
+{
+  "designId": "word-sized-publication-timeline",
+  "description": {
+    "label": "Inline annual publication counts",
+    "checkedComponent": "WordSizedPublicationTimelineGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "An inline chart beside the sentence shows annual publication counts for animated node-link methods.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Each bar corresponds to one year in the selected publication set. The window summarizes the entire time interval."
+      },
+      "fields": {
+        "data.layout.maxCount": {
+          "evidence": "paper",
+          "meaning": "The authors' example uses 20 as a nominal reference, leaving room at the top of the plotting range for two more papers.",
+          "unit": "Papers"
+        },
+        "data.layout.plot": {
+          "evidence": "observed",
+          "meaning": "Positions of the first and last year centers, highest count row and bar baseline in the window.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.printContext.periodBands": {
+          "evidence": "observed",
+          "meaning": "Alternating gray time bands in the paper's figure window.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.record.samples[].count": {
+          "evidence": "paper",
+          "meaning": "Number of papers in this year matching both the animation and node-link categories.",
+          "unit": "Papers"
+        },
+        "data.record.samples[].year": {
+          "evidence": "paper",
+          "meaning": "Publication year.",
+          "unit": "Years"
+        },
+        "data.record.yearDomain": {
+          "evidence": "paper",
+          "meaning": "Publication years range from 1992 to 2015, inclusive.",
+          "unit": "Years"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Horizontal position",
+          "evidence": "paper",
+          "fields": [
+            "data.record.samples[].year",
+            "data.record.yearDomain"
+          ],
+          "mapping": "Space years evenly in chronological order. Each sample year determines its bar position."
+        },
+        {
+          "channel": "Bar height",
+          "evidence": "paper",
+          "fields": [
+            "data.record.samples[].count",
+            "data.layout.maxCount"
+          ],
+          "mapping": "On a common linear scale, more papers yield a taller black bar. A year with zero papers has no filled bar."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The original example alternates background shading in five-year intervals. Black bar height shows publication count.",
+          "role": "Alternating gray shading"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Typographic aids in the paper's figure window.",
+          "role": "Printed frame and sentence period"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "The component accepts years with missing counts and records them as unknown. The authors' series has counts for all years.",
+          "role": "Unknown values"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Word-Sized Graphics for Scientific Texts",
+          "page": 2,
+          "figure": "Figure 1b"
+        },
+        {
+          "paper": "Word-Sized Graphics for Scientific Texts",
+          "page": 6
+        },
+        {
+          "paper": "Word-Sized Graphics for Scientific Texts",
+          "page": 7
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "word-sized-publication-timeline",
+        "propsType": "{ record: { \"yearDomain\": [1992, 2015]; \"samples\": Array<{ \"year\": number; \"count\": number | null }> }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "yearDomain": [
+              1992,
+              2015
+            ],
+            "samples": [
+              {
+                "year": 1992,
+                "count": 1
+              },
+              {
+                "year": 1993,
+                "count": 0
+              },
+              {
+                "year": 1994,
+                "count": 0
+              },
+              {
+                "year": 1995,
+                "count": 2
+              },
+              {
+                "year": 1996,
+                "count": 1
+              },
+              {
+                "year": 1997,
+                "count": 1
+              },
+              {
+                "year": 1998,
+                "count": 1
+              },
+              {
+                "year": 1999,
+                "count": 0
+              },
+              {
+                "year": 2000,
+                "count": 0
+              },
+              {
+                "year": 2001,
+                "count": 3
+              },
+              {
+                "year": 2002,
+                "count": 4
+              },
+              {
+                "year": 2003,
+                "count": 3
+              },
+              {
+                "year": 2004,
+                "count": 2
+              },
+              {
+                "year": 2005,
+                "count": 3
+              },
+              {
+                "year": 2006,
+                "count": 7
+              },
+              {
+                "year": 2007,
+                "count": 5
+              },
+              {
+                "year": 2008,
+                "count": 10
+              },
+              {
+                "year": 2009,
+                "count": 3
+              },
+              {
+                "year": 2010,
+                "count": 3
+              },
+              {
+                "year": 2011,
+                "count": 8
+              },
+              {
+                "year": 2012,
+                "count": 13
+              },
+              {
+                "year": 2013,
+                "count": 12
+              },
+              {
+                "year": 2014,
+                "count": 6
+              },
+              {
+                "year": 2015,
+                "count": 3
+              }
+            ]
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Fixed years 1992–2015. Sample years must be unique and increasing. Known counts share a maximum of 22. Validate with a sequence compatible with the authors' example.",
+          "fields": {
+            "record": {
+              "fields": {
+                "samples": {
+                  "increasingKey": "year",
+                  "items": {
+                    "fields": {
+                      "count": {
+                        "max": 22,
+                        "min": 0,
+                        "nullable": true,
+                        "type": "integer"
+                      },
+                      "year": {
+                        "max": 2015,
+                        "min": 1992,
+                        "type": "integer"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "maxItems": 24,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "yearDomain": {
+                  "items": [
+                    {
+                      "type": "enum",
+                      "values": [
+                        1992
+                      ]
+                    },
+                    {
+                      "type": "enum",
+                      "values": [
+                        2015
+                      ]
+                    }
+                  ],
+                  "type": "tuple"
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Use at least one year for this set. Specify the no-record case separately.",
+            "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+            "null": "Pass null for unknown counts and retain year positions.",
+            "zero": "Zero count omits the year's bar."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Time domain and annual publication counts.",
+            "unit": "Years and papers"
+          }
+        },
+        "encoding": "Use text-sized inline annual bars to show the number of publications on a topic by year.\nSpace years evenly and use a common vertical scale with height proportional to publication count. Leave zero counts unfilled.\nDraw a small series of black bars within a line of text. The source window preserves the original page's period description, guides and frame. Keep the entire year range fixed. Changing a sample year moves only its bar. Both explicit zero and missing data have no visible bar height. Each bar has center x0+(year−1992)×(x1−x0)/23, width barWidth and height (baseline−top)×count/maxCount. Its top is baseline minus bar height. Use white for the canvas. Fixed style {\"barWidth\":5.4,\"frame\":[257,69],\"maxCount\":22,\"plot\":[4.1,13.8,223.05,57.8]}.\nScope. The 24 years of data for the word dominated in the authors' interactive example in Fig. 1(b). Score only the annual bars and exclude paragraph underlines and the printed frame."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "yearDomain": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      1992
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      2015
+                    ]
+                  }
+                ]
+              },
+              "samples": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 24,
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "year": {
+                      "type": "integer",
+                      "min": 1992,
+                      "max": 2015
+                    },
+                    "count": {
+                      "type": "integer",
+                      "min": 0,
+                      "max": 22,
+                      "nullable": true
+                    }
+                  }
+                },
+                "increasingKey": "year"
+              }
+            }
+          }
+        },
+        "constraints": "Fixed years 1992–2015. Sample years must be unique and increasing. Known counts share a maximum of 22. Validate with a sequence compatible with the authors' example.",
+        "states": {
+          "zero": "Zero count omits the year's bar.",
+          "null": "Pass null for unknown counts and retain year positions.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Use at least one year for this set. Specify the no-record case separately."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "87b8bbbd192c-p002-18f6bbf599:5",
+        "referenceSource": {
+          "id": "87b8bbbd192c-p002-18f6bbf599:5",
+          "paper": "Word-Sized Graphics for Scientific Texts",
+          "page": 2,
+          "figure": "Figure 1b",
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          902.0,
+          142.49,
+          1062.0,
+          184.63
+        ],
+        "bundle": "bundles/42245524fcb2928565b28d568ae4fdd28e9f1e3b05b30c9d2de21f824128a837.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "word-sized-publication-timeline",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "layout": {
+                "frame": [
+                  257,
+                  69
+                ],
+                "plot": [
+                  4.1,
+                  13.8,
+                  223.05,
+                  57.8
+                ],
+                "maxCount": 22,
+                "barWidth": 5.4
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "b3fd90adc61974eecf5d7816e947b7087ea5ee088c6073070287b416db51c4d2",
+        "imageSHA256": "33c528958e779060933e6b36ae93105cf88f8aaed56375e68fc2fa2b2aaff96a",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

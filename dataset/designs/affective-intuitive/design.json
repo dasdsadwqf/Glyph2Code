@@ -1,0 +1,211 @@
+{
+  "designId": "affective-intuitive",
+  "description": {
+    "label": "Affective state · Ripples and zigzags",
+    "checkedComponent": "AffectiveIntuitiveGlyph.vue",
+    "verifiedInstances": 13,
+    "semantics": {
+      "summary": "Show valence, arousal, and dominance through contour shape, concentric waves, hue, and radius.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One affective state in valence, arousal, and dominance space."
+      },
+      "fields": {
+        "arousal": {
+          "evidence": "observed",
+          "meaning": "Arousal identified by grid position in Figure 3 and corroborated by outward ring waves.",
+          "unit": "Levels 1–9"
+        },
+        "dominance": {
+          "evidence": "implementation",
+          "meaning": "Dominance input setting the base radius. Figure 3 defaults to neutral 5 as an assumption based on similar base circles.",
+          "unit": "Levels 1–9"
+        },
+        "dominanceGain": {
+          "evidence": "implementation",
+          "meaning": "Maps changes in dominance to relative radius in the reconstruction.",
+          "unit": null
+        },
+        "phase": {
+          "evidence": "observed",
+          "meaning": "Radial wave phase in the static source example.",
+          "unit": "Cycles"
+        },
+        "referenceRadius": {
+          "evidence": "observed",
+          "meaning": "Reference radius for moderate dominance in the reconstruction.",
+          "unit": "Display coordinates"
+        },
+        "shapePhase": {
+          "evidence": "observed",
+          "meaning": "Initial circumferential phase of the outline.",
+          "unit": "Cycles"
+        },
+        "sourceEvidence.originalAffect": {
+          "evidence": "unknown",
+          "meaning": "Actual participant ratings, animation states over time, and original waveform and glow functions.",
+          "unit": null
+        },
+        "valence": {
+          "evidence": "observed",
+          "meaning": "Valence identified by grid position in Figure 3 and corroborated by hue and contour periodicity.",
+          "unit": "Levels 1–9"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Sawtooth, circular, and wavy outlines",
+          "evidence": "paper",
+          "fields": [
+            "valence",
+            "shapePhase"
+          ],
+          "mapping": "Negative valence tends to produce a sawtooth edge, positive valence a wavy edge and neutral valence a circle. In the reconstruction, the period of the edge pattern varies with distance from neutral."
+        },
+        {
+          "channel": "Outward-propagating concentric waves",
+          "evidence": "paper",
+          "fields": [
+            "arousal",
+            "phase"
+          ],
+          "mapping": "Higher arousal yields more concentric waves."
+        },
+        {
+          "channel": "Affective hue and base radius",
+          "evidence": "paper",
+          "fields": [
+            "valence",
+            "arousal",
+            "dominance",
+            "dominanceGain",
+            "referenceRadius"
+          ],
+          "mapping": "Valence and arousal jointly select hue on the color wheel. Dual neutrality gives gray. Dominance controls base radius."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "A thin gray circle indicates moderate dominance. This Figure 3 reconstruction shows only the example itself by default.",
+          "role": "Thin gray reference circle and background"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Glyph-Based Visualization of Affective States",
+          "page": 3,
+          "figure": 3,
+          "pdfSha256": "775ea7330c3f7e06ed3829ceb2be031f3f1644566340ec7329e29d45aa333a01"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "affective-intuitive",
+        "options": {
+          "center": [
+            174.5168154862142,
+            182.51161210690483
+          ],
+          "frame": [
+            354,
+            359
+          ],
+          "referenceRadius": 170.5999999999988,
+          "dominance": 5,
+          "dominanceGain": 0.1,
+          "phase": 0.5202885926253631,
+          "shapePhase": 0,
+          "glow": {
+            "base": 0.20591640183466264,
+            "strength": 0.4256358138882202,
+            "width": 0.18298792830722493
+          },
+          "showReference": false
+        },
+        "example": {
+          "valence": 5,
+          "arousal": 9
+        },
+        "encoding": "Generate a snapshot of one intuitive affective glyph from Figure 3. Inputs are valence and arousal on a 1–9 scale. The neutral display of dominance, phase, glow, and layout are fixed in options. Use a white background. Construct the outline from reference radius R. A valence of 5 gives a circle, below 5 a sawtooth outline, and above 5 a smooth wave, with N=round(5×|valence−5|) cycles per revolution. Measure θ from the horizontal ray pointing right and set t=Nθ/(2π)−shapePhase. For nonneutral valence the radius is R+R×min(1,|valence−5|)×A×wave(t). For valence above neutral use A=.05, wave=sin(2πt). For valence below neutral use A=.1, wave=t−floor(t). Set hue H=(120°−atan2(arousal−5,valence−5)) mod 360° with full HSV saturation and value. When both inputs are neutral, use RGB(128,128,128). For each interior pixel compute relative radial distance ρ=r/R and d=fract(.85×arousal×ρ−phase+.5)−.5. Mix in white in proportion glow.base+glow.strength×exp(−.5×(d/glow.width)²), then clip to the outline. Texture frequency, outline amplitude, and phase coefficients were calibrated to the source image for this project. The paper provides no exact implementation parameters. The 5 and 9 in the upper middle example are estimates from the figure. Expand the canvas to the actual bounds to avoid clipping deeper teeth. Exclude the title, axes, other affective states, and gray guide rings in Figure 3.",
+        "input": "{ \"valence\": number; \"arousal\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {valence:number;arousal:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Evaluate only the V/A channels in Figure 3. Assume neutral dominance and omit the gray reference ring.\",\"fields\":{\"arousal\":{\"max\":9,\"min\":1,\"type\":\"integer\"},\"valence\":{\"max\":9,\"min\":1,\"type\":\"integer\"}},\"states\":{\"empty\":\"Empty input is invalid.\",\"missing\":\"Supply both fields.\",\"null\":\"Both values must be available.\",\"zero\":\"The original discrete scale runs from 1 to 9 and excludes zero.\"}},\"fields\":{\"arousal\":{\"meaning\":\"Arousal controls the number of concentric light and dark ripples and the hue.\",\"unit\":\"1–9 rating\"},\"valence\":{\"meaning\":\"Valence controls contour shape, repetition count and hue.\",\"unit\":\"1–9 rating\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "valence": {
+            "type": "integer",
+            "min": 1,
+            "max": 9
+          },
+          "arousal": {
+            "type": "integer",
+            "min": 1,
+            "max": 9
+          }
+        },
+        "states": {
+          "zero": "The original discrete scale runs from 1 to 9 and excludes zero.",
+          "null": "Both values must be available.",
+          "missing": "Supply both fields.",
+          "empty": "Empty input is invalid."
+        },
+        "constraints": "Evaluate only the V/A channels in Figure 3. Assume neutral dominance and omit the gray reference ring."
+      },
+      "reference": {
+        "frozenAnchor": "775ea7330c3f-p003-31bfc23567:1",
+        "referenceSource": {
+          "id": "775ea7330c3f-p003-31bfc23567:1",
+          "paper": "Glyph-Based Visualization of Affective States",
+          "page": 3,
+          "figure": 3
+        },
+        "referenceRectangle": [
+          190,
+          13,
+          257,
+          81
+        ],
+        "bundle": "bundles/38e5fde44d9db69d31ac11cc15118a487c4f1f24a59a1bbd466b6fac571d3764.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "affective-intuitive",
+          "style": {
+            "data": {
+              "center": [
+                174.5168154862142,
+                182.51161210690483
+              ],
+              "frame": [
+                354,
+                359
+              ],
+              "referenceRadius": 170.5999999999988,
+              "dominance": 5,
+              "dominanceGain": 0.1,
+              "phase": 0.5202885926253631,
+              "shapePhase": 0,
+              "glow": {
+                "base": 0.20591640183466264,
+                "strength": 0.4256358138882202,
+                "width": 0.18298792830722493
+              },
+              "showReference": false
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "0a8b6d323a54acf3001c1d566c064d049aed30a1c66ef380566567879d50a56f",
+        "imageSHA256": "9bad7beec2b5be2c0f10eef8eaafb1466ac3de7e635955d994833ceef00fac28"
+      }
+    }
+  }
+}

@@ -1,0 +1,518 @@
+{
+  "designId": "ganviz-classification",
+  "description": {
+    "label": "GANViz · Class images and counts",
+    "checkedComponent": "GanvizGlyph.vue",
+    "verifiedInstances": 21,
+    "semantics": {
+      "summary": "Thumbnails, border color and solid or dashed outlines show a generative model discriminator's classifications.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One classification of a real or generated image or a summary of images from the same source."
+      },
+      "fields": {
+        "displayCategory": {
+          "evidence": "observed",
+          "meaning": "True positive, false negative, false positive or true negative. The frozen example uses known published context.",
+          "unit": null
+        },
+        "displayCounts": {
+          "evidence": "observed",
+          "meaning": "Class counts known or inferred from the displayed composition.",
+          "unit": "Samples"
+        },
+        "displayPixels": {
+          "evidence": "observed",
+          "meaning": "Grayscale matrix recovered from inside the original image frame.",
+          "unit": "0–1 grayscale"
+        },
+        "options.threshold": {
+          "evidence": "implementation",
+          "meaning": "Discriminator threshold in probability mode.",
+          "unit": "0–1"
+        },
+        "record.samples[].pixels": {
+          "evidence": "implementation",
+          "meaning": "Grayscale matrix of matching dimensions for new input.",
+          "unit": "0–1 grayscale"
+        },
+        "record.samples[].prediction": {
+          "evidence": "implementation",
+          "meaning": "Predicted source for each new sample.",
+          "unit": null
+        },
+        "record.samples[].realProbability": {
+          "evidence": "implementation",
+          "meaning": "Probability of being real in probability mode.",
+          "unit": "0–1"
+        },
+        "record.samples[].truth": {
+          "evidence": "implementation",
+          "meaning": "Actual source of each new sample, real or generated.",
+          "unit": null
+        },
+        "sourceEvidence.originalGanSamples": {
+          "evidence": "unknown",
+          "meaning": "Original test images, discriminator probabilities, sample IDs and training parameters.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Border color and solid or dashed style",
+          "evidence": "paper",
+          "fields": [
+            "displayCategory",
+            "displayCounts",
+            "record.samples[].truth",
+            "record.samples[].prediction",
+            "record.samples[].realProbability",
+            "options.threshold"
+          ],
+          "mapping": "Color distinguishes real from generated sources. Solid means correct and dashed means incorrect. Both styles on one frame indicate mixed results in a group."
+        },
+        {
+          "channel": "Thumbnail grayscale matrix",
+          "evidence": "paper",
+          "fields": [
+            "displayPixels",
+            "record.samples[].pixels"
+          ],
+          "mapping": "The figure shows one sample or a pixelwise mean over samples from the same source. Redraw from a visible grayscale proxy or recompute the mean from new samples."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Local stroke width and color matching reproduce the published figure. Grayscale strokes depict sample content and do not encode discriminator confidence.",
+          "role": "Image frame position and local border calibration"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "&lt;italic&gt;GANViz&lt;/italic&gt;: A Visual Analytics Approach to Understand the Adversarial Game",
+          "page": 6,
+          "figure": 7,
+          "pdfSha256": "3389217f75540abd275be944e47c615685c4eaa86333e89eab71c811fc002256"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ganviz-classification",
+        "propsType": "{ record: { \"groupId\": \"synthetic\"; \"samples\": Array<{ \"id\": \"a\" | \"b\" | \"c\" | \"d\"; \"truth\": \"real\" | \"fake\"; \"prediction\": null; \"realProbability\": number | null; \"pixels\": [[number, number], [number, number]] | null }> | null }; context: { mode: \"legend\"; parameters: { \"predictionMode\": \"score\"; \"threshold\": number; \"category\": \"TP\" | \"TN\" | \"FP\" | \"FN\" } }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "groupId": "synthetic",
+            "samples": [
+              {
+                "id": "a",
+                "truth": "real",
+                "prediction": null,
+                "realProbability": 0.8,
+                "pixels": null
+              },
+              {
+                "id": "b",
+                "truth": "real",
+                "prediction": null,
+                "realProbability": 0.6,
+                "pixels": null
+              },
+              {
+                "id": "c",
+                "truth": "real",
+                "prediction": null,
+                "realProbability": 0.55,
+                "pixels": null
+              },
+              {
+                "id": "d",
+                "truth": "fake",
+                "prediction": null,
+                "realProbability": 0.4,
+                "pixels": null
+              }
+            ]
+          },
+          "context": {
+            "mode": "legend",
+            "parameters": {
+              "predictionMode": "score",
+              "threshold": 0.5,
+              "category": "TP"
+            }
+          }
+        },
+        "domain": {
+          "constraints": "IDs must be unique. Classify as real when the probability of real reaches the threshold. Printed counts remain in the source figure. Evaluation inputs are synthetic.",
+          "fields": {
+            "record": {
+              "fields": {
+                "groupId": {
+                  "type": "enum",
+                  "values": [
+                    "synthetic"
+                  ]
+                },
+                "samples": {
+                  "items": {
+                    "fields": {
+                      "id": {
+                        "type": "enum",
+                        "values": [
+                          "a",
+                          "b",
+                          "c",
+                          "d"
+                        ]
+                      },
+                      "pixels": {
+                        "items": [
+                          {
+                            "items": [
+                              {
+                                "max": 1,
+                                "min": 0,
+                                "type": "number"
+                              },
+                              {
+                                "max": 1,
+                                "min": 0,
+                                "type": "number"
+                              }
+                            ],
+                            "type": "tuple"
+                          },
+                          {
+                            "items": [
+                              {
+                                "max": 1,
+                                "min": 0,
+                                "type": "number"
+                              },
+                              {
+                                "max": 1,
+                                "min": 0,
+                                "type": "number"
+                              }
+                            ],
+                            "type": "tuple"
+                          }
+                        ],
+                        "nullable": true,
+                        "type": "tuple"
+                      },
+                      "prediction": {
+                        "type": "enum",
+                        "values": [
+                          null
+                        ]
+                      },
+                      "realProbability": {
+                        "max": 1,
+                        "min": 0,
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "truth": {
+                        "type": "enum",
+                        "values": [
+                          "real",
+                          "fake"
+                        ]
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "maxItems": 4,
+                  "minItems": 0,
+                  "nullable": true,
+                  "sampleWithoutReplacement": true,
+                  "type": "array",
+                  "uniqueBy": [
+                    "id"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {
+                "mode": {
+                  "type": "enum",
+                  "values": [
+                    "legend"
+                  ]
+                },
+                "parameters": {
+                  "fields": {
+                    "category": {
+                      "type": "enum",
+                      "values": [
+                        "TP",
+                        "TN",
+                        "FP",
+                        "FN"
+                      ]
+                    },
+                    "predictionMode": {
+                      "type": "enum",
+                      "values": [
+                        "score"
+                      ]
+                    },
+                    "threshold": {
+                      "max": 1,
+                      "min": 0,
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "referenceGuard": "ganviz-classification",
+          "states": {
+            "empty": "An empty sample set indicates a known absence of samples, distinct from unknown.",
+            "missing": "Provide all declared keys including identity, category and probability.",
+            "null": "Explicit null is allowed for unavailable sample sets, probabilities or images. prediction is fixed to null.",
+            "zero": "Zero is valid for gray levels and probabilities. A zero count confirms there are no corresponding samples."
+          }
+        },
+        "fields": {
+          "context.mode": {
+            "meaning": "Fixed to legend for the confusion count cell on the left of Fig. 7.",
+            "unit": "Category"
+          },
+          "context.parameters": {
+            "meaning": "Score threshold and legend cell category.",
+            "unit": "0–1 probability and category"
+          },
+          "record": {
+            "meaning": "Samples with their actual origins and predicted probabilities of being real. Retain nullable grayscale parameters for compatibility with the original component.",
+            "unit": "0–1 gray level and probability, and origin category"
+          }
+        },
+        "encoding": "One glyph shows a single confusion matrix count for image classification. Predict real when the probability of being real reaches the threshold. Assign each sample to TP, TN, FP or FN by actual source and prediction, then select the requested class. Show it with the border style, class name and count. An empty sample set gives a known zero. Handle unknown records according to the reference component.\nAdditional rendering rules. Set the border color by ground truth, using realColor for TP and FN and fakeColor for FP and TN. Use a solid line for correct predictions and a dashed line for errors. box gives the top-left corner, width and height. Text positions are baseline anchors. Fixed calibration {\"frame\":[77,77],\"box\":[8.00607287,9.51226994,57.97343532,57.44227552],\"strokeWidth\":2.04196527,\"dash\":[6.5,3.5],\"dashOffsets\":[0,0,0,0],\"realColor\":\"#068e0e\",\"fakeColor\":\"#ff0000\",\"unknownColor\":\"#888888\",\"textColor\":\"#000000\",\"fontSize\":19.46864585,\"fontFamily\":\"Arial\",\"labelPosition\":[10.98644356,31.91112569],\"countPosition\":[58.73819054,55.05237641]}"
+      },
+      "domain": {
+        "fields": {
+          "mode": {
+            "type": "enum",
+            "values": [
+              "legend"
+            ]
+          },
+          "record": {
+            "type": "object",
+            "fields": {
+              "groupId": {
+                "type": "enum",
+                "values": [
+                  "synthetic"
+                ]
+              },
+              "samples": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "enum",
+                      "values": [
+                        "a",
+                        "b",
+                        "c",
+                        "d"
+                      ]
+                    },
+                    "truth": {
+                      "type": "enum",
+                      "values": [
+                        "real",
+                        "fake"
+                      ]
+                    },
+                    "prediction": {
+                      "type": "enum",
+                      "values": [
+                        null
+                      ]
+                    },
+                    "realProbability": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1,
+                      "nullable": true
+                    },
+                    "pixels": {
+                      "type": "tuple",
+                      "items": [
+                        {
+                          "type": "tuple",
+                          "items": [
+                            {
+                              "type": "number",
+                              "min": 0,
+                              "max": 1
+                            },
+                            {
+                              "type": "number",
+                              "min": 0,
+                              "max": 1
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tuple",
+                          "items": [
+                            {
+                              "type": "number",
+                              "min": 0,
+                              "max": 1
+                            },
+                            {
+                              "type": "number",
+                              "min": 0,
+                              "max": 1
+                            }
+                          ]
+                        }
+                      ],
+                      "nullable": true
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 4,
+                "nullable": true,
+                "uniqueBy": [
+                  "id"
+                ],
+                "sampleWithoutReplacement": true
+              }
+            }
+          },
+          "options": {
+            "type": "object",
+            "fields": {
+              "predictionMode": {
+                "type": "enum",
+                "values": [
+                  "score"
+                ]
+              },
+              "threshold": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              "category": {
+                "type": "enum",
+                "values": [
+                  "TP",
+                  "TN",
+                  "FP",
+                  "FN"
+                ]
+              }
+            }
+          }
+        },
+        "states": {
+          "zero": "Zero is valid for gray levels and probabilities. A zero count confirms there are no corresponding samples.",
+          "null": "Explicit null is allowed for unavailable sample sets, probabilities or images. prediction is fixed to null.",
+          "missing": "Provide all declared keys including identity, category and probability.",
+          "empty": "An empty sample set indicates a known absence of samples, distinct from unknown."
+        },
+        "constraints": "IDs must be unique. Classify as real when the probability of real reaches the threshold. Printed counts remain in the source figure. Evaluation inputs are synthetic.",
+        "referenceGuard": "ganviz-classification"
+      },
+      "reference": {
+        "frozenAnchor": "3389217f7554-p006-46ef1ea074:1",
+        "referenceSource": {
+          "id": "3389217f7554-p006-46ef1ea074:1",
+          "paper": "&lt;italic&gt;GANViz&lt;/italic&gt;: A Visual Analytics Approach to Understand the Adversarial Game",
+          "page": 6,
+          "figure": 7,
+          "panel": "left"
+        },
+        "referenceRectangle": [
+          168,
+          38,
+          208,
+          78
+        ],
+        "bundle": "bundles/95fac1848dafd3e5e56e30c8c6b4ee74bfead8a52d6178416d0a01db226191b2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ganviz-classification",
+          "style": {
+            "data": {
+              "frame": [
+                77,
+                77
+              ],
+              "box": [
+                8.006072874493928,
+                9.512269938650308,
+                57.97343532222739,
+                57.44227551589515
+              ],
+              "imageInset": 3,
+              "strokeWidth": 2.041965265555861,
+              "dash": [
+                6.5,
+                3.5
+              ],
+              "dashOffsets": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "realColor": "#068e0e",
+              "fakeColor": "#ff0000",
+              "unknownColor": "#888888",
+              "textColor": "#000000",
+              "fontSize": 19.468645850938028,
+              "fontFamily": "Arial",
+              "labelPosition": [
+                10.986443562667663,
+                31.911125688463304
+              ],
+              "countPosition": [
+                58.738190536342906,
+                55.05237640545906
+              ],
+              "opacity": 1,
+              "inputKind": "record",
+              "displayCategory": "TP",
+              "displayCounts": null,
+              "displayPixels": null
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "e0b2510cb43bdbe04645d91839d31e706398a6bdf78f7c19d37563f2c200fcfe",
+        "imageSHA256": "ba731ac3d6fc0e54b45adeaec9068a4f51f45ab0d5b3ab72a41a46c48d12f194",
+        "recordKeys": [
+          "mode",
+          "record",
+          "options"
+        ]
+      }
+    }
+  }
+}

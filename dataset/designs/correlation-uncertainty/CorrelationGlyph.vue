@@ -58,7 +58,7 @@ const sampled = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${layout.frame[0]} ${layout.frame[1]}`" role="img" aria-label="相关性和不确定性 glyph">
+  <svg :viewBox="`0 0 ${layout.frame[0]} ${layout.frame[1]}`" role="img" aria-label="Correlation and uncertainty glyph">
     <rect :width="layout.frame[0]" :height="layout.frame[1]" fill="#808080" />
     <rect :x="sizes[1].x" :y="sizes[1].y" :width="sizes[1].width" :height="sizes[1].height"
       :fill="fill" :opacity="sampled ? 0 : undefined" data-channel="correlation-median-uncertainty" />

@@ -1,0 +1,226 @@
+{
+  "designId": "thread-states-ordinal",
+  "description": {
+    "label": "ThreadStates · Ordinal distribution",
+    "checkedComponent": "ThreadStatesGlyph.vue",
+    "verifiedInstances": 21,
+    "semantics": {
+      "summary": "Total width, vertical block position and segment width show an ordinal feature distribution within a state.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A cell at the intersection of a state and an ordinal feature in the Glyph Matrix."
+      },
+      "fields": {
+        "amount": {
+          "evidence": "observed",
+          "meaning": "Display width proxy for the number of records in this state.",
+          "unit": "Relative display width"
+        },
+        "baseline": {
+          "evidence": "observed",
+          "meaning": "Baseline style, using state color, neutral gray or no baseline.",
+          "unit": null
+        },
+        "color": {
+          "evidence": "observed",
+          "meaning": "State color applied to the baseline or blocks according to the current figure style.",
+          "unit": "sRGB"
+        },
+        "descending": {
+          "evidence": "implementation",
+          "meaning": "Category block order when redrawing.",
+          "unit": "Boolean"
+        },
+        "feature": {
+          "evidence": "observed",
+          "meaning": "Feature name displayed in this cell.",
+          "unit": null
+        },
+        "ordinalPitch": {
+          "evidence": "implementation",
+          "meaning": "Vertical display spacing between adjacent categories.",
+          "unit": "Display coordinates"
+        },
+        "sourceEvidence.originalPatientRows": {
+          "evidence": "unknown",
+          "meaning": "Original cases, absolute count in each cell and all category bounds and clinical values not explicitly labeled.",
+          "unit": null
+        },
+        "state": {
+          "evidence": "observed",
+          "meaning": "Printed state label corresponding to the column.",
+          "unit": null
+        },
+        "values": {
+          "evidence": "observed",
+          "meaning": "Ordinal category level recovered from the vertical position of the colored block.",
+          "unit": "Discrete level index"
+        },
+        "weights": {
+          "evidence": "observed",
+          "meaning": "Segment share of each category in the displayed state sample.",
+          "unit": "Width fraction 0–1"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Overall horizontal span and category segment widths",
+          "evidence": "paper",
+          "fields": [
+            "amount",
+            "weights"
+          ],
+          "mapping": "Overall width corresponds to the number of records in this state. Each category occupies a segment proportional to its share of the total."
+        },
+        {
+          "channel": "Vertical block position",
+          "evidence": "paper",
+          "fields": [
+            "values",
+            "ordinalPitch",
+            "descending"
+          ],
+          "mapping": "Vertical positions distinguish ordinal categories. Arrange equal-height blocks horizontally in the current category order."
+        },
+        {
+          "channel": "State color",
+          "evidence": "observed",
+          "fields": [
+            "color",
+            "baseline",
+            "state"
+          ],
+          "mapping": "The text distinguishes states by color. Original figures use either a state-colored baseline with gray blocks or a neutral baseline with state-colored blocks."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "State column names, feature row names, legends and complete patient trajectories outside the matrix are contextual.",
+          "role": "State columns, feature rows and auxiliary annotations"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "ThreadStates: State-based Visual Analysis of Disease Progression",
+          "page": 4,
+          "figure": 5,
+          "pdfSha256": "f9666f92ad097bc8ec969703a2decce8b8f237b031044cb60a32eebbb7d1d1ab"
+        },
+        {
+          "paper": "ThreadStates: State-based Visual Analysis of Disease Progression",
+          "page": 4,
+          "figure": 3,
+          "pdfSha256": "f9666f92ad097bc8ec969703a2decce8b8f237b031044cb60a32eebbb7d1d1ab"
+        },
+        {
+          "paper": "ThreadStates: State-based Visual Analysis of Disease Progression",
+          "page": 4,
+          "figure": 4,
+          "pdfSha256": "f9666f92ad097bc8ec969703a2decce8b8f237b031044cb60a32eebbb7d1d1ab"
+        },
+        {
+          "paper": "ThreadStates: State-based Visual Analysis of Disease Progression",
+          "page": 8,
+          "figure": 10,
+          "pdfSha256": "f9666f92ad097bc8ec969703a2decce8b8f237b031044cb60a32eebbb7d1d1ab"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "thread-states-ordinal",
+        "options": {},
+        "example": {
+          "amount": 76.70593,
+          "weights": [
+            0.02259628,
+            0.02260586,
+            0.95479786
+          ]
+        },
+        "encoding": "Ordinal feature distribution in Fig. 5(c). amount is the display width for this state's record count. Keep three categories in ascending order and place equal-height blue rectangles cumulatively from left to right. Category k has top −(k+1)×3.16 and width equal to its weight share times amount. Categories without observations take no horizontal space. Preserve the vertical positions of the other categories. The gray baseline sits about .298 below the bottom edge. A gray right edge joins the last visible category to that baseline. Original category names and record counts are unknown. Omit the red annotations.\nThe following rendering rules take precedence over the summary. Set W=max(80,amount) and H=max(24,maximum height from any mark's top to the baseline). Use viewBox ((amount−W)/2−2,−H−2,W+4,H+6), data blue #3077a9 and baseline #7f8084 of width 0.74388.",
+        "input": "{ \"amount\": number; \"weights\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { amount:number; weights:[number,number,number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Three ordered categories map to three vertical levels. Match weights to low, medium and high in order. All-zero weights omit the distribution and gray right edge.\",\"fields\":{\"amount\":{\"max\":100,\"min\":0,\"type\":\"number\"},\"weights\":{\"items\":{\"max\":3,\"min\":0,\"type\":\"number\"},\"maxItems\":3,\"minItems\":3,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject empty or incomplete records.\",\"missing\":\"Reject omitted required fields.\",\"null\":\"Reject\",\"zero\":\"Zero-weight classes occupy no width. Other classes retain their vertical levels.\"}},\"fields\":{\"amount\":{\"meaning\":\"Displayed width from state record count multiplied by a common scale.\",\"unit\":\"SVG display units\"},\"weights\":{\"meaning\":\"Weights of three ordered categories from low to high divided by their sum.\",\"unit\":\"Nonnegative relative weights\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "amount": {
+            "type": "number",
+            "min": 0,
+            "max": 100
+          },
+          "weights": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 3
+            }
+          }
+        },
+        "constraints": "Three ordered categories map to three vertical levels. Match weights to low, medium and high in order. All-zero weights omit the distribution and gray right edge.",
+        "states": {
+          "zero": "Zero-weight classes occupy no width. Other classes retain their vertical levels.",
+          "null": "Reject",
+          "missing": "Reject omitted required fields.",
+          "empty": "Reject empty or incomplete records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f9666f92ad09-p004-2133f6ddd5:25",
+        "referenceSource": {
+          "id": "f9666f92ad09-p004-2133f6ddd5:25",
+          "paper": "ThreadStates: State-based Visual Analysis of Disease Progression",
+          "page": 4,
+          "figure": 5,
+          "panel": "c"
+        },
+        "referenceRectangle": [
+          283,
+          272,
+          482,
+          300
+        ],
+        "bundle": "bundles/75053065570f8f704de21002592bc6797644eb67ca9f97575ed05263f5ae49cc.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "thread-states-ordinal",
+          "style": {
+            "values": {
+              "mode": "ordinal",
+              "feature": "Feature 3",
+              "state": "A",
+              "figure": 5,
+              "ordinalPitch": 3.16,
+              "color": "#3077a9",
+              "baseline": "neutral",
+              "descending": false,
+              "sourceGuides": {
+                "offset": 0.298355,
+                "width": 0.74388,
+                "rightInset": 0.358
+              },
+              "values": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "98a27a0f537012d195a0813639f210b7efcd39e56717786461e05449325d3221",
+        "imageSHA256": "ec853673047e66a20bd12d2c43ab31b339eec241d992945443394283809961b2"
+      }
+    }
+  }
+}

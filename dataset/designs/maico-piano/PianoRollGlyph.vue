@@ -65,7 +65,7 @@ const markers = computed(() => {
 </script>
 
 <template>
-  <svg viewBox="0 0 22 22" role="img" aria-label="MAICo 钢琴卷帘 glyph">
+  <svg viewBox="0 0 22 22" role="img" aria-label="MAICo piano roll glyph">
     <rect width="22" height="22" :fill="background" data-piano="brightness" :data-value="brightness" />
     <rect v-for="(marker, index) in markers" :key="index" v-bind="marker" :fill="foreground" data-piano="note" />
   </svg>

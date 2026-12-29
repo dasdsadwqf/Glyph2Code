@@ -1,0 +1,186 @@
+{
+  "designId": "distance-continuous",
+  "description": {
+    "label": "Distance error · Continuous bicones",
+    "checkedComponent": "DistanceAdjustmentGlyph.vue",
+    "verifiedInstances": 6,
+    "semantics": {
+      "summary": "A continuous double cone shows relational distance error between two map points.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Error between a geographic point pair’s map separation and the separation required by target attribute dissimilarity."
+      },
+      "fields": {
+        "angle": {
+          "evidence": "observed",
+          "meaning": "Angle of the glyph’s connecting line on the map.",
+          "unit": "Degrees"
+        },
+        "error": {
+          "evidence": "observed",
+          "meaning": "Target distance minus displayed map distance. Fixed figures estimate relative error from direction, size, or level.",
+          "unit": "Display value from −1 to 1"
+        },
+        "ink": {
+          "evidence": "observed",
+          "meaning": "Gray-black strokes for overlay on a colored map.",
+          "unit": "sRGB"
+        },
+        "maxLength": {
+          "evidence": "implementation",
+          "meaning": "Reconstruction reference mapping normalized magnitude to triangle length.",
+          "unit": "Pixels"
+        },
+        "selected": {
+          "evidence": "paper",
+          "meaning": "Hollow endpoints indicate selection when present. Some encodings show only one side.",
+          "unit": null
+        },
+        "sourceEvidence.originalDistances": {
+          "evidence": "unknown",
+          "meaning": "Original geographic distance, attribute dissimilarity, absolute algorithmic error, and bin thresholds.",
+          "unit": null
+        },
+        "variant": {
+          "evidence": "paper",
+          "meaning": "Select continuous double-cone encoding.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Double cone direction, length, and width",
+          "evidence": "paper",
+          "fields": [
+            "error",
+            "maxLength",
+            "angle"
+          ],
+          "mapping": "Error sign indicates whether to separate or bring points closer. Larger errors lengthen the double cone and widen the triangles."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Map background and links locate points. Hollow endpoints show selection. Color does not additionally encode error sign.",
+          "role": "Reference link, map background, hollow endpoints, and other marks"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual Encoding of Dissimilarity Data via Topology-Preserving Map Deformation",
+          "page": 7,
+          "figure": 8,
+          "pdfSha256": "8a7e9a7a89824d68b9bfe67a1ef37cbf1bc4f0358bd3441a7f0908ff430ea3bd"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "distance-continuous",
+        "options": {
+          "maxLength": 68.27586206896552,
+          "halfWidth": 9.9,
+          "step": 15.020689655172415,
+          "gap": 10.241379310344827,
+          "strokeWidth": 1.1606896551724137,
+          "ink": "#646464",
+          "frame": [
+            256,
+            256
+          ],
+          "center": [
+            128,
+            128
+          ],
+          "link": {
+            "halfLength": 99,
+            "radius": 7.1689655172413795,
+            "ink": "#aaa",
+            "strokeWidth": 0.9558620689655172
+          }
+        },
+        "example": {
+          "error": 0.8,
+          "angle": 0
+        },
+        "encoding": "Error is a normalized display proxy for target distance minus map separation. Positive values call for moving apart and negative values for moving closer. Use a white 256×256 viewport centered at (128,128). Draw the unselected link along the local vertical axis with endpoint centers at y=±99. Use options.link for the underlying line and circle radius. Fill both endpoints with #343434. Measure angle clockwise from the vertical and rotate the line, endpoints, and marks together. At error 0 retain the complete underlying line. The ±90° cases look equivalent. Fill both triangles with options.ink. Set L=|error|×maxLength and horizontal base half-width .15L. For side s=±1 set inner y=s×gap/2 and outer y=s×(gap/2+L). For positive error put the base inside and tip outside. Reverse for negative error. Actual errors and units are unpublished.\nScope. The continuous design in Figure 8(b). Outward tips indicate moving apart and inward tips indicate moving closer. Triangle length increases with absolute error. Compare the full unselected link in all cases.",
+        "input": "{ \"error\": number; \"angle\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { error: number; angle: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Normalized signed error from −1 to 1. Angle from −90° to 90° relative to vertical. Unselected symmetric marks and lines have a 180° period.\",\"fields\":{\"angle\":{\"max\":90,\"min\":-90,\"type\":\"number\"},\"error\":{\"max\":1,\"min\":-1,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Omit the symbol at zero error and retain the line between endpoints.\"}},\"fields\":{\"angle\":{\"meaning\":\"Clockwise rotation of the symbol relative to the local vertical\",\"unit\":\"°\"},\"error\":{\"meaning\":\"Signed deviation of the distance between two places from the target distance\",\"unit\":\"Ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "error": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          },
+          "angle": {
+            "type": "number",
+            "min": -90,
+            "max": 90
+          }
+        },
+        "constraints": "Normalized signed error from −1 to 1. Angle from −90° to 90° relative to vertical. Unselected symmetric marks and lines have a 180° period.",
+        "states": {
+          "zero": "Omit the symbol at zero error and retain the line between endpoints.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "8a7e9a7a8982-p007-b0702ce436:1",
+        "referenceSource": {
+          "id": "8a7e9a7a8982-p007-b0702ce436:1",
+          "paper": "Visual Encoding of Dissimilarity Data via Topology-Preserving Map Deformation",
+          "page": 7,
+          "figure": 8,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          273,
+          67,
+          292,
+          231
+        ],
+        "bundle": "bundles/29b57980b5daa630a91b4b49ca263db962416fa2bbb5acbfb7b3e8d63958e352.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "distance-continuous",
+          "style": {
+            "variant": "continuous"
+          },
+          "options": {
+            "maxLength": 68.27586206896552,
+            "halfWidth": 9.9,
+            "step": 15.020689655172415,
+            "gap": 10.241379310344827,
+            "strokeWidth": 1.1606896551724137,
+            "ink": "#646464",
+            "frame": [
+              256,
+              256
+            ],
+            "center": [
+              128,
+              128
+            ],
+            "link": {
+              "halfLength": 99,
+              "radius": 7.1689655172413795,
+              "ink": "#aaa",
+              "strokeWidth": 0.9558620689655172
+            }
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "0e2e67c2c0342a3f2b8479ce1075ab0e9beb55022898ab62c1ec6d64a361384e",
+        "imageSHA256": "e3b7d9f43ebc269af765cd581bd7b6b0a4adea5bef823d0d66193440cfa0da8c"
+      }
+    }
+  }
+}

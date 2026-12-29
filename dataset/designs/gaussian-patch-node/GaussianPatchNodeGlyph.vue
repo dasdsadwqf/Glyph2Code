@@ -26,7 +26,7 @@ function guideOutline({ from, to, strokeWidth }: NonNullable<typeof g.value>['gu
 
 <template>
   <svg v-if="g" xmlns="http://www.w3.org/2000/svg" :viewBox="'0 0 '+g.frame.join(' ')" overflow="hidden"
-    role="img" aria-label="高斯随机标量场临界斑块节点" :data-input-kind="g.inputKind"
+    role="img" aria-label="Critical patch node in a Gaussian random scalar field" :data-input-kind="g.inputKind"
     :data-patch-class="g.classification ?? 'unknown'" :data-patch-probability="g.probability ?? 'unknown'"
     :data-patch-sweep="g.sweep ?? 'unknown'">
     <defs>

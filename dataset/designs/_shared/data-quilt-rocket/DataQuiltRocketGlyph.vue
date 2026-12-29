@@ -11,7 +11,7 @@ const clip = useId();
 
 <template>
   <svg class="dataquilt-rocket-glyph" :viewBox="`0 ${top} ${data.frame[0]} ${data.frame[1]-top}`"
-    role="img" :aria-label="`${data.planet} 距太阳 ${data.distanceAu} AU`">
+    role="img" :aria-label="`${data.planet} Distance to Sun ${data.distanceAu} AU`">
     <defs>
       <clipPath :id="clip">
         <rect :x="-data.bodyWidth/2" y="0" :width="data.bodyWidth" :height="flame.length" />

@@ -1,0 +1,318 @@
+{
+  "designId": "edit-handle",
+  "description": {
+    "label": "Sketching Uncertainty · Parameter handles",
+    "checkedComponent": "EditHandleGlyph.vue",
+    "verifiedInstances": 13,
+    "semantics": {
+      "summary": "Visual editing handles linked to simulation controls show adjustable properties of water sources, barrier spline control points, and gaps.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One local handle or a small related group in Figure 6. Handles represent editable properties and can be dragged in the original system."
+      },
+      "fields": {
+        "data.arrows[].from": {
+          "evidence": "observed",
+          "meaning": "Projected arrow tail position. Original drag paths and control values are unknown.",
+          "unit": "Display coordinate units"
+        },
+        "data.arrows[].headLength": {
+          "evidence": "inferred",
+          "meaning": "Projected length of the rendered arrow.",
+          "unit": "Display coordinate units"
+        },
+        "data.arrows[].headRadius": {
+          "evidence": "inferred",
+          "meaning": "Transverse radius of the rendered arrowhead base.",
+          "unit": "Display coordinate units"
+        },
+        "data.arrows[].radius": {
+          "evidence": "inferred",
+          "meaning": "Transverse radius of the rendered shaft.",
+          "unit": "Display coordinate units"
+        },
+        "data.arrows[].role": {
+          "evidence": "implementation",
+          "meaning": "The arrow role rate denotes emission rate, height denotes height control, and position denotes position control. The roles cross and depth refer to the projected directions along which the water source is resized.",
+          "unit": null
+        },
+        "data.arrows[].to": {
+          "evidence": "observed",
+          "meaning": "Projected arrow tip position. Original drag paths and control values are unknown.",
+          "unit": "Display coordinate units"
+        },
+        "data.brackets[].points": {
+          "evidence": "observed",
+          "meaning": "Projected pink dimension handle lines on both sides of the gap. Original gap width is unknown.",
+          "unit": "Display coordinate units"
+        },
+        "data.brackets[].width": {
+          "evidence": "inferred",
+          "meaning": "Stroke width setting for pink dimension handles.",
+          "unit": "Display coordinate units"
+        },
+        "data.center": {
+          "evidence": "observed",
+          "meaning": "Projected center of the white positioning sphere in the crop, corresponding to the original control position. World coordinates are unknown.",
+          "unit": "Display coordinate units"
+        },
+        "data.frame": {
+          "evidence": "implementation",
+          "meaning": "Local display frame.",
+          "unit": "Display coordinate units"
+        },
+        "data.kind": {
+          "evidence": "paper",
+          "meaning": "Water source, barrier spline control point, or gap.",
+          "unit": null
+        },
+        "data.radius": {
+          "evidence": "inferred",
+          "meaning": "Screen radius of the positioning sphere.",
+          "unit": "Display coordinate units"
+        },
+        "data.rateScale": {
+          "evidence": "implementation",
+          "meaning": "Length multiplier for the rate arrow alone. Default 1 preserves the measured appearance of this group.",
+          "unit": "Proportion"
+        },
+        "data.shift": {
+          "evidence": "implementation",
+          "meaning": "Editable translation applied to the entire handle group.",
+          "unit": "Display coordinate units"
+        },
+        "data.widthScale": {
+          "evidence": "implementation",
+          "meaning": "Factor widening or narrowing bracket spacing based on each bracket’s position relative to the center.",
+          "unit": "Proportion"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Positioning sphere location",
+          "evidence": "paper",
+          "fields": [
+            "data.kind",
+            "data.center",
+            "data.shift"
+          ],
+          "mapping": "The white handle marks the water source, barrier control point, or gap. The current model shows position changes by screen translation."
+        },
+        {
+          "channel": "Water source arrow length and size handle directions",
+          "evidence": "paper",
+          "fields": [
+            "data.arrows[].role",
+            "data.arrows[].from",
+            "data.arrows[].to",
+            "data.rateScale"
+          ],
+          "mapping": "Emission arrow length shows the water emission rate. Other handles move toward or away from the center along their respective directions to control source dimensions."
+        },
+        {
+          "channel": "Barrier height and gap movement constraints",
+          "evidence": "paper",
+          "fields": [
+            "data.arrows[].role",
+            "data.arrows[].from",
+            "data.arrows[].to"
+          ],
+          "mapping": "Barrier control points adjust local height. The gap position handle follows the spline. Orientations are estimated in two dimensions from the original screenshot."
+        },
+        {
+          "channel": "Spacing between dimension handles on either side of the gap",
+          "evidence": "paper",
+          "fields": [
+            "data.brackets[].points",
+            "data.widthScale"
+          ],
+          "mapping": "The paper adjusts gap width by moving the two handles relative to each other. The current component changes their spacing in display coordinates."
+        },
+        {
+          "channel": "Arrow color",
+          "evidence": "implementation",
+          "fields": [
+            "data.arrows[].role"
+          ],
+          "mapping": "Use green for transverse size handles, red for depth handles, and blue-violet for emission rate, position, or height arrows. Hue distinguishes roles."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Reproduce the visible appearance. No physical calibration has been published.",
+          "role": "Material gradients and arrow thickness"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Simulation context surrounding the interactive controls.",
+          "role": "Terrain, water surface, barrier, and panel annotations"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Sketching Uncertainty into Simulations",
+          "page": 4,
+          "figure": null
+        },
+        {
+          "paper": "Sketching Uncertainty into Simulations",
+          "page": 5,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "edit-handle",
+        "options": {},
+        "example": {
+          "shift": [
+            0,
+            0
+          ],
+          "rateScale": 1
+        },
+        "encoding": "Translate the sphere center and each arrow origin by the same shift. Derive each direction with atan2 on the endpoint vector. Multiply only the rate arrow’s original length by rateScale. Set cone length to the smaller of the result and the original cone length. The remaining length forms the shaft. Omit a cone of zero length. Use endAspect=.17 for all arrows. Each shaft is a rectangle of half-height shaftRadius with a half-elliptical cap at each end. Use the corresponding arrow’s shaft radius (its radius field) as the vertical radius and multiply by endAspect for the horizontal radius. Anchor the head at the shaft end with vertical radius h=headRadius and horizontal radius hr=h×endAspect. For head length L≤hr draw only this ellipse. Otherwise join both tangent points (hr²/L, ±h×sqrt(1−(hr/L)²)) to (L,0), closing the base with the back elliptical arc. Use a sphere radial gradient with center .66/.26, radius .82, and colors #fff/#f8f8f8/#c5c5c5/#757575 at 0/.36/.72/1. Use green for cross, red for depth, and blue for rate, with vertical gradients at 0/.32/1. Colors are blue #6663a7/#9696c7/#4b498c, green #469b42/#75bf6a/#33812b, and red #c35c59/#ed8c83/#913e42. Use a transparent background and expand the canvas to fit the entire mark. Fixed geometry and colors {\"arrows\":[{\"from\":[40,113],\"headLength\":33,\"headRadius\":16,\"radius\":8,\"role\":\"rate\",\"to\":[40,2]},{\"from\":[25,124],\"headLength\":10,\"headRadius\":6,\"radius\":3.4,\"role\":\"cross\",\"to\":[4,124]},{\"from\":[55,126],\"headLength\":10,\"headRadius\":6,\"radius\":3.6,\"role\":\"cross\",\"to\":[79,127]},{\"from\":[35,133],\"headLength\":5,\"headRadius\":6,\"radius\":4.3,\"role\":\"depth\",\"to\":[43,140]}],\"brackets\":[],\"center\":[40,124],\"frame\":[84,147],\"kind\":\"emitter\",\"radius\":15,\"widthScale\":1}.\nScope. Figure 6(a) and §4.1. The positioning sphere represents the water source location. Vertical arrow length encodes emission rate. Other control axes and camera projection are fixed display geometry.",
+        "input": "{ \"shift\": [number, number]; \"rateScale\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {shift:[number,number];rateScale:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use the four fixed control axes of the published water source. shift translates the projection. rateScale scales only the emission rate arrow.\",\"fields\":{\"rateScale\":{\"max\":1.2,\"min\":0,\"type\":\"number\"},\"shift\":{\"items\":[{\"max\":15,\"min\":-15,\"type\":\"number\"},{\"max\":15,\"min\":-15,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Apply component defaults to optional fields. Missing required fields invalidate the input.\",\"null\":\"Reject nulls unless explicitly allowed.\",\"zero\":\"Zero scale removes the emission rate arrow but may retain its base cap.\"}},\"fields\":{\"rateScale\":{\"meaning\":\"Displayed length factor for the current emission rate.\",\"unit\":\"Multiplier\"},\"shift\":{\"meaning\":\"In-plane offset of the edit handle from its reference position.\",\"unit\":\"SVG coordinate units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "shift": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -15,
+                "max": 15
+              },
+              {
+                "type": "number",
+                "min": -15,
+                "max": 15
+              }
+            ]
+          },
+          "rateScale": {
+            "type": "number",
+            "min": 0,
+            "max": 1.2
+          }
+        },
+        "constraints": "Use the four fixed control axes of the published water source. shift translates the projection. rateScale scales only the emission rate arrow.",
+        "states": {
+          "zero": "Zero scale removes the emission rate arrow but may retain its base cap.",
+          "null": "Reject nulls unless explicitly allowed.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "b732dd9dbce3-p005-7d8eac9ce4:1",
+        "referenceSource": {
+          "id": "b732dd9dbce3-p005-7d8eac9ce4:1",
+          "paper": "Sketching Uncertainty into Simulations",
+          "page": 5,
+          "figure": 6,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          317,
+          61,
+          342,
+          105
+        ],
+        "bundle": "bundles/10aaef46dbddac74ae83424d383765af674141a5481282e262b31fbca09dd3f2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "edit-handle",
+          "style": {
+            "data": {
+              "kind": "emitter",
+              "frame": [
+                84,
+                147
+              ],
+              "center": [
+                40,
+                124
+              ],
+              "widthScale": 1,
+              "brackets": [],
+              "radius": 15,
+              "arrows": [
+                {
+                  "role": "rate",
+                  "from": [
+                    40,
+                    113
+                  ],
+                  "to": [
+                    40,
+                    2
+                  ],
+                  "radius": 8,
+                  "headRadius": 16,
+                  "headLength": 33
+                },
+                {
+                  "role": "cross",
+                  "from": [
+                    25,
+                    124
+                  ],
+                  "to": [
+                    4,
+                    124
+                  ],
+                  "radius": 3.4,
+                  "headRadius": 6,
+                  "headLength": 10
+                },
+                {
+                  "role": "cross",
+                  "from": [
+                    55,
+                    126
+                  ],
+                  "to": [
+                    79,
+                    127
+                  ],
+                  "radius": 3.6,
+                  "headRadius": 6,
+                  "headLength": 10
+                },
+                {
+                  "role": "depth",
+                  "from": [
+                    35,
+                    133
+                  ],
+                  "to": [
+                    43,
+                    140
+                  ],
+                  "radius": 4.3,
+                  "headRadius": 6,
+                  "headLength": 5
+                }
+              ]
+            },
+            "fitViewport": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "8bf3ccd5f9545481953c363dae345dd3557598d7b5db79a995555fbbe4fea9f4",
+        "imageSHA256": "6089660b39052cacadae04f2d679b73710dffffe5737ad3fbca5679652905b4f"
+      }
+    }
+  }
+}

@@ -26,21 +26,21 @@ const size = ([x, y, right, bottom]: Bounds) => ({ x, y, width: right - x, heigh
 
 export function diconFig2PlateGeometry(data: DiconFig2PlateInput) {
   if (data.frame.length !== 2 || data.frame.some(v => !finite(v) || v <= 0) || !bounds(data.bounds, data.frame)) {
-    throw new Error('印刷原框尺寸无效');
+    throw new Error('Invalid printed frame dimensions');
   }
   const [left, top, right, bottom] = data.bounds;
   const [middleY, upperX, smallY, lowerLeft, lowerRight] = data.cuts;
   if (![middleY, upperX, smallY, lowerLeft, lowerRight].every(finite)
     || !(top < smallY && smallY < middleY && middleY < bottom
       && left < upperX && upperX < right && left < lowerLeft && lowerLeft < lowerRight && lowerRight < right)) {
-    throw new Error('六个显示区的切线顺序无效');
+    throw new Error('Invalid tangent order for six display regions');
   }
   if (data.colors.length !== features.length || data.colors.some(c => !color(c))) {
-    throw new Error('六个显示区须有有效的特征颜色');
+    throw new Error('All six regions require valid feature colors');
   }
   if (data.avatar.length !== 4 || data.avatar.some(v => !finite(v) || v <= 0)
     || data.avatar[0] + data.avatar[2] > data.frame[0] || data.avatar[1] + data.avatar[3] > data.frame[1]) {
-    throw new Error('印刷人物装饰原框无效');
+    throw new Error('Invalid original frame for printed figure decoration');
   }
   const ids = new Set(data.transitions.map(t => t.id));
   if (ids.size !== data.transitions.length || data.transitions.some(t => !/^[\da-zA-Z_-]+$/.test(t.id)
@@ -48,7 +48,7 @@ export function diconFig2PlateGeometry(data: DiconFig2PlateInput) {
     || t.stops.some((s, i) => !finite(s.offset) || s.offset < 0 || s.offset > 1
       || (i > 0 && s.offset <= t.stops[i - 1]!.offset)
       || !color(s.color) || !finite(s.opacity) || s.opacity < 0 || s.opacity > 1))) {
-    throw new Error('印刷过渡参数无效');
+    throw new Error('Invalid printed transition parameters');
   }
 
   const cells: Bounds[] = [

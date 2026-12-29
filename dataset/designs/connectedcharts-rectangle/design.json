@@ -1,0 +1,567 @@
+{
+  "designId": "connectedcharts-rectangle",
+  "description": {
+    "label": "ConnectedCharts · Rectangular scatterplot marks",
+    "checkedComponent": "ConnectedChartsRectangleGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "Represent a scatterplot point with a variable-size rectangle encoding position, width, and height.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One displayed data tuple in a scatterplot."
+      },
+      "fields": {
+        "data.display.box": {
+          "evidence": "inferred",
+          "meaning": "Screen position, width, and height of the discernible patch in the fixed source window.",
+          "unit": "Fixed-window pixels"
+        },
+        "data.options.anchor": {
+          "evidence": "implementation",
+          "meaning": "Screen position anchor explicitly specified by the caller for a new record.",
+          "unit": null
+        },
+        "data.record.height": {
+          "evidence": "paper",
+          "meaning": "Tuple value mapped independently to rectangle height.",
+          "unit": null
+        },
+        "data.record.width": {
+          "evidence": "paper",
+          "meaning": "Tuple value mapped independently to rectangle width.",
+          "unit": null
+        },
+        "data.record.x": {
+          "evidence": "paper",
+          "meaning": "Horizontal position variable of the tuple.",
+          "unit": null
+        },
+        "data.record.y": {
+          "evidence": "paper",
+          "meaning": "Vertical position variable of the tuple.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Rectangle position",
+          "evidence": "paper",
+          "fields": [
+            "data.record.x",
+            "data.record.y",
+            "data.options.anchor"
+          ],
+          "mapping": "Position the supplied anchor on independent horizontal and vertical scales."
+        },
+        {
+          "channel": "Rectangle width and height",
+          "evidence": "paper",
+          "fields": [
+            "data.record.width",
+            "data.record.height"
+          ],
+          "mapping": "Encode width and height independently. Convert new records using two caller-supplied size domains."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Belong to the source scatterplot context. The frozen window retains these visual elements.",
+          "role": "Black axes and pale gold connectors"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Tuple identity, exact four-dimensional values, size transformations, and position anchors are unknown.",
+          "role": "Original table and calibration"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "ConnectedCharts: Explicit Visualization of Relationships between Data Graphics",
+          "page": 6,
+          "figure": 7,
+          "panel": "bottom center"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "connectedcharts-rectangle",
+        "propsType": "{ record: { \"id\": \"Standalone example 1\"; \"x\": number | null; \"y\": number | null; \"width\": number | null; \"height\": number | null } | null; context: { parameters: { \"frame\": [150, 132]; \"plot\": [20, 14, 110, 100]; \"xDomain\": [0, 100]; \"yDomain\": [0, 100]; \"sizeMax\": [100, 100]; \"maxPixelSize\": [58, 46]; \"anchor\": \"center\" | \"lower-left\" | \"upper-right\"; \"fill\": \"#59bde9\" | \"#e2804c\"; \"background\": \"#ffffff\" } }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "id": "Standalone example 1",
+            "x": 71.40167725121277,
+            "y": 70.37479483731543,
+            "width": 43.5847178511314,
+            "height": 62.472684455880845
+          },
+          "context": {
+            "parameters": {
+              "frame": [
+                150,
+                132
+              ],
+              "plot": [
+                20,
+                14,
+                110,
+                100
+              ],
+              "xDomain": [
+                0,
+                100
+              ],
+              "yDomain": [
+                0,
+                100
+              ],
+              "sizeMax": [
+                100,
+                100
+              ],
+              "maxPixelSize": [
+                58,
+                46
+              ],
+              "anchor": "center",
+              "fill": "#59bde9",
+              "background": "#ffffff"
+            }
+          }
+        },
+        "domain": {
+          "constraints": "All measures use the synthetic 0–100 domain. Store missing values as null. Omit the rectangle if any dimension is unknown. Width and height must be nonnegative. The example retains the project's four-variable data. Held-out inputs first cover three valid anchors and discernible positive areas, then partially unknown and missing records. Zero dimensions are legal and tested with boundary probes.",
+          "fields": {
+            "record": {
+              "fields": {
+                "height": {
+                  "max": 100,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                },
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "Standalone example 1"
+                  ]
+                },
+                "width": {
+                  "max": 100,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                },
+                "x": {
+                  "max": 100,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                },
+                "y": {
+                  "max": 100,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                }
+              },
+              "nullable": true,
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {
+                "parameters": {
+                  "fields": {
+                    "anchor": {
+                      "type": "enum",
+                      "values": [
+                        "center",
+                        "lower-left",
+                        "upper-right"
+                      ]
+                    },
+                    "background": {
+                      "type": "enum",
+                      "values": [
+                        "#ffffff"
+                      ]
+                    },
+                    "fill": {
+                      "type": "enum",
+                      "values": [
+                        "#59bde9",
+                        "#e2804c"
+                      ]
+                    },
+                    "frame": {
+                      "items": [
+                        {
+                          "type": "enum",
+                          "values": [
+                            150
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            132
+                          ]
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    "maxPixelSize": {
+                      "items": [
+                        {
+                          "type": "enum",
+                          "values": [
+                            58
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            46
+                          ]
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    "plot": {
+                      "items": [
+                        {
+                          "type": "enum",
+                          "values": [
+                            20
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            14
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            110
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            100
+                          ]
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    "sizeMax": {
+                      "items": [
+                        {
+                          "type": "enum",
+                          "values": [
+                            100
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            100
+                          ]
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    "xDomain": {
+                      "items": [
+                        {
+                          "type": "enum",
+                          "values": [
+                            0
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            100
+                          ]
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    "yDomain": {
+                      "items": [
+                        {
+                          "type": "enum",
+                          "values": [
+                            0
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            100
+                          ]
+                        }
+                      ],
+                      "type": "tuple"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "states": {
+            "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them.",
+            "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+            "null": "An empty record denotes a missing record. Never substitute zero for an unknown dimension.",
+            "zero": "A zero width or height gives a zero-size state. Zero for either other measure is an axis endpoint."
+          }
+        },
+        "fields": {
+          "context.parameters": {
+            "meaning": "Shared frame, axis domains, size references, anchor and drawing colors.",
+            "unit": "SVG coordinates, explicit calibrations and enumerated values"
+          },
+          "record": {
+            "meaning": "Two position measures, two size measures and an identifier for one rectangle.",
+            "unit": "Four synthetic measures in the same domain"
+          }
+        },
+        "encoding": "Use one rectangle to show two position values and two additional values for width and height.\nPlace x on a linear horizontal axis and y on a linear vertical axis increasing upward. Scale width and height proportionally to their respective reference maxima.\nSupply domain mappings and dimensions for the record. Center, lower-left, and upper-right alignment change the rectangle’s position relative to its data anchor.\nRecord mode draws a shared white background and a colored rectangle. Source axes and connectors are contextual and retained separately in the original crop.\nThe following rendering rules take precedence over the summary. Set the viewBox to (0,0,frame[0],frame[1]). Map using the left, top, width, and height in context.parameters.plot. If record or any numerical value required for geometry is null, return only an empty SVG without a rectangle, axes, or question mark. The public example uses viewBox 0 0 150 132. Apply any specified data-dependent frame expansion."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "Standalone example 1"
+                ]
+              },
+              "x": {
+                "type": "number",
+                "min": 0,
+                "max": 100,
+                "nullable": true
+              },
+              "y": {
+                "type": "number",
+                "min": 0,
+                "max": 100,
+                "nullable": true
+              },
+              "width": {
+                "type": "number",
+                "min": 0,
+                "max": 100,
+                "nullable": true
+              },
+              "height": {
+                "type": "number",
+                "min": 0,
+                "max": 100,
+                "nullable": true
+              }
+            },
+            "nullable": true
+          },
+          "options": {
+            "type": "object",
+            "fields": {
+              "frame": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      150
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      132
+                    ]
+                  }
+                ]
+              },
+              "plot": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      20
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      14
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      110
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      100
+                    ]
+                  }
+                ]
+              },
+              "xDomain": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      100
+                    ]
+                  }
+                ]
+              },
+              "yDomain": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      100
+                    ]
+                  }
+                ]
+              },
+              "sizeMax": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      100
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      100
+                    ]
+                  }
+                ]
+              },
+              "maxPixelSize": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      58
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      46
+                    ]
+                  }
+                ]
+              },
+              "anchor": {
+                "type": "enum",
+                "values": [
+                  "center",
+                  "lower-left",
+                  "upper-right"
+                ]
+              },
+              "fill": {
+                "type": "enum",
+                "values": [
+                  "#59bde9",
+                  "#e2804c"
+                ]
+              },
+              "background": {
+                "type": "enum",
+                "values": [
+                  "#ffffff"
+                ]
+              }
+            }
+          }
+        },
+        "constraints": "All measures use the synthetic 0–100 domain. Store missing values as null. Omit the rectangle if any dimension is unknown. Width and height must be nonnegative. The example retains the project's four-variable data. Held-out inputs first cover three valid anchors and discernible positive areas, then partially unknown and missing records. Zero dimensions are legal and tested with boundary probes.",
+        "states": {
+          "zero": "A zero width or height gives a zero-size state. Zero for either other measure is an axis endpoint.",
+          "null": "An empty record denotes a missing record. Never substitute zero for an unknown dimension.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "c9fc7ec2e4e2-p006-3aa0f72117:1",
+        "referenceSource": {
+          "id": "c9fc7ec2e4e2-p006-3aa0f72117:1",
+          "paper": "ConnectedCharts: Explicit Visualization of Relationships between Data Graphics",
+          "page": 6,
+          "figure": 7,
+          "panel": "bottom center"
+        },
+        "referenceRectangle": [
+          251,
+          452,
+          266,
+          464
+        ],
+        "bundle": "bundles/246d0ef33c68fa1ac3dc37bb88ef3e992f7af7e70929268c1dc51190bfd8329d.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "connectedcharts-rectangle",
+          "style": {
+            "data": {
+              "inputKind": "record"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "5a7cb76cbce221d91b9455aba45180f8ac1cd39ef4b8f4ebe239d7c56afc883c",
+        "imageSHA256": "01647afce99dfd9c698f7d39ef6962bd7c58d78d018f493e2efdd8addd8d8982",
+        "recordKeys": [
+          "record",
+          "options"
+        ]
+      }
+    }
+  }
+}

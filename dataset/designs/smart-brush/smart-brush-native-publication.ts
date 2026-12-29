@@ -99,7 +99,7 @@ function contributors(pixel: number, origin:number, extent:number, samples:numbe
     if (taps.length===0||weight>taps[peak].weight) peak=taps.length;
     taps.push({index:i,weight});sum+=weight;
   }
-  if(taps.length===0) throw Error('原刊图像采样位置无效');
+  if(taps.length===0) throw Error('Invalid source image sampling position');
   taps[peak].weight+=256-sum;
   return taps;
 }
@@ -107,7 +107,7 @@ function contributors(pixel: number, origin:number, extent:number, samples:numbe
 export function renderSmartBrushNativePublication(data: SmartBrushData, recipe: SmartBrushNativePublication, include?: ReadonlySet<string>) {
   if(data.inputKind!=='display-proxy' || data.record!==null || !data.sourceEvidence ||
     typeof data.sourceEvidence.sourcePDFSHA256!=='string' || !data.sourceEvidence.sourcePDFSHA256.startsWith(recipe.instance.slice(0,12)) ||
-    recipe.instance.split(':').at(-1)!==String(data.sourceEvidence.n)) throw Error('无效的原刊实例');
+    recipe.instance.split(':').at(-1)!==String(data.sourceEvidence.n)) throw Error('Invalid published instance');
   const [x0,y0,x1,y1]=recipe.sourceWindow4x;
   const [left,top,right,bottom]=recipe.sourceImageGrid4x;
   const [nw,nh]=recipe.nativeSize, width=x1-x0,height=y1-y0;
@@ -115,7 +115,7 @@ export function renderSmartBrushNativePublication(data: SmartBrushData, recipe: 
     ![nw,nh].every(integer)||nw<right-left||nh<bottom-top||width*height>262144||
     x0<left||y0<top||x1>right||y1>bottom||width!==data.frame[0]||height!==data.frame[1]||
     x0!==data.sourceEvidence.workingPixelOrigin?.[0]||y0!==data.sourceEvidence.workingPixelOrigin?.[1]||
-    recipe.bins.length!==2*data.displayBins.length||data.displayArrows.length!==1||data.displayArrows[0].direction!=='below') throw Error('原刊原生画布或图层无效');
+    recipe.bins.length!==2*data.displayBins.length||data.displayArrows.length!==1||data.displayArrows[0].direction!=='below') throw Error('Invalid native source canvas or layer');
   const roles=['axis',...data.displayBins.map((_,i)=>'bin'+i),'arrow0'];
   const sample=paintNative(recipe,include??new Set(roles));
   const xWeights=Array.from({length:width},(_,x)=>contributors(x+x0,left,right-left,nw));

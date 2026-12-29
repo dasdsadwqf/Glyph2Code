@@ -8,7 +8,7 @@ const bar = computed(() => props.data.bar ?? props.data.frame);
 </script>
 
 <template>
-  <svg :viewBox="data.frame.join(' ')" role="img" aria-label="TextGenetics 文档 glyph">
+  <svg :viewBox="data.frame.join(' ')" role="img" aria-label="TextGenetics document glyph">
     <g :transform="`translate(${bar[0]} ${bar[1]})`">
       <rect :width="bar[2]" :height="bar[3]" :fill="display.background" data-document-background />
       <rect v-for="item in display.essentials" :key="item.x" :x="item.x" :width="item.width"

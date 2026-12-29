@@ -4,7 +4,7 @@ const props=defineProps<{data:AirLensClusterData|AirLensCityData}>();const resul
 </script>
 <template>
  <p v-if="result.error" role="status">{{result.error}}</p>
- <svg v-else :viewBox="(result.cluster??result.city)!.viewBox" role="img" aria-label="AirLens 多层空气质量 glyph">
+ <svg v-else :viewBox="(result.cluster??result.city)!.viewBox" role="img" aria-label="AirLens multilayer air quality glyph">
   <template v-if="result.cluster&&'pollutants'in data">
    <circle :cx="data.center[0]" :cy="data.center[1]" :r="data.radius" fill="#f7f7f7"/>
    <circle :cx="data.center[0]" :cy="data.center[1]" :r="data.radius+data.ringWidth/2" fill="none" stroke="#ededed" :stroke-width="data.ringWidth"/>

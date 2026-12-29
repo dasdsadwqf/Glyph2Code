@@ -6,7 +6,7 @@ const viewport=computed(()=>{const[x,y,width,height]=(result.value.g?.viewBox??'
 </script>
 <template>
  <p v-if="result.error" role="status">{{result.error}}</p>
- <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="Ring Motifs 网络模式 glyph">
+ <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="Ring Motifs network pattern glyph">
   <rect v-bind="viewport" fill="white"/>
   <g v-if="result.g!.visible" :transform="`translate(${data.center.join(' ')}) rotate(${data.rotation})`">
    <template v-if="data.kind==='clique'"><circle :r="result.g!.outerRadius" :fill="data.color" :fill-opacity="data.opacity" data-ring-body/><circle v-if="result.g!.innerRadius>0" :r="result.g!.innerRadius" fill="white" data-ring-hole/></template>

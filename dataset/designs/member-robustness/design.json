@@ -1,0 +1,238 @@
+{
+  "designId": "member-robustness",
+  "description": {
+    "label": "Weather ensemble member robustness",
+    "checkedComponent": "MemberRobustnessGlyph.vue",
+    "verifiedInstances": 55,
+    "semantics": {
+      "summary": "Sectors or concentric rings summarize one weather ensemble member's cluster membership frequencies in parameter sensitivity analysis.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One ensemble weather forecast member. Fig. 7 analyzes a synthetic case and Fig. 8 compares three displays of member 50."
+      },
+      "fields": {
+        "values.bandOrder[]": {
+          "evidence": "implementation",
+          "meaning": "Display order from inner to outer concentric rings. The angular layout starts with the reference cluster and orders remaining positive weights by decreasing frequency.",
+          "unit": null
+        },
+        "values.innerRatio": {
+          "evidence": "implementation",
+          "meaning": "Center disk radius relative to the glyph's outer radius.",
+          "unit": "0–1"
+        },
+        "values.layout": {
+          "evidence": "paper",
+          "meaning": "Three layouts with the reference cluster at the center, on the outer ring or frequencies shown as concentric rings.",
+          "unit": null
+        },
+        "values.member": {
+          "evidence": "paper",
+          "meaning": "Ensemble member ID printed in the figure.",
+          "unit": null
+        },
+        "values.outerRatio": {
+          "evidence": "implementation",
+          "meaning": "Pie radius relative to outer radius when the rim represents the reference cluster.",
+          "unit": "0–1"
+        },
+        "values.reference": {
+          "evidence": "observed",
+          "meaning": "Cluster index assigned to this member in the reference clustering.",
+          "unit": null
+        },
+        "values.representative": {
+          "evidence": "observed",
+          "meaning": "Whether this member represents its cluster in the reference clustering, identified by a dashed border in print.",
+          "unit": null
+        },
+        "values.weights[]": {
+          "evidence": "observed",
+          "meaning": "Relative membership weights aligned by cluster. Fig. 7 fits counts to displayed sectors under a constraint of 81 cells. Fig. 8 reads relative shares from area or angle.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Numeric label",
+          "evidence": "paper",
+          "fields": [
+            "values.member"
+          ],
+          "mapping": "The number on the glyph gives the ensemble member ID."
+        },
+        {
+          "channel": "Reference cluster color",
+          "evidence": "paper",
+          "fields": [
+            "values.reference",
+            "values.layout"
+          ],
+          "mapping": "The center disk uses the reference cluster color in Figs. 7 and 8(c). Fig. 8(b) moves this channel to the outer ring."
+        },
+        {
+          "channel": "Pie angle or concentric ring area",
+          "evidence": "paper",
+          "fields": [
+            "values.weights[]",
+            "values.layout"
+          ],
+          "mapping": "Categorical colors distinguish assigned clusters. Pie angles show assignment frequencies counterclockwise from the reference cluster. Concentric rings use area proportions instead."
+        },
+        {
+          "channel": "Dashed outer ring",
+          "evidence": "paper",
+          "fields": [
+            "values.representative"
+          ],
+          "mapping": "Only members representing their cluster in the reference clustering receive an additional dashed outer ring."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The external matrix in Fig. 7 shows cluster membership cell by cell under regional translations. The standalone glyph retains only overall frequencies.",
+          "role": "External matrix and links"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Positions in PCA space, the translation matrix and inner and outer ring dividers are view or styling elements.",
+          "role": "Spatial arrangement and display scale"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Stability in Fig. 7 refers to remaining in the same cluster as parameters vary. The example uses a synthetic ensemble.",
+          "role": "Meaning of robustness in the study"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualizing Confidence in Cluster-Based Ensemble Weather Forecast Analyses",
+          "page": 5,
+          "figure": null
+        },
+        {
+          "paper": "Visualizing Confidence in Cluster-Based Ensemble Weather Forecast Analyses",
+          "page": 6,
+          "figure": 7
+        },
+        {
+          "paper": "Visualizing Confidence in Cluster-Based Ensemble Weather Forecast Analyses",
+          "page": 6,
+          "figure": 8
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "member-robustness",
+        "options": {},
+        "example": {
+          "member": 50,
+          "weights": [
+            14.932,
+            16.078,
+            17.027,
+            0,
+            51.963
+          ]
+        },
+        "encoding": "Use viewBox −51 −51 102 102 and outer radius 43. Set the center reference disk radius to 43×0.2313 and color to #e72989. Center black text on it. From inside out use slots 4, 2, 1, 0 with colors #66a61e, #1b9d77, #da5f02 and #7570b3 respectively. Set each ring's outer radius to sqrt(reference radius²+cumulative weight share×(43²−reference radius²)). Stroke rings in #171717 at width 1.1, the reference disk at width 1.3 and the outermost edge at width 1.7. Omit the external panel identifier.\nScope. Concentric ring alternative in Fig. 8(a). The pink reference cluster and member 50 were read from the published figure. Display weights were recovered from printed ring areas. Absolute clustering frequencies and the authors' exact scaling are unknown.",
+        "input": "{ \"member\": number; \"weights\": [number, number, number, 0, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {member:number;weights:[number,number,number,0,number]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix the reference cluster, ring order and concentric layout of Fig. 8(a). Of five weights only slots [0,1,2,4] enter area normalization. Slot 3 must be zero.\",\"fields\":{\"member\":{\"max\":50,\"min\":0,\"type\":\"integer\"},\"weights\":{\"items\":[{\"max\":90,\"min\":5,\"type\":\"number\"},{\"max\":90,\"min\":5,\"type\":\"number\"},{\"max\":90,\"min\":5,\"type\":\"number\"},{\"type\":\"enum\",\"values\":[0]},{\"max\":90,\"min\":5,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Weight 3, absent in the source, is zero.\"}},\"fields\":{\"member\":{\"meaning\":\"Ensemble member ID\",\"unit\":\"Identifier\"},\"weights\":{\"meaning\":\"Relative area weights of four visible rings with slot 3 set to zero\",\"unit\":\"Relative area\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "member": {
+            "type": "integer",
+            "min": 0,
+            "max": 50
+          },
+          "weights": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 5,
+                "max": 90
+              },
+              {
+                "type": "number",
+                "min": 5,
+                "max": 90
+              },
+              {
+                "type": "number",
+                "min": 5,
+                "max": 90
+              },
+              {
+                "type": "enum",
+                "values": [
+                  0
+                ]
+              },
+              {
+                "type": "number",
+                "min": 5,
+                "max": 90
+              }
+            ]
+          }
+        },
+        "constraints": "Fix the reference cluster, ring order and concentric layout of Fig. 8(a). Of five weights only slots [0,1,2,4] enter area normalization. Slot 3 must be zero.",
+        "states": {
+          "zero": "Weight 3, absent in the source, is zero.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "0351b022bc1e-p006-786b1978b3:1",
+        "referenceSource": {
+          "id": "0351b022bc1e-p006-786b1978b3:1",
+          "paper": "Visualizing Confidence in Cluster-Based Ensemble Weather Forecast Analyses",
+          "page": 6,
+          "figure": 8,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          17,
+          21,
+          154,
+          158
+        ],
+        "bundle": "bundles/f08203f59d77b0ed94a2fbaa202b1f89d8c72ebae15096ad1a525d8b1454a78e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "member-robustness",
+          "style": {
+            "values": {
+              "frequencyMode": "estimated_visual_share",
+              "innerRatio": 0.2313,
+              "bandOrder": [
+                4,
+                2,
+                1,
+                0
+              ],
+              "representative": false,
+              "reference": 3,
+              "layout": "rings"
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "6d5ffdc5296db7d4abd7f846273d2d7b6e2e822962e18aef6731d0cdd1c05be6",
+        "imageSHA256": "0e0c8789fe678a6ec19999cace23867d0b5af0748fcddf5dc777e0460bac3834"
+      }
+    }
+  }
+}

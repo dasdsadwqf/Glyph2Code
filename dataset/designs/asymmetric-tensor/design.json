@@ -1,0 +1,217 @@
+{
+  "designId": "asymmetric-tensor",
+  "description": {
+    "label": "Asymmetric 2D tensor",
+    "checkedComponent": "AsymmetricTensorGlyph.vue",
+    "verifiedInstances": 114,
+    "semantics": {
+      "summary": "Superquadric contours, hue, and shaded sectors show dilation, stretching, and rotation of an asymmetric two-dimensional tensor. Design-space samples and the Sullivan field use the same decomposition.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A local linear transformation represented by a real 2×2 matrix. Figures 3–7 compare design-space samples with unit Frobenius norm. Figure 8 shows the local horizontal velocity Jacobian of the Sullivan vortex."
+      },
+      "fields": {
+        "displayScale": {
+          "evidence": "inferred",
+          "meaning": "Layout multiplier fitted to the visible envelope of the source window to match the crop.",
+          "unit": "Scale factor"
+        },
+        "fieldData.center": {
+          "evidence": "observed",
+          "meaning": "Fitted center within the crop.",
+          "unit": "Layout pixels"
+        },
+        "fieldData.frame": {
+          "evidence": "observed",
+          "meaning": "Display canvas width and height for the field proxy.",
+          "unit": "Layout pixels"
+        },
+        "fieldData.matrix[]": {
+          "evidence": "inferred",
+          "meaning": "Actual rendering matrix [a,b,c,d] in row-major order. The default matrix in Figure 8 is inferred from contour and color for display only. Recompute D/S/R, α, and Frobenius norm for newly supplied matrices.",
+          "unit": null
+        },
+        "fieldData.normPower": {
+          "evidence": "paper",
+          "meaning": "Frobenius norm scaling exponent for the field. The paper uses 1/4 in Figure 8.",
+          "unit": "Dimensionless"
+        },
+        "fieldData.pixelScale": {
+          "evidence": "implementation",
+          "meaning": "Shared scale mapping the norm-based field scaling to layout size. In source mode this is display calibration.",
+          "unit": "Layout pixels"
+        },
+        "fieldData.rampGain": {
+          "evidence": "implementation",
+          "meaning": "Common sector brightness calibration factor for field proxies.",
+          "unit": "Scale factor"
+        },
+        "values.dilation": {
+          "evidence": "paper",
+          "meaning": "Isotropic dilation component D=(a+d)/√2, positive for expansion and negative for contraction.",
+          "unit": "Normalized amplitude"
+        },
+        "values.orientation": {
+          "evidence": "paper",
+          "meaning": "Stretching direction α, half of atan2(b+c,a−d). The paper’s unit design-space examples fix α=0. Stretching direction is arbitrary along the S=0 boundary.",
+          "unit": "°"
+        },
+        "values.rotation": {
+          "evidence": "paper",
+          "meaning": "Antisymmetric rotation component R=(c−b)/√2. Its sign determines rotation direction.",
+          "unit": "Normalized amplitude"
+        },
+        "values.stretch": {
+          "evidence": "paper",
+          "meaning": "Nonnegative anisotropic stretching magnitude S=√[(a−d)²+(b+c)²]/√2.",
+          "unit": "Normalized amplitude"
+        },
+        "values.style": {
+          "evidence": "implementation",
+          "meaning": "Shape illustration in Figure 3, rotation illustration in Figure 4, or raw or quasi eigenvector comparison in Figure 5. When omitted use the complete glyph.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Contour and orientation",
+          "evidence": "paper",
+          "fields": [
+            "values.dilation",
+            "values.stretch",
+            "values.rotation",
+            "values.orientation",
+            "values.style",
+            "fieldData.matrix[]"
+          ],
+          "mapping": "D, S, and R determine the base superquadric shape. Eigenvectors, pseudoeigenvectors, or quasi-eigenvectors and relative eigenvalues shape the local streamline pattern. A noncircular outline and its orientation show anisotropy. At S=0 the outline is circular."
+        },
+        {
+          "channel": "Hue",
+          "evidence": "paper",
+          "fields": [
+            "values.dilation",
+            "values.stretch",
+            "values.rotation",
+            "values.orientation",
+            "fieldData.matrix[]"
+          ],
+          "mapping": "For the unit tensor in the paper, positive radial quadratic form x·T₁x gives orange, negative gives blue, and near zero gives gray. Hue shows extension and contraction from the isotropic component and stretching direction. Pure antisymmetric rotation is neutral gray."
+        },
+        {
+          "channel": "Sector brightness gradients and halo",
+          "evidence": "paper",
+          "fields": [
+            "values.rotation",
+            "values.stretch",
+            "values.orientation",
+            "fieldData.matrix[]"
+          ],
+          "mapping": "Brightness increases along the rotation direction and reverses when R changes sign. The halo keeps internally degenerate contours visible near zero determinant and conveys tensor orientation."
+        },
+        {
+          "channel": "Field glyph size",
+          "evidence": "paper",
+          "fields": [
+            "fieldData.matrix[]",
+            "fieldData.normPower",
+            "fieldData.pixelScale"
+          ],
+          "mapping": "Compute the matrix Frobenius norm, raise it to the power 1/4, and multiply by the shared display scale."
+        },
+        {
+          "channel": "Display calibration",
+          "evidence": "implementation",
+          "fields": [
+            "displayScale",
+            "fieldData.center",
+            "fieldData.frame",
+            "fieldData.rampGain"
+          ],
+          "mapping": "Layout scale, center, canvas, and brightness gain fit the fixed crop and current raster to reproduce the visible appearance."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Provide a T₁x direction reference under each glyph.",
+          "role": "Faint streamlines in Figure 6"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "LIC forms the velocity field background. Arrows mark flow directions and circles mark critical points. White glyph outlines additionally flag near-zero determinants.",
+          "role": "LIC, white arrows, and yellow circles in Figure 8"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "Position in the triangular design space helps identify normalized components. The current conversion uses fitted sRGB, brightness, and pixel processing with the same color semantics.",
+          "role": "Panel position and approximate display colors"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Glyphs for Asymmetric Second-Order 2D Tensors",
+          "page": 3,
+          "figure": 1
+        },
+        {
+          "paper": "Glyphs for Asymmetric Second-Order 2D Tensors",
+          "page": 5,
+          "figure": 1
+        },
+        {
+          "paper": "Glyphs for Asymmetric Second-Order 2D Tensors",
+          "page": 6,
+          "figure": 3
+        },
+        {
+          "paper": "Glyphs for Asymmetric Second-Order 2D Tensors",
+          "page": 6,
+          "figure": 4
+        },
+        {
+          "paper": "Glyphs for Asymmetric Second-Order 2D Tensors",
+          "page": 6,
+          "figure": 5
+        },
+        {
+          "paper": "Glyphs for Asymmetric Second-Order 2D Tensors",
+          "page": 7,
+          "figure": 6
+        },
+        {
+          "paper": "Glyphs for Asymmetric Second-Order 2D Tensors",
+          "page": 7,
+          "figure": 7
+        },
+        {
+          "paper": "Glyphs for Asymmetric Second-Order 2D Tensors",
+          "page": 8,
+          "figure": 8
+        }
+      ]
+    }
+  },
+  "variants": {},
+  "input": {
+    "design": "asymmetric-tensor",
+    "input_origin": "paper_barycentric_grid",
+    "asymmetricTensor": {
+      "dilation": 0.0,
+      "stretch": 0.0,
+      "rotation": 1.0,
+      "orientation": 0,
+      "figure": 4,
+      "row": 1,
+      "column": 1,
+      "panel": 1,
+      "style": "rotation",
+      "sourceBounds": [
+        190,
+        190
+      ],
+      "unitPixels": 134.35
+    },
+    "instance": "620e2649d95e-p006-296946a5a4:1"
+  }
+}

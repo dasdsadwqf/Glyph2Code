@@ -11,7 +11,7 @@ const result=computed(()=>{try{return{g:edgeParticleGeometry({...props.data,time
 </script>
 <template>
   <p v-if="result.error" role="status">{{result.error}}</p>
-  <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="动态粒子边 glyph" :data-elapsed="elapsed">
+  <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="Dynamic particle edge glyph" :data-elapsed="elapsed">
     <defs><clipPath :id="id" clipPathUnits="userSpaceOnUse"><rect x="0" :y="-data.edgeWidth/2" :width="result.g!.length" :height="data.edgeWidth"/></clipPath></defs>
     <g :transform="`translate(${data.from.join(' ')}) rotate(${result.g!.angle})`">
       <rect x="0" :y="-data.edgeWidth/2" :width="result.g!.length" :height="data.edgeWidth" :fill="data.edgeColor" data-edge-tunnel/>

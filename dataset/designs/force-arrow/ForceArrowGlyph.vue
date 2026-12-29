@@ -12,7 +12,7 @@ const id = `force-${useId()}`;
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" aria-label="局部力场三维箭头">
+  <svg :viewBox="viewBox" role="img" aria-label="Local force field arrow in three dimensions">
     <defs>
       <linearGradient :id="`${id}-shaft`" x1="0" x2="0" y1="0" y2="1">
         <stop v-for="(offset,i) in [0,.26,.56,1]" :key="i" :offset="offset" :stop-color="paint.shaft[i]" />

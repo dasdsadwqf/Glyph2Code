@@ -1,0 +1,198 @@
+{
+  "designId": "study-flower",
+  "description": {
+    "label": "Out of the Plane · Flower attributes",
+    "checkedComponent": "FlowerStarGlyph.vue",
+    "verifiedInstances": 10,
+    "semantics": {
+      "summary": "A flower mark overlays several numeric attributes on one data point.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One point in a two-dimensional embedding, with extra dimensions shown as a flower or star. Figs. 1–2 are design examples with values specified by the authors."
+      },
+      "fields": {
+        "center": {
+          "evidence": "observed",
+          "meaning": "Common center of the radial reference axes.",
+          "unit": "Image pixels"
+        },
+        "color": {
+          "evidence": "paper",
+          "meaning": "Orange or blue in the printed examples. The experiment reserves color for classifying targets and distractors.",
+          "unit": "sRGB"
+        },
+        "kind": {
+          "evidence": "paper",
+          "meaning": "Select the flower variant.",
+          "unit": null
+        },
+        "labels[]": {
+          "evidence": "observed",
+          "meaning": "Position and font size of the letter label for each axis, following the original layout.",
+          "unit": "Image pixels"
+        },
+        "radii": {
+          "evidence": "observed",
+          "meaning": "Horizontal and vertical scales of the display baseline fitted from the figure.",
+          "unit": "Image pixels"
+        },
+        "values[]": {
+          "evidence": "paper",
+          "meaning": "Normalized values in order from A, as listed in the Fig. 1 or Fig. 2 caption. The examples use published percentages without original physical units.",
+          "unit": "0–1 fraction"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Equal-angle dimension positions, petal length and tip radius",
+          "evidence": "paper",
+          "fields": [
+            "kind",
+            "values[]",
+            "radii",
+            "center"
+          ],
+          "mapping": "Grow one petal independently along each data axis. Larger attributes produce longer petals with wider tips. Hide a petal at zero."
+        },
+        {
+          "channel": "Overall marker color",
+          "evidence": "paper",
+          "fields": [
+            "color"
+          ],
+          "mapping": "Fig. 2 shows the two experimental colors. This channel can distinguish targets and distractors. The single window does not identify the target."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Reference axes indicate range and A–M identify dimensions. The embedding determines point position in the larger view.",
+          "role": "Gray reference axes and letters, external two-dimensional position"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Out of the Plane: Flower versus Star Glyphs to Support High-Dimensional Exploration in Two-Dimensional Embeddings",
+          "page": 2,
+          "figure": 1,
+          "pdfSha256": "e109043416085a973f4b3f123362c49f8b22130743300e3b21990406f03e7deb"
+        },
+        {
+          "paper": "Out of the Plane: Flower versus Star Glyphs to Support High-Dimensional Exploration in Two-Dimensional Embeddings",
+          "page": 3,
+          "figure": 2,
+          "pdfSha256": "e109043416085a973f4b3f123362c49f8b22130743300e3b21990406f03e7deb"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "study-flower",
+        "options": {},
+        "example": {
+          "values": [
+            0.1,
+            1,
+            0.1
+          ],
+          "color": "#f48059"
+        },
+        "encoding": "Start with axis A pointing right and place axes every 120° clockwise. The gray axis ends mark full scale. Position data proportionally from center to endpoint. Fixed layout {\"axisWidth\":3.2938,\"center\":[173.3383,276.0811],\"frame\":[474,551],\"kind\":\"flower\",\"labels\":[[437.0,304,69.863],[42.5,540,69.863],[38.5,66,69.863]],\"radii\":[235.3642,235.1729]}. Use #c7c7c7 for the gray axes and Arial #222 for centered labels at the coordinates and sizes in labels. Orange #f48059 and blue #8296c4 are the paper's color classes. Orange in Fig. 1 is illustrative. All petals use the SVG path M1.48 0C.4 0-.42 .7-1 1C-1.67 1-1.67-1-1-1C-.42-.7.4 0 1.48 0Z. Translate by −1.48 from the local origin. Scale longitudinally and transversely by value/2.9825 and value×0.5/2.9825, respectively, then rotate clockwise by the axis angle+180°.\nScope. The three-axis design in Fig. 1 and the paper's description of stimulus generation. The first column explicitly gives A=10%, B=100%, C=10%. Radial extent represents attribute magnitude. Orange and blue are the color classes for experimental targets and distractors.",
+        "input": "{ \"values\": Array<number>; \"color\": \"#f48059\" | \"#8296c4\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: FlowerStarData<flower>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix axes A, B and C. Supply three normalized values in 0–1 and a display color. 0 denotes the minimum.\",\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#f48059\",\"#8296c4\"]},\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":3,\"minItems\":3,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject empty arrays or fewer than three axes.\",\"missing\":\"Both fields are required.\",\"null\":\"Neither attributes nor color classes accept null.\",\"zero\":\"Zero hides the corresponding petal.\"}},\"fields\":{\"color\":{\"meaning\":\"Orange and blue display categories in the experimental figure.\",\"unit\":\"sRGB\"},\"values\":{\"meaning\":\"Attribute values in label order starting with A.\",\"unit\":\"0–1 fraction\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "color": {
+            "type": "enum",
+            "values": [
+              "#f48059",
+              "#8296c4"
+            ]
+          }
+        },
+        "constraints": "Fix axes A, B and C. Supply three normalized values in 0–1 and a display color. 0 denotes the minimum.",
+        "states": {
+          "zero": "Zero hides the corresponding petal.",
+          "null": "Neither attributes nor color classes accept null.",
+          "missing": "Both fields are required.",
+          "empty": "Reject empty arrays or fewer than three axes."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e10904341608-p002-88d8c457b0:1",
+        "referenceSource": {
+          "id": "e10904341608-p002-88d8c457b0:1",
+          "paper": "Out of the Plane: Flower versus Star Glyphs to Support High-Dimensional Exploration in Two-Dimensional Embeddings",
+          "page": 2,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          12.157,
+          17.45,
+          169.727,
+          200.956
+        ],
+        "bundle": "bundles/4ae3cc2171223133e6c83f1a28e236bad4741a4efd4a48c6918b52ffd3734c66.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "study-flower",
+          "style": {
+            "data": {
+              "frame": [
+                474,
+                551
+              ],
+              "center": [
+                173.3383,
+                276.0811
+              ],
+              "radii": [
+                235.3642,
+                235.1729
+              ],
+              "axisWidth": 3.2938,
+              "labels": [
+                [
+                  437.0,
+                  304,
+                  69.863
+                ],
+                [
+                  42.5,
+                  540,
+                  69.863
+                ],
+                [
+                  38.5,
+                  66,
+                  69.863
+                ]
+              ],
+              "kind": "flower"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "60a6f31ea0f22c697ecfc7304fadcbf9b4d93f157529ed53a2967782a97c3c98",
+        "imageSHA256": "c8069d7923dcd5b20fc6732d65e4298270323a46058d46156ea209265bd8822e"
+      }
+    }
+  }
+}

@@ -26,11 +26,11 @@ const finitePoint = (point: Point) => Array.isArray(point) && point.length === 2
 function publicationPath(path: PublicationPath) {
   const {from, segments, width, color} = path;
   if (!finitePoint(from) || !validColor(color) || !Number.isFinite(width) || width <= 0 || width > 128 ||
-      !Array.isArray(segments) || !segments.length || segments.length > 64) throw new RangeError('出版时间路径无效');
+      !Array.isArray(segments) || !segments.length || segments.length > 64) throw new RangeError('Invalid published time path');
   const d = 'M'+from.join(',')+segments.map(({end, controls}) => {
     if (!finitePoint(end) || (controls !== undefined &&
         (!Array.isArray(controls) || controls.length !== 2 || !controls.every(finitePoint)))) {
-      throw new RangeError('出版时间路径坐标无效');
+      throw new RangeError('Invalid published time path coordinates');
     }
     return controls ? `C${controls[0].join(',')} ${controls[1].join(',')} ${end.join(',')}` : 'L'+end.join(',');
   }).join('');
@@ -42,7 +42,7 @@ function observedContext(context?: StorylinePublicationContext) {
   const {grid, timelines} = context;
   if (!grid || !Number.isFinite(grid.opacity) || grid.opacity < 0 || grid.opacity > 1 ||
       !Array.isArray(grid.paths) || grid.paths.length > 32 || !Array.isArray(timelines) || timelines.length > 32) {
-    throw new RangeError('出版时间背景无效');
+    throw new RangeError('Invalid published time background');
   }
   return {grid:{opacity:grid.opacity, paths:grid.paths.map(publicationPath)}, timelines:timelines.map(publicationPath)};
 }
@@ -51,18 +51,18 @@ function observedLane(lane: Lane) {
   const { left, right, flat, shoulder, controlX, controlY, fill, strokeWidth, layer } = lane;
   if (![left, right, controlX, controlY].every(finitePoint) || !Number.isFinite(flat) || !Number.isFinite(shoulder) ||
       !Number.isFinite(strokeWidth) || strokeWidth <= 0 || !validColor(fill) || !['entity', 'inactive'].includes(layer)) {
-    throw new RangeError('出版矩阵条带数据无效');
+    throw new RangeError('Invalid published matrix band data');
   }
   return { fill, strokeWidth, layer,
     path: `M${left[0]},${flat}L${right[0]},${flat}L${right[1]},${shoulder}C${controlX[0]},${controlY[0]} ${controlX[1]},${controlY[1]} ${left[1]},${shoulder}Z` };
 }
 
 function displayGeometry(input: Extract<StorylinePairMatrixInput, { inputKind: 'display-proxy' }>) {
-  if (input.record !== null) throw new RangeError('出版矩阵不包含原始三元组记录');
+  if (input.record !== null) throw new RangeError('Published matrix lacks original triple records');
   const { outline, lanes } = input.display;
   if (!Object.values(outline).every(Number.isFinite) || outline.width <= 0 || outline.height <= 0 ||
       outline.radius < 0 || outline.strokeWidth <= 0 || !Array.isArray(lanes) || lanes.length > 128) {
-    throw new RangeError('出版矩阵轮廓无效');
+    throw new RangeError('Invalid published matrix outline');
   }
   return { outline, observedLanes: lanes.map(observedLane), columns: [], entityCount: null, pairCount: null };
 }
@@ -70,23 +70,23 @@ function displayGeometry(input: Extract<StorylinePairMatrixInput, { inputKind: '
 function pairColumns(entities: readonly Entity[], triplets: readonly StorylineTriplet[]) {
   if (!Array.isArray(entities) || entities.length < 2 || entities.length > 32 ||
       !Array.isArray(triplets) || triplets.length === 0 || triplets.length > 128) {
-    throw new RangeError('需要 2–32 个实体及 1–128 条关系');
+    throw new RangeError('Provide 2–32 entities and 1–128 relationships');
   }
   const rows = new Map<string, number>();
   for (let i = 0; i < entities.length; i++) {
     const entity = entities[i];
     if (!entity || typeof entity.id !== 'string' || !entity.id.trim() || rows.has(entity.id) || !validColor(entity.color)) {
-      throw new RangeError('实体 ID 重复、缺失或颜色无效');
+      throw new RangeError('Duplicate or missing entity ID or invalid color');
     }
     rows.set(entity.id, i);
   }
   const pairs = new Map<string, { a: number; b: number; triplets: StorylineTriplet[] }>();
   for (const triplet of triplets) {
-    if (!triplet) throw new RangeError('关系需要两个不同的已知实体及谓词');
+    if (!triplet) throw new RangeError('Relationship requires two distinct known entities and a predicate');
     const start = rows.get(triplet.subject), end = rows.get(triplet.object);
     if (start === undefined || end === undefined || start === end ||
         typeof triplet.predicate !== 'string' || !triplet.predicate.trim()) {
-      throw new RangeError('关系需要两个不同的已知实体及谓词');
+      throw new RangeError('Relationship requires two distinct known entities and a predicate');
     }
     const a = Math.min(start, end), b = Math.max(start, end);
     const key = `${a}:${b}`;
@@ -124,7 +124,7 @@ function recordGeometry(input: Extract<StorylinePairMatrixInput, { inputKind: 'r
 
 export function storylinePairMatrixGeometry(input: StorylinePairMatrixInput) {
   if (!input || !finitePoint(input.frame) || input.frame.some(value => value < 16 || value > 2048)) {
-    throw new RangeError('无效的关系矩阵画布尺寸');
+    throw new RangeError('Invalid relationship matrix canvas dimensions');
   }
   const geometry = input.inputKind === 'display-proxy' ? displayGeometry(input) : recordGeometry(input);
   const publicationContext = input.inputKind === 'display-proxy' ? observedContext(input.display.publicationContext) : null;

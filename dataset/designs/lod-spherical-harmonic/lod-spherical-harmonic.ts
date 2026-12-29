@@ -24,7 +24,7 @@ const modes=Array.from({length:maximumOrder/2+1},(_,i)=>i*2).flatMap(l=>
 
 // Even real basis as ordered by the author's GLSL: cosine for m<0, sine for m>0.
 export function lodSphericalHarmonicBasis(polar:number,azimuth:number,order:number) {
-  if (!orderIsValid(order)||!Number.isFinite(polar)||!Number.isFinite(azimuth)) throw new Error('球谐角度或阶数无效');
+  if (!orderIsValid(order)||!Number.isFinite(polar)||!Number.isFinite(azimuth)) throw new Error('Invalid spherical harmonic angle or order');
   const z=Math.cos(polar),root=Math.sin(polar);
   const p=Array.from({length:order+1},()=>new Float64Array(order+1));
   p[0]![0]=1;
@@ -86,10 +86,10 @@ export function lodSphericalHarmonicPixels(data:LodSphericalHarmonicInput) {
   const fitProjection=data.inputKind==='record'&&data.layout.fitProjection;
   const record=data.inputKind==='record'?data.record:data.display;
   const {order,coefficients}=record;
-  if (!orderIsValid(order)||!finiteVector(coefficients,spanCount(order))) throw new Error('请填写与偶数球谐阶数匹配的有限系数');
+  if (!orderIsValid(order)||!finiteVector(coefficients,spanCount(order))) throw new Error('Enter finite coefficients matching the even spherical harmonic order');
   if (![width,height].every(v=>Number.isSafeInteger(v)&&v>0)||width*height>400_000||!finiteVector(center,2)||
     !finiteVector(axisPixels,2)||axisPixels.some(x=>x<=0)||!finiteVector(camera,3)||
-    !Number.isFinite(inverseCameraDistance)||inverseCameraDistance<0) throw new Error('视图缩放或相机参数无效');
+    !Number.isFinite(inverseCameraDistance)||inverseCameraDistance<0) throw new Error('Invalid view zoom or camera parameters');
   const pixels=new Uint8ClampedArray(width*height*4).fill(255);
   const result={width,height,pixels,order,visiblePixels:0,inputKind:data.inputKind};
   if (!coefficients.some(x=>x!==0)) return result;
@@ -111,14 +111,14 @@ export function lodSphericalHarmonicPixels(data:LodSphericalHarmonicInput) {
   const perspective=maximumDepth>0?Math.min(inverseCameraDistance,.75/maximumDepth):inverseCameraDistance;
   const projected=viewPoints.map(([x,y,z])=>{
     const denominator=1-z*perspective;
-    if (!(denominator>0)||![x,y,z].every(Number.isFinite)) throw new Error('球谐曲面超出有限投影范围');
+    if (!(denominator>0)||![x,y,z].every(Number.isFinite)) throw new Error('Spherical harmonic surface exceeds finite projection range');
     return {x:axisPixels[0]*x/denominator,y:-axisPixels[1]*y/denominator,z,denominator};
   });
   let scale=1;
   if (fitProjection) {
     const padding=4;
     if (Math.min(center[0],width-center[0],center[1],height-center[1])<=padding) {
-      throw new Error('投影视口中心需要保留边距');
+      throw new Error('Keep a margin around the projected viewport center');
     }
     for (const {x,y} of projected) {
       const availableX=(x>=0?width-center[0]:center[0])-padding;

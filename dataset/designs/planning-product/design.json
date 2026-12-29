@@ -1,0 +1,319 @@
+{
+  "designId": "planning-product",
+  "description": {
+    "label": "PlanningVis · Product performance",
+    "checkedComponent": "PlanningProductGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "Fixed sectors, a pie chart or radial variance lines show four performance measures for a product and comparisons across plans.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One product's metrics in a production plan and a comparison with the preceding plan."
+      },
+      "fields": {
+        "display.difference": {
+          "evidence": "observed",
+          "meaning": "Relative value and sign of the outer plan difference arc.",
+          "unit": "Display ratio"
+        },
+        "display.performance": {
+          "evidence": "observed",
+          "meaning": "Observed relative quantities from inner radii or the alternative pie chart.",
+          "unit": "Display ratio"
+        },
+        "display.referenceMean": {
+          "evidence": "observed",
+          "meaning": "Radial position of the visible black reference arc.",
+          "unit": "Display ratio"
+        },
+        "display.variance": {
+          "evidence": "observed",
+          "meaning": "Observed variance arc angle or radial line measurement.",
+          "unit": "Display ratio"
+        },
+        "mode": {
+          "evidence": "paper",
+          "meaning": "Fixed sectors, pie chart or radial variance lines.",
+          "unit": null
+        },
+        "options.varianceEstimator": {
+          "evidence": "implementation",
+          "meaning": "Caller explicitly specifies population or sample variance.",
+          "unit": null
+        },
+        "originalDailySeries": {
+          "evidence": "unknown",
+          "meaning": "Daily observations for the original plan.",
+          "unit": null
+        },
+        "originalMetrics": {
+          "evidence": "unknown",
+          "meaning": "Actual values and units for the four performance measures in the example.",
+          "unit": null
+        },
+        "originalNormalization": {
+          "evidence": "unknown",
+          "meaning": "Exact calibration of the original metric mapping and outer arc range.",
+          "unit": null
+        },
+        "originalReferenceProducts": {
+          "evidence": "unknown",
+          "meaning": "Original reference products and population.",
+          "unit": null
+        },
+        "originalVarianceMethod": {
+          "evidence": "unknown",
+          "meaning": "Statistical denominator and missing data handling unspecified in the original figure.",
+          "unit": null
+        },
+        "record.current": {
+          "evidence": "paper",
+          "meaning": "The four current performance measures are order delay rate, production cost, inventory cost and smoothing rate.",
+          "unit": null
+        },
+        "record.daily": {
+          "evidence": "paper",
+          "meaning": "Four sets of observations for computing daily variation.",
+          "unit": "Original unit of the corresponding metric"
+        },
+        "record.previous": {
+          "evidence": "paper",
+          "meaning": "The same four measures for the previous plan.",
+          "unit": null
+        },
+        "referenceProducts": {
+          "evidence": "paper",
+          "meaning": "Reference products used to compute the comparison mean within the same plan.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Performance radius and reference mean",
+          "evidence": "paper",
+          "fields": [
+            "record.current",
+            "referenceProducts",
+            "display.performance",
+            "display.referenceMean",
+            "mode"
+          ],
+          "mapping": "Inner sector radii show product performance. Black lines indicate averages across products. In the pie version, sector angles compare metrics within a product."
+        },
+        {
+          "channel": "Daily variance angle or alternative radial line",
+          "evidence": "paper",
+          "fields": [
+            "record.daily",
+            "options.varianceEstimator",
+            "display.variance",
+            "mode"
+          ],
+          "mapping": "The paper uses middle-ring arc angles for the variance of daily performance over 30 days. The alternative uses radial line lengths."
+        },
+        {
+          "channel": "Angle, direction and style of plan differences",
+          "evidence": "paper",
+          "fields": [
+            "record.current",
+            "record.previous",
+            "display.difference"
+          ],
+          "mapping": "Outer arc angle represents the difference. Clockwise arcs in the same color indicate increases. Counterclockwise arcs with thick black borders indicate decreases. Gray and gray triangles denote special values defined in the paper."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Surrounding labels and leaders explain sectors or statistics without adding product data.",
+          "role": "Numbers and leaders"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "PlanningVis: A Visual Analytics Approach to Production Planning in Smart Factories",
+          "page": 6,
+          "figure": 3,
+          "pdfSha256": "d416279836da053c6f4957386e2c0e466c9d75bb4d83b3734083a47cbdb7cfae"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "planning-product",
+        "options": {},
+        "example": {
+          "performance": [
+            0.6097870072804807,
+            0.7003068093692617,
+            0.7926072896993305,
+            0.8904447718192591
+          ],
+          "referenceMean": [
+            0.47452714457038664,
+            0.5008153311306658,
+            0.5379323961577787,
+            0.5740428973217078
+          ],
+          "variance": [
+            0.5081685308456358,
+            0.7001451839853923,
+            0.4059765418213643,
+            0.82201193523871
+          ],
+          "difference": [
+            -0.7164570723747463,
+            0.38349730086686856,
+            0.3955504043582652,
+            0.3839395933456147
+          ]
+        },
+        "encoding": "Arrange four normalized measures in fixed quadrants. performance and referenceMean set the radial lengths of the performance sector and reference mean ring respectively. Extend the middle arc symmetrically about the quadrant midpoint with sweep variance times varianceMaxAngle. Start the outer arc at the midpoint. For positive difference use solid color clockwise, for negative difference draw a gray line counterclockwise and for zero omit the outer arc. This task covers four quadrants with valid readings. Use the following display parameters calibrated to the published figure. {\"center\":[135.75,138.5],\"colors\":{\"background\":\"#ffffff\",\"mean\":\"#777777\",\"outline\":\"#d5d5d5\",\"performance\":[\"#f0b6b0\",\"#b7cbe0\",\"#d0e8c8\",\"#dbcce2\"],\"special\":\"#bbbbbb\",\"unknown\":\"#999999\"},\"frame\":[275,280],\"layout\":{\"bandWidth\":13,\"centerRadius\":7,\"differenceMaxAngle\":41,\"differenceRadius\":118,\"gapAngle\":8,\"innerRadius\":3,\"lineWidth\":2,\"meanSpan\":56,\"meanWidth\":2.2,\"performanceGuide\":true,\"performanceRadius\":83,\"pieGapAngle\":0,\"pieStartAngle\":-90,\"startAngle\":-135,\"unknownSize\":12,\"varianceGuide\":false,\"varianceMaxAngle\":82,\"varianceRadius\":97},\"mode\":\"fixed\",\"softness\":0.5}.\nScope. Fig. 3(a) and the Product glyph. In each quadrant radial lengths encode performance and mean, the next-to-outermost arc sweep encodes day-to-day variance, and the outermost sweep and direction encode change across plans.",
+        "input": "{ \"performance\": Array<number>; \"referenceMean\": Array<number>; \"variance\": Array<number>; \"difference\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { performance: number[]; referenceMean: number[]; variance: number[]; difference: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Each array has four fixed-order slots. Represent percentages in 0–1 and differences in −1 to 1.\",\"fields\":{\"difference\":{\"items\":{\"max\":1,\"min\":-1,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"performance\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"referenceMean\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"variance\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Zero gives valid zero area, radius or sweep.\"}},\"fields\":{\"difference\":{\"meaning\":\"Signed display difference, current minus previous\",\"unit\":\"Dimensionless display ratio\"},\"performance\":{\"meaning\":\"Current performance\",\"unit\":\"Dimensionless display ratio\"},\"referenceMean\":{\"meaning\":\"Reference mean of the same metric in the same domain\",\"unit\":\"Dimensionless display ratio\"},\"variance\":{\"meaning\":\"Day-to-day variance of that metric\",\"unit\":\"Dimensionless display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "performance": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "referenceMean": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "variance": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "difference": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": -1,
+              "max": 1
+            }
+          }
+        },
+        "constraints": "Each array has four fixed-order slots. Represent percentages in 0–1 and differences in −1 to 1.",
+        "states": {
+          "zero": "Zero gives valid zero area, radius or sweep.",
+          "empty": "Reject.",
+          "missing": "Reject.",
+          "null": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "d416279836da-p006-6720df36dc:1",
+        "referenceSource": {
+          "id": "d416279836da-p006-6720df36dc:1",
+          "paper": "PlanningVis: A Visual Analytics Approach to Production Planning in Smart Factories",
+          "page": 6,
+          "figure": 3,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          13,
+          44,
+          177,
+          211
+        ],
+        "bundle": "bundles/20b4a61fc10d92c38d575ee9cb19034f67cfd3fe3ceff11baa2262bff89fa07d.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "planning-product",
+          "style": {
+            "data": {
+              "inputKind": "display-proxy",
+              "mode": "fixed",
+              "softness": 0.5,
+              "frame": [
+                275,
+                280
+              ],
+              "center": [
+                135.75,
+                138.5
+              ],
+              "record": null,
+              "referenceProducts": null,
+              "options": null,
+              "layout": {
+                "innerRadius": 3,
+                "performanceRadius": 83,
+                "meanSpan": 56,
+                "varianceRadius": 97,
+                "varianceMaxAngle": 82,
+                "differenceRadius": 118,
+                "differenceMaxAngle": 41,
+                "bandWidth": 13,
+                "gapAngle": 8,
+                "pieGapAngle": 0,
+                "performanceGuide": true,
+                "varianceGuide": false,
+                "pieStartAngle": -90,
+                "startAngle": -135,
+                "lineWidth": 2,
+                "meanWidth": 2.2,
+                "centerRadius": 7,
+                "unknownSize": 12
+              },
+              "colors": {
+                "performance": [
+                  "#f0b6b0",
+                  "#b7cbe0",
+                  "#d0e8c8",
+                  "#dbcce2"
+                ],
+                "background": "#ffffff",
+                "outline": "#d5d5d5",
+                "mean": "#777777",
+                "unknown": "#999999",
+                "special": "#bbbbbb"
+              },
+              "reference": [
+                0,
+                0,
+                275,
+                280
+              ],
+              "atlasSize": [
+                831,
+                283
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "f2c7fb5017a839c0aebe52a1d5ae5d5751df5b428ab1c75e382ffeecf47297b6",
+        "imageSHA256": "9437e918d9c6b22a6dc6a071a134021c32780693e621e3803475f932d1ff5d53"
+      }
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "designId": "havior-thermo",
+  "description": {
+    "label": "Havior · Temperature percentiles",
+    "checkedComponent": "HaviorThermoGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "Colored bands connect a Celsius temperature axis to a distribution percentile axis.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Temperature and reference temperature distribution for one region."
+      },
+      "fields": {
+        "hover": {
+          "evidence": "paper",
+          "meaning": "Temperature and percentile at the pointer position.",
+          "unit": null
+        },
+        "knots[].percentile": {
+          "evidence": "paper",
+          "meaning": "Distribution percentile corresponding to the same temperature.",
+          "unit": "%"
+        },
+        "knots[].temperature": {
+          "evidence": "paper",
+          "meaning": "Temperature boundaries used to connect colored bands.",
+          "unit": "°C"
+        },
+        "observation": {
+          "evidence": "paper",
+          "meaning": "Current observed temperature and corresponding percentile.",
+          "unit": null
+        },
+        "originalTemperatures": {
+          "evidence": "unknown",
+          "meaning": "Original regional temperature samples, distributions and computation parameters.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Heights of left and right band endpoints",
+          "evidence": "paper",
+          "fields": [
+            "knots[].temperature",
+            "knots[].percentile"
+          ],
+          "mapping": "Position the left side by temperature and the right by percentile. Each band connects corresponding intervals."
+        },
+        {
+          "channel": "Dashed line position",
+          "evidence": "paper",
+          "fields": [
+            "observation"
+          ],
+          "mapping": "Endpoints mark the current observed temperature and its corresponding percentile."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "A solid black hover line reveals specific correspondences. Titles and legends outside the frame provide explanations.",
+          "role": "Hover line"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Save It for the “Hot” Day: An LLM-Empowered Visual Analytics System for Heat Risk Management",
+          "page": 6,
+          "figure": 2,
+          "pdfSha256": "dedf5b86fff8fe19386ee644d2802bbc9941193dbfbfb3acb3f850913d1aa14b"
+        },
+        {
+          "paper": "Save It for the “Hot” Day: An LLM-Empowered Visual Analytics System for Heat Risk Management",
+          "page": 7,
+          "figure": 3,
+          "pdfSha256": "dedf5b86fff8fe19386ee644d2802bbc9941193dbfbfb3acb3f850913d1aa14b"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "havior-thermo",
+        "options": {},
+        "example": {
+          "knots": [
+            {
+              "temperature": 5,
+              "percentile": 0.8
+            },
+            {
+              "temperature": 10,
+              "percentile": 2.2
+            },
+            {
+              "temperature": 15,
+              "percentile": 5.8
+            },
+            {
+              "temperature": 20,
+              "percentile": 29.0
+            },
+            {
+              "temperature": 25,
+              "percentile": 54.0
+            },
+            {
+              "temperature": 30,
+              "percentile": 98.0
+            },
+            {
+              "temperature": 32.0,
+              "percentile": 100.0
+            }
+          ],
+          "observation": {
+            "temperature": 30.0,
+            "percentile": 98.0
+          }
+        },
+        "encoding": "Show the current region's temperature, its percentile in the reference distribution and the distributional correspondence between the axes.\nStarting at the bottom, draw successive quadrilateral bands connecting the two sides at each node, with y=40−temperature on the left and y=40−0.4×percentile on the right. Assign 7 colors in the fixed node order.\nConnect the two observed endpoints with a thin dashed brown line using the same scales.\nUse the fixed dashboard thermometer palette and tick configuration. Set the band edges at x=−3.7 and 3.7. Include the gray outline, blue bulb and fixed ticks as reading aids. Mark temperature every 10°C and percentile every 20%.\nScope. Thermometer detail in the dashboard in Fig. 2. Read degrees Celsius on the left and the matching percentile in the regional reference distribution on the right.\nThe following rendering rules take precedence over the summary. Use #a6d9eb, #078f12, #91d826, #fef52a, #ffc019, #fa8e1c and #f52f2d for the bands in node order. The public example uses viewBox -9.085174 -8.201893 18.67508 65.11041. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"knots\": Array<{ \"temperature\": number; \"percentile\": number }>; \"observation\": { \"temperature\": number; \"percentile\": number } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { knots: {temperature: number; percentile: number}[]; observation: {temperature: number; percentile: number} }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Both axes are nondecreasing, allowing ties and collapsed bands. Use frozen display domains [0,40]°C and [0,100]%. Supply the observation as an independent pair. The component does not interpolate its percentile from the nodes.\",\"fields\":{\"knots\":{\"items\":{\"fields\":{\"percentile\":{\"max\":100,\"min\":0,\"type\":\"number\"},\"temperature\":{\"max\":40,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":7,\"minItems\":7,\"orderedKeys\":[\"temperature\",\"percentile\"],\"type\":\"array\"},\"observation\":{\"fields\":{\"percentile\":{\"max\":100,\"min\":0,\"type\":\"number\"},\"temperature\":{\"max\":40,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Reject omitted required fields. Use explicit permitted states for unknowns.\",\"null\":\"Reject.\",\"zero\":\"0°C or 0% lies at the corresponding bottom endpoint y=40. Equal adjacent nodes give zero band width on that side.\"}},\"fields\":{\"knots\":{\"meaning\":\"Seven pairs of distribution nodes on the left temperature and right percentile axes.\",\"unit\":\"°C and %\"},\"observation\":{\"meaning\":\"Observed temperature and its percentile.\",\"unit\":\"°C and %\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "knots": {
+            "type": "array",
+            "minItems": 7,
+            "maxItems": 7,
+            "items": {
+              "type": "object",
+              "fields": {
+                "temperature": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 40
+                },
+                "percentile": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 100
+                }
+              }
+            },
+            "orderedKeys": [
+              "temperature",
+              "percentile"
+            ]
+          },
+          "observation": {
+            "type": "object",
+            "fields": {
+              "temperature": {
+                "type": "number",
+                "min": 0,
+                "max": 40
+              },
+              "percentile": {
+                "type": "number",
+                "min": 0,
+                "max": 100
+              }
+            }
+          }
+        },
+        "constraints": "Both axes are nondecreasing, allowing ties and collapsed bands. Use frozen display domains [0,40]°C and [0,100]%. Supply the observation as an independent pair. The component does not interpolate its percentile from the nodes.",
+        "states": {
+          "zero": "0°C or 0% lies at the corresponding bottom endpoint y=40. Equal adjacent nodes give zero band width on that side.",
+          "null": "Reject.",
+          "missing": "Reject omitted required fields. Use explicit permitted states for unknowns.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "dedf5b86fff8-p006-72ee6da733:32",
+        "referenceSource": {
+          "id": "dedf5b86fff8-p006-72ee6da733:32",
+          "paper": "Save It for the “Hot” Day: An LLM-Empowered Visual Analytics System for Heat Risk Management",
+          "page": 6,
+          "figure": 2
+        },
+        "referenceRectangle": [
+          343,
+          481,
+          380,
+          610
+        ],
+        "bundle": "bundles/d94dce9bf09bcfeaa32d26764049d6e22a218a72c61d83128921eb5d39f75987.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "havior-thermo",
+          "style": {
+            "mode": "ticks",
+            "palette": "dashboard",
+            "frame": [
+              -9.085173501577287,
+              -8.201892744479494,
+              18.67507886435331,
+              65.11041009463722
+            ],
+            "knots": [
+              {
+                "temperature": 5,
+                "percentile": 0.8
+              },
+              {
+                "temperature": 10,
+                "percentile": 2.2
+              },
+              {
+                "temperature": 15,
+                "percentile": 5.8
+              },
+              {
+                "temperature": 20,
+                "percentile": 29.0
+              },
+              {
+                "temperature": 25,
+                "percentile": 54.0
+              },
+              {
+                "temperature": 30,
+                "percentile": 98.0
+              },
+              {
+                "temperature": 32.0,
+                "percentile": 100.0
+              }
+            ],
+            "observation": {
+              "temperature": 30.0,
+              "percentile": 98.0
+            }
+          },
+          "options": {}
+        },
+        "localAssets": [],
+        "contractSHA256": "b36a2fd1df78ed05e3e4d1dbe6cf823fa4a7045f639fb0d1d753bd4299bf4f35",
+        "imageSHA256": "184f21cf1a8b124e303b719e96aee2c609118c51e65f07eb7f535ed47c36207a"
+      }
+    }
+  }
+}

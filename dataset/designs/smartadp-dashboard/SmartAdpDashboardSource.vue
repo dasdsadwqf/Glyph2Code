@@ -29,9 +29,9 @@ const data = computed<SmartAdpDashboard>(() => ({
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${display.frameSize.join(' ')}`" role="img" aria-label="SmartAdP 单方案仪表 glyph">
+  <svg :viewBox="`0 0 ${display.frameSize.join(' ')}`" role="img" aria-label="SmartAdP single-plan dial glyph">
     <SmartAdpDashboardGlyph :data="data" width="100%" height="100%" />
-    <g :transform="`translate(${display.center.join(' ')})`" aria-label="速度刻度">
+    <g :transform="`translate(${display.center.join(' ')})`" aria-label="Speed scale">
       <text v-for="label in display.speedLabels" :key="label.text" data-adp-speed-label
         :transform="`translate(${label.x} ${label.y}) rotate(${label.angle})`"
         x="0" y="0" :fill="label.color" font-family="Arial, sans-serif" :font-size="label.size">{{ label.text }}</text>

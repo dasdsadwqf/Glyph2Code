@@ -1,0 +1,204 @@
+{
+  "designId": "cohort-node",
+  "description": {
+    "label": "Selection bias · Cohort nodes",
+    "checkedComponent": "CohortBiasGlyph.vue",
+    "verifiedInstances": 15,
+    "semantics": {
+      "summary": "Compare derived cohorts’ relative sizes and distribution drift by inner disk area and a gray-to-red scale.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One cohort node in a filter provenance tree."
+      },
+      "fields": {
+        "calibration": {
+          "evidence": "implementation",
+          "meaning": "Minor adjustment to match the source colors.",
+          "unit": "RGB difference"
+        },
+        "drift": {
+          "evidence": "observed",
+          "meaning": "Relative display measure of overall drift inferred from the gray-to-red color.",
+          "unit": "0–1 display fraction"
+        },
+        "excluded": {
+          "evidence": "observed",
+          "meaning": "Visible slash for an excluded cohort.",
+          "unit": "Boolean"
+        },
+        "population": {
+          "evidence": "observed",
+          "meaning": "Relative cohort size read from inner disk area.",
+          "unit": "0–1 area ratio"
+        },
+        "radius": {
+          "evidence": "observed",
+          "meaning": "Reference radius of the cohort node’s outer circle.",
+          "unit": "Display coordinates"
+        },
+        "role": {
+          "evidence": "observed",
+          "meaning": "Whether this node is the selected baseline or focus.",
+          "unit": null
+        },
+        "sourceEvidence.originalCohort": {
+          "evidence": "unknown",
+          "meaning": "Original individual records, absolute cohort sizes, individual distributions, actual drift values, and source palette configuration.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Filled area inside the fixed outer circle",
+          "evidence": "paper",
+          "fields": [
+            "population",
+            "radius"
+          ],
+          "mapping": "Inner area is proportional to cohort size. Reconstruct radius from the square root of relative size."
+        },
+        {
+          "channel": "Gray-to-red inner disk color",
+          "evidence": "paper",
+          "fields": [
+            "drift",
+            "calibration"
+          ],
+          "mapping": "Color shows mean Hellinger distance from the current cohort to the selected baseline. Only color is estimated in the source sample."
+        },
+        {
+          "channel": "Rectangle, triangle, and slash",
+          "evidence": "paper",
+          "fields": [
+            "role",
+            "excluded"
+          ],
+          "mapping": "A rectangle denotes the baseline, a triangle the focus, and a slash an excluded but currently visible cohort."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Links separately encode drift before and after filtering. Circle strokes and fixed reference frames support navigation and size comparison.",
+          "role": "Tree edges, filter marks, and outlines"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Selection Bias Tracking and Detailed Subset Comparison for High-Dimensional Data",
+          "page": 5,
+          "figure": 5,
+          "pdfSha256": "7736e76051ac858cfcb94d4168a8b60da26fb0d7d10a13b908a9090848007895"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "cohort-node",
+        "options": {},
+        "example": {
+          "population": 1,
+          "drift": 0.0,
+          "role": "baseline",
+          "excluded": false
+        },
+        "encoding": "Show the relative population of a derived cohort, mean distribution drift from the selected baseline, and selection state together.\nSet fill radius to the available inner radius times sqrt(population), making area proportional to population share.\nInterpolate gray to dark red for drift using [153−2t,153−104t,153−104t] plus a fixed display calibration per channel.\nIn the fixed left marker slot draw a rectangle for the baseline, a right-pointing triangle for the focus, and no mark otherwise.\nWhen true, draw a dark diagonal through the main circle.\nUse a white background and concentric circles. Keep the outer circle’s center, radius, and stroke fixed. Position role markers per instance and expand the viewBox for visible markers. Use white as the base color. Give role markers fill #cccccc and outline #aaaaaa of width borderWidth. The focus triangle has a full-height left side and its right tip at mid-height. Draw the exclusion line from the center minus .8×radius to the center plus .8×radius on both axes, in #333333 at width .12×radius. Fixed layout parameters in 2D space. {\"border\":\"#878787\",\"borderWidth\":3.3862,\"calibration\":[0,0,0],\"center\":[42.604,34.6493],\"frame\":[72,66],\"marker\":{\"height\":31.389,\"position\":[8.2457,34.6493],\"width\":8.9077},\"radius\":21.2088}.\nScope. Figure 5(b) and §6.1. Inner circle area encodes sample size. Gray-to-red fill encodes mean Hellinger drift from the baseline. The left rectangle and triangle denote baseline and focus, respectively. A slash denotes an excluded cohort that is currently visible. Evaluate only the node and state marks, excluding tree links.",
+        "input": "{ \"population\": number; \"drift\": number; \"role\": \"none\" | \"baseline\" | \"focus\"; \"excluded\": true | false } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { population: number; drift: number; role: 'none'|'baseline'|'focus'; excluded: boolean }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply two independent normalized ratios and two discrete marker states. Keep the reference outline and color calibration fixed.\",\"fields\":{\"drift\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"excluded\":{\"type\":\"enum\",\"values\":[true,false]},\"population\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"role\":{\"type\":\"enum\",\"values\":[\"none\",\"baseline\",\"focus\"]}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"For zero population share retain only the outline. Zero drift maps to the calibrated reference gray.\"}},\"fields\":{\"drift\":{\"meaning\":\"Display proxy for mean Hellinger distance from the selected baseline\",\"unit\":\"0–1 display ratio\"},\"excluded\":{\"meaning\":\"Whether this is an excluded group the user chose to display\",\"unit\":\"Boolean state\"},\"population\":{\"meaning\":\"Size relative to the reference cohort in the same figure\",\"unit\":\"0–1 display ratio\"},\"role\":{\"meaning\":\"Baseline, focus or unmarked\",\"unit\":\"Object role\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "population": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "drift": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "role": {
+            "type": "enum",
+            "values": [
+              "none",
+              "baseline",
+              "focus"
+            ]
+          },
+          "excluded": {
+            "type": "enum",
+            "values": [
+              true,
+              false
+            ]
+          }
+        },
+        "constraints": "Supply two independent normalized ratios and two discrete marker states. Keep the reference outline and color calibration fixed.",
+        "states": {
+          "zero": "For zero population share retain only the outline. Zero drift maps to the calibrated reference gray.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "7736e76051ac-p005-4c12c8b3b5:1",
+        "referenceSource": {
+          "id": "7736e76051ac-p005-4c12c8b3b5:1",
+          "paper": "Selection Bias Tracking and Detailed Subset Comparison for High-Dimensional Data",
+          "page": 5,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          64,
+          65,
+          88,
+          87
+        ],
+        "bundle": "bundles/e18e5b7d4b60d5048adcf1538127a6ae9d05af4ea5d6f3a07294951b66307d15.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "cohort-node",
+          "style": {
+            "node": {
+              "frame": [
+                72,
+                66
+              ],
+              "center": [
+                42.604,
+                34.6493
+              ],
+              "radius": 21.2088,
+              "border": "#878787",
+              "borderWidth": 3.3862,
+              "calibration": [
+                0,
+                0,
+                0
+              ],
+              "marker": {
+                "position": [
+                  8.2457,
+                  34.6493
+                ],
+                "width": 8.9077,
+                "height": 31.389
+              }
+            }
+          },
+          "options": {
+            "recordProp": "node"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "a4a41b040d7772da924c69f710bb6e84efc67e22f0c19839fb6cf9af87b6a5e3",
+        "imageSHA256": "e7ba17e93dd49d7315881aaeee2bb5524f6228affd1a59c40108001b60302104"
+      }
+    }
+  }
+}

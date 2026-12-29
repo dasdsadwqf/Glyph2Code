@@ -1,0 +1,946 @@
+{
+  "designId": "dicon",
+  "description": {
+    "label": "DICON · Multidimensional feature clusters",
+    "checkedComponent": "DiconGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Interior colors and weighted partitions show multiple cluster attributes. The outer contour represents distribution shape.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A cluster of multi-attribute objects or the paper’s illustration of its shape encoding."
+      },
+      "fields": {
+        "dataset.features[].color": {
+          "evidence": "paper",
+          "meaning": "Configurable feature color.",
+          "unit": null
+        },
+        "dataset.features[].domain": {
+          "evidence": "paper",
+          "meaning": "Scale used to normalize each feature’s values.",
+          "unit": null
+        },
+        "dataset.rows[].values": {
+          "evidence": "paper",
+          "meaning": "Multiple attribute values of cluster members.",
+          "unit": null
+        },
+        "display": {
+          "evidence": "observed",
+          "meaning": "Region layout and boundaries directly observed in historical crops.",
+          "unit": null
+        },
+        "options.moments": {
+          "evidence": "implementation",
+          "meaning": "Normalized kurtosis and skewness for shape, supplied explicitly or computed from new data.",
+          "unit": null
+        },
+        "originalClusterRows": {
+          "evidence": "unknown",
+          "meaning": "Original cluster member records, feature domains, unpublished statistical moments, the authors’ layout optimization, and occluded regions.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Partition area and feature color",
+          "evidence": "paper",
+          "fields": [
+            "dataset.features[].domain",
+            "dataset.features[].color",
+            "dataset.rows[].values"
+          ],
+          "mapping": "Organize internal cells by feature. Normalized feature values determine area. Colors distinguish features."
+        },
+        {
+          "channel": "Outer contour",
+          "evidence": "paper",
+          "fields": [
+            "options.moments"
+          ],
+          "mapping": "Normalized kurtosis controls top width. Skewness shifts the peak."
+        },
+        {
+          "channel": "Visible partitions",
+          "evidence": "observed",
+          "fields": [
+            "display"
+          ],
+          "mapping": "Defaults are observed regions and printed geometry. Counts of visible regions or merged cells cannot recover original membership counts."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The illustrated portrait optionally aids recognition or explanation. External letters and captions help explain the design.",
+          "role": "Portrait and text"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "DICON: Interactive Visual Analysis of Multidimensional Clusters",
+          "page": 3,
+          "figure": 2,
+          "pdfSha256": "a62736974090093b6616f54d5aeaae29e192f0d512432684287a4509f150fa59"
+        },
+        {
+          "paper": "DICON: Interactive Visual Analysis of Multidimensional Clusters",
+          "page": 3,
+          "figure": 3,
+          "pdfSha256": "a62736974090093b6616f54d5aeaae29e192f0d512432684287a4509f150fa59"
+        },
+        {
+          "paper": "DICON: Interactive Visual Analysis of Multidimensional Clusters",
+          "page": 3,
+          "figure": 4,
+          "pdfSha256": "a62736974090093b6616f54d5aeaae29e192f0d512432684287a4509f150fa59"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "dicon",
+        "options": {},
+        "example": {
+          "cancer": 0.2866321942446,
+          "hiv": 0.15223870903277,
+          "kidney-disorder": 0.1076568745004,
+          "diabetes": 0.20324690247802,
+          "cold": 0.10309152677858,
+          "heart-disease": 0.14713379296563
+        },
+        "encoding": "Reproduce the six-color orthogonal partition of one entity in Figure 2(b) of the paper. Use a 147×153 canvas with white margins and a colored rectangle from (4,5) to (143,149). Normalize six weights into shares. Set upper row height by the combined shares of cancer, HIV, and kidney disease. Set the width of cancer on the upper left by its within-row share. Use the remaining upper width for HIV above kidney disease, dividing height by their relative weights. Use the remaining height for the lower row, dividing it left to right by the within-row shares of diabetes, common cold, and heart disease. Use blue #59b1d7, cyan #9bd4dc, pale yellow #fee297, green #9cab43, pale blue-gray #b1b6cf, and red #f26740, respectively. Both the paper and patent show this partition. Use the published colors. Preserve thin outer edges and inner seams, moving seams with their corresponding splits. Overlay the decorative person at (25.5,35.5) with size 95×85. Public example values measure the geometry of the six published regions. The one-decimal figures printed in Figure 2(a) disagree with precise areas in Figure 2(b) and are retained only as textual evidence. Original patient values, pre-layout precision, and the authors’ general treemap algorithm are unknown.",
+        "input": "{ \"cancer\": number; \"hiv\": number; \"kidney-disorder\": number; \"diabetes\": number; \"cold\": number; \"heart-disease\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: object with six named numeric fields.\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Six positive display weights for one entity. Divide by their sum to obtain area shares.\",\"fields\":{\"cancer\":{\"max\":0.34,\"min\":0.08,\"type\":\"number\"},\"cold\":{\"max\":0.34,\"min\":0.08,\"type\":\"number\"},\"diabetes\":{\"max\":0.34,\"min\":0.08,\"type\":\"number\"},\"heart-disease\":{\"max\":0.34,\"min\":0.08,\"type\":\"number\"},\"hiv\":{\"max\":0.34,\"min\":0.08,\"type\":\"number\"},\"kidney-disorder\":{\"max\":0.34,\"min\":0.08,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Reject\"}},\"fields\":{\"cancer\":{\"meaning\":\"Relative area weight of the cancer patch.\",\"unit\":\"Dimensionless\"},\"cold\":{\"meaning\":\"Relative area weight of the common cold patch.\",\"unit\":\"Dimensionless\"},\"diabetes\":{\"meaning\":\"Relative area weight of the diabetes patch.\",\"unit\":\"Dimensionless\"},\"heart-disease\":{\"meaning\":\"Relative area weight of the heart disease patch.\",\"unit\":\"Dimensionless\"},\"hiv\":{\"meaning\":\"Relative area weight of the HIV patch.\",\"unit\":\"Dimensionless\"},\"kidney-disorder\":{\"meaning\":\"Relative area weight of the kidney disease patch.\",\"unit\":\"Dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "cancer": {
+            "type": "number",
+            "min": 0.08,
+            "max": 0.34
+          },
+          "hiv": {
+            "type": "number",
+            "min": 0.08,
+            "max": 0.34
+          },
+          "kidney-disorder": {
+            "type": "number",
+            "min": 0.08,
+            "max": 0.34
+          },
+          "diabetes": {
+            "type": "number",
+            "min": 0.08,
+            "max": 0.34
+          },
+          "cold": {
+            "type": "number",
+            "min": 0.08,
+            "max": 0.34
+          },
+          "heart-disease": {
+            "type": "number",
+            "min": 0.08,
+            "max": 0.34
+          }
+        },
+        "constraints": "Six positive display weights for one entity. Divide by their sum to obtain area shares.",
+        "states": {
+          "zero": "Reject",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "a62736974090-p003-dd892a69d3:1",
+        "referenceSource": {
+          "id": "a62736974090-p003-dd892a69d3:1",
+          "paper": "DICON: Interactive Visual Analysis of Multidimensional Clusters",
+          "page": 3,
+          "figure": 2
+        },
+        "referenceRectangle": [
+          262,
+          142,
+          346,
+          230
+        ],
+        "bundle": "bundles/8a26ed5d897b59b3f47abc73ec9df181b27f0d63d5c212a1a607da0766fb8a4c.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "dicon",
+          "style": {
+            "plate": {
+              "caseKey": "a62736974090-p003-dd892a69d3:1",
+              "design": "dicon",
+              "paper": "a62736974090093b6616f54d5aeaae29e192f0d512432684287a4509f150fa59",
+              "page": 3,
+              "figure": 2,
+              "panel": "b",
+              "identity": {
+                "bbox": [
+                  262,
+                  142,
+                  346,
+                  230
+                ],
+                "asset": "5faf9ae0e6b607797751e23d49f933c5632f94a91350dfddc9c353e2fa0d5539",
+                "version": "a8e7412aed866b24e7a08fb9c38dffd359d1f12fc43e09b49e69f0e57058d75b"
+              },
+              "reference": [
+                1497,
+                0,
+                147,
+                153
+              ],
+              "sourceRGBSHA256": "9b9b1543166793013fc97b28c6fb68b303443cf884cd9b940078e683214174ff",
+              "frame": [
+                147,
+                153
+              ],
+              "bounds": [
+                4,
+                5,
+                143,
+                149
+              ],
+              "cuts": [
+                83.7,
+                76.9,
+                51.1,
+                66.3,
+                97.9
+              ],
+              "avatar": [
+                25.5,
+                35.5,
+                95.0,
+                85.0
+              ],
+              "colors": [
+                "#59b1d7",
+                "#9bd4dc",
+                "#fee297",
+                "#9cab43",
+                "#b1b6cf",
+                "#f26740"
+              ],
+              "transitions": [
+                {
+                  "id": "left",
+                  "bounds": [
+                    4,
+                    5,
+                    16,
+                    149
+                  ],
+                  "axis": "x",
+                  "stops": [
+                    {
+                      "offset": 0.041666666666666664,
+                      "color": "#ffffff",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.125,
+                      "color": "#ffffff",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.20833333333333334,
+                      "color": "#8ab3c1",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.2916666666666667,
+                      "color": "#005a79",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.375,
+                      "color": "#005a79",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.4583333333333333,
+                      "color": "#237c9c",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.5416666666666666,
+                      "color": "#81b8cd",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.625,
+                      "color": "#ffffff",
+                      "opacity": 0.8980286806159901
+                    },
+                    {
+                      "offset": 0.7083333333333334,
+                      "color": "#fcfcfa",
+                      "opacity": 0.17371069658329863
+                    },
+                    {
+                      "offset": 0.7916666666666666,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.875,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.9583333333333334,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    }
+                  ]
+                },
+                {
+                  "id": "right",
+                  "bounds": [
+                    130,
+                    5,
+                    143,
+                    149
+                  ],
+                  "axis": "x",
+                  "stops": [
+                    {
+                      "offset": 0.038461538461538464,
+                      "color": "#000000",
+                      "opacity": 1.1102230246251565e-16
+                    },
+                    {
+                      "offset": 0.11538461538461539,
+                      "color": "#000000",
+                      "opacity": 1.1102230246251565e-16
+                    },
+                    {
+                      "offset": 0.19230769230769232,
+                      "color": "#fcfcfb",
+                      "opacity": 0.22870026785933706
+                    },
+                    {
+                      "offset": 0.2692307692307692,
+                      "color": "#fefffe",
+                      "opacity": 0.9563684171724867
+                    },
+                    {
+                      "offset": 0.34615384615384615,
+                      "color": "#76b2c9",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.4230769230769231,
+                      "color": "#207999",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.5,
+                      "color": "#005a79",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.5769230769230769,
+                      "color": "#005a79",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.6538461538461539,
+                      "color": "#98bcc9",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.7307692307692307,
+                      "color": "#ffffff",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.8076923076923077,
+                      "color": "#ffffff",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.8846153846153846,
+                      "color": "#ffffff",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.9615384615384616,
+                      "color": "#ffffff",
+                      "opacity": 1.0
+                    }
+                  ]
+                },
+                {
+                  "id": "top",
+                  "bounds": [
+                    4,
+                    5,
+                    143,
+                    18
+                  ],
+                  "axis": "y",
+                  "stops": [
+                    {
+                      "offset": 0.038461538461538464,
+                      "color": "#ffffff",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.11538461538461539,
+                      "color": "#ffffff",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.19230769230769232,
+                      "color": "#dae6eb",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.2692307692307692,
+                      "color": "#79a3b6",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.34615384615384615,
+                      "color": "#216e89",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.4230769230769231,
+                      "color": "#076383",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.5,
+                      "color": "#3989a3",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.5769230769230769,
+                      "color": "#e7f1f4",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.6538461538461539,
+                      "color": "#fffdfd",
+                      "opacity": 0.3655012486621477
+                    },
+                    {
+                      "offset": 0.7307692307692307,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.8076923076923077,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.8846153846153846,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.9615384615384616,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    }
+                  ]
+                },
+                {
+                  "id": "bottom",
+                  "bounds": [
+                    4,
+                    136,
+                    97.9,
+                    149
+                  ],
+                  "axis": "y",
+                  "stops": [
+                    {
+                      "offset": 0.038461538461538464,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.11538461538461539,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.19230769230769232,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.2692307692307692,
+                      "color": "#faf9fc",
+                      "opacity": 0.17885130443408392
+                    },
+                    {
+                      "offset": 0.34615384615384615,
+                      "color": "#fffeff",
+                      "opacity": 0.9001587144132527
+                    },
+                    {
+                      "offset": 0.4230769230769231,
+                      "color": "#68a5b9",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.5,
+                      "color": "#0a6887",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.5769230769230769,
+                      "color": "#095f7e",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.6538461538461539,
+                      "color": "#6195aa",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.7307692307692307,
+                      "color": "#c0d4dd",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.8076923076923077,
+                      "color": "#ffffff",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.8846153846153846,
+                      "color": "#ffffff",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.9615384615384616,
+                      "color": "#ffffff",
+                      "opacity": 1.0
+                    }
+                  ]
+                },
+                {
+                  "id": "bottomRed",
+                  "bounds": [
+                    97.9,
+                    136,
+                    143,
+                    149
+                  ],
+                  "axis": "y",
+                  "stops": [
+                    {
+                      "offset": 0.038461538461538464,
+                      "color": "#f26740",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.11538461538461539,
+                      "color": "#f26740",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.19230769230769232,
+                      "color": "#f26740",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.2692307692307692,
+                      "color": "#f26740",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.34615384615384615,
+                      "color": "#f26740",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.4230769230769231,
+                      "color": "#fac6b8",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.5,
+                      "color": "#a4c4cf",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.5769230769230769,
+                      "color": "#095f7e",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.6538461538461539,
+                      "color": "#6195aa",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.7307692307692307,
+                      "color": "#c0d4dd",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.8076923076923077,
+                      "color": "#ffffff",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.8846153846153846,
+                      "color": "#ffffff",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.9615384615384616,
+                      "color": "#ffffff",
+                      "opacity": 1.0
+                    }
+                  ]
+                },
+                {
+                  "id": "upperX",
+                  "bounds": [
+                    73,
+                    14,
+                    81,
+                    83.7
+                  ],
+                  "axis": "x",
+                  "stops": [
+                    {
+                      "offset": 0.0625,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.1875,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.3125,
+                      "color": "#fffffe",
+                      "opacity": 0.7093643586833145
+                    },
+                    {
+                      "offset": 0.4375,
+                      "color": "#ffffff",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.5625,
+                      "color": "#fffeff",
+                      "opacity": 0.8275967569221355
+                    },
+                    {
+                      "offset": 0.6875,
+                      "color": "#fffdfb",
+                      "opacity": 0.09767477436132788
+                    },
+                    {
+                      "offset": 0.8125,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.9375,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    }
+                  ]
+                },
+                {
+                  "id": "smallY",
+                  "bounds": [
+                    76.9,
+                    47,
+                    133.8,
+                    55
+                  ],
+                  "axis": "y",
+                  "stops": [
+                    {
+                      "offset": 0.0625,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.1875,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.3125,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.4375,
+                      "color": "#fffdfa",
+                      "opacity": 0.48935865075722806
+                    },
+                    {
+                      "offset": 0.5625,
+                      "color": "#fcfdff",
+                      "opacity": 0.7270865500085778
+                    },
+                    {
+                      "offset": 0.6875,
+                      "color": "#070aff",
+                      "opacity": 0.006084877337450667
+                    },
+                    {
+                      "offset": 0.8125,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.9375,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    }
+                  ]
+                },
+                {
+                  "id": "midYLeft",
+                  "bounds": [
+                    11.5,
+                    79,
+                    66.3,
+                    88
+                  ],
+                  "axis": "y",
+                  "stops": [
+                    {
+                      "offset": 0.05555555555555555,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.16666666666666666,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.2777777777777778,
+                      "color": "#fff6f9",
+                      "opacity": 0.02911464245175932
+                    },
+                    {
+                      "offset": 0.3888888888888889,
+                      "color": "#ffffff",
+                      "opacity": 0.7581725312145289
+                    },
+                    {
+                      "offset": 0.5,
+                      "color": "#ffffff",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.6111111111111112,
+                      "color": "#fffeff",
+                      "opacity": 0.7800425279209211
+                    },
+                    {
+                      "offset": 0.7222222222222222,
+                      "color": "#f6f3ff",
+                      "opacity": 0.055535334572134665
+                    },
+                    {
+                      "offset": 0.8333333333333334,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.9444444444444444,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    }
+                  ]
+                },
+                {
+                  "id": "midYRight",
+                  "bounds": [
+                    97.9,
+                    79,
+                    133.8,
+                    88
+                  ],
+                  "axis": "y",
+                  "stops": [
+                    {
+                      "offset": 0.05555555555555555,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.16666666666666666,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.2777777777777778,
+                      "color": "#fefffe",
+                      "opacity": 0.029250300223022774
+                    },
+                    {
+                      "offset": 0.3888888888888889,
+                      "color": "#feffff",
+                      "opacity": 0.7594784697203637
+                    },
+                    {
+                      "offset": 0.5,
+                      "color": "#ffffff",
+                      "opacity": 1.0
+                    },
+                    {
+                      "offset": 0.6111111111111112,
+                      "color": "#ffffff",
+                      "opacity": 0.781152726177327
+                    },
+                    {
+                      "offset": 0.7222222222222222,
+                      "color": "#f2f7ff",
+                      "opacity": 0.055510928138702065
+                    },
+                    {
+                      "offset": 0.8333333333333334,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.9444444444444444,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    }
+                  ]
+                },
+                {
+                  "id": "lowerXLeft",
+                  "bounds": [
+                    63,
+                    83.7,
+                    70,
+                    140.8
+                  ],
+                  "axis": "x",
+                  "stops": [
+                    {
+                      "offset": 0.07142857142857142,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.21428571428571427,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.35714285714285715,
+                      "color": "#ffffff",
+                      "opacity": 0.42570065707553495
+                    },
+                    {
+                      "offset": 0.5,
+                      "color": "#ffffff",
+                      "opacity": 0.8342203105635343
+                    },
+                    {
+                      "offset": 0.6428571428571429,
+                      "color": "#fdfffe",
+                      "opacity": 0.10556244076693155
+                    },
+                    {
+                      "offset": 0.7857142857142857,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.9285714285714286,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    }
+                  ]
+                },
+                {
+                  "id": "lowerXRight",
+                  "bounds": [
+                    94,
+                    83.7,
+                    102,
+                    140.8
+                  ],
+                  "axis": "x",
+                  "stops": [
+                    {
+                      "offset": 0.0625,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.1875,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.3125,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.4375,
+                      "color": "#ffffff",
+                      "opacity": 0.7286578697966027
+                    },
+                    {
+                      "offset": 0.5625,
+                      "color": "#fdffff",
+                      "opacity": 0.5333868862335576
+                    },
+                    {
+                      "offset": 0.6875,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.8125,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    },
+                    {
+                      "offset": 0.9375,
+                      "color": "#000000",
+                      "opacity": 0.0
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "fd58fb48e5b12c2a13d35b9fec402b0fe431711d32926506030e9f5ef7dd2278",
+        "imageSHA256": "bbb699688ddcfb509cd8297fbf959284586becf7ec216ee97ad9bbf40a72da0d"
+      }
+    }
+  }
+}

@@ -1,0 +1,470 @@
+{
+  "designId": "capacity-distortion",
+  "description": {
+    "label": "Capacity · Projection distortion",
+    "checkedComponent": "CapacityDistortionGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "Sectors summarize distance distortion around a selected point in a dimensionality reduction projection. Relative distances determine main groups and fills. Absolute distances determine subdivisions and rims.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Samples relative to a selected point in a projection analysis, grouped by relative and absolute distance distortion categories."
+      },
+      "fields": {
+        "data.options.scale": {
+          "evidence": "paper",
+          "meaning": "Constant converting the square root of each group count to display radius. Figure 8 denotes it by c. Its actual value and units are unpublished.",
+          "unit": null
+        },
+        "data.proxy.sectors[].edges[].absolute": {
+          "evidence": "paper",
+          "meaning": "Absolute distance distortion category corresponding to the colored rim.",
+          "unit": null
+        },
+        "data.proxy.sectors[].edges[].color": {
+          "evidence": "paper",
+          "meaning": "Rim color determined by absolute distance distortion category.",
+          "unit": null
+        },
+        "data.proxy.sectors[].edges[].end": {
+          "evidence": "observed",
+          "meaning": "Displayed end angle of the original colored rim.",
+          "unit": "Degrees"
+        },
+        "data.proxy.sectors[].edges[].start": {
+          "evidence": "observed",
+          "meaning": "Displayed start angle of the original colored rim.",
+          "unit": "Degrees"
+        },
+        "data.proxy.sectors[].end": {
+          "evidence": "observed",
+          "meaning": "Displayed end angle of the original sector.",
+          "unit": "Degrees"
+        },
+        "data.proxy.sectors[].fill": {
+          "evidence": "paper",
+          "meaning": "Sector fill determined by relative distance category.",
+          "unit": null
+        },
+        "data.proxy.sectors[].radius": {
+          "evidence": "observed",
+          "meaning": "Displayed sector radius observed in the original.",
+          "unit": "Pixels"
+        },
+        "data.proxy.sectors[].relative": {
+          "evidence": "paper",
+          "meaning": "Relative distance distortion category of the outer sector.",
+          "unit": null
+        },
+        "data.proxy.sectors[].start": {
+          "evidence": "observed",
+          "meaning": "Displayed start angle of the original sector.",
+          "unit": "Degrees"
+        },
+        "data.publishedRecord.counts": {
+          "evidence": "paper",
+          "meaning": "Nine printed counts from the construction example in Figure 8. The assembled figure and three expanded windows share one table.",
+          "unit": "Data points"
+        },
+        "data.record.counts": {
+          "evidence": "paper",
+          "meaning": "3×3 contingency table with relative distance categories in rows and absolute distance categories in columns. Both follow contraction, expansion, and no threshold crossing.",
+          "unit": "Data points"
+        },
+        "data.record.id": {
+          "evidence": "implementation",
+          "meaning": "Application identifier for this distortion count summary.",
+          "unit": null
+        },
+        "selected": {
+          "evidence": "implementation",
+          "meaning": "Relative and absolute category combination currently selected through interaction.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Main sectors and fills",
+          "evidence": "paper",
+          "fields": [
+            "data.proxy.sectors[].relative",
+            "data.proxy.sectors[].fill",
+            "data.record.counts"
+          ],
+          "mapping": "Yellow, purple, and gray respectively represent relative distance contraction, expansion, and no threshold crossing. Each group spans 120 degrees."
+        },
+        {
+          "channel": "Main sector radius and area",
+          "evidence": "paper",
+          "fields": [
+            "data.record.counts",
+            "data.options.scale"
+          ],
+          "mapping": "Radius equals constant c times the square root of the row total, making main sector area proportional to group count."
+        },
+        {
+          "channel": "Subsector angle within a group",
+          "evidence": "paper",
+          "fields": [
+            "data.record.counts"
+          ],
+          "mapping": "Each subsector occupies a fraction of 120 degrees equal to the cell count divided by its row total."
+        },
+        {
+          "channel": "Subsector rim color",
+          "evidence": "paper",
+          "fields": [
+            "data.proxy.sectors[].edges[].absolute",
+            "data.proxy.sectors[].edges[].color",
+            "data.record.counts"
+          ],
+          "mapping": "Red rims indicate absolute distance contraction and black rims expansion. No colored rim means no threshold crossing."
+        },
+        {
+          "channel": "Visible dimensions and angles in the source",
+          "evidence": "observed",
+          "fields": [
+            "data.proxy.sectors[].radius",
+            "data.proxy.sectors[].start",
+            "data.proxy.sectors[].end",
+            "data.proxy.sectors[].edges[].start",
+            "data.proxy.sectors[].edges[].end"
+          ],
+          "mapping": "Display proxies preserve measurable sector and rim parameters. Observed angles are not used to infer exact original counts."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The radius formula, angle annotations, and brackets in Figure 8 explain construction.",
+          "role": "Construction formulas and leaders"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "The interface outlines the current combination. The caller specifies the selection range.",
+          "role": "Selection highlight"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Text accompanying Figure 16 gives overall distortion before and after relocation. This is a supplementary result. Sectors use the nine counts directly.",
+          "role": "Overall distortion scalar"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Interpreting High-Dimensional Projections With Capacity",
+          "page": 11,
+          "figure": 8
+        },
+        {
+          "paper": "Interpreting High-Dimensional Projections With Capacity",
+          "page": 16,
+          "figure": 16
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "capacity-distortion",
+        "propsType": "{ record: { \"id\": \"capacity-figure8-table\"; \"counts\": [[number | null, number | null, number | null], [number | null, number | null, number | null], [number | null, number | null, number | null]] | null }; context: { parameters: { \"scale\": number } }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "counts": [
+              [
+                24,
+                0,
+                40
+              ],
+              [
+                35,
+                16,
+                30
+              ],
+              [
+                0,
+                0,
+                49
+              ]
+            ],
+            "id": "capacity-figure8-table"
+          },
+          "context": {
+            "parameters": {
+              "scale": 10
+            }
+          }
+        },
+        "domain": {
+          "constraints": "Each of the nine counts must be a nonnegative integer or explicitly unknown. The 3×3 counts recovered from the table in Figure 8 form the original example. The local sector style used for the display proxy is stored separately.",
+          "fields": {
+            "record": {
+              "fields": {
+                "counts": {
+                  "items": [
+                    {
+                      "items": [
+                        {
+                          "max": 100,
+                          "min": 0,
+                          "nullable": true,
+                          "type": "integer"
+                        },
+                        {
+                          "max": 100,
+                          "min": 0,
+                          "nullable": true,
+                          "type": "integer"
+                        },
+                        {
+                          "max": 100,
+                          "min": 0,
+                          "nullable": true,
+                          "type": "integer"
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    {
+                      "items": [
+                        {
+                          "max": 100,
+                          "min": 0,
+                          "nullable": true,
+                          "type": "integer"
+                        },
+                        {
+                          "max": 100,
+                          "min": 0,
+                          "nullable": true,
+                          "type": "integer"
+                        },
+                        {
+                          "max": 100,
+                          "min": 0,
+                          "nullable": true,
+                          "type": "integer"
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    {
+                      "items": [
+                        {
+                          "max": 100,
+                          "min": 0,
+                          "nullable": true,
+                          "type": "integer"
+                        },
+                        {
+                          "max": 100,
+                          "min": 0,
+                          "nullable": true,
+                          "type": "integer"
+                        },
+                        {
+                          "max": 100,
+                          "min": 0,
+                          "nullable": true,
+                          "type": "integer"
+                        }
+                      ],
+                      "type": "tuple"
+                    }
+                  ],
+                  "nullable": true,
+                  "type": "tuple"
+                },
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "capacity-figure8-table"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {
+                "parameters": {
+                  "fields": {
+                    "scale": {
+                      "max": 18,
+                      "min": 3,
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "states": {
+            "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them.",
+            "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+            "null": "A null matrix means all values are unknown. A null cell makes the row radius undefined.",
+            "zero": "An all-zero matrix retains the empty statistical state. Omit the primary sector for any zero row."
+          }
+        },
+        "fields": {
+          "context.parameters": {
+            "meaning": "Common scale from counts to square-root radii.",
+            "unit": "SVG units per square root of count"
+          },
+          "record": {
+            "meaning": "3×3 counts crossing relative and absolute distance classes. Both axes use contraction, expansion and within-threshold categories.",
+            "unit": "Count"
+          }
+        },
+        "encoding": "Summarize relative and absolute distance distortion in a two-dimensional projection, marking threshold crossings along the rim.\nAllocate 120° to each row, with radius proportional to the square root of the row total and angular spans proportional to within-row shares. Add the corresponding rim marks for absolute contraction or expansion.\nApply the scale multiplicatively to every main sector radius and fit all sectors in a new viewBox.\nKeep the yellow, purple, and gray main sectors in fixed order. Derive subdivisions and rim marks from counts. Status messages are separate from the image.\nScope. Use the nine counts published in the table in Figure 8 as the public example. Redraw them according to the paper’s visual rules. Absolute distance groups are computed upstream. The display proportions do not reproduce the original calibration.\nThe following rendering rules take precedence over the summary. Use rows for contraction, expansion, and neutral in that order, starting at −90°, 150°, and 30°, respectively, with zero pointing right and positive angles clockwise. Use row fills #ffff4e, #853695, and #989898. Skip a row if any of its counts is unknown or if all are zero. Set R=context.parameters.scale×√(row total). Subdivide each 120° span in the same column order. Add a #db0000 rim to the contraction column and a black rim to the expansion column. Omit the rim for the third column. Set rim thickness to min(3,max(1,0.065R),0.25R). Center the glyph in a square viewBox with side max(200,ceil(2×largest valid radius+24))."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "capacity-figure8-table"
+                ]
+              },
+              "counts": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 100,
+                        "nullable": true
+                      },
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 100,
+                        "nullable": true
+                      },
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 100,
+                        "nullable": true
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 100,
+                        "nullable": true
+                      },
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 100,
+                        "nullable": true
+                      },
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 100,
+                        "nullable": true
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 100,
+                        "nullable": true
+                      },
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 100,
+                        "nullable": true
+                      },
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 100,
+                        "nullable": true
+                      }
+                    ]
+                  }
+                ],
+                "nullable": true
+              }
+            }
+          },
+          "options": {
+            "type": "object",
+            "fields": {
+              "scale": {
+                "type": "number",
+                "min": 3,
+                "max": 18
+              }
+            }
+          }
+        },
+        "constraints": "Each of the nine counts must be a nonnegative integer or explicitly unknown. The 3×3 counts recovered from the table in Figure 8 form the original example. The local sector style used for the display proxy is stored separately.",
+        "states": {
+          "zero": "An all-zero matrix retains the empty statistical state. Omit the primary sector for any zero row.",
+          "null": "A null matrix means all values are unknown. A null cell makes the row radius undefined.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "dc2a125c79a1-p011-f779d43265:1",
+        "referenceSource": {
+          "id": "dc2a125c79a1-p011-f779d43265:1",
+          "paper": "Interpreting High-Dimensional Projections With Capacity",
+          "page": 11,
+          "figure": 8
+        },
+        "referenceRectangle": [
+          55,
+          145,
+          146,
+          230
+        ],
+        "bundle": "bundles/d39aa3c57a5933cc7e1eee7bfa6e8e8cf4dbd7a885ba803487645f42038d744b.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "capacity-distortion",
+          "style": {
+            "data": {
+              "inputKind": "record"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "3be048bc5fcdb6ed1180104d7deb01fb019fa4f8311a14430600eb72f0b00253",
+        "imageSHA256": "48cf13e4c1c3666453b083f66d96d5c08dc6e636fc883ae7d15871662f248f68",
+        "recordKeys": [
+          "options",
+          "record"
+        ]
+      }
+    }
+  }
+}

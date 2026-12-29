@@ -1,0 +1,344 @@
+{
+  "designId": "infuse-matrix",
+  "description": {
+    "label": "INFUSE · Rank matrix",
+    "checkedComponent": "InfuseGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "A grayscale matrix shows one feature's rank across algorithms and cross-validation folds.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Ranking summary for one candidate feature across feature selection algorithms and cross-validation folds."
+      },
+      "fields": {
+        "featureColor": {
+          "evidence": "observed",
+          "meaning": "Feature subtype background color read from the source figure.",
+          "unit": "sRGB"
+        },
+        "models[].folds": {
+          "evidence": "observed",
+          "meaning": "Relative length proxy for rank in each fold. null means the feature did not qualify for ranking in that fold in the source.",
+          "unit": "0–1 display fraction"
+        },
+        "models[].name": {
+          "evidence": "paper",
+          "meaning": "Algorithms in original order, information gain, Fisher Score, Relative Risk and Odds Ratio.",
+          "unit": null
+        },
+        "sourceEvidence.originalFeatureRanks": {
+          "evidence": "unknown",
+          "meaning": "Full feature and subtype identities, samples, integer ranks, rank limit and model scores.",
+          "unit": null
+        },
+        "startAngle": {
+          "evidence": "implementation",
+          "meaning": "Shared layout setting for the starting sector.",
+          "unit": "Degrees"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Position grouped by algorithm",
+          "evidence": "paper",
+          "fields": [
+            "models[].name",
+            "models[].folds"
+          ],
+          "mapping": "Each algorithm has a group of folds. The current example has four algorithms with ten folds each."
+        },
+        {
+          "channel": "Gray level",
+          "evidence": "paper",
+          "fields": [
+            "models[].folds"
+          ],
+          "mapping": "Darker cells indicate higher relative rank. Unselected cells retain the light background."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Distinguish folds and layout without encoding additional ranks.",
+          "role": "Outer frame and baselines"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "INFUSE: Interactive Feature Selection for Predictive Modeling of High Dimensional Data",
+          "page": 5,
+          "figure": 5,
+          "panel": "d"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "infuse-matrix",
+        "options": {
+          "frame": [
+            231,
+            100
+          ],
+          "center": [
+            115.40000000000009,
+            49.80000000000018
+          ],
+          "radius": 74.2,
+          "startAngle": -180,
+          "rayFraction": 1,
+          "outlineWidth": 1.848,
+          "spokeWidth": 1.9580457618510536,
+          "featureOpacity": 0.298,
+          "barColor": "#000000",
+          "outlineColor": "#000000",
+          "matrixOrigin": [
+            5.3988037109375,
+            5.007568359375
+          ],
+          "cell": [
+            21.973175048828125,
+            21.973175048828125
+          ],
+          "gridTone": 0.3686274509803922,
+          "matrixContrast": 0.7434753176983776,
+          "gridWidth": 2.19921875
+        },
+        "example": {
+          "models": [
+            {
+              "name": "Information Gain",
+              "folds": [
+                0.4061477,
+                0.4219921,
+                0.5432884,
+                0.4852673,
+                0.4377955,
+                0.3270485,
+                0.5011118,
+                null,
+                0.5538377,
+                0.4589146
+              ]
+            },
+            {
+              "name": "Fisher Score",
+              "folds": [
+                0.8281398,
+                0.8439432,
+                0.8808658,
+                0.8122954,
+                0.796492,
+                0.8492179,
+                0.8597877,
+                0.743725,
+                0.8334145,
+                0.8544925
+              ]
+            },
+            {
+              "name": "Relative Risk",
+              "folds": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "name": "Odds Ratio",
+              "folds": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        "encoding": "Compare one feature's relative importance across four selection algorithms and ten cross-validation folds per algorithm using matrix cell brightness.\nAssign one row per algorithm and one column per fold. For nonempty cells set each grayscale RGB channel to round(255×(1−matrixContrast×v)). Multiply the same gray value by gridTone for the grid stroke. Algorithm and fold order determine the slots.\nUse the 231 × 100 source layout. The four-row, ten-column matrix starts at about (5.4,5.0) in the upper left. Cell width and height are about 21.97. Retain fixed grayscale contrast and grid width.\nKeep the fixed algorithm order. The shared startAngle setting of −180° applies to radial layouts only. Matrix cells follow row and column order. Retain the visible slots and complete edges for scoring. Treat upstream ranks and selection thresholds as known inputs. Do not invent raw feature values from the figure.",
+        "input": "{ \"models\": [{ \"name\": \"Information Gain\"; \"folds\": Array<number | null> }, { \"name\": \"Fisher Score\"; \"folds\": Array<number | null> }, { \"name\": \"Relative Risk\"; \"folds\": Array<number | null> }, { \"name\": \"Odds Ratio\"; \"folds\": Array<number | null> }] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { models: Array<{ name: string; folds: (number | null)[] }> }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Keep algorithms and ten folds in fixed order. Display intensities range from 0.01 to 1. null means unranked. The paper's integer and maximum ranks for the feature are unknown. Estimate relative intensity from visible PDF span or brightness.\",\"fields\":{\"models\":{\"items\":[{\"fields\":{\"folds\":{\"items\":{\"max\":1,\"min\":0.01,\"nullable\":true,\"type\":\"number\"},\"maxItems\":10,\"minItems\":10,\"type\":\"array\"},\"name\":{\"type\":\"enum\",\"values\":[\"Information Gain\"]}},\"type\":\"object\"},{\"fields\":{\"folds\":{\"items\":{\"max\":1,\"min\":0.01,\"nullable\":true,\"type\":\"number\"},\"maxItems\":10,\"minItems\":10,\"type\":\"array\"},\"name\":{\"type\":\"enum\",\"values\":[\"Fisher Score\"]}},\"type\":\"object\"},{\"fields\":{\"folds\":{\"items\":{\"max\":1,\"min\":0.01,\"nullable\":true,\"type\":\"number\"},\"maxItems\":10,\"minItems\":10,\"type\":\"array\"},\"name\":{\"type\":\"enum\",\"values\":[\"Relative Risk\"]}},\"type\":\"object\"},{\"fields\":{\"folds\":{\"items\":{\"max\":1,\"min\":0.01,\"nullable\":true,\"type\":\"number\"},\"maxItems\":10,\"minItems\":10,\"type\":\"array\"},\"name\":{\"type\":\"enum\",\"values\":[\"Odds Ratio\"]}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject empty records and arrays missing fixed slots.\",\"missing\":\"Reject any missing required display input.\",\"null\":\"Omit the corresponding radial fold mark. Keep a white cell and grid in the matrix.\",\"zero\":\"Ranked intensity cannot be 0. Use null for unselected features.\"}},\"fields\":{\"models\":{\"meaning\":\"Fixed model order is Information Gain, Fisher Score, Relative Risk, Odds Ratio. Each index corresponds to a cross-validation fold.\",\"unit\":\"Dimensionless display value in 0–1\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "models": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "name": {
+                    "type": "enum",
+                    "values": [
+                      "Information Gain"
+                    ]
+                  },
+                  "folds": {
+                    "type": "array",
+                    "minItems": 10,
+                    "maxItems": 10,
+                    "items": {
+                      "type": "number",
+                      "min": 0.01,
+                      "max": 1,
+                      "nullable": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "name": {
+                    "type": "enum",
+                    "values": [
+                      "Fisher Score"
+                    ]
+                  },
+                  "folds": {
+                    "type": "array",
+                    "minItems": 10,
+                    "maxItems": 10,
+                    "items": {
+                      "type": "number",
+                      "min": 0.01,
+                      "max": 1,
+                      "nullable": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "name": {
+                    "type": "enum",
+                    "values": [
+                      "Relative Risk"
+                    ]
+                  },
+                  "folds": {
+                    "type": "array",
+                    "minItems": 10,
+                    "maxItems": 10,
+                    "items": {
+                      "type": "number",
+                      "min": 0.01,
+                      "max": 1,
+                      "nullable": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "name": {
+                    "type": "enum",
+                    "values": [
+                      "Odds Ratio"
+                    ]
+                  },
+                  "folds": {
+                    "type": "array",
+                    "minItems": 10,
+                    "maxItems": 10,
+                    "items": {
+                      "type": "number",
+                      "min": 0.01,
+                      "max": 1,
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Keep algorithms and ten folds in fixed order. Display intensities range from 0.01 to 1. null means unranked. The paper's integer and maximum ranks for the feature are unknown. Estimate relative intensity from visible PDF span or brightness.",
+        "states": {
+          "zero": "Ranked intensity cannot be 0. Use null for unselected features.",
+          "null": "Omit the corresponding radial fold mark. Keep a white cell and grid in the matrix.",
+          "missing": "Reject any missing required display input.",
+          "empty": "Reject empty records and arrays missing fixed slots."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "8cca9ad4f02f-p005-9ce547faa4:4",
+        "referenceSource": {
+          "id": "8cca9ad4f02f-p005-9ce547faa4:4",
+          "paper": "INFUSE: Interactive Feature Selection for Predictive Modeling of High Dimensional Data",
+          "page": 5,
+          "figure": 5,
+          "panel": "d"
+        },
+        "referenceRectangle": [
+          479,
+          41,
+          623,
+          103
+        ],
+        "bundle": "bundles/b46e43aa78d09695b4c246fcd16ed8d79b75589360b9c1a5cacb24bceda69899.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "infuse-matrix",
+          "style": {
+            "data": {
+              "kind": "matrix",
+              "frame": [
+                231,
+                100
+              ],
+              "center": [
+                115.40000000000009,
+                49.80000000000018
+              ],
+              "radius": 74.2,
+              "startAngle": -180,
+              "rayFraction": 1,
+              "featureColor": "#6a3d9a",
+              "featureOpacity": 0.298,
+              "barColor": "#000000",
+              "outlineColor": "#000000",
+              "outlineWidth": 1.848,
+              "spokeWidth": 1.9580457618510536,
+              "matrixOrigin": [
+                5.3988037109375,
+                5.007568359375
+              ],
+              "cell": [
+                21.973175048828125,
+                21.973175048828125
+              ],
+              "gridTone": 0.3686274509803922,
+              "matrixContrast": 0.7434753176983776,
+              "gridWidth": 2.19921875
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "977ee1886f2a35b7a5ed769f3c9c7cf690c5ef9a693a214cfc837c74c46218f9",
+        "imageSHA256": "c6923089b8f295b6b56f42d35d032af3d670eaf61e8b1ab1a63946fbc33928d5"
+      }
+    }
+  }
+}

@@ -42,7 +42,7 @@ const roadTransform = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${display.frameSize.join(' ')}`" role="img" aria-label="SmartAdP 单地点归属与成本 glyph">
+  <svg :viewBox="`0 0 ${display.frameSize.join(' ')}`" role="img" aria-label="SmartAdP location membership and cost glyph">
     <defs>
       <clipPath :id="clip"><circle :r="radius" /></clipPath>
     </defs>

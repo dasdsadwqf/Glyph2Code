@@ -3,7 +3,7 @@ import{computed,useId}from'vue';import{conceptThreadGeometry,type ConceptThreadD
 const props=defineProps<{data:ConceptThreadData}>(),clip=useId();const result=computed(()=>{try{return{g:conceptThreadGeometry(props.data),error:''};}catch(e){return{g:null,error:e instanceof Error?e.message:String(e)};}});
 </script>
 <template>
- <svg v-if="result.g" :viewBox="result.g.viewBox.join(' ')" :data-empty-concept="result.g.empty" role="img" aria-label="ConceptThread 概念 glyph">
+ <svg v-if="result.g" :viewBox="result.g.viewBox.join(' ')" :data-empty-concept="result.g.empty" role="img" aria-label="ConceptThread concept glyph">
   <defs><clipPath :id="clip"><ellipse :cx="result.g.center[0]" :cy="result.g.center[1]" :rx="result.g.radius" :ry="result.g.radius*result.g.aspect"/></clipPath></defs>
   <ellipse v-if="data.mode==='radial'" :cx="result.g.center[0]" :cy="result.g.center[1]" :rx="result.g.radius" :ry="result.g.radius*result.g.aspect" :fill="result.g.color" data-concept-core/>
   <g :transform="result.g.sectorTransform"><path v-for="s in result.g.sectors" :key="s.channel+':'+s.id" :d="s.path" :fill="s.color" stroke="#ffffff" :stroke-width="data.separation" :data-concept-channel="s.channel" :data-concept-sector="s.id"/></g>

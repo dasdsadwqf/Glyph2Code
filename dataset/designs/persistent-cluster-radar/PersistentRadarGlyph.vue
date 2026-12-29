@@ -7,7 +7,7 @@ const spokes=computed(() => clusterPoints(props.data.central[0].map(()=>1),40));
 </script>
 
 <template>
-  <svg viewBox="-43 -43 86 86" role="img" aria-label="持久同调聚类 glyph">
+  <svg viewBox="-43 -43 86 86" role="img" aria-label="Persistent homology cluster glyph">
     <rect x="-43" y="-43" width="86" height="86" fill="#303030" />
     <circle r="40" :fill="data.color" data-cluster-color />
     <path v-if="data.band" :d="clusterBand(data.band.minimum,data.band.maximum)" fill="#aeaeae" fill-rule="evenodd" data-cluster-band />

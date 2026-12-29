@@ -1,0 +1,305 @@
+{
+  "designId": "diffusion-variation",
+  "description": {
+    "label": "Diffusion tensor · Uncertainty",
+    "checkedComponent": "DiffusionVariationGlyph.vue",
+    "verifiedInstances": 30,
+    "semantics": {
+      "summary": "Vary outer halo, surface texture, and directional sectors on the same mean tensor to show three types of diffusion tensor variation.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Synthetic ensemble summary at one variation design and level in Figure 5. The caption explicitly states that all examples share a mean tensor."
+      },
+      "fields": {
+        "data.axes": {
+          "evidence": "observed",
+          "meaning": "Historical inputs are semiaxes of the mean body’s two-dimensional outline. The paper derives base geometry from the mean tensor’s normalized spectrum and trace. Original values are unknown.",
+          "unit": "Display coordinate units"
+        },
+        "data.center": {
+          "evidence": "observed",
+          "meaning": "Layout center in the crop.",
+          "unit": "Display coordinate units"
+        },
+        "data.coneCut": {
+          "evidence": "inferred",
+          "meaning": "Clipping range for opposing sectors near the center.",
+          "unit": "Display coordinate units"
+        },
+        "data.coneRadius": {
+          "evidence": "inferred",
+          "meaning": "Displayed extent of the sectors.",
+          "unit": "Display coordinate units"
+        },
+        "data.corner": {
+          "evidence": "inferred",
+          "meaning": "Fitted corner radius of the mean body.",
+          "unit": "Display coordinate units"
+        },
+        "data.frame": {
+          "evidence": "implementation",
+          "meaning": "Frame dimensions.",
+          "unit": "Display coordinate units"
+        },
+        "data.halo": {
+          "evidence": "inferred",
+          "meaning": "Relative enlargement of the black outer halo. Original scale standard deviation is unknown.",
+          "unit": "Proportion"
+        },
+        "data.orientation": {
+          "evidence": "inferred",
+          "meaning": "Displayed sector half-angle. Original directional variation statistics and angular transfer coefficients are unknown.",
+          "unit": "Degrees"
+        },
+        "data.rotation": {
+          "evidence": "observed",
+          "meaning": "Fitted in-plane angle of the main shape. The authors’ three-dimensional mean eigenvectors are unknown.",
+          "unit": "Degrees"
+        },
+        "data.texture.dark": {
+          "evidence": "inferred",
+          "meaning": "Dark noise coverage and contrast parameters for display approximation.",
+          "unit": null
+        },
+        "data.texture.light": {
+          "evidence": "inferred",
+          "meaning": "Light noise coverage and contrast parameters for display approximation.",
+          "unit": null
+        },
+        "data.texture.mode": {
+          "evidence": "observed",
+          "meaning": "Shape variation display with no surface texture, noise, or halftone dots.",
+          "unit": null
+        },
+        "data.texture.period": {
+          "evidence": "inferred",
+          "meaning": "Procedural noise period approximating the spatial frequency of the source texture.",
+          "unit": "Display coordinate units"
+        },
+        "data.texture.phase": {
+          "evidence": "inferred",
+          "meaning": "Phase in display coordinates for translating the dot pattern.",
+          "unit": "Display coordinate units"
+        },
+        "data.texture.radius": {
+          "evidence": "inferred",
+          "meaning": "Fitted screen radius of a single texture dot.",
+          "unit": "Display coordinate units"
+        },
+        "data.texture.seed": {
+          "evidence": "implementation",
+          "meaning": "Deterministic texture seed for repeatable rendering.",
+          "unit": null
+        },
+        "data.texture.spacing": {
+          "evidence": "observed",
+          "meaning": "Measurable screen spacing of dots in the dotted variant.",
+          "unit": "Display coordinate units"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Contour and orientation of the mean body",
+          "evidence": "inferred",
+          "fields": [
+            "data.axes",
+            "data.rotation",
+            "data.corner"
+          ],
+          "mapping": "The component approximates the two-dimensional view of the mean tensor with a fitted rounded shape."
+        },
+        {
+          "channel": "Black outer halo",
+          "evidence": "paper",
+          "fields": [
+            "data.halo"
+          ],
+          "mapping": "As scale variation increases, the black halo extends more visibly beyond the mean body’s outline."
+        },
+        {
+          "channel": "Surface texture",
+          "evidence": "paper",
+          "fields": [
+            "data.texture.mode",
+            "data.texture.period",
+            "data.texture.dark",
+            "data.texture.light",
+            "data.texture.spacing"
+          ],
+          "mapping": "One design maps shape standard deviation to Perlin noise frequency. Another uses inverse dot spacing. The first column in Figure 5 is a reference without the illustrated variation."
+        },
+        {
+          "channel": "Angular span of purple sectors",
+          "evidence": "paper",
+          "fields": [
+            "data.orientation"
+          ],
+          "mapping": "Greater directional variation gives wider sectors on screen. The current input stores half the opening angle."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "These parameters govern composition and repeatable procedural texture generation.",
+          "role": "Frame center, texture phase, and seed"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Rows distinguish variation types or texture designs. Columns show increasing variation from left to right as part of the panel layout.",
+          "role": "Row and column position"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Overview + Detail Visualization for Ensembles of Diffusion Tensors",
+          "page": 5,
+          "figure": null
+        },
+        {
+          "paper": "Overview + Detail Visualization for Ensembles of Diffusion Tensors",
+          "page": 6,
+          "figure": 5
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "diffusion-variation",
+        "options": {},
+        "example": {
+          "texture": {
+            "mode": "noise",
+            "period": 26.5989,
+            "dark": {
+              "coverage": 0.09699,
+              "contrast": 114.5356
+            },
+            "light": {
+              "coverage": 0.00021,
+              "contrast": 39.0
+            },
+            "seed": 2488
+          }
+        },
+        "encoding": "Keep the rounded projection fixed and use two-scale Perlin noise to show shape variation in Figure 5(b). Period and seed control the spatial field. Set light and dark layer coverage by quantiles and multiply by their respective contrasts. Preserve the main outline.\nScope. The second column of Figure 5(b) shows shape variation with Perlin noise. Fix the mean body, set the scale halo and orientation sector to zero, and evaluate surface texture alone.\nAdditional rendering rules. Invert rotation about center at each original frame pixel center to obtain local coordinates u,v. Use period for grid spacing. Add 0.27 times the double-frequency noise to the fundamental, increasing the second seed by 997. For grid point i,j compute 32-bit hash n by XOR of i×374761393, j×668265263, and seed×1442695041. XOR n with itself shifted right unsigned by 13 bits, then multiply by 1274126177. Use the highest three bits of the low 32 bits to select unit gradients +x, −x, +y, −y, upper left, upper right, lower left, and lower right, in order. Smooth dot products with bilinear interpolation using 6t⁵−15t⁴+10t³. Sort samples satisfying |u|<52 and |v|<23 in ascending order. Select position round(p(N−1)), with p equal to dark coverage at the dark end and 1 minus light coverage at the light end. Disable an end for zero coverage. Use soft transition width 0.014+0.07×the sum of both coverages. Fixed calibration {\"frame\":[165,150],\"center\":[81.3607,73.6819],\"axes\":[74.93,35.42],\"rotation\":43.2,\"corner\":21.57}",
+        "input": "{ \"texture\": { \"mode\": \"noise\"; \"period\": number; \"seed\": number; \"dark\": { \"coverage\": number; \"contrast\": number }; \"light\": { \"coverage\": number; \"contrast\": number } } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { texture: { mode:\"noise\"; period:number; seed:number; dark:{coverage:number;contrast:number}; light:{coverage:number;contrast:number} } }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix the mean body and noise branch from Fig. 5(b). Each field controls texture in the figure. The authors' calibration from statistics to pixels is unavailable.\",\"fields\":{\"texture\":{\"fields\":{\"dark\":{\"fields\":{\"contrast\":{\"max\":160,\"min\":0,\"type\":\"number\"},\"coverage\":{\"max\":0.65,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"light\":{\"fields\":{\"contrast\":{\"max\":120,\"min\":0,\"type\":\"number\"},\"coverage\":{\"max\":0.35,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"mode\":{\"type\":\"enum\",\"values\":[\"noise\"]},\"period\":{\"max\":50,\"min\":4,\"type\":\"number\"},\"seed\":{\"max\":4096,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}},\"states\":{\"empty\":\"Do not generate an empty record.\",\"missing\":\"Provide both variation measures and all texture parameters.\",\"null\":\"All display values must be known.\",\"zero\":\"Zero coverage or contrast hides that light or dark layer. Keep the scale halo and direction sector disabled.\"}},\"fields\":{\"texture\":{\"meaning\":\"Perlin noise settings on the mean body, including period, seed, and light and dark coverage and contrast.\",\"unit\":\"Display pixels, dimensionless quantities and brightness channel values\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "texture": {
+            "type": "object",
+            "fields": {
+              "mode": {
+                "type": "enum",
+                "values": [
+                  "noise"
+                ]
+              },
+              "period": {
+                "type": "number",
+                "min": 4,
+                "max": 50
+              },
+              "seed": {
+                "type": "integer",
+                "min": 0,
+                "max": 4096
+              },
+              "dark": {
+                "type": "object",
+                "fields": {
+                  "coverage": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.65
+                  },
+                  "contrast": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 160
+                  }
+                }
+              },
+              "light": {
+                "type": "object",
+                "fields": {
+                  "coverage": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.35
+                  },
+                  "contrast": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 120
+                  }
+                }
+              }
+            }
+          }
+        },
+        "constraints": "Fix the mean body and noise branch from Fig. 5(b). Each field controls texture in the figure. The authors' calibration from statistics to pixels is unavailable.",
+        "states": {
+          "zero": "Zero coverage or contrast hides that light or dark layer. Keep the scale halo and direction sector disabled.",
+          "null": "All display values must be known.",
+          "missing": "Provide both variation measures and all texture parameters.",
+          "empty": "Do not generate an empty record."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f3e1890d37a9-p006-81b176cc82:8",
+        "referenceSource": {
+          "id": "f3e1890d37a9-p006-81b176cc82:8",
+          "paper": "Overview + Detail Visualization for Ensembles of Diffusion Tensors",
+          "page": 6,
+          "figure": 5,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          131.222,
+          142.283,
+          194.922,
+          200.17
+        ],
+        "bundle": "bundles/50c83365729f158c5e452b38af0e6bbda98bc66315a99f3ce1c6dccfcad89ec5.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "diffusion-variation",
+          "style": {
+            "data": {
+              "frame": [
+                165,
+                150
+              ],
+              "center": [
+                81.3607,
+                73.6819
+              ],
+              "axes": [
+                74.93,
+                35.42
+              ],
+              "rotation": 43.2,
+              "corner": 21.57,
+              "coneRadius": 82.5,
+              "coneCut": 26.5,
+              "halo": 0.0,
+              "orientation": 0.0
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "9220409ffb7ed5c45106868e231f54989db79fd9102fe222ef68e66b74250d00",
+        "imageSHA256": "6d43c8a66f2c69f4f0a320299e08ecd423fbfbd8a4a2b670e71f9004314a1a59"
+      }
+    }
+  }
+}

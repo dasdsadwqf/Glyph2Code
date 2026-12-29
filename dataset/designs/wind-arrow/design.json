@@ -1,0 +1,296 @@
+{
+  "designId": "wind-arrow",
+  "description": {
+    "label": "Wind direction arrow",
+    "checkedComponent": "WindGlyph.vue",
+    "verifiedInstances": 207,
+    "semantics": {
+      "summary": "Arrows point in the direction of horizontal airflow. In the original figure, arrow length shows wind vector magnitude. Current values are relative length proxies from the scan.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One horizontal wind vector measured by a NOAA wind profiler, arranged by time and measurement height. Figures 19 and 17 show the same winds."
+      },
+      "fields": {
+        "bearing": {
+          "evidence": "inferred",
+          "meaning": "Estimated bearing from the end of the shaft to the arrow tip, increasing clockwise with north up and east to the right on the page.",
+          "unit": "°"
+        },
+        "data.display.center": {
+          "evidence": "observed",
+          "meaning": "Registered to the fixed review frame using the centroid of the black connected component in the original embedded image.",
+          "unit": "px"
+        },
+        "data.display.magnitudePx": {
+          "evidence": "paper",
+          "meaning": "Projected arrow length recorded as 0 where the published display indicates an effectively zero value. This is a classification of the published appearance.",
+          "unit": "px"
+        },
+        "data.display.radii": {
+          "evidence": "inferred",
+          "meaning": "Display radii of an equal-area ellipse derived from visible ink area and aspect ratio.",
+          "unit": "px"
+        },
+        "data.layout.effectivelyZeroBelow": {
+          "evidence": "implementation",
+          "meaning": "Caller-specified threshold for effective zero, in the same units as the horizontal components.",
+          "unit": null
+        },
+        "data.record.east": {
+          "evidence": "implementation",
+          "meaning": "Eastward component of the caller's horizontal vector, in the same units as the northward component.",
+          "unit": null
+        },
+        "data.record.north": {
+          "evidence": "implementation",
+          "meaning": "Northward component of the caller's horizontal vector, in the same units as the eastward component.",
+          "unit": null
+        },
+        "data.sourceEvidence.originalBearing": {
+          "evidence": "unknown",
+          "meaning": "Originally measured direction. Zero dots do not encode direction.",
+          "unit": null
+        },
+        "data.sourceEvidence.originalEffectiveZeroThreshold": {
+          "evidence": "unknown",
+          "meaning": "Wind speed threshold used in the publication to identify effective zero.",
+          "unit": null
+        },
+        "data.sourceEvidence.originalSpeed": {
+          "evidence": "unknown",
+          "meaning": "Exact measured wind speed. Effective zero in the publication may include small nonzero values.",
+          "unit": null
+        },
+        "data.sourceEvidence.originalUncertainty": {
+          "evidence": "unknown",
+          "meaning": "Uncertainty of each measurement. The arrow layer in Figure 19 does not encode this attribute.",
+          "unit": null
+        },
+        "kind": {
+          "evidence": "implementation",
+          "meaning": "Identifier arrow for the component's arrow branch.",
+          "unit": null
+        },
+        "magnitude": {
+          "evidence": "inferred",
+          "meaning": "Arrow length parameter fitted to the scanned paper using the registered 800×400 image scale. Neither original wind speeds nor the speed-to-length calibration were obtained.",
+          "unit": "Length fitted to the scanned image"
+        },
+        "referenceMagnitude": {
+          "evidence": "implementation",
+          "meaning": "Default fitted length for the same crop, used to stabilize the SVG viewport.",
+          "unit": "Display length"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Arrow tip direction",
+          "evidence": "paper",
+          "fields": [
+            "bearing"
+          ],
+          "mapping": "The arrow points in the direction of airflow. The original wind chart uses a horizontal wind compass with north up and east to the right."
+        },
+        {
+          "channel": "Arrow length",
+          "evidence": "paper",
+          "fields": [
+            "magnitude"
+          ],
+          "mapping": "The paper scales arrow length by vector magnitude. The individual window uses the fitted length to generate the shaft and head. Absolute wind speed calibration is unknown."
+        },
+        {
+          "channel": "Component layout",
+          "evidence": "implementation",
+          "fields": [
+            "kind",
+            "magnitude",
+            "referenceMagnitude"
+          ],
+          "mapping": "The arrow branch draws relative lengths and sets the viewport from the reference range."
+        },
+        {
+          "channel": "Dot for zero magnitude",
+          "evidence": "paper",
+          "fields": [
+            "data.display.magnitudePx",
+            "data.layout.effectivelyZeroBelow"
+          ],
+          "mapping": "The published chart draws a dot and omits the arrowhead when magnitude is effectively zero. New records can reproduce this state using the caller's threshold."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The panel's horizontal axis shows time and its vertical axis shows height in meters. Individual arrow positions belong to the parent chart layout.",
+          "role": "Time–height grid"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "A separate comparison figure uses another glyph to visualize uncertainty derived from echo intensity.",
+          "role": "Uncertainty glyph in Figure 18"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Glyphs for visualizing uncertainty in vector fields",
+          "page": 11,
+          "figure": 19
+        },
+        {
+          "paper": "Glyphs for visualizing uncertainty in vector fields",
+          "page": 19,
+          "figure": 17
+        },
+        {
+          "paper": "Glyphs for visualizing uncertainty in vector fields",
+          "page": 20,
+          "figure": 19
+        },
+        {
+          "paper": "Glyphs for Visualizing Uncertainty in Vector Fields",
+          "page": 13
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "wind-arrow",
+        "propsType": "{ record: { \"east\": number | null; \"north\": number | null } | null; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "east": 0.09205509265774392,
+            "north": -1.0497475724914165
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Supply two finite components. Never infer direction if either is unknown. The frozen version treats magnitude≤0.06 as effectively zero using a caller-configured threshold.",
+          "fields": {
+            "record": {
+              "fields": {
+                "east": {
+                  "max": 3,
+                  "min": -3,
+                  "nullable": true,
+                  "type": "number"
+                },
+                "north": {
+                  "max": 3,
+                  "min": -3,
+                  "nullable": true,
+                  "type": "number"
+                }
+              },
+              "nullable": true,
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Use null for unobserved values. An empty object does not imply calm wind.",
+            "missing": "Do not omit the record field or any component field. Supply null explicitly for unknowns.",
+            "null": "Draw a question mark at the center if record itself or either component is null.",
+            "zero": "If both components are 0 or magnitude is within the effective zero threshold, draw a black oval dot with unknown direction. A single zero permits an arrow along the other axis."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Eastward and northward components at one time and place. Components or the whole record may be unknown.",
+            "unit": "Common wind speed units with 6 display pixels per unit in the reference"
+          }
+        },
+        "encoding": "Use an arrow to indicate the direction a horizontal wind vector travels and its strength. Use an elliptical dot for a valid calm reading.\nCompute magnitude as hypot(east,north). Convert atan2(east,north) to a clockwise bearing with north at 0° and east at 90°. For positive speed use arrow length 6×magnitude. Draw a dot for valid zero wind and a question mark for unknown wind.\nUse an 80×65 viewport, local center (38,33) and both calm dot radii 2. Reuse the arrow-record branch of WindGlyph. For nonzero winds set the arrow tail at −5 relative to the center, line width 1.82, head length min(4,arrow length/2) and half-width min(2.2,0.33×arrow length). A separate layout calibrated to the printed calm dot is available for source comparison.\nThe following rendering rules take precedence over the summary. Center the unknown-state question mark horizontally and vertically at the local center, size 12 and color #555555. The public example uses viewBox 0 0 80 65. Apply any specified data-dependent frame expansion."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "nullable": true,
+            "fields": {
+              "east": {
+                "type": "number",
+                "min": -3,
+                "max": 3,
+                "nullable": true
+              },
+              "north": {
+                "type": "number",
+                "min": -3,
+                "max": 3,
+                "nullable": true
+              }
+            }
+          }
+        },
+        "constraints": "Supply two finite components. Never infer direction if either is unknown. The frozen version treats magnitude≤0.06 as effectively zero using a caller-configured threshold.",
+        "states": {
+          "zero": "If both components are 0 or magnitude is within the effective zero threshold, draw a black oval dot with unknown direction. A single zero permits an arrow along the other axis.",
+          "null": "Draw a question mark at the center if record itself or either component is null.",
+          "missing": "Do not omit the record field or any component field. Supply null explicitly for unknowns.",
+          "empty": "Use null for unobserved values. An empty object does not imply calm wind."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "4af1c4d354fc-p020-5f862c14bb:9",
+        "referenceSource": {
+          "id": "4af1c4d354fc-p020-5f862c14bb:9",
+          "paper": "Glyphs for visualizing uncertainty in vector fields",
+          "page": 20,
+          "figure": 19,
+          "panel": "item crop in panel :9"
+        },
+        "referenceRectangle": [
+          360,
+          146,
+          365,
+          151
+        ],
+        "bundle": "bundles/6d33bc58562acf5c25ac699314d442dcc0f3d3badec904575bb7e56646c4c44d.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "wind-arrow",
+          "style": {
+            "kind": "arrow-record",
+            "arrowRecord": {
+              "inputKind": "record",
+              "frame": [
+                80,
+                65
+              ],
+              "layout": {
+                "center": [
+                  38,
+                  33
+                ],
+                "radii": [
+                  2,
+                  2
+                ],
+                "pixelsPerUnit": 6,
+                "effectivelyZeroBelow": 0.06
+              }
+            }
+          },
+          "options": {
+            "recordProp": "arrowRecord"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "80f697d17c0731141453a85e5f0ee9c9dd561e44e4ca3e79d9cdc859fa247de3",
+        "imageSHA256": "6a691adba9a362aaab80f05c43c03e8fb90af8d99cd24a9995801feb1d3bd07d",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

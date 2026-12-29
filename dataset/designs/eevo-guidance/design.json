@@ -1,0 +1,179 @@
+{
+  "designId": "eevo-guidance",
+  "description": {
+    "label": "EEVO · Threshold recommendations",
+    "checkedComponent": "EevoGuidanceGlyph.vue",
+    "verifiedInstances": 15,
+    "semantics": {
+      "summary": "Algorithm colors and left or right arrows suggest the direction of threshold adjustment in an ensemble.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A threshold adjustment recommendation for one embedding algorithm in an ensemble."
+      },
+      "fields": {
+        "arrowScale": {
+          "evidence": "implementation",
+          "meaning": "Drawing scale adapted to the container size.",
+          "unit": null
+        },
+        "embedding": {
+          "evidence": "observed",
+          "meaning": "One of five graph embedding algorithms, encoded with the paper’s palette.",
+          "unit": null
+        },
+        "recommendation": {
+          "evidence": "observed",
+          "meaning": "Decrease, increase, or no visible recommendation. The interface also accepts bidirectional and unknown states.",
+          "unit": null
+        },
+        "sourceEvidence.originalThresholds": {
+          "evidence": "unknown",
+          "meaning": "Algorithm thresholds, original performance differences, recommendation choices, and specific reasons for absent arrows.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Color patch fill and direction",
+          "evidence": "paper",
+          "fields": [
+            "embedding",
+            "recommendation"
+          ],
+          "mapping": "Color identifies the embedding algorithm. Left suggests lowering the threshold and right raising it. A blank patch means only that no direction is visible in the publication."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The cell belongs to the ensemble table. Arrow size encodes neither threshold change magnitude nor performance gain.",
+          "role": "Cell borders and arrow size"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visually Guided Network Reconstruction Using Multiple Embeddings",
+          "page": 4,
+          "figure": 5,
+          "pdfSha256": "8fd690ba8ab963b51fe2cfa1841f655d1ea464c4d66e18b31e8011a5a46580c6"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "eevo-guidance",
+        "options": {
+          "frame": [
+            117,
+            121
+          ],
+          "box": [
+            8,
+            7,
+            107,
+            111
+          ],
+          "arrowScale": 1,
+          "embeddingColors": [
+            "#a8cee2",
+            "#cab3d5",
+            "#f99b9b",
+            "#fcbe75",
+            "#917655"
+          ],
+          "embeddingNames": [
+            "Node2Vec",
+            "RandNE",
+            "NetMF",
+            "BoostNE",
+            "Laplace"
+          ],
+          "arrow": {
+            "length": 0.52,
+            "headLength": 0.16,
+            "headHalfHeight": 0.15,
+            "shaftHeight": 0.075,
+            "centerX": 0.495,
+            "centerY": 0.465,
+            "color": "#ffffe6"
+          }
+        },
+        "example": {
+          "embedding": 0,
+          "recommendation": "lower"
+        },
+        "encoding": "In the fixed options.frame draw a filled square using options.box. Look up embedding in the fixed five-color palette. Use options.arrow proportions for a fixed-size short shaft and triangular head. Point left for lower, right for raise, and leave blank for none. Keep shaft and head colors fixed. Omit table lines, neighboring cells, and annotations. Do not derive scores or vary arrow size quantitatively.\nScope. One colored recommendation cell in the high-score table of Figure 5. Use the fixed algorithm colors in Figure 1. Figure 5 confirms that left lowers the threshold and right raises it. A blank cell means only that no direction is displayed, for an unknown reason. Arrow size is fixed in this layout.",
+        "input": "{ \"embedding\": number; \"recommendation\": \"lower\" | \"raise\" | \"none\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { embedding:0|1|2|3|4; recommendation:\"lower\"|\"raise\"|\"none\" }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fixed layout. A blank records the layout only and implies neither equal scores nor lack of improvement on both sides.\",\"fields\":{\"embedding\":{\"max\":4,\"min\":0,\"type\":\"integer\"},\"recommendation\":{\"type\":\"enum\",\"values\":[\"lower\",\"raise\",\"none\"]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"embedding=0 denotes Node2Vec.\"}},\"fields\":{\"embedding\":{\"meaning\":\"Fixed color indices of five published algorithms.\",\"unit\":\"Nominal category\"},\"recommendation\":{\"meaning\":\"Suggested direction, limited to left, right or blank.\",\"unit\":\"Nominal category\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "embedding": {
+            "type": "integer",
+            "min": 0,
+            "max": 4
+          },
+          "recommendation": {
+            "type": "enum",
+            "values": [
+              "lower",
+              "raise",
+              "none"
+            ]
+          }
+        },
+        "constraints": "Fixed layout. A blank records the layout only and implies neither equal scores nor lack of improvement on both sides.",
+        "states": {
+          "zero": "embedding=0 denotes Node2Vec.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "8fd690ba8ab9-p004-f9bbf71196:1",
+        "referenceSource": {
+          "id": "8fd690ba8ab9-p004-f9bbf71196:1",
+          "paper": "Visually Guided Network Reconstruction Using Multiple Embeddings",
+          "page": 4,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          16,
+          15,
+          65,
+          66
+        ],
+        "bundle": "bundles/ede75b71f50cf54ead8fdd67d299b4f4742f065ddc4493c3e36cbd1051ff4ef1.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "eevo-guidance",
+          "style": {
+            "data": {
+              "frame": [
+                117,
+                121
+              ],
+              "box": [
+                8,
+                7,
+                107,
+                111
+              ],
+              "arrowScale": 1
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "fa2bc11e7f34ee22ba1b0cd164ecbf1028c8729dce76290f99820d4281fd9b08",
+        "imageSHA256": "a69fc8de4453e005c9956c2d03b145587bcf60a09125f77cfecb9d83c725c942"
+      }
+    }
+  }
+}

@@ -1,0 +1,435 @@
+{
+  "designId": "ensemble-component",
+  "description": {
+    "label": "EnsembleLens · Component weights",
+    "checkedComponent": "EnsembleCorrelationGlyph.vue",
+    "verifiedInstances": 12,
+    "semantics": {
+      "summary": "The red background of a single-component card on the diagonal indicates the component's weight in the ensemble detector.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One ensemble anomaly detector component on the diagonal of a correlation matrix."
+      },
+      "fields": {
+        "diskTone": {
+          "evidence": "observed",
+          "meaning": "sRGB base color measured from the central disk in the publication. For Figure 7, excluding the black number and blended pixels yields pale gold. The card background still indicates weight. Earlier acceptance checks covered only the weight color.",
+          "unit": "sRGB"
+        },
+        "label": {
+          "evidence": "observed",
+          "meaning": "Component label read from the matrix, such as C1 or D1.",
+          "unit": null
+        },
+        "sourceEvidence.originalComponentWeight": {
+          "evidence": "unknown",
+          "meaning": "Numerical weight, actual inputs and score data for this component in the original dataset and experiment.",
+          "unit": null
+        },
+        "sourceEvidence.originalOutlierIds": {
+          "evidence": "unknown",
+          "meaning": "Identities of the top twenty outliers for the component.",
+          "unit": null
+        },
+        "sourceEvidence.originalRankScores": {
+          "evidence": "unknown",
+          "meaning": "Original ranking scores assigned by the component to each outlier.",
+          "unit": null
+        },
+        "weightTone": {
+          "evidence": "observed",
+          "meaning": "Display value from 0 to 1 estimated by inverting the printed background color. It cannot be taken directly as the original algorithmic weight.",
+          "unit": "Relative red color scale"
+        },
+        "publicationAppearance.cardRect": {
+          "evidence": "observed",
+          "unit": "Native image pixels",
+          "meaning": "Bounding rectangle of the card background. Remaining whitespace in the window belongs to the publication layout."
+        },
+        "publicationAppearance.sourceGuides": {
+          "evidence": "inferred",
+          "unit": "Native image pixels",
+          "meaning": "Display sample positions and local stroke widths for equal-rank connections on the diagonal, checked against the other half of the glyph."
+        },
+        "publicationAppearance.sourceGuides.projection": {
+          "meaning": "The twenty thin equal-rank lines in Figure 7 use equally spaced angles projected onto vertical positions on the disk. Stroke compositing parameters describe the published appearance only.",
+          "unit": null,
+          "evidence": "inferred"
+        },
+        "publicationAppearance.labelFontFamily": {
+          "meaning": "Display font for the printed D1 label, checked against the fixed source window. A fallback is used if the system font is unavailable.",
+          "unit": null,
+          "evidence": "implementation"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Card background from light to dark red",
+          "evidence": "paper",
+          "fields": [
+            "weightTone"
+          ],
+          "mapping": "In the original system, light red indicates a lower weight and dark red a higher one. The current display uses a fitted position on the background color scale."
+        },
+        {
+          "channel": "Disk label",
+          "evidence": "observed",
+          "fields": [
+            "label"
+          ],
+          "mapping": "The original printed number identifies the matrix component."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Disk color and rim preserve the current diagonal layout. The component retains zero-length edge bars and placeholder pairs in matching slots from the paired renderer. They cannot recover samples or rankings.",
+          "role": "Central disk, ring, zero-length edge bars and same-slot connections"
+        },
+        {
+          "evidence": "observed",
+          "role": "Whitespace around the card",
+          "meaning": "Whitespace outside the card rectangle serves layout purposes."
+        },
+        {
+          "role": "Adjacent explanatory arrows in Figure 7",
+          "evidence": "observed",
+          "meaning": "Arrows cross matrix cells to indicate locations discussed in the text. They remain in the original PDF and require no component input."
+        }
+      ],
+      "sources": [
+        {
+          "paper": "EnsembleLens: Ensemble-based Visual Exploration of Anomaly Detection Algorithms with Multidimensional Data",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "e53f4a04ab2d739026c651ca8bd54d69682b7233233973a6159fd6b94c28b971"
+        },
+        {
+          "paper": "EnsembleLens: Ensemble-based Visual Exploration of Anomaly Detection Algorithms with Multidimensional Data",
+          "page": 8,
+          "figure": 7,
+          "pdfSha256": "e53f4a04ab2d739026c651ca8bd54d69682b7233233973a6159fd6b94c28b971"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ensemble-component",
+        "options": {},
+        "example": {
+          "label": "C1",
+          "weightTone": 0.05882
+        },
+        "encoding": "Use a standalone card to show a detector’s identity and weight shade within an anomaly detection ensemble.\nCenter the identifier in the disk, preserving label size, font, and transform.\nFill the card with RGB(255, round(255×(1−weightTone)), round(255×(1−weightTone))).\nA disk within a ring, thin line, and identifier on a diagonal card indicate the same component. Reuse published parameters for links between matching positions and the fixed component layout.\nScope. The diagonal C1 card in Figure 5. The identifier distinguishes categories. Light to dark red card fill indicates the component’s weight.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[60.2289,58.9583],\"radius\":41.3719,\"ringWidth\":6.8,\"diskRadius\":36.4759,\"rankWidth\":2.9,\"publicationAppearance.labelOffset\":[0.6,-0.6],\"publicationAppearance.labelFontSize\":33.4,\"publicationAppearance.labelScaleX\":1.06,\"publicationAppearance.labelStrokeWidth\":0.44,\"publicationAppearance.cardRect\":[1,0,119,118]}. The public example uses viewBox 0 0 119 119. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"label\": \"C1\" | \"C2\" | \"C3\"; \"weightTone\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { label: string; weightTone: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Provide a finite tint in [0,1] and an ID. Do not infer raw weights from background color.\",\"fields\":{\"label\":{\"type\":\"enum\",\"values\":[\"C1\",\"C2\",\"C3\"]},\"weightTone\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero tint gives a white background.\"}},\"fields\":{\"label\":{\"meaning\":\"Component ID on the matrix diagonal\",\"unit\":\"Identifier string\"},\"weightTone\":{\"meaning\":\"Relative weight display proxy derived from the printed card color\",\"unit\":\"Normalized red intensity\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "label": {
+            "type": "enum",
+            "values": [
+              "C1",
+              "C2",
+              "C3"
+            ]
+          },
+          "weightTone": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Provide a finite tint in [0,1] and an ID. Do not infer raw weights from background color.",
+        "states": {
+          "zero": "Zero tint gives a white background.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e53f4a04ab2d-p006-008c3483b7:1",
+        "referenceSource": {
+          "id": "e53f4a04ab2d-p006-008c3483b7:1",
+          "paper": "EnsembleLens: Ensemble-based Visual Exploration of Anomaly Detection Algorithms with Multidimensional Data",
+          "page": 6,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          16,
+          22,
+          76,
+          82
+        ],
+        "bundle": "bundles/50c83365729f158c5e452b38af0e6bbda98bc66315a99f3ce1c6dccfcad89ec5.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ensemble-component",
+          "style": {
+            "data": {
+              "frame": [
+                119,
+                119
+              ],
+              "center": [
+                60.2289,
+                58.9583
+              ],
+              "radius": 41.3719,
+              "ringWidth": 6.8,
+              "diskRadius": 36.4759,
+              "rankWidth": 2.9,
+              "startAngle": -63.0,
+              "endAngle": 75.0,
+              "barScale": 21.0,
+              "left": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "right": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "matches": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  5,
+                  5
+                ],
+                [
+                  6,
+                  6
+                ],
+                [
+                  7,
+                  7
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  9,
+                  9
+                ],
+                [
+                  10,
+                  10
+                ],
+                [
+                  11,
+                  11
+                ],
+                [
+                  12,
+                  12
+                ],
+                [
+                  13,
+                  13
+                ],
+                [
+                  14,
+                  14
+                ],
+                [
+                  15,
+                  15
+                ],
+                [
+                  16,
+                  16
+                ],
+                [
+                  17,
+                  17
+                ],
+                [
+                  18,
+                  18
+                ],
+                [
+                  19,
+                  19
+                ]
+              ],
+              "correlation": 1.0,
+              "diskTone": [
+                249,
+                217,
+                151
+              ],
+              "publicationAppearance": {
+                "labelOffset": [
+                  0.6,
+                  -0.6000000000000001
+                ],
+                "labelFontSize": 33.4,
+                "labelScaleX": 1.06,
+                "labelStrokeWidth": 0.44,
+                "matchStrokeWidth": 1.0756693999999998,
+                "matchOpacity": 0.31,
+                "cardRect": [
+                  1,
+                  0,
+                  119,
+                  118
+                ],
+                "sourceGuides": {
+                  "params": [
+                    2.960050205274403,
+                    37.15794398669502,
+                    -1.2484024591566438,
+                    0.6095532687932127,
+                    19.084293066835883
+                  ],
+                  "intervals": [
+                    [
+                      -33.9583,
+                      -31.9583
+                    ],
+                    [
+                      -29.9583,
+                      -27.9583
+                    ],
+                    [
+                      -26.9583,
+                      -23.9583
+                    ],
+                    [
+                      -23.9583,
+                      -20.9583
+                    ],
+                    [
+                      -18.9583,
+                      -15.958300000000001
+                    ],
+                    [
+                      -15.958300000000001,
+                      -12.958300000000001
+                    ],
+                    [
+                      -11.958300000000001,
+                      -9.958300000000001
+                    ],
+                    [
+                      -6.958300000000001,
+                      -4.958300000000001
+                    ],
+                    [
+                      -2.9583000000000013,
+                      -1.9583000000000013
+                    ],
+                    [
+                      -0.9583000000000013,
+                      1.0416999999999987
+                    ],
+                    [
+                      3.0416999999999987,
+                      5.041699999999999
+                    ],
+                    [
+                      8.041699999999999,
+                      10.041699999999999
+                    ],
+                    [
+                      11.041699999999999,
+                      13.041699999999999
+                    ],
+                    [
+                      15.041699999999999,
+                      18.0417
+                    ],
+                    [
+                      19.0417,
+                      22.0417
+                    ],
+                    [
+                      22.0417,
+                      25.0417
+                    ],
+                    [
+                      27.0417,
+                      30.0417
+                    ],
+                    [
+                      31.0417,
+                      33.0417
+                    ],
+                    null,
+                    null
+                  ]
+                }
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ae33208d6501c1b8986ee8e65d4d238ea1c9606895075e66faa06377c34796a1",
+        "imageSHA256": "737bb06f9744bb3dd23a30c9e0d3f861930283359caf9d5301b152005e10c9b7"
+      }
+    }
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "designId": "stress-solid",
+  "description": {
+    "label": "Principal stress · Superquadric",
+    "checkedComponent": "StressSolidGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "Superquadrics show local stress tensor shape, principal directions and differences between vessel layers.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A local stress tensor in a vessel wall, or a corresponding inner–outer wall pair."
+      },
+      "fields": {
+        "layers[].axes": {
+          "evidence": "implementation",
+          "meaning": "Relative semiaxes fitted to the printed outline.",
+          "unit": null
+        },
+        "layers[].view": {
+          "evidence": "implementation",
+          "meaning": "Estimated projection orientation.",
+          "unit": "°"
+        },
+        "layers[].wall": {
+          "evidence": "paper",
+          "meaning": "Whether the surface represents the inner or outer wall.",
+          "unit": null
+        },
+        "originalStressTensor": {
+          "evidence": "unknown",
+          "meaning": "Original eigenvalues, eigenvectors, tensor or precise projection view.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Surface and principal directions",
+          "evidence": "paper",
+          "fields": [
+            "layers[].axes",
+            "layers[].view"
+          ],
+          "mapping": "The paper derives Westin shape measures from eigenvalues and orients the shape along the first principal direction. Presets in this group fit geometry and pose to printed outlines."
+        },
+        {
+          "channel": "Layer colors",
+          "evidence": "paper",
+          "fields": [
+            "layers[].wall"
+          ],
+          "mapping": "Yellow and blue tones distinguish the inner and outer walls, respectively."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Aid perception of the surface in three dimensions and provide window context. A single view leaves depth ambiguous.",
+          "role": "Lighting, end shading and adjacent surfaces"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Glyph-Based Comparative Stress Tensor Visualization in Cerebral Aneurysms",
+          "page": 2,
+          "figure": 1,
+          "pdfSha256": "902db045b9d2c732e95306bae169e8dc21efea4aed7d15f7f051459ac6db6b79"
+        },
+        {
+          "paper": "Glyph-Based Comparative Stress Tensor Visualization in Cerebral Aneurysms",
+          "page": 3,
+          "figure": 2,
+          "pdfSha256": "902db045b9d2c732e95306bae169e8dc21efea4aed7d15f7f051459ac6db6b79"
+        },
+        {
+          "paper": "Glyph-Based Comparative Stress Tensor Visualization in Cerebral Aneurysms",
+          "page": 5,
+          "figure": 4,
+          "pdfSha256": "902db045b9d2c732e95306bae169e8dc21efea4aed7d15f7f051459ac6db6b79"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "stress-solid",
+        "options": {},
+        "example": {
+          "layers": [
+            {
+              "wall": "outer",
+              "center": [
+                97.49,
+                107.76
+              ],
+              "axes": [
+                98.31,
+                45.41,
+                9.0
+              ],
+              "view": [
+                26.688,
+                33.48,
+                -68.578
+              ],
+              "color": "#7996bc",
+              "endColor": "#394659",
+              "opacity": 0.89
+            },
+            {
+              "wall": "inner",
+              "center": [
+                97.91,
+                106.08
+              ],
+              "axes": [
+                62.75,
+                28.05,
+                5.0
+              ],
+              "view": [
+                21.099,
+                40.032,
+                -58.768
+              ],
+              "color": "#dfd551",
+              "endColor": "#7f791e",
+              "opacity": 0.83
+            }
+          ]
+        },
+        "encoding": "Use superquadrics to show local stress tensor shape, principal directions and differences between vessel layers.\nSort the axes and derive superquadric exponents from linearity and planarity. Give the two walls distinct body colors and darker end caps. Composite them according to the camera and opacity.\nUse the wall category colors and background from the original 197×208 crop in Fig. 1. The evaluation canvas retains the relative wall positions and source frame, expanding to actual polygon and stroke bounds on overflow. The original preview keeps the source crop. Reconstruct relative scales and rotation angles from the display model. axes has no physical units. The third semiaxis, view and opacity are fitted to the image. Lighting and cap boundaries use approximations from the reference implementation.\nScope. Fig. 1(b) compares superquadrics for inner and outer vessel walls. Section 6.3.1 on p. 5 uses Westin measures for exponents. The inner wall is yellow and the outer wall blue, each with dark ends.",
+        "input": "{ \"layers\": [{ \"wall\": \"outer\"; \"center\": [number, number]; \"axes\": [number, number, number]; \"view\": [number, number, number]; \"color\": \"#7996bc\"; \"endColor\": \"#394659\"; \"opacity\": number }, { \"wall\": \"inner\"; \"center\": [number, number]; \"axes\": [number, number, number]; \"view\": [number, number, number]; \"color\": \"#dfd551\"; \"endColor\": \"#7f791e\"; \"opacity\": number }] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {layers:StressSolidLayer[]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix an outer and an inner layer with published colors. Keep axes positive. Configure orientation and body opacity separately.\",\"fields\":{\"layers\":{\"items\":[{\"fields\":{\"axes\":{\"items\":[{\"max\":105,\"min\":55,\"type\":\"number\"},{\"max\":50,\"min\":14,\"type\":\"number\"},{\"max\":12,\"min\":3,\"type\":\"number\"}],\"type\":\"tuple\"},\"center\":{\"items\":[{\"max\":110,\"min\":86,\"type\":\"number\"},{\"max\":120,\"min\":95,\"type\":\"number\"}],\"type\":\"tuple\"},\"color\":{\"type\":\"enum\",\"values\":[\"#7996bc\"]},\"endColor\":{\"type\":\"enum\",\"values\":[\"#394659\"]},\"opacity\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"view\":{\"items\":[{\"max\":50,\"min\":0,\"type\":\"number\"},{\"max\":55,\"min\":18,\"type\":\"number\"},{\"max\":-28,\"min\":-90,\"type\":\"number\"}],\"type\":\"tuple\"},\"wall\":{\"type\":\"enum\",\"values\":[\"outer\"]}},\"type\":\"object\"},{\"fields\":{\"axes\":{\"items\":[{\"max\":105,\"min\":55,\"type\":\"number\"},{\"max\":50,\"min\":14,\"type\":\"number\"},{\"max\":12,\"min\":3,\"type\":\"number\"}],\"type\":\"tuple\"},\"center\":{\"items\":[{\"max\":110,\"min\":86,\"type\":\"number\"},{\"max\":120,\"min\":95,\"type\":\"number\"}],\"type\":\"tuple\"},\"color\":{\"type\":\"enum\",\"values\":[\"#dfd551\"]},\"endColor\":{\"type\":\"enum\",\"values\":[\"#7f791e\"]},\"opacity\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"view\":{\"items\":[{\"max\":50,\"min\":0,\"type\":\"number\"},{\"max\":55,\"min\":18,\"type\":\"number\"},{\"max\":-28,\"min\":-90,\"type\":\"number\"}],\"type\":\"tuple\"},\"wall\":{\"type\":\"enum\",\"values\":[\"inner\"]}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject empty wall layers.\",\"missing\":\"Require data for both layers.\",\"null\":\"No unknown shapes.\",\"zero\":\"Zero opacity hides the corresponding wall layer.\"}},\"fields\":{\"layers\":{\"meaning\":\"Projected principal semiaxes, camera orientation and palette for both wall types.\",\"unit\":\"Relative display length, degrees and style\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "layers": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "wall": {
+                    "type": "enum",
+                    "values": [
+                      "outer"
+                    ]
+                  },
+                  "center": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 86,
+                        "max": 110
+                      },
+                      {
+                        "type": "number",
+                        "min": 95,
+                        "max": 120
+                      }
+                    ]
+                  },
+                  "axes": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 55,
+                        "max": 105
+                      },
+                      {
+                        "type": "number",
+                        "min": 14,
+                        "max": 50
+                      },
+                      {
+                        "type": "number",
+                        "min": 3,
+                        "max": 12
+                      }
+                    ]
+                  },
+                  "view": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 50
+                      },
+                      {
+                        "type": "number",
+                        "min": 18,
+                        "max": 55
+                      },
+                      {
+                        "type": "number",
+                        "min": -90,
+                        "max": -28
+                      }
+                    ]
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#7996bc"
+                    ]
+                  },
+                  "endColor": {
+                    "type": "enum",
+                    "values": [
+                      "#394659"
+                    ]
+                  },
+                  "opacity": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "wall": {
+                    "type": "enum",
+                    "values": [
+                      "inner"
+                    ]
+                  },
+                  "center": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 86,
+                        "max": 110
+                      },
+                      {
+                        "type": "number",
+                        "min": 95,
+                        "max": 120
+                      }
+                    ]
+                  },
+                  "axes": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 55,
+                        "max": 105
+                      },
+                      {
+                        "type": "number",
+                        "min": 14,
+                        "max": 50
+                      },
+                      {
+                        "type": "number",
+                        "min": 3,
+                        "max": 12
+                      }
+                    ]
+                  },
+                  "view": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 50
+                      },
+                      {
+                        "type": "number",
+                        "min": 18,
+                        "max": 55
+                      },
+                      {
+                        "type": "number",
+                        "min": -90,
+                        "max": -28
+                      }
+                    ]
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#dfd551"
+                    ]
+                  },
+                  "endColor": {
+                    "type": "enum",
+                    "values": [
+                      "#7f791e"
+                    ]
+                  },
+                  "opacity": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Fix an outer and an inner layer with published colors. Keep axes positive. Configure orientation and body opacity separately.",
+        "states": {
+          "zero": "Zero opacity hides the corresponding wall layer.",
+          "null": "No unknown shapes.",
+          "missing": "Require data for both layers.",
+          "empty": "Reject empty wall layers."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "902db045b9d2-p002-5ab30ee39b:1",
+        "referenceSource": {
+          "id": "902db045b9d2-p002-5ab30ee39b:1",
+          "paper": "Glyph-Based Comparative Stress Tensor Visualization in Cerebral Aneurysms",
+          "page": 2,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          273.4,
+          44.86,
+          371.21,
+          148.04
+        ],
+        "bundle": "bundles/d39aa3c57a5933cc7e1eee7bfa6e8e8cf4dbd7a885ba803487645f42038d744b.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "stress-solid",
+          "style": {
+            "data": {
+              "frame": [
+                197,
+                208
+              ]
+            },
+            "fitViewport": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "7b13f338c3e295083345cf6d71f4b82a1f02ab2c24a263539869483c580141c2",
+        "imageSHA256": "043f5502025b02f156442f4a5536a17967862a5306ba1dcbb8048b4eccad88ca"
+      }
+    }
+  }
+}

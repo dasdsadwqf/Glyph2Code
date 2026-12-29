@@ -1,0 +1,267 @@
+{
+  "designId": "uncertain-tensor",
+  "description": {
+    "label": "Uncertain second-order tensor",
+    "checkedComponent": "UncertainTensorGlyph.vue",
+    "verifiedInstances": 41,
+    "semantics": {
+      "summary": "The mean of a symmetric second-order tensor determines the main shape. A shell representing uncertainty along the surface normal or a set of comparison shapes shows covariance.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A random symmetric second-order tensor at a spatial location or in a synthetic example."
+      },
+      "fields": {
+        "data.camera": {
+          "evidence": "implementation",
+          "meaning": "Viewing parameters for rendering the three-dimensional surface.",
+          "unit": null
+        },
+        "data.comparison": {
+          "evidence": "implementation",
+          "meaning": "Option to switch to a radial comparison view.",
+          "unit": "Mode"
+        },
+        "data.covariance": {
+          "evidence": "paper",
+          "meaning": "The 6×6 covariance matrix in Mandel coordinates. Units are the squared tensor units where the original figure specifies them.",
+          "unit": null
+        },
+        "data.eigenmode.direction": {
+          "evidence": "paper",
+          "meaning": "Symmetric covariance mode direction in six Mandel coordinates.",
+          "unit": null
+        },
+        "data.eigenmode.eigenvalue": {
+          "evidence": "paper",
+          "meaning": "Eigenvalue of the covariance mode.",
+          "unit": null
+        },
+        "data.family": {
+          "evidence": "implementation",
+          "meaning": "Ellipsoid, superquadric or existing interpolated comparison shape.",
+          "unit": "Category"
+        },
+        "data.light": {
+          "evidence": "implementation",
+          "meaning": "Shading direction for surface facets, used to reconstruct the published view.",
+          "unit": null
+        },
+        "data.mean": {
+          "evidence": "paper",
+          "meaning": "Mean tensor in six Mandel coordinates. The first three entries are diagonal elements and the last three are xy, xz and yz multiplied by √2.",
+          "unit": null
+        },
+        "data.pixelsPerUnit": {
+          "evidence": "implementation",
+          "meaning": "Scale from tensor glyph geometry to display pixels.",
+          "unit": "Pixels per display unit"
+        },
+        "data.uncertainty": {
+          "evidence": "implementation",
+          "meaning": "Scale for shell offset or comparison modes in the component. In frozen instances this may be a visual alignment parameter.",
+          "unit": "Proportion"
+        },
+        "source.originalTensor": {
+          "evidence": "unknown",
+          "meaning": "Unpublished local samples, actual covariance, or unpublished mode directions and perturbations.",
+          "unit": null
+        },
+        "source.originalView": {
+          "evidence": "unknown",
+          "meaning": "Original engine camera, scale, lighting, displacement display gain and exact rendering state.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Main shape, axis directions and scale",
+          "evidence": "paper",
+          "fields": [
+            "data.mean",
+            "data.family"
+          ],
+          "mapping": "The eigensystem of the mean tensor determines principal axes and their ratios. The shape family and eigenvalue spectrum determine the contour near the axes."
+        },
+        {
+          "channel": "Local distance between the shell and the main shape",
+          "evidence": "paper",
+          "fields": [
+            "data.covariance",
+            "data.uncertainty"
+          ],
+          "mapping": "In standard mode, displacement approximately follows the normal to the mean surface. Its magnitude is proportional to √(qᵀCq), where q is the normal sensitivity to the Mandel tensor at that point."
+        },
+        {
+          "channel": "Radial comparison shape",
+          "evidence": "paper",
+          "fields": [
+            "data.comparison",
+            "data.covariance"
+          ],
+          "mapping": "The radial comparison derives from a radial tensor projection and does not follow the surface normal of the mean glyph."
+        },
+        {
+          "channel": "Paired shapes displaced along an eigenmode",
+          "evidence": "paper",
+          "fields": [
+            "data.mean",
+            "data.eigenmode.direction",
+            "data.eigenmode.eigenvalue"
+          ],
+          "mapping": "Comparison mode applies the change from a single mode on either side of the mean tensor."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Display calibration controls viewing orientation and shading. In some figures in the paper, color also indicates the sign of eigenvalues.",
+          "role": "Lighting, camera and view scale"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Towards Glyphs for Uncertain Symmetric Second-Order Tensors",
+          "page": 7,
+          "figure": 6
+        },
+        {
+          "paper": "Towards Glyphs for Uncertain Symmetric Second-Order Tensors",
+          "page": 8,
+          "figure": 7
+        },
+        {
+          "paper": "Towards Glyphs for Uncertain Symmetric Second-Order Tensors",
+          "page": 8,
+          "figure": 8
+        },
+        {
+          "paper": "Towards Glyphs for Uncertain Symmetric Second-Order Tensors",
+          "page": 8,
+          "figure": 9
+        },
+        {
+          "paper": "Towards Glyphs for Uncertain Symmetric Second-Order Tensors",
+          "page": 9,
+          "figure": 11
+        },
+        {
+          "paper": "Towards Glyphs for Uncertain Symmetric Second-Order Tensors",
+          "page": 10,
+          "figure": 13
+        },
+        {
+          "paper": "Towards Glyphs for Uncertain Symmetric Second-Order Tensors",
+          "page": 11,
+          "figure": 14
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "uncertain-tensor",
+        "options": {},
+        "example": {
+          "axes": [
+            1,
+            0.8,
+            0.5
+          ],
+          "zVariance": 0.2
+        },
+        "encoding": "Use a white 275×254 canvas. Draw the mean ellipsoid using three positive diagonal semiaxes a=(ax,ay,az). For a uniformly sampled unit direction u on the sphere, set r=(sum(u_i²/a_i²))^(−1/2) and surface point p=r×u. The outward normal n is the normalized vector with components p_i/a_i². Sensitivity to az is r³×u_z²/az³ multiplied by u·n. Generate the outer layer by moving surface points outward along the normal by 0.5272×sqrt(zVariance)×sensitivity. Omit this layer for zero variance. Use 40 latitude and 80 circumferential divisions, triangulate the mesh, project orthographically and draw the front surface. Fix camera yaw/pitch/roll at [-47.584, 17.9988, 193.3452]° in y/x/z axis order. Use center [139.2817, 125.5992] and 123.9128 px per axis unit, reversing screen y. Base RGB colors are [237,118,82] for the mean and [202,206,208] for the shell. Use light direction [0.65038, 0.30667, 0.69495]. Quantize d=max(0,n·l) to 144 levels, multiply the base color by .57+.43d, then add 75d^10. Draw the mean first and overlay the translucent shell at opacity .36. Apply 1.16-pixel Gaussian softening to both layers.\nScope. The left ellipsoid in Fig. 6, p. 7. The printed mean is (1,0.8,0.5,0,0,0) and covariance diag(0,0,0.2,0,0,0). Only the third principal-axis component has variance. Evaluate only positive diagonal means and this single variance term. The fixed camera, lighting and shell display multiplier are estimates from the printed figure. No original three-dimensional mesh or optical parameters are available.",
+        "input": "{ \"axes\": [number, number, number]; \"zVariance\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { axes: [number,number,number]; zVariance: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Positive diagonal tensor. Only variance on the third axis may be nonzero in the covariance matrix.\",\"fields\":{\"axes\":{\"items\":[{\"max\":1.08,\"min\":0.8,\"type\":\"number\"},{\"max\":0.88,\"min\":0.6,\"type\":\"number\"},{\"max\":0.64,\"min\":0.32,\"type\":\"number\"}],\"type\":\"tuple\"},\"zVariance\":{\"max\":0.36,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"zVariance zero draws the mean without an outer uncertainty shell.\"}},\"fields\":{\"axes\":{\"meaning\":\"Mean tensor components in three coordinate directions.\",\"unit\":\"Relative tensor values from the paper\"},\"zVariance\":{\"meaning\":\"Diagonal covariance entry for the third component.\",\"unit\":\"Squared tensor units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "axes": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0.8,
+                "max": 1.08
+              },
+              {
+                "type": "number",
+                "min": 0.6,
+                "max": 0.88
+              },
+              {
+                "type": "number",
+                "min": 0.32,
+                "max": 0.64
+              }
+            ]
+          },
+          "zVariance": {
+            "type": "number",
+            "min": 0,
+            "max": 0.36
+          }
+        },
+        "constraints": "Positive diagonal tensor. Only variance on the third axis may be nonzero in the covariance matrix.",
+        "states": {
+          "zero": "zVariance zero draws the mean without an outer uncertainty shell.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "390e08a0905a-p007-61a75dbfa6:1",
+        "referenceSource": {
+          "id": "390e08a0905a-p007-61a75dbfa6:1",
+          "paper": "Towards Glyphs for Uncertain Symmetric Second-Order Tensors",
+          "page": 7,
+          "figure": 6
+        },
+        "referenceRectangle": [
+          17,
+          23,
+          134,
+          129
+        ],
+        "bundle": "bundles/54305c49b827f3ac6bc8c1cbda90917d6eb6f609741c6d1a2e11e4e50f539aeb.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "uncertain-tensor",
+          "style": {
+            "data": {
+              "camera": [
+                -47.584,
+                17.9988,
+                193.3452
+              ],
+              "light": [
+                0.65038,
+                0.30667,
+                0.69495
+              ],
+              "pixelsPerUnit": 123.9128,
+              "family": "ellipsoid",
+              "uncertainty": 0.5272,
+              "frame": [
+                275,
+                254
+              ],
+              "center": [
+                139.2817,
+                125.5992
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "4292360e4728919902d5267688fd70a8e999b3ce7f79589d41bff036cf902bbf",
+        "imageSHA256": "9a1c84163a6dd337e883dfbdb6abec431296e995cada56a64076790d4a15777d"
+      }
+    }
+  }
+}

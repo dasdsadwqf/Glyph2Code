@@ -1,0 +1,602 @@
+{
+  "designId": "medicine-rrg",
+  "description": {
+    "label": "Prescription row relationships (RRG)",
+    "checkedComponent": "MedicineRrgGlyph.vue",
+    "verifiedInstances": 6,
+    "semantics": {
+      "summary": "Two adjacent slots and an outline show prescription relationships between one row and selected entities of the other two types.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A focal row in the physician, patient or drug table."
+      },
+      "fields": {
+        "originalClinicalRecords": {
+          "evidence": "unknown",
+          "meaning": "Actual clinical records, times, doses, counts and the authors' original minimum height implementation.",
+          "unit": null
+        },
+        "record.focus": {
+          "evidence": "paper",
+          "meaning": "Focal row type and anonymous example ID.",
+          "unit": null
+        },
+        "record.prescriptions": {
+          "evidence": "paper",
+          "meaning": "Ternary relationship among physician, patient and drug.",
+          "unit": null
+        },
+        "record.selections": {
+          "evidence": "paper",
+          "meaning": "Currently selected sets of row IDs in each of the three tables.",
+          "unit": null
+        },
+        "style.heightPolicy": {
+          "evidence": "implementation",
+          "meaning": "Minimum mark height and proportional scaling method calibrated from printed geometry.",
+          "unit": "px"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Color and slot",
+          "evidence": "paper",
+          "fields": [
+            "record.focus",
+            "record.selections"
+          ],
+          "mapping": "The two slots represent the nonfocal tables. Physicians, patients and drugs use blue, green and orange respectively."
+        },
+        {
+          "channel": "Height",
+          "evidence": "paper",
+          "fields": [
+            "record.focus",
+            "record.prescriptions",
+            "record.selections"
+          ],
+          "mapping": "Slot height indicates the proportion of selected rows in another table sharing a prescription with the focal item. Handle no relationship, no selection and unknown information separately."
+        },
+        {
+          "channel": "Outer border",
+          "evidence": "paper",
+          "fields": [
+            "record.focus",
+            "record.prescriptions",
+            "record.selections"
+          ],
+          "mapping": "Draw a strong border when every pair of selected rows from the other two tables co-occurs with the focal item in at least one prescription."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Slot width, gaps and padding are styling.",
+          "role": "Slot outlines and spacing"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualization of Medicine Prescription Behavior",
+          "page": 4,
+          "figure": 4,
+          "pdfSha256": "f2659782a724ad8915f4d4e079e3c688055878cb0c26cea4c93cedf2ca17c540"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "medicine-rrg",
+        "propsType": "{ record: { \"id\": \"f2659782a724-p004-19666c5a21:1\"; \"focus\": { \"role\": \"physician\"; \"id\": \"d1\" | \"d2\" } | { \"role\": \"patient\"; \"id\": \"p1\" | \"p2\" } | { \"role\": \"medicine\"; \"id\": \"m1\" | \"m2\" }; \"prescriptions\": Array<{ \"physician\": \"d1\" | \"d2\" | \"d3\"; \"patient\": \"p1\" | \"p2\" | \"p3\"; \"medicine\": \"m1\" | \"m2\" | \"m3\" }> | null; \"selections\": { \"physician\": Array<\"d1\" | \"d2\" | \"d3\"> | null; \"patient\": Array<\"p1\" | \"p2\" | \"p3\"> | null; \"medicine\": Array<\"m1\" | \"m2\" | \"m3\"> | null } }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "id": "f2659782a724-p004-19666c5a21:1",
+            "focus": {
+              "role": "physician",
+              "id": "d1"
+            },
+            "prescriptions": [
+              {
+                "physician": "d1",
+                "patient": "p1",
+                "medicine": "m1"
+              },
+              {
+                "physician": "d1",
+                "patient": "p1",
+                "medicine": "m2"
+              }
+            ],
+            "selections": {
+              "physician": [
+                "d1"
+              ],
+              "patient": [
+                "p1"
+              ],
+              "medicine": [
+                "m1",
+                "m2"
+              ]
+            }
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Selected IDs must belong to their tables. Match focus ID to role. Probes use source example roles and IDs. Prescription triples encode relationships only, with no patient identification.",
+          "fields": {
+            "record": {
+              "fields": {
+                "focus": {
+                  "type": "union",
+                  "variants": [
+                    {
+                      "fields": {
+                        "id": {
+                          "type": "enum",
+                          "values": [
+                            "d1",
+                            "d2"
+                          ]
+                        },
+                        "role": {
+                          "type": "enum",
+                          "values": [
+                            "physician"
+                          ]
+                        }
+                      },
+                      "type": "object"
+                    },
+                    {
+                      "fields": {
+                        "id": {
+                          "type": "enum",
+                          "values": [
+                            "p1",
+                            "p2"
+                          ]
+                        },
+                        "role": {
+                          "type": "enum",
+                          "values": [
+                            "patient"
+                          ]
+                        }
+                      },
+                      "type": "object"
+                    },
+                    {
+                      "fields": {
+                        "id": {
+                          "type": "enum",
+                          "values": [
+                            "m1",
+                            "m2"
+                          ]
+                        },
+                        "role": {
+                          "type": "enum",
+                          "values": [
+                            "medicine"
+                          ]
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                },
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "f2659782a724-p004-19666c5a21:1"
+                  ]
+                },
+                "prescriptions": {
+                  "items": {
+                    "fields": {
+                      "medicine": {
+                        "type": "enum",
+                        "values": [
+                          "m1",
+                          "m2",
+                          "m3"
+                        ]
+                      },
+                      "patient": {
+                        "type": "enum",
+                        "values": [
+                          "p1",
+                          "p2",
+                          "p3"
+                        ]
+                      },
+                      "physician": {
+                        "type": "enum",
+                        "values": [
+                          "d1",
+                          "d2",
+                          "d3"
+                        ]
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "maxItems": 8,
+                  "minItems": 0,
+                  "nullable": true,
+                  "type": "array"
+                },
+                "selections": {
+                  "fields": {
+                    "medicine": {
+                      "items": {
+                        "type": "enum",
+                        "values": [
+                          "m1",
+                          "m2",
+                          "m3"
+                        ]
+                      },
+                      "maxItems": 3,
+                      "minItems": 0,
+                      "nullable": true,
+                      "type": "array"
+                    },
+                    "patient": {
+                      "items": {
+                        "type": "enum",
+                        "values": [
+                          "p1",
+                          "p2",
+                          "p3"
+                        ]
+                      },
+                      "maxItems": 3,
+                      "minItems": 0,
+                      "nullable": true,
+                      "type": "array"
+                    },
+                    "physician": {
+                      "items": {
+                        "type": "enum",
+                        "values": [
+                          "d1",
+                          "d2",
+                          "d3"
+                        ]
+                      },
+                      "maxItems": 3,
+                      "minItems": 0,
+                      "nullable": true,
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "An empty selection means nothing is selected.",
+            "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+            "null": "null prescriptions or selections denote unknown information.",
+            "zero": "Omit patches for zero association. Retain visible height for small positive fractions. Use a thick border only if every pair of selected rows across the two other tables co-occurs with the focus in a prescription."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Focus role and ID, prescription triples and current selections per table.",
+            "unit": "Linked IDs, categories and selection sets"
+          }
+        },
+        "encoding": "Summarize co-occurrence in prescriptions between a focal physician, patient or drug and selected rows in the other two tables.\nGive each nonfocal role a separate slot. Its height varies with the number of distinct associated selected rows divided by the number of selected rows. Omit the slot for zero co-occurrences. Keep small positive fractions visible.\nDraw a thick border only if every pair of selected rows, one from each nonfocal table, occurs with the focal item in a common prescription. Color both slots by their corresponding tables. The public example reproduces the relationships in the selected subtables for d1 in Fig. 4.\nAdditional rendering rules. Zero has no height. For a positive normalized value t set height to minHeight+(fullHeight−minHeight)×t. Role determines fill. Use strongStrokeWidth for strong borders and cellStrokeWidth for ordinary ones. Fixed calibration {\"style\":{\"slotWidth\":6.408,\"fullHeight\":8.451,\"minHeight\":1.745,\"heightPolicy\":\"offset\",\"gap\":0,\"padding\":1,\"background\":\"#ffffff\",\"colors\":{\"physician\":\"#9cd2ff\",\"patient\":\"#7eff7e\",\"medicine\":\"#ffbe3e\"},\"cellStrokeColors\":[\"#000000\",\"#000000\"],\"cellStrokeWidth\":0.4,\"strongStrokeWidth\":1.2,\"strongStrokeColor\":\"#000000\"}}\nThe following rendering rules take precedence over the summary. If the prescription list is unknown or empty, retain only an empty SVG with no bars or placeholder text. The public example uses viewBox 0 0 60 44. Apply any specified data-dependent frame expansion."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "f2659782a724-p004-19666c5a21:1"
+                ]
+              },
+              "focus": {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "role": {
+                        "type": "enum",
+                        "values": [
+                          "physician"
+                        ]
+                      },
+                      "id": {
+                        "type": "enum",
+                        "values": [
+                          "d1",
+                          "d2"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "role": {
+                        "type": "enum",
+                        "values": [
+                          "patient"
+                        ]
+                      },
+                      "id": {
+                        "type": "enum",
+                        "values": [
+                          "p1",
+                          "p2"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "role": {
+                        "type": "enum",
+                        "values": [
+                          "medicine"
+                        ]
+                      },
+                      "id": {
+                        "type": "enum",
+                        "values": [
+                          "m1",
+                          "m2"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "prescriptions": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 8,
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "physician": {
+                      "type": "enum",
+                      "values": [
+                        "d1",
+                        "d2",
+                        "d3"
+                      ]
+                    },
+                    "patient": {
+                      "type": "enum",
+                      "values": [
+                        "p1",
+                        "p2",
+                        "p3"
+                      ]
+                    },
+                    "medicine": {
+                      "type": "enum",
+                      "values": [
+                        "m1",
+                        "m2",
+                        "m3"
+                      ]
+                    }
+                  }
+                },
+                "nullable": true
+              },
+              "selections": {
+                "type": "object",
+                "fields": {
+                  "physician": {
+                    "type": "array",
+                    "minItems": 0,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "enum",
+                      "values": [
+                        "d1",
+                        "d2",
+                        "d3"
+                      ]
+                    },
+                    "nullable": true
+                  },
+                  "patient": {
+                    "type": "array",
+                    "minItems": 0,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "enum",
+                      "values": [
+                        "p1",
+                        "p2",
+                        "p3"
+                      ]
+                    },
+                    "nullable": true
+                  },
+                  "medicine": {
+                    "type": "array",
+                    "minItems": 0,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "enum",
+                      "values": [
+                        "m1",
+                        "m2",
+                        "m3"
+                      ]
+                    },
+                    "nullable": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "constraints": "Selected IDs must belong to their tables. Match focus ID to role. Probes use source example roles and IDs. Prescription triples encode relationships only, with no patient identification.",
+        "states": {
+          "zero": "Omit patches for zero association. Retain visible height for small positive fractions. Use a thick border only if every pair of selected rows across the two other tables co-occurs with the focus in a prescription.",
+          "null": "null prescriptions or selections denote unknown information.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "An empty selection means nothing is selected."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f2659782a724-p004-19666c5a21:1",
+        "referenceSource": {
+          "id": "f2659782a724-p004-19666c5a21:1",
+          "paper": "Visualization of Medicine Prescription Behavior",
+          "page": 4,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          19,
+          44,
+          56,
+          71
+        ],
+        "bundle": "bundles/b351c289c1484ab151524e63e4cb80843b95665fa77a8bc7a1a3d103da321b5d.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "medicine-rrg",
+          "style": {
+            "data": {
+              "inputKind": "source-record",
+              "style": {
+                "slotWidth": 6.408,
+                "fullHeight": 8.451,
+                "minHeight": 1.745,
+                "heightPolicy": "offset",
+                "gap": 0,
+                "padding": 1,
+                "background": "#ffffff",
+                "colors": {
+                  "physician": "#9cd2ff",
+                  "patient": "#7eff7e",
+                  "medicine": "#ffbe3e"
+                },
+                "cellStrokeColors": [
+                  "#000000",
+                  "#000000"
+                ],
+                "cellStrokeWidth": 0.4,
+                "strongStrokeWidth": 1.2,
+                "strongStrokeColor": "#000000"
+              },
+              "sourceViewport": {
+                "frame": [
+                  60,
+                  44
+                ],
+                "transform": [
+                  4,
+                  4,
+                  2.670044000000189,
+                  3.4855360000000246
+                ],
+                "clipToFrame": true
+              },
+              "referenceCrop": [
+                0,
+                0,
+                60,
+                44
+              ],
+              "contextCrop": [
+                0,
+                54,
+                880,
+                828
+              ],
+              "atlasSize": [
+                880,
+                882
+              ],
+              "exampleInput": {
+                "record": {
+                  "id": "NEW-f2659782a724-p004-19666c5a21:1",
+                  "focus": {
+                    "role": "physician",
+                    "id": "d1"
+                  },
+                  "prescriptions": [
+                    {
+                      "physician": "d1",
+                      "patient": "p1",
+                      "medicine": "m1"
+                    },
+                    {
+                      "physician": "d1",
+                      "patient": "p1",
+                      "medicine": "m2"
+                    },
+                    {
+                      "physician": "d1",
+                      "patient": "p2",
+                      "medicine": "m1"
+                    },
+                    {
+                      "physician": "d2",
+                      "patient": "p2",
+                      "medicine": "m2"
+                    },
+                    {
+                      "physician": "d3",
+                      "patient": "p3",
+                      "medicine": "m3"
+                    }
+                  ],
+                  "selections": {
+                    "physician": [
+                      "d1"
+                    ],
+                    "patient": [
+                      "p1"
+                    ],
+                    "medicine": [
+                      "m1",
+                      "m2"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "d002f2060dd6df77d421e48d64f90dc67fbf09c26bb153762b28ee5d5dfd6e18",
+        "imageSHA256": "07ca00aa4345c5d78870db5470b2b6b1a7b62d71e3f2d29f723b00df77c995b1",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

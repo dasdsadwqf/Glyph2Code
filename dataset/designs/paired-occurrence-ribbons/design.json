@@ -1,0 +1,433 @@
+{
+  "designId": "paired-occurrence-ribbons",
+  "description": {
+    "label": "Category pairs · Connecting ribbons",
+    "checkedComponent": "PairedOccurrenceGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "Category bars at both ends, co-occurrence ribbons and gray single-ended tails summarize the joint distribution of two categories of records.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A summary of associations between two categories at a left and a right observation endpoint."
+      },
+      "fields": {
+        "layout.pixelsPerUnit": {
+          "evidence": "implementation",
+          "meaning": "Common line width multiplier for adapting to different layouts.",
+          "unit": "Pixels per input unit"
+        },
+        "record.paired": {
+          "evidence": "paper",
+          "meaning": "Four paired quantities ordered from left category to right category. Each quantity has the same value at both ends.",
+          "unit": "Sequencing read counts in Fig. 3 and dimensionless display proportions in Fig. 5."
+        },
+        "record.unpaired": {
+          "evidence": "paper",
+          "meaning": "Four single-ended quantities ordered by endpoint and category, representing records that cover only the corresponding endpoint.",
+          "unit": "Same unit as paired quantities"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Endpoint rectangle height",
+          "evidence": "paper",
+          "fields": [
+            "record.paired",
+            "record.unpaired"
+          ],
+          "mapping": "Each rectangle represents the sum of paired and single-ended quantities for that category at that endpoint. Red and green distinguish the categories."
+        },
+        {
+          "channel": "Ribbon thickness, color and endpoints",
+          "evidence": "observed",
+          "fields": [
+            "record.paired"
+          ],
+          "mapping": "A given quantity has equal thickness at both ends. Same-category ribbons have a solid color. Cross-category ribbons use a horizontal gradient between the two category colors."
+        },
+        {
+          "channel": "Thickness of curved gray tails",
+          "evidence": "paper",
+          "fields": [
+            "record.unpaired"
+          ],
+          "mapping": "Gray tails are proportional to the single-ended quantities and appear outside the endpoint category bars."
+        },
+        {
+          "channel": "Proportional line width scaling",
+          "evidence": "implementation",
+          "fields": [
+            "layout.pixelsPerUnit"
+          ],
+          "mapping": "Thumbnail and expanded versions share paired proportions. Each uses coordinates and line widths registered to the original figure."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The original figure contains values or identifiers to explain the legend or locate examples in the text. The current input records only anonymized visible proportions.",
+          "role": "Published explanatory numbers and endpoint labels"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualizing Co-occurrence of Events in Populations of Viral Genome Sequences",
+          "page": 6,
+          "figure": 3
+        },
+        {
+          "paper": "Visualizing Co-occurrence of Events in Populations of Viral Genome Sequences",
+          "page": 8,
+          "figure": 5
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "paired-occurrence-ribbons",
+        "propsType": "{ record: { \"paired\": [[number, number], [number, number]]; \"unpaired\": [[number, number], [number, number]] } | null; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "paired": [
+              [
+                45,
+                775
+              ],
+              [
+                452,
+                617
+              ]
+            ],
+            "unpaired": [
+              [
+                627,
+                900
+              ],
+              [
+                433,
+                1359
+              ]
+            ]
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Two fixed 2×2 matrices of nonnegative values share a scale. Retain the original window layout for the synthetic example. The frame and actual gaps limit the paired and unpaired stacks on both sides.",
+          "fields": {
+            "record": {
+              "fields": {
+                "paired": {
+                  "items": [
+                    {
+                      "items": [
+                        {
+                          "max": 1500,
+                          "min": 0,
+                          "type": "integer"
+                        },
+                        {
+                          "max": 1500,
+                          "min": 0,
+                          "type": "integer"
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    {
+                      "items": [
+                        {
+                          "max": 1500,
+                          "min": 0,
+                          "type": "integer"
+                        },
+                        {
+                          "max": 1500,
+                          "min": 0,
+                          "type": "integer"
+                        }
+                      ],
+                      "type": "tuple"
+                    }
+                  ],
+                  "type": "tuple"
+                },
+                "unpaired": {
+                  "items": [
+                    {
+                      "items": [
+                        {
+                          "max": 1500,
+                          "min": 0,
+                          "type": "integer"
+                        },
+                        {
+                          "max": 1500,
+                          "min": 0,
+                          "type": "integer"
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    {
+                      "items": [
+                        {
+                          "max": 1500,
+                          "min": 0,
+                          "type": "integer"
+                        },
+                        {
+                          "max": 1500,
+                          "min": 0,
+                          "type": "integer"
+                        }
+                      ],
+                      "type": "tuple"
+                    }
+                  ],
+                  "type": "tuple"
+                }
+              },
+              "nullable": true,
+              "relativeCaps": [
+                {
+                  "max": 4231.582341865647,
+                  "paths": [
+                    [
+                      "paired",
+                      "*",
+                      "*"
+                    ],
+                    [
+                      "unpaired",
+                      0,
+                      "*"
+                    ]
+                  ],
+                  "sum": true
+                },
+                {
+                  "max": 4227.3480154630915,
+                  "paths": [
+                    [
+                      "paired",
+                      "*",
+                      "*"
+                    ],
+                    [
+                      "unpaired",
+                      1,
+                      "*"
+                    ]
+                  ],
+                  "sum": true
+                }
+              ],
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them.",
+            "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+            "null": "A null record means unknown.",
+            "zero": "Zero omits the corresponding ribbon or gray tail. All zeros give empty."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Rows and columns of paired denote left and right categories. Rows of unpaired denote sides and columns denote the two categories.",
+            "unit": "Common nonnegative counts"
+          }
+        },
+        "encoding": "Compare two event classes at two endpoints. Use ribbons for co-occurrences and gray tails for events at only one endpoint.\nScale endpoint totals, ribbons and gray tails by a pixel factor. Give paired ribbons equal thickness at both ends and use a gradient between endpoint colors for cross-class pairs.\nDraw colored category bars at the left and right endpoints. Connect ribbons between the bars and fan gray tails upward or downward near the endpoints according to their relative positions.\nUse a fixed 2036×1696 canvas with left and right endpoints at x=16.127803 and 2019.067982, bar width 197.887281 and top y=184.193363. Category spacing is 165.636999 on the left and 166.984041 on the right. Use a common thickness scale of 0.318124410 pixels per count. Set gray tail angle to 45° and reference radius to 574.942693. Use red #c54141, green #99cf99 and gray #bfbfbf.\nScope. Two-ended category ribbons in Fig. 3. The four paired and four single-end quantities are printed in the paper. Paired counts determine ribbons of equal end thickness and unpaired counts determine gray tails. Endpoint category bars sum both contributions. Printed numbers are explanatory labels. Score the standalone ribbons using the original component's graphical layer.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"layout\":{\"barWidth\":197.887281,\"gap\":[165.636999,166.984041],\"left\":16.127803,\"palette\":[\"#c54141\",\"#99cf99\",\"#bfbfbf\"],\"pixelsPerUnit\":0.318124,\"right\":2019.067982,\"tailAngle\":45,\"tailAspect\":1,\"tailRadius\":574.942693,\"top\":184.193363}}. The public example uses viewBox 0 0 2036 1696. Apply any specified data-dependent frame expansion."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "paired": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 1500
+                      },
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 1500
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 1500
+                      },
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 1500
+                      }
+                    ]
+                  }
+                ]
+              },
+              "unpaired": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 1500
+                      },
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 1500
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 1500
+                      },
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 1500
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "nullable": true,
+            "relativeCaps": [
+              {
+                "paths": [
+                  [
+                    "paired",
+                    "*",
+                    "*"
+                  ],
+                  [
+                    "unpaired",
+                    0,
+                    "*"
+                  ]
+                ],
+                "max": 4231.582341865647,
+                "sum": true
+              },
+              {
+                "paths": [
+                  [
+                    "paired",
+                    "*",
+                    "*"
+                  ],
+                  [
+                    "unpaired",
+                    1,
+                    "*"
+                  ]
+                ],
+                "max": 4227.3480154630915,
+                "sum": true
+              }
+            ]
+          }
+        },
+        "constraints": "Two fixed 2×2 matrices of nonnegative values share a scale. Retain the original window layout for the synthetic example. The frame and actual gaps limit the paired and unpaired stacks on both sides.",
+        "states": {
+          "zero": "Zero omits the corresponding ribbon or gray tail. All zeros give empty.",
+          "null": "A null record means unknown.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "b5933bfb0f02-p006-d514c54b0c:1",
+        "referenceSource": {
+          "id": "b5933bfb0f02-p006-d514c54b0c:1",
+          "paper": "Visualizing Co-occurrence of Events in Populations of Viral Genome Sequences",
+          "page": 6,
+          "figure": 3,
+          "panel": "standalone illustration"
+        },
+        "referenceRectangle": [
+          13,
+          15,
+          522,
+          439
+        ],
+        "bundle": "bundles/1dd4a89ae45fe617755b86abe4bb3a46ca8d8f040e3db999a0c0d4f67386e49a.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "paired-occurrence-ribbons",
+          "style": {
+            "data": {
+              "frame": [
+                2036,
+                1696
+              ],
+              "inputKind": "record",
+              "layout": {
+                "barWidth": 197.887281,
+                "gap": [
+                  165.63699881250915,
+                  166.98404140311794
+                ],
+                "left": 16.127803,
+                "palette": [
+                  "#c54141",
+                  "#99cf99",
+                  "#bfbfbf"
+                ],
+                "pixelsPerUnit": 0.3181244104838049,
+                "right": 2019.067982,
+                "tailAngle": 45,
+                "tailAspect": 1,
+                "tailRadius": 574.942693,
+                "top": 184.19336326780325
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "80a0636527eb6101e0f6b72058674b0cfd2a708686b746b35132fc2ef4e59b7b",
+        "imageSHA256": "680be8098822c3cf26192af1b9493f9bfbadc16af671d6cdfe77569d68c8ab16",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

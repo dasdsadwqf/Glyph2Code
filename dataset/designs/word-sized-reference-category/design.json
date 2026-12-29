@@ -1,0 +1,279 @@
+{
+  "designId": "word-sized-reference-category",
+  "description": {
+    "label": "Inline citation structure categories",
+    "checkedComponent": "WordSizedReferenceCategoryGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Small red symbols beside the text mark two dimensions of classification for group structures in the cited literature.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A citation or a set of citations sharing a classification, labeled by relationships between groups or by group hierarchy."
+      },
+      "fields": {
+        "data.layout.edgeSoftness": {
+          "evidence": "inferred",
+          "meaning": "Optional display parameters for fitting printed edges.",
+          "unit": "Pixels"
+        },
+        "data.layout.glyphBounds": {
+          "evidence": "observed",
+          "meaning": "Symbol position and size estimated from the original figure within the fixed print window.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.record.axis": {
+          "evidence": "paper",
+          "meaning": "Classification axis. overlap indicates whether group memberships overlap, and hierarchy indicates whether groups form a hierarchy.",
+          "unit": null
+        },
+        "data.record.category": {
+          "evidence": "paper",
+          "meaning": "Category on the specified axis, with null indicating unknown. The review authors supplied the classification.",
+          "unit": null
+        },
+        "data.sourceKey": {
+          "evidence": "implementation",
+          "meaning": "Identifier of the fixed crop in the benchmark.",
+          "unit": null
+        },
+        "data.sourceRule": {
+          "evidence": "observed",
+          "meaning": "Black panel border above the crop, part of the publication layout.",
+          "unit": "Pixels at four times PDF scale"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Intersection of rings",
+          "evidence": "paper",
+          "fields": [
+            "data.record.axis",
+            "data.record.category"
+          ],
+          "mapping": "Separate rings indicate disjoint groups and intersecting rings indicate overlapping groups."
+        },
+        {
+          "channel": "Branch topology",
+          "evidence": "paper",
+          "fields": [
+            "data.record.axis",
+            "data.record.category"
+          ],
+          "mapping": "Five vertical lines extending from a shared horizontal bar indicate flat grouping. A tree of tiered links indicates hierarchical grouping."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "All four categories share red ink. Geometry distinguishes the categories.",
+          "role": "Red ink"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "These are fixed parts of the illustration. The paper uses the overall topology to identify the category and does not imply a count of five actual groups.",
+          "role": "Five branch tips"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "The top border belongs to the publication layout. The citation name identifies the work being classified.",
+          "role": "Black top border and inline citation"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Word-Sized Graphics for Scientific Texts",
+          "page": 2,
+          "figure": "Figure 1a"
+        },
+        {
+          "paper": "Word-Sized Graphics for Scientific Texts",
+          "page": 5
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "word-sized-reference-category",
+        "propsType": "{ record: { \"axis\": \"overlap\"; \"category\": \"overlapping\" | \"disjoint\" | null } | { \"axis\": \"hierarchy\"; \"category\": \"flat\" | \"hierarchical\" | null }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "axis": "overlap",
+            "category": "disjoint"
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "overlap accepts overlapping or disjoint. hierarchy accepts flat or hierarchical. Explicit unknown is also permitted.",
+          "fields": {
+            "record": {
+              "type": "union",
+              "variants": [
+                {
+                  "fields": {
+                    "axis": {
+                      "type": "enum",
+                      "values": [
+                        "overlap"
+                      ]
+                    },
+                    "category": {
+                      "type": "enum",
+                      "values": [
+                        "overlapping",
+                        "disjoint",
+                        null
+                      ]
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "fields": {
+                    "axis": {
+                      "type": "enum",
+                      "values": [
+                        "hierarchy"
+                      ]
+                    },
+                    "category": {
+                      "type": "enum",
+                      "values": [
+                        "flat",
+                        "hierarchical",
+                        null
+                      ]
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Reject empty records.",
+            "missing": "Specify the category code and semantic axis together.",
+            "null": "Use null for an unknown category.",
+            "zero": "Categorical inputs do not require numeric zero."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Reference encoding axis and its category.",
+            "unit": "Category"
+          }
+        },
+        "encoding": "Draw a word-sized category reference graphic to illustrate overlap or hierarchy in set relations.\nSeparate rings denote disjoint sets and intersecting rings denote overlap. Parallel branches denote flat structure and tiered branches denote hierarchy.\nUse a shared fixed reference frame around the text and generate the topology by category.\nScope. The disjoint red ring reference in Fig. 1(a). The legend allows four topologies along two axes. The black printed frame is source context only.\nAdditional rendering rules. Map each local cell to glyphBounds. Rings have radius 55, stroke width 20 and center y=65, with first center x=65. Center spacing is 136 for separate rings and 75 for overlapping rings. The respective local widths are 266 and 205, with height 130. The branch cell is 84×52. The five leaves have left edges at 0, 19, 39, 59 and 78 and width 6. In the flat structure use a common top bar of height 6 with leaves descending from y=6. In the hierarchy place the root at x=36 and split into left and right groups at y=15, with branch centers x=13 and 62. At y=32 connect them to the first two and last three leaves, respectively. Leaves descend from y=38. Fixed calibration {\"layout\":{\"frame\":[116,74],\"glyphBounds\":[12,13,95,48]}}."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "object",
+                "fields": {
+                  "axis": {
+                    "type": "enum",
+                    "values": [
+                      "overlap"
+                    ]
+                  },
+                  "category": {
+                    "type": "enum",
+                    "values": [
+                      "overlapping",
+                      "disjoint",
+                      null
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "axis": {
+                    "type": "enum",
+                    "values": [
+                      "hierarchy"
+                    ]
+                  },
+                  "category": {
+                    "type": "enum",
+                    "values": [
+                      "flat",
+                      "hierarchical",
+                      null
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "states": {
+          "zero": "Categorical inputs do not require numeric zero.",
+          "null": "Use null for an unknown category.",
+          "missing": "Specify the category code and semantic axis together.",
+          "empty": "Reject empty records."
+        },
+        "constraints": "overlap accepts overlapping or disjoint. hierarchy accepts flat or hierarchical. Explicit unknown is also permitted."
+      },
+      "reference": {
+        "frozenAnchor": "87b8bbbd192c-p002-18f6bbf599:1",
+        "referenceSource": {
+          "id": "87b8bbbd192c-p002-18f6bbf599:1",
+          "paper": "Word-Sized Graphics for Scientific Texts",
+          "page": 2,
+          "figure": "Figure 1a",
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          630.0,
+          80.27,
+          690.0,
+          118.4
+        ],
+        "bundle": "bundles/c16da04553346fe82ef47b0e317ea85702cb3b0900fad5eb0346fbf89dc38ccc.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "word-sized-reference-category",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "layout": {
+                "frame": [
+                  116,
+                  74
+                ],
+                "glyphBounds": [
+                  12,
+                  13,
+                  95,
+                  48
+                ]
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "1805631c7af790dd0a14ba86a755d1dd44fd4ec963bd2d320242ab8dfcd28391",
+        "imageSHA256": "4c5da802df4bf084f05505ada11f9c9f3a7b6691ef44cfe5315aeeabf9059344",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

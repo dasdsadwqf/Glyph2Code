@@ -28,7 +28,7 @@ watch(() => props.data, input => {
     :data-wheel-mode="model.mode ?? 'unknown'" :data-wheel-theta="model.thetaRadians ?? 'unknown'"
     :data-wheel-mean="model.mean ?? 'unknown'" :data-wheel-variance="model.variance ?? 'unknown'"
     :data-wheel-eigenvalues="model.eigenvalues?.join(' ') ?? 'unknown'" :data-wheel-observed-radius="model.wheel?.radius">
-    <title :id="uid + '-title'">特征值轮和张量曲面</title>
+    <title :id="uid + '-title'">Eigenvalue wheel and tensor surface</title>
     <rect :width="model.frame[0]" :height="model.frame[1]" fill="#ffffff" />
     <g v-if="showWheel && model.wheel?.visibleInFrame" :stroke="model.wheel.color" fill="none" data-eigenvalue-wheel>
       <line :x1="model.wheel.axis[0]" :x2="model.wheel.axis[1]" :y1="model.wheel.center[1]" :y2="model.wheel.center[1]"
@@ -61,6 +61,6 @@ watch(() => props.data, input => {
     </g>
   </svg>
   <p v-if="error" role="alert" data-wheel-error>{{ error }}</p>
-  <p v-else-if="model?.state === 'unknown'" role="status">特征值和矩未知。</p>
-  <p v-else-if="showSurface && model?.surfaceState === 'unsupported-signed'" role="status">此曲面要求三个特征值均大于零。</p>
+  <p v-else-if="model?.state === 'unknown'" role="status">Unknown eigenvalues and moments.</p>
+  <p v-else-if="showSurface && model?.surfaceState === 'unsupported-signed'" role="status">All three eigenvalues must be positive for this surface.</p>
 </template>

@@ -20,7 +20,7 @@ function overlayPoints(part: BurgerPart) {
 </script>
 
 <template>
-  <svg :viewBox="`${-radius} -4 ${radius*2} ${extent+4}`" role="img" aria-label="MetaGlyph 汉堡">
+  <svg :viewBox="`${-radius} -4 ${radius*2} ${extent+4}`" role="img" aria-label="MetaGlyph burger">
     <g v-for="(part,i) in stack" :key="i" :data-ingredient="part.role"
       :opacity="part.role===ironRole ? ironOpacity : undefined">
       <polygon v-if="part.shape==='kite' || part.shape==='triangle'" :points="overlayPoints(part)" :fill="part.color" />

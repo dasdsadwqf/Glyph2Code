@@ -1,0 +1,258 @@
+{
+  "designId": "linear-segment",
+  "description": {
+    "label": "Local linear classification · Segments",
+    "checkedComponent": "LinearSegmentGlyph.vue",
+    "verifiedInstances": 23,
+    "semantics": {
+      "summary": "An inner disk, class ring and outer arc summarize a segment's seeds, coverage and classification accuracy.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One segment in interactive linear segmented dimensionality reduction."
+      },
+      "fields": {
+        "accuracy": {
+          "evidence": "observed",
+          "meaning": "Normalized reading from the outer accuracy arc. Original value unavailable.",
+          "unit": "0–1 angular fraction"
+        },
+        "classes[].color": {
+          "evidence": "observed",
+          "meaning": "Displayed class color.",
+          "unit": "sRGB"
+        },
+        "classes[].weight": {
+          "evidence": "observed",
+          "meaning": "Share of covered samples in a class, observed from the sector.",
+          "unit": "0–1 angular fraction"
+        },
+        "coverage": {
+          "evidence": "observed",
+          "meaning": "Ring diameter proxy for coverage.",
+          "unit": "Relative display diameter"
+        },
+        "referenceRadius": {
+          "evidence": "implementation",
+          "meaning": "Reference radius for the current display.",
+          "unit": "Display coordinates"
+        },
+        "seedClass": {
+          "evidence": "observed",
+          "meaning": "Inner disk color read from the seed class mark.",
+          "unit": "sRGB"
+        },
+        "seedScale": {
+          "evidence": "implementation",
+          "meaning": "Relative scale converting the seed area proxy to screen diameter.",
+          "unit": null
+        },
+        "seeds": {
+          "evidence": "observed",
+          "meaning": "Relative seed count proxy determining inner disk area.",
+          "unit": "Relative display area"
+        },
+        "sourceEvidence.originalSegments": {
+          "evidence": "unknown",
+          "meaning": "Original seeds and labels, total segment sample count, classification results and accuracy denominator.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Inner disk area and hue",
+          "evidence": "paper",
+          "fields": [
+            "seeds",
+            "seedScale",
+            "seedClass"
+          ],
+          "mapping": "Inner area encodes seed count and color encodes seed class."
+        },
+        {
+          "channel": "Ring sector angle, hue and overall diameter",
+          "evidence": "paper",
+          "fields": [
+            "classes[].weight",
+            "classes[].color",
+            "coverage",
+            "referenceRadius"
+          ],
+          "mapping": "Each class occupies an arc proportional to its share of covered samples. Overall ring diameter represents segment coverage."
+        },
+        {
+          "channel": "Outer arc length",
+          "evidence": "paper",
+          "fields": [
+            "accuracy"
+          ],
+          "mapping": "The outer arc indicates classification accuracy for covered samples."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Feature ordering, edges and layout come from neighboring system views.",
+          "role": "Adjacent bars, leaders and position in the full figure"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual Analysis of Class Separations With Locally Linear Segments",
+          "page": 6,
+          "figure": 4,
+          "pdfSha256": "840765ba24bcb780ff0053f9257f5a888516aaedf57d9253b15efe2e1bca34b9"
+        },
+        {
+          "paper": "Visual Analysis of Class Separations With Locally Linear Segments",
+          "page": 10,
+          "figure": 8,
+          "pdfSha256": "840765ba24bcb780ff0053f9257f5a888516aaedf57d9253b15efe2e1bca34b9"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "linear-segment",
+        "options": {
+          "colors": [
+            "#5f97bd",
+            "#f89b61",
+            "#6ab574",
+            "#d7686d"
+          ]
+        },
+        "example": {
+          "coverage": 1.0,
+          "seeds": 0.841405,
+          "seedClass": 0,
+          "accuracy": 0.896333,
+          "classWeights": [
+            0.496528,
+            0.267361,
+            0.20625,
+            0.029861
+          ]
+        },
+        "encoding": "Summarize coverage, seeds, class composition and accuracy for a local linear classification segment.\nSet the outer ring radius to referenceRadius × coverage.\nSet the center disk radius to seedScale × sqrt(seeds) so area is proportional to the count.\nUse the fixed class palette for the center disk fill.\nStart the outer arc at the top and sweep through 360° × accuracy.\nAllocate ring sector angles in proportion to the four class weights using a common hole size and gap.\nLayer the outer ring, center disk and outer arc in that order. Keep the source hole size, stroke, arc spacing and starting dot fixed. Expand the drawing region with the outer dimensions. Scaling all class weights equally preserves proportions. Accuracy controls only the outer arc sweep and classification coverage controls the region radius.\nUse canvas 405×414 and center (199.4007,209.8425). Seed radius scale is 110.1613 and coverage radius scale is 179.3925. Set hole radius ratio to .62572, gap between classes to about 1°, outer accuracy arc spacing to 15.9691, stroke width to 4.1352 and starting gray dot radius to 12.4965. Seeds and class sectors share colors #5f97bd, #f89b61, #6ab574 and #d7686d in order. Exclude the red dashed line.\nScope. Local linear segment in Fig. 4 on page 6. Center area indicates seed count and center color seed class. Outer ring diameter encodes coverage and four class sectors show shares. The outer arc encodes classification accuracy. Public inputs are display measurements. Original point counts and scale ranges are unknown. The red dashed line is a callout.",
+        "input": "{ \"coverage\": number; \"seeds\": number; \"seedClass\": number; \"accuracy\": number; \"classWeights\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {coverage: number; seeds: number; seedClass: number; accuracy: number; classWeights: number[]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Normalize four positive category weights together. Coverage ranges from .35 to 1. Relative seed count and accuracy both range from 0 to 1.\",\"fields\":{\"accuracy\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"classWeights\":{\"items\":{\"max\":1,\"min\":0.01,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"coverage\":{\"max\":1,\"min\":0.35,\"type\":\"number\"},\"seedClass\":{\"max\":3,\"min\":0,\"type\":\"integer\"},\"seeds\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero seeds give zero center radius. Zero accuracy gives zero outer arc length.\"}},\"fields\":{\"accuracy\":{\"meaning\":\"Classification accuracy\",\"unit\":\"Proportion\"},\"classWeights\":{\"meaning\":\"Four weights in fixed category order\",\"unit\":\"Relative weight\"},\"coverage\":{\"meaning\":\"Segment coverage fraction\",\"unit\":\"Proportion\"},\"seedClass\":{\"meaning\":\"Seed category index\",\"unit\":\"Category level\"},\"seeds\":{\"meaning\":\"Relative seed count\",\"unit\":\"Proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "coverage": {
+            "type": "number",
+            "min": 0.35,
+            "max": 1
+          },
+          "seeds": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "seedClass": {
+            "type": "integer",
+            "min": 0,
+            "max": 3
+          },
+          "accuracy": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "classWeights": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": 0.01,
+              "max": 1
+            }
+          }
+        },
+        "constraints": "Normalize four positive category weights together. Coverage ranges from .35 to 1. Relative seed count and accuracy both range from 0 to 1.",
+        "states": {
+          "zero": "Zero seeds give zero center radius. Zero accuracy gives zero outer arc length.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "840765ba24bc-p006-42ed697daf:1",
+        "referenceSource": {
+          "id": "840765ba24bc-p006-42ed697daf:1",
+          "paper": "Visual Analysis of Class Separations With Locally Linear Segments",
+          "page": 6,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          249,
+          48,
+          384,
+          186
+        ],
+        "bundle": "bundles/5c351ba9390d7ff59806dcdb778e8ad66b1d020ef8aec285152e7e84be1a1eee.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "linear-segment",
+          "style": {
+            "frame": [
+              405,
+              414
+            ],
+            "center": [
+              199.4007,
+              209.8425
+            ],
+            "referenceRadius": 179.3925,
+            "coverage": 1.0,
+            "seedScale": 110.1613,
+            "seeds": 0.841405,
+            "seedClass": 0,
+            "holeRatio": 0.62572,
+            "gap": 1,
+            "accuracy": 0.896333,
+            "accuracyGap": 15.9691,
+            "accuracyWidth": 4.1352,
+            "startDot": 12.4965,
+            "borderWidth": 1.2,
+            "border": "#6d6e71",
+            "classes": [
+              {
+                "weight": 0.496528,
+                "color": "#5f97bd"
+              },
+              {
+                "weight": 0.267361,
+                "color": "#f89b61"
+              },
+              {
+                "weight": 0.20625,
+                "color": "#6ab574"
+              },
+              {
+                "weight": 0.029861,
+                "color": "#d7686d"
+              }
+            ]
+          },
+          "options": {
+            "colors": [
+              "#5f97bd",
+              "#f89b61",
+              "#6ab574",
+              "#d7686d"
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "f951847e0e9053ae5e045db5efe95b187108edae40dc3532eb38d9e61c34b556",
+        "imageSHA256": "fb271d4976cd1bb65a7b78cee1ddf078f20619d61d6cf57bf6d442471d7c4941"
+      }
+    }
+  }
+}

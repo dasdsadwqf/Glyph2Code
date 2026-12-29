@@ -1,0 +1,415 @@
+{
+  "designId": "nlc-comparison",
+  "description": {
+    "label": "Liquid crystal tensors · Four-shape comparison",
+    "checkedComponent": "NlcComparisonGlyph.vue",
+    "verifiedInstances": 16,
+    "semantics": {
+      "summary": "Cubes, cylinders, ellipsoids and superellipsoids show principal directions, uniaxiality and biaxiality of liquid crystal tensors.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One real symmetric traceless tensor representing an experimental condition for liquid crystal orientation."
+      },
+      "fields": {
+        "data.alpha": {
+          "evidence": "implementation",
+          "meaning": "Display shape exponent for the normal cross section of a superellipsoid.",
+          "unit": "Dimensionless"
+        },
+        "data.axes": {
+          "evidence": "implementation",
+          "meaning": "Three relative semiaxis lengths for display. Scientific values and display fits are stored separately.",
+          "unit": null
+        },
+        "data.basis": {
+          "evidence": "paper",
+          "meaning": "Orthogonal basis determining shape orientation, obtained by eigendecomposition of a new tensor or specified explicitly.",
+          "unit": null
+        },
+        "data.beta": {
+          "evidence": "implementation",
+          "meaning": "Display shape exponent along the polar axis of a superellipsoid.",
+          "unit": "Dimensionless"
+        },
+        "data.matrix": {
+          "evidence": "paper",
+          "meaning": "Real symmetric traceless tensor supplied by the caller. The matrix underlying the source screenshot is unknown.",
+          "unit": null
+        },
+        "data.statistics": {
+          "evidence": "implementation",
+          "meaning": "Normalized alignment and biaxiality parameters, or tensor eigenvalues and direction indices.",
+          "unit": null
+        },
+        "source.originalTrial": {
+          "evidence": "unknown",
+          "meaning": "Original experimental categories, actual tensors, precise viewing angles and lighting conditions in Fig. 3.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Principal axis direction",
+          "evidence": "paper",
+          "fields": [
+            "data.matrix",
+            "data.basis"
+          ],
+          "mapping": "The long axis of the selected solid represents tensor orientation."
+        },
+        {
+          "channel": "Axis length ratios and shape",
+          "evidence": "paper",
+          "fields": [
+            "data.axes",
+            "data.alpha",
+            "data.beta",
+            "data.statistics"
+          ],
+          "mapping": "Elongation and flattening suggest uniaxiality or biaxiality. Superellipsoids also convey these properties through changes in shape."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Lighting reveals surface curvature. Survey buttons and question numbers lie outside the original glyph.",
+          "role": "Grayscale shading and user interface"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "An Evaluation of Glyph Perception for Real Symmetric Traceless Tensor Properties",
+          "page": 3,
+          "figure": 3
+        },
+        {
+          "paper": "Superellipsoid-based, Real Symmetric Traceless Tensor Glyphs Motivated by Nematic Liquid Crystal Alignment Visualization",
+          "page": 3,
+          "figure": 3
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "nlc-comparison",
+        "options": {},
+        "example": {
+          "shape": "cylinder",
+          "axes": [
+            0.16,
+            0.4,
+            0.92
+          ],
+          "basis": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "alpha": 1,
+          "beta": 1,
+          "empty": false
+        },
+        "encoding": "Compare four three-dimensional glyph shapes in a liquid crystal orientation plot using oriented tensor display proxies.\nGenerate the corresponding surfaces and lighting normals at a shared scale.\nScale geometry separately along the three axes. Show a small circle for all zeros and a question mark for unknown.\nApply this rotation to local vertices and surface directions before projecting into camera view.\nOnly for superellipsoid, change the transverse cross-section transition of the parametric surface.\nOnly for superellipsoid, change the curvature in the other cross-sectional dimension.\nOmit the main mesh and zero or unknown symbols.\nThe source draws the grayscale three-dimensional surface on Canvas with 2× sampling. Select the nearest face by depth and fix lighting and camera to the source example settings.\nAdditional rendering rules. Rotate the camera in a right-handed system about fixed Y, X and Z axes in sequence, using degrees. Project with horizontal pointing right and vertical up. Larger view depths are in front. Multiply projected world points by scale and center at center. Expand the original frame to include all projected vertices. Compute gray levels from view-space normals, normalized light and ambient, diffuse, specular and rim material terms. Fixed calibration {\"frame\":[79,165],\"center\":[39.06208652,82.57207072],\"scale\":72.96761213,\"camera\":[43.64481472,28.05893068,116.34533997],\"light\":[0.37294456,0.26390533,1],\"material\":{\"ambient\":57.07068808,\"diffuse\":158.84706611,\"specular\":14.64989728,\"rim\":1.0,\"rimPower\":6.52438379,\"shininess\":80.88965556}}. Canvas above describes the original drawing method. Follow the common SVG output convention for this task, using locally projected facets or line segments.",
+        "input": "{ \"shape\": \"cylinder\" | \"box\" | \"ellipsoid\" | \"superellipsoid\"; \"axes\": [number, number, number] | null; \"basis\": [[1, 0, 0], [0, 1, 0], [0, 0, 1]] | [[0, 1, 0], [-1, 0, 0], [0, 0, 1]]; \"alpha\": number; \"beta\": number; \"empty\": false | true } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<NlcData, 'shape' | 'axes' | 'basis' | 'alpha' | 'beta' | 'empty'>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Choose either original orthonormal basis as a whole without mixing matrix entries. Retain zero lengths, unknown lengths and the empty branch. Use two nonnegative exponents for superellipsoid.\",\"fields\":{\"alpha\":{\"max\":2,\"min\":0,\"type\":\"number\"},\"axes\":{\"items\":[{\"max\":1.2,\"min\":0,\"type\":\"number\"},{\"max\":1.2,\"min\":0,\"type\":\"number\"},{\"max\":1.2,\"min\":0,\"type\":\"number\"}],\"nullable\":true,\"type\":\"tuple\"},\"basis\":{\"type\":\"union\",\"variants\":[{\"items\":[{\"items\":[{\"type\":\"enum\",\"values\":[1]},{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[0]}],\"type\":\"tuple\"},{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[1]},{\"type\":\"enum\",\"values\":[0]}],\"type\":\"tuple\"},{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[1]}],\"type\":\"tuple\"}],\"type\":\"tuple\"},{\"items\":[{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[1]},{\"type\":\"enum\",\"values\":[0]}],\"type\":\"tuple\"},{\"items\":[{\"type\":\"enum\",\"values\":[-1]},{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[0]}],\"type\":\"tuple\"},{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[1]}],\"type\":\"tuple\"}],\"type\":\"tuple\"}]},\"beta\":{\"max\":2,\"min\":0,\"type\":\"number\"},\"empty\":{\"type\":\"enum\",\"values\":[false,true]},\"shape\":{\"type\":\"enum\",\"values\":[\"cylinder\",\"box\",\"ellipsoid\",\"superellipsoid\"]}},\"states\":{\"empty\":\"When empty is true show only a blank canvas.\",\"missing\":\"Apply component defaults to optional fields. Missing required fields invalidate the input.\",\"null\":\"When axes is null draw the unknown mark.\",\"zero\":\"Three zero axes give a small outline without a complex surface.\"}},\"fields\":{\"alpha\":{\"meaning\":\"First shape exponent of the superellipsoid.\",\"unit\":\"Exponent\"},\"axes\":{\"meaning\":\"Relative lengths of 3 local axes, or null if unknown.\",\"unit\":\"Local ratio\"},\"basis\":{\"meaning\":\"Arrangement of the three basis vectors. Offline tests use identity and a quarter turn about the third axis.\",\"unit\":\"Unit direction vectors\"},\"beta\":{\"meaning\":\"Second shape exponent of the superellipsoid.\",\"unit\":\"Exponent\"},\"empty\":{\"meaning\":\"No valid record in this window.\",\"unit\":\"Boolean\"},\"shape\":{\"meaning\":\"Four implemented mesh shapes.\",\"unit\":\"Enumeration\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "shape": {
+            "type": "enum",
+            "values": [
+              "cylinder",
+              "box",
+              "ellipsoid",
+              "superellipsoid"
+            ]
+          },
+          "axes": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1.2
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1.2
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1.2
+              }
+            ],
+            "nullable": true
+          },
+          "basis": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "enum",
+                        "values": [
+                          1
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          1
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          1
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          1
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "enum",
+                        "values": [
+                          -1
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          1
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "alpha": {
+            "type": "number",
+            "min": 0,
+            "max": 2
+          },
+          "beta": {
+            "type": "number",
+            "min": 0,
+            "max": 2
+          },
+          "empty": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          }
+        },
+        "constraints": "Choose either original orthonormal basis as a whole without mixing matrix entries. Retain zero lengths, unknown lengths and the empty branch. Use two nonnegative exponents for superellipsoid.",
+        "states": {
+          "zero": "Three zero axes give a small outline without a complex surface.",
+          "null": "When axes is null draw the unknown mark.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "When empty is true show only a blank canvas."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "7e83955a46d9-p003-6fb2d028ef:1",
+        "referenceSource": {
+          "id": "7e83955a46d9-p003-6fb2d028ef:1",
+          "paper": "Superellipsoid-based, Real Symmetric Traceless Tensor Glyphs Motivated by Nematic Liquid Crystal Alignment Visualization",
+          "page": 3,
+          "figure": 3
+        },
+        "referenceRectangle": [
+          29,
+          18,
+          70,
+          113
+        ],
+        "bundle": "bundles/2ca7d86b7b04bb23e8ca92401bd502900a838f7ab1af0fc48de6fb6a819bfcc9.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "nlc-comparison",
+          "style": {
+            "data": {
+              "inputKind": "display-estimate",
+              "frame": [
+                79,
+                165
+              ],
+              "center": [
+                39.062086522431635,
+                82.57207071695049
+              ],
+              "scale": 72.96761212813333,
+              "camera": [
+                43.64481472396411,
+                28.05893068050444,
+                116.34533996844209
+              ],
+              "light": [
+                0.37294455625432676,
+                0.2639053308050504,
+                1
+              ],
+              "material": {
+                "ambient": 57.0706880757176,
+                "diffuse": 158.84706610639302,
+                "specular": 14.649897275275016,
+                "rim": 0.9999999999963589,
+                "rimPower": 6.52438378663148,
+                "shininess": 80.8896555585788
+              },
+              "matrix": null,
+              "statistics": null,
+              "reference": [
+                0,
+                0,
+                79,
+                165
+              ],
+              "atlasSize": [
+                1800,
+                380
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "d915b527f6e539c795d768c1988b68ae477907050003fe7de31dcb1de0fceef6",
+        "imageSHA256": "494b5a02fe801f9c48c778ddc61dfbcf56653fbde7f1eb20352f9e3f6ac02e56"
+      }
+    }
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "designId": "ego-slider-bars",
+  "description": {
+    "label": "egoSlider · Bar snapshots",
+    "checkedComponent": "EgoSliderGlyph.vue",
+    "verifiedInstances": 28,
+    "semantics": {
+      "summary": "A bar snapshot summarizes an individual’s ego network and changes in direct contacts during one period.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One ego’s network snapshot at a single time step."
+      },
+      "fields": {
+        "alters": {
+          "evidence": "observed",
+          "meaning": "Displayed heights for four categories in order, new, weakened, unchanged, and strengthened ties.",
+          "unit": "Relative display height"
+        },
+        "densityShade": {
+          "evidence": "observed",
+          "meaning": "Purple level read from the source as a display proxy for link density among contacts.",
+          "unit": "Display color level"
+        },
+        "ego": {
+          "evidence": "paper",
+          "meaning": "Central individual tracked by the timeline.",
+          "unit": null
+        },
+        "firstExtent": {
+          "evidence": "observed",
+          "meaning": "Upper bar display length as a proxy for first-degree contact count.",
+          "unit": "Relative display length"
+        },
+        "schematic": {
+          "evidence": "implementation",
+          "meaning": "Switch between palettes for the paper’s design illustration and actual view.",
+          "unit": null
+        },
+        "secondExtent": {
+          "evidence": "observed",
+          "meaning": "Lower bar display length as a proxy for second-degree contact count.",
+          "unit": "Relative display length"
+        },
+        "sourceEvidence.rawNetwork": {
+          "evidence": "unknown",
+          "meaning": "Original graphs by period, link counts, and exact normalization domains.",
+          "unit": null
+        },
+        "year": {
+          "evidence": "paper",
+          "meaning": "Time step corresponding to the DBLP instance.",
+          "unit": "Years"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Purple shade of the background square",
+          "evidence": "paper",
+          "fields": [
+            "densityShade"
+          ],
+          "mapping": "Darker purple indicates denser connections among contacts."
+        },
+        {
+          "channel": "Upper and lower horizontal bar lengths",
+          "evidence": "paper",
+          "fields": [
+            "firstExtent",
+            "secondExtent"
+          ],
+          "mapping": "Upper length encodes total first-degree contacts and lower length total second-degree contacts."
+        },
+        {
+          "channel": "Vertical bar heights and category colors",
+          "evidence": "paper",
+          "fields": [
+            "alters"
+          ],
+          "mapping": "Four heights encode first-degree contact counts by category. Green indicates new, blue weakened, light gray unchanged, and red strengthened ties."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The background square has fixed area in the paper’s bar design.",
+          "role": "Square side length"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Belong to shared time context, another transition glyph, or a detail view.",
+          "role": "Timeline, adjacent transition lines, and collaborator list"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 5,
+          "figure": "4b",
+          "pdfSha256": "f7833d0f256d4c55df1dfbf81c76fcfef4129a1731ad976fbb19df3d73ab4cb7"
+        },
+        {
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 8,
+          "figure": 10,
+          "pdfSha256": "f7833d0f256d4c55df1dfbf81c76fcfef4129a1731ad976fbb19df3d73ab4cb7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ego-slider-bars",
+        "options": {},
+        "example": {
+          "densityShade": 3,
+          "firstExtent": 0.66453,
+          "secondExtent": 0.55567,
+          "alters": [
+            0.67121,
+            0.15889,
+            0.39564,
+            0.54388
+          ]
+        },
+        "encoding": "Use a bar snapshot to summarize ego network density, first- and second-degree contact counts, and first-degree category counts at one time.\nFill the background square from the nine catalog shades of purple, light to dark.\nThe upper horizontal scale has length 40 × firstExtent.\nThe lower scale has length 40 × secondExtent.\nArrange four vertical bars in fixed category order from left to right, with heights 40 × respective fractions and colors green, blue, gray, and red.\nUse a 40 × 40 density square and four bottom-aligned bars of width 10. Place horizontal scales of height 3 above at y=−6 and below at y=43. Expand the frame for their lengths.\nPublic heights of the four bars, both scale lengths, and the background color are visual estimates. Measurement arrows around the black scales and neighboring transition bands are contextual.\nScope. In Figure 4(b) the background encodes density. Four vertical bars show new, weakened, unchanged, and strengthened first-degree ties, respectively. Upper and lower lengths show first- and second-degree counts. Public heights of the four bars, both scale lengths, and the background color are visual estimates. Measurement arrows around the black scales and neighboring transition bands are contextual.\nAdditional rendering rules. Use central density colors from index 0 in order #f9f9fb #e5e6ef #cacee1 #aeb2d2 #9998bd #7c7eb0 #6a5d9c #645597 #432f69. Use #98c456 #74a2be #c9caca #e37871 for the four neighbor categories in array order.\nThe following rendering rules take precedence over the summary. Start the viewBox at (−7,−8) with height 56 and width equal to the maximum of 54 and each scale length plus 14.",
+        "input": "{ \"densityShade\": number; \"firstExtent\": number; \"secondExtent\": number; \"alters\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { densityShade:number; firstExtent:number; secondExtent:number; alters:number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use the fixed nine-level density palette from Fig. 4. Supply four independent bar height fractions without normalizing their sum. Name and year are fixed blank metadata in the single-window layout.\",\"fields\":{\"alters\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"densityShade\":{\"max\":8,\"min\":0,\"type\":\"integer\"},\"firstExtent\":{\"max\":1.5,\"min\":0,\"type\":\"number\"},\"secondExtent\":{\"max\":1.5,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records. Use the specified array lengths. Represent empty visuals with valid zeros.\",\"missing\":\"Reject omission of any required display input.\",\"null\":\"This display contract rejects null. See the source fields for missing original data.\",\"zero\":\"Zero contact amounts give zero bar height or width. Density level 0 gives the lightest shade.\"}},\"fields\":{\"alters\":{\"meaning\":\"First-degree contacts in fixed order of new, weakened, unchanged and strengthened.\",\"unit\":\"Relative display height 0–1\"},\"densityShade\":{\"meaning\":\"Discrete display level of network density among contacts.\",\"unit\":\"Purple levels 0–8\"},\"firstExtent\":{\"meaning\":\"Linear display scale for first-degree contact count.\",\"unit\":\"Dimensionless relative scale\"},\"secondExtent\":{\"meaning\":\"Linear display scale for second-degree contact count.\",\"unit\":\"Dimensionless relative scale\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "densityShade": {
+            "type": "integer",
+            "min": 0,
+            "max": 8
+          },
+          "firstExtent": {
+            "type": "number",
+            "min": 0,
+            "max": 1.5
+          },
+          "secondExtent": {
+            "type": "number",
+            "min": 0,
+            "max": 1.5
+          },
+          "alters": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "constraints": "Use the fixed nine-level density palette from Fig. 4. Supply four independent bar height fractions without normalizing their sum. Name and year are fixed blank metadata in the single-window layout.",
+        "states": {
+          "zero": "Zero contact amounts give zero bar height or width. Density level 0 gives the lightest shade.",
+          "null": "This display contract rejects null. See the source fields for missing original data.",
+          "missing": "Reject omission of any required display input.",
+          "empty": "Reject empty records. Use the specified array lengths. Represent empty visuals with valid zeros."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f7833d0f256d-p005-a10fc0c40c:4",
+        "referenceSource": {
+          "id": "f7833d0f256d-p005-a10fc0c40c:4",
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 5,
+          "figure": "4b",
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          18,
+          257,
+          132,
+          399
+        ],
+        "bundle": "bundles/2f36a538d32d4ed60fe065fadda4e5760b8a638a822f444c1c0133b4486537e4.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ego-slider-bars",
+          "style": {
+            "values": {
+              "mode": "bars",
+              "ego": "",
+              "year": 0,
+              "schematic": true
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "474326ca464c9eb6cc7a5ce62eacf1cd7503e0c57b0aa322cb65194ae13e5583",
+        "imageSHA256": "1b160bb7b9eea181aa956a38808882d017f6edee15bf0d5df3de24f6b6fdccd9"
+      }
+    }
+  }
+}

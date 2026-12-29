@@ -30,7 +30,7 @@ function validate(profile: SchoolCapacityPublicationProfile) {
     outerRailHalfWidth, ...hue].every(Number.isFinite) || !capacityRadii.every(r => r > 0) ||
     !hue.every(c => Number.isInteger(c) && c >= 0 && c <= 255) || outerRatio <= 1 ||
     outerRailSpacing <= 0 || outerRailHalfWidth <= 0) {
-    throw new RangeError('学校容量出版轮廓参数无效');
+    throw new RangeError('Invalid published school capacity outline parameters');
   }
 }
 

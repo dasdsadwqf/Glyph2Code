@@ -1,0 +1,210 @@
+{
+  "designId": "parallel-topics",
+  "description": {
+    "label": "ParallelTopics · Document topics",
+    "checkedComponent": "ParallelTopicsGlyph.vue",
+    "verifiedInstances": 10,
+    "semantics": {
+      "summary": "Small colored pies in a document scatterplot show the topic composition of selected documents and the relative contribution of each topic.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One selected document in a collection."
+      },
+      "fields": {
+        "options.inputMode": {
+          "evidence": "implementation",
+          "meaning": "Specifies whether new inputs are weights or given probabilities.",
+          "unit": null
+        },
+        "options.topicColors": {
+          "evidence": "implementation",
+          "meaning": "Legend category colors assigned by topic key.",
+          "unit": null
+        },
+        "record.documentId": {
+          "evidence": "implementation",
+          "meaning": "Document ID for the new input.",
+          "unit": null
+        },
+        "record.topics[].key": {
+          "evidence": "paper",
+          "meaning": "Topic identifier.",
+          "unit": null
+        },
+        "record.topics[].weight": {
+          "evidence": "implementation",
+          "meaning": "Topic probability or weight to normalize.",
+          "unit": null
+        },
+        "sourceEvidence.originalTopics": {
+          "evidence": "unknown",
+          "meaning": "Model topic categories, original document identity and LDA topic probabilities. The visible sector count may differ from the actual topic count.",
+          "unit": null
+        },
+        "topics": {
+          "evidence": "observed",
+          "meaning": "Visible sector weights and colors read from the fixed figure. Display weights are normalized together when drawing. The original model probabilities are unknown.",
+          "unit": null
+        },
+        "sourceEvidence.originalScatterplotPaintOrder": {
+          "evidence": "unknown",
+          "meaning": "Independent drawing order and opacity of background points and pie sectors.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Sector color",
+          "evidence": "paper",
+          "fields": [
+            "record.topics[].key",
+            "options.topicColors",
+            "topics"
+          ],
+          "mapping": "Different colors represent different topics."
+        },
+        {
+          "channel": "Sector angle",
+          "evidence": "paper",
+          "fields": [
+            "record.topics[].weight",
+            "options.inputMode",
+            "topics"
+          ],
+          "mapping": "A larger share of the pie indicates a greater topic contribution. The component normalizes display weights or new input weights and maps them to a full turn."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Document position can be interpreted alongside entropy and topic count. Scatterplot layout and occlusion by neighboring points are outside the scope of an individual pie.",
+          "role": "Scatterplot position and overlapping edges"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "ParallelTopics: A probabilistic approach to exploring document collections",
+          "page": 5,
+          "figure": 6,
+          "pdfSha256": "d388bb4a0520e98d88afc3f07c8064ec762badb37e85e74815aa8de1615164a7"
+        },
+        {
+          "paper": "ParallelTopics: A probabilistic approach to exploring document collections",
+          "page": 7,
+          "figure": 9,
+          "pdfSha256": "d388bb4a0520e98d88afc3f07c8064ec762badb37e85e74815aa8de1615164a7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "parallel-topics",
+        "options": {
+          "inputMode": "probabilities",
+          "topicColors": {
+            "blue": "#819fef",
+            "cyan": "#80e3f7"
+          },
+          "topicOrder": [
+            "blue",
+            "cyan"
+          ],
+          "startAngle": 1.4460237161263425
+        },
+        "example": {
+          "minorShare": 0.03379318997511189
+        },
+        "encoding": "Fix the center and radius on white. Measure clockwise from the right. Starting at startAngle draw #819fef through 360°×(1−minorShare), then complete the disk with #80e3f7. For a share of zero or one draw a single-color disk. Retain the measured softness of the outer edge and color boundary. Omit the grid and gray neighboring points. Fixed canvas constants {\"frame\": [53, 55], \"center\": [26.12126575474932, 26.099008690400645], \"radius\": 16.83991845299466, \"startAngle\": 1.4460237161263425, \"softness\": 0.69502415037049, \"opacity\": 1}\nScope. Pie mark for a document near the upper left of the scatterplot in Fig. 6. The paper uses pie colors for topic composition. The mark shows a large blue region and a narrow cyan wedge. Input the displayed cyan share directly and use its complement for blue. The original document, trained topic probabilities, topic count and names are unknown. Exclude gray neighbors and the coordinate grid.",
+        "input": "{ \"minorShare\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { minorShare:number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix blue and cyan color slots. Supply the visible cyan sector share and use its complement for blue.\",\"fields\":{\"minorShare\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Share is required.\",\"null\":\"Reject.\",\"zero\":\"Omit cyan.\"}},\"fields\":{\"minorShare\":{\"meaning\":\"Cyan sector display fraction named after the narrow source sector\",\"unit\":\"Dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "minorShare": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Fix blue and cyan color slots. Supply the visible cyan sector share and use its complement for blue.",
+        "states": {
+          "zero": "Omit cyan.",
+          "missing": "Share is required.",
+          "empty": "Reject.",
+          "null": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "d388bb4a0520-p005-f181a826e6:1",
+        "referenceSource": {
+          "id": "d388bb4a0520-p005-f181a826e6:1",
+          "paper": "ParallelTopics: A probabilistic approach to exploring document collections",
+          "page": 5,
+          "figure": 6
+        },
+        "referenceRectangle": [
+          50,
+          41,
+          75,
+          67
+        ],
+        "bundle": "bundles/87aa8508d7cccf7031718b89cdb996f5e7e66c011417671c431866290883c884.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "parallel-topics",
+          "style": {
+            "inputKind": "display-proxy",
+            "frame": [
+              53,
+              55
+            ],
+            "center": [
+              26.12126575474932,
+              26.099008690400645
+            ],
+            "radius": 16.83991845299466,
+            "startAngle": 1.4460237161263425,
+            "opacity": 1,
+            "softness": 0.69502415037049,
+            "background": "#ffffff",
+            "emptyColor": "#aaaaaa",
+            "stateWidth": 1,
+            "documentId": "figure-position-1",
+            "topics": [
+              {
+                "key": "visible-sector-1",
+                "weight": 0.9726890961447066,
+                "color": "#819fef"
+              },
+              {
+                "key": "visible-sector-2",
+                "weight": 0.03401990864863729,
+                "color": "#80e3f7"
+              }
+            ],
+            "record": null,
+            "options": null
+          },
+          "options": {
+            "inputMode": "probabilities",
+            "topicColors": {
+              "blue": "#819fef",
+              "cyan": "#80e3f7"
+            },
+            "topicOrder": [
+              "blue",
+              "cyan"
+            ],
+            "startAngle": 1.4460237161263425
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "41e2f553193cec979c63ff1d03f6ba27e62cff27e33317f2d7d55d37a4fe4350",
+        "imageSHA256": "cdb8410ccc99b14c3c4271e3f22f212866b93ce6d2f4fe685da6b152fa22d774"
+      }
+    }
+  }
+}

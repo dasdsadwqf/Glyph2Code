@@ -1,0 +1,170 @@
+{
+  "designId": "hedgehog-arrow",
+  "description": {
+    "label": "Hedgehog · Vector arrows",
+    "checkedComponent": "WindGlyph.vue",
+    "verifiedInstances": 81,
+    "semantics": {
+      "summary": "Hedgehog samples a two-dimensional vector field. Each black arrow represents the directed vector at its sample point.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A location in a two-dimensional vector field and its local vector."
+      },
+      "fields": {
+        "bearing": {
+          "evidence": "observed",
+          "meaning": "Vector direction clockwise from screen up. Historical estimates use the shaft axis and arrowhead. They do not represent geographic bearings.",
+          "unit": "Degrees"
+        },
+        "hedgehog.sourceEvidence.angleDeltaDeg": {
+          "evidence": "implementation",
+          "meaning": "Difference in direction estimates from two source grayscale thresholds, used to assess reading stability.",
+          "unit": "Degrees"
+        },
+        "hedgehog.sourceEvidence.center": {
+          "evidence": "observed",
+          "meaning": "Center of the isolated connected arrow pixels in the 735×735 embedded image, used to locate the source crop.",
+          "unit": "Original embedded image pixels"
+        },
+        "hedgehog.sourceEvidence.lengthDelta": {
+          "evidence": "implementation",
+          "meaning": "Difference in length estimates from two source grayscale thresholds, used to assess reading stability.",
+          "unit": "Original embedded image pixels"
+        },
+        "kind": {
+          "evidence": "implementation",
+          "meaning": "Fixed hedgehog mode with a black vector arrow centered symmetrically.",
+          "unit": null
+        },
+        "magnitude": {
+          "evidence": "observed",
+          "meaning": "Controls displayed tail-to-tip length. Historical values are measured from embedded arrow outlines. Original vector units and length scale are unknown.",
+          "unit": "Display pixels in the original embedded image"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Arrow orientation",
+          "evidence": "implementation",
+          "fields": [
+            "bearing"
+          ],
+          "mapping": "Orientation represents local vector direction. The component defines screen up as 0° and right as 90°. The arrowhead distinguishes opposite directions."
+        },
+        {
+          "channel": "Arrow length",
+          "evidence": "implementation",
+          "fields": [
+            "magnitude"
+          ],
+          "mapping": "Arrow length indicates local vector magnitude. New display inputs control tail-to-tip distance linearly. Physical values and scale in the publication remain unknown."
+        },
+        {
+          "channel": "Arrow position in the full figure",
+          "evidence": "paper",
+          "fields": [
+            "hedgehog.sourceEvidence.center"
+          ],
+          "mapping": "Hedgehog places arrows at sample locations in the two-dimensional field. Historical crops retain only each arrow's position within the embedded image."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Color and stroke width are uniform styling. Head length and half-width depend on display length with fixed upper bounds.",
+          "role": "Black color and fixed stroke width"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Contraction, Streamlines and LIC are comparison views of the same field and are excluded from Hedgehog records.",
+          "role": "Three other panels"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "Differences in direction and length check reading stability. They do not quantify uncertainty in the original vectors.",
+          "role": "Differences in readings across thresholds"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Vector Field Analysis and Visualization through Variational Clustering",
+          "page": 1,
+          "figure": null
+        },
+        {
+          "paper": "Vector Field Analysis and Visualization through Variational Clustering",
+          "page": 2,
+          "figure": 2,
+          "panel": "a"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "hedgehog-arrow",
+        "options": {},
+        "example": {
+          "bearing": 178.011,
+          "magnitude": 45.4781
+        },
+        "encoding": "Use one centered arrow to show vector direction and magnitude at a sample location in a two-dimensional vector field.\nRotate about the center by the SVG angle bearing−90° to point along the given bearing.\nThe shaft extends from −magnitude/2 to magnitude/2. Set the open arrowhead's axial setback to min(13,0.32×magnitude) and half-width to min(5.5,0.11×magnitude).\nCenter the black round-capped arrow with stroke width 3.8 in a fixed square viewport of side 65. The sampling grid and surrounding context lie outside the component.\nScope. A single vector from the arrow grid in Fig. 2(a). Arrow angle indicates direction and drawn length indicates magnitude. The public inputs are the displayed angle and pixel length in the source. Physical units and the numerical scale of the vector field are unknown. Grid position is contextual.",
+        "input": "{ \"bearing\": number; \"magnitude\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { bearing: number; magnitude: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Bearings 0 and 360 coincide. Use a fixed 65×65 canvas and display lengths from 0 to 55.\",\"fields\":{\"bearing\":{\"max\":360,\"min\":0,\"type\":\"number\"},\"magnitude\":{\"max\":55,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"At zero length the shaft and head collapse to the center. Direction 0 points north.\"}},\"fields\":{\"bearing\":{\"meaning\":\"Direction clockwise from north\",\"unit\":\"Degrees\"},\"magnitude\":{\"meaning\":\"Displayed vector magnitude measured from source strokes\",\"unit\":\"Display pixel proxy\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "bearing": {
+            "type": "number",
+            "min": 0,
+            "max": 360
+          },
+          "magnitude": {
+            "type": "number",
+            "min": 0,
+            "max": 55
+          }
+        },
+        "constraints": "Bearings 0 and 360 coincide. Use a fixed 65×65 canvas and display lengths from 0 to 55.",
+        "states": {
+          "zero": "At zero length the shaft and head collapse to the center. Direction 0 points north.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "ba7a3abd9f91-p002-408b5dbfcc:1",
+        "referenceSource": {
+          "id": "ba7a3abd9f91-p002-408b5dbfcc:1",
+          "paper": "Vector Field Analysis and Visualization through Variational Clustering",
+          "page": 2,
+          "figure": 2,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          50,
+          23,
+          53,
+          32
+        ],
+        "bundle": "bundles/6d33bc58562acf5c25ac699314d442dcc0f3d3badec904575bb7e56646c4c44d.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "hedgehog-arrow",
+          "style": {
+            "kind": "hedgehog"
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "f5052ecb22aa4d656d8e2a1d92ce4dc08eb4d2065cd66502f123c27208dcc215",
+        "imageSHA256": "f0eee9067e3e25f1b4b32105e89aab88a6e0493ec1c4b4c4c1bb9b11dd1f040f"
+      }
+    }
+  }
+}

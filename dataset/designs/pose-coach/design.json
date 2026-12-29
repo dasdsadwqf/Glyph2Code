@@ -1,0 +1,322 @@
+{
+  "designId": "pose-coach",
+  "description": {
+    "label": "PoseCoach · Running form",
+    "checkedComponent": "PoseCoachGlyph.vue",
+    "verifiedInstances": 51,
+    "semantics": {
+      "summary": "PoseCoach uses recommendation icons to flag differences between running form and a reference motion. Cross-sectional rectangles show wrist, knee and foot positions relative to the body and the type of foot strike. The paper also compares simplified icons and linear and spiral timelines.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A window shows a running form cross section for one joint and side, or a recommendation, timeline marker or encoding example for a running attribute."
+      },
+      "fields": {
+        "data.broadRing": {
+          "evidence": "implementation",
+          "meaning": "Selects a single thicker ring or two thin rings for the current icon.",
+          "unit": null
+        },
+        "data.center": {
+          "evidence": "observed",
+          "meaning": "Center of the disk or ring in the fixed window.",
+          "unit": "Source sample pixels"
+        },
+        "data.focus": {
+          "evidence": "inferred",
+          "meaning": "Additional x and y offsets of the red dot relative to the preset body position for that attribute.",
+          "unit": "Multiples of the displayed circle radius"
+        },
+        "data.frame": {
+          "evidence": "implementation",
+          "meaning": "Width and height of the fixed review frame.",
+          "unit": "Source sample pixels"
+        },
+        "data.ink": {
+          "evidence": "observed",
+          "meaning": "Color of the cross-sectional rectangle or of the original recommendation icon's ring and indicator. When the recommendation category changes, the component uses its standard color.",
+          "unit": null
+        },
+        "data.joint": {
+          "evidence": "observed",
+          "meaning": "Wrist, knee or foot, corresponding to the three rows of cross-sectional planes in the paper.",
+          "unit": null
+        },
+        "data.kind": {
+          "evidence": "implementation",
+          "meaning": "Switches between a joint cross section and an attribute recommendation.",
+          "unit": null
+        },
+        "data.marker": {
+          "evidence": "observed",
+          "meaning": "Display width and height of a single cross-sectional rectangle. Foot cross sections use three cells of this size.",
+          "unit": "Multiples of the displayed circle radius"
+        },
+        "data.metric": {
+          "evidence": "implementation",
+          "meaning": "One of ten implemented attributes, controlling the internal indicator and category color. Existing values for the C icon are implementation placeholders. The actual query was not recovered.",
+          "unit": null
+        },
+        "data.offset": {
+          "evidence": "inferred",
+          "meaning": "The x and y offsets of the rectangle center from the cross-section center, each divided by the circle radius. Original skeletal coordinates, lengths and units are unknown.",
+          "unit": "Multiples of the displayed circle radius"
+        },
+        "data.radius": {
+          "evidence": "implementation",
+          "meaning": "Cross-section radius or base radius of a recommendation circle. The actual recommendation radius is the base radius multiplied by display salience.",
+          "unit": "Source sample pixels"
+        },
+        "data.severity": {
+          "evidence": "inferred",
+          "meaning": "Display multiplier relative to the recommendation circle's base radius. Original error values, selection thresholds and scale were not recovered.",
+          "unit": "Multiples of the base radius"
+        },
+        "data.side": {
+          "evidence": "observed",
+          "meaning": "Left or right side, assigned according to the original two-column layout of cross sections in the paper.",
+          "unit": null
+        },
+        "data.sourceMetric": {
+          "evidence": "implementation",
+          "meaning": "Previous attribute category, used to decide whether to retain the original ring color after editing. The C icon's value is an implementation placeholder.",
+          "unit": null
+        },
+        "data.strike": {
+          "evidence": "observed",
+          "meaning": "Forefoot, midfoot or rearfoot strike, determined by the highlighted cell in the three-cell foot cross section. This attribute has no effect on wrists or knees.",
+          "unit": null
+        },
+        "data.surface": {
+          "evidence": "observed",
+          "meaning": "Light background color of the cross-section circle. The source uses different backgrounds to help distinguish joint rows.",
+          "unit": null
+        },
+        "data.theme": {
+          "evidence": "implementation",
+          "meaning": "Filled or outlined style of the source cross section.",
+          "unit": null
+        },
+        "data.variant": {
+          "evidence": "implementation",
+          "meaning": "Recommendation style using standard indicators, a simplified red dot or a custom C icon.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Cross-section rows, columns and light background color",
+          "evidence": "observed",
+          "fields": [
+            "data.joint",
+            "data.side",
+            "data.surface"
+          ],
+          "mapping": "Rows correspond to wrists, knees and feet. Columns correspond to the left and right sides of the body. Historical windows also retain the row's background color."
+        },
+        {
+          "channel": "Rectangle position within the circle",
+          "evidence": "paper",
+          "fields": [
+            "data.offset",
+            "data.center",
+            "data.radius"
+          ],
+          "mapping": "The rectangle represents the projected joint position relative to the body center. For wrists, use the position closest to the body midline. For knees and feet, use the position at ground contact."
+        },
+        {
+          "channel": "Highlighted position in the three foot cells",
+          "evidence": "paper",
+          "fields": [
+            "data.strike"
+          ],
+          "mapping": "From top to bottom, the cells represent forefoot, midfoot and rearfoot strikes."
+        },
+        {
+          "channel": "Recommendation ring color",
+          "evidence": "paper",
+          "fields": [
+            "data.metric",
+            "data.ink"
+          ],
+          "mapping": "Green means position, orange time and blue angle. A custom recommendation uses a gray ring with C."
+        },
+        {
+          "channel": "Arrows, waveforms, line segments or red dots inside the figure",
+          "evidence": "paper",
+          "fields": [
+            "data.metric",
+            "data.variant",
+            "data.focus"
+          ],
+          "mapping": "Standard internal indicators identify known running attributes. The simplified version marks the main body part with a red dot. C indicates a custom attribute defined in another view."
+        },
+        {
+          "channel": "Recommendation icon size",
+          "evidence": "paper",
+          "fields": [
+            "data.severity",
+            "data.radius"
+          ],
+          "mapping": "On the aggregated timeline, the authors use icon size to show the relative salience of errors of the same type. The inventory stores the display radius multiplier. Explanatory figures use uniform sizes to illustrate icon categories."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The horizontal axis in Fig. 2c spans an aggregated running cycle. Three tracks represent left, right and center. Fig. 11b shows a linear view without cycle segmentation on the left and one gait cycle per turn on the right. These positions provide context.",
+          "role": "Shared timeline and body pose trajectories"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "The silhouette provides a reference for the recommendation. Crosshairs in the cross section indicate reference axes. Circle and ring strokes are presentation styles.",
+          "role": "Fixed human silhouette, circle stroke width and crosshairs"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Per-window inputs omit the original runner's identity, frame numbers, three-dimensional skeletal coordinates, raw errors and scale mapping data to visual size.",
+          "role": "Original video, joint coordinates and errors"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "PoseCoach: A Customizable Analysis and Visualization System for Video-Based Running Coaching",
+          "page": 3,
+          "figure": 2,
+          "panel": "b/c"
+        },
+        {
+          "paper": "PoseCoach: A Customizable Analysis and Visualization System for Video-Based Running Coaching",
+          "page": 7,
+          "figure": null
+        },
+        {
+          "paper": "PoseCoach: A Customizable Analysis and Visualization System for Video-Based Running Coaching",
+          "page": 8,
+          "figure": 10
+        },
+        {
+          "paper": "PoseCoach: A Customizable Analysis and Visualization System for Video-Based Running Coaching",
+          "page": 8,
+          "figure": 11
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "pose-coach",
+        "options": {
+          "frame": [
+            212,
+            216
+          ],
+          "center": [
+            109.5,
+            97.5
+          ],
+          "radius": 92.1,
+          "joint": "foot",
+          "side": "left",
+          "marker": [
+            0.24973,
+            0.21716
+          ],
+          "surface": "#a5c7e7",
+          "ink": "#00008b",
+          "theme": "solid"
+        },
+        "example": {
+          "offset": [
+            -0.11944,
+            0.1683
+          ],
+          "strike": "mid"
+        },
+        "encoding": "Show the left foot's position at ground contact relative to the body center on a reference circle, and indicate a forefoot, midfoot or rearfoot strike.\nCenter the marker at (109.5,97.5)+92.1×offset.\nThe three cells from top to bottom are fore, mid and rear. Highlight the corresponding cell in white and fill the others in dark blue.\nUse a 212×216 viewport. Draw white horizontal and vertical reference axes inside a light blue circle (#a5c7e7), with a stroke width of 0.084 times the radius. Each cell measures (0.24973,0.21716) times the radius. Use #00008b for dark blue. Clip the white axes to the circle, leaving the cells unclipped.\nScope. The foot-strike marker in Fig. 2. The paper describes how position on the reference plane encodes where the foot lands relative to the body center and the three cells encode the strike type. The public offset was measured on the printed figure. The original pose data are unknown.",
+        "input": "{ \"offset\": [number, number]; \"strike\": \"fore\" | \"mid\" | \"rear\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { offset: [number, number]; strike: 'fore' | 'mid' | 'rear' }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix the left foot profile and solid color theme. Supply two finite coordinates within a moderate offset range. Landing type is independent of position.\",\"fields\":{\"offset\":{\"items\":[{\"max\":0.64,\"min\":-0.64,\"type\":\"number\"},{\"max\":0.63,\"min\":-0.63,\"type\":\"number\"}],\"type\":\"tuple\"},\"strike\":{\"type\":\"enum\",\"values\":[\"fore\",\"mid\",\"rear\"]}},\"states\":{\"empty\":\"Reject empty offset vectors or records.\",\"missing\":\"Do not omit fields.\",\"null\":\"Reject.\",\"zero\":\"Two zero components center the mark at the reference point.\"}},\"fields\":{\"offset\":{\"meaning\":\"Horizontal and vertical projected offsets of the left foot mark from the body reference center.\",\"unit\":\"Multiples of circle radius, positive right and down in SVG\"},\"strike\":{\"meaning\":\"Left foot strike type.\",\"unit\":\"Category\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "offset": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -0.64,
+                "max": 0.64
+              },
+              {
+                "type": "number",
+                "min": -0.63,
+                "max": 0.63
+              }
+            ]
+          },
+          "strike": {
+            "type": "enum",
+            "values": [
+              "fore",
+              "mid",
+              "rear"
+            ]
+          }
+        },
+        "constraints": "Fix the left foot profile and solid color theme. Supply two finite coordinates within a moderate offset range. Landing type is independent of position.",
+        "states": {
+          "zero": "Two zero components center the mark at the reference point.",
+          "null": "Reject.",
+          "missing": "Do not omit fields.",
+          "empty": "Reject empty offset vectors or records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "36bf8ac78ffb-p003-bd7ef95996:5",
+        "referenceSource": {
+          "id": "36bf8ac78ffb-p003-bd7ef95996:5",
+          "paper": "PoseCoach: A Customizable Analysis and Visualization System for Video-Based Running Coaching",
+          "page": 3,
+          "figure": 2,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          33,
+          544,
+          86,
+          598
+        ],
+        "bundle": "bundles/5c351ba9390d7ff59806dcdb778e8ad66b1d020ef8aec285152e7e84be1a1eee.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "pose-coach",
+          "style": {},
+          "options": {
+            "frame": [
+              212,
+              216
+            ],
+            "center": [
+              109.5,
+              97.5
+            ],
+            "radius": 92.1,
+            "joint": "foot",
+            "side": "left",
+            "marker": [
+              0.24973,
+              0.21716
+            ],
+            "surface": "#a5c7e7",
+            "ink": "#00008b",
+            "theme": "solid"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "6a632fdea1249714f1b8b29058b93e03a718c4470375519828ad19efcb40726f",
+        "imageSHA256": "44d87d29a53f56e4926c207d53dd396e1f4b86766a849ac183a3d1281649defe"
+      }
+    }
+  }
+}

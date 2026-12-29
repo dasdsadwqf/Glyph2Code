@@ -65,20 +65,20 @@ function mark([x,y,width,height]:Box,fill:string) {
 }
 
 export function connectedChartsRectangleGeometry(data:ConnectedChartsRectangleData) {
-  require(data?.inputKind==='record'||data?.inputKind==='display-proxy','输入来源无效。');
+  require(data?.inputKind==='record'||data?.inputKind==='display-proxy','Invalid input source.');
   const display=data.inputKind==='record'?data.options:data.display;
   require(display&&point(display.frame)&&display.frame.every(x=>x>0)&&color(display.background)&&
-    color(display.fill),'画框或颜色范围无效。');
+    color(display.fill),'Invalid frame or color range.');
   const geometry={frame:[...display.frame] as Point,background:display.background,context:[] as ContextLine[],
     mark:null as ReturnType<typeof mark>|null,anchor:null as Point|null,edgeSoftness:0,
     recordId:null as string|null,state:'unknown' as 'observed'|'unknown'|'zero'|'empty',inputKind:data.inputKind};
   if(data.inputKind==='display-proxy'){
     const {box:bounds,fill,context=[],edgeSoftness=0}=data.display;
     require(data.record===null&&(bounds===null||box(bounds))&&coordinate(edgeSoftness)&&
-      edgeSoftness>=0&&edgeSoftness<=4,'归档矩形几何范围无效。');
+      edgeSoftness>=0&&edgeSoftness<=4,'Invalid archived rectangle bounds.');
     require(isArray(context)&&context.length<=20&&context.every(line=>line&&
       (line.role==='axis'||line.role==='connection')&&isArray(line.points)&&line.points.length===2&&
-      line.points.every(point)&&color(line.stroke)&&coordinate(line.width)&&line.width>0),'归档上下文线无效。');
+      line.points.every(point)&&color(line.stroke)&&coordinate(line.width)&&line.width>0),'Invalid archived context line.');
     geometry.context=[...context];
     geometry.edgeSoftness=edgeSoftness;
     if(bounds){
@@ -90,7 +90,7 @@ export function connectedChartsRectangleGeometry(data:ConnectedChartsRectangleDa
   const {plot,xDomain,yDomain,sizeMax,maxPixelSize,anchor,fill}=data.options;
   require(box(plot)&&domain(xDomain)&&domain(yDomain)&&point(maxPixelSize)&&maxPixelSize.every(x=>x>0)&&
     isArray(sizeMax)&&sizeMax.length===2&&sizeMax.every(n=>typeof n==='number'&&Number.isFinite(n)&&n>0)&&
-    ['center','lower-left','upper-right'].includes(anchor),'投影和尺寸标定范围无效。');
+    ['center','lower-left','upper-right'].includes(anchor),'Invalid projection or size calibration range.');
   const {record}=data;
   if(record===null){
     geometry.state='empty';
@@ -98,7 +98,7 @@ export function connectedChartsRectangleGeometry(data:ConnectedChartsRectangleDa
   }
   require(record&&typeof record.id==='string'&&record.id.trim()!==''&&
     inDomain(record.x,xDomain)&&inDomain(record.y,yDomain)&&inDomain(record.width,[0,sizeMax[0]])&&
-    inDomain(record.height,[0,sizeMax[1]]),'坐标、宽高或记录超出显式范围。');
+    inDomain(record.height,[0,sizeMax[1]]),'Coordinates, dimensions or records outside explicit range.');
   geometry.recordId=record.id;
   const {x,y,width,height}=record;
   if(x===null||y===null||width===null||height===null)return geometry;
@@ -114,7 +114,7 @@ export function connectedChartsRectangleGeometry(data:ConnectedChartsRectangleDa
   }
   const offset=anchor==='center'?[mw/2,mh/2]:anchor==='lower-left'?[0,mh]:[mw,0];
   const rectangle=[cx-offset[0]!,cy-offset[1]!,mw,mh] as const;
-  require(box(rectangle),'投影矩形超出绘制坐标范围。');
+  require(box(rectangle),'Projected rectangle exceeds drawing range.');
   geometry.mark=mark(rectangle,fill);
   geometry.state='observed';
   return geometry;

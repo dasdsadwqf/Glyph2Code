@@ -1,0 +1,377 @@
+{
+  "designId": "airconflict",
+  "description": {
+    "label": "HTA · Air traffic conflicts",
+    "checkedComponent": "AirConflictGlyph.vue",
+    "verifiedInstances": 13,
+    "semantics": {
+      "summary": "Rings, a green vector, and highlighted regions summarize aircraft conflict indicators in the original and composite designs.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Typically one aircraft’s conflict indicator. One fixed source box contains simplified circular symbols for two aircraft."
+      },
+      "fields": {
+        "glyphs[].currentROC": {
+          "evidence": "observed",
+          "meaning": "Angular offset of the current climb/descent indicator, independent of the actual rate.",
+          "unit": "Display angle"
+        },
+        "glyphs[].heading": {
+          "evidence": "observed",
+          "meaning": "Visible angle of the heading line. By default it gives no actual heading measurement.",
+          "unit": "Display angle"
+        },
+        "glyphs[].headingLength": {
+          "evidence": "observed",
+          "meaning": "Relative display scale of vector length in the original design.",
+          "unit": "Fraction of ring radius"
+        },
+        "glyphs[].hssConflicts": {
+          "evidence": "observed",
+          "meaning": "Conflict sectors in the horizontal solution space, read from source angles and colors.",
+          "unit": null
+        },
+        "glyphs[].levelAngle": {
+          "evidence": "observed",
+          "meaning": "Displayed orientation of the zero tick for level flight.",
+          "unit": "Display angle"
+        },
+        "glyphs[].mode": {
+          "evidence": "observed",
+          "meaning": "Distinguishes original HSS, composite double-ring, and simple circle-only styles.",
+          "unit": null
+        },
+        "glyphs[].rocConflicts": {
+          "evidence": "observed",
+          "meaning": "Filled climb/descent rate conflict intervals.",
+          "unit": null
+        },
+        "glyphs[].rocRange": {
+          "evidence": "observed",
+          "meaning": "Available climb and descent angular ranges about the level-flight reference. The fixed figure supplies display ranges.",
+          "unit": "Display angle"
+        },
+        "glyphs[].selected": {
+          "evidence": "observed",
+          "meaning": "Indicated by a selection fill or hatch.",
+          "unit": null
+        },
+        "inputKind": {
+          "evidence": "implementation",
+          "meaning": "The source supplies display estimates only. New records can be converted through explicit calibration.",
+          "unit": null
+        },
+        "mapping": {
+          "evidence": "implementation",
+          "meaning": "Editable heading zero, speed-to-length gain, and climb/descent rate-to-angle gain.",
+          "unit": null
+        },
+        "records[]": {
+          "evidence": "implementation",
+          "meaning": "User-supplied raw heading, speed, climb/descent limits, and conflict regions. The component only displays existing records.",
+          "unit": null
+        },
+        "sourceEvidence.aircraftState": {
+          "evidence": "unknown",
+          "meaning": "Actual aircraft state, time, speed, original climb/descent rate, and numerical mapping gains in the figure.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Heading and original speed line",
+          "evidence": "paper",
+          "fields": [
+            "glyphs[].mode",
+            "glyphs[].heading",
+            "glyphs[].headingLength"
+          ],
+          "mapping": "Green line direction represents heading. In the initial version its length varies with horizontal speed."
+        },
+        {
+          "channel": "Outer ring conflict sectors",
+          "evidence": "paper",
+          "fields": [
+            "glyphs[].hssConflicts"
+          ],
+          "mapping": "Render horizontal conflict regions as colored or textured outer sectors."
+        },
+        {
+          "channel": "Inner level-flight reference, range outline, and current climb/descent",
+          "evidence": "paper",
+          "fields": [
+            "glyphs[].levelAngle",
+            "glyphs[].rocRange",
+            "glyphs[].currentROC",
+            "glyphs[].rocConflicts"
+          ],
+          "mapping": "In the composite design a level-flight line separates climb and descent. Boundaries show range, a line shows the current rate, and color shows conflict intervals."
+        },
+        {
+          "channel": "Selection fill or stripes",
+          "evidence": "observed",
+          "fields": [
+            "glyphs[].selected"
+          ],
+          "mapping": "Selection appears within the indicator."
+        },
+        {
+          "channel": "Explicit calibration for new inputs",
+          "evidence": "implementation",
+          "fields": [
+            "records[]",
+            "mapping"
+          ],
+          "mapping": "Convert to display coordinates using the supplied heading zero and gains. The component does not predict trajectories or detect conflicts."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "These elements locate or explain the full figure. The indicator reproduces only its own bounds and metrics.",
+          "role": "External trajectories, global RTIL, aircraft labels, and explanatory numbers"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Design of a Real Time Visual Analytics Support Tool for Conflict Detection and Resolution in Air Traffic Control",
+          "page": 3,
+          "figure": 2,
+          "pdfSha256": "4f0f493ed69e223ec09bb184e1f81f155d05ddd42407a62c91f8e312deb97e02"
+        },
+        {
+          "paper": "Design of a Real Time Visual Analytics Support Tool for Conflict Detection and Resolution in Air Traffic Control",
+          "page": 4,
+          "figure": 4,
+          "pdfSha256": "4f0f493ed69e223ec09bb184e1f81f155d05ddd42407a62c91f8e312deb97e02"
+        },
+        {
+          "paper": "Design of a Real Time Visual Analytics Support Tool for Conflict Detection and Resolution in Air Traffic Control",
+          "page": 4,
+          "figure": 3,
+          "pdfSha256": "4f0f493ed69e223ec09bb184e1f81f155d05ddd42407a62c91f8e312deb97e02"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "airconflict",
+        "options": {
+          "frame": [
+            107,
+            91
+          ],
+          "center": [
+            37.24152038574219,
+            53.744402343749925
+          ],
+          "radius": 27.224194946289074,
+          "aspect": 1.004315847856302,
+          "indicatorOffset": [
+            -2.674396972656254,
+            1.1031318359375746
+          ],
+          "headingWidth": 1.7058000564575195,
+          "ringWidth": 1.1371999979019165,
+          "palette": {
+            "outer": "#000000",
+            "inner": "#ff0000",
+            "heading": "#439021",
+            "roc": "#0080ff",
+            "background": "#ffffff"
+          },
+          "selectionColor": "#f8cccd",
+          "patternCell": 4.5488,
+          "patternOffset": [
+            -24.281200385742167,
+            -62.34296101534634
+          ],
+          "sectorRadii": [
+            2.4646229266772592,
+            2.4783835045790896
+          ],
+          "sectorColors": [
+            "#f49d5c",
+            "#a6a6a6"
+          ]
+        },
+        "example": {
+          "heading": -32.25144776956052,
+          "length": 1.9507145079889694,
+          "current": [
+            -44.996232752939115,
+            15.169856056546454
+          ],
+          "potential": [
+            -31.977988926689836,
+            20.21287120755799
+          ]
+        },
+        "encoding": "Draw one aircraft in the initial HSS design in Figure 2(a), with the fixed pink selection background and thin red separation ring. See options for the radius and line width of the vector. The horizontal scale equals the vertical scale times aspect. Zero degrees points right and screen y increases downward. Add the display offset indicatorOffset to the aircraft center to obtain the common origin of the three polar data marks. Draw the current region as a solid orange sector from current[0] to current[0]+current[1], with outer radius equal to the ring radius×sectorRadii[0]. Construct the potential region analogously with potential and sectorRadii[1], using a grid of white tiles on gray. Align it using fixed patternCell and patternOffset. Draw the current region first, then the pink background and red ring, the gray patterned potential region, and the green vector. Extend the green line from the common origin in direction heading for radius×length. These are display coordinates. Actual heading, speed, solution intervals, and time were not recovered. Omit the original flight number and external trajectory.",
+        "input": "{ \"heading\": number; \"length\": number; \"current\": [number, number]; \"potential\": [number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {heading:number;length:number;current:[number,number];potential:[number,number]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use the original single-aircraft layout of Figure 2(a). Angles are in screen coordinates. Fix the ring radius and pink background. Keep angles close to the published values to preserve the frame and exclude external marks.\",\"fields\":{\"current\":{\"items\":[{\"max\":-33,\"min\":-47,\"type\":\"number\"},{\"max\":22,\"min\":8,\"type\":\"number\"}],\"type\":\"tuple\"},\"heading\":{\"max\":-19,\"min\":-52,\"type\":\"number\"},\"length\":{\"max\":2.18,\"min\":1.1,\"type\":\"number\"},\"potential\":{\"items\":[{\"max\":-24,\"min\":-36,\"type\":\"number\"},{\"max\":23,\"min\":10,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"All four fields are required.\",\"null\":\"Reject unknown display quantities.\",\"zero\":\"A visible vector and two intervals are required. Zero length is excluded.\"}},\"fields\":{\"current\":{\"meaning\":\"Start angle and span of the current conflict sector.\",\"unit\":\"Screen degrees\"},\"heading\":{\"meaning\":\"Screen angle of the green vector indicating heading.\",\"unit\":\"Screen degrees\"},\"length\":{\"meaning\":\"Green vector length relative to ring radius, indicating horizontal speed.\",\"unit\":\"Multiples of the radius\"},\"potential\":{\"meaning\":\"Start angle and span of the potential conflict sector.\",\"unit\":\"Screen degrees\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "heading": {
+            "type": "number",
+            "min": -52,
+            "max": -19
+          },
+          "length": {
+            "type": "number",
+            "min": 1.1,
+            "max": 2.18
+          },
+          "current": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -47,
+                "max": -33
+              },
+              {
+                "type": "number",
+                "min": 8,
+                "max": 22
+              }
+            ]
+          },
+          "potential": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -36,
+                "max": -24
+              },
+              {
+                "type": "number",
+                "min": 10,
+                "max": 23
+              }
+            ]
+          }
+        },
+        "constraints": "Use the original single-aircraft layout of Figure 2(a). Angles are in screen coordinates. Fix the ring radius and pink background. Keep angles close to the published values to preserve the frame and exclude external marks.",
+        "states": {
+          "zero": "A visible vector and two intervals are required. Zero length is excluded.",
+          "null": "Reject unknown display quantities.",
+          "missing": "All four fields are required.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "4f0f493ed69e-p003-888330eac4:1",
+        "referenceSource": {
+          "id": "4f0f493ed69e-p003-888330eac4:1",
+          "paper": "Design of a Real Time Visual Analytics Support Tool for Conflict Detection and Resolution in Air Traffic Control",
+          "page": 3,
+          "figure": 2,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          24,
+          220,
+          83,
+          269
+        ],
+        "bundle": "bundles/d5e6fad3eb2d4c301fa3b096bfe4767da301a7471f56f878b99cbd33251b3613.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "airconflict",
+          "style": {
+            "data": {
+              "inputKind": "display-estimate",
+              "frame": [
+                107,
+                91
+              ],
+              "rotation": 0.0,
+              "empty": false,
+              "glyphs": [
+                {
+                  "mode": "initial",
+                  "center": [
+                    37.24152038574219,
+                    53.744402343749925
+                  ],
+                  "radius": 27.224194946289074,
+                  "aspect": 1.004315847856302,
+                  "innerRatio": 0.5,
+                  "levelAngle": null,
+                  "heading": -32.25144776956052,
+                  "headingLength": 1.9507145079889694,
+                  "rocRange": null,
+                  "currentROC": null,
+                  "rocConflicts": [],
+                  "hssConflicts": [
+                    {
+                      "interval": [
+                        -44.996232752939115,
+                        -29.82637669639266
+                      ],
+                      "color": "#f49d5c",
+                      "opacity": 1.0,
+                      "strokeWidth": 0
+                    },
+                    {
+                      "interval": [
+                        -31.977988926689836,
+                        -11.76511771913185
+                      ],
+                      "color": "#a6a6a6",
+                      "opacity": 1.0,
+                      "strokeWidth": 0.0,
+                      "pattern": "brick",
+                      "radiusRatio": 2.4783835045790896
+                    }
+                  ],
+                  "selected": true,
+                  "selectionMode": "checker",
+                  "selectionCell": 4.5488,
+                  "selectionOffset": [
+                    -24.281200385742167,
+                    -62.34296101534634
+                  ],
+                  "selectionColor": "#f8cccd",
+                  "selectionOpacity": 1.0,
+                  "initialFill": "none",
+                  "hssRadiusRatio": 2.4646229266772592,
+                  "ringWidth": 1.1371999979019165,
+                  "headingWidth": 1.7058000564575195,
+                  "rocWidth": 2.0,
+                  "rocOutlineWidth": 2.0,
+                  "palette": {
+                    "outer": "#000000",
+                    "inner": "#ff0000",
+                    "heading": "#439021",
+                    "roc": "#0080ff",
+                    "background": "#ffffff"
+                  },
+                  "indicatorOffset": [
+                    -2.674396972656254,
+                    1.1031318359375746
+                  ]
+                }
+              ],
+              "records": null,
+              "mapping": null,
+              "statistics": null
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "0efba4033949a8d9900ea751d81be67cfce5ce7bc6d97f3fd23bd12015b2a527",
+        "imageSHA256": "99d1814de7940b601fcb6864dda9832ed53e246ccfd070d58e99a1038edb63b4"
+      }
+    }
+  }
+}

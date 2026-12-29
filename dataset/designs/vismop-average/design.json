@@ -1,0 +1,324 @@
+{
+  "designId": "vismop-average",
+  "description": {
+    "label": "visMOP · Mean regulation",
+    "checkedComponent": "VisMopGlyph.vue",
+    "verifiedInstances": 42,
+    "semantics": {
+      "summary": "Equal-angle sectors summarize mean regulation across omics layers for a pathway or pathway cluster.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A biological pathway or an aggregate cluster in the pathway overview."
+      },
+      "fields": {
+        "data.mode": {
+          "evidence": "implementation",
+          "meaning": "This design uses average to display means at low detail.",
+          "unit": "Mode"
+        },
+        "data.sectors[].average": {
+          "evidence": "implementation",
+          "meaning": "Mean regulation in this omics layer. Component inputs use a normalized color scale, with null indicating an unavailable measurement.",
+          "unit": "Normalized display value"
+        },
+        "data.sectors[].measured": {
+          "evidence": "implementation",
+          "meaning": "Number of measured molecular entities required in detail mode. A zero placeholder at low detail does not indicate observed coverage.",
+          "unit": "Count"
+        },
+        "data.sectors[].title": {
+          "evidence": "paper",
+          "meaning": "Omics type, such as transcriptomics, proteomics or metabolomics.",
+          "unit": "Category"
+        },
+        "data.sectors[].total": {
+          "evidence": "implementation",
+          "meaning": "Total number of entities of this type required in detail mode. A zero placeholder at low detail does not indicate the actual total.",
+          "unit": "Count"
+        },
+        "data.sectors[].values": {
+          "evidence": "implementation",
+          "meaning": "List of changes by molecule, omitted in the current average mode.",
+          "unit": null
+        },
+        "source.molecularMeasurements": {
+          "evidence": "unknown",
+          "meaning": "Actual molecular measurements, true means, units and exact members of each aggregate.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Sector position",
+          "evidence": "paper",
+          "fields": [
+            "data.sectors[].title"
+          ],
+          "mapping": "Assign equal-angle sectors in the order of the current omics array. All sectors have the same angular width."
+        },
+        {
+          "channel": "Sector fill",
+          "evidence": "paper",
+          "fields": [
+            "data.sectors[].average"
+          ],
+          "mapping": "The mean regulation for this type appears in red for positive regulation, white for neutral and blue for negative regulation. Gray indicates no available measurement."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "These outline the pathway node and separate sectors. The outer circle in Figure 3 follows the published appearance.",
+          "role": "Gray outer circle, central opening and borders"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "The full-detail version uses this layer. This batch of low-detail mean glyphs omits coverage.",
+          "role": "Inner coverage ring"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "visMOP - A Visual Analytics Approach for Multi-omics Pathways",
+          "page": 6,
+          "figure": 3
+        },
+        {
+          "paper": "visMOP - A Visual Analytics Approach for Multi-omics Pathways",
+          "page": 6,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "vismop-average",
+        "options": {
+          "titles": [
+            "Transcriptomics",
+            "Proteomics",
+            "Metabolomics"
+          ],
+          "layout": {
+            "mode": "average",
+            "frame": [
+              68,
+              68
+            ],
+            "center": [
+              36.8251,
+              34.0992
+            ],
+            "radius": 23.55,
+            "innerRadius": 6.45,
+            "splitRadius": 0.0,
+            "strokeWidth": 1.35,
+            "gap": 6.0,
+            "showLabels": false,
+            "frameRadius": 28.3,
+            "frameColor": "#757575"
+          },
+          "paletteRGB": [
+            [
+              5,
+              48,
+              97
+            ],
+            [
+              33,
+              102,
+              172
+            ],
+            [
+              67,
+              147,
+              195
+            ],
+            [
+              146,
+              197,
+              222
+            ],
+            [
+              209,
+              229,
+              240
+            ],
+            [
+              247,
+              247,
+              247
+            ],
+            [
+              253,
+              219,
+              199
+            ],
+            [
+              244,
+              165,
+              130
+            ],
+            [
+              214,
+              96,
+              77
+            ],
+            [
+              178,
+              24,
+              43
+            ],
+            [
+              103,
+              0,
+              31
+            ]
+          ]
+        },
+        "example": {
+          "averages": [
+            0.202,
+            -0.087,
+            null
+          ]
+        },
+        "encoding": "Original paper, p. 6, §4.3, Fig. 3 and Fig. 4(b). Divide the glyph into three omics sectors. The simplified version omits the coverage ring. Fill each sector by the mean regulation for its omics layer. The primary reference is an aggregate node in Fig. 3.\nFix the orientations of the three slots and the visible base from Fig. 3. Change only slot colors. Use blue for negative, neutral for zero, red for positive and gray for null. Map normalized values to color along the cubic B-spline defined by options.paletteRGB.",
+        "input": "{ \"averages\": Array<number | null> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { averages: [number | null, number | null, number | null] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix the illustrated omics order and use 0 as neutral. The actual range and measurements are unknown. Example colors estimate visible ones.\",\"fields\":{\"averages\":{\"items\":{\"max\":1,\"min\":-1,\"nullable\":true,\"type\":\"number\"},\"maxItems\":3,\"minItems\":3,\"type\":\"array\"}},\"states\":{\"empty\":\"Only distribution mode allows an empty measurement list for a slot.\",\"missing\":\"Every declared field must be present.\",\"null\":\"Only mean values or node color patches may be unknown.\",\"zero\":\"Zero regulation is neutral. Display empty measurements according to mode.\"}},\"fields\":{\"averages\":{\"meaning\":\"Three normalized mean regulation values in options.titles order. null indicates no available value.\",\"unit\":\"Display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "averages": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "min": -1,
+              "max": 1,
+              "nullable": true
+            }
+          }
+        },
+        "constraints": "Fix the illustrated omics order and use 0 as neutral. The actual range and measurements are unknown. Example colors estimate visible ones.",
+        "states": {
+          "zero": "Zero regulation is neutral. Display empty measurements according to mode.",
+          "null": "Only mean values or node color patches may be unknown.",
+          "missing": "Every declared field must be present.",
+          "empty": "Only distribution mode allows an empty measurement list for a slot."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "86da901dba23-p006-45f3213078:1",
+        "referenceSource": {
+          "id": "86da901dba23-p006-45f3213078:1",
+          "paper": "visMOP - A Visual Analytics Approach for Multi-omics Pathways",
+          "page": 6,
+          "figure": 3
+        },
+        "referenceRectangle": [
+          245,
+          21,
+          263,
+          39
+        ],
+        "bundle": "bundles/d8e0725ee867002fec462a72f5dfd16ce7e0062f276277bcbedb034baa617c68.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "vismop-average",
+          "style": {},
+          "options": {
+            "titles": [
+              "Transcriptomics",
+              "Proteomics",
+              "Metabolomics"
+            ],
+            "layout": {
+              "mode": "average",
+              "frame": [
+                68,
+                68
+              ],
+              "center": [
+                36.8251,
+                34.0992
+              ],
+              "radius": 23.55,
+              "innerRadius": 6.45,
+              "splitRadius": 0.0,
+              "strokeWidth": 1.35,
+              "gap": 6.0,
+              "showLabels": false,
+              "frameRadius": 28.3,
+              "frameColor": "#757575"
+            },
+            "paletteRGB": [
+              [
+                5,
+                48,
+                97
+              ],
+              [
+                33,
+                102,
+                172
+              ],
+              [
+                67,
+                147,
+                195
+              ],
+              [
+                146,
+                197,
+                222
+              ],
+              [
+                209,
+                229,
+                240
+              ],
+              [
+                247,
+                247,
+                247
+              ],
+              [
+                253,
+                219,
+                199
+              ],
+              [
+                244,
+                165,
+                130
+              ],
+              [
+                214,
+                96,
+                77
+              ],
+              [
+                178,
+                24,
+                43
+              ],
+              [
+                103,
+                0,
+                31
+              ]
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ae6e2240c2e3d782a38fefda8a7c41dce544f413f5cc09a1629f7b0e221497bb",
+        "imageSHA256": "8369709489100fd80d16115144f05afad2edcf6b6008d45c9a74d5e1412b8500"
+      }
+    }
+  }
+}

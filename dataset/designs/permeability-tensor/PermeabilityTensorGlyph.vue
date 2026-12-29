@@ -28,15 +28,15 @@ watchPostEffect(() => {
 
 <template>
   <canvas v-if="image" ref="canvas" class="permeability-tensor"
-    :width="image.width" :height="image.height" role="img" aria-label="地质体网格单元的渗透率张量"
+    :width="image.width" :height="image.height" role="img" aria-label="Permeability tensor of a geological grid cell"
     :data-input-kind="image.inputKind" :data-permeability-state="image.state"
     :data-origin="fitViewport ? image.origin.join(' ') : undefined"
     :data-permeability-axis-radii="image.axisRadii?.join(' ') ?? 'unknown'"
     :data-permeability-magnitude="image.magnitude ?? 'unknown'" />
   <p v-if="error" role="alert" data-permeability-error>{{ error }}</p>
-  <p v-else-if="image?.state === 'unknown'" role="status">部分渗透率分量未知。</p>
-  <p v-else-if="image?.state === 'zero'" role="status">三个渗透率分量均为零。</p>
-  <p v-else-if="image?.state === 'degenerate'" role="status">零轴半径使三维椭球退化。</p>
+  <p v-else-if="image?.state === 'unknown'" role="status">Some permeability components unknown.</p>
+  <p v-else-if="image?.state === 'zero'" role="status">All three permeability components are zero.</p>
+  <p v-else-if="image?.state === 'degenerate'" role="status">Zero axis radius degenerates the three-dimensional ellipsoid.</p>
 </template>
 
 <style scoped>

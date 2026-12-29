@@ -48,7 +48,7 @@ const cardFill = computed(() => {
 </script>
 
 <template>
-  <svg role="img" aria-label="EnsembleLens 径向排序比较" :viewBox="viewBox">
+  <svg role="img" aria-label="EnsembleLens radial rank comparison" :viewBox="viewBox">
     <rect v-if="data.label" :x="diagonal ? card[0] : undefined" :y="diagonal ? card[1] : undefined"
       :width="card[2]! - card[0]!" :height="card[3]! - card[1]!" :fill="cardFill" data-ensemble-weight />
     <g :transform="`translate(${data.center.join(' ')})`">

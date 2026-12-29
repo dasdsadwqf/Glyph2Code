@@ -1,0 +1,140 @@
+{
+  "designId": "keyword-total-count",
+  "description": {
+    "label": "Publication keyword totals",
+    "checkedComponent": "KeywordTrendGlyph.vue",
+    "verifiedInstances": 30,
+    "semantics": {
+      "summary": "Table 6 embeds a horizontal count bar alongside the total keyword count.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Cumulative occurrences of one keyword over the corresponding year range in one corpus in Table 6."
+      },
+      "fields": {
+        "barHeight": {
+          "evidence": "implementation",
+          "meaning": "Displayed height of the horizontal bar.",
+          "unit": "PDF display coordinates"
+        },
+        "count": {
+          "evidence": "observed",
+          "meaning": "Total keyword occurrences printed in the table's # column.",
+          "unit": "Count"
+        },
+        "dataset": {
+          "evidence": "paper",
+          "meaning": "Corpus of manually coded topics or PCS keywords.",
+          "unit": null
+        },
+        "keyword": {
+          "evidence": "paper",
+          "meaning": "Keyword in this table row.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Horizontal bar length and number",
+          "evidence": "observed",
+          "fields": [
+            "count"
+          ],
+          "mapping": "Bar length increases linearly with count. The number at right shows the same total."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Bar height, teal color and text position are table mark styling.",
+          "role": "Bar height and fixed teal color"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Other cells in the same table give the keyword, annual trend, slope and significance.",
+          "role": "Keyword name and significance statistics"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualization as Seen through its Research Paper Keywords",
+          "page": 7,
+          "figure": "Table 6",
+          "pdfSha256": "fbd986c71641263232a56d0b9164b39ab6472beb1b99b3b480c2c4dd52dbba88"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "keyword-total-count",
+        "options": {},
+        "example": {
+          "count": 175
+        },
+        "encoding": "Show a keyword's cumulative occurrence count in the corpus as a horizontal bar and a number in a table.\nSet bar width to 0.0395×count and display the same nonnegative integer as text.\nThe left edge, fixed height and text position share the table layout. Expand the frame horizontally if the bar exceeds its nominal width. Use a fixed light blue #b3d9d9 fill. Right-align the count in 7-unit Times New Roman or serif. Fix the text anchor and the bar's left edge. Use a transparent background. Fixed layout {\"barHeight\":7.5319976806640625,\"barY\":0.3269744873046818,\"dataset\":\"topic\",\"frame\":[17.599999999999994,8.799999999999997],\"keyword\":\"interaction techniques—general\",\"kind\":\"count\",\"textX\":15.95667114257813,\"textY\":6.838972473144525,\"xStart\":1.3109954833984432}.\nScope. Cumulative frequency for the same keyword in the left column of Table 6. The published vector bar corresponds to the printed count 175. Exclude the header and adjacent columns from scoring.",
+        "input": "{ \"count\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: KeywordTrendData<count>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use nonnegative integers up to 500. This upper bound covers totals in the retained published tables.\",\"fields\":{\"count\":{\"max\":500,\"min\":0,\"type\":\"integer\"}},\"states\":{\"empty\":\"Reject empty input records.\",\"missing\":\"Count is required.\",\"null\":\"Total count cannot be null.\",\"zero\":\"Zero occurrences give the label 0 and a zero-width bar.\"}},\"fields\":{\"count\":{\"meaning\":\"Total occurrences of the term in the specified corpus and period.\",\"unit\":\"Count\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "count": {
+            "type": "integer",
+            "min": 0,
+            "max": 500
+          }
+        },
+        "constraints": "Use nonnegative integers up to 500. This upper bound covers totals in the retained published tables.",
+        "states": {
+          "zero": "Zero occurrences give the label 0 and a zero-width bar.",
+          "null": "Total count cannot be null.",
+          "missing": "Count is required.",
+          "empty": "Reject empty input records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "fbd986c71641-p007-b407efe7a1:2",
+        "referenceSource": {
+          "id": "fbd986c71641-p007-b407efe7a1:2",
+          "paper": "Visualization as Seen through its Research Paper Keywords",
+          "page": 7,
+          "figure": "Table 6"
+        },
+        "referenceRectangle": [
+          441,
+          87,
+          485,
+          109
+        ],
+        "bundle": "bundles/1fb5f50e7c6306b2ad061a1b596f0e072a27469b25b7799cbe7976dfa8c2080e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "keyword-total-count",
+          "style": {
+            "data": {
+              "kind": "count",
+              "keyword": "interaction techniques—general",
+              "dataset": "topic",
+              "frame": [
+                17.599999999999994,
+                8.799999999999997
+              ],
+              "xStart": 1.3109954833984432,
+              "barY": 0.3269744873046818,
+              "barHeight": 7.5319976806640625,
+              "textX": 15.95667114257813,
+              "textY": 6.838972473144525
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "3c139aed86ac831692711949de9a40de7bb03738631d0b33653dac14bccae9cb",
+        "imageSHA256": "cdc72080cfcfc703cb4ea9c943e919a071938a64d635195c1ba5d1ef35748f99"
+      }
+    }
+  }
+}

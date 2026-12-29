@@ -1,0 +1,190 @@
+{
+  "designId": "particle-target",
+  "description": {
+    "label": "Nanoparticles · Concentric count rings",
+    "checkedComponent": "ParticleTargetGlyph.vue",
+    "verifiedInstances": 201,
+    "semantics": {
+      "summary": "A concentric target summarizes particle counts for six diameters at one spatial sample. Radial order identifies diameter. Ring colors show counts on separate scales for each diameter.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Particle counts in six diameter bins at the same location in a flow field, for diameters of 1, 2, 4, 8, 16 and 32 nm."
+      },
+      "fields": {
+        "blur": {
+          "evidence": "implementation",
+          "meaning": "Gaussian blur width for display layers, approximating the ring edges in the published figure.",
+          "unit": "SVG layout units"
+        },
+        "counts": {
+          "evidence": "inferred",
+          "meaning": "Normalized color scale positions for the six diameters from inside out. Source windows are fitted to the individual diameter palettes in Fig. 4. Original absolute counts were not recovered.",
+          "unit": "Dimensionless (0–1 position on the color scale)"
+        },
+        "counts[0]": {
+          "evidence": "inferred",
+          "meaning": "Normalized color scale position for the 1 nm diameter bin.",
+          "unit": "Dimensionless (0–1 position on the color scale)"
+        },
+        "counts[1]": {
+          "evidence": "inferred",
+          "meaning": "Normalized color scale position for the 2 nm diameter bin.",
+          "unit": "Dimensionless (0–1 position on the color scale)"
+        },
+        "counts[2]": {
+          "evidence": "inferred",
+          "meaning": "Normalized color scale position for the 4 nm diameter bin.",
+          "unit": "Dimensionless (0–1 position on the color scale)"
+        },
+        "counts[3]": {
+          "evidence": "inferred",
+          "meaning": "Normalized color scale position for the 8 nm diameter bin.",
+          "unit": "Dimensionless (0–1 position on the color scale)"
+        },
+        "counts[4]": {
+          "evidence": "inferred",
+          "meaning": "Normalized color scale position for the 16 nm diameter bin.",
+          "unit": "Dimensionless (0–1 position on the color scale)"
+        },
+        "counts[5]": {
+          "evidence": "inferred",
+          "meaning": "Normalized color scale position for the 32 nm diameter bin.",
+          "unit": "Dimensionless (0–1 position on the color scale)"
+        },
+        "radiusScale": {
+          "evidence": "implementation",
+          "meaning": "Display size multiplier shared by all rings.",
+          "unit": "Dimensionless"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Concentric layer order",
+          "evidence": "paper",
+          "fields": [
+            "counts"
+          ],
+          "mapping": "From the center outward, the six diameter bins are 1, 2, 4, 8, 16 and 32 nm."
+        },
+        {
+          "channel": "Color per ring",
+          "evidence": "paper",
+          "fields": [
+            "counts"
+          ],
+          "mapping": "Each diameter bin uses its own nearly isoluminant color scale for count. Position on that scale indicates the relative count in that bin."
+        },
+        {
+          "channel": "Normalized display inputs",
+          "evidence": "implementation",
+          "fields": [
+            "counts"
+          ],
+          "mapping": "The component interpolates colors at normalized scale positions. Absolute counts and original transfer functions for each diameter require separate data."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "The black background, overall radius multiplier and blurred edges serve display and alignment purposes. Radial order encodes diameter category.",
+          "role": "Black background, outer diameter and blur"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Rings near the low end of the color scale may blend into the black background or adjacent rings. Clipping at the source figure boundary can also hide part of a ring.",
+          "role": "Dark and missing rings"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Original particle counts and exact transfer functions behind the normalized values are unknown.",
+          "role": "Underlying scientific quantities"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Pointillist and Glyph-based Visualization of Nanoparticles in Formation",
+          "page": 5,
+          "figure": 4
+        },
+        {
+          "paper": "Pointillist and Glyph-based Visualization of Nanoparticles in Formation",
+          "page": 7,
+          "figure": 10
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "particle-target",
+        "options": {},
+        "example": {
+          "counts": [
+            0.84,
+            0.91,
+            0.89,
+            0.35000000000000003,
+            0.1,
+            0.62
+          ]
+        },
+        "encoding": "Show count proxies for six particle size bins at one sample location using six concentric layers.\nLook up each size's color ramp separately and interpolate RGB linearly between adjacent quantiles. Size bin determines radius. Count does not affect it.\nCenter six overlapping disks in a 48×48 viewport shown against black for display. Draw from outside inward to reveal concentric color bands. The common radius scale and Gaussian blur are fixed display parameters.\nScope. Only the concentric target for 1, 2, 4, 8, 16 and 32 nm at one sample point in Fig. 10. Inputs are positions on the respective count color scales. Look up colors by bin. Ramp interpolation, blur and canvas are display reconstructions. Original absolute counts are unknown.\nThe following rendering rules take precedence over the summary. The full-frame solid background of the original figure is for display only. Leave the base of the submitted canvas transparent. Retain local fills, outlines and state-encoding marks, including their white portions. The public example uses viewBox 0 0 48 48. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"counts\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { counts: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Exactly 6 finite ratios converted using common statistics. Color scale positions cannot substitute for physical counts.\",\"fields\":{\"counts\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"0 selects the low end of the particle size palette and retains its ring slot.\"}},\"fields\":{\"counts\":{\"meaning\":\"Normalized count color positions for six particle sizes, ordered outward from the center as 1, 2, 4, 8, 16 and 32 nm\",\"unit\":\"Normalized color scale position\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "counts": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 6,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "constraints": "Exactly 6 finite ratios converted using common statistics. Color scale positions cannot substitute for physical counts.",
+        "states": {
+          "zero": "0 selects the low end of the particle size palette and retains its ring slot.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "022ea6dd8eb3-p007-dfe90aceb8:1",
+        "referenceSource": {
+          "id": "022ea6dd8eb3-p007-dfe90aceb8:1",
+          "paper": "Pointillist and Glyph-based Visualization of Nanoparticles in Formation",
+          "page": 7,
+          "figure": 10
+        },
+        "referenceRectangle": [
+          15.934283256530762,
+          265.4272155761719,
+          44.32175064086914,
+          293.3736267089844
+        ],
+        "bundle": "bundles/d437e535678d3d6d3a2d981809aec887f380f6e7f7ecf523c3e18b0e4ecc82b1.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "particle-target",
+          "style": {
+            "radiusScale": 0.98,
+            "blur": 1
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "8820a758f07003a30c817c96ce9f8faa8586b7cac0799c4ce85c08edeb4f1dfe",
+        "imageSHA256": "4f2e83d02907ccc4a4887cb05ad77bb84edf23bcb103374caea2c9af9e5e72d9"
+      }
+    }
+  }
+}

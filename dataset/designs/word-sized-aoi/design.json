@@ -1,0 +1,341 @@
+{
+  "designId": "word-sized-aoi",
+  "description": {
+    "label": "Word-Sized · Directed AOI transitions",
+    "checkedComponent": "WordSizedAoiGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Inline arc diagrams and adjacency matrices show directed eye-movement transitions between the same areas of interest.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A summary of one participant's transitions between areas of interest during one task. The original figure uses the same example for both representations."
+      },
+      "fields": {
+        "display": {
+          "evidence": "observed",
+          "meaning": "Printed grayscale, identifiable areas and shapes in the source window.",
+          "unit": null
+        },
+        "options.maxTransitionCount": {
+          "evidence": "implementation",
+          "meaning": "Reference count for the grayscale supplied by the caller.",
+          "unit": null
+        },
+        "originalEyeTracking": {
+          "evidence": "unknown",
+          "meaning": "Original participant and task identifiers, complete fixation path, actual duration and exact grayscale function.",
+          "unit": null
+        },
+        "record.areas": {
+          "evidence": "paper",
+          "meaning": "List of areas of interest with names and identifying colors.",
+          "unit": null
+        },
+        "record.transitions[].count": {
+          "evidence": "paper",
+          "meaning": "Input count of directed transitions.",
+          "unit": "Count"
+        },
+        "record.transitions[].from": {
+          "evidence": "paper",
+          "meaning": "Area where the eye movement starts.",
+          "unit": null
+        },
+        "record.transitions[].to": {
+          "evidence": "paper",
+          "meaning": "Area where the eye movement ends.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Arc direction and cell coordinates",
+          "evidence": "inferred",
+          "fields": [
+            "record.areas",
+            "record.transitions[].from",
+            "record.transitions[].to"
+          ],
+          "mapping": "The authors' paired timeline supports reading rows as origins and columns as destinations in the published Figure 1(c). Left-to-right transition arcs lie above the axis of areas."
+        },
+        {
+          "channel": "Grayscale intensity",
+          "evidence": "paper",
+          "fields": [
+            "record.transitions[].count",
+            "options.maxTransitionCount",
+            "display"
+          ],
+          "mapping": "Shades in the original figure compare transition volumes. Pixel readings indicate display intensity only."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Individual source frames retain outer panel lines and adjacent punctuation. Blank areas in fixed windows are recorded only as visible whitespace.",
+          "role": "Layout and whitespace"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Word-Sized Graphics for Scientific Texts",
+          "page": 2,
+          "figure": 1,
+          "pdfSha256": "87b8bbbd192c7de54daaacb14ff572e7c98b79368f4b70a8b49a0cac6497b6af"
+        },
+        {
+          "paper": "Tanja Blascheck's doctoral dissertation",
+          "page": 159
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "word-sized-aoi",
+        "options": {},
+        "example": {
+          "transitions": [
+            {
+              "from": "destination",
+              "to": "transfer-2",
+              "count": 1
+            },
+            {
+              "from": "destination",
+              "to": "main-station",
+              "count": 1
+            },
+            {
+              "from": "transfer-2",
+              "to": "main-station",
+              "count": 1
+            },
+            {
+              "from": "main-station",
+              "to": "destination",
+              "count": 3
+            }
+          ]
+        },
+        "encoding": "Arrange five fixed regions from left to right. Draw forward arcs above the axis and backward arcs below. Use one cubic curve for each arc from left endpoint (x0,y0) to right endpoint (x1,y1), with controls (x0+handle×dx,y0+4×rise/3) and (x1−handle×dx,y1+4×rise/3). Use individually measured curves for the four directed pairs in the paper. For all other pairs use rise=.163×(source region center x−destination region center x), handle=.08 and stroke width 2. Gray levels for 1, 2 and 3 transitions are 158, 116 and 73, respectively. Draw node ellipses in fixed colors and the frame in gray. Fixed display parameters {\"calibratedArcs\":[{\"from\":\"destination\",\"handle\":0.09062049206322895,\"rise\":-8.742332306981872,\"to\":\"transfer-2\",\"width\":1.9793814432989691},{\"from\":\"destination\",\"handle\":0.01768891569306352,\"rise\":-13.054559539396982,\"to\":\"main-station\",\"width\":1.9690721649484537},{\"from\":\"transfer-2\",\"handle\":0.0029365188448579917,\"rise\":-4.340612258022913,\"to\":\"main-station\",\"width\":1.958762886597938},{\"from\":\"main-station\",\"handle\":0.09255105350293637,\"rise\":13.127720101685942,\"to\":\"destination\",\"width\":1.9725274725274726}],\"display\":{\"areas\":[{\"center\":[153.60333704115686,25.501779755283653],\"color\":\"#0000ff\",\"id\":\"origin\",\"label\":\"Origin\",\"radius\":[3.307159900240795,3.3932389630573585]},{\"center\":[180.3123198847262,25.503962536023053],\"color\":\"#55a459\",\"id\":\"destination\",\"label\":\"Destination\",\"radius\":[3.3097245192695923,3.379485990762419]},{\"center\":[206.99901276819796,25.50078978544162],\"color\":\"#c3eb13\",\"id\":\"transfer-1\",\"label\":\"Transfer 1\",\"radius\":[3.303526074246434,3.3889156826359317]},{\"center\":[233.68743035435705,25.50445732114999],\"color\":\"#ffcc00\",\"id\":\"transfer-2\",\"label\":\"Transfer 2\",\"radius\":[3.3112044655477773,3.3830624360701735]},{\"center\":[260.3986169975463,25.503011376310507],\"color\":\"#ff6600\",\"id\":\"main-station\",\"label\":\"Main Station\",\"radius\":[3.30818425909477,3.3831323700504172]}],\"directionConvention\":\"row-source-forward-above\",\"frame\":[171,59],\"nativeToViewport\":[0.9928456791111681,0,0,0.9927791312888816,-119.42498779296875,10.497344970703125],\"panel\":{\"border\":\"#7d7d7d\",\"borderWidth\":1.75,\"box\":[125,3,164,45]}},\"levelGray\":{\"1\":158,\"2\":116,\"3\":73}}.\nScope. The five AOIs at left in Fig. 1(c) and the visible color strip in the authors' follow-up paper. Direction and visible counts of 1–3 transitions each have independent source evidence.",
+        "input": "{ \"transitions\": Array<{ \"from\": \"origin\" | \"destination\" | \"transfer-1\" | \"transfer-2\" | \"main-station\"; \"to\": \"origin\" | \"destination\" | \"transfer-1\" | \"transfer-2\" | \"main-station\"; \"count\": number }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {transitions: {from:string;to:string;count:number}[]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Endpoints must be distinct and ordered. Allow at most one record per ordered pair. Values 0–3 give the transition counts visible in the paired color band.\",\"fields\":{\"transitions\":{\"items\":{\"different\":[[\"from\",\"to\"]],\"fields\":{\"count\":{\"max\":3,\"min\":0,\"type\":\"integer\"},\"from\":{\"type\":\"enum\",\"values\":[\"origin\",\"destination\",\"transfer-1\",\"transfer-2\",\"main-station\"]},\"to\":{\"type\":\"enum\",\"values\":[\"origin\",\"destination\",\"transfer-1\",\"transfer-2\",\"main-station\"]}},\"type\":\"object\"},\"maxItems\":8,\"minItems\":0,\"type\":\"array\",\"uniqueBy\":[\"from\",\"to\"]}},\"states\":{\"empty\":\"Retain five nodes and the frame.\",\"missing\":\"Supply the transition list.\",\"null\":\"Reject.\",\"zero\":\"Zero draws no arc.\"}},\"fields\":{\"transitions\":{\"meaning\":\"Ordered region transitions and visible counts\",\"unit\":\"Count\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "transitions": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 8,
+            "uniqueBy": [
+              "from",
+              "to"
+            ],
+            "items": {
+              "type": "object",
+              "fields": {
+                "from": {
+                  "type": "enum",
+                  "values": [
+                    "origin",
+                    "destination",
+                    "transfer-1",
+                    "transfer-2",
+                    "main-station"
+                  ]
+                },
+                "to": {
+                  "type": "enum",
+                  "values": [
+                    "origin",
+                    "destination",
+                    "transfer-1",
+                    "transfer-2",
+                    "main-station"
+                  ]
+                },
+                "count": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 3
+                }
+              },
+              "different": [
+                [
+                  "from",
+                  "to"
+                ]
+              ]
+            }
+          }
+        },
+        "constraints": "Endpoints must be distinct and ordered. Allow at most one record per ordered pair. Values 0–3 give the transition counts visible in the paired color band.",
+        "states": {
+          "zero": "Zero draws no arc.",
+          "null": "Reject.",
+          "missing": "Supply the transition list.",
+          "empty": "Retain five nodes and the frame."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "87b8bbbd192c-p002-18f6bbf599:6",
+        "referenceSource": {
+          "id": "87b8bbbd192c-p002-18f6bbf599:6",
+          "paper": "Word-Sized Graphics for Scientific Texts",
+          "page": 2,
+          "figure": 1,
+          "panel": "c"
+        },
+        "referenceRectangle": [
+          580.0,
+          196.67,
+          686.0,
+          232.79
+        ],
+        "bundle": "bundles/cf47a918e1f72b27f2094939cfd49f0da50bc0d0940667003b37f450f4fb0ef1.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "word-sized-aoi",
+          "style": {
+            "display": {
+              "frame": [
+                171,
+                59
+              ],
+              "nativeToViewport": [
+                0.9928456791111681,
+                0,
+                0,
+                0.9927791312888816,
+                -119.42498779296875,
+                10.497344970703125
+              ],
+              "panel": {
+                "box": [
+                  125,
+                  3,
+                  164,
+                  45
+                ],
+                "border": "#7d7d7d",
+                "borderWidth": 1.75
+              },
+              "areas": [
+                {
+                  "id": "origin",
+                  "label": "Origin",
+                  "color": "#0000ff",
+                  "center": [
+                    153.60333704115686,
+                    25.501779755283653
+                  ],
+                  "radius": [
+                    3.307159900240795,
+                    3.3932389630573585
+                  ]
+                },
+                {
+                  "id": "destination",
+                  "label": "Destination",
+                  "color": "#55a459",
+                  "center": [
+                    180.3123198847262,
+                    25.503962536023053
+                  ],
+                  "radius": [
+                    3.3097245192695923,
+                    3.379485990762419
+                  ]
+                },
+                {
+                  "id": "transfer-1",
+                  "label": "Transfer 1",
+                  "color": "#c3eb13",
+                  "center": [
+                    206.99901276819796,
+                    25.50078978544162
+                  ],
+                  "radius": [
+                    3.303526074246434,
+                    3.3889156826359317
+                  ]
+                },
+                {
+                  "id": "transfer-2",
+                  "label": "Transfer 2",
+                  "color": "#ffcc00",
+                  "center": [
+                    233.68743035435705,
+                    25.50445732114999
+                  ],
+                  "radius": [
+                    3.3112044655477773,
+                    3.3830624360701735
+                  ]
+                },
+                {
+                  "id": "main-station",
+                  "label": "Main Station",
+                  "color": "#ff6600",
+                  "center": [
+                    260.3986169975463,
+                    25.503011376310507
+                  ],
+                  "radius": [
+                    3.30818425909477,
+                    3.3831323700504172
+                  ]
+                }
+              ],
+              "directionConvention": "row-source-forward-above"
+            },
+            "calibratedArcs": [
+              {
+                "from": "destination",
+                "to": "transfer-2",
+                "rise": -8.742332306981872,
+                "handle": 0.09062049206322895,
+                "width": 1.9793814432989691
+              },
+              {
+                "from": "destination",
+                "to": "main-station",
+                "rise": -13.054559539396982,
+                "handle": 0.01768891569306352,
+                "width": 1.9690721649484537
+              },
+              {
+                "from": "transfer-2",
+                "to": "main-station",
+                "rise": -4.340612258022913,
+                "handle": 0.0029365188448579917,
+                "width": 1.958762886597938
+              },
+              {
+                "from": "main-station",
+                "to": "destination",
+                "rise": 13.127720101685942,
+                "handle": 0.09255105350293637,
+                "width": 1.9725274725274726
+              }
+            ],
+            "levelGray": {
+              "1": 158,
+              "2": 116,
+              "3": 73
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "5a02ca4dda34164055f7c661df319187ef568f8c15b693d8b6b66edae3b76e8d",
+        "imageSHA256": "b23b1f8e16a98afe687fd8f3d86f4fa4772ebac0ebce8816b7818f24eddf8849"
+      }
+    }
+  }
+}

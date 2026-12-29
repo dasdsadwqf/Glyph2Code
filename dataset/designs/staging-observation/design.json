@@ -1,0 +1,380 @@
+{
+  "designId": "staging-observation",
+  "description": {
+    "label": "Tumor staging · Observed status",
+    "checkedComponent": "StagingGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "A full sector and hollow center represent an observed value of a staging variable.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A directly observed node in a tumor staging network."
+      },
+      "fields": {
+        "centerStyle": {
+          "evidence": "paper",
+          "meaning": "The hollow center identifies observed nodes.",
+          "unit": null
+        },
+        "originalObservation": {
+          "evidence": "unknown",
+          "meaning": "The patient's original examination records, identity and specific state labels unspecified in the summary panel.",
+          "unit": null
+        },
+        "sectors[].percent": {
+          "evidence": "paper",
+          "meaning": "Use 100 for the single fully filled state and 0 for all others to encode an observation.",
+          "unit": "%"
+        },
+        "sectors[].state": {
+          "evidence": "observed",
+          "meaning": "Staging or observation state labels retained where legible.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Annular state slots and full sector",
+          "evidence": "paper",
+          "fields": [
+            "sectors[].state",
+            "sectors[].percent"
+          ],
+          "mapping": "Arrange states in the original design order. Fill only the observed state completely."
+        },
+        {
+          "channel": "Hollow center",
+          "evidence": "paper",
+          "fields": [
+            "centerStyle"
+          ],
+          "mapping": "The center indicates a directly observed state."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Network links, external interactions and clinical interpretation lie outside the glyph.",
+          "role": "Title and network"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual Verification of Cancer Staging for Therapy Decision Support",
+          "page": 7,
+          "figure": 4,
+          "pdfSha256": "9082b6073af1d98c2756f3075c9c0b96703a07423c640d5fcac06f29b9bd561a"
+        },
+        {
+          "paper": "Visual Verification of Cancer Staging for Therapy Decision Support",
+          "page": 7,
+          "figure": 5,
+          "pdfSha256": "9082b6073af1d98c2756f3075c9c0b96703a07423c640d5fcac06f29b9bd561a"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "staging-observation",
+        "options": {},
+        "example": {
+          "sectors": [
+            {
+              "state": "T0",
+              "percent": 0
+            },
+            {
+              "state": "Tis",
+              "percent": 0
+            },
+            {
+              "state": "T1",
+              "percent": 0
+            },
+            {
+              "state": "T1a",
+              "percent": 0
+            },
+            {
+              "state": "T1b",
+              "percent": 0
+            },
+            {
+              "state": "T2",
+              "percent": 100
+            },
+            {
+              "state": "T3",
+              "percent": 0
+            },
+            {
+              "state": "T4a",
+              "percent": 0
+            },
+            {
+              "state": "T4b",
+              "percent": 0
+            },
+            {
+              "state": "absurd",
+              "percent": 0
+            }
+          ]
+        },
+        "encoding": "Show the observed value of a staging variable using a full sector and hollow center.\nUse one equal-angle slot per state. Draw only the full-radius sector corresponding to 100. Slot labels establish the order. Omit peripheral text.\nUse the 557×552 detail window of Fig. 4, radius 241.4537, divided into 10 equal sectors clockwise from −90°. Cut out a white center with radius 0.32 times the outer radius. The surrounding circular arrow is a fixed annotation.\nScope. The observed T stage in Fig. 4. Fill the equal-angle sector of the known state completely and hollow out the center. The fixed outer arrow indicates clockwise order.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[275.95,271.1003],\"radius\":241.4537}. The public example uses viewBox 0 0 557 552. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"sectors\": [{ \"state\": \"T0\"; \"percent\": 0 | 100 }, { \"state\": \"Tis\"; \"percent\": 0 | 100 }, { \"state\": \"T1\"; \"percent\": 0 | 100 }, { \"state\": \"T1a\"; \"percent\": 0 | 100 }, { \"state\": \"T1b\"; \"percent\": 0 | 100 }, { \"state\": \"T2\"; \"percent\": 0 | 100 }, { \"state\": \"T3\"; \"percent\": 0 | 100 }, { \"state\": \"T4a\"; \"percent\": 0 | 100 }, { \"state\": \"T4b\"; \"percent\": 0 | 100 }, { \"state\": \"absurd\"; \"percent\": 0 | 100 }] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { sectors: [{state:\"T0\"; percent: 0 | 100}, {state:\"Tis\"; percent: 0 | 100}, {state:\"T1\"; percent: 0 | 100}, {state:\"T1a\"; percent: 0 | 100}, {state:\"T1b\"; percent: 0 | 100}, {state:\"T2\"; percent: 0 | 100}, {state:\"T3\"; percent: 0 | 100}, {state:\"T4a\"; percent: 0 | 100}, {state:\"T4b\"; percent: 0 | 100}, {state:\"absurd\"; percent: 0 | 100}] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Exactly one of ten fixed states has value 100. The other nine are zero. The sampler selects one observed state directly.\",\"fields\":{\"sectors\":{\"items\":[{\"fields\":{\"percent\":{\"type\":\"enum\",\"values\":[0,100]},\"state\":{\"type\":\"enum\",\"values\":[\"T0\"]}},\"type\":\"object\"},{\"fields\":{\"percent\":{\"type\":\"enum\",\"values\":[0,100]},\"state\":{\"type\":\"enum\",\"values\":[\"Tis\"]}},\"type\":\"object\"},{\"fields\":{\"percent\":{\"type\":\"enum\",\"values\":[0,100]},\"state\":{\"type\":\"enum\",\"values\":[\"T1\"]}},\"type\":\"object\"},{\"fields\":{\"percent\":{\"type\":\"enum\",\"values\":[0,100]},\"state\":{\"type\":\"enum\",\"values\":[\"T1a\"]}},\"type\":\"object\"},{\"fields\":{\"percent\":{\"type\":\"enum\",\"values\":[0,100]},\"state\":{\"type\":\"enum\",\"values\":[\"T1b\"]}},\"type\":\"object\"},{\"fields\":{\"percent\":{\"type\":\"enum\",\"values\":[0,100]},\"state\":{\"type\":\"enum\",\"values\":[\"T2\"]}},\"type\":\"object\"},{\"fields\":{\"percent\":{\"type\":\"enum\",\"values\":[0,100]},\"state\":{\"type\":\"enum\",\"values\":[\"T3\"]}},\"type\":\"object\"},{\"fields\":{\"percent\":{\"type\":\"enum\",\"values\":[0,100]},\"state\":{\"type\":\"enum\",\"values\":[\"T4a\"]}},\"type\":\"object\"},{\"fields\":{\"percent\":{\"type\":\"enum\",\"values\":[0,100]},\"state\":{\"type\":\"enum\",\"values\":[\"T4b\"]}},\"type\":\"object\"},{\"fields\":{\"percent\":{\"type\":\"enum\",\"values\":[0,100]},\"state\":{\"type\":\"enum\",\"values\":[\"absurd\"]}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"referenceGuard\":\"staging-observation\",\"states\":{\"empty\":\"An empty list or a list without 100 cannot represent a definite observation.\",\"missing\":\"Keep all ten states even when most are zero.\",\"null\":\"Never use all zeros for an unknown observation.\",\"zero\":\"Other states with value 0 remain unfilled.\"}},\"fields\":{\"sectors\":{\"meaning\":\"One clinical TNM stage observation represented by the only full slot in a fixed state list.\",\"unit\":\"State labels and 0/100 indicators\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "sectors": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "state": {
+                    "type": "enum",
+                    "values": [
+                      "T0"
+                    ]
+                  },
+                  "percent": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      100
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "state": {
+                    "type": "enum",
+                    "values": [
+                      "Tis"
+                    ]
+                  },
+                  "percent": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      100
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "state": {
+                    "type": "enum",
+                    "values": [
+                      "T1"
+                    ]
+                  },
+                  "percent": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      100
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "state": {
+                    "type": "enum",
+                    "values": [
+                      "T1a"
+                    ]
+                  },
+                  "percent": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      100
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "state": {
+                    "type": "enum",
+                    "values": [
+                      "T1b"
+                    ]
+                  },
+                  "percent": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      100
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "state": {
+                    "type": "enum",
+                    "values": [
+                      "T2"
+                    ]
+                  },
+                  "percent": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      100
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "state": {
+                    "type": "enum",
+                    "values": [
+                      "T3"
+                    ]
+                  },
+                  "percent": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      100
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "state": {
+                    "type": "enum",
+                    "values": [
+                      "T4a"
+                    ]
+                  },
+                  "percent": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      100
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "state": {
+                    "type": "enum",
+                    "values": [
+                      "T4b"
+                    ]
+                  },
+                  "percent": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      100
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "state": {
+                    "type": "enum",
+                    "values": [
+                      "absurd"
+                    ]
+                  },
+                  "percent": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      100
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Exactly one of ten fixed states has value 100. The other nine are zero. The sampler selects one observed state directly.",
+        "states": {
+          "zero": "Other states with value 0 remain unfilled.",
+          "null": "Never use all zeros for an unknown observation.",
+          "missing": "Keep all ten states even when most are zero.",
+          "empty": "An empty list or a list without 100 cannot represent a definite observation."
+        },
+        "referenceGuard": "staging-observation"
+      },
+      "reference": {
+        "frozenAnchor": "9082b6073af1-p007-ce8938478a:1",
+        "referenceSource": {
+          "id": "9082b6073af1-p007-ce8938478a:1",
+          "paper": "Visual Verification of Cancer Staging for Therapy Decision Support",
+          "page": 7,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          162,
+          49,
+          394,
+          279
+        ],
+        "bundle": "bundles/ed9a14f6f32538baaebbbe9011703a6461e98e98104c24cdb7781337a58a842e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "staging-observation",
+          "style": {
+            "data": {
+              "panel": "detail",
+              "reference": [
+                12,
+                13,
+                557,
+                552
+              ],
+              "atlasSize": [
+                581,
+                577
+              ],
+              "center": [
+                275.95,
+                271.1003
+              ],
+              "radius": 241.4537,
+              "mode": "observation",
+              "centerStyle": "cutout",
+              "centerRatio": 0.32,
+              "ringArrow": true
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "66a51951bdeb7cc999c9b2cb50d6e98b407e58fdff0e745eab99e6483c1c5e70",
+        "imageSHA256": "c44af4f8cea4cd4e4dc1a1d6ccfef4f6735f7625a8ad9330c16e7b046411011c"
+      }
+    }
+  }
+}

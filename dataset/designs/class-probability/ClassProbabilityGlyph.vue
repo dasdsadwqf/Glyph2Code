@@ -9,11 +9,11 @@ const result = computed(() => {
 });
 const accessibility = computed(() => {
   const geometry = result.value.geometry;
-  if (!geometry) return '分类概率标记';
-  const label = geometry.predictedClass === 'positive' ? '正类' : '负类';
-  if (geometry.state === 'published-display') return `${label}，已观察线长，原概率未知`;
-  if (geometry.probability === null) return `${label}，分类概率未知`;
-  return `${label}，分类概率 ${geometry.probability}`;
+  if (!geometry) return 'Class probability mark';
+  const label = geometry.predictedClass === 'positive' ? 'Positive class' : 'Negative class';
+  if (geometry.state === 'published-display') return `${label}, Observed line length, original probability unknown`;
+  if (geometry.probability === null) return `${label}, Unknown class probability`;
+  return `${label}, Class probability ${geometry.probability}`;
 });
 </script>
 

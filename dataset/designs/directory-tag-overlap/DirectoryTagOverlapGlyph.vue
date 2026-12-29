@@ -36,7 +36,7 @@ watchPostEffect(()=>{
 <template>
   <svg v-if="g" v-show="!publicationReady" :aria-hidden="publicationReady || undefined"
     :viewBox="`0 0 ${g.frame.join(' ')}`" xmlns="http://www.w3.org/2000/svg" overflow="hidden"
-    role="img" aria-label="目录标签交集 glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey"
+    role="img" aria-label="Directory tag intersection glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey"
     :data-dominant-tag="g.dominant" :data-overlap-tag="g.overlapTag" :data-overlap-ratio="g.ratio">
     <rect :width="g.frame[0]" :height="g.frame[1]" :fill="g.background" data-directory-background />
     <g :transform="`matrix(${g.transform.join(' ')})`">
@@ -52,6 +52,6 @@ watchPostEffect(()=>{
     </g>
   </svg>
   <canvas v-if="publication" v-show="publicationReady" ref="surface"
-    role="img" aria-label="目录标签交集 glyph" data-directory-tag-publication />
+    role="img" aria-label="Directory tag intersection glyph" data-directory-tag-publication />
   <p v-if="result.error" role="status" data-directory-tag-error>{{ result.error }}</p>
 </template>

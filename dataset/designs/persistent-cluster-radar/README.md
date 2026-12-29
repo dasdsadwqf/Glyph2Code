@@ -1,10 +1,10 @@
 # persistent-cluster-radar
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/persistent-cluster-radar/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/persistent-cluster-radar/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `persistent-cluster-radar` · **Catalog anchor** `d60ce2bd707b-p007-975047225b:1`
 
@@ -12,7 +12,7 @@ Exploring and Comparing Clusterings of Multivariate Data Sets Using Persistent H
 
 **Drawing source**  [PersistentRadarGlyph.vue](PersistentRadarGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -29,7 +29,7 @@ Exploring and Comparing Clusterings of Multivariate Data Sets Using Persistent H
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

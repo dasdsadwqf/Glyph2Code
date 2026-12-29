@@ -1,10 +1,10 @@
 # seq-dynamics-coop
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/seq-dynamics-coop/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/seq-dynamics-coop/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `seq-dynamics-coop` · **Catalog anchor** `42e1c9c7ff93-p008-a82067b1db:1`
 
@@ -12,13 +12,13 @@ SeqDynamics: Visual Analytics for Evaluating Online Problem-solving Dynamics, p.
 
 **Drawing source**  [native-polar-reference.js](../_shared/seq-dynamics-radar/native-polar-reference.js) · [SeqDynamicsGlyph.vue](../_shared/seq-dynamics/SeqDynamicsGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
   "series": [
     {
-      "label": "学习者 A",
+      "label": "Learner A",
       "values": [
         0.17348314606741572,
         0.5257135632329235,
@@ -29,7 +29,7 @@ SeqDynamics: Visual Analytics for Evaluating Online Problem-solving Dynamics, p.
       ]
     },
     {
-      "label": "学习者 B",
+      "label": "Learner B",
       "values": [
         0.44353932584269656,
         0.5149824572494232,
@@ -43,7 +43,7 @@ SeqDynamics: Visual Analytics for Evaluating Online Problem-solving Dynamics, p.
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

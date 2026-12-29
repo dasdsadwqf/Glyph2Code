@@ -1,0 +1,269 @@
+{
+  "designId": "ring-motif-biclique",
+  "description": {
+    "label": "Ring Motifs · Biclique diamond ring",
+    "checkedComponent": "RingMotifGlyph.vue",
+    "verifiedInstances": 11,
+    "semantics": {
+      "summary": "The area of a rotated square ring (diamond) summarizes a noisy biclique motif.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One biclique motif in a reordered adjacency matrix. The white hole represents missing edges within the motif."
+      },
+      "fields": {
+        "color": {
+          "evidence": "paper",
+          "meaning": "Body and boundary identification colors assigned to each motif by the paper.",
+          "unit": "sRGB"
+        },
+        "coveredCells": {
+          "evidence": "observed",
+          "meaning": "Area proxy for the candidate adjacency cell count, inferred from the PDF outline.",
+          "unit": "Relative PDF area"
+        },
+        "kind": {
+          "evidence": "paper",
+          "meaning": "Select the biclique outline.",
+          "unit": null
+        },
+        "pixelScale": {
+          "evidence": "implementation",
+          "meaning": "Common linear coordinate scale for reconstructing the area model.",
+          "unit": "Pixels per PDF point"
+        },
+        "presentCells": {
+          "evidence": "observed",
+          "meaning": "Area proxy for the number of present adjacency cells, equal to outer area minus hole area.",
+          "unit": "Relative PDF area"
+        },
+        "rotation": {
+          "evidence": "observed",
+          "meaning": "Rotation restoring boundary segment positions in the source layout.",
+          "unit": "Degrees"
+        },
+        "shared[].length": {
+          "evidence": "observed",
+          "meaning": "Length along the perimeter spanned by the highlighted shared boundary in the source.",
+          "unit": "Fraction of perimeter"
+        },
+        "shared[].start": {
+          "evidence": "observed",
+          "meaning": "Starting position of the shared boundary segment along the source perimeter.",
+          "unit": "Fraction of perimeter"
+        },
+        "sourceEvidence.graph": {
+          "evidence": "unknown",
+          "meaning": "Original graph data, true integer counts of candidate and present cells, vertex names and order.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Shape, colored area and hole for missing edges",
+          "evidence": "paper",
+          "fields": [
+            "kind",
+            "coveredCells",
+            "presentCells",
+            "pixelScale"
+          ],
+          "mapping": "The outer square and hole side lengths are the square roots of the candidate and missing cell counts, respectively, multiplied by a common scale. Colored area represents present edge cells. No hole appears if no edges are missing."
+        },
+        {
+          "channel": "Perimeter interval of the highlighted boundary",
+          "evidence": "paper",
+          "fields": [
+            "shared[].start",
+            "shared[].length",
+            "rotation"
+          ],
+          "mapping": "The paper allocates peripheral regions in vertex order. Thicker strokes indicate vertices shared with other glyphs. The visible intervals are fixed here."
+        },
+        {
+          "channel": "Fill and outline colors of a motif",
+          "evidence": "paper",
+          "fields": [
+            "color"
+          ],
+          "mapping": "Color identifies the same motif in the figure and linked examples."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "These elements explain layout and relationships between modules. The glyph retains the highlighted boundaries of shared vertices.",
+          "role": "Force arrows, adjacent links and underlying matrix grid"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Noisy Graph Patterns via Ordered Matrices",
+          "page": 7,
+          "figure": 3,
+          "pdfSha256": "b3ce2855ac58061f5a186a8db62e7df1b0c895c587611f11bff17e503c7279be"
+        },
+        {
+          "paper": "Noisy Graph Patterns via Ordered Matrices",
+          "page": 9,
+          "figure": 7,
+          "pdfSha256": "b3ce2855ac58061f5a186a8db62e7df1b0c895c587611f11bff17e503c7279be"
+        },
+        {
+          "paper": "Noisy Graph Patterns via Ordered Matrices",
+          "page": 9,
+          "figure": 6,
+          "pdfSha256": "b3ce2855ac58061f5a186a8db62e7df1b0c895c587611f11bff17e503c7279be"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ring-motif-biclique",
+        "options": {
+          "display": {
+            "kind": "biclique",
+            "frame": [
+              167,
+              166
+            ],
+            "center": [
+              83.6490478515625,
+              83.1221923828125
+            ],
+            "pixelScale": 4,
+            "rotation": 44.981639811786884,
+            "color": "#fdbf6f",
+            "opacity": 0.5,
+            "highlightWidth": 6.0,
+            "casingWidth": 12.0
+          },
+          "frame": [
+            -32.89546364947073,
+            -33.42231911822073,
+            233.08902300206648,
+            233.08902300206648
+          ]
+        },
+        "example": {
+          "coveredAreaUnits": 696.763513488639,
+          "presentAreaUnits": 653.2719049529325,
+          "shared": {
+            "side": "opposite",
+            "start": 0.4998592832052582,
+            "end": 0.9997512745680099
+          }
+        },
+        "encoding": "Original paper, §4.1 on p. 6 and Fig. 3(a) on p. 7. Rotate a square ring into a diamond. Outer area, hole area and colored area represent candidate, missing and present cells, respectively. The two vertex sets lie along opposite sides, each divided into equal segments in matrix order.\nThe outer area is coveredAreaUnits×pixelScale² and the hole area is (coveredAreaUnits−presentAreaUnits)×pixelScale². Use the original colors and layout. Highlight an interval with a white under-stroke followed by the color of the same role. Place the ordered vertices along the top and bottom of the square before rotation. first runs left to right on the top edge and opposite runs right to left on the bottom edge. Relative start and end positions are confined to the selected edge and cannot extend onto adjacent edges. The standalone glyph excludes the external connecting bands, force arrows, figure number and variable labels in Fig. 3. Example values come from visible areas in the PDF. The actual integer edge counts and vertex IDs were not recovered.",
+        "input": "{ \"coveredAreaUnits\": number; \"presentAreaUnits\": number; \"shared\": { \"side\": \"first\" | \"opposite\"; \"start\": number; \"end\": number } | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { coveredAreaUnits: number; presentAreaUnits: number; shared: { side: \"first\" | \"opposite\"; start: number; end: number } | null }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"0≤presentAreaUnits≤coveredAreaUnits≤1500. Ordered vertices lie on the top and bottom edges of the unrotated square. first traverses the top left to right and opposite traverses the bottom right to left. Relative start and end positions must stay on the chosen edge.\",\"fields\":{\"coveredAreaUnits\":{\"max\":1500,\"min\":0,\"type\":\"number\"},\"presentAreaUnits\":{\"max\":1500,\"min\":0,\"type\":\"number\"},\"shared\":{\"fields\":{\"end\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"side\":{\"type\":\"enum\",\"values\":[\"first\",\"opposite\"]},\"start\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"nullable\":true,\"orderedKeys\":[\"start\",\"end\"],\"type\":\"object\"}},\"orderedPairs\":[[\"presentAreaUnits\",\"coveredAreaUnits\"]],\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Reject.\",\"null\":\"A null shared value gives no protruding shared edge.\",\"zero\":\"Zero candidate amount gives a blank view.\"}},\"fields\":{\"coveredAreaUnits\":{\"meaning\":\"Normalized display area of candidate matrix cells.\",\"unit\":\"Relative area\"},\"presentAreaUnits\":{\"meaning\":\"Relative area of cells with existing edges.\",\"unit\":\"Relative area\"},\"shared\":{\"meaning\":\"One shared interval after assigning ordered vertices to the outer boundary.\",\"unit\":\"Normalized position\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "coveredAreaUnits": {
+            "type": "number",
+            "min": 0,
+            "max": 1500
+          },
+          "presentAreaUnits": {
+            "type": "number",
+            "min": 0,
+            "max": 1500
+          },
+          "shared": {
+            "type": "object",
+            "fields": {
+              "side": {
+                "type": "enum",
+                "values": [
+                  "first",
+                  "opposite"
+                ]
+              },
+              "start": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              "end": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            },
+            "orderedKeys": [
+              "start",
+              "end"
+            ],
+            "nullable": true
+          }
+        },
+        "constraints": "0≤presentAreaUnits≤coveredAreaUnits≤1500. Ordered vertices lie on the top and bottom edges of the unrotated square. first traverses the top left to right and opposite traverses the bottom right to left. Relative start and end positions must stay on the chosen edge.",
+        "orderedPairs": [
+          [
+            "presentAreaUnits",
+            "coveredAreaUnits"
+          ]
+        ],
+        "states": {
+          "zero": "Zero candidate amount gives a blank view.",
+          "null": "A null shared value gives no protruding shared edge.",
+          "missing": "Reject.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "b3ce2855ac58-p007-8c4adb74f9:2",
+        "referenceSource": {
+          "id": "b3ce2855ac58-p007-8c4adb74f9:2",
+          "paper": "Noisy Graph Patterns via Ordered Matrices",
+          "page": 7,
+          "figure": 3,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          196,
+          29,
+          297,
+          130
+        ],
+        "bundle": "bundles/c7e8e5e8715fe723336e3527d4af0abf6f0e1cc566a416c7f156fa3f236ee754.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ring-motif-biclique",
+          "style": {},
+          "options": {
+            "display": {
+              "kind": "biclique",
+              "frame": [
+                167,
+                166
+              ],
+              "center": [
+                83.6490478515625,
+                83.1221923828125
+              ],
+              "pixelScale": 4,
+              "rotation": 44.981639811786884,
+              "color": "#fdbf6f",
+              "opacity": 0.5,
+              "highlightWidth": 6.0,
+              "casingWidth": 12.0
+            },
+            "frame": [
+              -32.89546364947073,
+              -33.42231911822073,
+              233.08902300206648,
+              233.08902300206648
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "6534f07964ae7aed656c2e49c6c2ccbce4c5d6d5720e1822c1034d970e98d781",
+        "imageSHA256": "9f29fddbeb483b7721ad526b0383e57cd9572ec8db03053321002ac9af5153f6"
+      }
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "designId": "schultz-reynolds",
+  "description": {
+    "label": "Reynolds · Quadric surface",
+    "checkedComponent": "SchultzTensorGlyph.vue",
+    "verifiedInstances": 6,
+    "semantics": {
+      "summary": "A Reynolds surface shows the magnitude and sign of a second-order tensor's quadratic form in each direction.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One symmetric second-order tensor."
+      },
+      "fields": {
+        "camera": {
+          "evidence": "implementation",
+          "meaning": "Viewing direction used to reconstruct the printed view.",
+          "unit": null
+        },
+        "eigenvalues": {
+          "evidence": "paper",
+          "meaning": "Three signed eigenvalues. The current figure set defaults to a normalized spectrum fitted to the source.",
+          "unit": null
+        },
+        "originalTensor": {
+          "evidence": "unknown",
+          "meaning": "Authors' original tensor values, eigenvectors and physical units.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Directional radius",
+          "evidence": "paper",
+          "fields": [
+            "eigenvalues"
+          ],
+          "mapping": "In the eigenbasis, the absolute directional quadratic form determines surface radius."
+        },
+        {
+          "channel": "Surface color",
+          "evidence": "paper",
+          "fields": [
+            "eigenvalues"
+          ],
+          "mapping": "Positive and negative quadratic forms use red-orange and blue, respectively."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Shadows and highlights depict depth. The view changes occlusion without changing eigenvalues.",
+          "role": "Lighting and viewpoint"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Superquadric Glyphs for Symmetric Second-Order Tensors",
+          "page": 7,
+          "figure": 7,
+          "pdfSha256": "e1a9ebb01b47bf290726ba77d90584f306a18033ce9f7d7d8cbd93da58258190"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "schultz-reynolds",
+        "options": {},
+        "example": {
+          "eigenvalues": [
+            1,
+            0.14593010033764323,
+            -0.14384361949741156
+          ]
+        },
+        "encoding": "Show the directional magnitude and sign of a second-order tensor's quadratic form with a Reynolds surface.\nFor unit direction n, the quadratic form is q=Σ λᵢ nᵢ², the radial length is |q| and the three-dimensional point is n|q|. Use red-orange or blue according to the sign of the quadratic form, then add view-dependent shading.\nThe nominal crop of the mixed-sign reference in Fig. 7 is 246×270. Reuse its camera angles, scale and light source. The original Canvas raster uses the default twofold supersampling.\nScope. Fig. 7 compares shapes with the same spectrum and view. Assess reynolds alone, using the standard Reynolds surface in the authors' comparison.\nAdditional rendering rules. Rotate the camera about the fixed Y, X and Z axes in that order using the right-hand rule, with angles in degrees. The horizontal projection axis points right and the vertical axis up. Larger view depths are in front. Project the corresponding world axes, multiply by scale and translate to center. Expand the frame outward to the projection bounds. Use distinct base colors for positive and negative regions. Use normalized light with ambient and specular lighting terms. Fixed calibration {\"frame\":[246,270],\"center\":[123.5,133.5],\"scale\":208.30773093,\"camera\":[70.75319562,-16.56854037,93.35198275],\"positive\":\"#eb694b\",\"negative\":\"#4f6bd8\",\"light\":[0.00122978,0.00365702,1],\"ambient\":0.227529,\"specular\":0.154504,\"betaMax\":4,\"epsilon\":0.001}. Canvas refers to the original drawing method. Follow the common SVG output convention for this task, using local projected facets or line segments.",
+        "input": "{ \"eigenvalues\": [number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { eigenvalues: [number,number,number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use the plain Reynolds branch. Three finite eigenvalues follow the reference scale of −1 to 1. Input order corresponds to basis coordinates. The contract preserves this order.\",\"fields\":{\"eigenvalues\":{\"items\":[{\"max\":1,\"min\":-1,\"type\":\"number\"},{\"max\":1,\"min\":-1,\"type\":\"number\"},{\"max\":1,\"min\":-1,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject arrays of length other than three.\",\"missing\":\"Require all three eigenvalues.\",\"null\":\"Reject unknown spectra.\",\"zero\":\"Samples at q=0 lie at the origin. Three zero eigenvalues collapse the surface to a point with no visible pixels.\"}},\"fields\":{\"eigenvalues\":{\"meaning\":\"Signed spectrum of a real symmetric second-order tensor in three dimensions, ordered by projection basis.\",\"unit\":\"Dimensionless relative eigenvalues\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "eigenvalues": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -1,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": -1,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": -1,
+                "max": 1
+              }
+            ]
+          }
+        },
+        "constraints": "Use the plain Reynolds branch. Three finite eigenvalues follow the reference scale of −1 to 1. Input order corresponds to basis coordinates. The contract preserves this order.",
+        "states": {
+          "zero": "Samples at q=0 lie at the origin. Three zero eigenvalues collapse the surface to a point with no visible pixels.",
+          "null": "Reject unknown spectra.",
+          "missing": "Require all three eigenvalues.",
+          "empty": "Reject arrays of length other than three."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e1a9ebb01b47-p007-4a6184388c:2",
+        "referenceSource": {
+          "id": "e1a9ebb01b47-p007-4a6184388c:2",
+          "paper": "Superquadric Glyphs for Symmetric Second-Order Tensors",
+          "page": 7,
+          "figure": 7
+        },
+        "referenceRectangle": [
+          106,
+          17,
+          188,
+          107
+        ],
+        "bundle": "bundles/419ed7a74dcfa118ba6b70534588cf62ccc85aefa0717f387913d39d1b5443d2.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "schultz-reynolds",
+          "style": {
+            "data": {
+              "frame": [
+                246,
+                270
+              ],
+              "center": [
+                123.5,
+                133.5
+              ],
+              "scale": 208.3077309271815,
+              "camera": [
+                70.75319561634382,
+                -16.568540369726353,
+                93.35198274817856
+              ],
+              "representation": "reynolds",
+              "method": "plain",
+              "offset": 0.03808599754971519,
+              "betaMax": 4,
+              "epsilon": 0.001,
+              "positive": "#eb694b",
+              "negative": "#4f6bd8",
+              "light": [
+                0.0012297786295279484,
+                0.003657021679800153,
+                1
+              ],
+              "ambient": 0.227529,
+              "specular": 0.154504,
+              "haloPositive": "#7b2f1f"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "e2c0cc5a7f4cecfa13c7ba14438ae8239b90e2ac64c145ee989ed09fbb9358c6",
+        "imageSHA256": "ae462e06d04aeac702c94a4e971f65fb62177a9003df88f5c08c66775d5d4322"
+      }
+    }
+  }
+}

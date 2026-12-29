@@ -8,7 +8,7 @@ const result=computed(()=>{try{return{g:enviroGeometry({...props.data,time:props
 </script>
 <template>
  <p v-if="result.error" role="status">{{result.error}}</p>
- <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="EnviroPulse 情感反馈 glyph" :data-elapsed="elapsed">
+ <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="EnviroPulse sentiment feedback glyph" :data-elapsed="elapsed">
   <g v-if="data.kind==='bar'">
    <text :x="result.g!.track.x" :y="data.center[1]-data.trackHeight/2-data.fontSize*.6" font-family="Arial,sans-serif" :font-size="data.fontSize" font-weight="bold" fill="#555" letter-spacing="1.6">negative</text>
    <text :x="data.center[0]" :y="data.center[1]-data.trackHeight/2-data.fontSize*.6" text-anchor="middle" font-family="Arial,sans-serif" :font-size="data.fontSize" font-weight="bold" fill="#555" letter-spacing="1.6">neutral</text>

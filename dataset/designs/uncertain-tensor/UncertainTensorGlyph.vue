@@ -20,8 +20,8 @@ watchPostEffect(()=>{
 
 <template>
   <canvas v-if="data.eigenmode" ref="canvas" :width="data.frame[0]" :height="data.frame[1]" role="img"
-    aria-label="正负特征模态叠加" class="uncertain-tensor" />
-  <svg v-else :viewBox="`0 0 ${data.frame[0]} ${data.frame[1]}`" role="img" aria-label="二阶张量与协方差"
+    aria-label="Overlay of positive and negative eigenmodes" class="uncertain-tensor" />
+  <svg v-else :viewBox="`0 0 ${data.frame[0]} ${data.frame[1]}`" role="img" aria-label="Second-order tensor and covariance"
     class="uncertain-tensor">
     <defs>
       <filter :id="smooth" x="-15%" y="-18%" width="130%" height="136%" color-interpolation-filters="sRGB">

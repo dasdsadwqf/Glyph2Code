@@ -1,10 +1,10 @@
 # geo-propagation
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/geo-propagation/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/geo-propagation/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `geo-propagation` · **Reference source** `7975b2e67d3e-p001-dc740f7294:13` · **Catalog anchor** `7975b2e67d3e-p001-dc740f7294:1`
 
@@ -12,7 +12,7 @@ A Comparison of Geographical Propagation Visualizations, p. 1, Fig. 1, panel c
 
 **Drawing source**  [GeoPropagationGlyph.vue](GeoPropagationGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -31,7 +31,7 @@ A Comparison of Geographical Propagation Visualizations, p. 1, Fig. 1, panel c
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

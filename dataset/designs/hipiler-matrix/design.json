@@ -1,0 +1,580 @@
+{
+  "designId": "hipiler-matrix",
+  "description": {
+    "label": "HiPiler · Matrix patterns",
+    "checkedComponent": "HiPilerMatrixGlyph.vue",
+    "verifiedInstances": 7,
+    "semantics": {
+      "summary": "Miniature matrices show interaction patterns between genomic positions.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A local window of an interaction matrix or a schematic pattern type."
+      },
+      "fields": {
+        "display.layers": {
+          "evidence": "observed",
+          "meaning": "Cell and pattern layers in the source schematic.",
+          "unit": null
+        },
+        "hipilerPublicationLoops.domainAnnotations": {
+          "evidence": "implementation",
+          "meaning": "Paths, stroke widths, color transforms or fixed colors of two Domains edge highlights and the orange staircase. Recolor highlights by applying measured transforms to the underlying cells.",
+          "unit": "Original embedded image pixels and RGB"
+        },
+        "hipilerPublicationLoops.edgeCoordinates": {
+          "evidence": "observed",
+          "meaning": "Logical horizontal cell boundaries in the published figure. Loops has 105 cells, Compartments 239 and Domains 284. Original genomic coordinates are unknown.",
+          "unit": "Original embedded image pixels"
+        },
+        "hipilerPublicationLoops.flameBands": {
+          "evidence": "observed",
+          "meaning": "Matrix windows, published sampling frames and stroke parameters of the three band regions.",
+          "unit": "Original embedded image pixels and PDF pixels"
+        },
+        "hipilerPublicationLoops.flameTint": {
+          "evidence": "inferred",
+          "meaning": "Channel-wise linear approximations mapping corresponding cell brightness to published highlight colors.",
+          "unit": "RGB"
+        },
+        "hipilerPublicationLoops.loopTintStops": {
+          "evidence": "inferred",
+          "meaning": "Model palette mapping green-channel values sampled inside the circles to pink-orange.",
+          "unit": "RGB 0–255"
+        },
+        "hipilerPublicationLoops.loops": {
+          "evidence": "observed",
+          "meaning": "Positions, radii and stroke widths of three circular highlights in the paper. A color change reveals loop structures.",
+          "unit": "Original embedded image pixels"
+        },
+        "hipilerPublicationLoops.packedSideColor": {
+          "evidence": "observed",
+          "meaning": "Visible lower- and upper-triangle colors for each cell pair, encoded in row, pair, side and RGB channel order.",
+          "unit": "RGB 0–255"
+        },
+        "hipilerPublicationLoops.rasterBox4x": {
+          "evidence": "observed",
+          "meaning": "Integer pixel bounds of the background image in the published PDF. Place matrix cell colors separately and retain original vector frame positions.",
+          "unit": "4× PDF pixels"
+        },
+        "hipilerPublicationLoops.rowEdgeCoordinates": {
+          "evidence": "observed",
+          "meaning": "Independently measured vertical boundaries of the 284 Domains cells. Spacing matches the horizontal axis but the printed phase differs.",
+          "unit": "Original embedded image pixels"
+        },
+        "hipilerPublicationLoops.sideColor": {
+          "evidence": "observed",
+          "meaning": "Lower- and upper-triangle colors for one logical pair. Diagonal cells retain both display colors.",
+          "unit": "RGB 0–255"
+        },
+        "options.domain": {
+          "evidence": "implementation",
+          "meaning": "Caller-declared matrix value domain.",
+          "unit": null
+        },
+        "options.palette": {
+          "evidence": "implementation",
+          "meaning": "Caller-supplied mapping from values to the color scale.",
+          "unit": null
+        },
+        "originalContactSource": {
+          "evidence": "unknown",
+          "meaning": "No original contact data, binning or normalization can be verified for the schematic.",
+          "unit": null
+        },
+        "record.annotations": {
+          "evidence": "implementation",
+          "meaning": "Marks, borders and other observed layers can be specified separately.",
+          "unit": null
+        },
+        "record.matrix": {
+          "evidence": "paper",
+          "meaning": "Caller-supplied value for each pair of positions.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Two-dimensional pair position",
+          "evidence": "paper",
+          "fields": [
+            "record.matrix"
+          ],
+          "mapping": "Rows and columns correspond to positions. Each intersection carries the pair's value."
+        },
+        {
+          "channel": "Cell color",
+          "evidence": "paper",
+          "fields": [
+            "record.matrix",
+            "options.domain",
+            "options.palette"
+          ],
+          "mapping": "In the original application darker colors indicate greater contact probability. New inputs use a specified domain. Fig. 4 illustrates patterns."
+        },
+        {
+          "channel": "Display layer",
+          "evidence": "observed",
+          "fields": [
+            "display.layers",
+            "record.annotations"
+          ],
+          "mapping": "The example's 1−brightness and CMYK scale are display parameters measured from the schematic."
+        },
+        {
+          "channel": "Matrix cell positions, grayscale and orange scale",
+          "evidence": "observed",
+          "fields": [
+            "hipilerPublicationLoops.edgeCoordinates",
+            "hipilerPublicationLoops.sideColor"
+          ],
+          "mapping": "Fill cells with colors measured on the corresponding triangular side. Split diagonal cells along the diagonal."
+        },
+        {
+          "channel": "Cell positions and triangular color scales",
+          "evidence": "observed",
+          "fields": [
+            "hipilerPublicationLoops.edgeCoordinates",
+            "hipilerPublicationLoops.packedSideColor"
+          ],
+          "mapping": "Use the published grid boundaries to place contact matrix cells. Each side of a logical pair uses its measured display color."
+        },
+        {
+          "channel": "Domains cell positions and triangular color scales",
+          "evidence": "observed",
+          "fields": [
+            "hipilerPublicationLoops.edgeCoordinates",
+            "hipilerPublicationLoops.rowEdgeCoordinates",
+            "hipilerPublicationLoops.packedSideColor"
+          ],
+          "mapping": "Arrange cells by independently measured axis boundaries. Use the observed color of each side where a position straddles the diagonal."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Loops, Domains, Flames and Compartments are names for distinct pattern types.",
+          "role": "Pattern names and boundaries"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Circle positions and radii delimit highlighted selections. Apply the display palette within the circles. Orange outlines and the outer frame provide no additional contact counts.",
+          "role": "Three circular Loops highlights and outer frame"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Mark the two domain paths and stepped boundary in the paper. The precise relation of the two colored paths to original contact counts is unknown.",
+          "role": "Domains boundary highlights and orange staircase"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Enclose the three highlighted bands in the published figure. Stroke colors are fixed styling.",
+          "role": "Orange rounded frames for Flames"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "HiPiler: Visual Exploration of Large Genome Interaction Matrices with Interactive Small Multiples",
+          "page": 3,
+          "figure": 4,
+          "pdfSha256": "cd9c48fa94fbfa4add3cc342fb60964f262f39a1e48e5b3a15d1cc7e286fa425"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "hipiler-matrix",
+        "options": {},
+        "example": {
+          "cuts": [
+            2,
+            3,
+            8,
+            11
+          ]
+        },
+        "encoding": "On white, let a,b,c,d be the entries of cuts. Draw diagonal squares for intervals [0,6], [6,12], [6,c], [d,12], [a,b], [0,a], [c,d] and [b,6] in that order. For each interval [u,v] use identical start and end indices on both axes. Map indices to the canvas by piecewise linear interpolation using layout.xEdges/yEdges. Fill the first two domains light gray and the six subdomains dark gray. Use the fixed edge colors and widths below. Draw the overall diagonal and outer frame last. Omit figure number, title and actual heatmap. Fixed layout and layer styles in drawing order {\"layout\": {\"frame\": [0, 0, 232, 232], \"xEdges\": [2.985260009765625, 21.921730041503906, 40.85820007324219, 59.79467010498047, 78.73114013671875, 97.66761016845703, 116.60408020019531, 135.5405502319336, 154.47702026367188, 173.41349029541016, 192.34996032714844, 211.28643035888672, 230.222900390625], \"yEdges\": [3.60906982421875, 22.490877787272154, 41.3726857503255, 60.254493713378906, 79.13630167643231, 98.01810963948571, 116.89991760253906, 135.78172556559247, 154.66353352864587, 173.54534149169922, 192.42714945475262, 211.30895741780603, 230.19076538085938]}, \"colors\": {\"domain\": [0, 1], \"palette\": [{\"offset\": 0.0, \"color\": \"#ffffff\"}, {\"offset\": 0.3512737254901961, \"color\": \"#a7a5a5\"}, {\"offset\": 0.599166274509804, \"color\": \"#676666\"}, {\"offset\": 1, \"color\": \"#000000\"}]}, \"layers\": [{\"kind\": \"domain\", \"value\": 0.3512737254901961, \"opacity\": 1.0, \"outline\": {\"stroke\": {\"color\": \"#81807f\", \"width\": 2.1684491634368896, \"opacity\": 1.0, \"cap\": \"round\"}}}, {\"kind\": \"domain\", \"value\": 0.3512737254901961, \"opacity\": 1.0, \"outline\": {\"stroke\": {\"color\": \"#81807f\", \"width\": 2.1684491634368896, \"opacity\": 1.0, \"cap\": \"round\"}}}, {\"kind\": \"domain\", \"value\": 0.599166274509804, \"opacity\": 1.0, \"outline\": {\"stroke\": {\"color\": \"#353332\", \"width\": 1.445632815361023, \"opacity\": 1.0, \"cap\": \"round\"}}}, {\"kind\": \"domain\", \"value\": 0.599166274509804, \"opacity\": 1.0, \"outline\": {\"stroke\": {\"color\": \"#353332\", \"width\": 1.445632815361023, \"opacity\": 1.0, \"cap\": \"round\"}}}, {\"kind\": \"domain\", \"value\": 0.599166274509804, \"opacity\": 1.0, \"outline\": {\"stroke\": {\"color\": \"#353332\", \"width\": 1.445632815361023, \"opacity\": 1.0, \"cap\": \"round\"}}}, {\"kind\": \"domain\", \"value\": 0.599166274509804, \"opacity\": 1.0, \"outline\": {\"stroke\": {\"color\": \"#353332\", \"width\": 1.445632815361023, \"opacity\": 1.0, \"cap\": \"round\"}}}, {\"kind\": \"domain\", \"value\": 0.599166274509804, \"opacity\": 1.0, \"outline\": {\"stroke\": {\"color\": \"#353332\", \"width\": 1.445632815361023, \"opacity\": 1.0, \"cap\": \"round\"}}}, {\"kind\": \"domain\", \"value\": 0.599166274509804, \"opacity\": 1.0, \"outline\": {\"stroke\": {\"color\": \"#353332\", \"width\": 1.445632815361023, \"opacity\": 1.0, \"cap\": \"round\"}}}, {\"kind\": \"diagonal\", \"from\": [0.0, 0.0], \"to\": [12.0, 12.0], \"stroke\": {\"color\": \"#080606\", \"width\": 2.1684491634368896, \"opacity\": 1.0, \"cap\": \"round\"}}, {\"kind\": \"frame\", \"stroke\": {\"color\": \"#080606\", \"width\": 2.1684491634368896, \"opacity\": 1.0, \"cap\": \"round\"}}]}\nScope. Two levels of gray regions in the second schematic, Domains, in the top row of Fig. 4. Matching intervals on both axes form diagonal subsquares. The paper interprets darker diagonal blocks as stronger contacts within domains than between them. This task measures schematic boundaries and hierarchy. Inputs contain no original genomic loci, contact counts or color normalization.",
+        "input": "{ \"cuts\": [number, number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { cuts: [number,number,number,number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use a 12-cell schematic. Place two subdomain boundaries inside each parent domain [0,6] and [6,12]. Valid intervals do not cross.\",\"fields\":{\"cuts\":{\"items\":[{\"max\":2.5,\"min\":0.75,\"type\":\"number\"},{\"max\":4.75,\"min\":2.75,\"type\":\"number\"},{\"max\":9.0,\"min\":6.75,\"type\":\"number\"},{\"max\":11.5,\"min\":9.25,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"All four boundaries are required.\",\"null\":\"Reject.\",\"zero\":\"All boundaries are internal. Zero is outside the domain.\"}},\"fields\":{\"cuts\":{\"meaning\":\"Four subdomain boundaries on the same matrix diagonal coordinate\",\"unit\":\"12-cell schematic coordinates\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "cuts": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0.75,
+                "max": 2.5
+              },
+              {
+                "type": "number",
+                "min": 2.75,
+                "max": 4.75
+              },
+              {
+                "type": "number",
+                "min": 6.75,
+                "max": 9.0
+              },
+              {
+                "type": "number",
+                "min": 9.25,
+                "max": 11.5
+              }
+            ]
+          }
+        },
+        "constraints": "Use a 12-cell schematic. Place two subdomain boundaries inside each parent domain [0,6] and [6,12]. Valid intervals do not cross.",
+        "states": {
+          "zero": "All boundaries are internal. Zero is outside the domain.",
+          "missing": "All four boundaries are required.",
+          "empty": "Reject.",
+          "null": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "cd9c48fa94fb-p003-2dd913230d:2",
+        "referenceSource": {
+          "id": "cd9c48fa94fb-p003-2dd913230d:2",
+          "paper": "HiPiler: Visual Exploration of Large Genome Interaction Matrices with Interactive Small Multiples",
+          "page": 3,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          174,
+          44,
+          319,
+          189
+        ],
+        "bundle": "bundles/f79937396e78f5abf1edca5e1f129c173b0a2122ffa2bc3b2321196cbd98c332.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "hipiler-matrix",
+          "style": {
+            "data": {
+              "layout": {
+                "frame": [
+                  0,
+                  0,
+                  232,
+                  232
+                ],
+                "xEdges": [
+                  2.985260009765625,
+                  21.921730041503906,
+                  40.85820007324219,
+                  59.79467010498047,
+                  78.73114013671875,
+                  97.66761016845703,
+                  116.60408020019531,
+                  135.5405502319336,
+                  154.47702026367188,
+                  173.41349029541016,
+                  192.34996032714844,
+                  211.28643035888672,
+                  230.222900390625
+                ],
+                "yEdges": [
+                  3.60906982421875,
+                  22.490877787272154,
+                  41.3726857503255,
+                  60.254493713378906,
+                  79.13630167643231,
+                  98.01810963948571,
+                  116.89991760253906,
+                  135.78172556559247,
+                  154.66353352864587,
+                  173.54534149169922,
+                  192.42714945475262,
+                  211.30895741780603,
+                  230.19076538085938
+                ]
+              },
+              "style": {
+                "background": "#ffffff",
+                "nullColor": "#ededed"
+              },
+              "scale": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "palette": [
+                  {
+                    "offset": 0.0,
+                    "color": "#ffffff"
+                  },
+                  {
+                    "offset": 0.3512737254901961,
+                    "color": "#a7a5a5"
+                  },
+                  {
+                    "offset": 0.599166274509804,
+                    "color": "#676666"
+                  },
+                  {
+                    "offset": 1,
+                    "color": "#000000"
+                  }
+                ]
+              },
+              "layers": [
+                {
+                  "kind": "domain",
+                  "id": "seq-7",
+                  "box": [
+                    0.0,
+                    0.0,
+                    6.000018533134626,
+                    6.000000808121187
+                  ],
+                  "value": 0.3512737254901961,
+                  "opacity": 1.0,
+                  "outline": {
+                    "stroke": {
+                      "color": "#81807f",
+                      "width": 2.1684491634368896,
+                      "opacity": 1.0,
+                      "cap": "round"
+                    },
+                    "box": [
+                      0.0,
+                      0.0,
+                      6.000018533134626,
+                      6.000000808121187
+                    ]
+                  }
+                },
+                {
+                  "kind": "domain",
+                  "id": "seq-9",
+                  "box": [
+                    6.000018533134626,
+                    6.000000808121187,
+                    12.0,
+                    12.0
+                  ],
+                  "value": 0.3512737254901961,
+                  "opacity": 1.0,
+                  "outline": {
+                    "stroke": {
+                      "color": "#81807f",
+                      "width": 2.1684491634368896,
+                      "opacity": 1.0,
+                      "cap": "round"
+                    },
+                    "box": [
+                      6.000018533134626,
+                      6.000000808121187,
+                      12.0,
+                      12.0
+                    ]
+                  }
+                },
+                {
+                  "kind": "domain",
+                  "id": "seq-21",
+                  "box": [
+                    6.000018533134626,
+                    6.000000808121187,
+                    8.000001611576923,
+                    7.999987608808465
+                  ],
+                  "value": 0.599166274509804,
+                  "opacity": 1.0,
+                  "outline": {
+                    "stroke": {
+                      "color": "#353332",
+                      "width": 1.445632815361023,
+                      "opacity": 1.0,
+                      "cap": "round"
+                    },
+                    "box": [
+                      6.000018533134626,
+                      6.000000808121187,
+                      8.000001611576923,
+                      7.999987608808465
+                    ]
+                  }
+                },
+                {
+                  "kind": "domain",
+                  "id": "seq-23",
+                  "box": [
+                    11.000010072355774,
+                    11.000004983413984,
+                    12.0,
+                    12.0
+                  ],
+                  "value": 0.599166274509804,
+                  "opacity": 1.0,
+                  "outline": {
+                    "stroke": {
+                      "color": "#353332",
+                      "width": 1.445632815361023,
+                      "opacity": 1.0,
+                      "cap": "round"
+                    },
+                    "box": [
+                      11.000010072355774,
+                      11.000004983413984,
+                      12.0,
+                      12.0
+                    ]
+                  }
+                },
+                {
+                  "kind": "domain",
+                  "id": "seq-25",
+                  "box": [
+                    2.0000169215577017,
+                    2.00002397426188,
+                    3.0000100723557748,
+                    3.000018990847893
+                  ],
+                  "value": 0.599166274509804,
+                  "opacity": 1.0,
+                  "outline": {
+                    "stroke": {
+                      "color": "#353332",
+                      "width": 1.445632815361023,
+                      "opacity": 1.0,
+                      "cap": "round"
+                    },
+                    "box": [
+                      2.0000169215577017,
+                      2.00002397426188,
+                      3.0000100723557748,
+                      3.000018990847893
+                    ]
+                  }
+                },
+                {
+                  "kind": "domain",
+                  "id": "seq-27",
+                  "box": [
+                    0.0,
+                    0.0,
+                    2.0000169215577017,
+                    2.00002397426188
+                  ],
+                  "value": 0.599166274509804,
+                  "opacity": 1.0,
+                  "outline": {
+                    "stroke": {
+                      "color": "#353332",
+                      "width": 1.445632815361023,
+                      "opacity": 1.0,
+                      "cap": "round"
+                    },
+                    "box": [
+                      0.0,
+                      0.0,
+                      2.0000169215577017,
+                      2.00002397426188
+                    ]
+                  }
+                },
+                {
+                  "kind": "domain",
+                  "id": "seq-29",
+                  "box": [
+                    8.000001611576923,
+                    7.999987608808465,
+                    11.000010072355774,
+                    11.000004983413984
+                  ],
+                  "value": 0.599166274509804,
+                  "opacity": 1.0,
+                  "outline": {
+                    "stroke": {
+                      "color": "#353332",
+                      "width": 1.445632815361023,
+                      "opacity": 1.0,
+                      "cap": "round"
+                    },
+                    "box": [
+                      8.000001611576923,
+                      7.999987608808465,
+                      11.000010072355774,
+                      11.000004983413984
+                    ]
+                  }
+                },
+                {
+                  "kind": "domain",
+                  "id": "seq-31",
+                  "box": [
+                    3.0000100723557748,
+                    3.000018990847893,
+                    6.000018533134626,
+                    6.000000808121187
+                  ],
+                  "value": 0.599166274509804,
+                  "opacity": 1.0,
+                  "outline": {
+                    "stroke": {
+                      "color": "#353332",
+                      "width": 1.445632815361023,
+                      "opacity": 1.0,
+                      "cap": "round"
+                    },
+                    "box": [
+                      3.0000100723557748,
+                      3.000018990847893,
+                      6.000018533134626,
+                      6.000000808121187
+                    ]
+                  }
+                },
+                {
+                  "kind": "diagonal",
+                  "id": "seq-36",
+                  "from": [
+                    0.0,
+                    0.0
+                  ],
+                  "to": [
+                    12.0,
+                    12.0
+                  ],
+                  "stroke": {
+                    "color": "#080606",
+                    "width": 2.1684491634368896,
+                    "opacity": 1.0,
+                    "cap": "round"
+                  }
+                },
+                {
+                  "kind": "frame",
+                  "id": "seq-60",
+                  "box": [
+                    0.0,
+                    0.0,
+                    12.0,
+                    12.0
+                  ],
+                  "stroke": {
+                    "color": "#080606",
+                    "width": 2.1684491634368896,
+                    "opacity": 1.0,
+                    "cap": "round"
+                  }
+                }
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "5f684be66ca8b58598fa5e486a72dfd20326f30987bfd73b9e3496f756bfd15a",
+        "imageSHA256": "c4ccf331cdef144a19f2f02754f47f5764e94765f750746014f628d6cdad4ab9"
+      }
+    }
+  }
+}

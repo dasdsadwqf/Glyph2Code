@@ -1,0 +1,168 @@
+{
+  "designId": "speech-minimap",
+  "description": {
+    "label": "SpeechCompass · Direction sparkline",
+    "checkedComponent": "SpeechCompassGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "A colored miniature compass indicates speech direction and shows disabled sectors.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A directional localization cue in a mobile caption interface."
+      },
+      "fields": {
+        "angle": {
+          "evidence": "paper",
+          "meaning": "Angular coordinate of the sound source in the interface.",
+          "unit": "°"
+        },
+        "dotRadius": {
+          "evidence": "implementation",
+          "meaning": "Component dot size.",
+          "unit": "px"
+        },
+        "originalAudioAndDirection": {
+          "evidence": "unknown",
+          "meaning": "Actual recording, source angle, phone orientation, exact color function and confidence.",
+          "unit": null
+        },
+        "paletteOffset": {
+          "evidence": "implementation",
+          "meaning": "Configurable color wheel phase, with the current default based on visible colors.",
+          "unit": "°"
+        },
+        "suppressed": {
+          "evidence": "paper",
+          "meaning": "Speech directions masked by the user.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Circumferential position and color",
+          "evidence": "paper",
+          "fields": [
+            "angle",
+            "paletteOffset"
+          ],
+          "mapping": "The dot moves with the bearing and hue relates to direction. Retain the discrepancy between the Fig. 7 color wheel and the text's description of directional colors."
+        },
+        {
+          "channel": "Directional gap",
+          "evidence": "paper",
+          "fields": [
+            "suppressed"
+          ],
+          "mapping": "Hide the sectors masked by the user and indicators in those directions."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Default dot size is calibrated to the image. No confidence scale can be recovered from the minimap.",
+          "role": "Dot scale"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "SpeechCompass: Enhancing Mobile Captioning with Diarization and Directional Guidance via Multi-Microphone Localization",
+          "page": 8,
+          "figure": 7,
+          "pdfSha256": "eeafe97c3404427972032757693c1e2908ed7a44e5c71c1916053aeaf5687a19"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "speech-minimap",
+        "options": {},
+        "example": {
+          "angle": 175.2588816571263,
+          "suppressed": []
+        },
+        "encoding": "Screen right is 0°. Positive angles turn counterclockwise toward the top. Use the fixed calibrated direction palette from Fig. 7. Rotate the dot outside the disk to follow the incoming direction. Omit ring sectors in masked directions, and hide the dot when it falls within a masked region.\nScope. SpeechCompass Fig. 7(B/D). The dot outside the disk in Fig. 7(B) indicates sound source direction. Fig. 7(D) illustrates directional masking. Test visible sectors and the current sound source dot.\nAdditional rendering rules. Each entry is [direction in degrees,R,G,B]. Wrap angles at 360°, connecting the last stop to the first stop of the next turn. Interpolate each channel linearly by angular distance and round to an integer. Fixed calibration {\"stops\":[[0,168.0,221.0,236.0],[30,171.0,216.0,194.0],[60,166.5,211.0,143.5],[90,203.0,223.0,147.0],[120,248.0,242.0,149.0],[150,249.0,207.0,152.0],[180,242.5,153.0,153.5],[210,239.0,152.0,189.0],[240,220.5,160.0,196.0],[270,188.0,155.0,200.0],[300,153.0,150.0,199.0],[330,160.0,195.5,230.0]]}.\nThe following rendering rules take precedence over the summary. Include at least the original frame. If the direction dot moves outside it, expand the viewport to include the dot, keeping the center fixed. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"frame\":[87,70],\"center\":[52.245477,34.283556],\"dotGap\":1.433087,\"dotRadius\":7.463527,\"radius\":28.514013}.",
+        "input": "{ \"angle\": number; \"suppressed\": Array<\"right\" | \"up\" | \"left\" | \"down\"> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { angle: number; suppressed: (\"right\" | \"up\" | \"left\" | \"down\")[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Normalize bearing to one turn. Retain size, anchor and colors from the paper. Each suppressed sector spans 90°.\",\"fields\":{\"angle\":{\"max\":360,\"min\":0,\"type\":\"number\"},\"suppressed\":{\"items\":{\"type\":\"enum\",\"values\":[\"right\",\"up\",\"left\",\"down\"]},\"maxItems\":2,\"minItems\":0,\"type\":\"array\"}},\"states\":{\"empty\":\"suppressed=[] makes every sector visible.\",\"missing\":\"Reject missing required display fields.\",\"null\":\"Reject null. See source notes for original unknowns.\",\"zero\":\"0° points to screen right.\"}},\"fields\":{\"angle\":{\"meaning\":\"Displayed sound source bearing relative to the interface's forward direction.\",\"unit\":\"Degrees\"},\"suppressed\":{\"meaning\":\"Sectors suppressed by the user.\",\"unit\":\"List of enum values\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "angle": {
+            "type": "number",
+            "min": 0,
+            "max": 360
+          },
+          "suppressed": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 2,
+            "items": {
+              "type": "enum",
+              "values": [
+                "right",
+                "up",
+                "left",
+                "down"
+              ]
+            }
+          }
+        },
+        "constraints": "Normalize bearing to one turn. Retain size, anchor and colors from the paper. Each suppressed sector spans 90°.",
+        "states": {
+          "zero": "0° points to screen right.",
+          "null": "Reject null. See source notes for original unknowns.",
+          "missing": "Reject missing required display fields.",
+          "empty": "suppressed=[] makes every sector visible."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "eeafe97c3404-p008-e96773408d:14",
+        "referenceSource": {
+          "id": "eeafe97c3404-p008-e96773408d:14",
+          "paper": "SpeechCompass: Enhancing Mobile Captioning with Diarization and Directional Guidance via Multi-Microphone Localization",
+          "page": 8,
+          "figure": 7
+        },
+        "referenceRectangle": [
+          368,
+          98,
+          399,
+          123
+        ],
+        "bundle": "bundles/b46e43aa78d09695b4c246fcd16ed8d79b75589360b9c1a5cacb24bceda69899.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "speech-minimap",
+          "style": {
+            "data": {
+              "kind": "minimap",
+              "frame": [
+                87,
+                70
+              ],
+              "center": [
+                52.24547668218034,
+                34.28355619462786
+              ],
+              "background": true,
+              "confidence": 1,
+              "dotGap": 1.4330871543527373,
+              "paletteOffset": 0,
+              "dotRadius": 7.463526651802308,
+              "opacity": 1,
+              "radius": 28.514012664836798
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "e88e94afdea5d9042e7527e0df6527e619e5c33b36c2d6c4af8d06ac1ebbed73",
+        "imageSHA256": "c1f0d4338eefa2c8d30aafb68b782e3156cd523889480a59cd117427a26aaba1"
+      }
+    }
+  }
+}

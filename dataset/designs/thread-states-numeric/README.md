@@ -1,18 +1,18 @@
 # thread-states-numeric
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/thread-states-numeric/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/thread-states-numeric/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `thread-states-numeric` · **Catalog anchor** `f9666f92ad09-p004-2133f6ddd5:19`
 
-ThreadStates: State-based Visual Analysis of Disease Progression, p. 4, Fig. 5, panel c，设计迭代矩阵，Feature 1 × A
+ThreadStates: State-based Visual Analysis of Disease Progression, p. 4, Fig. 5, panel c, design iteration matrix, Feature 1 × A
 
 **Drawing source**  [source-guides.js](../_shared/thread-states-histogram/source-guides.js) · [ThreadStatesGlyph.vue](../_shared/thread-states-histogram/ThreadStatesGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -66,7 +66,7 @@ ThreadStates: State-based Visual Analysis of Disease Progression, p. 4, Fig. 5, 
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

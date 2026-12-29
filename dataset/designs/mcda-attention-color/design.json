@@ -1,0 +1,200 @@
+{
+  "designId": "mcda-attention-color",
+  "description": {
+    "label": "MCDA · Attention and color",
+    "checkedComponent": "McdaGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Juxtaposed color blocks, arrows, rings and bar lengths illustrate differences in visual salience.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One synthetic set of abstract variables for an attention discrimination task."
+      },
+      "fields": {
+        "data.colors": {
+          "evidence": "observed",
+          "meaning": "Printed colors of the four discrete blocks.",
+          "unit": null
+        },
+        "data.directions": {
+          "evidence": "observed",
+          "meaning": "Screen rotation angles of the four arrows.",
+          "unit": "°"
+        },
+        "data.solidRing": {
+          "evidence": "observed",
+          "meaning": "Current style for the ring and interior fill.",
+          "unit": null
+        },
+        "data.values": {
+          "evidence": "observed",
+          "meaning": "Visible length fractions of the example bars.",
+          "unit": null
+        },
+        "originalMcdaVariables": {
+          "evidence": "unknown",
+          "meaning": "The actual names of the illustrated variables in their application domain, their true values and units, and the complete settings used to generate the example.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Bar lengths and color blocks",
+          "evidence": "observed",
+          "fields": [
+            "data.values",
+            "data.colors"
+          ],
+          "mapping": "Preserve the comparison of four bar widths and colors using readings from published vectors."
+        },
+        {
+          "channel": "Arrow rotation",
+          "evidence": "paper",
+          "fields": [
+            "data.directions"
+          ],
+          "mapping": "The paper treats orientation change as a channel that other variables can mask."
+        },
+        {
+          "channel": "Ring and background state",
+          "evidence": "implementation",
+          "fields": [
+            "data.solidRing"
+          ],
+          "mapping": "The current transitional design retains the figure's different outlines and backgrounds."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "This comparison illustrates visual attention. No measured attention or domain score accompanies an individual mark.",
+          "role": "Attention results"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Multi-Criteria Decision Analysis for Aiding Glyph Design",
+          "page": 8,
+          "figure": 6,
+          "pdfSha256": "f808b556a87301df721ee77950d20f77bd64d86d35cc667665f7c8352e17e129"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "mcda-attention-color",
+        "options": {},
+        "example": {
+          "values": [
+            0.62425,
+            0.37032,
+            0.87289,
+            0.49728
+          ],
+          "colors": [
+            "#ff0000",
+            "#ff0000",
+            "#0000ff",
+            "#92d050"
+          ],
+          "directions": [
+            90,
+            -90,
+            0,
+            0
+          ],
+          "solidRing": true
+        },
+        "encoding": "Show four central readings, four discrete color blocks and four arrows to illustrate how peripheral orientation differences can be overlooked when stimuli compete for attention.\nEntry i sets the length of purple foreground bar i to its fixed reference width times values[i].\nUse the #RRGGBB value directly as the fill of the corresponding square.\nRotate each gray arrow about its own center. Zero points right and positive angles run clockwise in SVG coordinates.\nFor true use a single thicker cyan outline and white background. For false use two thin cyan outlines and a light green background. This switch controls appearance.\nUse viewBox −26 −26 52 52. Put the four squares at the cardinal points and gray arrows on the diagonals. Central horizontal bars share an aligned left edge and gray tracks. Use the original component's fixed layout for rings, outlines and mark anchors.\nScope. The two types of competing attention stimuli in Fig. 6. Central bar lengths, four color slots and directional arrows are independent.\nThe following rendering rules take precedence over the summary. Use base radius 19.65 and border #00b0f0. The single ring has white fill and width 2.08. The double ring has fill #c3d69b and width 0.7 with an additional circle of radius 20.35 and width 0.72. Place square centers clockwise from due north at distance 19.6 with side length 7.88. Order arrow centers upper left, upper right, lower left and lower right, with both coordinates at ±19.6. Start bars at (−7.85,−10.78) and increase y by 5.875 per row. Use 15.7×3.94 tracks, #e6e0ec backgrounds, #7030a0 foregrounds and white outlines of width 0.66. The public example uses viewBox -26 -26 52 52. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"values\": Array<number>; \"colors\": Array<\"#ff0000\" | \"#0000ff\" | \"#92d050\">; \"directions\": Array<number>; \"solidRing\": true | false } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: number[]; colors: string[]; directions: number[]; solidRing: boolean }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix the four array positions and lengths. Sample square colors from the three colors in the two published examples. Normalize angles to a signed half-turn range.\",\"fields\":{\"colors\":{\"items\":{\"type\":\"enum\",\"values\":[\"#ff0000\",\"#0000ff\",\"#92d050\"]},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"directions\":{\"items\":{\"max\":180,\"min\":-180,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"solidRing\":{\"type\":\"enum\",\"values\":[true,false]},\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero leaves only the horizontal track. Zero rotation points arrows right.\"}},\"fields\":{\"colors\":{\"meaning\":\"Outer square colors in top, right, bottom, left order\",\"unit\":\"Legend color\"},\"directions\":{\"meaning\":\"Outer arrow rotations in top-left, top-right, bottom-left, bottom-right order\",\"unit\":\"Degrees\"},\"solidRing\":{\"meaning\":\"Switch between two published ring and background styles\",\"unit\":\"Boolean\"},\"values\":{\"meaning\":\"Relative readings of four central bars from top to bottom\",\"unit\":\"0–1 display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "colors": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "enum",
+              "values": [
+                "#ff0000",
+                "#0000ff",
+                "#92d050"
+              ]
+            }
+          },
+          "directions": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": -180,
+              "max": 180
+            }
+          },
+          "solidRing": {
+            "type": "enum",
+            "values": [
+              true,
+              false
+            ]
+          }
+        },
+        "constraints": "Fix the four array positions and lengths. Sample square colors from the three colors in the two published examples. Normalize angles to a signed half-turn range.",
+        "states": {
+          "zero": "Zero leaves only the horizontal track. Zero rotation points arrows right.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f808b556a873-p008-08fd058771:1",
+        "referenceSource": {
+          "id": "f808b556a873-p008-08fd058771:1",
+          "paper": "Multi-Criteria Decision Analysis for Aiding Glyph Design",
+          "page": 8,
+          "figure": 6,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          241,
+          93,
+          369,
+          225
+        ],
+        "bundle": "bundles/791f25603833c8bd6ccca06e973c59f45866edc29760e8b8e5cdca84afdad2ad.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "mcda-attention-color",
+          "style": {
+            "data": {
+              "mode": "attention-color"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "90b89507c7d82fd644ae515d1834be6b80dde25528d42b74217f76cc74f299a6",
+        "imageSHA256": "58b8e26166b45b3aeedbaf3dd4491ade37d302f7e382904287c18889744029c9"
+      }
+    }
+  }
+}

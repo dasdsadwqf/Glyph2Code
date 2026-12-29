@@ -101,50 +101,50 @@ function fail(message: string): never {
 }
 
 function checkedCoordinate(value: number) {
-  if (!finite(value)) fail('生成坐标超出有限范围。')
+  if (!finite(value)) fail('Generated coordinates exceed the finite range.')
   return value
 }
 
 function presentationOf(data: Presentation): Presentation {
   const { frame, seed, operator, style } = data
-  if (!numericTuple(frame, 4)) fail('画布坐标须为四个有限值。')
+  if (!numericTuple(frame, 4)) fail('Canvas coordinates require four finite values.')
   const [x, y, width, height] = frame
   if (!positive(width) || !positive(height) || checkedCoordinate(x + width) <= x || checkedCoordinate(y + height) <= y)
-    fail('画布尺寸须为可表示的正值。')
+    fail('Canvas dimensions must be representable and positive.')
 
-  if (!object(seed)) fail('种子图元无效。')
+  if (!object(seed)) fail('Invalid seed mark.')
   let copiedSeed: Seed
   switch (seed.kind) {
     case 'line':
       if (!keys(seed, ['kind', 'from', 'to']) || !numericTuple(seed.from, 2) || !numericTuple(seed.to, 2) ||
-          (seed.from[0] === seed.to[0] && seed.from[1] === seed.to[1])) fail('线段须有两个不同的有限端点。')
+          (seed.from[0] === seed.to[0] && seed.from[1] === seed.to[1])) fail('Segment requires two distinct finite endpoints.')
       checkedCoordinate(seed.to[0] - seed.from[0])
       checkedCoordinate(seed.to[1] - seed.from[1])
       copiedSeed = { kind: 'line', from: [...seed.from], to: [...seed.to] }
       break
     case 'rect':
       if (!keys(seed, ['kind', 'box']) || !numericTuple(seed.box, 4) ||
-          !positive(seed.box[2] - seed.box[0]) || !positive(seed.box[3] - seed.box[1])) fail('矩形边界须有正的宽和高。')
+          !positive(seed.box[2] - seed.box[0]) || !positive(seed.box[3] - seed.box[1])) fail('Rectangle bounds must define positive dimensions.')
       copiedSeed = { kind: 'rect', box: [...seed.box] }
       break
     case 'circle':
       if (!keys(seed, ['kind', 'center', 'radius']) || !numericTuple(seed.center, 2) || !positive(seed.radius))
-        fail('圆须有有限圆心和正半径。')
+        fail('Circle requires a finite center and positive radius.')
       copiedSeed = { kind: 'circle', center: [...seed.center], radius: seed.radius }
       break
-    default: fail('种子图元无效。')
+    default: fail('Invalid seed mark.')
   }
 
-  if (!object(operator)) fail('图元算子无效。')
+  if (!object(operator)) fail('Invalid mark operator.')
   let copiedOperator: Operator
   switch (operator.kind) {
     case 'input':
-      if (!keys(operator, ['kind'])) fail('输入图元的算子参数无效。')
+      if (!keys(operator, ['kind'])) fail('Invalid operator parameters for the input mark.')
       copiedOperator = { kind: 'input' }
       break
     case 'repeat':
       if (!keys(operator, ['kind', 'step']) || !numericTuple(operator.step, 2) || operator.step.every(value => value === 0))
-        fail('重复位移须为有限且非零的二维向量。')
+        fail('Repetition offset must be a finite nonzero two-dimensional vector.')
       copiedOperator = { kind: 'repeat', step: [...operator.step] }
       break
     case 'divide':
@@ -154,19 +154,19 @@ function presentationOf(data: Presentation): Presentation {
         : seed.kind === 'rect' ? orientation === 'horizontal' || orientation === 'vertical'
           : orientation === 'angular' || (orientation === 'radial' && operator.kind === 'divide')
       if (!compatible || !optionalNumber(angleDeg) || (angleDeg !== undefined && orientation !== 'angular'))
-        fail('算子方向或起始角与图元类型不符。')
+        fail('Operator direction or starting angle disagrees with mark type.')
       if (operator.kind === 'divide') {
         if (!keys(operator, ['kind', 'orientation', 'gapRatio', 'angleDeg']) ||
             !finite(operator.gapRatio) || operator.gapRatio < 0 || operator.gapRatio >= 1 ||
-            (seed.kind === 'circle' && operator.gapRatio !== 0)) fail('切分间隔比例无效。')
+            (seed.kind === 'circle' && operator.gapRatio !== 0)) fail('Invalid split gap ratio.')
       } else if (!keys(operator, ['kind', 'orientation', 'angleDeg', 'backdropRatio']) ||
           (operator.backdropRatio !== undefined && (seed.kind !== 'circle' || !positive(operator.backdropRatio)))) {
-        fail('加密算子的底盘比例无效。')
+        fail('Invalid densify operator base ratio.')
       }
       copiedOperator = { ...operator }
       break
     }
-    default: fail('图元算子无效。')
+    default: fail('Invalid mark operator.')
   }
 
   if (!keys(style, ['background', 'stroke', 'strokeWidth', 'dotRadius', 'dotFill', 'fill', 'backdropFill',
@@ -175,20 +175,20 @@ function presentationOf(data: Presentation): Presentation {
     ![style.fill, style.backdropFill].every(paint) || ![style.strokeWidth, style.dotRadius, style.guideWidth].every(positive) ||
     !numericTuple(style.guideDash, 2) || !style.guideDash.every(positive) ||
     !positive(style.guideDash[0] + style.guideDash[1]) || !optionalNumber(style.guideDashOffset)) {
-    fail('颜色、线宽、圆点半径或导线虚线参数无效。')
+    fail('Invalid color, stroke width, dot radius or guide dash pattern.')
   }
   return { frame: [...frame], seed: copiedSeed, operator: copiedOperator, style: { ...style, guideDash: [...style.guideDash] } }
 }
 
 function categoriesOf(record: MscOperatorsRecord, options: MscOperatorsOptions) {
-  if (!keys(record, ['id', 'rows']) || !id(record.id) || !Array.isArray(record.rows)) fail('记录须提供标识和数据行。')
+  if (!keys(record, ['id', 'rows']) || !id(record.id) || !Array.isArray(record.rows)) fail('Records need an ID and data rows.')
   if (!keys(options, ['missing']) || (options.missing !== 'exclude' && options.missing !== 'separate'))
-    fail('缺失类别策略须为 exclude 或 separate。')
+    fail('Missing category policy must be exclude or separate.')
   const rowIds = new Set<string>()
   const categories = new Set<string | null>()
   for (const row of record.rows) {
     if (!keys(row, ['id', 'key']) || !id(row.id) || (row.key !== null && typeof row.key !== 'string') || rowIds.has(row.id))
-      fail('数据行须提供独立标识与字符串或 null 类别。')
+      fail('Rows need distinct IDs and string or null categories.')
     rowIds.add(row.id)
     if (row.key !== null || options.missing === 'separate') categories.add(row.key)
   }
@@ -198,7 +198,7 @@ function categoriesOf(record: MscOperatorsRecord, options: MscOperatorsOptions) 
 function displayCalibration(presentation: Presentation, count: number, calibration?: Calibration): Calibration {
   if (calibration === undefined) return {}
   if (!keys(calibration, ['repeatLastOffset', 'vertexOffsets', 'guideOffsets', 'guideSpanOffsets',
-    'ringOffsets', 'spokeAngleOffsets', 'backdropOffset', 'rectDensify', 'repeatRect'])) fail('源显示校准结构无效。')
+    'ringOffsets', 'spokeAngleOffsets', 'backdropOffset', 'rectDensify', 'repeatRect'])) fail('Invalid source display calibration structure.')
   const { seed, operator } = presentation
   const rectDensify = calibration.rectDensify
   if (rectDensify !== undefined) {
@@ -207,14 +207,14 @@ function displayCalibration(presentation: Presentation, count: number, calibrati
         !Array.isArray(rectDensify.outline) || rectDensify.outline.length !== 4 ||
         !rectDensify.outline.every(point => numericTuple(point, 2)) ||
         ![rectDensify.strokeWidth, rectDensify.cornerRadius, rectDensify.interiorRadius].every(positive)) {
-      fail('矩形增密的源显示轮廓或圆点样式无效。')
+      fail('Invalid source display outline or dot style for rectangle densification.')
     }
     const [tl, tr, br, bl] = rectDensify.outline
     const width = tr[0] - tl[0]
     if (!positive(width) || tl[0] !== bl[0] || tr[0] !== br[0] ||
         tl[1] >= bl[1] || tr[1] >= br[1] ||
         Math.abs(tr[1] - tl[1]) > width || Math.abs(br[1] - bl[1]) > width) {
-      fail('矩形增密的源显示轮廓须为有序四边形。')
+      fail('Source display outline for rectangle densification must be an ordered quadrilateral.')
     }
   }
   const repeatRect = calibration.repeatRect
@@ -224,14 +224,14 @@ function displayCalibration(presentation: Presentation, count: number, calibrati
         !Array.isArray(repeatRect.outline) || repeatRect.outline.length !== 4 ||
         !repeatRect.outline.every(point => numericTuple(point, 2)) ||
         ![repeatRect.strokeWidth, repeatRect.vertexRadius].every(positive)) {
-      fail('矩形重复的源显示轮廓或圆点样式无效。')
+      fail('Invalid source display outline or dot style for rectangle repetition.')
     }
     const [tl, tr, br, bl] = repeatRect.outline
     const height = bl[1] - tl[1]
     if (!positive(height) || tl[1] !== tr[1] || bl[1] !== br[1] ||
         tl[0] >= tr[0] || bl[0] >= br[0] ||
         Math.abs(tl[0] - bl[0]) > height || Math.abs(tr[0] - br[0]) > height) {
-      fail('矩形重复的源显示轮廓须为有序四边形。')
+      fail('Source display outline for rectangle repetition must be an ordered quadrilateral.')
     }
   }
   const replicated = operator.kind === 'input' ? Math.min(count, 1) : count
@@ -251,7 +251,7 @@ function displayCalibration(presentation: Presentation, count: number, calibrati
       !vectorArray(calibration.vertexOffsets, vertexCount, 2) || !vectorArray(calibration.guideOffsets, guideCount, 2) ||
       !vectorArray(calibration.guideSpanOffsets, guideCount, 2) || !vectorArray(calibration.ringOffsets, ringCount, 3) ||
       (calibration.spokeAngleOffsets !== undefined && (!spokeCount || !numericTuple(calibration.spokeAngleOffsets, spokeCount)))) {
-    fail('源显示校准须与算子及所生成图元的数量匹配。')
+    fail('Source display calibration must match the operator and number of generated marks.')
   }
   return calibration
 }
@@ -289,7 +289,7 @@ function createDrawing(frame: Box, style: Style) {
     const [x1, y1] = from
     const [x2, y2] = to
     const length = Math.hypot(x2 - x1, y2 - y1)
-    if (!positive(length)) fail('生成线段须具有可表示的正长度。')
+    if (!positive(length)) fail('Generated segments require representable positive lengths.')
     const lineWidth = role === 'guide' ? style.guideWidth : style.strokeWidth
     const dx = Math.abs(y2 - y1) / length * lineWidth / 2
     const dy = Math.abs(x2 - x1) / length * lineWidth / 2
@@ -307,7 +307,7 @@ function createDrawing(frame: Box, style: Style) {
     const [x, y, right, bottom] = box
     const width = right - x
     const height = bottom - y
-    if (!positive(width) || !positive(height)) fail('生成矩形须具有可表示的正宽高。')
+    if (!positive(width) || !positive(height)) fail('Generated rectangles require representable positive dimensions.')
     const half = paint === 'fill' ? 0 : style.strokeWidth / 2
     include(x - half, y - half, right + half, bottom + half)
     const fill = paint === 'outline' ? 'none' : style.fill
@@ -330,7 +330,7 @@ function createDrawing(frame: Box, style: Style) {
     const outlined = role === 'outline' || role === 'ring'
     const outer = radius + (outlined ? style.strokeWidth / 2 : 0)
     if (!positive(radius) || !positive(outer) || cx + radius <= cx || cx - radius >= cx ||
-        cy + radius <= cy || cy - radius >= cy) fail('生成圆须具有可表示的正半径。')
+        cy + radius <= cy || cy - radius >= cy) fail('Generated circles require representable positive radii.')
     include(cx - outer, cy - outer, cx + outer, cy + outer)
     const fill = role === 'vertex' ? style.dotFill : role === 'backdrop' ? style.backdropFill : style.fill
     add('circle', role, { cx, cy, r: radius, fill, ...(outlined ? stroke : {}) })
@@ -454,7 +454,7 @@ function generate(presentation: Presentation, count: number, calibration: Calibr
       draw.circle(calibratedVertex(horizontal ? [x, bottom] : [right, y]), radius ?? style.dotRadius, 'vertex')
     }
   } else {
-    if (count < 3) fail('圆加密成多边形须至少有 3 个不同类别。')
+    if (count < 3) fail('Densifying a circle into a polygon requires at least 3 distinct categories.')
     draw.circle(translate(seed.center, calibration.backdropOffset ?? zero),
       seed.radius * (operator.backdropRatio ?? 1), 'backdrop')
     const vertices = Array.from({ length: count }, (_, index) => calibratedVertex(
@@ -470,7 +470,7 @@ const presentationKeys = ['frame', 'seed', 'operator', 'style', 'inputKind', 're
 const maxDisplayCount = 10_000
 
 export function mscOperatorsGeometry(data: MscOperatorsData) {
-  if (!object(data)) fail('输入须为原始记录或源显示代理。')
+  if (!object(data)) fail('Input must be a raw record or source display proxy.')
   const presentation = presentationOf(data)
   let count: number
   let categories: (string | null)[] | null = null
@@ -484,10 +484,10 @@ export function mscOperatorsGeometry(data: MscOperatorsData) {
       keys(data, [...presentationKeys, 'sourceEvidence', 'referenceCrop', 'atlasSize']) &&
       keys(data.display, ['count', 'calibration'])) {
     count = data.display.count
-    if (!Number.isSafeInteger(count) || count < 0 || count > maxDisplayCount) fail('源显示类别数须为 0 至 10000 的整数。')
+    if (!Number.isSafeInteger(count) || count < 0 || count > maxDisplayCount) fail('Source display category count must be an integer from 0 to 10000.')
     calibration = displayCalibration(presentation, count, data.display.calibration)
   } else {
-    fail('输入须为原始记录或源显示代理。')
+    fail('Input must be a raw record or source display proxy.')
   }
   const drawing = generate(presentation, count, calibration)
   const frame = drawing.bounds()
@@ -503,7 +503,7 @@ export function mscOperatorsGeometry(data: MscOperatorsData) {
 export function mscOperatorsWithRecord(
   template: MscOperatorsData, record: MscOperatorsRecord, options: MscOperatorsOptions,
 ): RecordData {
-  if (!object(template)) fail('须提供有效的图元、算子、画布和样式。')
+  if (!object(template)) fail('Supply a valid mark, operator, canvas and style.')
   const presentation = presentationOf(template)
   categoriesOf(record, options)
   const result: RecordData = {

@@ -1,0 +1,226 @@
+{
+  "designId": "poetry-transition",
+  "description": {
+    "label": "Poetry · Vowel transitions",
+    "checkedComponent": "PoetryTransitionGlyph.vue",
+    "verifiedInstances": 24,
+    "semantics": {
+      "summary": "A 3×3 articulation grid traces the vowel sequence in a line of verse and transitions between adjacent vowels.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Vowels in a line of verse in reading order."
+      },
+      "fields": {
+        "mode": {
+          "evidence": "paper",
+          "meaning": "Four modes covering turbulence, beat, static highlighting and static endpoints.",
+          "unit": null
+        },
+        "phase": {
+          "evidence": "implementation",
+          "meaning": "Relative progress through vowel transitions used to freeze the display when redrawing.",
+          "unit": "Sequence position"
+        },
+        "sourceEvidence.originalTiming": {
+          "evidence": "unknown",
+          "meaning": "Full timestamps, version-specific narration and playback state of the original published animation.",
+          "unit": null
+        },
+        "vowels[].frontness": {
+          "evidence": "paper",
+          "meaning": "Three categories of vowel backness.",
+          "unit": null
+        },
+        "vowels[].height": {
+          "evidence": "paper",
+          "meaning": "Three categories of vowel height.",
+          "unit": null
+        },
+        "vowels[].rounded": {
+          "evidence": "paper",
+          "meaning": "Whether the lips are rounded when pronouncing the vowel.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Position on the 3×3 grid",
+          "evidence": "paper",
+          "fields": [
+            "vowels[].frontness",
+            "vowels[].height"
+          ],
+          "mapping": "Backness runs horizontally and height categories vertically."
+        },
+        {
+          "channel": "Connecting curves, repetition or self-loops",
+          "evidence": "paper",
+          "fields": [
+            "vowels[].frontness",
+            "vowels[].height",
+            "mode"
+          ],
+          "mapping": "The diagram connects adjacent vowels. Consecutive vowels in the same cell may form a self-loop. Animated and static designs emphasize paths differently."
+        },
+        {
+          "channel": "Rounding color and active highlighting",
+          "evidence": "implementation",
+          "fields": [
+            "vowels[].rounded",
+            "mode",
+            "phase"
+          ],
+          "mapping": "The turbulence version uses red for rounded vowels and a dark color for unrounded vowels. Static variants follow the different palettes in the source. A fixed progress setting can produce trails, highlights or endpoints."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "These are composition guides. The example retains relative transition data. No actual reading durations in seconds were invented for the static figure.",
+          "role": "Grid position parameters and printed frame"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Comparing Three Designs of Macro-Glyphs for Poetry Visualization",
+          "page": 3,
+          "figure": 2,
+          "pdfSha256": "65c555fb304bf4dd540173ca2e73420a617c5877c43e8381fb003a7c5360ca7b"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "poetry-transition",
+        "options": {},
+        "example": {
+          "mode": "turbulence",
+          "vowels": [
+            {
+              "frontness": 2,
+              "height": 0,
+              "rounded": false
+            },
+            {
+              "frontness": 1,
+              "height": 1,
+              "rounded": true
+            },
+            {
+              "frontness": 2,
+              "height": 2,
+              "rounded": true
+            },
+            {
+              "frontness": 1,
+              "height": 2,
+              "rounded": false
+            }
+          ],
+          "phase": 1.47
+        },
+        "encoding": "Show vowel transitions in a line of poetry with an articulatory grid and links between successive vowels.\nLocate each vowel on the same 3×3 articulatory grid by frontness and height. Connect successive cells in order and draw self-loops for repeated visits to the same cell. Highlight the current mark while distinguishing rounded and unrounded vowels.\nTurbulence and beat modes share nodes and connections but emphasize them with different animations. The other two modes emphasize highlights or endpoints respectively.\nIn dynamic modes locate the current transition, highlighted point and progress-dependent trail. Static modes may ignore progress.\nFix the grid origin and step to the source example. Select paths and point styles by display mode.\nAdditional rendering rules. Add the column and row indices multiplied by the corresponding step to origin, indexing both from 0. Clamp progress to [0,last node index]. Its integer part identifies the directed edge and the fractional part interpolates along it. Use the endpoint in the final frame. Set self-loop width to 0.46 times the horizontal step and height to 0.28 times the vertical step for turbulence and beat or 0.42 times for static mode. Fixed calibration {\"frame\":[65,61],\"origin\":[6.3,4.116],\"step\":[27.322,27.441]}. For the turbulence trail set d=progress−sample time. For d≥−0.26 use opacity 0.28+0.69exp(−0.47|d|). Otherwise use 0.36 for red tracks and 0.14 for regular tracks. Set opacity for beat edge i to min(0.78,(0.19+0.13×repeat count)×(0.30+0.70exp(−1.7|progress−i−0.5|))).",
+        "input": "{ \"vowels\": Array<{ \"frontness\": number; \"height\": number; \"rounded\": true | false }>; \"mode\": \"turbulence\" | \"beat\" | \"highlight\" | \"endpoints\"; \"phase\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { vowels: { frontness: number; height: number; rounded: boolean }[]; mode: 'turbulence'|'beat'|'highlight'|'endpoints'; phase: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"List vowels in verse order. Use three levels per articulation axis and classify rounding independently. Fractional phase interpolates between consecutive positions.\",\"fields\":{\"mode\":{\"type\":\"enum\",\"values\":[\"turbulence\",\"beat\",\"highlight\",\"endpoints\"]},\"phase\":{\"max\":11,\"min\":0,\"type\":\"number\"},\"vowels\":{\"items\":{\"fields\":{\"frontness\":{\"max\":2,\"min\":0,\"type\":\"integer\"},\"height\":{\"max\":2,\"min\":0,\"type\":\"integer\"},\"rounded\":{\"type\":\"enum\",\"values\":[true,false]}},\"type\":\"object\"},\"maxItems\":12,\"minItems\":0,\"type\":\"array\"}},\"states\":{\"empty\":\"With empty input omit vowels and links but keep layout tracks.\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Articulation index 0 selects the first category level. Phase 0 starts the sequence.\"}},\"fields\":{\"mode\":{\"meaning\":\"Selectable layout or attribute channel scheme\",\"unit\":\"Layout category\"},\"phase\":{\"meaning\":\"Display phase along edges between adjacent vowels\",\"unit\":\"Sequence index and fraction of the next segment\"},\"vowels\":{\"meaning\":\"Vowels in verse order, each classified by backness, height and rounding\",\"unit\":\"Two categories in 0–2 and a Boolean rounding flag\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "vowels": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "fields": {
+                "frontness": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 2
+                },
+                "height": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 2
+                },
+                "rounded": {
+                  "type": "enum",
+                  "values": [
+                    true,
+                    false
+                  ]
+                }
+              }
+            }
+          },
+          "mode": {
+            "type": "enum",
+            "values": [
+              "turbulence",
+              "beat",
+              "highlight",
+              "endpoints"
+            ]
+          },
+          "phase": {
+            "type": "number",
+            "min": 0,
+            "max": 11
+          }
+        },
+        "constraints": "List vowels in verse order. Use three levels per articulation axis and classify rounding independently. Fractional phase interpolates between consecutive positions.",
+        "states": {
+          "zero": "Articulation index 0 selects the first category level. Phase 0 starts the sequence.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "With empty input omit vowels and links but keep layout tracks."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "65c555fb304b-p003-a4ae973b81:13",
+        "referenceSource": {
+          "id": "65c555fb304b-p003-a4ae973b81:13",
+          "paper": "Comparing Three Designs of Macro-Glyphs for Poetry Visualization",
+          "page": 3,
+          "figure": 2,
+          "panel": "c"
+        },
+        "referenceRectangle": [
+          293,
+          29,
+          343,
+          76
+        ],
+        "bundle": "bundles/731492844d5df34477a37d8aff8b3cff2d412707e3a68aed7bee42bf246833ad.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "poetry-transition",
+          "style": {
+            "data": {
+              "frame": [
+                65,
+                61
+              ],
+              "origin": [
+                6.3,
+                4.116
+              ],
+              "step": [
+                27.322,
+                27.441
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "272c87d6dcc6bc7efde42a817734bbbc705b626d76518edb3dbc4babd9c413eb",
+        "imageSHA256": "2f447df9e5c9807d1c24bcfe9b959dc168a0b989eb4ceae129ccce6a7cad9557"
+      }
+    }
+  }
+}

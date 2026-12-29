@@ -1,0 +1,229 @@
+{
+  "designId": "temporal-cluster-compare",
+  "description": {
+    "label": "Dynamic networks · Two clustering configurations",
+    "checkedComponent": "TemporalClusterGlyph.vue",
+    "verifiedInstances": 4,
+    "semantics": {
+      "summary": "A split background compares within-cluster similarity under two clustering settings simultaneously.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One cluster of temporal attributes in a dynamic network."
+      },
+      "fields": {
+        "active": {
+          "evidence": "observed",
+          "meaning": "Within-cluster similarity under the current setting, estimated by default from relative background color.",
+          "unit": null
+        },
+        "comparison": {
+          "evidence": "observed",
+          "meaning": "Within-cluster similarity under the comparison setting, estimated by default from relative background color.",
+          "unit": null
+        },
+        "originalClusterValues": {
+          "evidence": "unknown",
+          "meaning": "Actual similarities, participating members, original individual time series and original color mapping.",
+          "unit": null
+        },
+        "values": {
+          "evidence": "observed",
+          "meaning": "Relative trend of the aggregate or representative time series read from the source.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Lower-left background",
+          "evidence": "paper",
+          "fields": [
+            "active"
+          ],
+          "mapping": "Higher within-cluster similarity under the current setting gives deeper green. Low values approach white."
+        },
+        {
+          "channel": "Upper-right background",
+          "evidence": "paper",
+          "fields": [
+            "comparison"
+          ],
+          "mapping": "The comparison setting uses the same white-to-dark-green mapping by similarity."
+        },
+        {
+          "channel": "Curve position",
+          "evidence": "paper",
+          "fields": [
+            "values"
+          ],
+          "mapping": "Overlay the mean trend or the cluster's representative time series on the tile."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The frame divides the illustration. These fixed windows have no readings for member counts or selection borders.",
+          "role": "Outer boundary"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Supporting the Visual Analysis of Dynamic Networks by Clustering associated Temporal Attributes",
+          "page": 4,
+          "figure": 4,
+          "pdfSha256": "4e63c07579b37d9544ff66213151d87250ee1ffe5d3051b8466b15029b5fc191"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "temporal-cluster-compare",
+        "options": {},
+        "example": {
+          "active": 0.77436,
+          "comparison": 1.0,
+          "values": [
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.01818,
+            0.03636,
+            0.10909,
+            0.10909,
+            0.10909,
+            0.10909,
+            0.10909,
+            0.10909,
+            0.38182,
+            0.38182,
+            0.38182,
+            0.38182,
+            0.94545,
+            0.94545,
+            0.94545,
+            0.94545,
+            0.94545,
+            0.96364,
+            0.96364,
+            0.96364,
+            0.96364,
+            0.96364,
+            0.96364,
+            0.96364,
+            0.96364,
+            0.96364
+          ]
+        },
+        "encoding": "Use a white 64×65 canvas. The tile starts at (1,2), has width and height 59 and has a fixed outline. Put active at lower left and comparison at upper right. Interpolate each channel linearly through 0/#ffffff, .54/#96ce90, .80/#63bb60 and 1/#3c9745, rounding to integers. When the comparison value is null, use active for the entire tile. Draw the dark green #1f5521 trend line at width 1.7. Space samples evenly in an area inset 2.4 from each edge and map [0,1] to the inverted vertical axis.\nScope. The time-series cluster tile in Fig. 4(a), p. 4. The two background halves encode within-cluster similarity under two settings. The black-green polyline shows the representative trend. Both similarities and the trend use measured display ranges. The original time series and clustering statistics are unknown.",
+        "input": "{ \"active\": number; \"values\": Array<number>; \"comparison\": number | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { active: number; values: number[]; comparison: number | null }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use the shared display domain of the published example. Array order gives time order without inferring time units. Reuse the same interpolated palette across modes.\",\"fields\":{\"active\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"comparison\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":60,\"minItems\":2,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"A null comparison keeps the current color across the full patch.\",\"zero\":\"Similarity 0 gives white. Trend value 0 lies near the lower margin.\"}},\"fields\":{\"active\":{\"meaning\":\"Within-cluster similarity under the current measure\",\"unit\":\"0–1 display ratio\"},\"comparison\":{\"meaning\":\"Within-cluster similarity under the comparison measure\",\"unit\":\"0–1 display ratio\"},\"values\":{\"meaning\":\"Chronological display values of a representative trend or mean\",\"unit\":\"0–1 display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "active": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "values": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 60,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "comparison": {
+            "type": "number",
+            "min": 0,
+            "max": 1,
+            "nullable": true
+          }
+        },
+        "constraints": "Use the shared display domain of the published example. Array order gives time order without inferring time units. Reuse the same interpolated palette across modes.",
+        "states": {
+          "zero": "Similarity 0 gives white. Trend value 0 lies near the lower margin.",
+          "null": "A null comparison keeps the current color across the full patch.",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "4e63c07579b3-p004-8456674a9e:1",
+        "referenceSource": {
+          "id": "4e63c07579b3-p004-8456674a9e:1",
+          "paper": "Supporting the Visual Analysis of Dynamic Networks by Clustering associated Temporal Attributes",
+          "page": 4,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          268,
+          55,
+          334,
+          122
+        ],
+        "bundle": "bundles/e9ab41e67a16f69f2733dd561082068f45aa98d7cb82f48f254c7d400338c565.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "temporal-cluster-compare",
+          "style": {
+            "data": {
+              "panel": "comparison",
+              "reference": [
+                246,
+                36,
+                64,
+                65
+              ],
+              "tile": [
+                1,
+                2,
+                59,
+                59
+              ],
+              "count": null,
+              "highlight": null
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "2c254aebe7f5dbba9782d11eea4b5e67d6be2d8cc862c90206155d610313b5b6",
+        "imageSHA256": "33dfca0a83874d57d646fa71aded1a2c9cc1817231871a73c547f7c0acbbb769"
+      }
+    }
+  }
+}

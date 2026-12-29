@@ -12,7 +12,7 @@ const score = computed(() => props.values.assignment ? assignmentGeometry(props.
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" aria-label="DropoutSeer 周活动 glyph" data-dropout-glyph>
+  <svg :viewBox="viewBox" role="img" aria-label="DropoutSeer weekly activity glyph" data-dropout-glyph>
     <template v-for="wedge in wedges" :key="wedge.channel">
       <circle v-if="wedge.full" :r="(outer+inner)/2" fill="none"
         :stroke="dropoutPalette[wedge.channel]" :stroke-width="outer-inner" :data-click-channel="wedge.channel" />

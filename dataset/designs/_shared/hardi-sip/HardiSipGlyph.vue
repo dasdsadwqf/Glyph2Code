@@ -19,5 +19,5 @@ watchEffect(() => {
 </script>
 
 <template>
-  <canvas ref="canvas" role="img" aria-label="HARDI 形状包含概率投影" />
+  <canvas ref="canvas" role="img" aria-label="HARDI shape inclusion probability projection" />
 </template>

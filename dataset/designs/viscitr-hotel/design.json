@@ -1,0 +1,219 @@
+{
+  "designId": "viscitr-hotel",
+  "description": {
+    "label": "ViSCitR · Hotel ratings",
+    "checkedComponent": "ViSCitRGlyph.vue",
+    "verifiedInstances": 4,
+    "semantics": {
+      "summary": "Sector angles show a user's priorities for hotel categories, together with rating radii and comparison baselines.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Review ratings for one hotel across multiple categories, or a set of category priorities."
+      },
+      "fields": {
+        "minimums": {
+          "evidence": "paper",
+          "meaning": "Lowest score for the same category in the comparison group.",
+          "unit": "Stars"
+        },
+        "originalHotelReviewRows": {
+          "evidence": "unknown",
+          "meaning": "Original individual reviews, exact category weights and original unrounded means.",
+          "unit": null
+        },
+        "printedAverage": {
+          "evidence": "observed",
+          "meaning": "Overall weighted mean legible in the original figure.",
+          "unit": "Stars"
+        },
+        "ratings": {
+          "evidence": "paper",
+          "meaning": "Mean rating for the category.",
+          "unit": "Stars"
+        },
+        "weights": {
+          "evidence": "paper",
+          "meaning": "Relative priority weight for the category.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Sector angle",
+          "evidence": "paper",
+          "fields": [
+            "weights"
+          ],
+          "mapping": "Set the angle in proportion to the category's share of total weight."
+        },
+        {
+          "channel": "Radius and light-colored region",
+          "evidence": "paper",
+          "fields": [
+            "ratings",
+            "minimums"
+          ],
+          "mapping": "The category rating determines total radial length. The light region shows the lowest rating in that category among the selected hotels as a baseline."
+        },
+        {
+          "channel": "Central number",
+          "evidence": "paper",
+          "fields": [
+            "weights",
+            "ratings",
+            "printedAverage"
+          ],
+          "mapping": "The component displays a mean calculated from weights and category ratings. The printed mean serves as a separate check."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Review text, adjacent hotels, interactive highlights and the feature usage matrix lie outside this glyph.",
+          "role": "Explanatory and selection views"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "ViSCitR: Visual Summarization and Comparison of Hotel Reviews",
+          "page": 4,
+          "figure": 2,
+          "pdfSha256": "21b0be17ab8e69f1bc523e52afc1de49d3afaeb4d23d44f143e19cabfc25ec3a"
+        },
+        {
+          "paper": "ViSCitR: Visual Summarization and Comparison of Hotel Reviews",
+          "page": 6,
+          "figure": 4,
+          "pdfSha256": "21b0be17ab8e69f1bc523e52afc1de49d3afaeb4d23d44f143e19cabfc25ec3a"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "viscitr-hotel",
+        "options": {},
+        "example": {
+          "weights": [
+            0.138889,
+            0.188889,
+            0.138194,
+            0.041667,
+            0.263889,
+            0.228472
+          ],
+          "ratings": [
+            4.9015,
+            4.0394,
+            4.6798,
+            4.7291,
+            4.8522,
+            4.803
+          ],
+          "minimums": [
+            4.8768,
+            3.4975,
+            3.8177,
+            4.0394,
+            4.2118,
+            4.0887
+          ],
+          "showAverage": true,
+          "printedAverage": 4.7
+        },
+        "encoding": "Show a user's hotel category preference weights by sector angle, combined with rating radii and comparison baselines.\nMultiply each normalized weight share by 360° to obtain the category's sector angle. Omit zero weights.\nEach category's total radius is proportional to rating, at 9.5 SVG units per point.\nThe pale base of each sector uses the corresponding reference score for its radius. The reference score must not exceed that category's rating.\nControl whether center text is shown.\nRetain the printed value read from the original for source comparison. The existing reference component always uses the mean calculated from weights and ratings when rendering it.\nArrange six categories clockwise from 12 o'clock with fixed descriptions and palette. Give each category its corresponding pale base color. Show the mean centered only when enabled.\nThe following rendering rules take precedence over the summary. In slot order the main/reference color pairs are #1f77b4/#ddebf4, #ff7f0e/#ffecdb, #9467bd/#efe8f5, #17becf/#dcf5f8, #bcbd22/#f5f5de and #e377c2/#fbebf6. Use #1d1e1e for text. The public example uses viewBox -52 -52 104 104. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"weights\": Array<number>; \"ratings\": Array<number>; \"minimums\": Array<number>; \"showAverage\": false | true; \"printedAverage\": number | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: HotelData, fixed mode=hotel\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Three arrays share six categories with minimum≤rating per category. Zero scores are valid. At least one positive weight is needed for an overall score. Hotel ratings in Fig. 4 and preference preview in Fig. 2 use the same design for different purposes. The public example estimates display values from Fig. 4 pixels.\",\"fields\":{\"minimums\":{\"items\":{\"max\":5,\"min\":0,\"type\":\"number\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"printedAverage\":{\"max\":5,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"ratings\":{\"items\":{\"max\":5,\"min\":0,\"type\":\"number\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"showAverage\":{\"type\":\"enum\",\"values\":[false,true]},\"weights\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"}},\"referenceGuard\":\"viscitr-hotel\",\"states\":{\"empty\":\"Sample only arrays of exactly six entries, excluding empty arrays.\",\"missing\":\"Supply six entries per array and showAverage.\",\"null\":\"The printed mean may be null. The reference always computes the displayed score from current inputs. Other values are required.\",\"zero\":\"Zero weight skips the sector. Zero score gives zero radial length.\"}},\"fields\":{\"minimums\":{\"meaning\":\"Minimum reference scores in each category among selected hotels\",\"unit\":\"Score in 0–5\"},\"printedAverage\":{\"meaning\":\"Printed score, nullable metadata for source comparison\",\"unit\":\"Score in 0–5\",\"visual\":false},\"ratings\":{\"meaning\":\"Ratings in the same six-category order\",\"unit\":\"Score in 0–5\"},\"showAverage\":{\"meaning\":\"Whether to show the weighted score in the center\",\"unit\":\"Boolean\"},\"weights\":{\"meaning\":\"Weights in order of location, value for money, rooms, service, cleanliness and sleep quality\",\"unit\":\"Dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "weights": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            },
+            "minItems": 6,
+            "maxItems": 6
+          },
+          "ratings": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 5
+            },
+            "minItems": 6,
+            "maxItems": 6
+          },
+          "minimums": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 5
+            },
+            "minItems": 6,
+            "maxItems": 6
+          },
+          "showAverage": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          },
+          "printedAverage": {
+            "type": "number",
+            "min": 0,
+            "max": 5,
+            "nullable": true
+          }
+        },
+        "constraints": "Three arrays share six categories with minimum≤rating per category. Zero scores are valid. At least one positive weight is needed for an overall score. Hotel ratings in Fig. 4 and preference preview in Fig. 2 use the same design for different purposes. The public example estimates display values from Fig. 4 pixels.",
+        "states": {
+          "zero": "Zero weight skips the sector. Zero score gives zero radial length.",
+          "null": "The printed mean may be null. The reference always computes the displayed score from current inputs. Other values are required.",
+          "missing": "Supply six entries per array and showAverage.",
+          "empty": "Sample only arrays of exactly six entries, excluding empty arrays."
+        },
+        "referenceGuard": "viscitr-hotel"
+      },
+      "reference": {
+        "frozenAnchor": "21b0be17ab8e-p004-c40710d0f5:1",
+        "referenceSource": {
+          "id": "21b0be17ab8e-p006-4a34ebb9cd:1",
+          "paper": "ViSCitR: Visual Summarization and Comparison of Hotel Reviews",
+          "page": 6,
+          "figure": 4,
+          "panel": "Royal Vendome Plaza"
+        },
+        "referenceRectangle": [
+          273,
+          118,
+          340,
+          191
+        ],
+        "bundle": "bundles/e9ab41e67a16f69f2733dd561082068f45aa98d7cb82f48f254c7d400338c565.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "viscitr-hotel",
+          "style": {
+            "values": {
+              "mode": "hotel"
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "7fae08a4f9e5b95a2196a2af9114e217d43b7a35439d4af4821cf0d2dc5f7aa2",
+        "imageSHA256": "d31c287b593d261fed6cd2a7abdff9aab227f4d23c0c1789134672fafd2f1caf"
+      }
+    }
+  }
+}

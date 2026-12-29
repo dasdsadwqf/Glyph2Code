@@ -20,7 +20,7 @@ const slices = computed(() => {
 </script>
 
 <template>
-  <svg role="img" aria-label="visMOP 实体调控" :viewBox="`0 0 ${data.frame.join(' ')}`">
+  <svg role="img" aria-label="visMOP entity regulation" :viewBox="`0 0 ${data.frame.join(' ')}`">
     <defs>
       <ellipse v-if="data.variant === 'metabolite'" :id="`${maskId}-shape`"
         :cx="data.body[0]+data.body[2]/2" :cy="data.body[1]+data.body[3]/2"

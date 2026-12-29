@@ -1,0 +1,579 @@
+{
+  "designId": "amino-pattern",
+  "description": {
+    "label": "Amino acid mutations · Type and structural distribution",
+    "checkedComponent": "AminoPatternGlyph.vue",
+    "verifiedInstances": 15,
+    "semantics": {
+      "summary": "Distinguish visualized pattern groups with composite icons, totals, and structural heatmaps.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A graph pattern group defined by a nonempty subset of four basic shapes, ignoring order and repetitions of a type."
+      },
+      "fields": {
+        "cellDomain": {
+          "evidence": "implementation",
+          "meaning": "Implementation scale mapping cell values to the heatmap color domain.",
+          "unit": null
+        },
+        "grid.basicCounts": {
+          "evidence": "implementation",
+          "meaning": "Heatmap rows distinguish numbers of basic patterns in a combination. The fixed figure uses configurable indices.",
+          "unit": "Display bin index"
+        },
+        "grid.feasible": {
+          "evidence": "observed",
+          "meaning": "Allowed display cells extracted from discernible cell edges in the figure.",
+          "unit": null
+        },
+        "grid.sizes": {
+          "evidence": "implementation",
+          "meaning": "Heatmap columns represent pattern size as defined in the paper. Printed numeric axis labels are absent. The fixed figure uses configurable indices.",
+          "unit": "Display bin index"
+        },
+        "inputKind": {
+          "evidence": "implementation",
+          "meaning": "Published windows use display estimates. The component also accepts user-supplied classified records.",
+          "unit": null
+        },
+        "ramp": {
+          "evidence": "implementation",
+          "meaning": "Color ramp fitted to the figure for interpolation.",
+          "unit": null
+        },
+        "record[].basicCount": {
+          "evidence": "implementation",
+          "meaning": "Row coordinate identifier in a new user record.",
+          "unit": null
+        },
+        "record[].size": {
+          "evidence": "implementation",
+          "meaning": "Column coordinate identifier in a new user record.",
+          "unit": null
+        },
+        "record[].types": {
+          "evidence": "implementation",
+          "meaning": "Category identifier in a new user record. The component filters records into combinations by set membership.",
+          "unit": null
+        },
+        "record[].weight": {
+          "evidence": "implementation",
+          "meaning": "Weight for accumulating totals and cell values. Defaults to 1 if omitted. Use null for unknown weight.",
+          "unit": "Count"
+        },
+        "sourceEvidence.originalCellCounts": {
+          "evidence": "unknown",
+          "meaning": "Actual frequencies per cell in the original paper for positive totals. Cells have no individual labels.",
+          "unit": null
+        },
+        "sourceEvidence.originalRecords": {
+          "evidence": "unknown",
+          "meaning": "Individual source graph records used by the authors for the summary in Figure 8.",
+          "unit": null
+        },
+        "sourceEvidence.originalScale": {
+          "evidence": "unknown",
+          "meaning": "Exact original palette and numeric axis ticks.",
+          "unit": null
+        },
+        "total": {
+          "evidence": "observed",
+          "meaning": "Printed integer total for this group, read from the lower icon.",
+          "unit": "Graph pattern count"
+        },
+        "totalDomain": {
+          "evidence": "implementation",
+          "meaning": "Implementation scale mapping totals to the icon color domain.",
+          "unit": "Graph pattern count"
+        },
+        "types[]": {
+          "evidence": "paper",
+          "meaning": "Graph node structure types in the group, including line, split, merge, and double crossing.",
+          "unit": null
+        },
+        "values[]": {
+          "evidence": "observed",
+          "meaning": "Relative color intensity fitted to printed greens within cells of the fixed figure. For new records use actual aggregated counts when available.",
+          "unit": "0–1 color scale proxy for the fixed figure"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Lower icons and composite groups",
+          "evidence": "paper",
+          "fields": [
+            "types[]"
+          ],
+          "mapping": "The icons list basic shapes present in the combination."
+        },
+        {
+          "channel": "Icon background shade and numeric text",
+          "evidence": "paper",
+          "fields": [
+            "total",
+            "totalDomain",
+            "ramp"
+          ],
+          "mapping": "The number counts graph patterns in the group. Darker green indicates more patterns."
+        },
+        {
+          "channel": "Cell position and green intensity",
+          "evidence": "paper",
+          "fields": [
+            "grid.sizes",
+            "grid.basicCounts",
+            "grid.feasible",
+            "values[]",
+            "cellDomain",
+            "ramp"
+          ],
+          "mapping": "Columns represent size and rows count basic patterns. Color feasible cells by the corresponding count and omit borders in infeasible areas."
+        },
+        {
+          "channel": "Aggregation of new records into heatmap and icon",
+          "evidence": "implementation",
+          "fields": [
+            "record[].types",
+            "record[].size",
+            "record[].basicCount",
+            "record[].weight"
+          ],
+          "mapping": "Filter records by matching type sets and sum weights into the specified structural cell and group total."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The long list and large arrow above explain the aggregate view. Original heatmap filtering is separate from redrawing one glyph.",
+          "role": "Full list at the top of Figure 8, demonstration arrow, and adjacent tool interface"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual Analysis of Patterns in Multiple Amino Acid Mutation Graphs",
+          "page": 6,
+          "figure": 8,
+          "pdfSha256": "553b4ceda95c932174316633dc2bb2d9fc48c3e1cc8d212c37683159de6c5061"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "amino-pattern",
+        "options": {},
+        "example": {
+          "types": [
+            "line"
+          ],
+          "values": [
+            [
+              0,
+              0,
+              0.16455571430212648
+            ],
+            [
+              1,
+              1,
+              0.0
+            ],
+            [
+              2,
+              2,
+              0.0
+            ],
+            [
+              3,
+              3,
+              0.0
+            ],
+            [
+              4,
+              4,
+              0.0
+            ],
+            [
+              5,
+              5,
+              0.0
+            ],
+            [
+              6,
+              6,
+              0.0
+            ]
+          ],
+          "total": 19,
+          "totalDomain": 68,
+          "cellDomain": 1,
+          "empty": false
+        },
+        "encoding": "Keep the seven feasible diagonal slots and the single-line icon fixed. The horizontal axis represents pattern size and the vertical axis the number of basic patterns. For each cell, divide its displayed value by cellDomain and clamp to 0–1 for color mapping. Use gray and a question mark for unknown cells. Color the bottom icon by the total divided by totalDomain and clamped to 0–1. Show the total alongside it. When empty is true, retain the white background and omit data marks.\nAdditional rendering rules. After separate normalization, use the following shared green scale with unevenly spaced stops. The at field gives each normalized position. Interpolate linearly per channel between consecutive stops, round to the nearest integer, and clamp out-of-range values to the nearest endpoint. Fixed calibration {\"ramp\":[{\"at\":0,\"color\":\"#ffffff\"},{\"at\":0.02941176,\"color\":\"#d6e6c4\"},{\"at\":0.17647059,\"color\":\"#c3d7a8\"},{\"at\":0.27941176,\"color\":\"#b5cc94\"},{\"at\":0.5,\"color\":\"#92b267\"},{\"at\":1,\"color\":\"#347c28\"}]}\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"grid\":{\"x\":14.112,\"y\":12.251953,\"widths\":[12.299606,12.296402,12.299591,12.299988,12.300018,13.06839,13.06839],\"heights\":[12.300049,12.299927,12.300049,12.299927,12.296021,13.072021,13.067993],\"sizes\":[1,2,3,4,5,6,7],\"basicCounts\":[1,2,3,4,5,6,7],\"feasible\":[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6]]},\"icon\":{\"x\":30.184006,\"y\":102.307983,\"side\":54.4}}. The public example uses viewBox 0 0 114 167. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"types\": Array<\"line\">; \"values\": [[0, 0, number | null], [1, 1, number | null], [2, 2, number | null], [3, 3, number | null], [4, 4, number | null], [5, 5, number | null], [6, 6, number | null]]; \"total\": number | null; \"totalDomain\": number; \"cellDomain\": number; \"empty\": false | true } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<PatternData, 'types' | 'values' | 'total' | 'totalDomain' | 'cellDomain' | 'empty'>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use the single-line base pattern and the seven eligible diagonal cells in Figure 8. Each cell has its own index and value. The bottom total is a count. Color-coded cell values need not sum to that count.\",\"fields\":{\"cellDomain\":{\"max\":2,\"min\":0.15,\"type\":\"number\"},\"empty\":{\"type\":\"enum\",\"values\":[false,true]},\"total\":{\"max\":100,\"min\":0,\"nullable\":true,\"type\":\"integer\"},\"totalDomain\":{\"max\":110,\"min\":35,\"type\":\"number\"},\"types\":{\"items\":{\"type\":\"enum\",\"values\":[\"line\"]},\"maxItems\":1,\"minItems\":1,\"type\":\"array\",\"uniqueItems\":true},\"values\":{\"items\":[{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[0]},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"type\":\"enum\",\"values\":[1]},{\"type\":\"enum\",\"values\":[1]},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"type\":\"enum\",\"values\":[2]},{\"type\":\"enum\",\"values\":[2]},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"type\":\"enum\",\"values\":[3]},{\"type\":\"enum\",\"values\":[3]},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"type\":\"enum\",\"values\":[4]},{\"type\":\"enum\",\"values\":[4]},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"type\":\"enum\",\"values\":[5]},{\"type\":\"enum\",\"values\":[5]},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"type\":\"enum\",\"values\":[6]},{\"type\":\"enum\",\"values\":[6]},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"}],\"type\":\"tuple\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"When empty is true, keep only the white background.\",\"missing\":\"Apply component defaults to optional fields. Missing required fields invalidate the input.\",\"null\":\"Show a question mark for a null cell or total.\",\"zero\":\"Use the lightest color for zero cells. Display a zero total as 0.\"}},\"fields\":{\"cellDomain\":{\"meaning\":\"Shared reference for the eligible cell color scale.\",\"unit\":\"Display units\"},\"empty\":{\"meaning\":\"Indicates that there are no valid data.\",\"unit\":\"Boolean\"},\"total\":{\"meaning\":\"Total pattern count, if known.\",\"unit\":\"Count\"},\"totalDomain\":{\"meaning\":\"Shared reference for the total count color scale.\",\"unit\":\"Count\"},\"types\":{\"meaning\":\"The source example uses the fixed base pattern line.\",\"unit\":\"Category\"},\"values\":{\"meaning\":\"Seven eligible source cells and their displayed frequencies, stored as [column,row,value] in fixed slots.\",\"unit\":\"Cell indices and displayed frequencies\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "types": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "enum",
+              "values": [
+                "line"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "values": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      1
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      1
+                    ]
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      2
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      2
+                    ]
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      3
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      3
+                    ]
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      4
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      4
+                    ]
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      5
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      5
+                    ]
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      6
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      6
+                    ]
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  }
+                ]
+              }
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "min": 0,
+            "max": 100,
+            "nullable": true
+          },
+          "totalDomain": {
+            "type": "number",
+            "min": 35,
+            "max": 110
+          },
+          "cellDomain": {
+            "type": "number",
+            "min": 0.15,
+            "max": 2
+          },
+          "empty": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          }
+        },
+        "constraints": "Use the single-line base pattern and the seven eligible diagonal cells in Figure 8. Each cell has its own index and value. The bottom total is a count. Color-coded cell values need not sum to that count.",
+        "states": {
+          "zero": "Use the lightest color for zero cells. Display a zero total as 0.",
+          "null": "Show a question mark for a null cell or total.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "When empty is true, keep only the white background."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "553b4ceda95c-p006-b29888dd93:1",
+        "referenceSource": {
+          "id": "553b4ceda95c-p006-b29888dd93:1",
+          "paper": "Visual Analysis of Patterns in Multiple Amino Acid Mutation Graphs",
+          "page": 6,
+          "figure": 8
+        },
+        "referenceRectangle": [
+          45,
+          298,
+          108,
+          394
+        ],
+        "bundle": "bundles/1355de7c55974ebff5e8db28c43a44e5a4da1e0718a54edca7261fc3b2e748d1.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "amino-pattern",
+          "style": {
+            "data": {
+              "inputKind": "display-estimate",
+              "frame": [
+                114,
+                167
+              ],
+              "grid": {
+                "x": 14.11199951171875,
+                "y": 12.251953125,
+                "widths": [
+                  12.299606323242188,
+                  12.296401977539062,
+                  12.299591064453125,
+                  12.29998779296875,
+                  12.300018310546875,
+                  13.068389892578125,
+                  13.068389892578125
+                ],
+                "heights": [
+                  12.300048828125,
+                  12.2999267578125,
+                  12.300048828125,
+                  12.2999267578125,
+                  12.2960205078125,
+                  13.072021484375,
+                  13.0679931640625
+                ],
+                "sizes": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "basicCounts": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "feasible": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    6,
+                    6
+                  ]
+                ]
+              },
+              "ramp": [
+                {
+                  "at": 0,
+                  "color": "#ffffff"
+                },
+                {
+                  "at": 0.029411764705882353,
+                  "color": "#d6e6c4"
+                },
+                {
+                  "at": 0.17647058823529413,
+                  "color": "#c3d7a8"
+                },
+                {
+                  "at": 0.27941176470588236,
+                  "color": "#b5cc94"
+                },
+                {
+                  "at": 0.5,
+                  "color": "#92b267"
+                },
+                {
+                  "at": 1,
+                  "color": "#347c28"
+                }
+              ],
+              "icon": {
+                "x": 30.184005737304688,
+                "y": 102.3079833984375,
+                "side": 54.4
+              },
+              "record": null,
+              "statistics": null,
+              "reference": [
+                0,
+                0,
+                114,
+                167
+              ],
+              "atlasSize": [
+                1800,
+                370
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "dc51fa89e5321643793ad6be1ee961ac0466215e66445d7f059b4b2aff734890",
+        "imageSHA256": "91422f8ddac5c2c517cbf176ba82d8b01012cbf2dac35207c8a0b9c9891b1ff4"
+      }
+    }
+  }
+}

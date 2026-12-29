@@ -18,7 +18,7 @@ function wedge(outer: number, inner: number, start: number, end: number) {
 </script>
 
 <template>
-  <svg viewBox="-51 -51 102 102" role="img" :aria-label="`集合成员 ${values.member} 的鲁棒性图形`"
+  <svg viewBox="-51 -51 102 102" role="img" :aria-label="`Set member ${values.member} robustness plot`"
     xmlns="http://www.w3.org/2000/svg">
     <circle v-if="hasOuterRim" :r="radius" :fill="robustnessPalette[values.reference]" />
     <g v-if="values.layout === 'rings'">

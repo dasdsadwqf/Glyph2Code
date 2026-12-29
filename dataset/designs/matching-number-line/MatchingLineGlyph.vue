@@ -25,7 +25,7 @@ const viewport = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="viewport.join(' ')" role="img" aria-label="VisMatchmaker 代理匹配比较">
+  <svg :viewBox="viewport.join(' ')" role="img" aria-label="VisMatchmaker agent matching comparison">
     <rect :x="viewport[0]" :y="viewport[1]" :width="viewport[2]" :height="viewport[3]" fill="white" />
     <polygon v-for="(points, i) in geometry.possibleRanges" :key="`range-${i}`" data-possible-welfare :points="points" fill="#f7f7f7" />
     <line v-for="(tick, i) in geometry.ticks" :key="`segment-${i}`"

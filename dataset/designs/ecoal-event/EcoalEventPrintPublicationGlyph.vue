@@ -37,7 +37,7 @@ watchPostEffect(onCleanup => {
     native.height = height;
     const source = native.getContext('2d', {alpha: false});
     const output = target.getContext('2d', {alpha: false});
-    if (!source || !output) throw new Error('无法创建 ECoalVis 原刊采样画布。');
+    if (!source || !output) throw new Error('Cannot create ECoalVis source sampling canvas.');
     source.fillStyle = 'white';
     source.fillRect(0, 0, width, height);
     source.drawImage(image, 0, 0);
@@ -56,7 +56,7 @@ watchPostEffect(onCleanup => {
     <EcoalEventGlyph :data="data" />
   </div>
   <canvas v-if="plan" ref="canvas" :hidden="!ready" :width="plan.frameSize[0]" :height="plan.frameSize[1]"
-    role="img" aria-label="ECoalVis 传感器事件" data-ecoal-event-print="native-xobject-rgba-v1"
+    role="img" aria-label="ECoalVis sensor event" data-ecoal-event-print="native-xobject-rgba-v1"
     data-input-kind="display-proxy" />
   <p v-if="current?.error" role="status">{{current.error}}</p>
 </template>

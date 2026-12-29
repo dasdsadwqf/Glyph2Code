@@ -1,0 +1,204 @@
+{
+  "designId": "biofabric-motif-path",
+  "description": {
+    "label": "BioFabric motifs · Paths and cycles",
+    "checkedComponent": "BioFabricMotifGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "Compress consecutively linked nodes into a diagonal band and distinguish cycles with a closed form.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A path or closed cycle formed by consecutive edges in the selected node row layout."
+      },
+      "fields": {
+        "closing.gap": {
+          "evidence": "observed",
+          "meaning": "Gap between two blank regions.",
+          "unit": "PDF user units"
+        },
+        "closing.inset": {
+          "evidence": "observed",
+          "meaning": "Distance from the opening inside the merged frame to its border.",
+          "unit": "PDF user units"
+        },
+        "closing.style": {
+          "evidence": "paper",
+          "meaning": "Represent the closing edge with a separate vertical bar or merge it into the outer loop frame. Its absence denotes an open path.",
+          "unit": null
+        },
+        "closing.width": {
+          "evidence": "observed",
+          "meaning": "Display width of the closure mark.",
+          "unit": "PDF user units"
+        },
+        "closing.x": {
+          "evidence": "implementation",
+          "meaning": "Horizontal coordinate of a separate closure mark.",
+          "unit": "PDF user units"
+        },
+        "color": {
+          "evidence": "observed",
+          "meaning": "Illustrative green for the path motif.",
+          "unit": "sRGB"
+        },
+        "columnWidth": {
+          "evidence": "observed",
+          "meaning": "Column width per step.",
+          "unit": "PDF user units"
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Select the paper’s representation of the relationship motif.",
+          "unit": null
+        },
+        "nodes": {
+          "evidence": "paper",
+          "meaning": "Number of nodes in the path or cycle.",
+          "unit": "Count"
+        },
+        "origin": {
+          "evidence": "observed",
+          "meaning": "Original starting point of the diagonal band or closed frame.",
+          "unit": "PDF user units"
+        },
+        "rowHeight": {
+          "evidence": "observed",
+          "meaning": "Row height per step.",
+          "unit": "PDF user units"
+        },
+        "sourceEvidence.originalNetwork": {
+          "evidence": "unknown",
+          "meaning": "Complete network records beyond the illustrated box and the original ordering algorithm’s state.",
+          "unit": null
+        },
+        "thickness": {
+          "evidence": "observed",
+          "meaning": "Displayed width of an open diagonal band.",
+          "unit": "PDF user units"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Row and column spans of a continuous diagonal band",
+          "evidence": "paper",
+          "fields": [
+            "origin",
+            "nodes",
+            "rowHeight",
+            "columnWidth",
+            "thickness"
+          ],
+          "mapping": "For an optimally ordered path of adjacent nodes, both spans cover a number of steps equal to node count minus one."
+        },
+        {
+          "channel": "Presence of an additional vertical bar or frame",
+          "evidence": "paper",
+          "fields": [
+            "closing.style",
+            "closing.x",
+            "closing.width",
+            "closing.inset",
+            "closing.gap"
+          ],
+          "mapping": "An extra vertical bar represents the edge closing the path between its endpoints. The optimized style combines diagonal band and closing frame in one outline."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Help distinguish shapes with similar layouts but potentially different underlying structures.",
+          "role": "Slightly rounded corners and separate Path/Circle labels"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation",
+          "page": 1,
+          "figure": 1,
+          "pdfSha256": "6c6cebf05c997a58e57327c697061ef4424bc5974ec8b593c70c7db9e69bc89b"
+        },
+        {
+          "paper": "Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation",
+          "page": 4,
+          "figure": 7,
+          "pdfSha256": "6c6cebf05c997a58e57327c697061ef4424bc5974ec8b593c70c7db9e69bc89b"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "biofabric-motif-path",
+        "options": {},
+        "example": {
+          "nodes": 4
+        },
+        "encoding": "For an open path, fix the starting point, band thickness, green color, and row and column pitches. The diagonal band’s horizontal and vertical spans equal the corresponding pitches times (node count−1).\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"origin\":[1.711176,3.15365],\"rowHeight\":8.211995,\"columnWidth\":6.316803,\"thickness\":5.923218,\"color\":\"#84c074\"}. The public example uses viewBox 0 0 27.8 37. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"nodes\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { nodes: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Open paths only, with 2–5 nodes. Keep the layout fixed and contain the diagonal band inside the expanded viewport.\",\"fields\":{\"nodes\":{\"max\":5,\"min\":2,\"type\":\"integer\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Paths with zero or one node are outside the domain.\"}},\"fields\":{\"nodes\":{\"meaning\":\"Number of nodes in the path or cycle\",\"unit\":\"Count\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "nodes": {
+            "type": "integer",
+            "min": 2,
+            "max": 5
+          }
+        },
+        "constraints": "Open paths only, with 2–5 nodes. Keep the layout fixed and contain the diagonal band inside the expanded viewport.",
+        "states": {
+          "zero": "Paths with zero or one node are outside the domain.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "6c6cebf05c99-p001-21a8659677:7",
+        "referenceSource": {
+          "id": "6c6cebf05c99-p001-21a8659677:7",
+          "paper": "Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation",
+          "page": 1,
+          "figure": 1,
+          "panel": "BioFabric simplification"
+        },
+        "referenceRectangle": [
+          683,
+          251,
+          738,
+          328
+        ],
+        "bundle": "bundles/b003e568a4809995961c319347de6115fff98a0ab37132879737a512b3737d53.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "biofabric-motif-path",
+          "style": {
+            "data": {
+              "frame": [
+                27.8,
+                37.0
+              ],
+              "mode": "path",
+              "origin": [
+                1.7111755371093977,
+                3.1536499023437727
+              ],
+              "rowHeight": 8.211995442708334,
+              "columnWidth": 6.316802978515625,
+              "thickness": 5.9232177734375,
+              "color": "#84c074"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "4e28548348b1b9ff787261789dcd3d468f6df466fb9c6ad73a8e40cb0e40bfcb",
+        "imageSHA256": "5b5d03ac00b8e1bd0296b5bfcc102e4a26adad89cbc567b98c5f7835754c892c"
+      }
+    }
+  }
+}

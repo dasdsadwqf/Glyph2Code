@@ -1,0 +1,1660 @@
+{
+  "designId": "traffic-congestion-intersection",
+  "description": {
+    "label": "Traffic congestion · Intersection flow",
+    "checkedComponent": "TrafficCongestionIntersectionGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Each approach to an intersection shows inbound and outbound traffic speeds and volumes, and normalized entropy of outbound traffic.",
+      "entity": {
+        "evidence": "paper",
+        "text": "An intersection, including each approach with incoming traffic and the flows from that road to the various exits."
+      },
+      "fields": {
+        "data.display.sectors[]": {
+          "evidence": "inferred",
+          "meaning": "Positions, thicknesses and color estimates read from radial bands in the original window. Actual traffic values are null.",
+          "unit": null
+        },
+        "data.options.maxInboundVolume": {
+          "evidence": "implementation",
+          "meaning": "Upper limit for plotting incoming traffic in new inputs, set by the caller.",
+          "unit": "Number of vehicles"
+        },
+        "data.record.roads[].bearingDegrees": {
+          "evidence": "paper",
+          "meaning": "Road bearing in view coordinates.",
+          "unit": "Degrees"
+        },
+        "data.record.roads[].id": {
+          "evidence": "paper",
+          "meaning": "Identifier of the road carrying the incoming flow.",
+          "unit": null
+        },
+        "data.record.roads[].inboundSpeedKmh": {
+          "evidence": "paper",
+          "meaning": "Average speed of vehicles approaching on this road.",
+          "unit": "km/h"
+        },
+        "data.record.roads[].inboundVolume": {
+          "evidence": "paper",
+          "meaning": "Volume of traffic entering the intersection from this road.",
+          "unit": "Number of vehicles"
+        },
+        "data.record.roads[].outflows[].normalizedEntropy": {
+          "evidence": "paper",
+          "meaning": "Entropy of variations in outbound speed. The paper normalizes this measure across outgoing flows at all intersections in the city.",
+          "unit": "Normalized entropy, 0–1"
+        },
+        "data.record.roads[].outflows[].speedKmh": {
+          "evidence": "paper",
+          "meaning": "Average outbound speed in this direction.",
+          "unit": "km/h"
+        },
+        "data.record.roads[].outflows[].to": {
+          "evidence": "paper",
+          "meaning": "Exit road for this flow. The blank diagonal in the matrix in Figure 5 omits U-turns.",
+          "unit": null
+        },
+        "data.record.roads[].outflows[].volumeShare": {
+          "evidence": "paper",
+          "meaning": "Proportion of outbound traffic in this direction, as printed in Figure 5(a).",
+          "unit": "0–1 fraction"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Bearing and subsectors",
+          "evidence": "paper",
+          "fields": [
+            "data.record.roads[].id",
+            "data.record.roads[].bearingDegrees",
+            "data.record.roads[].outflows[].to"
+          ],
+          "mapping": "Each active approach follows its road bearing. Subsectors within each approach are arranged by outbound direction."
+        },
+        {
+          "channel": "Thickness of outer and inner bands",
+          "evidence": "paper",
+          "fields": [
+            "data.record.roads[].inboundVolume",
+            "data.record.roads[].outflows[].volumeShare"
+          ],
+          "mapping": "The outer side of the main ring shows inbound volume. Band thickness on the inner side shows outbound volume by direction."
+        },
+        {
+          "channel": "Red-to-green speed scale",
+          "evidence": "paper",
+          "fields": [
+            "data.record.roads[].inboundSpeedKmh",
+            "data.record.roads[].outflows[].speedKmh"
+          ],
+          "mapping": "The colors of inbound and outbound bands show the respective average speeds."
+        },
+        {
+          "channel": "Purple-to-brown inner ring",
+          "evidence": "paper",
+          "fields": [
+            "data.record.roads[].outflows[].normalizedEntropy"
+          ],
+          "mapping": "Outbound entropy uses a purple-to-brown scale after citywide normalization."
+        },
+        {
+          "channel": "Fixed source window",
+          "evidence": "inferred",
+          "fields": [
+            "data.display.sectors[]"
+          ],
+          "mapping": "Read polar intervals and original colors from the source window without inferring precise traffic values."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Map lines, cropped street names and symbols from Figure 7 provide visual context.",
+          "role": "Road map, callouts and icons"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Figure 5 gives only matrices of outbound proportions by direction, speeds and entropy. Total inbound volume and the absolute radial scale are unknown.",
+          "role": "Absolute scale of the original traffic data"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual Cause Analytics for Traffic Congestion",
+          "page": 6,
+          "figure": 5,
+          "panel": "a,c"
+        },
+        {
+          "paper": "Visual Cause Analytics for Traffic Congestion",
+          "page": 8,
+          "figure": 7,
+          "panel": "e1–e3"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "traffic-congestion-intersection",
+        "options": {
+          "order": [
+            "top",
+            "right",
+            "bottom",
+            "left"
+          ],
+          "clockwiseDestinations": {
+            "top": [
+              "W",
+              "S",
+              "E"
+            ],
+            "right": [
+              "N",
+              "W",
+              "S"
+            ],
+            "bottom": [
+              "E",
+              "N",
+              "W"
+            ],
+            "left": [
+              "S",
+              "E",
+              "N"
+            ]
+          },
+          "outshareDepth": 48.5,
+          "speedStops": [
+            [
+              5,
+              "#7c080f"
+            ],
+            [
+              10,
+              "#d3342b"
+            ],
+            [
+              15,
+              "#e24932"
+            ],
+            [
+              20,
+              "#fb8c58"
+            ],
+            [
+              25,
+              "#fcba83"
+            ],
+            [
+              30,
+              "#fcd39d"
+            ],
+            [
+              35,
+              "#a5d869"
+            ],
+            [
+              40,
+              "#199540"
+            ]
+          ],
+          "entropyStops": [
+            [
+              0,
+              "#9a71ab"
+            ],
+            [
+              0.2,
+              "#c7aed3"
+            ],
+            [
+              0.4,
+              "#e5d2e5"
+            ],
+            [
+              0.6,
+              "#f4e6c4"
+            ],
+            [
+              0.8,
+              "#dec17c"
+            ],
+            [
+              1,
+              "#bc7f3b"
+            ]
+          ],
+          "frame": [
+            332,
+            335
+          ],
+          "center": [
+            170.5,
+            170.2
+          ],
+          "background": "#f5f5f3",
+          "guide": {
+            "radius": 137.4,
+            "color": "#111111",
+            "width": 5
+          },
+          "sectors": [
+            {
+              "role": "scaffold",
+              "roadId": "top",
+              "start": -128.0,
+              "sweep": 25.333333333333332,
+              "inner": 75.8448,
+              "outer": 169.002,
+              "value": null,
+              "fill": "none",
+              "stroke": "#d4d5d2",
+              "strokeWidth": 1.35
+            },
+            {
+              "role": "scaffold",
+              "roadId": "top",
+              "start": -102.66666666666667,
+              "sweep": 25.333333333333332,
+              "inner": 75.8448,
+              "outer": 169.002,
+              "value": null,
+              "fill": "none",
+              "stroke": "#d4d5d2",
+              "strokeWidth": 1.35
+            },
+            {
+              "role": "scaffold",
+              "roadId": "top",
+              "start": -77.33333333333334,
+              "sweep": 25.333333333333332,
+              "inner": 75.8448,
+              "outer": 169.002,
+              "value": null,
+              "fill": "none",
+              "stroke": "#d4d5d2",
+              "strokeWidth": 1.35
+            },
+            {
+              "role": "scaffold",
+              "roadId": "right",
+              "start": -38.0,
+              "sweep": 25.333333333333332,
+              "inner": 75.8448,
+              "outer": 169.002,
+              "value": null,
+              "fill": "none",
+              "stroke": "#d4d5d2",
+              "strokeWidth": 1.35
+            },
+            {
+              "role": "scaffold",
+              "roadId": "right",
+              "start": -12.666666666666668,
+              "sweep": 25.333333333333332,
+              "inner": 75.8448,
+              "outer": 169.002,
+              "value": null,
+              "fill": "none",
+              "stroke": "#d4d5d2",
+              "strokeWidth": 1.35
+            },
+            {
+              "role": "scaffold",
+              "roadId": "right",
+              "start": 12.666666666666664,
+              "sweep": 25.333333333333332,
+              "inner": 75.8448,
+              "outer": 169.002,
+              "value": null,
+              "fill": "none",
+              "stroke": "#d4d5d2",
+              "strokeWidth": 1.35
+            },
+            {
+              "role": "scaffold",
+              "roadId": "bottom",
+              "start": 52.0,
+              "sweep": 25.333333333333332,
+              "inner": 75.8448,
+              "outer": 169.002,
+              "value": null,
+              "fill": "none",
+              "stroke": "#d4d5d2",
+              "strokeWidth": 1.35
+            },
+            {
+              "role": "scaffold",
+              "roadId": "bottom",
+              "start": 77.33333333333333,
+              "sweep": 25.333333333333332,
+              "inner": 75.8448,
+              "outer": 169.002,
+              "value": null,
+              "fill": "none",
+              "stroke": "#d4d5d2",
+              "strokeWidth": 1.35
+            },
+            {
+              "role": "scaffold",
+              "roadId": "bottom",
+              "start": 102.66666666666666,
+              "sweep": 25.333333333333332,
+              "inner": 75.8448,
+              "outer": 169.002,
+              "value": null,
+              "fill": "none",
+              "stroke": "#d4d5d2",
+              "strokeWidth": 1.35
+            },
+            {
+              "role": "scaffold",
+              "roadId": "left",
+              "start": 142.0,
+              "sweep": 25.333333333333332,
+              "inner": 75.8448,
+              "outer": 169.002,
+              "value": null,
+              "fill": "none",
+              "stroke": "#d4d5d2",
+              "strokeWidth": 1.35
+            },
+            {
+              "role": "scaffold",
+              "roadId": "left",
+              "start": 167.33333333333334,
+              "sweep": 25.333333333333332,
+              "inner": 75.8448,
+              "outer": 169.002,
+              "value": null,
+              "fill": "none",
+              "stroke": "#d4d5d2",
+              "strokeWidth": 1.35
+            },
+            {
+              "role": "scaffold",
+              "roadId": "left",
+              "start": 192.66666666666666,
+              "sweep": 25.333333333333332,
+              "inner": 75.8448,
+              "outer": 169.002,
+              "value": null,
+              "fill": "none",
+              "stroke": "#d4d5d2",
+              "strokeWidth": 1.35
+            },
+            {
+              "role": "inflow",
+              "roadId": "top",
+              "start": -128.0,
+              "sweep": 76.0,
+              "value": null,
+              "inner": 139.3888,
+              "outer": 161.4388,
+              "fill": "#1a9640"
+            },
+            {
+              "role": "outflow",
+              "roadId": "top",
+              "start": -128.0,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 117.706,
+              "outer": 135.166,
+              "fill": "#1a9640",
+              "to": "W"
+            },
+            {
+              "role": "outflow",
+              "roadId": "top",
+              "start": -102.66667,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 107.176,
+              "outer": 135.436,
+              "fill": "#1a9640",
+              "to": "S"
+            },
+            {
+              "role": "outflow",
+              "roadId": "top",
+              "start": -77.33333,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 131.746,
+              "outer": 135.166,
+              "fill": "#1a8d3f",
+              "to": "E"
+            },
+            {
+              "role": "entropy",
+              "roadId": "top",
+              "start": -128.0,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 69.631,
+              "outer": 83.311,
+              "fill": "#bf812e",
+              "to": "W"
+            },
+            {
+              "role": "entropy",
+              "roadId": "top",
+              "start": -102.66667,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 69.361,
+              "outer": 83.311,
+              "fill": "#bf812e",
+              "to": "S"
+            },
+            {
+              "role": "entropy",
+              "roadId": "top",
+              "start": -77.33333,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 70.171,
+              "outer": 82.501,
+              "fill": "#f6e8c2",
+              "to": "E"
+            },
+            {
+              "role": "inflow",
+              "roadId": "right",
+              "start": -38.0,
+              "sweep": 76.0,
+              "value": null,
+              "inner": 139.3888,
+              "outer": 153.0688,
+              "fill": "#e24a33"
+            },
+            {
+              "role": "outflow",
+              "roadId": "right",
+              "start": -38.0,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 124.186,
+              "outer": 135.166,
+              "fill": "#d4362d",
+              "to": "N"
+            },
+            {
+              "role": "outflow",
+              "roadId": "right",
+              "start": -12.66667,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 102.586,
+              "outer": 135.166,
+              "fill": "#d4362d",
+              "to": "W"
+            },
+            {
+              "role": "outflow",
+              "roadId": "right",
+              "start": 12.66667,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 129.856,
+              "outer": 135.436,
+              "fill": "#cc332b",
+              "to": "S"
+            },
+            {
+              "role": "entropy",
+              "roadId": "right",
+              "start": -38.0,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 69.901,
+              "outer": 82.771,
+              "fill": "#9970ac",
+              "to": "N"
+            },
+            {
+              "role": "entropy",
+              "roadId": "right",
+              "start": -12.66667,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 69.631,
+              "outer": 83.311,
+              "fill": "#bf812e",
+              "to": "W"
+            },
+            {
+              "role": "entropy",
+              "roadId": "right",
+              "start": 12.66667,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 69.901,
+              "outer": 83.311,
+              "fill": "#9970ab",
+              "to": "S"
+            },
+            {
+              "role": "inflow",
+              "roadId": "bottom",
+              "start": 52.0,
+              "sweep": 76.0,
+              "value": null,
+              "inner": 139.9288,
+              "outer": 153.6088,
+              "fill": "#1a9640"
+            },
+            {
+              "role": "outflow",
+              "roadId": "bottom",
+              "start": 52.0,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 119.326,
+              "outer": 135.706,
+              "fill": "#d4362d",
+              "to": "E"
+            },
+            {
+              "role": "outflow",
+              "roadId": "bottom",
+              "start": 77.33333,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 111.226,
+              "outer": 135.976,
+              "fill": "#1a9640",
+              "to": "N"
+            },
+            {
+              "role": "outflow",
+              "roadId": "bottom",
+              "start": 102.66667,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 127.696,
+              "outer": 135.706,
+              "fill": "#7c0a10",
+              "to": "W"
+            },
+            {
+              "role": "entropy",
+              "roadId": "bottom",
+              "start": 52.0,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 70.171,
+              "outer": 83.581,
+              "fill": "#bf812e",
+              "to": "E"
+            },
+            {
+              "role": "entropy",
+              "roadId": "bottom",
+              "start": 77.33333,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 69.901,
+              "outer": 83.581,
+              "fill": "#bf812e",
+              "to": "N"
+            },
+            {
+              "role": "entropy",
+              "roadId": "bottom",
+              "start": 102.66667,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 71.251,
+              "outer": 83.041,
+              "fill": "#e7d4e8",
+              "to": "W"
+            },
+            {
+              "role": "inflow",
+              "roadId": "left",
+              "start": 142.0,
+              "sweep": 76.0,
+              "value": null,
+              "inner": 139.3888,
+              "outer": 153.0688,
+              "fill": "#e24a33"
+            },
+            {
+              "role": "outflow",
+              "roadId": "left",
+              "start": 142.0,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 119.056,
+              "outer": 135.436,
+              "fill": "#7c0910",
+              "to": "S"
+            },
+            {
+              "role": "outflow",
+              "roadId": "left",
+              "start": 167.33333,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 118.516,
+              "outer": 135.706,
+              "fill": "#d4362d",
+              "to": "E"
+            },
+            {
+              "role": "outflow",
+              "roadId": "left",
+              "start": 192.66667,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 118.786,
+              "outer": 135.166,
+              "fill": "#d4362d",
+              "to": "N"
+            },
+            {
+              "role": "entropy",
+              "roadId": "left",
+              "start": 142.0,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 69.901,
+              "outer": 83.041,
+              "fill": "#c1a5ce",
+              "to": "S"
+            },
+            {
+              "role": "entropy",
+              "roadId": "left",
+              "start": 167.33333,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 70.171,
+              "outer": 82.771,
+              "fill": "#f6e8c3",
+              "to": "E"
+            },
+            {
+              "role": "entropy",
+              "roadId": "left",
+              "start": 192.66667,
+              "sweep": 25.33333,
+              "value": null,
+              "inner": 69.901,
+              "outer": 82.501,
+              "fill": "#f6e8c3",
+              "to": "N"
+            }
+          ]
+        },
+        "example": {
+          "roads": [
+            {
+              "share": [
+                0.3,
+                0.6,
+                0.1
+              ],
+              "speedKmh": [
+                40,
+                40,
+                40
+              ],
+              "entropy": [
+                1,
+                1,
+                0.6
+              ]
+            },
+            {
+              "share": [
+                0.2,
+                0.7,
+                0.1
+              ],
+              "speedKmh": [
+                10,
+                10,
+                10
+              ],
+              "entropy": [
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "share": [
+                0.3,
+                0.5,
+                0.2
+              ],
+              "speedKmh": [
+                10,
+                40,
+                5
+              ],
+              "entropy": [
+                1,
+                1,
+                0.4
+              ]
+            },
+            {
+              "share": [
+                0.3,
+                0.3,
+                0.3
+              ],
+              "entropy": [
+                0.2,
+                0.6,
+                0.6
+              ]
+            }
+          ]
+        },
+        "encoding": "Fix the four-direction frame, base map and directional layout of Fig. 5(c). Retain the fixed inflow arcs and outer ring. Omit street names, lanes and other map context. Take the outer radius, start angle and span of each turn from options.sectors. Extend outflow bands inward with thickness share×outshareDepth. Use speedStops for outflow bands and entropyStops for inner entropy bands. Interpolate each RGB channel linearly between adjacent printed stops and round to integers. Keep the inflow bands and the outflow speed colors on the west approach fixed to avoid rewarding values inconsistent with Fig. 5(a). Other scored fields follow printed values and definitions. Use one common approximation of geometric gain from the figure.\nScope. The fixed four-approach intersection and twelve turns in Fig. 5(c). The table in Fig. 5(a) gives turning flow shares, mean speeds and normalized entropy. Share controls inward thickness. Speed and entropy use separate legend scales. The colors of all four inflows and three outflow speeds on the west approach are fixed.\nThe following rendering rules take precedence over the summary. The fixed full-frame background is for the original display only. Leave the submitted root canvas transparent. Omit only the full-frame color, preserving local panels, fills, outlines and white marks. The public example uses viewBox 0 0 332 335. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"roads\": [{ \"share\": [number, number, number]; \"speedKmh\": [number, number, number]; \"entropy\": [number, number, number] }, { \"share\": [number, number, number]; \"speedKmh\": [number, number, number]; \"entropy\": [number, number, number] }, { \"share\": [number, number, number]; \"speedKmh\": [number, number, number]; \"entropy\": [number, number, number] }, { \"share\": [number, number, number]; \"entropy\": [number, number, number] }] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {roads:[RoadOutflows,RoadOutflows,RoadOutflows,Omit<RoadOutflows,\"speedKmh\">]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Order the approaches north, east, south and west. Follow options for turn order and exclude U-turns. The three shares per approach must sum to at most 1. Retain the published rounded total of 0.9 for the west approach.\",\"fields\":{\"roads\":{\"items\":[{\"fields\":{\"entropy\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"share\":{\"items\":[{\"max\":0.7,\"min\":0.06,\"type\":\"number\"},{\"max\":0.7,\"min\":0.06,\"type\":\"number\"},{\"max\":0.7,\"min\":0.06,\"type\":\"number\"}],\"sumUpperBounds\":[{\"fields\":[0,1,2],\"max\":1}],\"type\":\"tuple\"},\"speedKmh\":{\"items\":[{\"max\":40,\"min\":5,\"type\":\"number\"},{\"max\":40,\"min\":5,\"type\":\"number\"},{\"max\":40,\"min\":5,\"type\":\"number\"}],\"type\":\"tuple\"}},\"type\":\"object\"},{\"fields\":{\"entropy\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"share\":{\"items\":[{\"max\":0.7,\"min\":0.06,\"type\":\"number\"},{\"max\":0.7,\"min\":0.06,\"type\":\"number\"},{\"max\":0.7,\"min\":0.06,\"type\":\"number\"}],\"sumUpperBounds\":[{\"fields\":[0,1,2],\"max\":1}],\"type\":\"tuple\"},\"speedKmh\":{\"items\":[{\"max\":40,\"min\":5,\"type\":\"number\"},{\"max\":40,\"min\":5,\"type\":\"number\"},{\"max\":40,\"min\":5,\"type\":\"number\"}],\"type\":\"tuple\"}},\"type\":\"object\"},{\"fields\":{\"entropy\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"share\":{\"items\":[{\"max\":0.7,\"min\":0.06,\"type\":\"number\"},{\"max\":0.7,\"min\":0.06,\"type\":\"number\"},{\"max\":0.7,\"min\":0.06,\"type\":\"number\"}],\"sumUpperBounds\":[{\"fields\":[0,1,2],\"max\":1}],\"type\":\"tuple\"},\"speedKmh\":{\"items\":[{\"max\":40,\"min\":5,\"type\":\"number\"},{\"max\":40,\"min\":5,\"type\":\"number\"},{\"max\":40,\"min\":5,\"type\":\"number\"}],\"type\":\"tuple\"}},\"type\":\"object\"},{\"fields\":{\"entropy\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"share\":{\"items\":[{\"max\":0.7,\"min\":0.06,\"type\":\"number\"},{\"max\":0.7,\"min\":0.06,\"type\":\"number\"},{\"max\":0.7,\"min\":0.06,\"type\":\"number\"}],\"sumUpperBounds\":[{\"fields\":[0,1,2],\"max\":1}],\"type\":\"tuple\"}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Only entropy may be zero, using the purple endpoint.\"}},\"fields\":{\"roads\":{\"meaning\":\"For each approach, supply a share and an entropy value for each of the three turns as in the paper. Also supply outbound speeds for the north, east and south approaches. Use fixed colors from the source figure for speeds on the west approach.\",\"unit\":\"Fractions, km/h and published citywide normalized ratios\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "roads": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "share": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0.06,
+                        "max": 0.7
+                      },
+                      {
+                        "type": "number",
+                        "min": 0.06,
+                        "max": 0.7
+                      },
+                      {
+                        "type": "number",
+                        "min": 0.06,
+                        "max": 0.7
+                      }
+                    ],
+                    "sumUpperBounds": [
+                      {
+                        "fields": [
+                          0,
+                          1,
+                          2
+                        ],
+                        "max": 1
+                      }
+                    ]
+                  },
+                  "speedKmh": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 5,
+                        "max": 40
+                      },
+                      {
+                        "type": "number",
+                        "min": 5,
+                        "max": 40
+                      },
+                      {
+                        "type": "number",
+                        "min": 5,
+                        "max": 40
+                      }
+                    ]
+                  },
+                  "entropy": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "share": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0.06,
+                        "max": 0.7
+                      },
+                      {
+                        "type": "number",
+                        "min": 0.06,
+                        "max": 0.7
+                      },
+                      {
+                        "type": "number",
+                        "min": 0.06,
+                        "max": 0.7
+                      }
+                    ],
+                    "sumUpperBounds": [
+                      {
+                        "fields": [
+                          0,
+                          1,
+                          2
+                        ],
+                        "max": 1
+                      }
+                    ]
+                  },
+                  "speedKmh": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 5,
+                        "max": 40
+                      },
+                      {
+                        "type": "number",
+                        "min": 5,
+                        "max": 40
+                      },
+                      {
+                        "type": "number",
+                        "min": 5,
+                        "max": 40
+                      }
+                    ]
+                  },
+                  "entropy": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "share": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0.06,
+                        "max": 0.7
+                      },
+                      {
+                        "type": "number",
+                        "min": 0.06,
+                        "max": 0.7
+                      },
+                      {
+                        "type": "number",
+                        "min": 0.06,
+                        "max": 0.7
+                      }
+                    ],
+                    "sumUpperBounds": [
+                      {
+                        "fields": [
+                          0,
+                          1,
+                          2
+                        ],
+                        "max": 1
+                      }
+                    ]
+                  },
+                  "speedKmh": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 5,
+                        "max": 40
+                      },
+                      {
+                        "type": "number",
+                        "min": 5,
+                        "max": 40
+                      },
+                      {
+                        "type": "number",
+                        "min": 5,
+                        "max": 40
+                      }
+                    ]
+                  },
+                  "entropy": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "share": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0.06,
+                        "max": 0.7
+                      },
+                      {
+                        "type": "number",
+                        "min": 0.06,
+                        "max": 0.7
+                      },
+                      {
+                        "type": "number",
+                        "min": 0.06,
+                        "max": 0.7
+                      }
+                    ],
+                    "sumUpperBounds": [
+                      {
+                        "fields": [
+                          0,
+                          1,
+                          2
+                        ],
+                        "max": 1
+                      }
+                    ]
+                  },
+                  "entropy": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Order the approaches north, east, south and west. Follow options for turn order and exclude U-turns. The three shares per approach must sum to at most 1. Retain the published rounded total of 0.9 for the west approach.",
+        "states": {
+          "zero": "Only entropy may be zero, using the purple endpoint.",
+          "null": "Reject.",
+          "empty": "Reject.",
+          "missing": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f15fcb0cd967-p006-f23d12c79f:1",
+        "referenceSource": {
+          "id": "f15fcb0cd967-p006-f23d12c79f:1",
+          "paper": "Visual Cause Analytics for Traffic Congestion",
+          "page": 6,
+          "figure": 5,
+          "panel": "c"
+        },
+        "referenceRectangle": [
+          408,
+          323,
+          615,
+          532
+        ],
+        "bundle": "bundles/31c32762e531646af57a0049c73a44c8da53d60f601cf7ea46f9107f62ea18df.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "traffic-congestion-intersection",
+          "style": {
+            "data": {
+              "inputKind": "display-proxy",
+              "record": null,
+              "display": {
+                "frame": [
+                  332,
+                  335
+                ],
+                "center": [
+                  170.5,
+                  170.2
+                ],
+                "background": "#f5f5f3",
+                "guide": {
+                  "radius": 137.4,
+                  "color": "#111111",
+                  "width": 5
+                },
+                "sectors": [
+                  {
+                    "role": "scaffold",
+                    "roadId": "top",
+                    "start": -128.0,
+                    "sweep": 25.333333333333332,
+                    "inner": 75.8448,
+                    "outer": 169.002,
+                    "value": null,
+                    "fill": "none",
+                    "stroke": "#d4d5d2",
+                    "strokeWidth": 1.35
+                  },
+                  {
+                    "role": "scaffold",
+                    "roadId": "top",
+                    "start": -102.66666666666667,
+                    "sweep": 25.333333333333332,
+                    "inner": 75.8448,
+                    "outer": 169.002,
+                    "value": null,
+                    "fill": "none",
+                    "stroke": "#d4d5d2",
+                    "strokeWidth": 1.35
+                  },
+                  {
+                    "role": "scaffold",
+                    "roadId": "top",
+                    "start": -77.33333333333334,
+                    "sweep": 25.333333333333332,
+                    "inner": 75.8448,
+                    "outer": 169.002,
+                    "value": null,
+                    "fill": "none",
+                    "stroke": "#d4d5d2",
+                    "strokeWidth": 1.35
+                  },
+                  {
+                    "role": "scaffold",
+                    "roadId": "right",
+                    "start": -38.0,
+                    "sweep": 25.333333333333332,
+                    "inner": 75.8448,
+                    "outer": 169.002,
+                    "value": null,
+                    "fill": "none",
+                    "stroke": "#d4d5d2",
+                    "strokeWidth": 1.35
+                  },
+                  {
+                    "role": "scaffold",
+                    "roadId": "right",
+                    "start": -12.666666666666668,
+                    "sweep": 25.333333333333332,
+                    "inner": 75.8448,
+                    "outer": 169.002,
+                    "value": null,
+                    "fill": "none",
+                    "stroke": "#d4d5d2",
+                    "strokeWidth": 1.35
+                  },
+                  {
+                    "role": "scaffold",
+                    "roadId": "right",
+                    "start": 12.666666666666664,
+                    "sweep": 25.333333333333332,
+                    "inner": 75.8448,
+                    "outer": 169.002,
+                    "value": null,
+                    "fill": "none",
+                    "stroke": "#d4d5d2",
+                    "strokeWidth": 1.35
+                  },
+                  {
+                    "role": "scaffold",
+                    "roadId": "bottom",
+                    "start": 52.0,
+                    "sweep": 25.333333333333332,
+                    "inner": 75.8448,
+                    "outer": 169.002,
+                    "value": null,
+                    "fill": "none",
+                    "stroke": "#d4d5d2",
+                    "strokeWidth": 1.35
+                  },
+                  {
+                    "role": "scaffold",
+                    "roadId": "bottom",
+                    "start": 77.33333333333333,
+                    "sweep": 25.333333333333332,
+                    "inner": 75.8448,
+                    "outer": 169.002,
+                    "value": null,
+                    "fill": "none",
+                    "stroke": "#d4d5d2",
+                    "strokeWidth": 1.35
+                  },
+                  {
+                    "role": "scaffold",
+                    "roadId": "bottom",
+                    "start": 102.66666666666666,
+                    "sweep": 25.333333333333332,
+                    "inner": 75.8448,
+                    "outer": 169.002,
+                    "value": null,
+                    "fill": "none",
+                    "stroke": "#d4d5d2",
+                    "strokeWidth": 1.35
+                  },
+                  {
+                    "role": "scaffold",
+                    "roadId": "left",
+                    "start": 142.0,
+                    "sweep": 25.333333333333332,
+                    "inner": 75.8448,
+                    "outer": 169.002,
+                    "value": null,
+                    "fill": "none",
+                    "stroke": "#d4d5d2",
+                    "strokeWidth": 1.35
+                  },
+                  {
+                    "role": "scaffold",
+                    "roadId": "left",
+                    "start": 167.33333333333334,
+                    "sweep": 25.333333333333332,
+                    "inner": 75.8448,
+                    "outer": 169.002,
+                    "value": null,
+                    "fill": "none",
+                    "stroke": "#d4d5d2",
+                    "strokeWidth": 1.35
+                  },
+                  {
+                    "role": "scaffold",
+                    "roadId": "left",
+                    "start": 192.66666666666666,
+                    "sweep": 25.333333333333332,
+                    "inner": 75.8448,
+                    "outer": 169.002,
+                    "value": null,
+                    "fill": "none",
+                    "stroke": "#d4d5d2",
+                    "strokeWidth": 1.35
+                  },
+                  {
+                    "role": "inflow",
+                    "roadId": "top",
+                    "start": -128.0,
+                    "sweep": 76.0,
+                    "value": null,
+                    "inner": 139.3888,
+                    "outer": 161.4388,
+                    "fill": "#1a9640"
+                  },
+                  {
+                    "role": "outflow",
+                    "roadId": "top",
+                    "start": -128.0,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 117.706,
+                    "outer": 135.166,
+                    "fill": "#1a9640",
+                    "to": "W"
+                  },
+                  {
+                    "role": "outflow",
+                    "roadId": "top",
+                    "start": -102.66667,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 107.176,
+                    "outer": 135.436,
+                    "fill": "#1a9640",
+                    "to": "S"
+                  },
+                  {
+                    "role": "outflow",
+                    "roadId": "top",
+                    "start": -77.33333,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 131.746,
+                    "outer": 135.166,
+                    "fill": "#1a8d3f",
+                    "to": "E"
+                  },
+                  {
+                    "role": "entropy",
+                    "roadId": "top",
+                    "start": -128.0,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 69.631,
+                    "outer": 83.311,
+                    "fill": "#bf812e",
+                    "to": "W"
+                  },
+                  {
+                    "role": "entropy",
+                    "roadId": "top",
+                    "start": -102.66667,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 69.361,
+                    "outer": 83.311,
+                    "fill": "#bf812e",
+                    "to": "S"
+                  },
+                  {
+                    "role": "entropy",
+                    "roadId": "top",
+                    "start": -77.33333,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 70.171,
+                    "outer": 82.501,
+                    "fill": "#f6e8c2",
+                    "to": "E"
+                  },
+                  {
+                    "role": "inflow",
+                    "roadId": "right",
+                    "start": -38.0,
+                    "sweep": 76.0,
+                    "value": null,
+                    "inner": 139.3888,
+                    "outer": 153.0688,
+                    "fill": "#e24a33"
+                  },
+                  {
+                    "role": "outflow",
+                    "roadId": "right",
+                    "start": -38.0,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 124.186,
+                    "outer": 135.166,
+                    "fill": "#d4362d",
+                    "to": "N"
+                  },
+                  {
+                    "role": "outflow",
+                    "roadId": "right",
+                    "start": -12.66667,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 102.586,
+                    "outer": 135.166,
+                    "fill": "#d4362d",
+                    "to": "W"
+                  },
+                  {
+                    "role": "outflow",
+                    "roadId": "right",
+                    "start": 12.66667,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 129.856,
+                    "outer": 135.436,
+                    "fill": "#cc332b",
+                    "to": "S"
+                  },
+                  {
+                    "role": "entropy",
+                    "roadId": "right",
+                    "start": -38.0,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 69.901,
+                    "outer": 82.771,
+                    "fill": "#9970ac",
+                    "to": "N"
+                  },
+                  {
+                    "role": "entropy",
+                    "roadId": "right",
+                    "start": -12.66667,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 69.631,
+                    "outer": 83.311,
+                    "fill": "#bf812e",
+                    "to": "W"
+                  },
+                  {
+                    "role": "entropy",
+                    "roadId": "right",
+                    "start": 12.66667,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 69.901,
+                    "outer": 83.311,
+                    "fill": "#9970ab",
+                    "to": "S"
+                  },
+                  {
+                    "role": "inflow",
+                    "roadId": "bottom",
+                    "start": 52.0,
+                    "sweep": 76.0,
+                    "value": null,
+                    "inner": 139.9288,
+                    "outer": 153.6088,
+                    "fill": "#1a9640"
+                  },
+                  {
+                    "role": "outflow",
+                    "roadId": "bottom",
+                    "start": 52.0,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 119.326,
+                    "outer": 135.706,
+                    "fill": "#d4362d",
+                    "to": "E"
+                  },
+                  {
+                    "role": "outflow",
+                    "roadId": "bottom",
+                    "start": 77.33333,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 111.226,
+                    "outer": 135.976,
+                    "fill": "#1a9640",
+                    "to": "N"
+                  },
+                  {
+                    "role": "outflow",
+                    "roadId": "bottom",
+                    "start": 102.66667,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 127.696,
+                    "outer": 135.706,
+                    "fill": "#7c0a10",
+                    "to": "W"
+                  },
+                  {
+                    "role": "entropy",
+                    "roadId": "bottom",
+                    "start": 52.0,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 70.171,
+                    "outer": 83.581,
+                    "fill": "#bf812e",
+                    "to": "E"
+                  },
+                  {
+                    "role": "entropy",
+                    "roadId": "bottom",
+                    "start": 77.33333,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 69.901,
+                    "outer": 83.581,
+                    "fill": "#bf812e",
+                    "to": "N"
+                  },
+                  {
+                    "role": "entropy",
+                    "roadId": "bottom",
+                    "start": 102.66667,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 71.251,
+                    "outer": 83.041,
+                    "fill": "#e7d4e8",
+                    "to": "W"
+                  },
+                  {
+                    "role": "inflow",
+                    "roadId": "left",
+                    "start": 142.0,
+                    "sweep": 76.0,
+                    "value": null,
+                    "inner": 139.3888,
+                    "outer": 153.0688,
+                    "fill": "#e24a33"
+                  },
+                  {
+                    "role": "outflow",
+                    "roadId": "left",
+                    "start": 142.0,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 119.056,
+                    "outer": 135.436,
+                    "fill": "#7c0910",
+                    "to": "S"
+                  },
+                  {
+                    "role": "outflow",
+                    "roadId": "left",
+                    "start": 167.33333,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 118.516,
+                    "outer": 135.706,
+                    "fill": "#d4362d",
+                    "to": "E"
+                  },
+                  {
+                    "role": "outflow",
+                    "roadId": "left",
+                    "start": 192.66667,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 118.786,
+                    "outer": 135.166,
+                    "fill": "#d4362d",
+                    "to": "N"
+                  },
+                  {
+                    "role": "entropy",
+                    "roadId": "left",
+                    "start": 142.0,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 69.901,
+                    "outer": 83.041,
+                    "fill": "#c1a5ce",
+                    "to": "S"
+                  },
+                  {
+                    "role": "entropy",
+                    "roadId": "left",
+                    "start": 167.33333,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 70.171,
+                    "outer": 82.771,
+                    "fill": "#f6e8c3",
+                    "to": "E"
+                  },
+                  {
+                    "role": "entropy",
+                    "roadId": "left",
+                    "start": 192.66667,
+                    "sweep": 25.33333,
+                    "value": null,
+                    "inner": 69.901,
+                    "outer": 82.501,
+                    "fill": "#f6e8c3",
+                    "to": "N"
+                  }
+                ]
+              }
+            },
+            "showContext": false,
+            "autoExtent": false,
+            "layout": {
+              "order": [
+                "top",
+                "right",
+                "bottom",
+                "left"
+              ],
+              "clockwiseDestinations": {
+                "top": [
+                  "W",
+                  "S",
+                  "E"
+                ],
+                "right": [
+                  "N",
+                  "W",
+                  "S"
+                ],
+                "bottom": [
+                  "E",
+                  "N",
+                  "W"
+                ],
+                "left": [
+                  "S",
+                  "E",
+                  "N"
+                ]
+              },
+              "outshareDepth": 48.5,
+              "speedStops": [
+                [
+                  5,
+                  "#7c080f"
+                ],
+                [
+                  10,
+                  "#d3342b"
+                ],
+                [
+                  15,
+                  "#e24932"
+                ],
+                [
+                  20,
+                  "#fb8c58"
+                ],
+                [
+                  25,
+                  "#fcba83"
+                ],
+                [
+                  30,
+                  "#fcd39d"
+                ],
+                [
+                  35,
+                  "#a5d869"
+                ],
+                [
+                  40,
+                  "#199540"
+                ]
+              ],
+              "entropyStops": [
+                [
+                  0,
+                  "#9a71ab"
+                ],
+                [
+                  0.2,
+                  "#c7aed3"
+                ],
+                [
+                  0.4,
+                  "#e5d2e5"
+                ],
+                [
+                  0.6,
+                  "#f4e6c4"
+                ],
+                [
+                  0.8,
+                  "#dec17c"
+                ],
+                [
+                  1,
+                  "#bc7f3b"
+                ]
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "2553c2b901e70ff9bebb1c5f4488985a777978d24c08b65e5db3e99b145859b5",
+        "imageSHA256": "cbc72b1972e67f0fa4b21307a962d69b2395b560def82f0ce9871955ca31a35d"
+      }
+    }
+  }
+}

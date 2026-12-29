@@ -13,7 +13,7 @@ watchEffect(() => {
   try {
     const { width, height, pixels } = paintTouchCountersApplet(props.geometry, props.profile);
     const context = target.getContext('2d');
-    if (!context) throw new Error('无法建立 TouchCounters 出版图画布');
+    if (!context) throw new Error('Cannot create TouchCounters source canvas');
     const image = context.createImageData(width,height);
     image.data.set(pixels);
     context.putImageData(image,0,0);
@@ -33,7 +33,7 @@ watchEffect(() => {
     :height="geometry.frame[1]"
     style="display:block; max-width:100%; height:auto"
     role="img"
-    aria-label="TouchCounters 触摸计数（容器使用次数）"
+    aria-label="TouchCounters touch count (container uses)"
     :data-input-kind="geometry.inputKind"
     :data-mode="geometry.mode"
     :data-state="geometry.state"

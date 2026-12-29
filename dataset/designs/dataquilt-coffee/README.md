@@ -1,6 +1,6 @@
 # dataquilt-coffee
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/dataquilt-coffee/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/dataquilt-coffee/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 This example uses source artwork. [Restore it locally](../../../PROTOCOL.md#local-artwork) with your own document.
 
@@ -10,7 +10,7 @@ DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizati
 
 **Drawing source**  [DataQuiltCoffeeGlyph.vue](DataQuiltCoffeeGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -20,7 +20,7 @@ DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizati
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

@@ -28,7 +28,7 @@ const layout = computed(() => fingerTreeLayout(props));
 
 <template>
   <svg :viewBox="`${-referenceExtent/2} ${-referenceExtent/2} ${referenceExtent} ${referenceExtent}`"
-    role="img" aria-label="指状结构分枝树图 glyph">
+    role="img" aria-label="Finger branch treemap glyph">
     <rect v-for="{ branch, ...rect } in layout.cells" :key="branch" v-bind="rect" :fill="selectedLeaves?.includes(branch)?selectedFill??'#f497c2':leafFills?.[branch]??cellFill??'#eee'" :data-branch="branch" />
     <g :stroke="strokeColor ?? (highlighted ? '#db5997' : '#252525')" :stroke-width="lineWidth??1.1">
       <line v-for="(line, i) in layout.dividers" :key="i" v-bind="line" />

@@ -8,7 +8,7 @@ const geometry = computed(() => storylinePairMatrixGeometry(props.data));
 
 <template>
   <svg xmlns="http://www.w3.org/2000/svg" :viewBox="'0 0 '+geometry.frame.join(' ')"
-    role="img" aria-label="故事线实体对矩阵" :data-input-kind="data.inputKind"
+    role="img" aria-label="Storyline entity pair matrix" :data-input-kind="data.inputKind"
     :data-storyline-entities="geometry.entityCount ?? 'unknown'" :data-storyline-pairs="geometry.pairCount ?? 'unknown'">
     <rect width="100%" height="100%" fill="white" />
     <g v-if="geometry.publicationContext" fill="none" stroke-linecap="round" stroke-linejoin="round" data-storyline-publication-context>
@@ -22,7 +22,7 @@ const geometry = computed(() => storylinePairMatrixGeometry(props.data));
     <path v-for="(lane, index) in geometry.observedLanes" :key="index" :d="lane.path"
       :fill="lane.fill" :stroke="pairMatrixStroke" :stroke-width="lane.strokeWidth" :data-storyline-display-layer="lane.layer" />
     <g v-for="(column, index) in geometry.columns" :key="index" :data-storyline-pair-column="index">
-      <title>{{ column.triplets.map(t => [t.subject, t.predicate, t.object].join(' → ')).join('；') }}</title>
+      <title>{{ column.triplets.map(t => [t.subject, t.predicate, t.object].join(' → ')).join(' · ') }}</title>
       <rect v-for="cell in column.cells.filter(c => !c.active)" :key="cell.id" :x="cell.x" :y="cell.y"
         :width="cell.width" :height="cell.height" :rx="cell.radius" :fill="cell.color" data-storyline-cell="inactive" />
       <line :x1="column.connector.x" :x2="column.connector.x" :y1="column.connector.y1" :y2="column.connector.y2"

@@ -1,0 +1,197 @@
+{
+  "designId": "on-tube-sign",
+  "description": {
+    "label": "On-Tube · Positive and negative signs",
+    "checkedComponent": "OnTubeGlyph.vue",
+    "verifiedInstances": 7,
+    "semantics": {
+      "summary": "A shape that changes from a minus sign through a circle to a plus sign combines with a diverging color scale to convey a signed quantity.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One signed scalar along a tube or a design scale example in the first row of Fig. 3 in the paper."
+      },
+      "fields": {
+        "mode": {
+          "evidence": "paper",
+          "meaning": "Selects the plus/minus sign mode.",
+          "unit": null
+        },
+        "palette": {
+          "evidence": "observed",
+          "meaning": "Seven color stops read from the figure and interpolated to form a diverging scale. The paper identifies the colormap as berlin.",
+          "unit": "sRGB"
+        },
+        "shapeScale": {
+          "evidence": "observed",
+          "meaning": "Fixed horizontal and vertical contour scaling for display.",
+          "unit": "PDF points"
+        },
+        "sourceEvidence.originalScalar": {
+          "evidence": "unknown",
+          "meaning": "Underlying trajectory values, physical units and exact shape interpolation function.",
+          "unit": null
+        },
+        "value": {
+          "evidence": "implementation",
+          "meaning": "Monotonic redrawing scale used for shape and color. The two intermediate negative values on the left currently appear in reverse order relative to the printed scale.",
+          "unit": "Normalized display value from −1 to 1"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Contour changes between minus sign, circle and plus sign",
+          "evidence": "paper",
+          "fields": [
+            "value",
+            "shapeScale"
+          ],
+          "mapping": "On the negative side the horizontal shape contracts into a circle. On the positive side top and bottom protrusions emerge, approaching a cross."
+        },
+        {
+          "channel": "Diverging colors from blue through near-black to light red",
+          "evidence": "paper",
+          "fields": [
+            "value",
+            "palette"
+          ],
+          "mapping": "Shape and color encode the same signed scalar. The printed range in Fig. 3 is −1 to 1."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The gray tube surface and separate scale provide context. Each redrawn mark displays only its own color and shape.",
+          "role": "Tube background and scale labels in the original figure"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "On-Tube Attribute Visualization for Multivariate Trajectory Data",
+          "page": 4,
+          "figure": 3,
+          "pdfSha256": "16018ef1fa2691b9c097be7dc0fac840f3417630bb5a62c487124f51fd611422"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "on-tube-sign",
+        "options": {},
+        "example": {
+          "value": -1.0
+        },
+        "encoding": "Show one signed continuous measurement.\nFor negative values interpolate between a disk and a horizontal bar. For positive values interpolate between a disk and a plus sign. Interpolate signed distances linearly and use bisection on 128 rays to find the contour. Interpolate RGB linearly across 7 stops spanning both endpoints and neutral.\nKeep the shape at the same trajectory anchor with fixed horizontal and vertical scales and fill it without an additional stroke. In unit space use disk radius 0.52 and horizontal bar half-width 1 and half-height 0.20. Form the plus sign by taking the union of this bar and an equivalent vertical bar. Locate zero crossings of the blended distance function along 128 equally spaced rays. Space color stops evenly from −1 to 1. Fixed display parameters {\"anchor\":[141.5,34.0],\"palette\":[[138,163,240],[22,168,213],[46,108,130],[72,61,61],[132,48,40],[184,82,63],[207,128,128]],\"reference\":[16,121,276,59],\"scale\":8,\"shapeScale\":[16.5625,16.875]}.\nScope. First row of Fig. 3 and the paper's derivation of signed distance functions. The negative endpoint is a horizontal bar, zero is a disk and the positive endpoint is a cross. Use a diverging color scale.",
+        "input": "{ \"value\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { value: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Values lie in [−1,1] with zero neutral.\",\"fields\":{\"value\":{\"max\":1,\"min\":-1,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero gives a circle and neutral color.\"}},\"fields\":{\"value\":{\"meaning\":\"Signed relative value\",\"unit\":\"Normalized proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "value": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          }
+        },
+        "constraints": "Values lie in [−1,1] with zero neutral.",
+        "states": {
+          "zero": "Zero gives a circle and neutral color.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "16018ef1fa26-p004-9568c86e11:1",
+        "referenceSource": {
+          "id": "16018ef1fa26-p004-9568c86e11:1",
+          "paper": "On-Tube Attribute Visualization for Multivariate Trajectory Data",
+          "page": 4,
+          "figure": 3
+        },
+        "referenceRectangle": [
+          15,
+          50,
+          101,
+          68
+        ],
+        "bundle": "bundles/ed9a14f6f32538baaebbbe9011703a6461e98e98104c24cdb7781337a58a842e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "on-tube-sign",
+          "style": {
+            "data": {
+              "mode": "sign",
+              "shapeScale": [
+                16.5625,
+                16.875
+              ],
+              "palette": [
+                [
+                  138,
+                  163,
+                  240
+                ],
+                [
+                  22,
+                  168,
+                  213
+                ],
+                [
+                  46,
+                  108,
+                  130
+                ],
+                [
+                  72,
+                  61,
+                  61
+                ],
+                [
+                  132,
+                  48,
+                  40
+                ],
+                [
+                  184,
+                  82,
+                  63
+                ],
+                [
+                  207,
+                  128,
+                  128
+                ]
+              ],
+              "panel": "designs",
+              "sourceMark": "raster:1",
+              "scale": 8,
+              "reference": [
+                16,
+                121,
+                276,
+                59
+              ],
+              "atlasSize": [
+                2030,
+                973
+              ],
+              "anchor": [
+                141.5,
+                34.0
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "3629049dd140b4c4cdd0ddbc090a28b152d7e3c450ea227fb1cc27c82157ca39",
+        "imageSHA256": "49eeb9f35c60f50632368d8bc4155e372472eb8b595401cb0b96973b7bd6b59e"
+      }
+    }
+  }
+}

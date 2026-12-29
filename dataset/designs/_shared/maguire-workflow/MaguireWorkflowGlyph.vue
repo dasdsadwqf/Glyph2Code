@@ -15,7 +15,7 @@ const parody = computed(() => props.data.kind==='alternative-source' ? parodyEnc
 </script>
 
 <template>
-  <svg :viewBox="data.viewport.join(' ')" preserveAspectRatio="none" role="img" aria-label="Maguire 工作流 glyph">
+  <svg :viewBox="data.viewport.join(' ')" preserveAspectRatio="none" role="img" aria-label="Maguire workflow glyph">
     <g :transform="'scale('+data.scale+')'" data-scale>
       <g v-if="data.kind==='io' && categories">
         <g v-if="categories.halo" data-halo fill="none" stroke="#81a32b" stroke-width=".8" opacity=".74">

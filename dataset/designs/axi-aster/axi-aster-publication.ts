@@ -99,7 +99,7 @@ export function axiAsterPublicationPixels(data: AxiAsterData) {
       ![width,height,...spec.authorSize,...spec.nativeSize].every(x => Number.isSafeInteger(x) && x > 0 && x <= 1600) ||
       spec.nativeSize.some((v,i) => v > 128 || v >= spec.authorSize[i]!) || width > 256 || height > 256 ||
       spec.imageScale.some(v => v <= 0 || v > 4) ||
-      !['box','lanczos'].includes(spec.method)) throw Error('AxiSketcher 出版采样配置无效');
+      !['box','lanczos'].includes(spec.method)) throw Error('Invalid published AxiSketcher sampling configuration');
   const [aw,ah] = spec.authorSize, [nw,nh] = spec.nativeSize, [sx,sy] = spec.imageScale;
   const [left,top] = spec.imageOrigin;
   const dx = sx * nw / aw, dy = sy * nh / ah, radiusScale = (dx + dy) / 2;

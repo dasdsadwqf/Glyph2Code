@@ -44,16 +44,16 @@ export function particleTargetObservationGeometry(
       !Number.isFinite(data.blur) || data.blur<0 || data.blur>8 ||
       !Array.isArray(data.normalizedCounts) || data.normalizedCounts.length!==6 ||
       data.normalizedCounts.filter(v=>v===null||unit(v)).length!==6) {
-    throw new Error('可见环带需要有效画布、注册参数及六档 0–1 或未知输入');
+    throw new Error('Visible bands require a valid canvas, registration and six inputs in 0–1 or unknown');
   }
   const counts = [...data.normalizedCounts];
   for (const [key,value] of Object.entries(overrides)) {
     const index=Number(key);
     if (!Number.isInteger(index) || String(index)!==key || index<0 || index>=counts.length) {
-      throw new Error('无法定位粒径档');
+      throw new Error('Cannot locate particle size bin');
     }
-    if (counts[index]===null) throw new Error('出处未知的粒径档不能编辑');
-    if (!unit(value)) throw new Error('已知粒径档的输入必须在 0–1');
+    if (counts[index]===null) throw new Error('Cannot edit particle sizes of unknown origin');
+    if (!unit(value)) throw new Error('Known particle size levels require inputs in 0–1');
     counts[index]=value;
   }
   const known=palette.sizes.flatMap((size,index)=>{

@@ -29,12 +29,12 @@ const points = (value: readonly (readonly [number,number])[])=>value.map(p=>p.jo
 
 <template>
   <p v-if="result.error" role="status">{{ result.error }}</p>
-  <canvas v-else-if="result.raster" ref="canvas" role="img" aria-label="液晶取向矩形的图面投影"
+  <canvas v-else-if="result.raster" ref="canvas" role="img" aria-label="Projected liquid crystal orientation rectangle"
     :width="result.raster.width" :height="result.raster.height" :data-input-kind="data.inputKind"
     :data-alignment-bearing="result.g!.bearing" data-alignment-sampling="native-pixel-centers"
     style="display:block;image-rendering:pixelated" />
   <svg v-else-if="result.g" :viewBox="`0 0 ${result.g.frame.join(' ')}`" role="img"
-    aria-label="液晶取向矩形的图面投影" :data-input-kind="data.inputKind"
+    aria-label="Projected liquid crystal orientation rectangle" :data-input-kind="data.inputKind"
     :data-alignment-bearing="result.g.bearing" style="overflow:hidden">
     <polygon v-for="side in result.g.sides" :key="side.edge" :points="points(side.points)" :fill="side.color"
       :data-alignment-projected-side="side.edge" />

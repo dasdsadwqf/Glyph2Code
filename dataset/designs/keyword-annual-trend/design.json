@@ -1,0 +1,203 @@
+{
+  "designId": "keyword-annual-trend",
+  "description": {
+    "label": "Annual trends in publication keywords",
+    "checkedComponent": "KeywordTrendGlyph.vue",
+    "verifiedInstances": 30,
+    "semantics": {
+      "summary": "A sparkline shows annual occurrences of a common paper keyword in one corpus.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One keyword's annual count series for a corpus in Table 6."
+      },
+      "fields": {
+        "countScale": {
+          "evidence": "implementation",
+          "meaning": "Vertical drawing increment per occurrence.",
+          "unit": "PDF display units per occurrence"
+        },
+        "dataset": {
+          "evidence": "paper",
+          "meaning": "Corpus of manually coded topics or PCS taxonomy keywords.",
+          "unit": null
+        },
+        "firstYear": {
+          "evidence": "paper",
+          "meaning": "Year assigned to the first annual position.",
+          "unit": "Years"
+        },
+        "keyword": {
+          "evidence": "paper",
+          "meaning": "Keyword in this table row.",
+          "unit": null
+        },
+        "sourceEvidence.absentYears": {
+          "evidence": "observed",
+          "meaning": "Years with no recoverable plotted point in the source polyline. Their inputs are null.",
+          "unit": "Years"
+        },
+        "sourceEvidence.unplottedYearCounts": {
+          "evidence": "unknown",
+          "meaning": "Actual annual records for unplotted years.",
+          "unit": "Count"
+        },
+        "values": {
+          "evidence": "observed",
+          "meaning": "Usage counts at consecutive annual positions. Existing integers are checked against PDF vector points, printed total and slope.",
+          "unit": "Count"
+        },
+        "xStep": {
+          "evidence": "implementation",
+          "meaning": "Screen spacing between consecutive years in frozen inputs.",
+          "unit": "PDF display coordinates"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Horizontal year order",
+          "evidence": "implementation",
+          "fields": [
+            "firstYear",
+            "values",
+            "xStep"
+          ],
+          "mapping": "Assign equally spaced x coordinates to years. firstYear records the absolute year. The rendering function positions points by index."
+        },
+        {
+          "channel": "Polyline vertex height",
+          "evidence": "paper",
+          "fields": [
+            "values",
+            "countScale"
+          ],
+          "mapping": "Rises from the zero-count baseline with increasing count."
+        },
+        {
+          "channel": "Years without a plotted point",
+          "evidence": "implementation",
+          "fields": [
+            "sourceEvidence.absentYears",
+            "values"
+          ],
+          "mapping": "A null retains the year index without generating a vertex. The renderer connects successive valid vertices."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "The component uses fixed blue.",
+          "role": "Blue line color"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "These are separate cells and layout elements in Table 6. The line shows only the annual trend.",
+          "role": "Total, slope and significance in the same row"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualization as Seen through its Research Paper Keywords",
+          "page": 7,
+          "figure": "Table 6",
+          "pdfSha256": "fbd986c71641263232a56d0b9164b39ab6472beb1b99b3b480c2c4dd52dbba88"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "keyword-annual-trend",
+        "options": {},
+        "example": {
+          "values": [
+            4,
+            5,
+            7,
+            10,
+            6,
+            5,
+            4,
+            8,
+            12,
+            14,
+            10,
+            13,
+            17,
+            18,
+            19,
+            23
+          ]
+        },
+        "encoding": "Connect the 16 points in year order with a blue #207cb6 line. Set each point to x=xStart+i×xStep and y=zeroY−count×countScale. Fix line width, leave the background transparent and omit table text and slope. Fixed layout {\"countScale\":0.3103282132764648,\"dataset\":\"topic\",\"firstYear\":2000,\"frame\":[28.0,9.599999999999994],\"keyword\":\"interaction techniques—general\",\"kind\":\"series\",\"strokeWidth\":0.24207749962806702,\"xStart\":3.1409969329833984,\"xStep\":1.485595703125,\"zeroY\":9.036021435189355}.\nScope. Annual keyword frequencies for 2000–2015 in the left column of Table 6. Check the public polyline against the 16 vector points, printed total of 175 and slope of 1.12.",
+        "input": "{ \"values\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values:number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Sixteen consecutive years from 2000–2015 with complete integer counts in 0–28.\",\"fields\":{\"values\":{\"items\":{\"max\":28,\"min\":0,\"type\":\"integer\"},\"maxItems\":16,\"minItems\":16,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Zero count lies on the baseline.\"}},\"fields\":{\"values\":{\"meaning\":\"Annual keyword counts in order starting in 2000\",\"unit\":\"Count\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 16,
+            "maxItems": 16,
+            "items": {
+              "type": "integer",
+              "min": 0,
+              "max": 28
+            }
+          }
+        },
+        "constraints": "Sixteen consecutive years from 2000–2015 with complete integer counts in 0–28.",
+        "states": {
+          "zero": "Zero count lies on the baseline.",
+          "null": "Reject.",
+          "empty": "Reject.",
+          "missing": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "fbd986c71641-p007-b407efe7a1:1",
+        "referenceSource": {
+          "id": "fbd986c71641-p007-b407efe7a1:1",
+          "paper": "Visualization as Seen through its Research Paper Keywords",
+          "page": 7,
+          "figure": "Table 6"
+        },
+        "referenceRectangle": [
+          367,
+          86,
+          437,
+          110
+        ],
+        "bundle": "bundles/1fb5f50e7c6306b2ad061a1b596f0e072a27469b25b7799cbe7976dfa8c2080e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "keyword-annual-trend",
+          "style": {
+            "data": {
+              "kind": "series",
+              "keyword": "interaction techniques—general",
+              "dataset": "topic",
+              "frame": [
+                28.0,
+                9.599999999999994
+              ],
+              "xStart": 3.1409969329833984,
+              "xStep": 1.485595703125,
+              "zeroY": 9.036021435189355,
+              "countScale": 0.3103282132764648,
+              "strokeWidth": 0.24207749962806702,
+              "firstYear": 2000
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "f57352e252f02774c2d21f4018db28a400a9f69d445cdf9d67d7eb54eed8520e",
+        "imageSHA256": "59d00ea5d35936aa4005743d2239d93b65471c380184db62b86adbc6f914d922"
+      }
+    }
+  }
+}

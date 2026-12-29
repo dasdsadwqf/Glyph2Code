@@ -68,4 +68,4 @@ onMounted(async () => {
 });
 </script>
 
-<template><canvas ref="target" width="236" height="76" aria-label="ECoalVis 传感器事件" /></template>
+<template><canvas ref="target" width="236" height="76" aria-label="ECoalVis sensor event" /></template>

@@ -1,0 +1,516 @@
+{
+  "designId": "lifelines",
+  "description": {
+    "label": "LifeLines · Dated events",
+    "checkedComponent": "LifeLinesGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "Display an event or a group sharing one row along a horizontal date axis. Start and end dates set interval position and width. Event attributes set color and stroke width.",
+      "entity": {
+        "evidence": "observed",
+        "text": "An event or related group in the Notes, Hosps., Tests or Meds. facet of the LifeLines demonstration medical record."
+      },
+      "fields": {
+        "data.display.rectangles": {
+          "evidence": "observed",
+          "meaning": "Observed source rectangles for the display proxy input only. Author records separately supply Tobacco dates. The source figure preserves their displayed positions.",
+          "unit": null
+        },
+        "data.options.colors": {
+          "evidence": "observed",
+          "meaning": "Mapping from display color tokens to values. The tokens red and severe can appear as the same red in the source screenshot.",
+          "unit": null
+        },
+        "data.options.minWidth": {
+          "evidence": "implementation",
+          "meaning": "Minimum visible width for an interval or single-day event.",
+          "unit": "Layout units"
+        },
+        "data.options.pixelSnap": {
+          "evidence": "implementation",
+          "meaning": "Caller-selected coordinate rounding. Historical Java rounding is unknown.",
+          "unit": null
+        },
+        "data.options.pixelsPerDay": {
+          "evidence": "inferred",
+          "meaning": "Display spacing between consecutive calendar days, estimated from author dates and visible positions in later source figures.",
+          "unit": "Layout units per day"
+        },
+        "data.options.referenceDate": {
+          "evidence": "implementation",
+          "meaning": "Reference date for converting calendar dates to horizontal positions. In source examples it anchors the display model.",
+          "unit": null
+        },
+        "data.options.referenceX": {
+          "evidence": "implementation",
+          "meaning": "Horizontal layout position of the reference date.",
+          "unit": "Layout units"
+        },
+        "data.presentation.background": {
+          "evidence": "observed",
+          "meaning": "Facet background color in this source crop.",
+          "unit": null
+        },
+        "data.presentation.top": {
+          "evidence": "implementation",
+          "meaning": "Displayed top edge of the current facet row on the canvas.",
+          "unit": "Layout units"
+        },
+        "data.record.events": {
+          "evidence": "paper",
+          "meaning": "Ordered list of events sharing a row, including single-day events and intervals.",
+          "unit": null
+        },
+        "data.record.events[].colorToken": {
+          "evidence": "observed",
+          "meaning": "Display color token for an LLD event, such as black, blue, red or severe.",
+          "unit": null
+        },
+        "data.record.events[].end": {
+          "evidence": "paper",
+          "meaning": "Calendar end date of the event. Matching start and end dates indicate a single-day event.",
+          "unit": null
+        },
+        "data.record.events[].id": {
+          "evidence": "implementation",
+          "meaning": "Unique event ID in the input. The accompanying c7.lld has no separate event IDs, so source file line numbers identify events.",
+          "unit": null
+        },
+        "data.record.events[].label": {
+          "evidence": "paper",
+          "meaning": "Event name. Plain black text in the figure comes from LifeLines event labels.",
+          "unit": null
+        },
+        "data.record.events[].start": {
+          "evidence": "paper",
+          "meaning": "Calendar start date of the event.",
+          "unit": null
+        },
+        "data.record.events[].thickness": {
+          "evidence": "paper",
+          "meaning": "Displayed event line thickness. The authors' LLD format specifies width in pixels.",
+          "unit": "Display pixels in the authors' LLD"
+        },
+        "data.record.id": {
+          "evidence": "implementation",
+          "meaning": "Application ID for this event group.",
+          "unit": null
+        },
+        "data.record.label": {
+          "evidence": "implementation",
+          "meaning": "Title or readable description of the record group.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Horizontal start and end positions and interval width",
+          "evidence": "paper",
+          "fields": [
+            "data.record.events[].start",
+            "data.record.events[].end"
+          ],
+          "mapping": "Start and end dates set timeline position and span. Single-day events use narrow marks."
+        },
+        {
+          "channel": "Event fill color",
+          "evidence": "observed",
+          "fields": [
+            "data.record.events[].colorToken",
+            "data.options.colors"
+          ],
+          "mapping": "Each event uses its color token. Tokens in the authors' sample provide no readable clinical severity or dose scale."
+        },
+        {
+          "channel": "Vertical thickness",
+          "evidence": "paper",
+          "fields": [
+            "data.record.events[].thickness"
+          ],
+          "mapping": "LLD stroke width sets vertical display thickness."
+        },
+        {
+          "channel": "Event name",
+          "evidence": "observed",
+          "fields": [
+            "data.record.events[].label"
+          ],
+          "mapping": "Plain text in the source labels events. The component can use the event name as an SVG title."
+        },
+        {
+          "channel": "Shared row and layering",
+          "evidence": "implementation",
+          "fields": [
+            "data.record.events",
+            "data.presentation.top"
+          ],
+          "mapping": "Draw events along one top edge in the given order. Consecutive dates produce adjacent marks and overlapping dates can produce overlapping marks."
+        },
+        {
+          "channel": "Date conversion for new records",
+          "evidence": "implementation",
+          "fields": [
+            "data.record.events[].start",
+            "data.record.events[].end",
+            "data.options.referenceDate",
+            "data.options.referenceX",
+            "data.options.pixelsPerDay",
+            "data.options.minWidth",
+            "data.options.pixelSnap"
+          ],
+          "mapping": "Convert day offsets from the reference date to horizontal positions for both endpoints. Apply explicit rounding and minimum width."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The Tests panel's red frame and yellow labels belong to the Excentric Labeling focus interaction.",
+          "role": "Focus rectangle and yellow labels"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Panel background, triangular controls and right vertical line belong to the LifeLines timeline layout.",
+          "role": "Facet background and interface borders"
+        },
+        {
+          "evidence": "inferred",
+          "meaning": "The pixel mapping for later dates is fitted. Original Java rounding and the full domain remain unknown. Fixed PDF sampling only reproduces the source display.",
+          "role": "Calibration and publication sampling"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Excentric Labeling: Dynamic Neighborhood Labeling for Data Visualization",
+          "page": 5,
+          "figure": 8
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "lifelines",
+        "propsType": "{ record: { \"id\": \"f2fbe0345d21-p005-bc8900227a:9\" | \"synthetic-row\"; \"label\"?: \"Pneumonia\"; \"events\": Array<{ \"id\": \"line-61\" | \"synthetic-event\"; \"start\": \"1995-02-08\" | \"1995-02-14\" | \"1995-02-20\" | \"1995-02-26\" | \"1995-03-05\" | null; \"end\": \"1995-02-08\" | \"1995-02-14\" | \"1995-02-20\" | \"1995-02-26\" | \"1995-03-05\" | null; \"colorToken\": \"black\" | \"blue\" | \"red\" | \"severe\" | \"lightgray\"; \"thickness\": number; \"label\"?: \"Pneumonia\" }> }; context: {  }; options: { \"fixedTimeViewport\": { \"frame\": Array<number>; \"transform\": Array<number>; \"clipToFrame\": boolean } } }",
+        "fixedOptions": {
+          "fixedTimeViewport": {
+            "frame": [
+              43,
+              22
+            ],
+            "transform": [
+              1,
+              1,
+              -190,
+              -183
+            ],
+            "clipToFrame": true
+          }
+        },
+        "example": {
+          "record": {
+            "id": "f2fbe0345d21-p005-bc8900227a:9",
+            "label": "Pneumonia",
+            "events": [
+              {
+                "id": "line-61",
+                "start": "1995-02-14",
+                "end": "1995-02-20",
+                "colorToken": "severe",
+                "thickness": 10,
+                "label": "Pneumonia"
+              }
+            ]
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Each bar represents at most one event. End date must be on or after start date. Synthetic dates and stroke widths fit the fixed evaluation viewport.",
+          "fields": {
+            "record": {
+              "fields": {
+                "events": {
+                  "items": {
+                    "fields": {
+                      "colorToken": {
+                        "type": "enum",
+                        "values": [
+                          "black",
+                          "blue",
+                          "red",
+                          "severe",
+                          "lightgray"
+                        ]
+                      },
+                      "end": {
+                        "type": "enum",
+                        "values": [
+                          "1995-02-08",
+                          "1995-02-14",
+                          "1995-02-20",
+                          "1995-02-26",
+                          "1995-03-05",
+                          null
+                        ]
+                      },
+                      "id": {
+                        "type": "enum",
+                        "values": [
+                          "line-61",
+                          "synthetic-event"
+                        ]
+                      },
+                      "label": {
+                        "optional": true,
+                        "type": "enum",
+                        "values": [
+                          "Pneumonia"
+                        ]
+                      },
+                      "start": {
+                        "type": "enum",
+                        "values": [
+                          "1995-02-08",
+                          "1995-02-14",
+                          "1995-02-20",
+                          "1995-02-26",
+                          "1995-03-05",
+                          null
+                        ]
+                      },
+                      "thickness": {
+                        "max": 12,
+                        "min": 3,
+                        "type": "integer"
+                      }
+                    },
+                    "orderedKeys": [
+                      "start",
+                      "end"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 1,
+                  "minItems": 0,
+                  "type": "array"
+                },
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "f2fbe0345d21-p005-bc8900227a:9",
+                    "synthetic-row"
+                  ]
+                },
+                "label": {
+                  "optional": true,
+                  "type": "enum",
+                  "values": [
+                    "Pneumonia"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Empty events leave only the background.",
+            "missing": "Labels are optional. Use null for unknown dates.",
+            "null": "Omit the event bar if either endpoint date is missing.",
+            "zero": "Same-day events have a minimum width of 3 pixels."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "One LifeLines event from Fig. 8. id and label locate the record. Use ISO calendar dates for start and end. colorToken selects fill and thickness gives visible thickness.",
+            "unit": "Calendar days, color tokens and pixels"
+          }
+        },
+        "encoding": "A short red bar in Fig. 8 represents an event interval in Hosps. The start date sets the left edge and the end date the right. Convert both using reference date 1995-02-14, reference x coordinate 198 and 0.35170433 pixels/day. Round each endpoint separately, then use the greater of their difference and 3 pixels for width. Look up the color in the supplied fixed palette. Thickness controls bar height. Position the foreground at original coordinate y=187 on a canvas of width 43 and height 22, using the common projection x−190, y−183. Retain the source yellow background for display only. Text is metadata. Exclude surrounding labels, medical event categories and the full patient timeline. The public example uses line 61 of the author's sample. The color scale, fixed window and local day scale are reproducible display conventions.\nAdditional rendering rules. Use colorToken to look up the following colors. The table is fixed independently of the time viewport. Fixed calibration {\"colors\":[{\"token\":\"black\",\"color\":\"#000000\"},{\"token\":\"blue\",\"color\":\"#3118f7\"},{\"token\":\"red\",\"color\":\"#ff0000\"},{\"token\":\"severe\",\"color\":\"#ff0000\"},{\"token\":\"lightgray\",\"color\":\"#c6c3c6\"}]}\nThe following rendering rules take precedence over the summary. The full-frame solid background of the original figure is for display only. Leave the base of the submitted canvas transparent. Retain local fills, outlines and state-encoding marks, including their white portions. The public example uses viewBox 0 0 43 22. Apply any specified data-dependent frame expansion."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "f2fbe0345d21-p005-bc8900227a:9",
+                  "synthetic-row"
+                ]
+              },
+              "label": {
+                "type": "enum",
+                "values": [
+                  "Pneumonia"
+                ],
+                "optional": true
+              },
+              "events": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 1,
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "enum",
+                      "values": [
+                        "line-61",
+                        "synthetic-event"
+                      ]
+                    },
+                    "start": {
+                      "type": "enum",
+                      "values": [
+                        "1995-02-08",
+                        "1995-02-14",
+                        "1995-02-20",
+                        "1995-02-26",
+                        "1995-03-05",
+                        null
+                      ]
+                    },
+                    "end": {
+                      "type": "enum",
+                      "values": [
+                        "1995-02-08",
+                        "1995-02-14",
+                        "1995-02-20",
+                        "1995-02-26",
+                        "1995-03-05",
+                        null
+                      ]
+                    },
+                    "colorToken": {
+                      "type": "enum",
+                      "values": [
+                        "black",
+                        "blue",
+                        "red",
+                        "severe",
+                        "lightgray"
+                      ]
+                    },
+                    "thickness": {
+                      "type": "integer",
+                      "min": 3,
+                      "max": 12
+                    },
+                    "label": {
+                      "type": "enum",
+                      "values": [
+                        "Pneumonia"
+                      ],
+                      "optional": true
+                    }
+                  },
+                  "orderedKeys": [
+                    "start",
+                    "end"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "constraints": "Each bar represents at most one event. End date must be on or after start date. Synthetic dates and stroke widths fit the fixed evaluation viewport.",
+        "states": {
+          "zero": "Same-day events have a minimum width of 3 pixels.",
+          "null": "Omit the event bar if either endpoint date is missing.",
+          "missing": "Labels are optional. Use null for unknown dates.",
+          "empty": "Empty events leave only the background."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f2fbe0345d21-p005-bc8900227a:9",
+        "referenceSource": {
+          "id": "f2fbe0345d21-p005-bc8900227a:9",
+          "paper": "Excentric Labeling: Dynamic Neighborhood Labeling for Data Visualization",
+          "page": 5,
+          "figure": 8,
+          "panel": "Hosps."
+        },
+        "referenceRectangle": [
+          245,
+          237,
+          250,
+          252
+        ],
+        "bundle": "bundles/bdcbcf9ed13d237c7de73a6d8e674b698453d0c29870e6bbc323218424e19ed6.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "lifelines",
+          "style": {
+            "data": {
+              "inputKind": "source-record",
+              "options": {
+                "referenceDate": "1995-02-14",
+                "referenceX": 198,
+                "pixelsPerDay": 0.35170433,
+                "minWidth": 3,
+                "pixelSnap": "round",
+                "colors": [
+                  {
+                    "token": "black",
+                    "color": "#000000"
+                  },
+                  {
+                    "token": "blue",
+                    "color": "#3118f7"
+                  },
+                  {
+                    "token": "red",
+                    "color": "#ff0000"
+                  },
+                  {
+                    "token": "severe",
+                    "color": "#ff0000"
+                  },
+                  {
+                    "token": "lightgray",
+                    "color": "#c6c3c6"
+                  }
+                ]
+              },
+              "display": null,
+              "viewport": {
+                "frame": [
+                  43,
+                  22
+                ],
+                "transform": [
+                  1,
+                  1,
+                  -190,
+                  -183
+                ],
+                "clipToFrame": true
+              },
+              "presentation": {
+                "top": 187,
+                "padding": 1,
+                "background": "#ffefad"
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "dbda687ca004ac851f8ee796eb2e30cfe475d9b8b0be81a60bbf61e960fe2141",
+        "imageSHA256": "cf3e702d9d767576f34cf003a98a49c4276cae44239a8c08d3adcc9f8c8cf6a3",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "designId": "doi-metanode",
+  "description": {
+    "label": "Modular DOI · Subgraph aggregation",
+    "checkedComponent": "DoiMetanodeGlyph.vue",
+    "verifiedInstances": 9,
+    "semantics": {
+      "summary": "The upper sector and lower semicircle represent node count and relative edge saturation of a collapsed subgraph, respectively.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A metanode formed by collapsing a subgraph in a degree-of-interest view."
+      },
+      "fields": {
+        "display.lowerRatio": {
+          "evidence": "observed",
+          "meaning": "Ratio of lower semicircle radius to outer shell radius in print.",
+          "unit": "0–1"
+        },
+        "display.upperAngle": {
+          "evidence": "observed",
+          "meaning": "Opening angle of the upper sector read from print.",
+          "unit": "Degrees"
+        },
+        "fill": {
+          "evidence": "observed",
+          "meaning": "Frozen gray styling from Figure 2. The live system can use the mapping selected in the degree-of-interest view.",
+          "unit": "sRGB"
+        },
+        "inputKind": {
+          "evidence": "implementation",
+          "meaning": "Use a source display proxy or compute from new node and edge counts.",
+          "unit": null
+        },
+        "options.boundaryPolicy": {
+          "evidence": "implementation",
+          "meaning": "Show a gap for undefined logarithms or explicitly extend the mapping for zero edges and two-node cliques.",
+          "unit": null
+        },
+        "options.maxNodes": {
+          "evidence": "paper",
+          "meaning": "Maximum node count shared by all comparison groups.",
+          "unit": "Count"
+        },
+        "radius": {
+          "evidence": "implementation",
+          "meaning": "Displayed radius of the common reference circle.",
+          "unit": "Working frame pixels"
+        },
+        "record.edgeCount": {
+          "evidence": "paper",
+          "meaning": "Existing edge count in a simple undirected subgraph.",
+          "unit": "Edges"
+        },
+        "record.nodeCount": {
+          "evidence": "paper",
+          "meaning": "Node count in a simple undirected subgraph.",
+          "unit": "Count"
+        },
+        "sourceEvidence.originalGraphAndCommonScale": {
+          "evidence": "unknown",
+          "meaning": "Actual node counts, edge counts, node IDs, and original global node count limit for the nine illustrated cells.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Upper sector angular span",
+          "evidence": "paper",
+          "fields": [
+            "display.upperAngle",
+            "record.nodeCount",
+            "options.maxNodes"
+          ],
+          "mapping": "Generally 180° × log(node count) ÷ log(shared maximum node count across comparison groups). Frozen angles are read directly and cannot recover counts."
+        },
+        {
+          "channel": "Lower semicircle radius and state marks",
+          "evidence": "paper",
+          "fields": [
+            "display.lowerRatio",
+            "radius",
+            "record.nodeCount",
+            "record.edgeCount",
+            "options.boundaryPolicy"
+          ],
+          "mapping": "Generally R × log(existing edge count) ÷ log(possible edge count), with N(N−1)/2 possible edges. The new interface distinguishes unknown, zero, empty set, and undefined logarithm."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The two circular features encode size and connectivity. Gray illustrates the structure in the schematic.",
+          "role": "Outer shell, divider, and degree-of-interest colors"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "A Modular Degree-of-Interest Specification for the Visual Analysis of Large Dynamic Networks",
+          "page": 9,
+          "figure": 2,
+          "pdfSha256": "6ecfab5223bdb2c1fae3077a6156936d81daacf45ac3236545fcc4e3dc9b154f"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "doi-metanode",
+        "options": {
+          "maxNodes": 100,
+          "boundaryPolicy": "mark-undefined"
+        },
+        "example": {
+          "values": {
+            "mode": "schematic",
+            "upperAngle": 26.760954544856745,
+            "lowerRatio": 0.2
+          }
+        },
+        "encoding": "Use a circular outline on white. The upper sector has fixed radius and is symmetric about −89.71999°. The lower sector is a 180° semicircle facing 90°. In schematic mode use upperAngle and lowerRatio directly. In count mode use α=180°·log(N)/log(100) and lower semicircle radius R·log(E)/log(N(N−1)/2). Use full radius at equality. Use canvas 106×106, center (52.48394775390625,52.49409484863281), and R=42.09099578857422. Use sector fill #b1b3b6 and border #76777a at stroke width 2.9679999351501465.\nScope. Upper left of Figure 2 on p. 9. Schematic angles and radii represent a collapsed subgraph. Original node counts in Figure 2 are unknown. The text provides both logarithmic formulas for count mode. Reproduce the schematic window and independently verify the formulas rigorously with valid synthetic counts.",
+        "input": "{ \"values\": { \"mode\": \"schematic\"; \"upperAngle\": number; \"lowerRatio\": number } | { \"mode\": \"counts\"; \"nodeCount\": number; \"edgeCount\": number } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {values:{mode:\"schematic\";upperAngle:number;lowerRatio:number}|{mode:\"counts\";nodeCount:number;edgeCount:number}}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply angle and radius ratio explicitly in schematic mode. Counts share maxNodes=100. Require N≥4, E in 2–6 and E≤N(N−1)/2.\",\"fields\":{\"values\":{\"type\":\"union\",\"variants\":[{\"fields\":{\"lowerRatio\":{\"max\":0.9,\"min\":0.1,\"type\":\"number\"},\"mode\":{\"type\":\"enum\",\"values\":[\"schematic\"]},\"upperAngle\":{\"max\":160,\"min\":15,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"edgeCount\":{\"max\":6,\"min\":2,\"type\":\"integer\"},\"mode\":{\"type\":\"enum\",\"values\":[\"counts\"]},\"nodeCount\":{\"max\":100,\"min\":4,\"type\":\"integer\"}},\"type\":\"object\"}]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Use the positive range where both logarithms in the paper are defined.\"}},\"fields\":{\"values\":{\"meaning\":\"Schematic angle and radius ratio, or actual integer node and edge counts.\",\"unit\":\"Angle and ratio, or counts\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "object",
+                "fields": {
+                  "mode": {
+                    "type": "enum",
+                    "values": [
+                      "schematic"
+                    ]
+                  },
+                  "upperAngle": {
+                    "type": "number",
+                    "min": 15,
+                    "max": 160
+                  },
+                  "lowerRatio": {
+                    "type": "number",
+                    "min": 0.1,
+                    "max": 0.9
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "mode": {
+                    "type": "enum",
+                    "values": [
+                      "counts"
+                    ]
+                  },
+                  "nodeCount": {
+                    "type": "integer",
+                    "min": 4,
+                    "max": 100
+                  },
+                  "edgeCount": {
+                    "type": "integer",
+                    "min": 2,
+                    "max": 6
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Supply angle and radius ratio explicitly in schematic mode. Counts share maxNodes=100. Require N≥4, E in 2–6 and E≤N(N−1)/2.",
+        "states": {
+          "zero": "Use the positive range where both logarithms in the paper are defined.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "6ecfab5223bd-p009-65f6bdaf81:1",
+        "referenceSource": {
+          "id": "6ecfab5223bd-p009-65f6bdaf81:1",
+          "paper": "A Modular Degree-of-Interest Specification for the Visual Analysis of Large Dynamic Networks",
+          "page": 9,
+          "figure": 2
+        },
+        "referenceRectangle": [
+          18,
+          172,
+          76,
+          230
+        ],
+        "bundle": "bundles/b4bf5d85ef134ed0521f3eec4f1bf1d87843af6962ea18ba14fae4e8a9eca469.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "doi-metanode",
+          "style": {
+            "inputKind": "display-proxy",
+            "frame": [
+              106,
+              106
+            ],
+            "center": [
+              52.48394775390625,
+              52.49409484863281
+            ],
+            "radius": 42.09099578857422,
+            "display": {
+              "upperAngle": 26.760954544856745,
+              "lowerRatio": 0.2
+            },
+            "record": null,
+            "options": null,
+            "upperDirection": -89.71999118946644,
+            "lowerDirection": 90,
+            "stroke": "#76777a",
+            "fill": "#b1b3b6",
+            "background": "#ffffff",
+            "strokeWidth": 2.9679999351501465,
+            "softness": 0,
+            "stateRadius": 7
+          },
+          "options": {
+            "maxNodes": 100,
+            "boundaryPolicy": "mark-undefined"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "b5905cb92d78f454cc83edeec57bcefb09bf2630046a7324213c2a5fbc1a7614",
+        "imageSHA256": "c4d9785a0d4d41d6e293a39c7c8f34bc2376210fe85d4f15cac388d44c52b9b0"
+      }
+    }
+  }
+}

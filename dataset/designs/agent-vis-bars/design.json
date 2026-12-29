@@ -1,0 +1,665 @@
+{
+  "designId": "agent-vis-bars",
+  "description": {
+    "label": "AgentVis · Individual and aggregate bars",
+    "checkedComponent": "AgentVisGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Six vertical bars and a department band show six activity metrics for a customer service team or individual agent.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One customer service agent or an aggregated group of agents."
+      },
+      "fields": {
+        "agentCount": {
+          "evidence": "observed",
+          "meaning": "Agent count in the team. The individual example on the left represents one agent. Parent counts are read from the figure.",
+          "unit": "People"
+        },
+        "departments[].color": {
+          "evidence": "observed",
+          "meaning": "Categorical color. Palettes may differ between schematics and system screenshots.",
+          "unit": null
+        },
+        "departments[].id": {
+          "evidence": "paper",
+          "meaning": "Department category, including an unknown department category.",
+          "unit": null
+        },
+        "departments[].weight": {
+          "evidence": "implementation",
+          "meaning": "Department headcounts or weights recovering shares only. Source headcount availability varies by instance.",
+          "unit": null
+        },
+        "domains": {
+          "evidence": "implementation",
+          "meaning": "Input domains mapping six metrics to display fractions. Frozen windows use display proxies from 0 to 1.",
+          "unit": null
+        },
+        "labels": {
+          "evidence": "observed",
+          "meaning": "Labels for six metrics in the published legend order.",
+          "unit": null
+        },
+        "layout": {
+          "evidence": "implementation",
+          "meaning": "Rendering layout shared by individuals and teams.",
+          "unit": null
+        },
+        "size.mode": {
+          "evidence": "implementation",
+          "meaning": "Fixed radius or logarithmic headcount scale. For the latter, squared radius equals an offset plus a coefficient times ln(1+headcount).",
+          "unit": null
+        },
+        "sourceEvidence.originalDepartmentCounts": {
+          "evidence": "unknown",
+          "meaning": "Department names and actual headcounts for synthetic Figure 3. Figure 6 identifies a single department explicitly.",
+          "unit": null
+        },
+        "sourceEvidence.originalMeasurements": {
+          "evidence": "unknown",
+          "meaning": "Actual individual and department observations for six metrics, original domains, and time units.",
+          "unit": null
+        },
+        "values": {
+          "evidence": "implementation",
+          "meaning": "Six metrics in fixed order. Frozen instances retain visual estimates. Real inputs may average available values from individual agent records.",
+          "unit": null
+        },
+        "values[0]": {
+          "evidence": "paper",
+          "meaning": "Mean call duration. The original time unit remains unknown.",
+          "unit": null
+        },
+        "values[1]": {
+          "evidence": "paper",
+          "meaning": "Mean number of calls per day.",
+          "unit": "Calls/day"
+        },
+        "values[2]": {
+          "evidence": "paper",
+          "meaning": "Mean Net Promoter Score, abbreviated NPS in the legend.",
+          "unit": "NPS points"
+        },
+        "values[3]": {
+          "evidence": "paper",
+          "meaning": "Proportion of calls transferred.",
+          "unit": "%"
+        },
+        "values[4]": {
+          "evidence": "paper",
+          "meaning": "Mean wait time. The original time unit remains unknown.",
+          "unit": null
+        },
+        "values[5]": {
+          "evidence": "paper",
+          "meaning": "Mean Customer Effort Score, abbreviated CES in the legend.",
+          "unit": "CES points"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Central headcount and optional glyph size",
+          "evidence": "paper",
+          "fields": [
+            "agentCount",
+            "size.mode"
+          ],
+          "mapping": "A centered number shows parent headcount. Size may vary logarithmically with headcount. The paper gives no exact formula."
+        },
+        {
+          "channel": "Direction or horizontal slot, length, and continuous color of six bars",
+          "evidence": "paper",
+          "fields": [
+            "values",
+            "labels",
+            "domains"
+          ],
+          "mapping": "Each column or spoke represents one metric. Length and continuous color both encode magnitude. Parents average across child agents."
+        },
+        {
+          "channel": "Department color and segment share",
+          "evidence": "paper",
+          "fields": [
+            "departments[].id",
+            "departments[].weight",
+            "departments[].color"
+          ],
+          "mapping": "Color distinguishes departments. Individuals use one color. Teams divide the central category pie or lower band by department headcount."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Highlights and shadows aid shape recognition. Legends provide scales and categories. These elements encode no independent metrics.",
+          "role": "Highlights, shadows, and edge strokes"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "AgentVis: Visual Analysis of Agent Behavior With Hierarchical Glyphs",
+          "page": 8,
+          "figure": 3,
+          "pdfSha256": "2263a56757ed6db2877356e7691c6795c4af7fd4edf69f00e667715e65d8dfd3"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "agent-vis-bars",
+        "options": {},
+        "example": {
+          "agentCount": 27,
+          "departments": [
+            {
+              "id": "unknown",
+              "color": "#588ac3",
+              "weight": 3,
+              "values": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "other",
+              "color": "#ffa532",
+              "weight": 10,
+              "values": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "tech-support",
+              "color": "#ff6669",
+              "weight": 1,
+              "values": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "sales",
+              "color": "#86dbd2",
+              "weight": 1,
+              "values": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "billing",
+              "color": "#64b758",
+              "weight": 11,
+              "values": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "retention",
+              "color": "#b1856b",
+              "weight": 1,
+              "values": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "values": [
+            0.1,
+            0.11,
+            0.31,
+            0.075,
+            0.147,
+            0.54
+          ]
+        },
+        "encoding": "Reproduce one parent group glyph from Fig.3. Show the count in a white-backed badge. Keep styling, angles, and proportions fixed. Bar length equals a fixed base plus the relative value times a span. Interpolate the gradient’s center color along a fixed scale using that same relative value. Arrange six equal-width bars from left to right on a common baseline. Multiply each department’s share by the fixed total width of the horizontal color band. Department colors are fixed. The external legend is outside the evaluation. Do not estimate original call records, actual metric units, or the optional variable sizing function mentioned in the paper.\nScope. Section 6.3 on pp. 7–8 and Figure 3 describe the six bars as means of six customer service team attributes. Segment lengths in the horizontal band beneath the bars show department shares. The count 27 appears inside the glyph. Exclude shared axes and legends.\nAdditional rendering rules. Take the six values in record.values, normalize each using its respective domain in domains, and clamp to [0,1] to obtain t for each. Do not use department-level values for bar lengths. Use frame for the local viewBox dimensions. Set r=size.radius, bar width w=r×barWidth, and total bar length r×(barBaseline+barSpan×t), including the fixed base. Place adjacent bars starting 3w to the left of center, extending upward from the y-coordinate of center. The band below spans the full bar width 6w and has height r×bandHeight. Ignore bandWidth and bandOffset. Use ramp only for the values. Department colors are independent. Interpolate linearly per channel between consecutive stops, round to the nearest integer, and clamp out-of-range values to the nearest endpoint. Fixed calibration {\"frame\":[207,213],\"center\":[103,182],\"domains\":[[0,1],[0,1],[0,1],[0,1],[0,1],[0,1]],\"size\":{\"mode\":\"fixed\",\"radius\":60,\"offset\":-62.45895246,\"gain\":168.66825587},\"style\":{\"barWidth\":0.52,\"barSpan\":2.5,\"barBaseline\":1.6,\"hole\":0.16666667,\"countFont\":0.2,\"countOffset\":[0,-1.01666667],\"lineWidth\":0.02,\"axisWidth\":0.009,\"bandWidth\":1.12,\"bandHeight\":0.31666667,\"bandOffset\":[0,0.568],\"bodyHighlight\":0.40860885,\"bodyRim\":0.33016856,\"barHighlight\":0.71588902,\"barRim\":0.50863058,\"startAngle\":-90},\"ramp\":[{\"at\":0,\"color\":\"#266ba2\"},{\"at\":0.07,\"color\":\"#266ba2\"},{\"at\":0.075,\"color\":\"#25699d\"},{\"at\":0.1,\"color\":\"#286ca4\"},{\"at\":0.11,\"color\":\"#2b6ea6\"},{\"at\":0.147,\"color\":\"#3878ae\"},{\"at\":0.24,\"color\":\"#6fa7c9\"},{\"at\":0.285,\"color\":\"#8cc3d6\"},{\"at\":0.31,\"color\":\"#9ecfd8\"},{\"at\":0.38,\"color\":\"#c1dac6\"},{\"at\":0.477,\"color\":\"#ebe9a9\"},{\"at\":0.54,\"color\":\"#ebd78d\"},{\"at\":1,\"color\":\"#d7191c\"}]}",
+        "input": "{ \"agentCount\": number; \"departments\": [{ \"id\": \"unknown\"; \"color\": \"#588ac3\"; \"weight\": number; \"values\": Array<0> }, { \"id\": \"other\"; \"color\": \"#ffa532\"; \"weight\": number; \"values\": Array<0> }, { \"id\": \"tech-support\"; \"color\": \"#ff6669\"; \"weight\": number; \"values\": Array<0> }, { \"id\": \"sales\"; \"color\": \"#86dbd2\"; \"weight\": number; \"values\": Array<0> }, { \"id\": \"billing\"; \"color\": \"#64b758\"; \"weight\": number; \"values\": Array<0> }, { \"id\": \"retention\"; \"color\": \"#b1856b\"; \"weight\": number; \"values\": Array<0> }]; \"values\": [number, number, number, number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { agentCount: number; departments: Array<{ id:string; color:string; weight:number; values:number[] }>; values:number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use the parent group layout in Figure 3. Supply a two-digit headcount. Keep the six visible departments in the published order and colors. Their positive display weights determine relative shares. The headcount is independent of their sum. The published count is 27. The raw observations and numerical legend range are unknown.\",\"fields\":{\"agentCount\":{\"max\":89,\"min\":10,\"type\":\"integer\"},\"departments\":{\"items\":[{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#588ac3\"]},\"id\":{\"type\":\"enum\",\"values\":[\"unknown\"]},\"values\":{\"items\":{\"type\":\"enum\",\"values\":[0]},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"weight\":{\"max\":17,\"min\":0.15,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#ffa532\"]},\"id\":{\"type\":\"enum\",\"values\":[\"other\"]},\"values\":{\"items\":{\"type\":\"enum\",\"values\":[0]},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"weight\":{\"max\":17,\"min\":0.15,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#ff6669\"]},\"id\":{\"type\":\"enum\",\"values\":[\"tech-support\"]},\"values\":{\"items\":{\"type\":\"enum\",\"values\":[0]},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"weight\":{\"max\":17,\"min\":0.15,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#86dbd2\"]},\"id\":{\"type\":\"enum\",\"values\":[\"sales\"]},\"values\":{\"items\":{\"type\":\"enum\",\"values\":[0]},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"weight\":{\"max\":17,\"min\":0.15,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#64b758\"]},\"id\":{\"type\":\"enum\",\"values\":[\"billing\"]},\"values\":{\"items\":{\"type\":\"enum\",\"values\":[0]},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"weight\":{\"max\":17,\"min\":0.15,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#b1856b\"]},\"id\":{\"type\":\"enum\",\"values\":[\"retention\"]},\"values\":{\"items\":{\"type\":\"enum\",\"values\":[0]},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"weight\":{\"max\":17,\"min\":0.15,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"},\"values\":{\"items\":[{\"max\":0.56,\"min\":0,\"type\":\"number\"},{\"max\":0.56,\"min\":0,\"type\":\"number\"},{\"max\":0.56,\"min\":0,\"type\":\"number\"},{\"max\":0.56,\"min\":0,\"type\":\"number\"},{\"max\":0.56,\"min\":0,\"type\":\"number\"},{\"max\":0.56,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"}},\"referenceGuard\":\"agent-vis-bars\",\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Department weights and headcount must be positive. A zero indicator maps to the center or fixed baseline.\"}},\"fields\":{\"agentCount\":{\"meaning\":\"Number of child glyphs in the parent, displayed as a two-digit central count.\",\"unit\":\"People\"},\"departments\":{\"meaning\":\"The six departments and their fixed colors from Figure 3. Each weight is a display proxy, normalized at render time by the sum over all six departments. This design ignores within-department metrics. Fix values at six zeros.\",\"unit\":\"Weight in people or equivalent shares. The values array contains display ratios.\"},\"values\":{\"meaning\":\"Six dimensionless group means read in figure order. Each controls both bar length and color.\",\"unit\":\"0–1 display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "agentCount": {
+            "type": "integer",
+            "min": 10,
+            "max": 89
+          },
+          "departments": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "enum",
+                    "values": [
+                      "unknown"
+                    ]
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#588ac3"
+                    ]
+                  },
+                  "weight": {
+                    "type": "number",
+                    "min": 0.15,
+                    "max": 17
+                  },
+                  "values": {
+                    "type": "array",
+                    "minItems": 6,
+                    "maxItems": 6,
+                    "items": {
+                      "type": "enum",
+                      "values": [
+                        0
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "enum",
+                    "values": [
+                      "other"
+                    ]
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#ffa532"
+                    ]
+                  },
+                  "weight": {
+                    "type": "number",
+                    "min": 0.15,
+                    "max": 17
+                  },
+                  "values": {
+                    "type": "array",
+                    "minItems": 6,
+                    "maxItems": 6,
+                    "items": {
+                      "type": "enum",
+                      "values": [
+                        0
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "enum",
+                    "values": [
+                      "tech-support"
+                    ]
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#ff6669"
+                    ]
+                  },
+                  "weight": {
+                    "type": "number",
+                    "min": 0.15,
+                    "max": 17
+                  },
+                  "values": {
+                    "type": "array",
+                    "minItems": 6,
+                    "maxItems": 6,
+                    "items": {
+                      "type": "enum",
+                      "values": [
+                        0
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "enum",
+                    "values": [
+                      "sales"
+                    ]
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#86dbd2"
+                    ]
+                  },
+                  "weight": {
+                    "type": "number",
+                    "min": 0.15,
+                    "max": 17
+                  },
+                  "values": {
+                    "type": "array",
+                    "minItems": 6,
+                    "maxItems": 6,
+                    "items": {
+                      "type": "enum",
+                      "values": [
+                        0
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "enum",
+                    "values": [
+                      "billing"
+                    ]
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#64b758"
+                    ]
+                  },
+                  "weight": {
+                    "type": "number",
+                    "min": 0.15,
+                    "max": 17
+                  },
+                  "values": {
+                    "type": "array",
+                    "minItems": 6,
+                    "maxItems": 6,
+                    "items": {
+                      "type": "enum",
+                      "values": [
+                        0
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "enum",
+                    "values": [
+                      "retention"
+                    ]
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#b1856b"
+                    ]
+                  },
+                  "weight": {
+                    "type": "number",
+                    "min": 0.15,
+                    "max": 17
+                  },
+                  "values": {
+                    "type": "array",
+                    "minItems": 6,
+                    "maxItems": 6,
+                    "items": {
+                      "type": "enum",
+                      "values": [
+                        0
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "values": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 0.56
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 0.56
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 0.56
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 0.56
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 0.56
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 0.56
+              }
+            ]
+          }
+        },
+        "constraints": "Use the parent group layout in Figure 3. Supply a two-digit headcount. Keep the six visible departments in the published order and colors. Their positive display weights determine relative shares. The headcount is independent of their sum. The published count is 27. The raw observations and numerical legend range are unknown.",
+        "states": {
+          "zero": "Department weights and headcount must be positive. A zero indicator maps to the center or fixed baseline.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        },
+        "referenceGuard": "agent-vis-bars"
+      },
+      "reference": {
+        "frozenAnchor": "2263a56757ed-p008-a98552d7d7:4",
+        "referenceSource": {
+          "id": "2263a56757ed-p008-a98552d7d7:4",
+          "paper": "AgentVis: Visual Analysis of Agent Behavior With Hierarchical Glyphs",
+          "page": 8,
+          "figure": 3
+        },
+        "referenceRectangle": [
+          255.976,
+          198.448,
+          416.614,
+          364.24
+        ],
+        "bundle": "bundles/bb3e995541ae4d07e8c93fde427f542869ccfe261d35c6acb41a444cfd63d5a2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "agent-vis-bars",
+          "style": {
+            "data": {
+              "inputKind": "display-estimate",
+              "layout": "bars",
+              "frame": [
+                207,
+                213
+              ],
+              "center": [
+                103,
+                182
+              ],
+              "domains": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "labels": [
+                "Avg Call Duration",
+                "Avg No of Calls/Day",
+                "Avg NPS",
+                "% Transfers",
+                "Avg Hold Duration",
+                "Avg CES"
+              ],
+              "size": {
+                "mode": "fixed",
+                "radius": 60,
+                "offset": -62.45895245680658,
+                "gain": 168.66825586571818
+              },
+              "style": {
+                "barWidth": 0.52,
+                "barSpan": 2.5,
+                "barBaseline": 1.6,
+                "hole": 0.16666666666666666,
+                "countFont": 0.2,
+                "countOffset": [
+                  0,
+                  -1.0166666666666666
+                ],
+                "lineWidth": 0.02,
+                "axisWidth": 0.009,
+                "bandWidth": 1.12,
+                "bandHeight": 0.31666666666666665,
+                "bandOffset": [
+                  0,
+                  0.568
+                ],
+                "bodyHighlight": 0.4086088492054537,
+                "bodyRim": 0.33016856116572035,
+                "barHighlight": 0.7158890249205135,
+                "barRim": 0.5086305839705795,
+                "startAngle": -90
+              },
+              "ramp": [
+                {
+                  "at": 0,
+                  "color": "#266ba2"
+                },
+                {
+                  "at": 0.07,
+                  "color": "#266ba2"
+                },
+                {
+                  "at": 0.075,
+                  "color": "#25699d"
+                },
+                {
+                  "at": 0.1,
+                  "color": "#286ca4"
+                },
+                {
+                  "at": 0.11,
+                  "color": "#2b6ea6"
+                },
+                {
+                  "at": 0.147,
+                  "color": "#3878ae"
+                },
+                {
+                  "at": 0.24,
+                  "color": "#6fa7c9"
+                },
+                {
+                  "at": 0.285,
+                  "color": "#8cc3d6"
+                },
+                {
+                  "at": 0.31,
+                  "color": "#9ecfd8"
+                },
+                {
+                  "at": 0.38,
+                  "color": "#c1dac6"
+                },
+                {
+                  "at": 0.477,
+                  "color": "#ebe9a9"
+                },
+                {
+                  "at": 0.54,
+                  "color": "#ebd78d"
+                },
+                {
+                  "at": 1,
+                  "color": "#d7191c"
+                }
+              ],
+              "background": "#ffffff"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "b3aca0bac70952e99850ccc0981ce3323f0dee71b8a5020342c81c42341ce028",
+        "imageSHA256": "9960f6af39bf5413f3e4e237a602bdee981d7d9c3031c4058734065dc911f538"
+      }
+    }
+  }
+}

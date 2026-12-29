@@ -28,7 +28,7 @@ function shift(inner: number, outer: number, profile: EdgeProfile) {
     pair.every(value => Number.isFinite(value) && Math.abs(value) < width &&
       (!positive || value > 0));
   if (!profile || !valid(profile.edgeInsetsPx) || !valid(profile.sigmaPx,true)) {
-    throw Error('刊印渐变的内外偏移量和柔化量须适合环带宽度');
+    throw Error('Printed gradient offsets and softening must fit the band');
   }
   const [innerSoft,outerSoft] = profile.sigmaPx;
   inner += profile.edgeInsetsPx[0];
@@ -36,7 +36,7 @@ function shift(inner: number, outer: number, profile: EdgeProfile) {
   const low = inner - 3*innerSoft;
   const high = outer + 3*outerSoft;
   if (![width,inner,outer,low,high].every(Number.isFinite) || !(low > 0 && outer > inner)) {
-    throw Error('刊印渐变的内外沿须形成非空环带');
+    throw Error('Printed gradient boundaries must form a nonempty ring');
   }
   return {inner,outer,innerSoft,outerSoft,low,high};
 }
@@ -59,12 +59,12 @@ export function synthRingPublicationGradients(
   [cx,cy]: Pair, [base,front]: [Arc,Arc], [difficultyInner,difficultyOuter]: Pair, sectors: Sector[]
 ) {
   if (paint === undefined) return [];
-  if (!paint || typeof paint !== 'object') throw Error('刊印渐变须为三个环带提供参数');
+  if (!paint || typeof paint !== 'object') throw Error('Printed gradient requires parameters for three rings');
   const gradients: Gradient[] = [];
   const baseEdge = shift(base.inner,base.outer,paint.durationBase);
   const frontEdge = shift(base.inner,base.outer,paint.durationFront);
   if (frontEdge.inner < baseEdge.inner || frontEdge.outer > baseEdge.outer) {
-    throw Error('刊印前景弧须在累计时长环带之内');
+    throw Error('Printed foreground arc must lie inside the cumulative duration band');
   }
   const baseColor = rgbComponents(base.color);
   const frontColor = rgbComponents(front.color);

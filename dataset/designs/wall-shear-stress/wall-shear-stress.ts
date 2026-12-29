@@ -64,7 +64,7 @@ function checkedRecord(input:unknown):WallShearStressRecord {
     !Array.isArray(r.configurations)||r.configurations.length<1||r.configurations.length>5||
     !r.configurations.every(c=>c&&configId(c.id)&&Array.isArray(c.wss)&&c.wss.length===r.times.length&&
       c.wss.every((n:unknown)=>finite(n)&&n>=0))||new Set(r.configurations.map(c=>c.id)).size!==r.configurations.length) {
-    throw new Error('配置、周期位置或五个时间样本无效')
+    throw new Error('Invalid configuration, cycle position or five time samples')
   }
   return r
 }
@@ -78,7 +78,7 @@ function checkedDisplay(d:Display):Display {
     !Array.isArray(d.timeRibbons)||d.timeRibbons.length>5||!d.timeRibbons.every(s=>vertices(s.points)&&configId(s.configId))||
     !Array.isArray(d.contextText)||d.contextText.length>16||!d.contextText.every(t=>typeof t.text==='string'&&
       /^[a-zA-Z0-9 ]{1,12}$/.test(t.text)&&point(t.at)&&positive(t.size)&&positive(t.scaleX))) {
-    throw new Error('原图纸面位置、颜色或缩放标记无效')
+    throw new Error('Invalid printed position, color or scale mark')
   }
   return d
 }
@@ -90,7 +90,7 @@ function offset(center:Point,r:number,degrees:number):Point {
 
 function fromRecord(r:WallShearStressRecord,o:WallShearStressOptions):Display {
   if (!o||!variants.includes(o.variant)||!frame(o.frame)||!finite(o.wss95)||o.wss95<=0||
-    !finite(o.stevensExponent)||o.stevensExponent<=0) throw new Error('缩放层、视窗、95分位或 Stevens 指数无效')
+    !finite(o.stevensExponent)||o.stevensExponent<=0) throw new Error('Invalid zoom level, viewport, 95th percentile or Stevens exponent')
   const {variant}=o
   const center:Point=[o.frame[0]/2,o.frame[1]/2], span=Math.min(...o.frame)
   const radius=(value:number,max:number)=>max*Math.pow(Math.min(1,value/o.wss95),o.stevensExponent)
@@ -134,7 +134,7 @@ export function wallShearStressGeometry(input:WallShearStressInput) {
   if (input?.inputKind==='display-proxy'&&typeof input.sourceKey==='string'&&input.sourceKey.length) {
     return {...checkedDisplay(input.display),sourceKey:input.sourceKey,inputKind:input.inputKind}
   }
-  throw new Error('壁面切应力 glyph 输入类型无效')
+  throw new Error('Invalid wall shear stress glyph input type')
 }
 
 export function wallShearStressFromRecord(raw:unknown,options:WallShearStressOptions):WallShearStressInput {

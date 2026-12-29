@@ -1,0 +1,206 @@
+{
+  "designId": "compass-causal-cell",
+  "description": {
+    "label": "Compass · Time cells",
+    "checkedComponent": "CausalCompassGlyph.vue",
+    "verifiedInstances": 9,
+    "semantics": {
+      "summary": "Two independent triangles in a time cell represent the two possible causal directions.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Directional relationship between the central sensor and one neighboring sensor in a time window."
+      },
+      "fields": {
+        "halves[].active": {
+          "evidence": "paper",
+          "meaning": "Whether this direction’s triangle is filled, indicating a displayed relationship in that direction for this window.",
+          "unit": null
+        },
+        "halves[].direction": {
+          "evidence": "paper",
+          "meaning": "Outgoing or incoming direction relative to the central sensor.",
+          "unit": null
+        },
+        "halves[].origin": {
+          "evidence": "observed",
+          "meaning": "Relative coordinates of each half of the source cell.",
+          "unit": "PDF user units"
+        },
+        "halves[].size": {
+          "evidence": "observed",
+          "meaning": "Side length of this triangle’s working box.",
+          "unit": "PDF user units"
+        },
+        "halves[].strokeWidth": {
+          "evidence": "observed",
+          "meaning": "Outer stroke width retained even for a hollow relationship cell.",
+          "unit": "PDF user units"
+        },
+        "sourceEvidence.originalSensorDataAndModel": {
+          "evidence": "unknown",
+          "meaning": "Actual dates, sensor locations, original series, and causal model statistics for the illustrated time window.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Triangle position and direction color",
+          "evidence": "paper",
+          "fields": [
+            "halves[].direction",
+            "halves[].origin",
+            "halves[].size"
+          ],
+          "mapping": "The red upper right triangle represents center to neighbor. The blue lower left triangle represents neighbor to center."
+        },
+        {
+          "channel": "Independent fill states of the two triangles",
+          "evidence": "paper",
+          "fields": [
+            "halves[].active",
+            "halves[].direction"
+          ],
+          "mapping": "Fill indicates a relationship in that direction. Both triangles, one, or neither may be filled."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Width and size are stylistic. This alternative cell shows only direction category and presence. Other views in the paper show correlation measures and lag.",
+          "role": "Time axes and labels, cell spacing, and outer stroke width"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Compass: Towards Better Causal Analysis of Urban Time Series",
+          "page": 7,
+          "figure": 7,
+          "pdfSha256": "de8e48b2f2eb70c773c24faa0589d8c0976f3b2030e44bf8bf267ece89361f57"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "compass-causal-cell",
+        "options": {
+          "kind": "cell",
+          "frame": [
+            20.399999999999977,
+            21.200000000000003
+          ],
+          "halves": [
+            {
+              "direction": "outbound",
+              "color": "#cd4633",
+              "width": 0.13040000200271606,
+              "origin": [
+                1.9481384277343636,
+                3.275799560546872
+              ],
+              "size": 16.042327880859375
+            },
+            {
+              "direction": "inbound",
+              "color": "#045384",
+              "width": 0.13040000200271606,
+              "origin": [
+                1.5599853515624886,
+                3.4051788330078097
+              ],
+              "size": 16.042327880859375
+            }
+          ]
+        },
+        "example": {
+          "outbound": true,
+          "inbound": false
+        },
+        "encoding": "Section 5.3 on p. 6 and Figure 7(a2) on p. 7 of the paper. Each cell represents the two opposing directions between a neighbor and the central sensor in one time window. Fill indicates an existing link and an outline retains a candidate direction.\nDraw two directional triangles in one square from Figure 7(a2). Use origin for the upper left and size to obtain the upper right, lower left, and lower right. Trace the red triangle from upper left to upper right to lower right and the blue triangle from upper left to lower right to lower left. The small offset between the two origins comes from the published layers. Fill an existing direction with its specified color. For an absent direction draw only the thin published outline in that color. Color identifies which sensor is the upstream cause. A hollow triangle indicates no causal edge passed upstream detection. Inputs exclude strengths, numerical p values, signs of correlation, and causal lags. Exclude external time rows and columns and the gray grid. Use exactly two booleans, with all four combinations valid. For false retain the hollow outline.",
+        "input": "{ \"outbound\": false | true; \"inbound\": false | true } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { outbound: boolean; inbound: boolean }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Exactly two Booleans. All four combinations are valid. For false keep a hollow outline.\",\"fields\":{\"inbound\":{\"type\":\"enum\",\"values\":[false,true]},\"outbound\":{\"type\":\"enum\",\"values\":[false,true]}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Reject.\",\"null\":\"Only where explicitly permitted by the category definition.\",\"zero\":\"Exactly two Booleans. All four combinations are valid. For false keep a hollow outline.\"}},\"fields\":{\"inbound\":{\"meaning\":\"Whether a causal link from the neighbor to the central sensor exists in this time window.\",\"unit\":\"Boolean\"},\"outbound\":{\"meaning\":\"Whether a causal link from the central sensor to the neighbor exists in this time window.\",\"unit\":\"Boolean\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "outbound": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          },
+          "inbound": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          }
+        },
+        "constraints": "Exactly two Booleans. All four combinations are valid. For false keep a hollow outline.",
+        "states": {
+          "zero": "Exactly two Booleans. All four combinations are valid. For false keep a hollow outline.",
+          "null": "Only where explicitly permitted by the category definition.",
+          "missing": "Reject.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "de8e48b2f2eb-p007-43dbe093e7:1",
+        "referenceSource": {
+          "id": "de8e48b2f2eb-p007-43dbe093e7:1",
+          "paper": "Compass: Towards Better Causal Analysis of Urban Time Series",
+          "page": 7,
+          "figure": 7,
+          "panel": "a2"
+        },
+        "referenceRectangle": [
+          410,
+          53,
+          461,
+          106
+        ],
+        "bundle": "bundles/4de2b00392c776b5cfb6547436614308c6df624121a64110cbdbe4ac2db79a4a.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "compass-causal-cell",
+          "style": {},
+          "options": {
+            "kind": "cell",
+            "frame": [
+              20.399999999999977,
+              21.200000000000003
+            ],
+            "halves": [
+              {
+                "direction": "outbound",
+                "color": "#cd4633",
+                "width": 0.13040000200271606,
+                "origin": [
+                  1.9481384277343636,
+                  3.275799560546872
+                ],
+                "size": 16.042327880859375
+              },
+              {
+                "direction": "inbound",
+                "color": "#045384",
+                "width": 0.13040000200271606,
+                "origin": [
+                  1.5599853515624886,
+                  3.4051788330078097
+                ],
+                "size": 16.042327880859375
+              }
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "795ffc0b91b0fd835e1f7305d3bf9a61f5d5a1ff7cb55c8889ca9e8bc747cc99",
+        "imageSHA256": "f0c7893be85be9eafb538f393c57d6f66909a289a6e02aea48df55978571bd8a"
+      }
+    }
+  }
+}

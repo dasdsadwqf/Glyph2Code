@@ -28,19 +28,19 @@ function readDisplay(d:Display) {
   if (!point(d.frame)||d.frame.some(n=>n<=0)||!point(d.center)||
     ![d.radius,d.outlineWidth].every(n=>Number.isFinite(n)&&n>=0)||
     ![d.pointInk,d.fill,d.outline].every(color)||!d.vertices.every(point)||!d.rays.every(validRay)) {
-    throw new Error('原图投影显示字段无效。');
+    throw new Error('Invalid source projection fields.');
   }
   const a=d.annotation;
   if (a&&(!validRay(a.shaft)||!a.heads.every(h=>h.length===3&&h.every(point))||
     !point(a.baseline)||!Number.isFinite(a.fontSize)||a.fontSize<=0||typeof a.text!=='string')) {
-    throw new Error('范数标注的原图尺寸无效。');
+    throw new Error('Invalid source image dimensions for norm annotation.');
   }
   const labels=d.printedLabels;
   if (labels!==undefined&&(!Array.isArray(labels)||labels.some(label=>
     !label||!Number.isSafeInteger(label.operator)||label.operator<0||
     typeof label.path!=='string'||!/^M [MLCZ\d. -]+$/.test(label.path)||!color(label.fill)
   ))) {
-    throw new Error('印刷标注的矢量路径无效。');
+    throw new Error('Invalid printed annotation vector path.');
   }
   return d;
 }
@@ -48,7 +48,7 @@ function readDisplay(d:Display) {
 function collectRecord(variant:Variant, record:RecordData|null, options:Options) {
   if (!domain(options.xDomain)||!domain(options.yDomain)||
     ![options.directionRadius,options.magnitudeScale,options.axisStart].every(Number.isFinite)||
-    options.directionRadius<=0||options.magnitudeScale<0) throw new Error('投影值域或比例尺无效。');
+    options.directionRadius<=0||options.magnitudeScale<0) throw new Error('Invalid projection domain or scale.');
   const frame:Point=[168,168];
   const ink='#231f20';
   const d:Display={frame,center:[84,84],radius:4,pointInk:ink,rays:[],vertices:[],
@@ -59,22 +59,22 @@ function collectRecord(variant:Variant, record:RecordData|null, options:Options)
   const scale=(n:number,p:Point)=>12+144*((n-p[0])/(p[1]-p[0]));
   const {xDomain,yDomain}=options;
   if (!point(record.point)||x<xDomain[0]||x>xDomain[1]||y<yDomain[0]||y>yDomain[1]) {
-    throw new Error('投影数据点超出显式值域。');
+    throw new Error('Projected point outside explicit domain.');
   }
   d.center=[scale(x,xDomain),168-scale(y,yDomain)];
   const rows=record.sensitivities;
   if (rows.length>64||variant==='line'&&rows.length>1||
     new Set(rows.map(r=>r.id)).size!==rows.length||rows.some(r=>typeof r.id!=='string'||!r.id.trim()||
       r.vector!==null&&!point(r.vector))) {
-    throw new Error('需要唯一子空间及实际二维投影向量。');
+    throw new Error('Provide unique subspaces and actual two-dimensional projection vectors.');
   }
   const partial=rows.some(r=>r.vector===null);
   const norms=rows.map(r=>r.vector===null?null:Math.hypot(...r.vector));
-  if (norms.some(n=>n!==null&&!Number.isFinite(n))) throw new Error('投影向量模长超出可表示范围。');
+  if (norms.some(n=>n!==null&&!Number.isFinite(n))) throw new Error('Projected vector length out of range.');
   if (variant==='star'&&!partial) {
     d.vertices=norms.map((length,i)=>{
       const radius=length!*options.magnitudeScale;
-      if (!Number.isFinite(radius)) throw new Error('星形半径超出可表示范围。');
+      if (!Number.isFinite(radius)) throw new Error('Star radius out of range.');
       const p=polar(...d.center,radius,options.axisStart%360+360*i/rows.length);
       return [p.x,p.y];
     });
@@ -86,7 +86,7 @@ function collectRecord(variant:Variant, record:RecordData|null, options:Options)
       const [cx,cy]=d.center;
       const from:Point=variant==='line'?[cx-a,cy-b]:d.center;
       const to:Point=[cx+a,cy+b];
-      if (!point(from)||!point(to)) throw new Error('方向线超出可表示范围。');
+      if (!point(from)||!point(to)) throw new Error('Direction line out of range.');
       return [{id,from,to,width:2.1,ink}];
     });
     if (variant==='fan'&&!partial&&d.rays.length>1) {
@@ -101,9 +101,9 @@ function collectRecord(variant:Variant, record:RecordData|null, options:Options)
 }
 
 export function sensitivityProjectionGeometry(input:SensitivityProjectionInput) {
-  if (!['line','fan','star'].includes(input.variant)) throw new Error('未知敏感度图元。');
+  if (!['line','fan','star'].includes(input.variant)) throw new Error('Unknown sensitivity mark.');
   if (input.inputKind==='record') return collectRecord(input.variant,input.record,input.options);
-  if (input.record!==null||!input.sourceKey) throw new Error('说明图保持原投影样本未知。');
+  if (input.record!==null||!input.sourceKey) throw new Error('The original projection sample remains unknown in the illustration.');
   return {...readDisplay(input.display),state:'ready' as const};
 }
 

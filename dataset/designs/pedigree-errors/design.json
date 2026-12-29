@@ -1,0 +1,309 @@
+{
+  "designId": "pedigree-errors",
+  "description": {
+    "label": "Offspring genotype errors",
+    "checkedComponent": "PedigreeErrorsGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Three regions of a hexagon and a count summarize genotype errors among the offspring of one pair of parents.",
+      "entity": {
+        "evidence": "paper",
+        "text": "An aggregate of offspring from the same pair of parents in a pedigree view."
+      },
+      "fields": {
+        "observed.count": {
+          "evidence": "observed",
+          "meaning": "Offspring count printed at the center in the source figure. New inputs use the number of offspring records.",
+          "unit": "Count"
+        },
+        "observed.fills": {
+          "evidence": "observed",
+          "meaning": "Display colors of the upper, middle and lower regions in the source figure. Exact original values require source data.",
+          "unit": "sRGB"
+        },
+        "offspring[].dam": {
+          "evidence": "paper",
+          "meaning": "Error rate among offspring markers for failures to trace inheritance to the maternal parent.",
+          "unit": "0–1 fraction"
+        },
+        "offspring[].novel": {
+          "evidence": "paper",
+          "meaning": "Proportion of errors involving new alleles.",
+          "unit": "0–1 fraction"
+        },
+        "offspring[].sire": {
+          "evidence": "paper",
+          "meaning": "Error rate among offspring markers for failures to trace inheritance to the paternal parent.",
+          "unit": "0–1 fraction"
+        },
+        "options.aggregate": {
+          "evidence": "paper",
+          "meaning": "Take the within-group mean or maximum separately for each error type. The new component accepts proportions explicitly computed by the caller. Missing values remain missing.",
+          "unit": null
+        },
+        "options.thresholds": {
+          "evidence": "implementation",
+          "meaning": "Upper bounds for positive-value bins can be supplied explicitly. The paper associates light colors with few errors and dark colors with many. Example thresholds default to 5% and 20%.",
+          "unit": "0–1 fraction"
+        },
+        "sourceEvidence.actualFractions": {
+          "evidence": "unknown",
+          "meaning": "Exact proportions of the three error types and individual offspring records in the original figure.",
+          "unit": "0–1 fraction"
+        },
+        "sourceEvidence.sourceAggregation": {
+          "evidence": "unknown",
+          "meaning": "Whether this printed example used the mean or the maximum.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Upper triangle color",
+          "evidence": "paper",
+          "fields": [
+            "offspring[].sire"
+          ],
+          "mapping": "Binned by the level of paternal errors."
+        },
+        {
+          "channel": "Central band color",
+          "evidence": "paper",
+          "fields": [
+            "offspring[].novel"
+          ],
+          "mapping": "Binned by the level of new allele errors."
+        },
+        {
+          "channel": "Lower triangle color",
+          "evidence": "paper",
+          "fields": [
+            "offspring[].dam"
+          ],
+          "mapping": "Binned by the level of maternal errors."
+        },
+        {
+          "channel": "Central count",
+          "evidence": "paper",
+          "fields": [
+            "observed.count"
+          ],
+          "mapping": "The number gives the offspring count represented by this hexagon."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The G707 and G558 rows above and below provide pedigree context and remain in the original figure.",
+          "role": "Parental bars outside the frame and residual dividers at the edges"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualising Errors in Animal Pedigree Genotype Data",
+          "page": 8,
+          "figure": 8,
+          "pdfSha256": "6730780186f19d545e903564adb10bc39a0c69ad62d4bf7fdfadfbbc6fe17965"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "pedigree-errors",
+        "options": {},
+        "example": {
+          "values": {
+            "mode": "display",
+            "count": 9,
+            "grades": {
+              "sire": "few",
+              "novel": "zero",
+              "dam": "few"
+            }
+          }
+        },
+        "encoding": "Use a fixed white 132×216 canvas. The upper triangle represents paternal errors, the horizontal band new-allele errors and the lower triangle maternal errors. The central number is the printed count or length of the offspring array. In display mode use the supplied color levels directly. Do not reconstruct raw records from the public figure's 9 individuals and colors. In aggregation mode take each field's mean or maximum across offspring. If any value is null, that field is unknown. Use off-white #f0f0f0 for 0, light blue #8080ff for (0,.05], medium blue #4040ff for (.05,.2], dark blue #0000ff for >.2 and #b9b9b9 for unknown. Layout bounds run from (6,3.7) to (128,212.3), with central band y=72–140. Reproduce the published upper and lower gray dividers only in display mode.\nScope. Standalone offspring aggregation hexagon in Fig. 8. The number 9 and three colors are directly readable. Original offspring records remain unknown. The paper describes the paternal, new-allele and maternal regions and both mean and maximum aggregation. They can be verified with independent synthetic data.",
+        "input": "{ \"values\": { \"mode\": \"display\"; \"count\": number; \"grades\": { \"sire\": \"zero\" | \"few\" | \"moderate\" | \"many\"; \"novel\": \"zero\" | \"few\" | \"moderate\" | \"many\"; \"dam\": \"zero\" | \"few\" | \"moderate\" | \"many\" } } | { \"mode\": \"aggregate\"; \"aggregate\": \"mean\" | \"max\"; \"offspring\": Array<{ \"sire\": number | null; \"novel\": number | null; \"dam\": number | null }> } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {values:{mode:\"display\";count:number;grades:{sire:Grade;novel:Grade;dam:Grade}}|{mode:\"aggregate\";aggregate:\"mean\"|\"max\";offspring:Offspring[]}}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Display mode gives the printed count and three color levels. Aggregate mode takes 1–15 offspring with error rates in [0,1]. Unknown entries may be null.\",\"fields\":{\"values\":{\"type\":\"union\",\"variants\":[{\"fields\":{\"count\":{\"max\":25,\"min\":1,\"type\":\"integer\"},\"grades\":{\"fields\":{\"dam\":{\"type\":\"enum\",\"values\":[\"zero\",\"few\",\"moderate\",\"many\"]},\"novel\":{\"type\":\"enum\",\"values\":[\"zero\",\"few\",\"moderate\",\"many\"]},\"sire\":{\"type\":\"enum\",\"values\":[\"zero\",\"few\",\"moderate\",\"many\"]}},\"type\":\"object\"},\"mode\":{\"type\":\"enum\",\"values\":[\"display\"]}},\"type\":\"object\"},{\"fields\":{\"aggregate\":{\"type\":\"enum\",\"values\":[\"mean\",\"max\"]},\"mode\":{\"type\":\"enum\",\"values\":[\"aggregate\"]},\"offspring\":{\"items\":{\"fields\":{\"dam\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"novel\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"sire\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":15,\"minItems\":1,\"type\":\"array\"}},\"type\":\"object\"}]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"One unknown entry makes the aggregate for that channel unknown.\",\"zero\":\"Zero errors use the off-white zero level.\"}},\"fields\":{\"values\":{\"meaning\":\"Grade is zero/few/moderate/many. Offspring supplies sire, novel and dam error rates (number|null).\",\"unit\":\"Headcount, color levels and error fractions\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "object",
+                "fields": {
+                  "mode": {
+                    "type": "enum",
+                    "values": [
+                      "display"
+                    ]
+                  },
+                  "count": {
+                    "type": "integer",
+                    "min": 1,
+                    "max": 25
+                  },
+                  "grades": {
+                    "type": "object",
+                    "fields": {
+                      "sire": {
+                        "type": "enum",
+                        "values": [
+                          "zero",
+                          "few",
+                          "moderate",
+                          "many"
+                        ]
+                      },
+                      "novel": {
+                        "type": "enum",
+                        "values": [
+                          "zero",
+                          "few",
+                          "moderate",
+                          "many"
+                        ]
+                      },
+                      "dam": {
+                        "type": "enum",
+                        "values": [
+                          "zero",
+                          "few",
+                          "moderate",
+                          "many"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "mode": {
+                    "type": "enum",
+                    "values": [
+                      "aggregate"
+                    ]
+                  },
+                  "aggregate": {
+                    "type": "enum",
+                    "values": [
+                      "mean",
+                      "max"
+                    ]
+                  },
+                  "offspring": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 15,
+                    "items": {
+                      "type": "object",
+                      "fields": {
+                        "sire": {
+                          "type": "number",
+                          "min": 0,
+                          "max": 1,
+                          "nullable": true
+                        },
+                        "novel": {
+                          "type": "number",
+                          "min": 0,
+                          "max": 1,
+                          "nullable": true
+                        },
+                        "dam": {
+                          "type": "number",
+                          "min": 0,
+                          "max": 1,
+                          "nullable": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Display mode gives the printed count and three color levels. Aggregate mode takes 1–15 offspring with error rates in [0,1]. Unknown entries may be null.",
+        "states": {
+          "zero": "Zero errors use the off-white zero level.",
+          "null": "One unknown entry makes the aggregate for that channel unknown.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "6730780186f1-p008-9ad7123bfc:1",
+        "referenceSource": {
+          "id": "6730780186f1-p008-9ad7123bfc:1",
+          "paper": "Visualising Errors in Animal Pedigree Genotype Data",
+          "page": 8,
+          "figure": 8
+        },
+        "referenceRectangle": [
+          14,
+          43,
+          96,
+          177
+        ],
+        "bundle": "bundles/7ba90b6102d01b51669770d4e7596fcbf80af212f67a84e3ccb123797704bbfa.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "pedigree-errors",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "layout": {
+                "frame": [
+                  132,
+                  216
+                ],
+                "glyphBounds": [
+                  6,
+                  3.7,
+                  128,
+                  212.3
+                ],
+                "band": [
+                  72,
+                  140
+                ],
+                "fontSize": 27,
+                "countOffsetX": 2,
+                "countScaleX": 0.88,
+                "publication": "figure8-native-v1"
+              },
+              "options": {
+                "aggregate": "mean",
+                "thresholds": [
+                  0.05,
+                  0.2
+                ],
+                "colors": {
+                  "zero": "#f0f0f0",
+                  "few": "#8080ff",
+                  "moderate": "#4040ff",
+                  "many": "#0000ff",
+                  "unknown": "#b9b9b9"
+                }
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "8bb68f255267a249eb786f6c26f6a13c2a046fe628cf9f0ee95f09eb79c4b66a",
+        "imageSHA256": "82b87d87c16cf42134a8dae09069810e61e62d25631143ceb94dd64bdafde441"
+      }
+    }
+  }
+}

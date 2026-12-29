@@ -45,9 +45,9 @@ function iconTransform(icon: HelvegCodeNodeGeometry['icon']) {
     :data-helveg-static-fraction="model.staticFraction" :data-helveg-ring-origin="model.ringOrigin"
     :data-helveg-direct-diagnostic="model.directSeverity ?? 'unknown'"
     :data-helveg-descendant-diagnostic="model.descendantSeverity ?? 'unknown'">
-    <title :id="`${uid}-title`">Helveg {{ model.record.typeKind ?? model.record.kind }} {{ model.record.id }}，
-      成员数 {{ model.memberCount ?? '未知' }}，直接诊断 {{ model.directSeverity ?? '未知' }}，
-      后代诊断 {{ model.descendantSeverity ?? '未知' }}。</title>
+    <title :id="`${uid}-title`">Helveg {{ model.record.typeKind ?? model.record.kind }} {{ model.record.id }},
+      Member count {{ model.memberCount ?? 'Unknown' }}, Direct diagnosis {{ model.directSeverity ?? 'Unknown' }},
+      Descendant diagnostics {{ model.descendantSeverity ?? 'Unknown' }}.</title>
     <metadata>{{ HELVEG_ICON_NOTICE }}</metadata>
     <rect :width="model.viewBox[2]" :height="model.viewBox[3]" :fill="model.background" />
     <defs>

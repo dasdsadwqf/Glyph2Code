@@ -1,10 +1,10 @@
 # var-pixel
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/var-pixel/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/var-pixel/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `var-pixel` · **Catalog anchor** `ea3eb0c1db88-p009-f3ab083916:1`
 
@@ -12,9 +12,9 @@ Value and Relation Display: Interactive Visual Exploration of Large Data Sets wi
 
 **Drawing source**  [VarPixelGlyph.vue](VarPixelGlyph.vue)
 
-**Public record**  Open the full example field in [contract.json](public-example/contract.json). The record is too long to display here.
+**Public record**  See `variants.default.contract.example` in the [design record](design.json).
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

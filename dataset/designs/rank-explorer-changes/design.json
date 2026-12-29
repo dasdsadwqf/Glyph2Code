@@ -1,0 +1,290 @@
+{
+  "designId": "rank-explorer-changes",
+  "description": {
+    "label": "RankExplorer · Rank changes",
+    "checkedComponent": "RankExplorerGlyph.vue",
+    "verifiedInstances": 9,
+    "semantics": {
+      "summary": "Distribution of rank gains and losses for shared records in one tier, with sorted or symmetrically compressed layouts.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Records common to the same ranking tier at adjacent times."
+      },
+      "fields": {
+        "bins[].share": {
+          "evidence": "paper",
+          "meaning": "Share of all records in the current tier with this change value.",
+          "unit": "0–1"
+        },
+        "bins[].value": {
+          "evidence": "observed",
+          "meaning": "Previous rank minus current rank. Earlier figures use normalized approximations from visible bar heights.",
+          "unit": "Relative rank change in display units"
+        },
+        "cellWidth": {
+          "evidence": "paper",
+          "meaning": "Reference width when all current items are shared.",
+          "unit": "Image pixels"
+        },
+        "heightScale": {
+          "evidence": "implementation",
+          "meaning": "Scale converting rank change to display height.",
+          "unit": null
+        },
+        "layout": {
+          "evidence": "paper",
+          "meaning": "Arrange from negative to positive or compress the positive and negative parts separately by reflection.",
+          "unit": null
+        },
+        "profile": {
+          "evidence": "implementation",
+          "meaning": "Distinguish styles for the schematic, pattern example and trend view background.",
+          "unit": null
+        },
+        "sourceEvidence.originalRanksAndCounts": {
+          "evidence": "unknown",
+          "meaning": "Exact ranks and IDs of individual records, number of levels and integer frequencies per level.",
+          "unit": null
+        },
+        "unchangedShare": {
+          "evidence": "observed",
+          "meaning": "Share of shared records in the same tier whose rank is unchanged. Estimated from the orange bar in fixed images.",
+          "unit": "0–1 display fraction"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Position above or below baseline and bar length",
+          "evidence": "paper",
+          "fields": [
+            "bins[].value",
+            "heightScale"
+          ],
+          "mapping": "Improvements appear above and declines below. Vertical length shows change magnitude."
+        },
+        {
+          "channel": "Total width and width of each local share",
+          "evidence": "paper",
+          "fields": [
+            "bins[].share",
+            "unchangedShare",
+            "cellWidth",
+            "layout"
+          ],
+          "mapping": "Total width uses the shared item count divided by the current tier count. Orange denotes zero change. The sorted layout places it between gains and losses. The symmetric layout splits each side in half."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The background and time axis provide orientation. Stripes reproduce the printed strokes.",
+          "role": "Tier flow background, stripes and external time labels"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "RankExplorer: Visualization of Ranking Changes in Large Time Series Data",
+          "page": 5,
+          "figure": 6,
+          "pdfSha256": "adfb7e6e9b1f3830dceac0b0efe88024de560667ef3fe6ea9686ebea9563cde8"
+        },
+        {
+          "paper": "RankExplorer: Visualization of Ranking Changes in Large Time Series Data",
+          "page": 5,
+          "figure": 7,
+          "pdfSha256": "adfb7e6e9b1f3830dceac0b0efe88024de560667ef3fe6ea9686ebea9563cde8"
+        },
+        {
+          "paper": "RankExplorer: Visualization of Ranking Changes in Large Time Series Data",
+          "page": 7,
+          "figure": 13,
+          "pdfSha256": "adfb7e6e9b1f3830dceac0b0efe88024de560667ef3fe6ea9686ebea9563cde8"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "rank-explorer-changes",
+        "options": {},
+        "example": {
+          "bins": [
+            {
+              "value": 8.656219482421875,
+              "share": 0.03297761452188479
+            },
+            {
+              "value": 14.486351013183594,
+              "share": 0.03297761452188479
+            },
+            {
+              "value": 18.549667358398438,
+              "share": 0.03297761452188479
+            },
+            {
+              "value": 8.829360961914062,
+              "share": 0.03297761452188479
+            },
+            {
+              "value": 14.51776123046875,
+              "share": 0.03297761452188479
+            },
+            {
+              "value": -4.981269836425781,
+              "share": 0.03297761452188479
+            },
+            {
+              "value": -4.962532043457031,
+              "share": 0.03297761452188479
+            },
+            {
+              "value": -5.093864440917969,
+              "share": 0.03297761452188479
+            },
+            {
+              "value": -10.603294372558594,
+              "share": 0.03297761452188479
+            },
+            {
+              "value": -11.236228942871094,
+              "share": 0.03297761452188479
+            },
+            {
+              "value": -14.431358337402344,
+              "share": 0.03297761452188479
+            },
+            {
+              "value": -5.00048828125,
+              "share": 0.03297761452188479
+            },
+            {
+              "value": -5.00048828125,
+              "share": 0.03297761452188479
+            },
+            {
+              "value": -5.070701599121094,
+              "share": 0.03297761452188479
+            },
+            {
+              "value": -10.568748474121094,
+              "share": 0.03297761452188479
+            },
+            {
+              "value": -11.630783081054688,
+              "share": 0.03297761452188479
+            }
+          ],
+          "unchangedShare": 0.4531156689243318
+        },
+        "encoding": "Show the distribution of rank changes and the share of unchanged ranks, using the same denominator for all members of a tier.\nImprovements are positive and appear above the baseline. Declines are negative and appear below it. Bar height is proportional to the absolute rank change and width to the share.\nThe orange baseline block has width unchangedShare × cellWidth. Place it between declines and improvements in the sorted layout and at the center in the symmetric layout.\nRetain the layout mode, shading, stripes, baseline and working frame from the Fig. 6 reference. Use the respective fixed reference layouts when comparing sorted and symmetric compression.\nScope. Fig. 6 and §4.3.3. Show rank changes for members common to the same tier, with negative values at lower left, positive values at upper right and unchanged ranks straddling the midline. Score only data marks. Keep explanatory arrows and annotations separate.\nFixed style in display units {\"barFillRatio\":0.8072822133732687,\"baselineGap\":11.278228759765625,\"cellWidth\":268.18359375,\"center\":[139.32763671875,85.46199035644531],\"frame\":[279,154],\"heightScale\":4,\"stripePitch\":8.84405517578125,\"zeroThickness\":11.27825927734375}. Use #79997a for change bars and the baseline and #bc603d for the unchanged block. Arrange declines in ascending order to the left of the central baseline segment and improvements in ascending order to its right. Tile vertical stripes at stripePitch starting at the first bar on each side. The visible fraction is barFillRatio.",
+        "input": "{ \"bins\": Array<{ \"value\": number; \"share\": number }>; \"unchangedShare\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { bins: { value: number; share: number }[]; unchangedShare: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Changes are finite and nonzero, bounded by visible frame height. Changed and unchanged shares together cannot exceed one.\",\"fields\":{\"bins\":{\"items\":{\"fields\":{\"share\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"value\":{\"excludedValues\":[0],\"max\":19.705718994140625,\"min\":-15.474723815917969,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":64,\"minItems\":0,\"type\":\"array\"},\"unchangedShare\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"relativeCaps\":[{\"max\":1.000000001,\"paths\":[[\"bins\",\"*\",\"share\"],[\"unchangedShare\"]],\"sum\":true}],\"states\":{\"empty\":\"Empty bins leave only the unchanged block or a blank window if unchangedShare is zero.\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"A 0 share gives no shape. Put zero changes in a separate orange block.\"}},\"fields\":{\"bins\":{\"meaning\":\"Nonzero rank changes and their shares in the current layer\",\"unit\":\"Signed changes and 0–1 shares\"},\"unchangedShare\":{\"meaning\":\"Fraction of the current layer unchanged between adjacent times\",\"unit\":\"0–1 share\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "bins": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 64,
+            "items": {
+              "type": "object",
+              "fields": {
+                "value": {
+                  "type": "number",
+                  "min": -15.474723815917969,
+                  "max": 19.705718994140625,
+                  "excludedValues": [
+                    0
+                  ]
+                },
+                "share": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                }
+              }
+            }
+          },
+          "unchangedShare": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Changes are finite and nonzero, bounded by visible frame height. Changed and unchanged shares together cannot exceed one.",
+        "states": {
+          "zero": "A 0 share gives no shape. Put zero changes in a separate orange block.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Empty bins leave only the unchanged block or a blank window if unchangedShare is zero."
+        },
+        "relativeCaps": [
+          {
+            "paths": [
+              [
+                "bins",
+                "*",
+                "share"
+              ],
+              [
+                "unchangedShare"
+              ]
+            ],
+            "max": 1.000000001,
+            "sum": true
+          }
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "adfb7e6e9b1f-p005-33f273a8d4:1",
+        "referenceSource": {
+          "id": "adfb7e6e9b1f-p005-33f273a8d4:1",
+          "paper": "RankExplorer: Visualization of Ranking Changes in Large Time Series Data",
+          "page": 5,
+          "figure": 6,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          16,
+          53,
+          191,
+          207
+        ],
+        "bundle": "bundles/1dd4a89ae45fe617755b86abe4bb3a46ca8d8f040e3db999a0c0d4f67386e49a.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "rank-explorer-changes",
+          "style": {
+            "data": {
+              "mode": "changes",
+              "center": [
+                139.32763671875,
+                85.46199035644531
+              ],
+              "cellWidth": 268.18359375,
+              "heightScale": 4,
+              "layout": "sorted",
+              "barFillRatio": 0.8072822133732687,
+              "zeroThickness": 11.27825927734375,
+              "baselineGap": 11.278228759765625,
+              "profile": "diagram",
+              "frame": [
+                279,
+                154
+              ],
+              "stripePitch": 8.84405517578125
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "4c57b82971aa02e31e4ca1d1e91a3016684e5ea218cb39d9979a1d681d995440",
+        "imageSHA256": "5860b4acee9a9a74120a5ac67cc0cada0f751492bcec1049eb14917e1b7f7df1"
+      }
+    }
+  }
+}

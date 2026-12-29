@@ -15,7 +15,7 @@ const g = computed(() => result.value.geometry)
 
 <template>
   <svg v-if="g" :viewBox="`0 0 ${g.frame.join(' ')}`" xmlns="http://www.w3.org/2000/svg" overflow="hidden"
-    role="img" aria-label="NFTracer 利益相关者共现 glyph" :data-input-kind="g.inputKind"
+    role="img" aria-label="NFTracer stakeholder co-occurrence glyph" :data-input-kind="g.inputKind"
     :data-source-key="g.sourceKey" :data-nftracer-variant="g.variant" :data-state="g.state"
     :data-total-count="g.totalCount" :data-count-radius="g.quantityRadius">
     <rect :width="g.frame[0]" :height="g.frame[1]" fill="white" data-nftracer-background />

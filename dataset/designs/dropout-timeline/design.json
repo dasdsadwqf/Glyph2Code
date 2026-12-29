@@ -1,0 +1,273 @@
+{
+  "designId": "dropout-timeline",
+  "description": {
+    "label": "DropoutSeer · Weekly activity",
+    "checkedComponent": "DropoutGlyph.vue",
+    "verifiedInstances": 81,
+    "semantics": {
+      "summary": "Each weekly activity glyph summarizes a learner subgroup’s video viewing, click composition, and assignment performance for one week.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One learner subgroup’s activity in one week of a course."
+      },
+      "fields": {
+        "dropout.group": {
+          "evidence": "observed",
+          "meaning": "Top-to-bottom row position locating the subgroup within a panel. Original learner membership is unknown.",
+          "unit": "Row position starting at 1"
+        },
+        "dropout.panel": {
+          "evidence": "observed",
+          "meaning": "Timeline panel labels a, b, and c in Figure 7.",
+          "unit": null
+        },
+        "dropout.week": {
+          "evidence": "observed",
+          "meaning": "Course week from left to right.",
+          "unit": "Cycles"
+        },
+        "values.assignment": {
+          "evidence": "observed",
+          "meaning": "Whether an outer assignment score mark can be located. Historical null means the layer was not recovered in the original window.",
+          "unit": null
+        },
+        "values.assignment.arcEnd": {
+          "evidence": "implementation",
+          "meaning": "Outer arc endpoint. For an incomplete circle draw the upper tick at the endpoint.",
+          "unit": "0–1 fraction of circumference"
+        },
+        "values.assignment.lowerTick": {
+          "evidence": "observed",
+          "meaning": "Relative position of the lower-score tick. Historical null means the tick could not be identified reliably.",
+          "unit": "0–1 fraction of circumference"
+        },
+        "values.assignment.mean": {
+          "evidence": "observed",
+          "meaning": "Relative mean score position indicated by the outer black dot. Historical values are estimated from its angle.",
+          "unit": "0–1 fraction of circumference"
+        },
+        "values.assignment.radius": {
+          "evidence": "observed",
+          "meaning": "Drawing radius for the assignment arc and score dot.",
+          "unit": "Display length units"
+        },
+        "values.clickShares": {
+          "evidence": "observed",
+          "meaning": "Nonnegative weights for four click actions. Historical values are estimated from sector angles.",
+          "unit": "Dimensionless relative weights"
+        },
+        "values.innerRadius": {
+          "evidence": "observed",
+          "meaning": "The inner radius encodes the standard deviation of the number of videos watched within the subgroup. Historical values come from radius measurements in the original figure.",
+          "unit": "Display length units"
+        },
+        "values.outerRadius": {
+          "evidence": "observed",
+          "meaning": "Outer radius encoding mean number of videos watched by the subgroup. Historical values measure the source radius.",
+          "unit": "Display length units"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Outer and inner ring radii",
+          "evidence": "paper",
+          "fields": [
+            "values.outerRadius",
+            "values.innerRadius"
+          ],
+          "mapping": "Outer radius gives the mean video count and inner radius its standard deviation. Ring width helps assess how concentrated viewing activity is within the subgroup."
+        },
+        {
+          "channel": "Category sector colors",
+          "evidence": "paper",
+          "fields": [
+            "values.clickShares"
+          ],
+          "mapping": "The Figure 1 legend uses teal for play, yellow for pause, coral red for replay, and blue for skip."
+        },
+        {
+          "channel": "Sector angle",
+          "evidence": "implementation",
+          "fields": [
+            "values.clickShares"
+          ],
+          "mapping": "Allocate 360° clockwise from the top in proportion to nonnegative weights. Historical shares are estimated from the visible angles of four colored sectors."
+        },
+        {
+          "channel": "Outer arc, dot, and ticks",
+          "evidence": "paper",
+          "fields": [
+            "values.assignment",
+            "values.assignment.mean",
+            "values.assignment.lowerTick",
+            "values.assignment.arcEnd"
+          ],
+          "mapping": "Assignment scores appear as circular progress relative to full marks. The black dot shows the mean and ticks locate the standard deviation bounds. Historical inputs retain readable angles only, with no score samples or separate standard deviation values."
+        },
+        {
+          "channel": "Timeline row and column position",
+          "evidence": "paper",
+          "fields": [
+            "dropout.group",
+            "dropout.week"
+          ],
+          "mapping": "Each row represents a learner subgroup and each column a successive teaching week."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Radius only positions the outer layer. Angle encodes assignment score.",
+          "role": "Assignment arc radius"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "If only assignment marks are present, show a neutral gray location dot. A missing source ring establishes only that reliable colored regions were not detected.",
+          "role": "Center when no click ring is discernible"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Headcount bars at timeline ends and adjacent time cells belong to the layout outside the weekly glyph.",
+          "role": "Subgroup headcount bars and adjacent guides"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "DropoutSeer: Visualizing learning patterns in Massive Open Online Courses for dropout reasoning and prediction",
+          "page": 1,
+          "figure": 1,
+          "panel": "B"
+        },
+        {
+          "paper": "DropoutSeer: Visualizing learning patterns in Massive Open Online Courses for dropout reasoning and prediction",
+          "page": 6,
+          "figure": 4,
+          "panel": "c"
+        },
+        {
+          "paper": "DropoutSeer: Visualizing learning patterns in Massive Open Online Courses for dropout reasoning and prediction",
+          "page": 8,
+          "figure": 7
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "dropout-timeline",
+        "options": {},
+        "example": {
+          "clickShares": [
+            0.352778,
+            0.369444,
+            0.047222,
+            0.230556
+          ],
+          "outerRadius": 23.39,
+          "innerRadius": 5.0,
+          "assignment": {
+            "mean": 0.6465,
+            "arcEnd": 0.8889,
+            "lowerTick": 0.4236
+          }
+        },
+        "encoding": "Draw one learner group in a single course week. Use a fixed 78×78 SVG with viewBox -39 -39 78 78 and center (0,0). Outer ring radius represents the mean number of videos watched and inner radius the corresponding standard deviation. Inputs are printed proportions with unknown exact units. Normalize the four click weights and draw clockwise from due north in order, teal #8dd3c7 for play, yellow #fff66c for pause, coral #fb8072 for replay, and blue #377eb8 for skip. Use a dark gray #333 assignment track of radius outer radius+5.2 and width 1.65. Mark the mean with a black #222 dot of radius 4.3. Sweep the arc clockwise from due north to arcEnd. Draw visible ticks from track radius−2 to track radius+3.5, using lowerTick for the lower bound and arcEnd for the upper bound. Omit the upper tick for a full turn. If assignment data are missing draw only the click layer. Assignment values are fractions of a turn. Spacing and angles are display measurements only. Exclude course week, group identity, and neighboring horizontal links belonging to the external view.",
+        "input": "{ \"outerRadius\": number; \"innerRadius\": number; \"clickShares\": Array<number>; \"assignment\": { \"mean\": number; \"arcEnd\": number; \"lowerTick\": number | null } | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {outerRadius:number;innerRadius:number;clickShares:number[];assignment:{mean:number;arcEnd:number;lowerTick:number|null}|null}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"The anchor is a weekly activity plot with video views. Outer radius ranges from 14 to 24 and inner radius from 0 to 12. The four click weights must each be in [0,1]. Normalize them before drawing. Assignment data are optional. When present, the visible lower tick ≤ mean ≤ arc end, each expressed as a fraction of a full turn. Derive the assignment radius from the outer radius and a fixed gap.\",\"fields\":{\"assignment\":{\"fields\":{\"arcEnd\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"lowerTick\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"mean\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"nullable\":true,\"orderedKeys\":[\"lowerTick\",\"mean\",\"arcEnd\"],\"type\":\"object\"},\"clickShares\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"innerRadius\":{\"max\":12,\"min\":0,\"type\":\"number\"},\"outerRadius\":{\"max\":24,\"min\":14,\"type\":\"number\"}},\"referenceGuard\":\"dropout-timeline\",\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Assignment data may be absent or lack only the lower tick.\",\"zero\":\"Zero inner radius fills to the center. Omit segments for zero click weights and the click ring for all-zero weights.\"}},\"fields\":{\"assignment\":{\"meaning\":\"Display fractions for the mean assignment percentage angle and two visible dispersion bounds. Offset the assignment track outward by 5.2 units.\",\"unit\":\"Angular fractions and display lengths\"},\"clickShares\":{\"meaning\":\"Nonnegative relative amounts of play, pause, replay and skip actions\",\"unit\":\"Relative proportion\"},\"innerRadius\":{\"meaning\":\"Radius proxy for the standard deviation of the number of videos watched\",\"unit\":\"Display length\"},\"outerRadius\":{\"meaning\":\"Radius proxy for the mean number of videos watched\",\"unit\":\"Display length\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "outerRadius": {
+            "type": "number",
+            "min": 14,
+            "max": 24
+          },
+          "innerRadius": {
+            "type": "number",
+            "min": 0,
+            "max": 12
+          },
+          "clickShares": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "assignment": {
+            "type": "object",
+            "fields": {
+              "mean": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              "arcEnd": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              "lowerTick": {
+                "type": "number",
+                "min": 0,
+                "max": 1,
+                "nullable": true
+              }
+            },
+            "nullable": true,
+            "orderedKeys": [
+              "lowerTick",
+              "mean",
+              "arcEnd"
+            ]
+          }
+        },
+        "constraints": "The anchor is a weekly activity plot with video views. Outer radius ranges from 14 to 24 and inner radius from 0 to 12. The four click weights must each be in [0,1]. Normalize them before drawing. Assignment data are optional. When present, the visible lower tick ≤ mean ≤ arc end, each expressed as a fraction of a full turn. Derive the assignment radius from the outer radius and a fixed gap.",
+        "states": {
+          "zero": "Zero inner radius fills to the center. Omit segments for zero click weights and the click ring for all-zero weights.",
+          "null": "Assignment data may be absent or lack only the lower tick.",
+          "missing": "Reject",
+          "empty": "Reject"
+        },
+        "referenceGuard": "dropout-timeline"
+      },
+      "reference": {
+        "frozenAnchor": "71d3e58d2fd6-p008-50622199fd:1",
+        "referenceSource": {
+          "id": "71d3e58d2fd6-p008-50622199fd:1",
+          "paper": "DropoutSeer: Visualizing learning patterns in Massive Open Online Courses for dropout reasoning and prediction",
+          "page": 8,
+          "figure": 7,
+          "panel": "c"
+        },
+        "referenceRectangle": [
+          101.03,
+          357.07,
+          128.97,
+          381.69
+        ],
+        "bundle": "bundles/4661066db1e405d8e6f1ece2ae401645613d6a8a3b02d8fba6f33529b3b45e48.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "dropout-timeline",
+          "style": {
+            "values": {},
+            "fitViewport": true,
+            "assignmentClearance": 5.2
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "60b034076894992d70aeed9e80a484849ea7c05166c0497aece86f3999635578",
+        "imageSHA256": "7fd78975730468dcb76e31b7108aa9537a8b9bf661c68b2902146276dff116b6"
+      }
+    }
+  }
+}

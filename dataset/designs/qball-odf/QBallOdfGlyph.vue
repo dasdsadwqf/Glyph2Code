@@ -14,7 +14,7 @@ watchPostEffect(()=>{
 </script>
 
 <template>
-  <canvas ref="canvas" :width="data.frame[0]" :height="data.frame[1]" role="img" aria-label="Q-ball 球谐方向分布"
+  <canvas ref="canvas" :width="data.frame[0]" :height="data.frame[1]" role="img" aria-label="Q-ball spherical harmonic orientation distribution"
     class="qball-odf" />
 </template>
 

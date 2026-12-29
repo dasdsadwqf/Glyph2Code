@@ -1,0 +1,279 @@
+{
+  "designId": "qvis-flower",
+  "description": {
+    "label": "QVis · Cluster query petals",
+    "checkedComponent": "QvisFlowerGlyph.vue",
+    "verifiedInstances": 49,
+    "semantics": {
+      "summary": "Petals show query match proportions in a two-dimensional cluster projection.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One K-means cluster in the set search space. One window may crop multiple independent flower glyphs."
+      },
+      "fields": {
+        "data.clusters[].center": {
+          "evidence": "observed",
+          "meaning": "Display coordinates of each cluster center in the two-dimensional UMAP projection, registered to the original image in fixed windows.",
+          "unit": "Display pixels"
+        },
+        "data.clusters[].centerRadius": {
+          "evidence": "observed",
+          "meaning": "Display radius of the central black dot in the fixed window. There is no evidence that its area encodes cluster size.",
+          "unit": "Display pixels"
+        },
+        "data.clusters[].guideRadius": {
+          "evidence": "observed",
+          "meaning": "Display scale of each cluster's radial query guides. Historical values are estimated from the gray source guides.",
+          "unit": "Display pixels"
+        },
+        "data.clusters[].matches[]": {
+          "evidence": "observed",
+          "meaning": "Fraction of cluster samples matching the query. Current values are estimated from visible petal depth relative to the scale. A zero slot means no distinct petal was identified during extraction.",
+          "unit": "0–1 display ratio"
+        },
+        "data.colors[]": {
+          "evidence": "observed",
+          "meaning": "Colors recorded in query slot order in the current panel. Users may name queries and set colors.",
+          "unit": "sRGB"
+        },
+        "data.frame": {
+          "evidence": "observed",
+          "meaning": "Fixed window width and height preserving the registered publication frame.",
+          "unit": "Display pixels"
+        },
+        "data.guideWidth": {
+          "evidence": "implementation",
+          "meaning": "Display stroke width of gray query-slot guides.",
+          "unit": "Display pixels"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Two-dimensional position",
+          "evidence": "paper",
+          "fields": [
+            "data.clusters[].center"
+          ],
+          "mapping": "Place each cluster center at its projected UMAP position. The original projection and clustering use a learned similarity measure."
+        },
+        {
+          "channel": "Query direction and color",
+          "evidence": "paper",
+          "fields": [
+            "data.colors[]",
+            "data.clusters[].matches[]"
+          ],
+          "mapping": "Queries define petal dimensions. The component spaces directions evenly in the registered color order. Color identifies the query slot."
+        },
+        {
+          "channel": "Radial petal length",
+          "evidence": "implementation",
+          "fields": [
+            "data.clusters[].matches[]",
+            "data.clusters[].guideRadius"
+          ],
+          "mapping": "The component multiplies guide radius by the query match proportion to draw each petal. Original window proportions are estimated only from visible lengths."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Show slot directions, reference scale and center. The black dot radius is a display proxy.",
+          "role": "Gray guides and black dot"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "External contours indicate query match density and sample thumbnails show individual members. Both belong to the projection context.",
+          "role": "Contours, illustrations and interface views"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Raw match counts, totals, query thresholds, member identities and projected data coordinates by cluster are unavailable.",
+          "role": "Original queries and member data"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "QVis: Query-Based Visual Analysis of Multiscale Patterns in Spatiotemporal Ensembles",
+          "page": 6,
+          "figure": null
+        },
+        {
+          "paper": "QVis: Query-Based Visual Analysis of Multiscale Patterns in Spatiotemporal Ensembles",
+          "page": 8,
+          "figure": 9
+        },
+        {
+          "paper": "QVis: Query-Based Visual Analysis of Multiscale Patterns in Spatiotemporal Ensembles",
+          "page": 8,
+          "figure": 11
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "qvis-flower",
+        "options": {
+          "colors": [
+            "#9467bd",
+            "#bcbd22",
+            "#2ca02c",
+            "#d62728",
+            "#17becf",
+            "#8c564b",
+            "#1f77b4"
+          ]
+        },
+        "example": {
+          "matches": [
+            [
+              0.0,
+              0.9711,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.8864,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "encoding": "Show match proportions for seven query slots in each of two fixed projected clusters in the same figure.\nDraw a separate petal for each slot. Its length is the cluster's guide radius times the slot proportion. Scale the Bézier control points proportionally to length. Angles equal slot index × 360°/7 and increase clockwise from the right. Use the frozen query palette.\nUse a white 176 × 143 SVG. The cluster centers are (55.75,63.19) and (147.93,86.07), with guide radii 36 and 23. Draw equally spaced gray radial guides first, then the petals and black center dots of fixed radius. This test fixes the centers that UMAP positions in the original system.\nScope. The fixed scene with two nearby projected clusters in Fig. 11(C1). Each of the seven petals independently encodes query matches as a proportion of total cluster size. Exclude the actual match counts and surrounding contour lines.",
+        "input": "{ \"matches\": Array<Array<number>> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { matches: [number[], number[]] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Each of the two clusters has seven independent fractions. Row sums need not equal 1 because a sample may match several queries. The frozen layout specifies the center, guide radius and colors by column.\",\"fields\":{\"matches\":{\"items\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":7,\"minItems\":7,\"type\":\"array\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject empty records and arrays.\",\"missing\":\"Reject omitted fields. Do not inherit record values from the frozen layout.\",\"null\":\"Reject without substituting zero or example values.\",\"zero\":\"0 omits only the petal in that slot. Retain guides and center point.\"}},\"fields\":{\"matches\":{\"meaning\":\"Each of the two rows represents a K-means cluster. Seven columns in fixed query order give the fraction of cluster samples matching each query.\",\"unit\":\"Fraction (0–1)\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "matches": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "array",
+              "minItems": 7,
+              "maxItems": 7,
+              "items": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            }
+          }
+        },
+        "constraints": "Each of the two clusters has seven independent fractions. Row sums need not equal 1 because a sample may match several queries. The frozen layout specifies the center, guide radius and colors by column.",
+        "states": {
+          "zero": "0 omits only the petal in that slot. Retain guides and center point.",
+          "null": "Reject without substituting zero or example values.",
+          "missing": "Reject omitted fields. Do not inherit record values from the frozen layout.",
+          "empty": "Reject empty records and arrays."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "1625d003ee36-p008-810825fb21:1",
+        "referenceSource": {
+          "id": "1625d003ee36-p008-810825fb21:1",
+          "paper": "QVis: Query-Based Visual Analysis of Multiscale Patterns in Spatiotemporal Ensembles",
+          "page": 8,
+          "figure": 11,
+          "panel": "C1"
+        },
+        "referenceRectangle": [
+          574.343017578125,
+          484.8684387207031,
+          631.4732666015625,
+          531.133544921875
+        ],
+        "bundle": "bundles/5c351ba9390d7ff59806dcdb778e8ad66b1d020ef8aec285152e7e84be1a1eee.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "qvis-flower",
+          "style": {
+            "frame": [
+              176,
+              143
+            ],
+            "colors": [
+              "#9467bd",
+              "#bcbd22",
+              "#2ca02c",
+              "#d62728",
+              "#17becf",
+              "#8c564b",
+              "#1f77b4"
+            ],
+            "clusters": [
+              {
+                "center": [
+                  55.75,
+                  63.19
+                ],
+                "guideRadius": 36.0,
+                "centerRadius": 3.19,
+                "matches": [
+                  0.0,
+                  0.9711,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "center": [
+                  147.93,
+                  86.07
+                ],
+                "guideRadius": 23.0,
+                "centerRadius": 3.09,
+                "matches": [
+                  0.0,
+                  0.8864,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            ],
+            "guideWidth": 0.92,
+            "sourceEvidence": {
+              "xref": 471,
+              "nativeOrigin": [
+                443,
+                101
+              ],
+              "matches": "visible petal depth relative to guide"
+            }
+          },
+          "options": {
+            "colors": [
+              "#9467bd",
+              "#bcbd22",
+              "#2ca02c",
+              "#d62728",
+              "#17becf",
+              "#8c564b",
+              "#1f77b4"
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ef1d7cf31ada92935997f7cd8f50afe4a607a11150399d67fcea612702ab6ec1",
+        "imageSHA256": "59a839886d1f357bda9e73409e4540f984ecf3a0ad8a5f5d9e4ce9769daced50"
+      }
+    }
+  }
+}

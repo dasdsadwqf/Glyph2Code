@@ -6,7 +6,7 @@ const result=computed(()=>{try{return {g:innovationNodeGeometry(props.data),erro
 </script>
 <template>
   <p v-if="result.error" role="status">{{result.error}}</p>
-  <svg v-else :viewBox="result.g!.viewBox.join(' ')" role="img" aria-label="InnovationInsights 论文集合 glyph" :data-innovation-status="result.g!.status" :data-citation-state="result.g!.citations">
+  <svg v-else :viewBox="result.g!.viewBox.join(' ')" role="img" aria-label="InnovationInsights paper set glyph" :data-innovation-status="result.g!.status" :data-citation-state="result.g!.citations">
     <defs v-if="data.softness"><filter :id="filterId" filterUnits="userSpaceOnUse" :x="result.g!.viewBox[0]" :y="result.g!.viewBox[1]" :width="result.g!.viewBox[2]" :height="result.g!.viewBox[3]" color-interpolation-filters="sRGB"><feGaussianBlur :stdDeviation="data.softness"/></filter></defs>
     <g :filter="data.softness?`url(#${filterId})`:undefined">
       <rect v-if="data.tile" :x="data.tile[0]" :y="data.tile[1]" :width="data.tile[2]" :height="data.tile[3]" :rx="data.tile[4]" :fill="data.colors.tile" data-innovation-container/>

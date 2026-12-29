@@ -1,0 +1,260 @@
+{
+  "designId": "geo-propagation",
+  "description": {
+    "label": "Geographic Propagation · Regional time grid",
+    "checkedComponent": "GeoPropagationGlyph.vue",
+    "verifiedInstances": 16,
+    "semantics": {
+      "summary": "Small regional time grids on a map show propagation. Each cell represents a time step. Blue intensity encodes occurrence count and white indicates zero. A border marks the current time cell.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Consecutive time steps for one region in one propagation experiment."
+      },
+      "fields": {
+        "data.cell": {
+          "evidence": "observed",
+          "meaning": "Common width and height of each cell.",
+          "unit": "Display pixels"
+        },
+        "data.columns": {
+          "evidence": "observed",
+          "meaning": "Number of time cells per row. Fig. 1 uses 3 columns and Fig. 2 uses 7.",
+          "unit": null
+        },
+        "data.frame": {
+          "evidence": "implementation",
+          "meaning": "Display frame dimensions of the current regional grid.",
+          "unit": "Display pixels"
+        },
+        "data.gridColor": {
+          "evidence": "implementation",
+          "meaning": "Regular grid edge color.",
+          "unit": null
+        },
+        "data.gridWidth": {
+          "evidence": "implementation",
+          "meaning": "Regular grid stroke width.",
+          "unit": "Display pixels"
+        },
+        "data.origin": {
+          "evidence": "observed",
+          "meaning": "Top-left coordinates of the first registered time cell.",
+          "unit": "Display pixels"
+        },
+        "data.palette": {
+          "evidence": "implementation",
+          "meaning": "Full Lab endpoints specified in the paper or shared Lab endpoints calibrated for each figure.",
+          "unit": null
+        },
+        "data.positiveDomain": {
+          "evidence": "implementation",
+          "meaning": "Displayed positive color scale endpoints. Historical examples use a normalized range of 1–2.",
+          "unit": null
+        },
+        "data.selected": {
+          "evidence": "implementation",
+          "meaning": "Selected rendered cell index starting at 1. A value of −1 hides the selection border.",
+          "unit": "1-based cell index"
+        },
+        "data.selectionColor": {
+          "evidence": "observed",
+          "meaning": "Current cell border color.",
+          "unit": null
+        },
+        "data.selectionWidth": {
+          "evidence": "implementation",
+          "meaning": "Width of the separate stroke around the current cell.",
+          "unit": "Display pixels"
+        },
+        "data.valuesUnit": {
+          "evidence": "implementation",
+          "meaning": "Optional display unit label. With author data the time cell tooltip shows occurrence counts.",
+          "unit": null
+        },
+        "data.values[]": {
+          "evidence": "inferred",
+          "meaning": "Occurrence amounts by time step in row-major order. Earlier inputs recover positive display values from the published blue scale and assign zero to white cells.",
+          "unit": "Occurrence count or dimensionless display proxy"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Time cell position",
+          "evidence": "paper",
+          "fields": [
+            "data.values[]",
+            "data.columns"
+          ],
+          "mapping": "Arrange time steps chronologically in row-major order. Each grid represents just one region."
+        },
+        {
+          "channel": "Blue color scale per cell",
+          "evidence": "paper",
+          "fields": [
+            "data.values[]",
+            "data.positiveDomain",
+            "data.palette"
+          ],
+          "mapping": "The paper interpolates positive values in CIE L*a*b from light blue #c6dbef to dark blue #08306b. White means zero. Historical instances retain a common scale per figure."
+        },
+        {
+          "channel": "Current cell border",
+          "evidence": "paper",
+          "fields": [
+            "data.selected",
+            "data.selectionColor",
+            "data.selectionWidth"
+          ],
+          "mapping": "A black outline indicates the current time. Selecting a region's time cell in the paper's system synchronizes that time across other regions."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Map lines provide geographic context. Red circles and leaders are reading aids in the paper.",
+          "role": "Map lines and external red circles"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "All sixteen crops from Figs. 1(c) and 2(c) retain historical display proxies and provide registered integer sequences from the authors and region names. Original dates are unknown.",
+          "role": "Original records"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "A Comparison of Geographical Propagation Visualizations",
+          "page": 1,
+          "figure": 1,
+          "panel": "c"
+        },
+        {
+          "paper": "A Comparison of Geographical Propagation Visualizations",
+          "page": 3,
+          "figure": null
+        },
+        {
+          "paper": "A Comparison of Geographical Propagation Visualizations",
+          "page": 4,
+          "figure": 2,
+          "panel": "c"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "geo-propagation",
+        "options": {},
+        "example": {
+          "values": [
+            0,
+            2,
+            8,
+            21,
+            30,
+            44,
+            49,
+            52,
+            51
+          ],
+          "selected": 6
+        },
+        "encoding": "Assign each input number to one cell of a three-by-three grid, left to right and top to bottom. Use white for zero. Otherwise set t=(n−1)/69, interpolate the two displayed Lab scale endpoints channel by channel and convert to D65 sRGB. Set v=(L+16)/116, X=.95047×f(v+a/500), Y=f(v), Z=1.08883×f(v−b/200), where f(x)=x³ for x>6/29 and (x−4/29)×3×(6/29)² otherwise. Use linear RGB matrix  [[3.24045,-1.53714,-.49853],[-.96927,1.87601,.04156],[.05564,-.20403,1.05723]]. For components below .0031308 multiply by 12.92, otherwise apply 1.055×x^(1/2.4)−.055. Clamp, multiply by 255 and round. Fig. 1(c) endpoints  [[86.95358276367188,-0.8077436685562134,-10.77807903289795],[16.246807098388672,6.192777633666992,-22.8221378326416]]. Use a white background and draw each grid edge only once. When selected is −1 show no highlight. For 1–9 add an outline to the corresponding cell without changing its fill. Fixed layout {\"cell\":[13.344695551542923,13.344695551542923],\"columns\":3,\"frame\":[47,46],\"gridColor\":\"#999999\",\"gridWidth\":0.7,\"origin\":[2.201621003947281,2.4889157580265078],\"palette\":\"figure1\",\"positiveDomain\":[1,70],\"selectionColor\":\"#000000\",\"selectionWidth\":1.1,\"valuesUnit\":\"count\"}.\nScope. The single-region Bristle Map time grid and color scale description in Fig. 1(c). Scoring switches to ICA region `:13` in the same panel, whose original author records and geographic location have both been independently verified. Frozen anchor `:1` retains its historical identity.",
+        "input": "{ \"values\": Array<number>; \"selected\": -1 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: number[]; selected: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Nine nonnegative integers in chronological order. Fixed three-by-three layout.\",\"fields\":{\"selected\":{\"type\":\"enum\",\"values\":[-1,1,2,3,4,5,6,7,8,9]},\"values\":{\"items\":{\"max\":70,\"min\":0,\"type\":\"integer\"},\"maxItems\":9,\"minItems\":9,\"type\":\"array\"}},\"states\":{\"empty\":\"The nine-cell layout requires nine counts.\",\"missing\":\"Provide counts and a highlight index.\",\"null\":\"Period counts cannot be null.\",\"zero\":\"Zero events give white. Time indexing starts at 1.\"}},\"fields\":{\"selected\":{\"meaning\":\"Selected one-based time cell, or -1 to clear selection.\",\"unit\":\"Time index\"},\"values\":{\"meaning\":\"Propagation event counts over nine periods.\",\"unit\":\"Count\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "min": 0,
+              "max": 70
+            },
+            "minItems": 9,
+            "maxItems": 9
+          },
+          "selected": {
+            "type": "enum",
+            "values": [
+              -1,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        "states": {
+          "zero": "Zero events give white. Time indexing starts at 1.",
+          "null": "Period counts cannot be null.",
+          "missing": "Provide counts and a highlight index.",
+          "empty": "The nine-cell layout requires nine counts."
+        },
+        "constraints": "Nine nonnegative integers in chronological order. Fixed three-by-three layout."
+      },
+      "reference": {
+        "frozenAnchor": "7975b2e67d3e-p001-dc740f7294:1",
+        "referenceSource": {
+          "id": "7975b2e67d3e-p001-dc740f7294:13",
+          "paper": "A Comparison of Geographical Propagation Visualizations",
+          "page": 1,
+          "figure": 1,
+          "panel": "c"
+        },
+        "referenceRectangle": [
+          504,
+          176,
+          532,
+          204
+        ],
+        "bundle": "bundles/cc43d91a3dba4167182d567ca3a283f4d8c949287a1d95fbeb52fb88ac1fbf51.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "geo-propagation",
+          "style": {
+            "data": {
+              "frame": [
+                47,
+                46
+              ],
+              "origin": [
+                2.201621003947281,
+                2.4889157580265078
+              ],
+              "cell": [
+                13.344695551542923,
+                13.344695551542923
+              ],
+              "gridColor": "#999999",
+              "gridWidth": 0.7,
+              "selectionColor": "#000000",
+              "selectionWidth": 1.1,
+              "valuesUnit": "count",
+              "positiveDomain": [
+                1,
+                70
+              ],
+              "palette": "figure1",
+              "columns": 3
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "56ba986c4895f1ec0407f7752b1c0808c1b5b730b361f7c948b25c3fd42c48e1",
+        "imageSHA256": "607c9111ce6867ca81afd7b0191a8db87ba5aac66715fd8f809cb4ae87c272b7"
+      }
+    }
+  }
+}

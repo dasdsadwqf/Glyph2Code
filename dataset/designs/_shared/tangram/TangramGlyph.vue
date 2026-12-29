@@ -14,7 +14,7 @@ const heightBound = computed(() => Math.max(44,durationHeight.value/2+4));
 </script>
 
 <template>
-  <svg :viewBox="`-44 ${-heightBound} 88 ${2*heightBound}`" role="img" aria-label="Tangram 博物馆客流 glyph">
+  <svg :viewBox="`-44 ${-heightBound} 88 ${2*heightBound}`" role="img" aria-label="Tangram museum visitor flow glyph">
     <template v-if="values.mode === 'ratio'">
       <polygon :points="splitTriangle(74,74*values.aspect,false)" fill="#4f81bd" data-tangram-outer />
       <polygon :points="splitTriangle(74*ratioLength,74*values.aspect*ratioLength,false)"

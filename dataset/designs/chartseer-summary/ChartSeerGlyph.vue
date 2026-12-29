@@ -8,7 +8,7 @@ const sectors = computed(() => chartSectors(props.data.fields));
 
 <template>
   <svg class="chartseer-glyph" :viewBox="`0 ${data.occluded ? -3 : 0} ${data.frame[0]} ${data.frame[1]+(data.occluded ? 3 : 0)}`"
-    role="img" aria-label="ChartSeer 图表摘要">
+    role="img" aria-label="ChartSeer chart summary">
     <rect :y="data.occluded ? -3 : 0" width="100%" height="100%" fill="white" />
     <circle :cx="data.center[0]" :cy="data.center[1]" r="10.15" fill="white" />
     <circle v-if="data.selected" :cx="data.center[0]" :cy="data.center[1]" r="11.2"

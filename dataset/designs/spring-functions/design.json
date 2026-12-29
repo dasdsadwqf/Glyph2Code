@@ -1,0 +1,160 @@
+{
+  "designId": "spring-functions",
+  "description": {
+    "label": "SpringLS · Optimal function combination",
+    "checkedComponent": "SpringFunctionGlyph.vue",
+    "verifiedInstances": 144,
+    "semantics": {
+      "summary": "Shape and fill identify the threshold and weighting function pair with minimum total error at a fixed spring constant and sharpness grid position.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A parameter grid test position in the LeVeque deformation and tracking benchmark. Each glyph identifies the best-performing H/W pair at that position."
+      },
+      "fields": {
+        "spring.column": {
+          "evidence": "observed",
+          "meaning": "Column number from left to right in the Fig. 11 grid, locating the source instance.",
+          "unit": "Column"
+        },
+        "spring.row": {
+          "evidence": "observed",
+          "meaning": "Row number from top to bottom in the Fig. 11 grid, locating the source instance.",
+          "unit": "Row"
+        },
+        "spring.sharpness": {
+          "evidence": "inferred",
+          "meaning": "Test value of H sharpness on the vertical axis in Fig. 11, approximated from published ticks and the equally spaced grid.",
+          "unit": null
+        },
+        "spring.springConstant": {
+          "evidence": "inferred",
+          "meaning": "Test spring constant on the horizontal axis in Fig. 11, approximated from published ticks and the equally spaced grid.",
+          "unit": null
+        },
+        "threshold": {
+          "evidence": "paper",
+          "meaning": "Threshold function H category. a denotes Hₐ(x)=x and b denotes Hᵦ(x)=tanh(x).",
+          "unit": null
+        },
+        "weight": {
+          "evidence": "paper",
+          "meaning": "Weighting function W category. a denotes Wₐ(x)=x, b denotes Wᵦ(x)=atanh(x), and c and d are Hermite splines with different constraints.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Shape",
+          "evidence": "paper",
+          "fields": [
+            "threshold"
+          ],
+          "mapping": "An upright triangle denotes Hₐ and a square denotes Hᵦ."
+        },
+        {
+          "channel": "Main fill",
+          "evidence": "paper",
+          "fields": [
+            "weight"
+          ],
+          "mapping": "Blue, green, yellow and red denote Wₐ, Wᵦ, W𝚌 and W𝚍, respectively."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The gray cell behind the mark belongs to the Fig. 11 error field. Darker cells indicate lower minimum total error. The original error value cannot be established from a single window.",
+          "role": "Error grayscale in the time-varying experiment results"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "The horizontal axis varies spring constant and the vertical axis varies sharpness. A thin white outline separates the standalone symbol from its background.",
+          "role": "Horizontal and vertical axes and thin white outline"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Spring Level Sets: A Deformable Model Representation to Provide Interoperability between Meshes and Level Sets",
+          "page": 8,
+          "figure": 8
+        },
+        {
+          "paper": "Spring Level Sets: A Deformable Model Representation to Provide Interoperability between Meshes and Level Sets",
+          "page": 9,
+          "figure": 11
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "spring-functions",
+        "options": {},
+        "example": {
+          "threshold": "b",
+          "weight": "d"
+        },
+        "encoding": "Show the threshold and weighting functions with the lowest total error for one parameter combination in the SpringLS grid.\nDraw an upward-pointing triangle for a and a centered square for b.\nChoose fill by weighting function, using blue for a, green for b, yellow for c and red for d. The fixed RGB values are #0000b3, #00b300, #b3b300 and #b30000, respectively.\nCenter the mark in a 22×22 viewport with a white stroke of width 0.65. The standalone marker omits the original grid's row and column labels, spring constant and sharpness.\nScope. The upper-left red square in Fig. 11 represents threshold function b and weighting function d, which minimize total error at that fixed grid position. Fig. 8 defines the two shapes and four colors. The location is row 1, column 1, with spring constant 0 and sharpness 7. The original error is unknown. The gray total-error layer in Fig. 11 is the grid background. Score only the standalone glyph for an established winning category.",
+        "input": "{ \"threshold\": \"a\" | \"b\"; \"weight\": \"a\" | \"b\" | \"c\" | \"d\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { threshold: \"a\" | \"b\"; weight: \"a\" | \"b\" | \"c\" | \"d\" }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Two threshold classes and four weight classes form eight display combinations. The caller evaluates functions and selects by error. Spring constant and sharpness define the grid axes.\",\"fields\":{\"threshold\":{\"type\":\"enum\",\"values\":[\"a\",\"b\"]},\"weight\":{\"type\":\"enum\",\"values\":[\"a\",\"b\",\"c\",\"d\"]}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"No numeric zero state\"}},\"fields\":{\"threshold\":{\"meaning\":\"Winning threshold function class\",\"unit\":\"Category\"},\"weight\":{\"meaning\":\"Winning weight function class\",\"unit\":\"Category\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "threshold": {
+            "type": "enum",
+            "values": [
+              "a",
+              "b"
+            ]
+          },
+          "weight": {
+            "type": "enum",
+            "values": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        },
+        "constraints": "Two threshold classes and four weight classes form eight display combinations. The caller evaluates functions and selects by error. Spring constant and sharpness define the grid axes.",
+        "states": {
+          "zero": "No numeric zero state",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "1aef892c7da7-p009-afb33759f2:1",
+        "referenceSource": {
+          "id": "1aef892c7da7-p009-afb33759f2:1",
+          "paper": "Spring Level Sets: A Deformable Model Representation to Provide Interoperability between Meshes and Level Sets",
+          "page": 9,
+          "figure": 11,
+          "panel": "row 1, column 1"
+        },
+        "referenceRectangle": [
+          79,
+          57,
+          91,
+          68
+        ],
+        "bundle": "bundles/9c336e01b1b0927fa28ea36ebde415a1572bf799bfc09290a5da9316b6fee9a1.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "spring-functions",
+          "style": {},
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "55f9e8f88bef01758218ad8f9633d0f8d6326d80272b8ceae867d68cd257c2cf",
+        "imageSHA256": "303efad749a61162a4276d325cc0ea84b4cef2d88b0ef8793e90d55254b8ebad"
+      }
+    }
+  }
+}

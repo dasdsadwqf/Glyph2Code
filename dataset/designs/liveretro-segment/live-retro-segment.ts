@@ -75,21 +75,21 @@ export function sectorPath(mark: Sector) {
 
 function validateRecord(r: SegmentRecord) {
   if (r.gpm !== null && !finite(r.gpm) || r.gpmScale !== null && (!pair(r.gpmScale) || r.gpmScale[1] <= r.gpmScale[0])) {
-    throw new Error('GPM 需要有限值和递增的显示范围。');
+    throw new Error('GPM requires finite values and an increasing display range.');
   }
   if (!fraction(r.chronologicalPosition) || r.audio && audioNames.some(name => !fraction(r.audio![name]))) {
-    throw new Error('时间位置和音频显示值须在 0 至 1 之间。');
+    throw new Error('Time positions and audio readings must lie between 0 and 1.');
   }
   if (r.salesPitches && (pitchNames.some(name => !finite(r.salesPitches![name]) || r.salesPitches![name] < 0)
       || !finite(pitchNames.reduce((sum, name) => sum + r.salesPitches![name], 0)))) {
-    throw new Error('六类话术需要非负且可求和的量值。');
+    throw new Error('Six speech categories require summable nonnegative values.');
   }
   if (r.expressions?.some(x => !x.category || !color(x.color) || !finite(x.proportion) || x.proportion < 0)
       || r.expressions && new Set(r.expressions.map(x => x.category)).size !== r.expressions.length
       || r.expressions && !finite(r.expressions.reduce((sum, x) => sum + x.proportion, 0))
       || r.primaryExpression && (!r.primaryExpression.category || !color(r.primaryExpression.color)
         || !finite(r.primaryExpression.intensity) || !fraction(r.primaryExpression.intensity))) {
-    throw new Error('表情分类须唯一并提供有效比例、强度与颜色。');
+    throw new Error('Expression categories must be unique with valid proportions, intensities and colors.');
   }
 }
 
@@ -173,17 +173,17 @@ function recordMarks(variant: LiveRetroVariant, r: SegmentRecord): LiveRetroMark
 }
 
 export function liveRetroScene(input: LiveRetroInput) {
-  if (!['A', 'B', 'C'].includes(input.variant)) throw new Error('未知片段 glyph 变体。');
+  if (!['A', 'B', 'C'].includes(input.variant)) throw new Error('Unknown segment glyph variant.');
   validateRecord(input.record);
   if (input.inputKind === 'record') {
     return {frame: [160, 160] as Point, transform: '', marks: recordMarks(input.variant, input.record)};
   }
   if (!pair(input.frame) || input.frame.some(x => x <= 0) || input.nativeToFrame.length !== 6
       || !input.nativeToFrame.every(finite) || input.nativeToFrame[0] <= 0 || input.nativeToFrame[3] <= 0) {
-    throw new Error('原始图片的视窗变换无效。');
+    throw new Error('Invalid original image viewport transform.');
   }
   if (input.marks.some(mark => (mark.fill !== undefined && !color(mark.fill)) || (mark.stroke !== undefined && !color(mark.stroke)))) {
-    throw new Error('原窗图形颜色无效。');
+    throw new Error('Invalid source window colors.');
   }
   return {frame: input.frame, transform: `matrix(${input.nativeToFrame.join(' ')})`, marks: input.marks};
 }

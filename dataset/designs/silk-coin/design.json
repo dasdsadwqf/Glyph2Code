@@ -1,0 +1,179 @@
+{
+  "designId": "silk-coin",
+  "description": {
+    "label": "SilkViser · Transaction coins",
+    "checkedComponent": "SilkCoinGlyph.vue",
+    "verifiedInstances": 16,
+    "semantics": {
+      "summary": "The left and right rim, square hole and copper color of a coin convey four attributes of a Bitcoin transaction.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One Bitcoin transaction in a block or a demonstration coin of the same structure in the design description."
+      },
+      "fields": {
+        "bytes": {
+          "evidence": "observed",
+          "meaning": "Transaction size. The field specifies bytes. For entries missing from the table, infer an equivalent from hole size.",
+          "unit": "Bytes or display equivalent"
+        },
+        "fee": {
+          "evidence": "observed",
+          "meaning": "Transaction fee. The first ten values come from printed fields. Remaining examples use equivalent fees estimated from color.",
+          "unit": "BTC or display equivalent"
+        },
+        "inputs": {
+          "evidence": "observed",
+          "meaning": "Input address count. The first ten entries are transcribed from the printed table and the rest are display proxies.",
+          "unit": "Addresses or display equivalent"
+        },
+        "outputs": {
+          "evidence": "observed",
+          "meaning": "Output address count. The first ten entries are transcribed from the printed table and the rest are display proxies.",
+          "unit": "Addresses or display equivalent"
+        },
+        "sourceEvidence.originalTransaction": {
+          "evidence": "unknown",
+          "meaning": "Original transaction IDs outside the crop and the last five transaction records before any inference from the display.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Blue arc lengths on left and right outer rings",
+          "evidence": "paper",
+          "fields": [
+            "inputs",
+            "outputs"
+          ],
+          "mapping": "Left ring fill increases with input address count. Right ring fill corresponds to output address count."
+        },
+        {
+          "channel": "Central square hole size",
+          "evidence": "paper",
+          "fields": [
+            "bytes"
+          ],
+          "mapping": "More transaction bytes produce a larger square hole."
+        },
+        {
+          "channel": "Lightness of the copper-colored body",
+          "evidence": "paper",
+          "fields": [
+            "fee"
+          ],
+          "mapping": "Darker color indicates a higher transaction fee."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Lettering identifies the transaction. Overall disk size and order encode no additional monetary value.",
+          "role": "TX lettering, metallic outline and overall layout"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "SilkViser: A Visual Explorer of Blockchain-based Cryptocurrency Transaction Data",
+          "page": 6,
+          "figure": 4,
+          "pdfSha256": "61066b206374090d511e3a301fffac9f6fa0b0d7e636141006b448758693dbde"
+        },
+        {
+          "paper": "SilkViser: A Visual Explorer of Blockchain-based Cryptocurrency Transaction Data",
+          "page": 7,
+          "figure": 5,
+          "pdfSha256": "61066b206374090d511e3a301fffac9f6fa0b0d7e636141006b448758693dbde"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "silk-coin",
+        "options": {},
+        "example": {
+          "inputs": 154,
+          "outputs": 21,
+          "bytes": 55000,
+          "fee": 0.00095795
+        },
+        "encoding": "Use the outline of a traditional copper coin to show input address count, output address count, byte size and fee for one Bitcoin transaction.\nExpand the left blue arc symmetrically about the center angle of 180° on the left half-ring. For a positive address count, the span is min(180°, 6.4560025° + 0.52382397° × address count). For zero addresses, fill no angle.\nExpand the right blue arc symmetrically about the center angle of 0° on the right half-ring. For a positive address count, the span is min(180°, 6.4560025° + 0.52382397° × address count). For zero addresses, fill no angle.\nUse side length R × (0.15812994 + 0.00000538712 × min(bytes,100000)) for the central square hole.\nApply a fixed RGB gradient to the copper disk, interpolating linearly from the lightest color at 0 to the darkest at 0.002.\nUse a fixed center and outer radius for the blue outer ring and outlined copper disk. The disk radius is 0.8 times the outer radius. The white square hole lies near the center. T/X are fixed letters. Leave visible space for the outer ring's outline.\nScope. The first transaction in Fig. 4 and §5.4. The two blue arcs encode input and output addresses, the square hole size encodes bytes and copper darkness encodes the fee.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[47.766835,53.401581],\"radius\":42.450097}. The public example uses viewBox 0 0 99 106. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"inputs\": number; \"outputs\": number; \"bytes\": number; \"fee\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { inputs: number; outputs: number; bytes: number; fee: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use nonnegative integer address and byte counts and nonnegative fees. Calibrate saturation and square hole proportions to Fig. 4.\",\"fields\":{\"bytes\":{\"max\":100000,\"min\":0,\"type\":\"integer\"},\"fee\":{\"max\":0.002,\"min\":0,\"type\":\"number\"},\"inputs\":{\"max\":400,\"min\":0,\"type\":\"integer\"},\"outputs\":{\"max\":400,\"min\":0,\"type\":\"integer\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero addresses leave the corresponding half-ring unfilled. Zero bytes retain the minimum square hole. Zero fee gives the palest copper.\"}},\"fields\":{\"bytes\":{\"meaning\":\"Transaction size in bytes for known records, or a display equivalent when the original is unavailable\",\"unit\":\"Bytes\"},\"fee\":{\"meaning\":\"Transaction fee\",\"unit\":\"BTC\"},\"inputs\":{\"meaning\":\"Input address count, a nonnegative integer for transactions. Display estimates may be fractional\",\"unit\":\"Count\"},\"outputs\":{\"meaning\":\"Output address count, a nonnegative integer for transactions. Display estimates may be fractional\",\"unit\":\"Count\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "inputs": {
+            "type": "integer",
+            "min": 0,
+            "max": 400
+          },
+          "outputs": {
+            "type": "integer",
+            "min": 0,
+            "max": 400
+          },
+          "bytes": {
+            "type": "integer",
+            "min": 0,
+            "max": 100000
+          },
+          "fee": {
+            "type": "number",
+            "min": 0,
+            "max": 0.002
+          }
+        },
+        "constraints": "Use nonnegative integer address and byte counts and nonnegative fees. Calibrate saturation and square hole proportions to Fig. 4.",
+        "states": {
+          "zero": "Zero addresses leave the corresponding half-ring unfilled. Zero bytes retain the minimum square hole. Zero fee gives the palest copper.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "61066b206374-p006-960aae705d:1",
+        "referenceSource": {
+          "id": "61066b206374-p006-960aae705d:1",
+          "paper": "SilkViser: A Visual Explorer of Blockchain-based Cryptocurrency Transaction Data",
+          "page": 6,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          86.0,
+          206,
+          117.0,
+          239
+        ],
+        "bundle": "bundles/ed9a14f6f32538baaebbbe9011703a6461e98e98104c24cdb7781337a58a842e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "silk-coin",
+          "style": {
+            "data": {
+              "frame": [
+                99,
+                106
+              ],
+              "mode": "coin",
+              "center": [
+                47.76683524438539,
+                53.40158100631157
+              ],
+              "radius": 42.45009662851828
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "a733ca6f53598227de30d615e437340dfad0c42abd36f03f18558441710ad598",
+        "imageSHA256": "a5378bf32ba50c969e51f54619bb03be414ee71d715842117b8cfbe5757ce53f"
+      }
+    }
+  }
+}

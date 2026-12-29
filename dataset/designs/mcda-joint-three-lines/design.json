@@ -1,0 +1,274 @@
+{
+  "designId": "mcda-joint-three-lines",
+  "description": {
+    "label": "MCDA · Joint rotation with three lines",
+    "checkedComponent": "McdaRotationGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Flexion and extension, abduction and adduction, and internal and external rotation each share a line. Distinguish possible ranges, normal ranges and individual examples.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Flexion, extension, abduction, adduction, internal rotation and external rotation of one joint."
+      },
+      "fields": {
+        "jointSlot": {
+          "evidence": "implementation",
+          "meaning": "Highlighted slot in the miniature joint locator, part of the published layout.",
+          "unit": null
+        },
+        "layout": {
+          "evidence": "implementation",
+          "meaning": "Codes for the five joint visualization designs in the table.",
+          "unit": null
+        },
+        "originalJoint": {
+          "evidence": "unknown",
+          "meaning": "Original uniquely identifiable clinical subject or joint.",
+          "unit": null
+        },
+        "originalMeasurements": {
+          "evidence": "unknown",
+          "meaning": "Original measurements and precise physical angles in the published example.",
+          "unit": null
+        },
+        "originalPopulation": {
+          "evidence": "unknown",
+          "meaning": "Population data used to define normal and extreme ranges.",
+          "unit": null
+        },
+        "originalRegistration": {
+          "evidence": "unknown",
+          "meaning": "Mapping or camera relating physical angles to printed screen coordinates.",
+          "unit": null
+        },
+        "readings[].normal": {
+          "evidence": "observed",
+          "meaning": "Normal interval estimated from the published figure.",
+          "unit": "Normalized display coordinates"
+        },
+        "readings[].range": {
+          "evidence": "observed",
+          "meaning": "Displayed interval between the overall minimum and maximum angles estimated from the figure.",
+          "unit": "Normalized display coordinates"
+        },
+        "readings[].sample": {
+          "evidence": "observed",
+          "meaning": "Individual marker position read from the figure. Missing values remain null.",
+          "unit": "Normalized display coordinates"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Grouped tracks, interval spans and example positions",
+          "evidence": "paper",
+          "fields": [
+            "readings[].range",
+            "readings[].normal",
+            "readings[].sample",
+            "layout"
+          ],
+          "mapping": "Pair flexion with extension, abduction with adduction and internal with external rotation on shared lines. Show each side's range, normal interval and marker in opposite directions on the paired scale."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The black dot in the small array locates the illustrated joint. Scores in the table evaluate designs.",
+          "role": "Joint locator and scores"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Multi-Criteria Decision Analysis for Aiding Glyph Design",
+          "page": 11,
+          "figure": "table II",
+          "pdfSha256": "f808b556a87301df721ee77950d20f77bd64d86d35cc667665f7c8352e17e129"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "mcda-joint-three-lines",
+        "options": {},
+        "example": {
+          "readings": [
+            {
+              "range": [
+                0.46481,
+                0.99815
+              ],
+              "normal": [
+                0.86481,
+                0.93333
+              ],
+              "sample": 0.91667
+            },
+            {
+              "range": [
+                -0.06667,
+                0.19815
+              ],
+              "normal": [
+                -0.06667,
+                -0.03333
+              ],
+              "sample": 0.0
+            },
+            {
+              "range": [
+                0.0,
+                0.6
+              ],
+              "normal": [
+                0.26481,
+                0.4
+              ],
+              "sample": 0.2
+            },
+            {
+              "range": [
+                -0.3,
+                0.0
+              ],
+              "normal": [
+                -0.23519,
+                -0.16667
+              ],
+              "sample": -0.2
+            },
+            {
+              "range": [
+                0.0,
+                0.6
+              ],
+              "normal": [
+                0.26481,
+                0.5
+              ],
+              "sample": 0.46667
+            },
+            {
+              "range": [
+                -0.6,
+                0.2
+              ],
+              "normal": [
+                -0.4,
+                -0.26667
+              ],
+              "sample": -0.4
+            }
+          ],
+          "jointSlot": 0
+        },
+        "encoding": "Use three pairs of horizontal tracks to compare possible ranges, normal ranges and individual markers for six directions of rotation at a joint.\nrange sets the endpoints of each colored track and normal sets the two endpoints of the light band. sample positions the individual marker by locating a point along the line or arc and drawing a triangle there. Omit the marker for a missing reading.\nSelect one ellipse in row-major order and fill it black. Retain the original unselected fills for the other five.\nPlace the tracks for flexion and extension, adduction and abduction, and internal and external rotation close together within each pair. For linear tracks set x to 336 + 540 × reading. Adjacent tracks in a pair share a color and zero reference. The small central array only locates the joint. Study evaluation scores belong to an external table.\nUse the respective safe domains above for the intervals and triangle centers so all endpoints and triangles remain visible. In the six-track layout the leading gray line joins the right endpoint of range on track 1 to zero. In the three-track layout the first group's connector joins the right endpoint of range on track 2 to the left endpoint of range on track 1.\nScope. Three pairs of horizontal tracks in J2 of Table II. Complementary directions share a color and the published zero marker. Original angles and clinical units are unknown. Use normalized display positions measured from the figure.\nThe following rendering rules take precedence over the summary. Use horizontal track y positions 230, 237, 409, 416, 589 and 595 in order with solid line width 10.8. Use line and band colors #376ba4/#a0ccfe, #329532/#a0fea0 and #957e32/#fee8a0 for the three groups respectively. The public example uses viewBox 10.1 118.1 902.5 566.4. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"readings\": Array<{ \"range\": [number, number]; \"normal\": [number, number]; \"sample\": number | null }>; \"jointSlot\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { readings: { range: [number, number]; normal: [number, number]; sample: number | null }[]; jointSlot: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix the order of six directions. range and normal endpoints must increase by at least .0001 within [-0.6, 1]. sample lies in [-0.515, 0.98] or is null. Supply normal intervals, maximum intervals and individual marks separately.\",\"fields\":{\"jointSlot\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"readings\":{\"items\":{\"fields\":{\"normal\":{\"items\":[{\"max\":1,\"min\":-0.6,\"type\":\"number\"},{\"max\":1,\"min\":-0.6,\"type\":\"number\"}],\"orderedSpan\":{\"min\":0.0001},\"type\":\"tuple\"},\"range\":{\"items\":[{\"max\":1,\"min\":-0.6,\"type\":\"number\"},{\"max\":1,\"min\":-0.6,\"type\":\"number\"}],\"orderedSpan\":{\"min\":0.0001},\"type\":\"tuple\"},\"sample\":{\"max\":0.98,\"min\":-0.515,\"nullable\":true,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Explicit null for sample omits the individual mark in that direction. Retain all other layers.\",\"zero\":\"Zero lies at the display origin. jointSlot 0 selects the upper-left anchor.\"}},\"fields\":{\"jointSlot\":{\"meaning\":\"Joint cue position in the two-column, three-row schematic, a layout setting\",\"unit\":\"Zero-based index\"},\"readings\":{\"meaning\":\"Six directions in order of flexion, extension, abduction, adduction, internal rotation and external rotation. Each has two range endpoints, two normal interval endpoints and a nullable sample position\",\"unit\":\"Normalized line position in the figure\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "readings": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "fields": {
+                "range": {
+                  "type": "tuple",
+                  "items": [
+                    {
+                      "type": "number",
+                      "min": -0.6,
+                      "max": 1
+                    },
+                    {
+                      "type": "number",
+                      "min": -0.6,
+                      "max": 1
+                    }
+                  ],
+                  "orderedSpan": {
+                    "min": 0.0001
+                  }
+                },
+                "normal": {
+                  "type": "tuple",
+                  "items": [
+                    {
+                      "type": "number",
+                      "min": -0.6,
+                      "max": 1
+                    },
+                    {
+                      "type": "number",
+                      "min": -0.6,
+                      "max": 1
+                    }
+                  ],
+                  "orderedSpan": {
+                    "min": 0.0001
+                  }
+                },
+                "sample": {
+                  "type": "number",
+                  "min": -0.515,
+                  "max": 0.98,
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "jointSlot": {
+            "type": "integer",
+            "min": 0,
+            "max": 5
+          }
+        },
+        "constraints": "Fix the order of six directions. range and normal endpoints must increase by at least .0001 within [-0.6, 1]. sample lies in [-0.515, 0.98] or is null. Supply normal intervals, maximum intervals and individual marks separately.",
+        "states": {
+          "zero": "Zero lies at the display origin. jointSlot 0 selects the upper-left anchor.",
+          "null": "Explicit null for sample omits the individual mark in that direction. Retain all other layers.",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f808b556a873-p011-140db96b6b:2",
+        "referenceSource": {
+          "id": "f808b556a873-p011-140db96b6b:2",
+          "paper": "Multi-Criteria Decision Analysis for Aiding Glyph Design",
+          "page": 11,
+          "figure": "table II",
+          "panel": "J2"
+        },
+        "referenceRectangle": [
+          586,
+          32,
+          655,
+          79
+        ],
+        "bundle": "bundles/d8ffc6e868b3d07c046b76c93a7fd08ec16012936e91d431e89556d531fab329.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "mcda-joint-three-lines",
+          "style": {
+            "data": {
+              "layout": "three-lines",
+              "annotation": "plain"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "a5b12cd41d855909aac101f4678c215935b73d0adfae3952299abaf539e9965f",
+        "imageSHA256": "3393ebc0718e82803cd1523e16e05d5f0ec46029d68617f91d4abdf9b32fe367"
+      }
+    }
+  }
+}

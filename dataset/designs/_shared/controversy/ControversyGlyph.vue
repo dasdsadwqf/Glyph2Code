@@ -4,7 +4,7 @@ const props=defineProps<{data:ControversyData}>();const uid=useId().replace(/[^a
 const model=computed(()=>{try{return controversyGeometry(props.data)}catch{return null}});
 </script>
 <template>
- <svg v-if="model" :viewBox="model.viewBox.join(' ')" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="评论争议 glyph">
+ <svg v-if="model" :viewBox="model.viewBox.join(' ')" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comment controversy glyph">
   <rect :x="model.viewBox[0]" :y="model.viewBox[1]" :width="model.viewBox[2]" :height="model.viewBox[3]" fill="white"/>
   <template v-if="model.mode==='divergence'&&data.mode==='divergence'">
    <defs><clipPath :id="uid+'-inner'"><circle :cx="data.center[0]" :cy="data.center[1]" :r="model.innerRadius"/></clipPath></defs>
@@ -27,5 +27,5 @@ const model=computed(()=>{try{return controversyGeometry(props.data)}catch{retur
    </template>
   </template>
  </svg>
- <p v-else role="status">请检查评分、词权重和层级数据。</p>
+ <p v-else role="status">Check scores, word weights and hierarchy.</p>
 </template>

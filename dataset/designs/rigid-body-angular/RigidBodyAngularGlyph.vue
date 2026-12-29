@@ -36,7 +36,7 @@ watch(() => props.data, data => {
     :data-rigid-angular-sense="model.sense ?? 'unknown'" :data-rigid-angular-sweep="model.signedSweepDegrees ?? 'unknown'"
     :data-rigid-angular-twist="model.signedTwistDegrees ?? 'unknown'" :data-rigid-angular-height="model.encodedHeight ?? 'unknown'"
     :data-rigid-angular-clamped="model.clamped">
-    <title :id="uid + '-title'">刚体角属性字形</title>
+    <title :id="uid + '-title'">Rigid body angular property glyph</title>
     <rect :x="viewport[0] || undefined" :y="viewport[1] || undefined"
       :width="viewport[2]" :height="viewport[3]" :fill="model.paint.background" />
     <template v-for="(mark, index) in model.marks" :key="index">
@@ -60,6 +60,6 @@ watch(() => props.data, data => {
     </g>
   </svg>
   <p v-if="error" role="alert" data-rigid-angular-error>{{ error }}</p>
-  <p v-else-if="model?.state === 'unknown'" role="status">角属性读数或轴向未知。</p>
-  <p v-else-if="model?.state === 'zero'" role="status">角属性读数为零。</p>
+  <p v-else-if="model?.state === 'unknown'" role="status">Unknown angular attribute reading or axis direction.</p>
+  <p v-else-if="model?.state === 'zero'" role="status">Angular attribute reading is zero.</p>
 </template>

@@ -1,0 +1,402 @@
+{
+  "designId": "projective-needle",
+  "description": {
+    "label": "Needle guidance · Circle, crosshairs and arrow",
+    "checkedComponent": "ProjectiveNeedleGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "Arcs, crosshairs or arrows indicate instrument angular error, correction direction and insertion progress.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One frame of instrument guidance relative to a planned trajectory and target depth."
+      },
+      "fields": {
+        "display.angularColor": {
+          "evidence": "observed",
+          "meaning": "Visible color of the angular cue in the original window.",
+          "unit": null
+        },
+        "display.apertureDegrees": {
+          "evidence": "observed",
+          "meaning": "Visible opening angle of the circular design, measured from the display.",
+          "unit": "° (graphical opening)"
+        },
+        "display.arrowLength": {
+          "evidence": "observed",
+          "meaning": "Visible length in the arrow design.",
+          "unit": "Display coordinates"
+        },
+        "display.bearingDegrees": {
+          "evidence": "observed",
+          "meaning": "On-screen orientation of the opening or arrow, measured from the display.",
+          "unit": "° (graphical orientation)"
+        },
+        "display.depthColor": {
+          "evidence": "observed",
+          "meaning": "Visible color of the depth cue in the original window.",
+          "unit": null
+        },
+        "display.depthFactor": {
+          "evidence": "observed",
+          "meaning": "Display progress read from visible circle width or the depth bar.",
+          "unit": "Display ratio"
+        },
+        "display.markerCenter": {
+          "evidence": "observed",
+          "meaning": "Position of the small crosshair marker in the frozen window.",
+          "unit": "Display coordinates"
+        },
+        "display.movedMarkerArms": {
+          "evidence": "observed",
+          "meaning": "Four short arms of the offset crosshair. Each records distances from its marker center to the visible inner and outer endpoints.",
+          "unit": "Display pixels in the original PDF's embedded image"
+        },
+        "display.overshootExtent": {
+          "evidence": "observed",
+          "meaning": "Relative scale of the additional mark when the target is exceeded.",
+          "unit": "Display ratio"
+        },
+        "options.colors": {
+          "evidence": "implementation",
+          "meaning": "Discrete or continuous color thresholds for angular and depth errors.",
+          "unit": null
+        },
+        "options.scale": {
+          "evidence": "implementation",
+          "meaning": "Configures a linear or logarithmic mapping from deviation magnitude to the display.",
+          "unit": null
+        },
+        "record.angularErrorDegrees": {
+          "evidence": "implementation",
+          "meaning": "Angular deviation measured by the caller.",
+          "unit": "°"
+        },
+        "record.correctionBearingDegrees": {
+          "evidence": "implementation",
+          "meaning": "Desired correction direction supplied by the caller.",
+          "unit": "°"
+        },
+        "record.targetDepthMm": {
+          "evidence": "implementation",
+          "meaning": "Planned target depth.",
+          "unit": "mm"
+        },
+        "record.usedDepthMm": {
+          "evidence": "implementation",
+          "meaning": "Current insertion depth.",
+          "unit": "mm"
+        },
+        "sourceEvidence.originalMeasurements": {
+          "evidence": "unknown",
+          "meaning": "Instrument coordinates, physical angular error, actual and target depths, and color or threshold calibration in the original example.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Concentric arc opening, crosshair offset or arrow orientation and length",
+          "evidence": "paper",
+          "fields": [
+            "record.angularErrorDegrees",
+            "record.correctionBearingDegrees",
+            "display.apertureDegrees",
+            "display.bearingDegrees",
+            "display.markerCenter",
+            "display.arrowLength"
+          ],
+          "mapping": "The arc opens toward the required correction, with a wider opening for larger deviations. Crosshair offset indicates alignment. Arrow length varies with angular deviation. Correct alignment produces a dot."
+        },
+        {
+          "channel": "Radial fill or depth-bar progress and overshoot highlighting",
+          "evidence": "paper",
+          "fields": [
+            "record.usedDepthMm",
+            "record.targetDepthMm",
+            "options.scale",
+            "display.depthFactor",
+            "display.overshootExtent"
+          ],
+          "mapping": "The fill of the band between rings or the reticle ring, or the height of a bar, shows relative insertion progress. Beyond the target, an additional ring, outer outline or extended bar appears."
+        },
+        {
+          "channel": "Separate colors for angle and depth",
+          "evidence": "paper",
+          "fields": [
+            "record.angularErrorDegrees",
+            "record.usedDepthMm",
+            "record.targetDepthMm",
+            "options.colors",
+            "display.angularColor",
+            "display.depthColor"
+          ],
+          "mapping": "Angle marks and depth regions are colored separately. The paper compares color mappings and scale settings. Frozen print colors provide display evidence only."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The fixed outer ring, ticks and background aid positioning. Each of the four illustrated stages retains its own source reference.",
+          "role": "Marker frame, reticle ticks and image background"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "A Survey of Medical Visualization Through the Lens of Metaphors",
+          "page": 11,
+          "figure": 8,
+          "pdfSha256": "c9dab5ae169cc4da5ab85a5883b7268da68f8c7459b71325539541ddf06cd870"
+        },
+        {
+          "paper": "Comparison of Projective Augmented Reality Concepts to Support Medical Needle Insertion",
+          "page": 3,
+          "figure": 2,
+          "pdfSha256": "55b0624ac694591584fdb5f55ead22a035370a3790065a5b8e7a07a2bbe34889"
+        },
+        {
+          "paper": "Comparison of Projective Augmented Reality Concepts to Support Medical Needle Insertion",
+          "page": 3,
+          "figure": 1,
+          "pdfSha256": "55b0624ac694591584fdb5f55ead22a035370a3790065a5b8e7a07a2bbe34889"
+        },
+        {
+          "paper": "Comparison of Projective Augmented Reality Concepts to Support Medical Needle Insertion",
+          "page": 4,
+          "figure": 3,
+          "pdfSha256": "55b0624ac694591584fdb5f55ead22a035370a3790065a5b8e7a07a2bbe34889"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "projective-needle",
+        "propsType": "{ record: { \"apertureDegrees\": number | null; \"bearingDegrees\": number | null; \"usedDepth\": number | null; \"targetDepth\": number | null } | null; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "apertureDegrees": 69,
+            "bearingDegrees": 318.125,
+            "usedDepth": 0,
+            "targetDepth": 1
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Fixed circular variant. Supply the visible opening and depths in arbitrary units. Current depth may exceed the target.",
+          "fields": {
+            "record": {
+              "fields": {
+                "apertureDegrees": {
+                  "max": 180,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                },
+                "bearingDegrees": {
+                  "max": 359.999,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                },
+                "targetDepth": {
+                  "max": 1.6,
+                  "min": 0.4,
+                  "nullable": true,
+                  "type": "number"
+                },
+                "usedDepth": {
+                  "max": 2,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                }
+              },
+              "nullable": true,
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "A null record gives a gray guide ring.",
+            "missing": "Provide all four fields, with null for unknowns.",
+            "null": "Omit the outer arc if the angle is missing or a nonzero opening lacks a bearing. Missing current or target depth gives a gray guide ring.",
+            "zero": "Zero opening gives a complete circle. Zero current depth leaves the inner ring unfilled. Target depth must be positive."
+          }
+        },
+        "fields": {
+          "record.apertureDegrees": {
+            "meaning": "Displayed arc opening",
+            "unit": "Display angle"
+          },
+          "record.bearingDegrees": {
+            "meaning": "Opening bisector bearing, increasing clockwise from 0° at the right",
+            "unit": "Display angle"
+          },
+          "record.targetDepth": {
+            "meaning": "Synthetic target depth",
+            "unit": "Common arbitrary units"
+          },
+          "record.usedDepth": {
+            "meaning": "Synthetic current depth",
+            "unit": "Arbitrary units"
+          }
+        },
+        "encoding": "Use a fixed black 552×552 canvas centered at (277.5729,276.9472). The inner ring and outer arc have radii 238.8050 and 262.6748, respectively. The white guide ring has stroke width 19.4128 and the outer arc has stroke width 9.4808. Center the gap on bearingDegrees and close it when aligned. When angle and bearing are unknown, omit the outer arc and close the inner ring. The radial fill width of the inner ring equals its radius times usedDepth/targetDepth clamped to [0,1]. Cut the same gap out of this fill. If the depth or target is null, draw a gray #777586 guide ring instead. Once the target is exceeded, draw a central disk in #ff4515 with radius equal to the maximum radius 64.4774 times the quantity (usedDepth−targetDepth) clamped to [0,1]. Interpolate the angular error color through 0° #9dff0b, 12° #ffc21a and 69° #eb090b, clamping to the endpoint colors outside the range. Use the absolute depth difference for depth error, linearly interpolating each channel through 0 #9dff0b, .5 #ffe004 and 1 #eb090b. Draw only the encoded rings and overshoot region.\nScope. The two circular arcs in Fig. 1(a), p. 3 of Heinrich et al. The direction of the gap indicates the recommended correction bearing. The gap size and outer arc color indicate angular deviation. The inner ring fills inward to show depth progress, with a central red region for overshoot. The public input reproduces only the visible opening and empty progress indicator. The study's measurements and scale calibration are unavailable. Tests use fixed synthetic proportions and color scales.\nThe following rendering rules take precedence over the summary. The full-frame background is for display in the original figure only. Leave the submitted canvas transparent at the root. Retain local fills, outlines and marks that convey state, including their white areas. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"layout\":{\"variant\":\"circle\",\"frame\":[552,552],\"origin\":[277.572862,276.947215],\"depthRadius\":238.805016,\"angularRadius\":262.674764,\"maxApertureDegrees\":180,\"maxOvershootRadius\":64.477354,\"overshootHoleRadius\":0.0},\"style\":{\"background\":\"#000000\",\"guideColor\":\"#fefefe\",\"guideWidth\":19.412791,\"angularWidth\":9.480767,\"markerColor\":\"#11e3e2\",\"markerWidth\":1.831395,\"depthOutlineWidth\":0.0,\"overshootColor\":\"#ff4515\"}}. The public example uses viewBox 0 0 552 552. Apply any specified data-dependent frame expansion."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "nullable": true,
+            "fields": {
+              "apertureDegrees": {
+                "type": "number",
+                "min": 0,
+                "max": 180,
+                "nullable": true
+              },
+              "bearingDegrees": {
+                "type": "number",
+                "min": 0,
+                "max": 359.999,
+                "nullable": true
+              },
+              "usedDepth": {
+                "type": "number",
+                "min": 0,
+                "max": 2,
+                "nullable": true
+              },
+              "targetDepth": {
+                "type": "number",
+                "min": 0.4,
+                "max": 1.6,
+                "nullable": true
+              }
+            }
+          }
+        },
+        "constraints": "Fixed circular variant. Supply the visible opening and depths in arbitrary units. Current depth may exceed the target.",
+        "states": {
+          "zero": "Zero opening gives a complete circle. Zero current depth leaves the inner ring unfilled. Target depth must be positive.",
+          "null": "Omit the outer arc if the angle is missing or a nonzero opening lacks a bearing. Missing current or target depth gives a gray guide ring.",
+          "missing": "Provide all four fields, with null for unknowns.",
+          "empty": "A null record gives a gray guide ring."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "55b0624ac694-p003-c74095cd4c:1",
+        "referenceSource": {
+          "id": "55b0624ac694-p003-c74095cd4c:1",
+          "paper": "Comparison of Projective Augmented Reality Concepts to Support Medical Needle Insertion",
+          "page": 3,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          22,
+          25,
+          160,
+          161
+        ],
+        "bundle": "bundles/a92339c462e012a5fe4eb811df4ea2d2c0608298cc60a2e9d09b1f7a9e410f51.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "projective-needle",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "layout": {
+                "variant": "circle",
+                "frame": [
+                  552,
+                  552
+                ],
+                "origin": [
+                  277.5728618777253,
+                  276.94721489291624
+                ],
+                "depthRadius": 238.80501627906975,
+                "angularRadius": 262.67476395348837,
+                "maxApertureDegrees": 180,
+                "maxOvershootRadius": 64.47735439534884,
+                "overshootHoleRadius": 0.0
+              },
+              "style": {
+                "background": "#000000",
+                "guideColor": "#fefefe",
+                "guideWidth": 19.412790697674417,
+                "angularWidth": 9.480767441860465,
+                "markerColor": "#11e3e2",
+                "markerWidth": 1.8313953488372092,
+                "depthOutlineWidth": 0.0,
+                "overshootColor": "#ff4515"
+              },
+              "display": null,
+              "sourceViewport": null,
+              "options": {
+                "variant": "circle",
+                "scale": "linear",
+                "b": 100,
+                "t": 1.5,
+                "angleMaxDegrees": 180,
+                "overshootRangeMm": 1,
+                "colors": {
+                  "mode": "continuous",
+                  "angular": [
+                    {
+                      "error": 0,
+                      "color": "#9dff0b"
+                    },
+                    {
+                      "error": 12,
+                      "color": "#ffc21a"
+                    },
+                    {
+                      "error": 69,
+                      "color": "#eb090b"
+                    }
+                  ],
+                  "depth": [
+                    {
+                      "error": 0,
+                      "color": "#9dff0b"
+                    },
+                    {
+                      "error": 0.5,
+                      "color": "#ffe004"
+                    },
+                    {
+                      "error": 1,
+                      "color": "#eb090b"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "4024df30eaeeee53abf0493a2328d18d059aefdfdc847fb0526a17933bc2a340",
+        "imageSHA256": "2eba68a6abd95922d0f266545480768db92465e90c77651fb9be546b0a582276",
+        "recordKeys": [
+          "record"
+        ],
+        "recordLiteral": {
+          "apertureDegrees": 69.0,
+          "bearingDegrees": 318.125,
+          "usedDepth": 0,
+          "targetDepth": 1
+        }
+      }
+    }
+  }
+}

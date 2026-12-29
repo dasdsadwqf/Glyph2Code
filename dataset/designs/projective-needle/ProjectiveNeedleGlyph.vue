@@ -30,7 +30,7 @@ const matrix = computed(() => {
     :viewBox="`0 0 ${snapshot.frame[0]} ${snapshot.frame[1]}`"
     overflow="hidden"
     role="img"
-    aria-label="穿刺引导"
+    aria-label="Puncture guidance"
     :data-input-kind="snapshot.inputKind"
     :data-provenance="snapshot.provenance"
     :data-variant="snapshot.variant"

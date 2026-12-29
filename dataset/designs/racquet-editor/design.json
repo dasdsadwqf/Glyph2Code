@@ -1,0 +1,295 @@
+{
+  "designId": "racquet-editor",
+  "description": {
+    "label": "Racket sports · Editing preview",
+    "checkedComponent": "RacquetEditorGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "The editor template combines stroke technique, ball position and stroke posture in one readable symbol.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A racquet-sport stroke event template in the editor preview."
+      },
+      "fields": {
+        "originalMatchEvent": {
+          "evidence": "unknown",
+          "meaning": "Whether the illustrated template corresponds to an actual match event and its source record.",
+          "unit": null
+        },
+        "originalPlayer": {
+          "evidence": "unknown",
+          "meaning": "Actual player and match time associated with the original template.",
+          "unit": null
+        },
+        "record.ballPosition": {
+          "evidence": "observed",
+          "meaning": "The ball position legend gives three categories, forehand, middle and backhand.",
+          "unit": null
+        },
+        "record.strikePosition": {
+          "evidence": "observed",
+          "meaning": "Stroke posture category, including serve, forehand, backward turn, backhand and turn.",
+          "unit": null
+        },
+        "record.strikeTechnique": {
+          "evidence": "paper",
+          "meaning": "Stroke technique category. The legend lists serving, offensive, control, defensive and other.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Central shape",
+          "evidence": "observed",
+          "fields": [
+            "record.strikeTechnique"
+          ],
+          "mapping": "Control uses four separate corners of a diamond, offensive uses paired chevrons and serving uses a circle."
+        },
+        {
+          "channel": "Number of horizontal bars",
+          "evidence": "observed",
+          "fields": [
+            "record.ballPosition"
+          ],
+          "mapping": "Forehand, middle and backhand have three, two and one bars, respectively. Bar count denotes category."
+        },
+        {
+          "channel": "Highlighted ring quadrant",
+          "evidence": "observed",
+          "fields": [
+            "record.strikePosition"
+          ],
+          "mapping": "Forehand is at lower right, backward turn at upper right, backhand at lower left and turn at upper left. Serving has no highlighted area."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Attribute bookmarks, editing grid, legend and arrows in the same figure explain functionality and provide source context.",
+          "role": "Other design panels and interaction indicators"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual Analytics of Multivariate Event Sequence Data in Racquet Sports",
+          "page": 6,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "racquet-editor",
+        "propsType": "{ record: { \"strikeTechnique\": \"serving\" | \"offensive\" | \"control\" | \"defensive\" | \"other\"; \"ballPosition\": \"forehand\" | \"middle\" | \"backhand\"; \"strikePosition\": \"serving\" | \"back-turn\" | \"forehand\" | \"backhand\" | \"pivot\" }; context: {  }; options: { \"layout\": { \"frame\": Array<number>; \"center\": Array<number>; \"radius\": number; \"ringWidth\": number; \"gap\": number; \"barWidth\": number; \"barHeight\": number; \"barGap\": number; \"shapeSize\": number; \"shapeWidth\": number; \"colors\": { \"track\": string; \"active\": string; \"bar\": string; \"shape\": string } }; \"barCounts\": { \"forehand\": number; \"middle\": number; \"backhand\": number }; \"poseStarts\": { \"serving\": null; \"back-turn\": number; \"forehand\": number; \"backhand\": number; \"pivot\": number } } }",
+        "fixedOptions": {
+          "layout": {
+            "frame": [
+              135,
+              134
+            ],
+            "center": [
+              67.5,
+              66.5
+            ],
+            "radius": 52.7,
+            "ringWidth": 20.9,
+            "gap": 4.6,
+            "barWidth": 57.5,
+            "barHeight": 16.1,
+            "barGap": 3.2,
+            "shapeSize": 26.6,
+            "shapeWidth": 5.2,
+            "colors": {
+              "track": "#f2f2f2",
+              "active": "#bfbfbf",
+              "bar": "#bfbfbf",
+              "shape": "#2d2d2d"
+            }
+          },
+          "barCounts": {
+            "forehand": 3,
+            "middle": 2,
+            "backhand": 1
+          },
+          "poseStarts": {
+            "serving": null,
+            "back-turn": 0,
+            "forehand": 90,
+            "backhand": 180,
+            "pivot": 270
+          }
+        },
+        "example": {
+          "record": {
+            "strikeTechnique": "control",
+            "ballPosition": "forehand",
+            "strikePosition": "forehand"
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Choose techniques, ball positions and stances identifiable in Fig. 6(C). Exclude unmarked Serving/Special positions from scoring.",
+          "fields": {
+            "record": {
+              "fields": {
+                "ballPosition": {
+                  "type": "enum",
+                  "values": [
+                    "forehand",
+                    "middle",
+                    "backhand"
+                  ]
+                },
+                "strikePosition": {
+                  "type": "enum",
+                  "values": [
+                    "serving",
+                    "back-turn",
+                    "forehand",
+                    "backhand",
+                    "pivot"
+                  ]
+                },
+                "strikeTechnique": {
+                  "type": "enum",
+                  "values": [
+                    "serving",
+                    "offensive",
+                    "control",
+                    "defensive",
+                    "other"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Empty objects are invalid.",
+            "missing": "All three fields are mandatory.",
+            "null": "All fields use identifiable source categories. Reject null values.",
+            "zero": "No numeric zero. Serving keeps the gray background without highlighting."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Technique, ball position and stance of the preview example.",
+            "unit": "Category"
+          }
+        },
+        "encoding": "Draw one editor preview glyph from Figure 6(B), using options.layout. Divide a light gray ring into four quadrants with a white cross. For stroke posture, use options.poseStarts to highlight a 90° arc clockwise from the top. Serving retains the background track with no data arc. For ball position, use options.barCounts to stack 3/2/1 horizontal gray rectangles at equal vertical intervals around the fixed center. Finally, draw the technique mark in dark gray. Serving is a circle, Offensive is two stacked upward chevrons, Control is four outward-pointing angles forming a diamond broken at the corners, Defensive is a closed shield outline, and Other is three short horizontal strokes. Use round caps, the given center and fixed shape dimensions. The default input comes from the legible legend in Figure 6(C). The template illustrates configurable encodings. No actual match event is identified. The panel, editing grid, click indicator and legend belong to the surrounding interface."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "strikeTechnique": {
+                "type": "enum",
+                "values": [
+                  "serving",
+                  "offensive",
+                  "control",
+                  "defensive",
+                  "other"
+                ]
+              },
+              "ballPosition": {
+                "type": "enum",
+                "values": [
+                  "forehand",
+                  "middle",
+                  "backhand"
+                ]
+              },
+              "strikePosition": {
+                "type": "enum",
+                "values": [
+                  "serving",
+                  "back-turn",
+                  "forehand",
+                  "backhand",
+                  "pivot"
+                ]
+              }
+            }
+          }
+        },
+        "constraints": "Choose techniques, ball positions and stances identifiable in Fig. 6(C). Exclude unmarked Serving/Special positions from scoring.",
+        "states": {
+          "zero": "No numeric zero. Serving keeps the gray background without highlighting.",
+          "null": "All fields use identifiable source categories. Reject null values.",
+          "missing": "All three fields are mandatory.",
+          "empty": "Empty objects are invalid."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f2d6abe2aa65-p006-ce20a33e9f:1",
+        "referenceSource": {
+          "id": "f2d6abe2aa65-p006-ce20a33e9f:1",
+          "paper": "Visual Analytics of Multivariate Event Sequence Data in Racquet Sports",
+          "page": 6,
+          "figure": 6
+        },
+        "referenceRectangle": [
+          276,
+          46,
+          360,
+          129
+        ],
+        "bundle": "bundles/a4bad6c54c54a6269ae3ecc1f4220b50956e3dbcd4eb3ae26193034a0e4f79ac.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "racquet-editor",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "layout": {
+                "frame": [
+                  135,
+                  134
+                ],
+                "center": [
+                  67.5,
+                  66.5
+                ],
+                "radius": 52.7,
+                "ringWidth": 20.9,
+                "gap": 4.6,
+                "barWidth": 57.5,
+                "barHeight": 16.1,
+                "barGap": 3.2,
+                "shapeSize": 26.6,
+                "shapeWidth": 5.2,
+                "colors": {
+                  "track": "#f2f2f2",
+                  "active": "#bfbfbf",
+                  "bar": "#bfbfbf",
+                  "shape": "#2d2d2d"
+                }
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "72a648b3ec6d807f4837a11a5ef7f5f733fe65fb0b6d2f89c09779a8513c35df",
+        "imageSHA256": "faada5aad5ff83ac976b410d27cf9d2128b05b7248bde80adbfd81df75da052f",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

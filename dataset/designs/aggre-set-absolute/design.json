@@ -1,0 +1,164 @@
+{
+  "designId": "aggre-set-absolute",
+  "description": {
+    "label": "AggreSet · Intersection counts",
+    "checkedComponent": "AggreSetGlyph.vue",
+    "verifiedInstances": 9,
+    "semantics": {
+      "summary": "Use disk area for the absolute number of chapters in which two characters appear together.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Intersection of the chapter sets of two characters in Les Misérables."
+      },
+      "fields": {
+        "areaRatio": {
+          "evidence": "observed",
+          "meaning": "Printed disk area relative to the project reference disk.",
+          "unit": "0–1 display area ratio"
+        },
+        "mode": {
+          "evidence": "paper",
+          "meaning": "Draw the disk by absolute intersection size. Omit relative intensity fills and subset borders in this mode.",
+          "unit": null
+        },
+        "relation": {
+          "evidence": "implementation",
+          "meaning": "Draw subset borders only in relative mode. Omit them here by default.",
+          "unit": null
+        },
+        "selectedRatio": {
+          "evidence": "observed",
+          "meaning": "The intersection can show a selection overlay. No current source window in this group has one.",
+          "unit": "0–1"
+        },
+        "sourceEvidence.originalRoleNamesAndChapterCounts": {
+          "evidence": "unknown",
+          "meaning": "Exact character pairs, shared chapter counts, and original system area scale for these nine local cells.",
+          "unit": null
+        },
+        "strength": {
+          "evidence": "implementation",
+          "meaning": "Relationship strength, used only in relative mode and empty here.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Blue-gray disk area",
+          "evidence": "paper",
+          "fields": [
+            "mode",
+            "areaRatio"
+          ],
+          "mapping": "The paper maps absolute shared chapter count to area. Radius varies with the square root of area ratio, with fixed ratios read from the source."
+        },
+        {
+          "channel": "Angular span of selection overlay",
+          "evidence": "implementation",
+          "fields": [
+            "selectedRatio"
+          ],
+          "mapping": "Editable inputs can set the orange sector by selected fraction. None of the nine current absolute-mode windows shows an overlay."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The legend outside the matrix explains scale. The fixed disk color carries no separate indication of relative relationship strength.",
+          "role": "Axis cells, character row labels, shared chapter count legend, and neighboring disks"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "AggreSet: Rich and Scalable Set Exploration using Visualizations of Element Aggregations",
+          "page": 5,
+          "figure": 6,
+          "pdfSha256": "1c5c5efea99e79f84f99ae5a24f7df483c6fbca6eb0713d876436a73bc9a5a1c"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "aggre-set-absolute",
+        "options": {
+          "mode": "absolute",
+          "figure": 6,
+          "maximumIntersection": 100
+        },
+        "example": {
+          "intersection": 9,
+          "selected": 0
+        },
+        "encoding": "Section 4 on p. 4, §5.2 on p. 5, and Figure 6 (left) of the paper. Circle area represents intersection size. An orange sector clockwise from twelve o’clock shows the fraction of selected elements in the intersection.\nSet the radius to 40×sqrt(intersection/100) and use a fixed blue-gray fill. The evaluation uses 100 as its area reference. Omit the circle for an empty intersection. The orange sector spans 360°×selected/intersection clockwise from 12 o’clock. The publication gives no absolute data for the reference example. The demonstration uses integers matching the visible proportions.\nAdditional rendering rules. Use disk fill #b0bfcb and overlay the selected fraction in #ff6a25. When all elements are selected, cover the entire disk in orange.\nThe following rendering rules take precedence over the summary. Center the disk at the origin. The sector and disk share this origin. Keep the framing independent of intersection size. The public example uses viewBox -44 -44 88 88. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"intersection\": number; \"selected\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { intersection: number; selected: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Nonnegative integers satisfying selected ≤ intersection ≤ 100.\",\"fields\":{\"intersection\":{\"max\":100,\"min\":0,\"type\":\"integer\"},\"selected\":{\"max\":100,\"min\":0,\"type\":\"integer\"}},\"relativeCaps\":[{\"maxFrom\":[\"intersection\"],\"paths\":[[\"selected\"]]}],\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"An empty intersection has no visible area. Membership mode excludes all-zero inputs.\"}},\"fields\":{\"intersection\":{\"meaning\":\"Number of elements shared by the two sets.\",\"unit\":\"Count\"},\"selected\":{\"meaning\":\"Number of selected elements in the intersection.\",\"unit\":\"Count\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "intersection": {
+            "type": "integer",
+            "min": 0,
+            "max": 100
+          },
+          "selected": {
+            "type": "integer",
+            "min": 0,
+            "max": 100
+          }
+        },
+        "constraints": "Nonnegative integers satisfying selected ≤ intersection ≤ 100.",
+        "states": {
+          "zero": "An empty intersection has no visible area. Membership mode excludes all-zero inputs.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        },
+        "relativeCaps": [
+          {
+            "paths": [
+              [
+                "selected"
+              ]
+            ],
+            "maxFrom": [
+              "intersection"
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "1c5c5efea99e-p005-b6ad4c688f:1",
+        "referenceSource": {
+          "id": "1c5c5efea99e-p005-b6ad4c688f:1",
+          "paper": "AggreSet: Rich and Scalable Set Exploration using Visualizations of Element Aggregations",
+          "page": 5,
+          "figure": 6,
+          "panel": "left"
+        },
+        "referenceRectangle": [
+          244,
+          148,
+          253,
+          157
+        ],
+        "bundle": "bundles/452e8234f8a121f28e97f6e0b5e7424fc12a951d466a7700ca980e15d50eb911.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "aggre-set-absolute",
+          "style": {},
+          "options": {
+            "mode": "absolute",
+            "figure": 6,
+            "maximumIntersection": 100
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "bc0d62b6e1ad3fc404b3cb947600da52f9fac61270a5cd3526bb46f12eab2ede",
+        "imageSHA256": "b64a446fe4d0a2d2d6302b43e19a1a4974a30eca22e498c64bff854a18a7658f"
+      }
+    }
+  }
+}

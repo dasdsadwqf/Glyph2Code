@@ -11,7 +11,7 @@ defineProps<{ kind: SessionAction }>();
 </script>
 
 <template>
-  <svg viewBox="-1 -1 15 20" role="img" aria-label="会话事件 glyph" data-session-action>
+  <svg viewBox="-1 -1 15 20" role="img" aria-label="Session event glyph" data-session-action>
     <path d="M6 0H7L13 9L7 18H6L0 9Z" :fill="actionPalette[kind]" />
   </svg>
 </template>

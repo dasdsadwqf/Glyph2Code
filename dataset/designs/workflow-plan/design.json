@@ -1,0 +1,165 @@
+{
+  "designId": "workflow-plan",
+  "description": {
+    "label": "FlowForge · Subtask planning",
+    "checkedComponent": "WorkflowGlyph.vue",
+    "verifiedInstances": 8,
+    "semantics": {
+      "summary": "Groups of arcs show sequential steps and parallel subtasks in a workflow.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One candidate workflow at FlowForge's task planning level."
+      },
+      "fields": {
+        "gap": {
+          "evidence": "observed",
+          "meaning": "Display gap between arc groups.",
+          "unit": "Degrees"
+        },
+        "parallel[]": {
+          "evidence": "observed",
+          "meaning": "Number of parallel subtasks within each sequential step. Frozen values come from the number of radial layers in each arc group.",
+          "unit": "Subtasks"
+        },
+        "radiusScale": {
+          "evidence": "implementation",
+          "meaning": "Starting radius ratio in the current component, calibrated to the figure.",
+          "unit": "Image pixels"
+        },
+        "sourceEvidence.workflowGraph": {
+          "evidence": "unknown",
+          "meaning": "Full record of the original workflow, inputs, outputs, names and actual execution timing.",
+          "unit": null
+        },
+        "steps": {
+          "evidence": "observed",
+          "meaning": "Number of sequential steps in the workflow. Frozen values come from the number of arc groups in the source figure.",
+          "unit": "Steps"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Circular order of arc groups and radial stacking of arcs",
+          "evidence": "paper",
+          "fields": [
+            "steps",
+            "parallel[]"
+          ],
+          "mapping": "Each sequential step occupies an angular slot. Multiple concurrent subtasks stack within the same slot."
+        },
+        {
+          "channel": "Overall node size",
+          "evidence": "paper",
+          "fields": [
+            "steps",
+            "radiusScale"
+          ],
+          "mapping": "The authors encode the number of sequential steps by overall node size. The current innermost radius scales with the square root of the step count."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Grayscale and arc width maintain a consistent appearance. Tree edges and scatterplot axes in the original belong to the design space view.",
+          "role": "Arc width, gray color and external position in design space"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "FlowForge: Guiding the Creation of Multi-Agent Workflows with Design Space Visualization as a Thinking Scaffold",
+          "page": 1,
+          "figure": 1,
+          "pdfSha256": "d4f281d26eb7a975c7eb029c52554e1881b515e301e65519b5555cc017f3bd39"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "workflow-plan",
+        "options": {},
+        "example": {
+          "parallel": [
+            1,
+            1,
+            1
+          ]
+        },
+        "encoding": "Divide the circle about its center into N=parallel.length equal angular slots ordered clockwise from 12 o'clock at −90°. Leave gap/2 at each end of each slot, with no gap when one slot fills the circle. The base outer radius is sqrt(A+B×(N−1)). Add j×parallelPitch to obtain the outer radius of layer j. Its inner radius is the outer radius minus thickness. Fixed colors and layout settings {\"basis\":{\"center\":[66,66],\"color\":\"#999999\",\"frame\":[132,132],\"gap\":15.22824,\"parallelPitch\":7.45411,\"start\":-90,\"thickness\":3.72706},\"squaredRadius\":[380.3143527225001,227.5319142155]}. The area relationship is calibrated to displayed step counts in the paper.\nScope. Section 4.1 and Fig. 4A. Each sequential task occupies one angular segment and parallel subtasks use multiple concentric arcs. Diameter varies with the number of sequential steps.",
+        "input": "{ \"parallel\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {parallel:number[]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use positive integers for parallel task counts. Array length determines the number of sequential steps.\",\"fields\":{\"parallel\":{\"items\":{\"max\":4,\"min\":1,\"type\":\"integer\"},\"maxItems\":5,\"minItems\":1,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Supply the array.\",\"null\":\"Reject.\",\"zero\":\"An existing step cannot have a parallel count of zero.\"}},\"fields\":{\"parallel\":{\"meaning\":\"Subtask count in each successive step\",\"unit\":\"Items\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "parallel": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "min": 1,
+              "max": 4
+            },
+            "minItems": 1,
+            "maxItems": 5
+          }
+        },
+        "constraints": "Use positive integers for parallel task counts. Array length determines the number of sequential steps.",
+        "states": {
+          "zero": "An existing step cannot have a parallel count of zero.",
+          "null": "Reject.",
+          "missing": "Supply the array.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "d4f281d26eb7-p001-8b7b03f6e4:2",
+        "referenceSource": {
+          "id": "d4f281d26eb7-p001-8b7b03f6e4:2",
+          "paper": "FlowForge: Guiding the Creation of Multi-Agent Workflows with Design Space Visualization as a Thinking Scaffold",
+          "page": 1,
+          "figure": 1,
+          "panel": "A1"
+        },
+        "referenceRectangle": [
+          84,
+          132,
+          110,
+          158
+        ],
+        "bundle": "bundles/c16d7b652fa7ac265f17adeb360dffba0e944cacf6a2fc0843309ca1753d5c34.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "workflow-plan",
+          "style": {
+            "basis": {
+              "thickness": 3.72706,
+              "parallelPitch": 7.45411,
+              "start": -90,
+              "gap": 15.22824,
+              "color": "#999999",
+              "frame": [
+                132,
+                132
+              ],
+              "center": [
+                66,
+                66
+              ]
+            },
+            "squaredRadius": [
+              380.3143527225001,
+              227.5319142155
+            ]
+          },
+          "options": {
+            "recordProp": "plan"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "55e3755f89aa34a3a8043ff670c8de690da944118d95cd8bfb0425bb7b01d40a",
+        "imageSHA256": "1371dc92453b82b41464fd7be9f0434051e387b702e9cabe7553fb399a935a7c"
+      }
+    }
+  }
+}

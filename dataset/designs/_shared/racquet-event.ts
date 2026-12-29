@@ -63,7 +63,7 @@ function checkedRecord(input:unknown):RacquetEventRecord {
   if(r?.variant==='badminton-flight'&&nonnegative(r.speed)&&nonnegative(r.height)&&badminton.includes(r.strikeTech)) return r
   if(r?.variant==='badminton-grip'&&(r.playerPos==='left'||r.playerPos==='right')&&
     (r.grip==='forehand'||r.grip==='backhand')&&badminton.includes(r.strikeTech)) return r
-  throw new Error('比赛事件属性或分类无效')
+  throw new Error('Invalid match event attributes or classification')
 }
 
 function checkedDisplay(d:Display):Display {
@@ -76,7 +76,7 @@ function checkedDisplay(d:Display):Display {
     !d.technique.every((s:Technique)=>s&&size(s.width)&&((s.shape==='circle'&&point(s.center)&&size(s.radius))||
       (s.shape==='polyline'&&line(s.points)&&typeof s.closed==='boolean')))||!Array.isArray(d.leaders)||d.leaders.length>3||
     !d.leaders.every((l:Leader)=>l&&roles.includes(l.role)&&line(l.points)&&size(l.dotRadius)&&size(l.width))) {
-    throw new Error('原图的环带、比赛事件标记或引线无效')
+    throw new Error('Invalid source band, match event mark or leader')
   }
   return d
 }
@@ -102,14 +102,14 @@ function bucket(value:number,cuts:readonly number[]):number {
 }
 
 function recordDisplay(r:RacquetEventRecord,o:RacquetEventOptions):Display {
-  if(!o||!frame(o.frame)) throw new Error('比赛事件视窗无效')
+  if(!o||!frame(o.frame)) throw new Error('Invalid match event viewport')
   const center:Point=[o.frame[0]/2,o.frame[1]/2], span=Math.min(...o.frame), extent=span*.55
   const origin:Point=[center[0]-extent/2,center[1]-extent/2]
   const d:Display={outer:{center,radius:span*.439,width:span*.082,start:0,sweep:0,gaps:[0,0],track:'#f2f2f2',active:'#bfbfbf'},
     matrix:[],technique:technique(r,center,span*.50),heightBar:null,leaders:[],colors}
   if(r.variant==='badminton-flight') {
     if(!Array.isArray(o.heightCuts)||o.heightCuts.length!==2||!ordered(o.heightCuts)||!Array.isArray(o.speedCuts)||
-      o.speedCuts.length<1||o.speedCuts.length>30||!ordered(o.speedCuts)) throw new Error('击球高度或速度的分箱阈值无效')
+      o.speedCuts.length<1||o.speedCuts.length>30||!ordered(o.speedCuts)) throw new Error('Invalid height or speed thresholds for stroke bins')
     d.outer.sweep=360*bucket(r.speed,o.speedCuts)
     const h=extent*bucket(r.height,o.heightCuts)
     d.heightBar=[origin[0],origin[1]+extent-h,extent,h]
@@ -143,11 +143,11 @@ export function racquetEventGeometry(input:RacquetEventInput) {
   if(input?.inputKind==='display-proxy'&&input.sourceKey&&variants.includes(input.record?.variant)) {
     const t=input.layout?.nativeToViewport
     if(!frame(input.layout.frame)||!Array.isArray(t)||t.length!==6||!size(t[0])||t[1]!==0||t[2]!==0||
-      !size(t[3])||!coordinate(t[4])||!coordinate(t[5])) throw new Error('原图的原生坐标或视窗无效')
+      !size(t[3])||!coordinate(t[4])||!coordinate(t[5])) throw new Error('Invalid native source coordinates or viewport')
     return {...checkedDisplay(input.display),frame:input.layout.frame,transform:t,variant:input.record.variant,
       inputKind:input.inputKind,sourceKey:input.sourceKey}
   }
-  throw new Error('比赛事件 glyph 输入类型无效')
+  throw new Error('Invalid match event glyph input type')
 }
 
 export function racquetEventFromRecord(raw:unknown,options:RacquetEventOptions):RacquetEventInput {

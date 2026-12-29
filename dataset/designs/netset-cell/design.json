@@ -1,0 +1,205 @@
+{
+  "designId": "netset-cell",
+  "description": {
+    "label": "NetSet · Set intersection matrix",
+    "checkedComponent": "NetSetGlyph.vue",
+    "verifiedInstances": 20,
+    "semantics": {
+      "summary": "One set intersection matrix cell shows membership, community and links within the row's set combination.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One matrix cell corresponding to an intersection row and a set column."
+      },
+      "fields": {
+        "community": {
+          "evidence": "observed",
+          "meaning": "Visible color category of the corresponding set.",
+          "unit": null
+        },
+        "linkLeft": {
+          "evidence": "observed",
+          "meaning": "Whether the row link continues left from this cell.",
+          "unit": "Boolean"
+        },
+        "linkRight": {
+          "evidence": "observed",
+          "meaning": "Whether the row link continues right from this cell.",
+          "unit": "Boolean"
+        },
+        "member": {
+          "evidence": "observed",
+          "meaning": "Whether the column's set participates in the current intersection row.",
+          "unit": "Boolean"
+        },
+        "radii": {
+          "evidence": "observed",
+          "meaning": "Source dot radius proxy for drawing the full circle.",
+          "unit": "Display coordinates"
+        },
+        "selectedRow": {
+          "evidence": "observed",
+          "meaning": "Visible yellow background indicating current selection.",
+          "unit": "Boolean"
+        },
+        "sourceEvidence.originalSetRecords": {
+          "evidence": "unknown",
+          "meaning": "Original set names and row and column assignments, intersection membership details and interaction actions.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Colored and gray dots",
+          "evidence": "observed",
+          "fields": [
+            "member",
+            "community",
+            "radii"
+          ],
+          "mapping": "Colored dots indicate participating sets, using their community hues. Gray dots indicate sets excluded from this row."
+        },
+        {
+          "channel": "Horizontal links",
+          "evidence": "observed",
+          "fields": [
+            "linkLeft",
+            "linkRight"
+          ],
+          "mapping": "A line across columns joins sets in the intersection. It may pass through a gray dot."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Indicates the selected row. Dot size is a layout choice. Network node size and set centrality are defined separately.",
+          "role": "Yellow row background"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "NetSet: A systematic integration of visualization for analyzing set intersections with network",
+          "page": 2,
+          "figure": 1,
+          "pdfSha256": "eb9e549144b25503c2722c23eed8063ea992936f40fa0cdb80fffbca0e0fcd33"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "netset-cell",
+        "options": {},
+        "example": {
+          "community": "orange",
+          "member": false,
+          "linkLeft": false,
+          "linkRight": false,
+          "selectedRow": false
+        },
+        "encoding": "Draw one cell at a row and column intersection in a set intersection matrix.\nWhen member is true use the corresponding community color for the dot.\nA member dot uses its community color and covers the connecting line. Otherwise the dot is gray and lies behind the line.\nIf true extend the line from the center to the left boundary.\nIf true extend the line from the center to the right boundary.\nFor a selected cell draw a pale yellow background beneath the whole cell as an interaction state.\nFix ellipse radii, center the horizontal line and keep the yellow selection background at the bottom. Cell size does not encode count.\nThe public example uses the complete gray dot in the first cell of the first row in Fig. 1. The cell is outside the intersection and has no line or selection fill. community is a placeholder with no effect on this cell's pixels. Fixed frame, dot position and line thickness were measured from the figure. Use the frozen component's fixed display colors for the gray dot, line and background.\nAdditional rendering rules. Member colors are red #ba2a2b, orange #ce8b33, green #3fab35 and blue #2a4b9e. Use #bbbbbb for nonmembers, #f0e1ae for selected row backgrounds and #e2c35e for the selection mark.\nThe following rendering rules take precedence over the summary. Background color encodes input data. Draw the data rectangle for this layer and update its fill as specified above. Do not omit it as a fixed canvas background. The public example uses viewBox 0 0 160 140. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"community\": \"red\" | \"orange\" | \"green\" | \"blue\"; \"member\": false | true; \"linkLeft\": false | true; \"linkRight\": false | true; \"selectedRow\": false | true } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: NetSetCell\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Gray dots may lie along the horizontal link. Show community color for participating sets. Cell fields describe only locally visible members and links.\",\"fields\":{\"community\":{\"type\":\"enum\",\"values\":[\"red\",\"orange\",\"green\",\"blue\"]},\"linkLeft\":{\"type\":\"enum\",\"values\":[false,true]},\"linkRight\":{\"type\":\"enum\",\"values\":[false,true]},\"member\":{\"type\":\"enum\",\"values\":[false,true]},\"selectedRow\":{\"type\":\"enum\",\"values\":[false,true]}},\"states\":{\"empty\":\"Each record describes a full cell. Reject empty records.\",\"missing\":\"Supply the category and all four Boolean fields.\",\"null\":\"No cell field accepts null.\",\"zero\":\"Boolean false disables the condition. Never substitute numeric zero for a category.\"}},\"fields\":{\"community\":{\"meaning\":\"Display community class of the column set.\",\"unit\":\"Category\"},\"linkLeft\":{\"meaning\":\"Whether the row link extends left.\",\"unit\":\"Boolean\"},\"linkRight\":{\"meaning\":\"Whether the row link extends right.\",\"unit\":\"Boolean\"},\"member\":{\"meaning\":\"Whether the column participates in this row's intersection.\",\"unit\":\"Boolean\"},\"selectedRow\":{\"meaning\":\"Whether the current matrix row is selected.\",\"unit\":\"Boolean\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "community": {
+            "type": "enum",
+            "values": [
+              "red",
+              "orange",
+              "green",
+              "blue"
+            ]
+          },
+          "member": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          },
+          "linkLeft": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          },
+          "linkRight": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          },
+          "selectedRow": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          }
+        },
+        "constraints": "Gray dots may lie along the horizontal link. Show community color for participating sets. Cell fields describe only locally visible members and links.",
+        "states": {
+          "zero": "Boolean false disables the condition. Never substitute numeric zero for a category.",
+          "null": "No cell field accepts null.",
+          "missing": "Supply the category and all four Boolean fields.",
+          "empty": "Each record describes a full cell. Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "eb9e549144b2-p002-eff11cedd1:7",
+        "referenceSource": {
+          "id": "eb9e549144b2-p002-eff11cedd1:7",
+          "paper": "NetSet: A systematic integration of visualization for analyzing set intersections with network",
+          "page": 2,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          305.44,
+          25.68,
+          314.59,
+          43.1
+        ],
+        "bundle": "bundles/2f36a538d32d4ed60fe065fadda4e5760b8a638a822f444c1c0133b4486537e4.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "netset-cell",
+          "style": {
+            "data": {
+              "mode": "cell",
+              "frame": [
+                160,
+                140
+              ],
+              "center": [
+                85.5,
+                76.5
+              ],
+              "radii": [
+                55.5,
+                56.5
+              ],
+              "reference": [
+                1970,
+                70,
+                128,
+                120
+              ],
+              "linkWidth": 32
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "31142ac3e95c4b0c3ff2081f3cd89882f6bd328505dd25e5b9e1e87a81345574",
+        "imageSHA256": "2b49d659f968434f6603ac2223161029954492ff70312cb34c13a2f809f65146"
+      }
+    }
+  }
+}

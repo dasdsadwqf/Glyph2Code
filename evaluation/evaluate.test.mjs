@@ -57,10 +57,23 @@ test('ordered public inputs resolve all designs including restricted tasks',
   for(const name of taskIDs) {
     const task=loadTask(name)
     if(task.nested) nested++
-    assert.equal(heldout(name).length,128)
+    const rows=heldout(name)
+    assert.equal(rows.length,128)
+    assert.doesNotMatch(JSON.stringify([task.example,task.options,rows]),/[\u3400-\u9fff]/)
   }
   assert.equal(nested,56)
   assert.throws(()=>loadTask('../C'))
+})
+test('the reference renderer accepts both published and repacked topic layouts',
+  {skip:process.env.GLYPH_RENDER_TEST!=='1'},async()=>{
+  const name='ditop-topic-coin'
+  const session=new EvaluationSession({workers:1})
+  try {
+    const {image}=await session.render(name,{example:true})
+    assert.deepEqual(Buffer.from(image),readFileSync(join(root,'dataset/designs',name,'public-example/example.png')))
+    const draw=await session.render(name,{indices:[0]})
+    assert.equal(draw.image.length,1024*1024*4)
+  }finally{await session.close()}
 })
 test('Edge session: partial group, bad submission, reuse and order', {skip:process.env.GLYPH_RENDER_TEST!=='1'}, async()=>{
   const dir=mkdtempSync(join(tmpdir(),'g2c-'))

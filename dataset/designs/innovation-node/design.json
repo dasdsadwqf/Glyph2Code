@@ -1,0 +1,235 @@
+{
+  "designId": "innovation-node",
+  "description": {
+    "label": "InnovationInsights · Publication set nodes",
+    "checkedComponent": "InnovationNodeGlyph.vue",
+    "verifiedInstances": 9,
+    "semantics": {
+      "summary": "A disk shows both the size of a paper collection and its mean number of patent citations.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A collection of papers aggregated at the current browsing granularity."
+      },
+      "fields": {
+        "display.citations": {
+          "evidence": "paper",
+          "meaning": "Whether patent citations are present. A dashed circle indicates none.",
+          "unit": null
+        },
+        "display.empty": {
+          "evidence": "implementation",
+          "meaning": "Distinguishes an empty collection from papers with zero citations.",
+          "unit": null
+        },
+        "display.opacity": {
+          "evidence": "observed",
+          "meaning": "Disk fill opacity estimated in the frozen illustration.",
+          "unit": "0–1"
+        },
+        "display.radius": {
+          "evidence": "observed",
+          "meaning": "Disk radius recorded from the frozen source.",
+          "unit": "SVG user units"
+        },
+        "options.citationReference": {
+          "evidence": "implementation",
+          "meaning": "Reference mean citation count for normalizing opacity in new data.",
+          "unit": "Citations per paper"
+        },
+        "options.countReference": {
+          "evidence": "implementation",
+          "meaning": "Reference paper count for normalizing area in new data.",
+          "unit": "Papers"
+        },
+        "record.meanPatentCitations": {
+          "evidence": "paper",
+          "meaning": "Mean patent citations received per paper in the collection.",
+          "unit": "Citations per paper"
+        },
+        "record.paperCount": {
+          "evidence": "paper",
+          "meaning": "Total papers in the collection.",
+          "unit": "Papers"
+        },
+        "sourceEvidence.originalScale": {
+          "evidence": "unknown",
+          "meaning": "Actual paper counts, nonzero mean citations and original scales for the ten published illustrations.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Circle size",
+          "evidence": "paper",
+          "fields": [
+            "record.paperCount",
+            "display.radius"
+          ],
+          "mapping": "Disk size indicates paper count. Frozen display values do not contain original counts."
+        },
+        {
+          "channel": "Disk area for new data",
+          "evidence": "implementation",
+          "fields": [
+            "record.paperCount",
+            "options.countReference"
+          ],
+          "mapping": "Radius grows with the square root of paper count, making area proportional to count."
+        },
+        {
+          "channel": "Opacity and dashed zero indicator",
+          "evidence": "paper",
+          "fields": [
+            "record.meanPatentCitations",
+            "options.citationReference",
+            "display.opacity",
+            "display.citations"
+          ],
+          "mapping": "Higher mean citations produce a darker disk. A gray dashed circle marks no patent citations."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The rounded cell is the browsing interface container. The white outline clarifies the disk boundary.",
+          "role": "Gray rounded cell and white stroke"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "InnovationInsights: A Visual Analytics Approach for Understanding the Dual Frontiers of Science and Technology",
+          "page": 6,
+          "figure": 4,
+          "pdfSha256": "d371142cef15a913a868ae4e7f585b5085e025e65b302f23275bac502556e914"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "innovation-node",
+        "options": {
+          "countReference": 100,
+          "citationReference": 20,
+          "maxRadius": 24
+        },
+        "example": {
+          "id": "paper group",
+          "paperCount": 13,
+          "meanPatentCitations": 0
+        },
+        "encoding": "Summarize the number of papers in a collection and mean patent citations using disk area and green opacity respectively.\nThe identifier accompanies the input record. Its frozen value does not affect pixels.\nUse the common radius formula 24×sqrt(paperCount/100). For an unknown count use the fixed unknown-circle radius.\nFor known positive values set fill opacity to meanPatentCitations/20. Use white fill with a segmented gray dashed border for zero citations, and a question mark with an unfilled dashed circle for unknown citations.\nNominal canvas 60×61 with a fixed light gray rounded square [10,11,38,38] of corner radius 9.5. Center the disk at approximately (28.837,30.321). Use green #6d9689, a white border of width 2, zero border #b7b7b7, unknown and empty-set marks #555555 and softness 0.35. Paper count changes area and known positive citations change disk opacity. Keep known zero, unknown and empty set visually distinct.\nScope. The original crop in Fig. 4 explicitly shows zero citations. The public paper count is an integer derived solely from the existing display radius. The true count and published scale are unknown.",
+        "input": "{ \"id\": \"paper group\"; \"paperCount\": number | null; \"meanPatentCitations\": number | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { id: string; paperCount: number | null; meanPatentCitations: number | null }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Known paper counts are nonnegative integers. For 0 papers mean citations are undefined and must be null. Reject values above the shared limits of 100 papers and 20 citations per paper.\",\"fields\":{\"id\":{\"type\":\"enum\",\"values\":[\"paper group\"]},\"meanPatentCitations\":{\"max\":20,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"paperCount\":{\"max\":100,\"min\":0,\"nullable\":true,\"type\":\"integer\"}},\"nullWhen\":[{\"equals\":0,\"field\":\"meanPatentCitations\",\"when\":\"paperCount\"}],\"states\":{\"empty\":\"Use paperCount=0 and meanPatentCitations=null for an empty set.\",\"missing\":\"Reject missing statistics. Set unknowns explicitly to null.\",\"null\":\"If any required statistic is unknown, draw a dashed circle with a question mark. Known paper count still controls its radius.\",\"zero\":\"For zero papers, draw ∅. For zero mean citations and a known positive paper count, draw a white disk with a dashed gray rim.\"}},\"fields\":{\"id\":{\"meaning\":\"Frozen paper set ID.\",\"unit\":\"Label\",\"visual\":false},\"meanPatentCitations\":{\"meaning\":\"Mean number of times each paper was cited by patents.\",\"unit\":\"Citations per paper\"},\"paperCount\":{\"meaning\":\"Number of papers in this set.\",\"unit\":\"Papers\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "id": {
+            "type": "enum",
+            "values": [
+              "paper group"
+            ]
+          },
+          "paperCount": {
+            "type": "integer",
+            "min": 0,
+            "max": 100,
+            "nullable": true
+          },
+          "meanPatentCitations": {
+            "type": "number",
+            "min": 0,
+            "max": 20,
+            "nullable": true
+          }
+        },
+        "nullWhen": [
+          {
+            "field": "meanPatentCitations",
+            "when": "paperCount",
+            "equals": 0
+          }
+        ],
+        "constraints": "Known paper counts are nonnegative integers. For 0 papers mean citations are undefined and must be null. Reject values above the shared limits of 100 papers and 20 citations per paper.",
+        "states": {
+          "zero": "For zero papers, draw ∅. For zero mean citations and a known positive paper count, draw a white disk with a dashed gray rim.",
+          "null": "If any required statistic is unknown, draw a dashed circle with a question mark. Known paper count still controls its radius.",
+          "missing": "Reject missing statistics. Set unknowns explicitly to null.",
+          "empty": "Use paperCount=0 and meanPatentCitations=null for an empty set."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "d371142cef15-p006-836752f2a0:1",
+        "referenceSource": {
+          "id": "d371142cef15-p006-836752f2a0:1",
+          "paper": "InnovationInsights: A Visual Analytics Approach for Understanding the Dual Frontiers of Science and Technology",
+          "page": 6,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          226,
+          15,
+          255,
+          45
+        ],
+        "bundle": "bundles/5c351ba9390d7ff59806dcdb778e8ad66b1d020ef8aec285152e7e84be1a1eee.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "innovation-node",
+          "style": {
+            "inputKind": "display-proxy",
+            "frame": [
+              60,
+              61
+            ],
+            "center": [
+              28.837033241674398,
+              30.32136603097468
+            ],
+            "display": {
+              "radius": 8.629411992532809,
+              "opacity": 0.0,
+              "citations": "zero",
+              "empty": false
+            },
+            "record": null,
+            "options": null,
+            "tile": [
+              10,
+              11,
+              38,
+              38,
+              9.5
+            ],
+            "colors": {
+              "tile": "#f3f3f3",
+              "fill": "#6d9689",
+              "border": "#ffffff",
+              "zero": "#b7b7b7",
+              "unknown": "#555555"
+            },
+            "borderWidth": 2.0,
+            "zeroWidth": 1.7250250183993676,
+            "zeroDash": [
+              4.891073460189079,
+              4.145625646657831
+            ],
+            "zeroRotation": 6.130242268534893,
+            "unknownRadius": 8,
+            "softness": 0.35
+          },
+          "options": {
+            "countReference": 100,
+            "citationReference": 20,
+            "maxRadius": 24
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "b02c0a348860dadbd21bac26d200d38c72d932b515efb72318376e5d2f10adb4",
+        "imageSHA256": "e39d8433b6d25f6f9d324dfaf08f44de3f0af41c8edffafc02feb297046dd8a5"
+      }
+    }
+  }
+}

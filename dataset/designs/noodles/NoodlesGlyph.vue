@@ -25,7 +25,7 @@ const snapshot = computed(() => result.value.snapshot)
     :viewBox="snapshot.viewBox"
     overflow="hidden"
     role="img"
-    aria-label="Noodles 分级不确定性"
+    aria-label="Noodles graded uncertainty"
     :data-input-kind="snapshot.inputKind"
     :data-state="snapshot.state"
     :data-record-id="snapshot.recordId ?? undefined"

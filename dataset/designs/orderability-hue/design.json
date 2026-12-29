@@ -1,0 +1,268 @@
+{
+  "designId": "orderability-hue",
+  "description": {
+    "label": "Ordering study · Hue",
+    "checkedComponent": "OrderabilityGlyph.vue",
+    "verifiedInstances": 15,
+    "semantics": {
+      "summary": "Circle fill hue represents a numerical stimulus in an experiment on visual channel orderability.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One example point in a synthetic sequence generated from a BMI curve. All channels in Fig. 2 use the same 15 ordered values."
+      },
+      "fields": {
+        "channel": {
+          "evidence": "paper",
+          "meaning": "Selects grayscale, radius, hue, texture, orientation or star shape defined by point count.",
+          "unit": null
+        },
+        "orderability.column": {
+          "evidence": "observed",
+          "meaning": "Stimulus sample column in Fig. 2, from left to right.",
+          "unit": "Column index starting at 1"
+        },
+        "orderability.row": {
+          "evidence": "observed",
+          "meaning": "Row index of the six channels in Fig. 2, from top to bottom.",
+          "unit": "Row index starting at 1"
+        },
+        "value": {
+          "evidence": "observed",
+          "meaning": "Synthetic stimulus value printed for this column in the bottom row of Fig. 2. The figure gives no unit for this row.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Color of a fixed-radius circle",
+          "evidence": "paper",
+          "fields": [
+            "value"
+          ],
+          "mapping": "Input values follow the authors' colormap from red through yellow and green to blue. The paper checks the discriminability of adjacent levels in CIE L*u*v* color space."
+        },
+        {
+          "channel": "Stimulus base shape and visual channel",
+          "evidence": "implementation",
+          "fields": [
+            "channel"
+          ],
+          "mapping": "The channel setting selects how to construct the symbol. The same number can be drawn in six ways."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Circle radius and black outline are fixed.",
+          "role": "Fixed mark features"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The paper prints each synthetic stimulus value at the bottom. All six depictions in a column use the same value. Horizontal position is part of the figure layout.",
+          "role": "Number row and column index"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The figure shows the controlled stimuli themselves. Individual trial responses and the orderings provided by each participant are unavailable here.",
+          "role": "Participant responses and perceptual rankings"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "How Ordered Is It? On the Perceptual Orderability of Visual Channels",
+          "page": 2,
+          "figure": null
+        },
+        {
+          "paper": "How Ordered Is It? On the Perceptual Orderability of Visual Channels",
+          "page": 3,
+          "figure": 2
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "orderability-hue",
+        "options": {
+          "knots": [
+            {
+              "value": 37.2,
+              "rgb": [
+                255,
+                0,
+                0
+              ]
+            },
+            {
+              "value": 38.9,
+              "rgb": [
+                255,
+                85,
+                0
+              ]
+            },
+            {
+              "value": 40.3,
+              "rgb": [
+                255,
+                127,
+                0
+              ]
+            },
+            {
+              "value": 41.9,
+              "rgb": [
+                255,
+                166,
+                0
+              ]
+            },
+            {
+              "value": 43.5,
+              "rgb": [
+                255,
+                208,
+                0
+              ]
+            },
+            {
+              "value": 45.1,
+              "rgb": [
+                255,
+                251,
+                0
+              ]
+            },
+            {
+              "value": 46.7,
+              "rgb": [
+                204,
+                255,
+                0
+              ]
+            },
+            {
+              "value": 48.4,
+              "rgb": [
+                127,
+                255,
+                0
+              ]
+            },
+            {
+              "value": 50.1,
+              "rgb": [
+                0,
+                255,
+                123
+              ]
+            },
+            {
+              "value": 51.8,
+              "rgb": [
+                0,
+                255,
+                183
+              ]
+            },
+            {
+              "value": 53.6,
+              "rgb": [
+                0,
+                255,
+                229
+              ]
+            },
+            {
+              "value": 55.4,
+              "rgb": [
+                0,
+                238,
+                255
+              ]
+            },
+            {
+              "value": 57.2,
+              "rgb": [
+                0,
+                200,
+                255
+              ]
+            },
+            {
+              "value": 59.0,
+              "rgb": [
+                0,
+                157,
+                255
+              ]
+            },
+            {
+              "value": 60.6,
+              "rgb": [
+                0,
+                106,
+                255
+              ]
+            }
+          ]
+        },
+        "example": {
+          "value": 37.2
+        },
+        "encoding": "Represent a numerical stimulus in an experiment on the orderability of visual channels using the fill hue of a disk.\nInterpolate RGB components linearly between adjacent stops and round, keeping radius fixed. Use the 15 stops recorded in the snapshot, from red through yellow-green and cyan to blue.\nCenter at the SVG origin in viewBox −8 −8 16 16 with shared radius 5.68817. Use black outlines of width 0.2994 for circles and stars and stroke width 0.8981 for orientation lines. Use props.options.knots for the exact mapping stops.\nScope. Fig. 2(c) uses the first red stimulus as the public example. The tabulated stops come from the paper. Interpolate RGB channels between them as in the reference implementation.",
+        "input": "{ \"value\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { value: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Sample the closed range spanned by the 15 illustrated knots, including finite real values between them. The reference defines interpolation. Each design fixes one channel.\",\"fields\":{\"value\":{\"max\":60.6,\"min\":37.2,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"0 lies outside the illustrated range\"}},\"fields\":{\"value\":{\"meaning\":\"Numeric stimulus used in the experimental illustration\",\"unit\":\"Dimensionless, original units unverified\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "value": {
+            "type": "number",
+            "min": 37.2,
+            "max": 60.6
+          }
+        },
+        "constraints": "Sample the closed range spanned by the 15 illustrated knots, including finite real values between them. The reference defines interpolation. Each design fixes one channel.",
+        "states": {
+          "zero": "0 lies outside the illustrated range",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "6370e205fcda-p003-c02e165fc5:31",
+        "referenceSource": {
+          "id": "6370e205fcda-p003-c02e165fc5:31",
+          "paper": "How Ordered Is It? On the Perceptual Orderability of Visual Channels",
+          "page": 3,
+          "figure": 2,
+          "panel": "c, column 1"
+        },
+        "referenceRectangle": [
+          19,
+          185,
+          51,
+          217
+        ],
+        "bundle": "bundles/43c86fa6ce7caba7adc116861648ffe4a3f077bc9dddcc2bee76ad0e01498fa8.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "orderability-hue",
+          "style": {
+            "channel": "hue"
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "660cf8b5e52d29aa1cda7f12b0af96fb3ec20c177957f96eecb1af3b28222889",
+        "imageSHA256": "f2665a0989d41ecbe3d4e653c2e7c3ba24544c8b219bfd9e45f52d546151f863"
+      }
+    }
+  }
+}

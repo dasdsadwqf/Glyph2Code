@@ -1,0 +1,216 @@
+{
+  "designId": "nameclarifier-stack",
+  "description": {
+    "label": "NameClarifier · Publication groups",
+    "checkedComponent": "NameClarifierGlyph.vue",
+    "verifiedInstances": 17,
+    "semantics": {
+      "summary": "Ordered strips within a frame compare a confirmed paper's venue and coauthors with those of a paper under review.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Comparison rectangle for one confirmed paper in the temporal view."
+      },
+      "fields": {
+        "papers[].hue": {
+          "evidence": "observed",
+          "meaning": "Strip colors supplied to the renderer. Strips represent venue or coauthors. Array field names follow the component.",
+          "unit": null
+        },
+        "papers[].likelihood": {
+          "evidence": "observed",
+          "meaning": "Relative proxy for reproducing effective fill opacity.",
+          "unit": "0–1 opacity"
+        },
+        "sourceEvidence.originalBibliography": {
+          "evidence": "unknown",
+          "meaning": "Original paper identity, publication year, coauthor identities and actual match scores.",
+          "unit": null
+        },
+        "step": {
+          "evidence": "implementation",
+          "meaning": "Gap between adjacent strips inside the rectangle.",
+          "unit": "Display coordinates"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Ordered positions of the first and subsequent strips",
+          "evidence": "paper",
+          "fields": [
+            "papers[].hue",
+            "step"
+          ],
+          "mapping": "The first strip represents venue and the rest coauthors. Orange indicates the same venue, blue a coauthor shared with the paper under review and pale cyan the presence of an item."
+        },
+        {
+          "channel": "Effective opacity",
+          "evidence": "implementation",
+          "fields": [
+            "papers[].likelihood",
+            "papers[].hue"
+          ],
+          "mapping": "The component retains visible translucency. Position and hue are the documented cues. Display opacity does not establish a probability."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Confirmed papers are stacked by publication year along a timeline. Each frame encloses one paper's strips. Year labels and the red frame for the paper under review belong to the full view.",
+          "role": "Rectangle outline, year arrangement and focal year"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "NameClarifier: A Visual Analytics System for Author Name Disambiguation",
+          "page": 6,
+          "figure": 7,
+          "pdfSha256": "6e8fb05832434f1c0ac34c98ec95ff789473fb51a5d19677d0ec26e6b491f29f"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "nameclarifier-stack",
+        "options": {
+          "width": 6.711517333984375,
+          "height": 1.677886962890625,
+          "step": 2.5168228149414062,
+          "border": 0.41947001218795776,
+          "topInset": 0.83892822265625,
+          "bottomInset": 0.0,
+          "leftInset": 0.838958740234375,
+          "rightInset": 0.83892822265625,
+          "borderColor": "#000000",
+          "mode": "stack",
+          "scale": 1,
+          "anchor": [
+            1.2766296386718636,
+            1.3769287109374773
+          ],
+          "frame": [
+            0,
+            0,
+            9.599999999999966,
+            14.0
+          ],
+          "venueMatch": {
+            "fill": "#ff7f0e",
+            "opacity": 1
+          },
+          "coauthorMatch": {
+            "fill": "#1f77b4",
+            "opacity": 1
+          },
+          "unmatched": {
+            "fill": "#41b6c4",
+            "opacity": 0.5
+          }
+        },
+        "example": {
+          "sameVenue": false,
+          "sharedCoauthors": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "encoding": "Fig. 7(A–D) on page 6 and §7.2. Each black frame represents a paper by a confirmed author. The first strip shows the venue, orange for a match. Subsequent strips represent coauthors, blue for shared ones. Preserve other positions with light cyan strips.\nOne glyph represents one paper. Place strip 0 at anchor using the dimensions width and height. Space subsequent strips downward by step. Use venueMatch for a matching venue, coauthorMatch for matching coauthors and unmatched otherwise. Each color also specifies opacity. Scale all lengths by scale. frame is the fixed SVG viewBox. After the strips draw an unfilled black frame extending beyond the left, right, top and bottom by leftInset, rightInset, topInset and bottomInset respectively, with stroke width border. The annual timeline, external labels and red year boxes are layout context. Keep one initial strip and append 0 to 4 coauthor strips. For an empty coauthor array retain the venue strip and black frame. Reject missing and null values.",
+        "input": "{ \"sameVenue\": false | true; \"sharedCoauthors\": Array<false | true> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { sameVenue: boolean; sharedCoauthors: boolean[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"One fixed initial bar plus 0 to 4 coauthor bars. An empty coauthor array retains the venue bar and black frame. Reject missing and null values.\",\"fields\":{\"sameVenue\":{\"type\":\"enum\",\"values\":[false,true]},\"sharedCoauthors\":{\"items\":{\"type\":\"enum\",\"values\":[false,true]},\"maxItems\":4,\"minItems\":0,\"type\":\"array\"}},\"states\":{\"empty\":\"One fixed initial bar plus 0 to 4 coauthor bars. An empty coauthor array retains the venue bar and black frame. Reject missing and null values.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"One fixed initial bar plus 0 to 4 coauthor bars. An empty coauthor array retains the venue bar and black frame. Reject missing and null values.\"}},\"fields\":{\"sameVenue\":{\"meaning\":\"Whether the verified paper and the paper being disambiguated share a venue.\",\"unit\":\"Boolean match\"},\"sharedCoauthors\":{\"meaning\":\"Whether each coauthor of the verified paper, in order, also appears on the paper being disambiguated.\",\"unit\":\"Ordered match flags\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "sameVenue": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          },
+          "sharedCoauthors": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 4,
+            "items": {
+              "type": "enum",
+              "values": [
+                false,
+                true
+              ]
+            }
+          }
+        },
+        "constraints": "One fixed initial bar plus 0 to 4 coauthor bars. An empty coauthor array retains the venue bar and black frame. Reject missing and null values.",
+        "states": {
+          "zero": "One fixed initial bar plus 0 to 4 coauthor bars. An empty coauthor array retains the venue bar and black frame. Reject missing and null values.",
+          "empty": "One fixed initial bar plus 0 to 4 coauthor bars. An empty coauthor array retains the venue bar and black frame. Reject missing and null values.",
+          "missing": "Reject.",
+          "null": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "6e8fb0583243-p006-ee176b95ff:7",
+        "referenceSource": {
+          "id": "6e8fb0583243-p006-ee176b95ff:7",
+          "paper": "NameClarifier: A Visual Analytics System for Author Name Disambiguation",
+          "page": 6,
+          "figure": 7
+        },
+        "referenceRectangle": [
+          171,
+          64,
+          195,
+          99
+        ],
+        "bundle": "bundles/b47986a24a1b5c6b7411cd126fa9a78f22403dcb872728fb2361f9551cfb8036.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "nameclarifier-stack",
+          "style": {},
+          "options": {
+            "width": 6.711517333984375,
+            "height": 1.677886962890625,
+            "step": 2.5168228149414062,
+            "border": 0.41947001218795776,
+            "topInset": 0.83892822265625,
+            "bottomInset": 0.0,
+            "leftInset": 0.838958740234375,
+            "rightInset": 0.83892822265625,
+            "borderColor": "#000000",
+            "mode": "stack",
+            "scale": 1,
+            "anchor": [
+              1.2766296386718636,
+              1.3769287109374773
+            ],
+            "frame": [
+              0,
+              0,
+              9.599999999999966,
+              14.0
+            ],
+            "venueMatch": {
+              "fill": "#ff7f0e",
+              "opacity": 1
+            },
+            "coauthorMatch": {
+              "fill": "#1f77b4",
+              "opacity": 1
+            },
+            "unmatched": {
+              "fill": "#41b6c4",
+              "opacity": 0.5
+            }
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "540f300b90f195ee13a357b0c12b88475f59db4f2cbd0540fb4554378189a0f3",
+        "imageSHA256": "04d8bc969e7ccf7c48300bf26796110dfb9eb9b2fab99b4434186ac7231e9cc3"
+      }
+    }
+  }
+}

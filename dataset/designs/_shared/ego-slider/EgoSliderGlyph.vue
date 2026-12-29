@@ -20,7 +20,7 @@ const radius = computed(() => Math.max(props.values.schematic ? egoCore + 2 : 49
 
 <template>
   <svg v-if="frame.mode === 'pie'" :viewBox="`${-radius} ${-radius} ${2*radius} ${2*radius}`" role="img"
-    aria-label="egoSlider 环形年度网络快照">
+    aria-label="egoSlider annual network ring snapshot">
     <g data-first-degree :data-radius="frame.first">
       <template v-for="sector in frame.sectors" :key="sector.index">
         <circle v-if="frame.sectors.length === 1" :r="(frame.first + egoCore) / 2" fill="none"
@@ -34,7 +34,7 @@ const radius = computed(() => Math.max(props.values.schematic ? egoCore + 2 : 49
     <circle v-if="frame.second > egoCore" :r="frame.second" fill="none" stroke="#333" stroke-width="1.5" data-second-degree />
   </svg>
   <svg v-else :viewBox="`-7 -8 ${Math.max(54, frame.first + 14, frame.second + 14)} 56`" role="img"
-    aria-label="egoSlider 条形年度网络快照">
+    aria-label="egoSlider annual network bar snapshot">
     <rect :width="egoSquare" :height="egoSquare" :fill="density" data-ego-density />
     <rect v-for="(height, index) in frame.heights" :key="index" :x="index * egoSquare / 4" :y="egoSquare - height"
       :width="egoSquare / 4" :height="height" :fill="colors[index]" :data-alter-bar="index" />

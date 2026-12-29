@@ -1,0 +1,416 @@
+{
+  "designId": "seq-dynamics-radar",
+  "description": {
+    "label": "SeqDynamics · Radar alternative",
+    "checkedComponent": "SeqDynamicsGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "A six-axis polygon shows relative readings of learning behavior.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A comparative summary of one online learner across six problem-solving behavior slots."
+      },
+      "fields": {
+        "originalCounts": {
+          "evidence": "unknown",
+          "meaning": "Exact counts of submissions, problems solved and hard problems in the paper's example.",
+          "unit": null
+        },
+        "originalLearner": {
+          "evidence": "unknown",
+          "meaning": "Actual learner identity in online judge logs.",
+          "unit": null
+        },
+        "originalScale": {
+          "evidence": "unknown",
+          "meaning": "Calibration from relative displays to actual values on each original axis or area.",
+          "unit": null
+        },
+        "originalTimeline": {
+          "evidence": "unknown",
+          "meaning": "Actual logs, measurement interval and dates.",
+          "unit": null
+        },
+        "radius": {
+          "evidence": "implementation",
+          "meaning": "Rendering radii along the two projected directions of the glyph.",
+          "unit": "Display pixels"
+        },
+        "series[].values": {
+          "evidence": "observed",
+          "meaning": "Relative radial values read clockwise from the top along the six axes.",
+          "unit": "0–1 display ratio"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Axis slots and vertex positions",
+          "evidence": "paper",
+          "fields": [
+            "series[].values",
+            "radius"
+          ],
+          "mapping": "Radial position along each axis represents its reading. Join the six points into a filled outline."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Ticks aid comparison only. The printed lengths do not establish physical units here.",
+          "role": "Radial grid and external annotations"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "SeqDynamics: Visual Analytics for Evaluating Online Problem-solving Dynamics",
+          "page": 6,
+          "figure": 4,
+          "pdfSha256": "42e1c9c7ff93cffd2a2458833cc6ae7122944a7989fe4d04b76f77ca422f803f"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "seq-dynamics-radar",
+        "options": {},
+        "example": {
+          "series": [
+            {
+              "label": "Plan A",
+              "values": [
+                1,
+                0.93,
+                0.7,
+                0.99,
+                0.82,
+                1
+              ]
+            }
+          ]
+        },
+        "encoding": "Draw a solid blue six-axis radar chart for one learner. Clockwise from the top, the axes represent time to the first hard-problem attempt, hard problems solved, problems solved, submissions, hard-problem submissions and proportion of active days. Each input is a display radius fraction along its axis, with 0 at the center and 1 at the calibrated outer end. Position the six vertices proportionally along the fixed radial axes from the center. Fill with #6884b8 and outline in black. Show the three fixed intersecting axes and the original twenty short ticks only inside the polygon. Omit surrounding explanatory text and leader lines. The public values are display proportions derived from the paper's vector graphic. Actual learner data, transformations and units are unknown.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[20.533179,23.674],\"axes\":[[0.040314,-22.950059],[19.055865,-10.842815],[18.867711,10.746328],[0.040721,22.798618],[-18.852829,10.825309],[-19.748016,-11.51352]]}. The public example uses viewBox 0 0 42 47. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"series\": Array<{ \"label\": \"Plan A\"; \"values\": Array<number> }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { series: ({ label: \"Plan A\"; values: (number)[] })[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Six displayed fractions for one learner clockwise as in Fig. 4(a). Axes span [0,1]. Fix group ID.\",\"fields\":{\"series\":{\"items\":{\"fields\":{\"label\":{\"type\":\"enum\",\"values\":[\"Plan A\"]},\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"}},\"type\":\"object\"},\"maxItems\":1,\"minItems\":1,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero places the vertex at the center.\"}},\"fields\":{\"series\":{\"meaning\":\"Six displayed fractions for one learner clockwise as in Fig. 4(a).\",\"unit\":\"Unitless display fractions\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "series": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "fields": {
+                "label": {
+                  "type": "enum",
+                  "values": [
+                    "Plan A"
+                  ]
+                },
+                "values": {
+                  "type": "array",
+                  "minItems": 6,
+                  "maxItems": 6,
+                  "items": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "constraints": "Six displayed fractions for one learner clockwise as in Fig. 4(a). Axes span [0,1]. Fix group ID.",
+        "states": {
+          "zero": "Zero places the vertex at the center.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "42e1c9c7ff93-p006-c923c26311:1",
+        "referenceSource": {
+          "id": "42e1c9c7ff93-p006-c923c26311:1",
+          "paper": "SeqDynamics: Visual Analytics for Evaluating Online Problem-solving Dynamics",
+          "page": 6,
+          "figure": 4,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          99,
+          22,
+          196,
+          141
+        ],
+        "bundle": "bundles/15106ace8baa042fbdf7a10c9cd3d862be4ffc34eca02802e55ec93d53d91233.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "seq-dynamics-radar",
+          "style": {
+            "data": {
+              "mode": "radar",
+              "panel": "alternatives",
+              "reference": [
+                30,
+                30,
+                388,
+                476
+              ],
+              "atlasSize": [
+                1080,
+                536
+              ],
+              "center": [
+                20.533178710937477,
+                23.673999999999978
+              ],
+              "viewport": [
+                42,
+                47
+              ],
+              "axes": [
+                [
+                  0.040313720703125,
+                  -22.950058959960927
+                ],
+                [
+                  19.05586488785282,
+                  -10.842814521379356
+                ],
+                [
+                  18.867710658482142,
+                  10.746327776227695
+                ],
+                [
+                  0.04072093000315657,
+                  22.798618139401842
+                ],
+                [
+                  -18.852829351657775,
+                  10.825309492902072
+                ],
+                [
+                  -19.748016357421875,
+                  -11.513520263671865
+                ]
+              ],
+              "ticks": [
+                [
+                  [
+                    19.716680908203102,
+                    18.400729370117176
+                  ],
+                  [
+                    21.475225830078102,
+                    18.400729370117176
+                  ]
+                ],
+                [
+                  [
+                    15.884802246093727,
+                    21.88664550781249
+                  ],
+                  [
+                    16.756292724609352,
+                    20.37706298828124
+                  ]
+                ],
+                [
+                  [
+                    24.599890136718727,
+                    26.92198486328124
+                  ],
+                  [
+                    25.471380615234352,
+                    25.41240234374999
+                  ]
+                ],
+                [
+                  [
+                    25.471380615234352,
+                    21.88664550781249
+                  ],
+                  [
+                    24.599890136718727,
+                    20.37706298828124
+                  ]
+                ],
+                [
+                  [
+                    16.756353759765602,
+                    26.92198486328124
+                  ],
+                  [
+                    15.884863281249977,
+                    25.41240234374999
+                  ]
+                ],
+                [
+                  [
+                    12.301977539062477,
+                    29.43968505859374
+                  ],
+                  [
+                    11.430487060546852,
+                    27.93010253906249
+                  ]
+                ],
+                [
+                  [
+                    7.847601318359352,
+                    31.957293701171864
+                  ],
+                  [
+                    6.976110839843727,
+                    30.447833251953114
+                  ]
+                ],
+                [
+                  [
+                    29.925756835937477,
+                    19.368930053710926
+                  ],
+                  [
+                    29.054266357421852,
+                    17.859347534179676
+                  ]
+                ],
+                [
+                  [
+                    34.3801330566406,
+                    16.851214599609364
+                  ],
+                  [
+                    33.50864257812498,
+                    15.341632080078114
+                  ]
+                ],
+                [
+                  [
+                    29.054235839843727,
+                    29.43968505859374
+                  ],
+                  [
+                    29.925726318359352,
+                    27.93010253906249
+                  ]
+                ],
+                [
+                  [
+                    11.236791992187477,
+                    19.368930053710926
+                  ],
+                  [
+                    12.108282470703102,
+                    17.859347534179676
+                  ]
+                ],
+                [
+                  [
+                    6.976110839843727,
+                    16.65753479003905
+                  ],
+                  [
+                    7.847601318359352,
+                    15.148074340820301
+                  ]
+                ],
+                [
+                  [
+                    2.5217346191406023,
+                    14.139926147460926
+                  ],
+                  [
+                    3.3932250976562273,
+                    12.630343627929676
+                  ]
+                ],
+                [
+                  [
+                    19.716680908203102,
+                    28.449542236328114
+                  ],
+                  [
+                    21.475225830078102,
+                    28.449542236328114
+                  ]
+                ],
+                [
+                  [
+                    19.716680908203102,
+                    33.72514648437499
+                  ],
+                  [
+                    21.475225830078102,
+                    33.72514648437499
+                  ]
+                ],
+                [
+                  [
+                    19.716680908203102,
+                    39.000765991210926
+                  ],
+                  [
+                    21.475225830078102,
+                    39.000765991210926
+                  ]
+                ],
+                [
+                  [
+                    19.716680908203102,
+                    44.150775146484364
+                  ],
+                  [
+                    21.475225830078102,
+                    44.150775146484364
+                  ]
+                ],
+                [
+                  [
+                    19.716680908203102,
+                    13.376330566406239
+                  ],
+                  [
+                    21.475225830078102,
+                    13.376330566406239
+                  ]
+                ],
+                [
+                  [
+                    19.716680908203102,
+                    8.477542114257801
+                  ],
+                  [
+                    21.475225830078102,
+                    8.477542114257801
+                  ]
+                ],
+                [
+                  [
+                    19.716680908203102,
+                    3.3275329589843636
+                  ],
+                  [
+                    21.475225830078102,
+                    3.3275329589843636
+                  ]
+                ]
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "09b3a10fb4f0ffc296b6577f5bd1874a3fa9424c14cddf9369512cfc878c498a",
+        "imageSHA256": "3a70c26c80924646568bb4671807d1d8405ee1532bc93c87f0fa6a90e0852002"
+      }
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "designId": "tangram-engagement",
+  "description": {
+    "label": "Tangram · Exhibit engagement",
+    "checkedComponent": "TangramGlyph.vue",
+    "verifiedInstances": 48,
+    "semantics": {
+      "summary": "Two sets of opposing triangles compare visitors with and without a mobile guide. Outer triangle size shows holding power and relative inner-to-outer size shows attracting power.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One exhibit and behavioral summaries for visitors with and without mobile guides. Fig. 3 illustrates a schematic scenario and Fig. 4 shows museum exhibit locations."
+      },
+      "fields": {
+        "values.figure": {
+          "evidence": "implementation",
+          "meaning": "Select the schematic colors of Fig. 3 or map colors of Fig. 4.",
+          "unit": null
+        },
+        "values.sides": {
+          "evidence": "paper",
+          "meaning": "The first side uses blue triangles for visitors with mobile guides. The second uses orange triangles for visitors without them.",
+          "unit": null
+        },
+        "values.sides[].share": {
+          "evidence": "inferred",
+          "meaning": "Inner-to-outer triangle display ratio for attracting power. The paper defines this as the share of museum visitors who stop. Here the current rendering mapping is inverted from the triangle geometry.",
+          "unit": "Proportion"
+        },
+        "values.sides[].size": {
+          "evidence": "inferred",
+          "meaning": "Outer triangle display area for holding power. The paper defines holding power as mean dwell time at an exhibit. The current value divides source pixel area by a display reference in the same image.",
+          "unit": "Normalized display ratio"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Area of the pale outer triangle",
+          "evidence": "paper",
+          "fields": [
+            "values.sides[].size"
+          ],
+          "mapping": "A larger outer triangle indicates stronger holding power for that visitor group. Its area includes the dark overlaid region."
+        },
+        {
+          "channel": "Relative size of the dark inner triangle",
+          "evidence": "paper",
+          "fields": [
+            "values.sides[].share"
+          ],
+          "mapping": "Relative size shows how strongly the exhibit attracts this group. The current rendering averages the corresponding side-length ratios from area and side-length mappings."
+        },
+        {
+          "channel": "Blue and orange on opposite sides",
+          "evidence": "paper",
+          "fields": [
+            "values.sides",
+            "values.figure"
+          ],
+          "mapping": "Blue indicates mobile guide use and orange no guide use. Hue and side distinguish the groups. Lightness distinguishes outer and inner layers."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Provide exhibit locations and reading context. In Fig. 4, g marks the second-floor area and a–f the locations discussed in the paper.",
+          "role": "Exhibit map, floor, letters and scale"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Explain how the outer and inner triangles combine.",
+          "role": "Schematic diagonal and text"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualizing Proximity-Based Spatiotemporal Behavior of Museum Visitors using Tangram Diagrams",
+          "page": 2,
+          "figure": null
+        },
+        {
+          "paper": "Visualizing Proximity-Based Spatiotemporal Behavior of Museum Visitors using Tangram Diagrams",
+          "page": 5,
+          "figure": 3
+        },
+        {
+          "paper": "Visualizing Proximity-Based Spatiotemporal Behavior of Museum Visitors using Tangram Diagrams",
+          "page": 6,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tangram-engagement",
+        "options": {
+          "frame": [
+            -44,
+            -44,
+            88,
+            88
+          ],
+          "center": [
+            0,
+            0
+          ],
+          "fullSideLength": 74,
+          "fills": [
+            "#c6d9f1",
+            "#376092",
+            "#fcd5b5",
+            "#e46c0a"
+          ]
+        },
+        "example": {
+          "sides": [
+            {
+              "size": 0.91,
+              "share": 0.5938258868087098
+            },
+            {
+              "size": 0.7494525082410286,
+              "share": 0.4506480053476498
+            }
+          ]
+        },
+        "encoding": "Use center (0,0) and fixed viewport -44 -44 88 88. On each side the outer triangle has leg length L=74√size and the inner triangle has leg length L×(share+√share)/2. For leg length l the bounding square is [-l/2,l/2]². Use the lower-left, upper-left and upper-right corners for both blue layers, and lower-left, lower-right and upper-right for both orange layers. The colors are pale blue #c6d9f1, dark blue #376092, pale orange #fcd5b5 and dark orange #e46c0a, respectively. Draw each outer layer before the matching inner layer. Render only the data shapes. Exclude printed descriptions and diagonal annotation lines from scoring. The public example was inferred from the visible side lengths of all four layers in the paper. Original observations of holding power and attracting power were not recovered.\nScope. Figs. 3–4 and §§4.2 and 5.1. The size of the pale outer triangle shows holding power, and the inner-to-outer size ratio shows attracting power. Blue indicates guide use and orange indicates no guide use.",
+        "input": "{ \"sides\": [{ \"size\": number; \"share\": number }, { \"size\": number; \"share\": number }] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { sides: [withGuide: Side, withoutGuide: Side] }; type Side = { size:number; share:number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Two fixed groups. Both size and share lie in 0–1.\",\"fields\":{\"sides\":{\"items\":[{\"fields\":{\"share\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"size\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"share\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"size\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"size=0 collapses the group. share=0 removes the inner piece. share=1 fills the group.\"}},\"fields\":{\"sides\":{\"meaning\":\"Blue denotes guided visits and orange unguided visits. size represents holding power on a common scale and share represents attracting power.\",\"unit\":\"Normalized proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "sides": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "size": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "share": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "size": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "share": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Two fixed groups. Both size and share lie in 0–1.",
+        "states": {
+          "zero": "size=0 collapses the group. share=0 removes the inner piece. share=1 fills the group.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f743a0db62a8-p005-c0af624167:1",
+        "referenceSource": {
+          "id": "f743a0db62a8-p005-c0af624167:1",
+          "paper": "Visualizing Proximity-Based Spatiotemporal Behavior of Museum Visitors using Tangram Diagrams",
+          "page": 5,
+          "figure": 3,
+          "panel": "encoding example"
+        },
+        "referenceRectangle": [
+          39,
+          37,
+          308,
+          304
+        ],
+        "bundle": "bundles/3405ca4e64462831805b7f494db4ca4725f986ee93464094de851b9a2a65d739.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tangram-engagement",
+          "style": {
+            "values": {
+              "figure": 3,
+              "mode": "engagement",
+              "angle": 0
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "378d039351ef8d990334873c26db45c914f54a55639ac04e59e59728b382c235",
+        "imageSHA256": "8fa53fcfd0e9347269668033e7ce2a535029c80a15aa024001635fb43a18d73e"
+      }
+    }
+  }
+}

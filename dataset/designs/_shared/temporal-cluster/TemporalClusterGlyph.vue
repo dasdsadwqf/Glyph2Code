@@ -18,7 +18,7 @@ const style = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.reference[2]} ${data.reference[3]}`" role="img" aria-label="动态网络时序簇 glyph">
+  <svg :viewBox="`0 0 ${data.reference[2]} ${data.reference[3]}`" role="img" aria-label="Dynamic network time-series cluster glyph">
     <rect :x="data.tile[0]" :y="data.tile[1]" :width="data.tile[2]" :height="data.tile[3]"
       :fill="active" data-similarity-active />
     <polygon v-if="comparison" :points="style.second" :fill="comparison" data-similarity-comparison />

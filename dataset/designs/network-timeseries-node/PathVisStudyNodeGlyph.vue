@@ -17,8 +17,8 @@ const lettering = computed(() => Array.from(label.value).flatMap((symbol, index)
 </script>
 
 <template>
-  <p v-if="!legal" role="status">节点编号须为 1–50 的整数，时点数值须在 −10 至 10。</p>
-  <svg v-else viewBox="0 0 52 26" role="img" :aria-label="`PathVis 节点 ${label}`">
+  <p v-if="!legal" role="status">Node number must be 1–50 as an integer, with values at each time in −10 to 10.</p>
+  <svg v-else viewBox="0 0 52 26" role="img" :aria-label="`PathVis Nodes ${label}`">
     <ellipse cx="26" cy="13" rx="22.2" ry="10" :fill="fill" data-pathvis-value />
     <path :d="lettering" fill="black" shape-rendering="crispEdges" :data-pathvis-id="label" />
   </svg>

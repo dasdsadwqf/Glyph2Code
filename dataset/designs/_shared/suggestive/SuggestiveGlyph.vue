@@ -11,7 +11,7 @@ const links = computed(() => props.data.mode==='structure' ? diagramLinks(props.
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.reference[2]/data.pdfScale} ${data.reference[3]/data.pdfScale}`" role="img" aria-label="结构建议 glyph">
+  <svg :viewBox="`0 0 ${data.reference[2]/data.pdfScale} ${data.reference[3]/data.pdfScale}`" role="img" aria-label="Structure recommendation glyph">
     <g v-if="data.mode==='neighbors'" :transform="`translate(${data.center.join(' ')})`">
       <circle :r="data.radius" fill="#e7e7e6" />
       <path v-if="data.unexplored>0 && data.unexplored<1" :d="neighborSector(data.radius,data.unexplored)"

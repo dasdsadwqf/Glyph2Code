@@ -1,0 +1,166 @@
+{
+  "designId": "keywordmap-rank",
+  "description": {
+    "label": "KeywordMap · Three-attribute ranking",
+    "checkedComponent": "KeywordMapGlyph.vue",
+    "verifiedInstances": 24,
+    "semantics": {
+      "summary": "Three fixed axes show one keyword's ranks under different importance measures.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A keyword in one corpus community."
+      },
+      "fields": {
+        "color": {
+          "evidence": "observed",
+          "meaning": "Polygon fill for the source color group.",
+          "unit": "sRGB"
+        },
+        "ranks[0]": {
+          "evidence": "observed",
+          "meaning": "Relative position in ascending order of AWI influence.",
+          "unit": "0–1 display fraction"
+        },
+        "ranks[1]": {
+          "evidence": "observed",
+          "meaning": "Relative position in ascending order of word network betweenness centrality.",
+          "unit": "0–1 display fraction"
+        },
+        "ranks[2]": {
+          "evidence": "observed",
+          "meaning": "Relative position in ascending order of mean TF-IDF.",
+          "unit": "0–1 display fraction"
+        },
+        "sourceEvidence.originalKeywordData": {
+          "evidence": "unknown",
+          "meaning": "Original three scores, corpus size, exact integer ranks and complete keyword labels for every panel.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Top, lower-right and lower-left axes",
+          "evidence": "paper",
+          "fields": [
+            "ranks[0]",
+            "ranks[1]",
+            "ranks[2]"
+          ],
+          "mapping": "Rank each measure separately in ascending order. From the center outward the top axis represents influence, the lower right betweenness centrality and the lower left TF-IDF."
+        },
+        {
+          "channel": "Triangle outline and area",
+          "evidence": "paper",
+          "fields": [
+            "ranks[0]",
+            "ranks[1]",
+            "ranks[2]"
+          ],
+          "mapping": "Joining the three endpoints shows differences between measures. Area gives a combined indication of importance."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Adjacent labels, links and category colors provide context. Read the three relative positions from the vertices.",
+          "role": "Community view background, boundaries and network links"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "KeywordMap: Attention-based Visual Exploration for Keyword Analysis",
+          "page": 8,
+          "figure": 6,
+          "pdfSha256": "5e7c6b1d207518b2ae0f00007faa5385c820f66a3c24d20a4c58b60a6e734203"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "keywordmap-rank",
+        "options": {},
+        "example": {
+          "ranks": [
+            0.18645444960821744,
+            0.9648792692185226,
+            0.8212650717325513
+          ]
+        },
+        "encoding": "Plot three relative ranks for a keyword. Use center (20.21, 19.98) and a common radius scale of 16. Place vertices at −90° (up), 30° (lower right) and 150° (lower left), each at distance 16×the corresponding rank from the center. Join them into a closed polygon filled purple #93569e. Mark all three points with gray-green #6e8787 disks of radius 1.5. On a fixed white 41×41 canvas use background disk #e4e6e6 and outline #d3dbdb of width 0.75. Zero lies at the center and 1 on the rim. Purple is fixed by the source community style and is independent of the three values. The keyword label and network links belong to the surrounding view.\nScope. Purple three-axis keyword glyph in Figure 6A on page 8. The legend in Fig. 1C on page 1 identifies the axes. Section 4.3.3 on page 5 confirms that the three measures are ranked separately in ascending order and displayed as relative ranks. Public inputs are normalized endpoint positions in the figure. The raw AWI, centrality and TF-IDF values, exact integer ranks and ranking denominator are unknown.",
+        "input": "{ \"ranks\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { ranks: [number, number, number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Normalize each metric separately before input. Fix their order and use three directions with the same scale.\",\"fields\":{\"ranks\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":3,\"minItems\":3,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Rank zero maps to the axis center.\"}},\"fields\":{\"ranks\":{\"meaning\":\"Normalized display positions for AWI influence, betweenness centrality and mean TF-IDF, in order.\",\"unit\":\"Rank fraction in 0–1\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "ranks": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "constraints": "Normalize each metric separately before input. Fix their order and use three directions with the same scale.",
+        "states": {
+          "zero": "Rank zero maps to the axis center.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "5e7c6b1d2075-p008-b58e259432:1",
+        "referenceSource": {
+          "id": "5e7c6b1d2075-p008-b58e259432:1",
+          "paper": "KeywordMap: Attention-based Visual Exploration for Keyword Analysis",
+          "page": 8,
+          "figure": 6,
+          "panel": "A"
+        },
+        "referenceRectangle": [
+          101,
+          21,
+          131,
+          51
+        ],
+        "bundle": "bundles/731492844d5df34477a37d8aff8b3cff2d412707e3a68aed7bee42bf246833ad.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "keywordmap-rank",
+          "style": {
+            "data": {
+              "frame": [
+                41,
+                41
+              ],
+              "center": [
+                20.21060839717157,
+                19.98327119373149
+              ],
+              "radius": 16,
+              "color": "#93569e",
+              "background": "#e4e6e6",
+              "outline": "#d3dbdb",
+              "markerColor": "#6e8787",
+              "markerRadius": 1.5,
+              "outlineWidth": 0.75,
+              "panel": "purple"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "b237776fa6efa3b268e83fc80640ddd4aba564bad04ec1b45651be8d110cf030",
+        "imageSHA256": "52c5990d31caff7a782ffaabb7f9e38138584ceb094241bcc6d45c60a9ca9ad0"
+      }
+    }
+  }
+}

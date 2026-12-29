@@ -1,0 +1,1096 @@
+{
+  "designId": "flow-detail",
+  "description": {
+    "label": "Flow Radar · Full time series and intervals",
+    "checkedComponent": "FlowDetailGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "Generates a polar time series, directional intervals, mean direction and bounds on the cumulative speed radius.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A velocity series at one fixed seed location or a directional interval across multiple members at the same location and time."
+      },
+      "fields": {
+        "data.adaptColors": {
+          "evidence": "paper",
+          "meaning": "Remaps the selected time span to the entire color gradient.",
+          "unit": null
+        },
+        "data.boundsColor": {
+          "evidence": "observed",
+          "meaning": "Drawing color for magnitude bounds. Figure 9 uses gray lines.",
+          "unit": null
+        },
+        "data.center": {
+          "evidence": "observed",
+          "meaning": "Calibrated window origin.",
+          "unit": "Display pixels"
+        },
+        "data.fill": {
+          "evidence": "paper",
+          "meaning": "Whether to show directional intervals with a fill.",
+          "unit": null
+        },
+        "data.frame": {
+          "evidence": "observed",
+          "meaning": "Fixed window view dimensions.",
+          "unit": "Display pixels"
+        },
+        "data.inputKind": {
+          "evidence": "implementation",
+          "meaning": "Selects a trajectory estimated from the publication or actual two-dimensional velocity records.",
+          "unit": null
+        },
+        "data.meanColor": {
+          "evidence": "observed",
+          "meaning": "The mean line uses a fixed color or a time-dependent one. Figure 9 uses white.",
+          "unit": null
+        },
+        "data.outline": {
+          "evidence": "paper",
+          "meaning": "Whether to draw the interval outline.",
+          "unit": null
+        },
+        "data.palette": {
+          "evidence": "implementation",
+          "meaning": "Color stops for relative time points.",
+          "unit": "sRGB and relative time position"
+        },
+        "data.radialReference": {
+          "evidence": "implementation",
+          "meaning": "Outer radius for reverse drawing and time window rescaling.",
+          "unit": "Relative radius"
+        },
+        "data.records[].time": {
+          "evidence": "implementation",
+          "meaning": "Time points in the raw input. The original sequence remains unknown for legacy published windows.",
+          "unit": "Same as the caller's time domain"
+        },
+        "data.records[].vectors": {
+          "evidence": "implementation",
+          "meaning": "Set of velocity vectors on a common basis for the time point. Missing values are null. A zero vector indicates known zero velocity.",
+          "unit": "Caller's velocity units"
+        },
+        "data.rescaleWindow": {
+          "evidence": "implementation",
+          "meaning": "Recalculates the displayed radius range for the selected time span.",
+          "unit": null
+        },
+        "data.reverse": {
+          "evidence": "paper",
+          "meaning": "Time progresses outward or inward within a common reference radius.",
+          "unit": null
+        },
+        "data.samples[].lower": {
+          "evidence": "observed",
+          "meaning": "Start angle of the angular interval.",
+          "unit": "Degrees"
+        },
+        "data.samples[].mean": {
+          "evidence": "observed",
+          "meaning": "Display angle of the mean direction or single curve.",
+          "unit": "Degrees"
+        },
+        "data.samples[].r": {
+          "evidence": "observed",
+          "meaning": "Estimated radius of the central curve or angular interval in the image.",
+          "unit": "Relative radius"
+        },
+        "data.samples[].rMax": {
+          "evidence": "observed",
+          "meaning": "Display value of the cumulative radius for maximum speed. Null when no reliable published outline is available.",
+          "unit": "Relative radius"
+        },
+        "data.samples[].rMin": {
+          "evidence": "observed",
+          "meaning": "Display value of the cumulative radius for minimum speed. Null when no reliable published outline is available.",
+          "unit": "Relative radius"
+        },
+        "data.samples[].span": {
+          "evidence": "observed",
+          "meaning": "Angular span of the shortest covering interval or an estimate from the image.",
+          "unit": "Degrees"
+        },
+        "data.samples[].t": {
+          "evidence": "observed",
+          "meaning": "Normalized time point reconstructed from the image.",
+          "unit": "Relative time, 0–1"
+        },
+        "data.scale": {
+          "evidence": "observed",
+          "meaning": "Display scale mapping normalized radius into the window.",
+          "unit": "Display pixels per unit of relative radius"
+        },
+        "data.showBounds": {
+          "evidence": "paper",
+          "meaning": "Whether to show bounds on the cumulative speed radius.",
+          "unit": null
+        },
+        "data.showMean": {
+          "evidence": "paper",
+          "meaning": "Whether to show the mean direction or a single trajectory curve.",
+          "unit": null
+        },
+        "data.velocityOptions.radiusMode": {
+          "evidence": "paper",
+          "meaning": "Selects a radius based on time or accumulated speed.",
+          "unit": null
+        },
+        "data.velocityOptions.speedReference": {
+          "evidence": "implementation",
+          "meaning": "Common reference speed for cumulative radii in real data.",
+          "unit": "Same as input speed"
+        },
+        "data.velocityOptions.timeDomain": {
+          "evidence": "implementation",
+          "meaning": "Shared start and end times for real data.",
+          "unit": "Caller's time units"
+        },
+        "data.window": {
+          "evidence": "implementation",
+          "meaning": "Relative time interval currently displayed.",
+          "unit": "Relative time, 0–1"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Time radius and color",
+          "evidence": "paper",
+          "fields": [
+            "data.samples[].t",
+            "data.samples[].r",
+            "data.window",
+            "data.rescaleWindow",
+            "data.reverse",
+            "data.radialReference",
+            "data.adaptColors",
+            "data.palette"
+          ],
+          "mapping": "Radius and a time color scale jointly encode time. The paper shows the full period, a selected time window, recoloring and reversed radius separately."
+        },
+        {
+          "channel": "Speed integration and directional statistics",
+          "evidence": "implementation",
+          "fields": [
+            "data.records[].time",
+            "data.records[].vectors",
+            "data.velocityOptions.timeDomain",
+            "data.velocityOptions.speedReference",
+            "data.velocityOptions.radiusMode"
+          ],
+          "mapping": "In real data mode, the mean vector determines direction and speed is integrated for an optional radius. The shortest arc covering the directions of nonzero vectors gives the angular interval."
+        },
+        {
+          "channel": "Angular interval boundaries and mean line",
+          "evidence": "paper",
+          "fields": [
+            "data.samples[].lower",
+            "data.samples[].span",
+            "data.samples[].mean",
+            "data.fill",
+            "data.outline",
+            "data.showMean",
+            "data.meanColor"
+          ],
+          "mapping": "The two end angles define a range that may be filled. A central line shows the mean direction, in white in Figure 9."
+        },
+        {
+          "channel": "Gray magnitude bounds",
+          "evidence": "paper",
+          "fields": [
+            "data.samples[].rMin",
+            "data.samples[].rMax",
+            "data.showBounds",
+            "data.boundsColor"
+          ],
+          "mapping": "The upper and lower speed limits are accumulated separately into radii. Gray lines show both envelopes. Unrecovered boundaries in the source window remain unknown."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Question marks, zero-vector circles, background color and origin serve as interface state indicators and display settings. Unknown members remain distinct from zero vectors even when absent from the image.",
+          "role": "Status symbols and display settings"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Original time points, velocity records and experimental units were not recovered. Existing records are proxies for directions and intervals in the PDF.",
+          "role": "Original velocities in published windows"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+          "page": 1,
+          "figure": 1
+        },
+        {
+          "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+          "page": 2,
+          "figure": 2
+        },
+        {
+          "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+          "page": 3,
+          "figure": 4
+        },
+        {
+          "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+          "page": 3,
+          "figure": 5
+        },
+        {
+          "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+          "page": 2,
+          "figure": 3
+        },
+        {
+          "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+          "page": 4,
+          "figure": 9
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "flow-detail",
+        "options": {},
+        "example": {
+          "records": [
+            {
+              "time": 0,
+              "vectors": [
+                [
+                  -0.9688901468876527,
+                  0.6841604455386805
+                ],
+                [
+                  -1.317072383397536,
+                  0.23566229949853357
+                ],
+                [
+                  -0.991703623784451,
+                  -0.23892543749499984
+                ],
+                [
+                  -1.7424133043421208,
+                  0.942433017665627
+                ]
+              ]
+            },
+            {
+              "time": 0.4692135410917402,
+              "vectors": [
+                [
+                  -0.24286248303946323,
+                  -1.9642008947971048
+                ],
+                [
+                  -1.4589735623351454,
+                  -0.8774327920289973
+                ],
+                [
+                  0.2558393029186403,
+                  -0.8051319487074156
+                ],
+                [
+                  0.049998044324922386,
+                  0.08364454193546988
+                ],
+                [
+                  1.5705700205765374,
+                  -0.35138411557725036
+                ]
+              ]
+            },
+            {
+              "time": 1,
+              "vectors": [
+                [
+                  0.6894777655894289,
+                  -0.5813877850429776
+                ],
+                [
+                  0.1130558922885001,
+                  1.2511645820875277
+                ],
+                [
+                  -0.2023359197939536,
+                  -1.4969463374759386
+                ],
+                [
+                  -1.432115474083373,
+                  0.357878194539762
+                ]
+              ]
+            }
+          ],
+          "velocityOptions": {
+            "timeDomain": [
+              0,
+              1
+            ],
+            "radiusMode": "time",
+            "speedReference": 0.5219808979192557
+          }
+        },
+        "encoding": "Generate a polar time series, directional intervals, mean directions, and upper and lower bounds for cumulative speed radii.\nFirst compute the mean vector direction, smallest enclosing angular interval, and speed magnitude bounds. Distinguish zero speed from missing data.\nIn time mode use normalized time as radius. In magnitude mode accumulate the right endpoint speed times step length normalized by speedReference.\nReuse the field view and palette in Figure 4. Canvas draws the mean trajectory, intervals, and magnitude bounds. Reference inputs are constructed velocity arrays. Normalize time against the common time domain fixed at [0,1] in this evaluation interface. Apply the speed scale only in cumulative magnitude radius mode.\nAdditional rendering rules. Space color stops evenly over global time [0,1]. Color intervals by time and do not connect across missing segments. Interpolate linearly per channel between consecutive stops, round to the nearest integer, and clamp out-of-range values to the nearest endpoint. Fixed calibration {\"colors\":[\"#ec1a3b\",\"#ec1a3a\",\"#ec1c39\",\"#ec2338\",\"#ec2e37\",\"#ed3336\",\"#ed3b37\",\"#ed4238\",\"#ee4b35\",\"#ef5333\",\"#ef5834\",\"#f06233\",\"#f06735\",\"#f16e34\",\"#f27631\",\"#f27b32\",\"#f48732\",\"#f48731\",\"#f4872e\",\"#f4882a\",\"#f48927\",\"#f48926\",\"#f58c22\",\"#f58d21\",\"#f58f20\",\"#f5901f\",\"#f5911e\",\"#f6931d\",\"#f6941d\",\"#f6951d\",\"#f6981d\",\"#f6981d\",\"#f79a1c\",\"#f79b1c\",\"#f79c1c\",\"#f79e1c\",\"#f79f1b\",\"#f79f1b\",\"#f8a41a\",\"#f8a51a\",\"#f8a619\",\"#f9a819\",\"#f9a919\",\"#f9ad18\",\"#faae17\",\"#faaf17\",\"#fab116\",\"#fab216\",\"#fab315\",\"#fbb415\",\"#fbb614\",\"#fcb812\",\"#fcba12\",\"#fbbb12\",\"#fabe11\",\"#f9bf12\",\"#f4bf16\",\"#f2bf17\",\"#f0c019\",\"#edc11a\",\"#ecc31a\",\"#e4c31f\",\"#e5c51f\",\"#e1c620\",\"#dfc621\",\"#e0c721\",\"#dcc823\",\"#d7c826\",\"#d5c927\",\"#cfc829\",\"#cec72a\",\"#cbc82b\",\"#c5c72e\",\"#c1c82f\",\"#bbc731\",\"#bac832\",\"#b8c833\",\"#b3c734\",\"#acc736\",\"#a9c737\",\"#a5c638\",\"#a5c738\",\"#9ec63a\",\"#99c63c\",\"#93c63d\",\"#92c63d\",\"#88c43f\",\"#82c241\",\"#7bc042\",\"#73be43\",\"#6fbd44\",\"#61bb46\",\"#5eba46\",\"#56b847\",\"#4bb748\",\"#40b549\",\"#2fb34a\",\"#21b24a\",\"#12b14b\",\"#0bb14b\",\"#00ae4c\",\"#00ae4c\",\"#00ac4d\",\"#00aa4e\",\"#00a94f\",\"#00a84f\",\"#00a750\",\"#00a550\",\"#00a550\",\"#00a550\",\"#00a550\",\"#00a550\",\"#00a24f\",\"#00a24f\",\"#00a04f\",\"#009d4e\",\"#009b4e\",\"#009a4d\",\"#00994d\",\"#00974c\",\"#00944b\",\"#00914a\",\"#008e49\",\"#008d49\",\"#008b48\",\"#008947\",\"#008847\",\"#008646\",\"#008546\",\"#008345\",\"#007f45\",\"#007d4c\",\"#007a52\",\"#007954\",\"#00775a\",\"#00745d\",\"#006f62\",\"#006c66\",\"#006b6a\",\"#00676d\",\"#00656e\",\"#006271\",\"#006075\",\"#005d77\",\"#005a7b\",\"#00587a\",\"#00557b\",\"#00537d\",\"#02517f\",\"#025180\"]} Color each valid interval between adjacent samples by the mean of their times. Color a single-time boundary by that time.",
+        "input": "{ \"records\": Array<{ \"time\": number; \"vectors\": Array<[number, number] | null> | null }> | null; \"velocityOptions\": { \"timeDomain\": [0, 1]; \"radiusMode\": \"time\" | \"magnitude\"; \"speedReference\": number } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {records:FlowVelocityRecord[]|null;velocityOptions:FlowVelocityOptions}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Times increase strictly in 0–1. Explicit gaps are allowed. Nonzero views require the full interval and vectors.\",\"fields\":{\"records\":{\"increasingKey\":\"time\",\"items\":{\"fields\":{\"time\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"vectors\":{\"items\":{\"items\":[{\"max\":2,\"min\":-2,\"type\":\"number\"},{\"max\":2,\"min\":-2,\"type\":\"number\"}],\"nullable\":true,\"type\":\"tuple\"},\"maxItems\":12,\"minItems\":0,\"nullable\":true,\"type\":\"array\"}},\"type\":\"object\"},\"maxItems\":12,\"minItems\":0,\"nullable\":true,\"type\":\"array\"},\"velocityOptions\":{\"fields\":{\"radiusMode\":{\"type\":\"enum\",\"values\":[\"time\",\"magnitude\"]},\"speedReference\":{\"max\":2,\"min\":0.4,\"type\":\"number\"},\"timeDomain\":{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[1]}],\"type\":\"tuple\"}},\"type\":\"object\"}},\"states\":{\"empty\":\"An empty timeline gives no curve.\",\"missing\":\"Supply both the record and radial mode.\",\"null\":\"Break connections over missing intervals. Never substitute zero for unknown speed.\",\"zero\":\"An all-zero set gives a central zero state.\"}},\"fields\":{\"records\":{\"meaning\":\"Co-located velocities in strict time order, allowing missing samples.\",\"unit\":\"Normalized times and relative speeds\"},\"velocityOptions\":{\"meaning\":\"Map time or cumulative speed to radius.\",\"unit\":\"Category and relative speed\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "records": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "fields": {
+                "time": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                },
+                "vectors": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 12,
+                  "items": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": -2,
+                        "max": 2
+                      },
+                      {
+                        "type": "number",
+                        "min": -2,
+                        "max": 2
+                      }
+                    ],
+                    "nullable": true
+                  },
+                  "nullable": true
+                }
+              }
+            },
+            "nullable": true,
+            "increasingKey": "time"
+          },
+          "velocityOptions": {
+            "type": "object",
+            "fields": {
+              "timeDomain": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      1
+                    ]
+                  }
+                ]
+              },
+              "radiusMode": {
+                "type": "enum",
+                "values": [
+                  "time",
+                  "magnitude"
+                ]
+              },
+              "speedReference": {
+                "type": "number",
+                "min": 0.4,
+                "max": 2
+              }
+            }
+          }
+        },
+        "constraints": "Times increase strictly in 0–1. Explicit gaps are allowed. Nonzero views require the full interval and vectors.",
+        "states": {
+          "zero": "An all-zero set gives a central zero state.",
+          "null": "Break connections over missing intervals. Never substitute zero for unknown speed.",
+          "missing": "Supply both the record and radial mode.",
+          "empty": "An empty timeline gives no curve."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "c9dc32cfb64b-p003-1a511607e9:1",
+        "referenceSource": {
+          "id": "c9dc32cfb64b-p003-1a511607e9:1",
+          "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+          "page": 3,
+          "figure": 4,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          123,
+          18,
+          283,
+          106
+        ],
+        "bundle": "bundles/b1b9cdc3b6c941e97f7c898308c57a6f1f8353c2fa282638912cbca0d60981d0.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "flow-detail",
+          "style": {
+            "data": {
+              "adaptColors": false,
+              "background": "#ffffff",
+              "boundsColor": "#777777",
+              "center": [
+                74.29598816828941,
+                78.16651662190755
+              ],
+              "empty": false,
+              "fill": true,
+              "frame": [
+                269,
+                154
+              ],
+              "inputKind": "velocity-data",
+              "meanColor": "time",
+              "outline": true,
+              "palette": [
+                {
+                  "at": 0.0,
+                  "color": "#ec1a3b"
+                },
+                {
+                  "at": 0.006711409395973154,
+                  "color": "#ec1a3a"
+                },
+                {
+                  "at": 0.013422818791946308,
+                  "color": "#ec1c39"
+                },
+                {
+                  "at": 0.020134228187919462,
+                  "color": "#ec2338"
+                },
+                {
+                  "at": 0.026845637583892617,
+                  "color": "#ec2e37"
+                },
+                {
+                  "at": 0.03355704697986577,
+                  "color": "#ed3336"
+                },
+                {
+                  "at": 0.040268456375838924,
+                  "color": "#ed3b37"
+                },
+                {
+                  "at": 0.04697986577181208,
+                  "color": "#ed4238"
+                },
+                {
+                  "at": 0.053691275167785234,
+                  "color": "#ee4b35"
+                },
+                {
+                  "at": 0.060402684563758385,
+                  "color": "#ef5333"
+                },
+                {
+                  "at": 0.06711409395973154,
+                  "color": "#ef5834"
+                },
+                {
+                  "at": 0.0738255033557047,
+                  "color": "#f06233"
+                },
+                {
+                  "at": 0.08053691275167785,
+                  "color": "#f06735"
+                },
+                {
+                  "at": 0.087248322147651,
+                  "color": "#f16e34"
+                },
+                {
+                  "at": 0.09395973154362416,
+                  "color": "#f27631"
+                },
+                {
+                  "at": 0.10067114093959731,
+                  "color": "#f27b32"
+                },
+                {
+                  "at": 0.10738255033557047,
+                  "color": "#f48732"
+                },
+                {
+                  "at": 0.11409395973154363,
+                  "color": "#f48731"
+                },
+                {
+                  "at": 0.12080536912751677,
+                  "color": "#f4872e"
+                },
+                {
+                  "at": 0.12751677852348994,
+                  "color": "#f4882a"
+                },
+                {
+                  "at": 0.1342281879194631,
+                  "color": "#f48927"
+                },
+                {
+                  "at": 0.14093959731543623,
+                  "color": "#f48926"
+                },
+                {
+                  "at": 0.1476510067114094,
+                  "color": "#f58c22"
+                },
+                {
+                  "at": 0.15436241610738255,
+                  "color": "#f58d21"
+                },
+                {
+                  "at": 0.1610738255033557,
+                  "color": "#f58f20"
+                },
+                {
+                  "at": 0.16778523489932887,
+                  "color": "#f5901f"
+                },
+                {
+                  "at": 0.174496644295302,
+                  "color": "#f5911e"
+                },
+                {
+                  "at": 0.18120805369127516,
+                  "color": "#f6931d"
+                },
+                {
+                  "at": 0.18791946308724833,
+                  "color": "#f6941d"
+                },
+                {
+                  "at": 0.19463087248322147,
+                  "color": "#f6951d"
+                },
+                {
+                  "at": 0.20134228187919462,
+                  "color": "#f6981d"
+                },
+                {
+                  "at": 0.2080536912751678,
+                  "color": "#f6981d"
+                },
+                {
+                  "at": 0.21476510067114093,
+                  "color": "#f79a1c"
+                },
+                {
+                  "at": 0.22147651006711408,
+                  "color": "#f79b1c"
+                },
+                {
+                  "at": 0.22818791946308725,
+                  "color": "#f79c1c"
+                },
+                {
+                  "at": 0.2348993288590604,
+                  "color": "#f79e1c"
+                },
+                {
+                  "at": 0.24161073825503354,
+                  "color": "#f79f1b"
+                },
+                {
+                  "at": 0.2483221476510067,
+                  "color": "#f79f1b"
+                },
+                {
+                  "at": 0.2550335570469799,
+                  "color": "#f8a41a"
+                },
+                {
+                  "at": 0.26174496644295303,
+                  "color": "#f8a51a"
+                },
+                {
+                  "at": 0.2684563758389262,
+                  "color": "#f8a619"
+                },
+                {
+                  "at": 0.2751677852348993,
+                  "color": "#f9a819"
+                },
+                {
+                  "at": 0.28187919463087246,
+                  "color": "#f9a919"
+                },
+                {
+                  "at": 0.2885906040268456,
+                  "color": "#f9ad18"
+                },
+                {
+                  "at": 0.2953020134228188,
+                  "color": "#faae17"
+                },
+                {
+                  "at": 0.30201342281879195,
+                  "color": "#faaf17"
+                },
+                {
+                  "at": 0.3087248322147651,
+                  "color": "#fab116"
+                },
+                {
+                  "at": 0.31543624161073824,
+                  "color": "#fab216"
+                },
+                {
+                  "at": 0.3221476510067114,
+                  "color": "#fab315"
+                },
+                {
+                  "at": 0.32885906040268453,
+                  "color": "#fbb415"
+                },
+                {
+                  "at": 0.33557046979865773,
+                  "color": "#fbb614"
+                },
+                {
+                  "at": 0.3422818791946309,
+                  "color": "#fcb812"
+                },
+                {
+                  "at": 0.348993288590604,
+                  "color": "#fcba12"
+                },
+                {
+                  "at": 0.35570469798657717,
+                  "color": "#fbbb12"
+                },
+                {
+                  "at": 0.3624161073825503,
+                  "color": "#fabe11"
+                },
+                {
+                  "at": 0.36912751677852346,
+                  "color": "#f9bf12"
+                },
+                {
+                  "at": 0.37583892617449666,
+                  "color": "#f4bf16"
+                },
+                {
+                  "at": 0.3825503355704698,
+                  "color": "#f2bf17"
+                },
+                {
+                  "at": 0.38926174496644295,
+                  "color": "#f0c019"
+                },
+                {
+                  "at": 0.3959731543624161,
+                  "color": "#edc11a"
+                },
+                {
+                  "at": 0.40268456375838924,
+                  "color": "#ecc31a"
+                },
+                {
+                  "at": 0.4093959731543624,
+                  "color": "#e4c31f"
+                },
+                {
+                  "at": 0.4161073825503356,
+                  "color": "#e5c51f"
+                },
+                {
+                  "at": 0.4228187919463087,
+                  "color": "#e1c620"
+                },
+                {
+                  "at": 0.42953020134228187,
+                  "color": "#dfc621"
+                },
+                {
+                  "at": 0.436241610738255,
+                  "color": "#e0c721"
+                },
+                {
+                  "at": 0.44295302013422816,
+                  "color": "#dcc823"
+                },
+                {
+                  "at": 0.44966442953020136,
+                  "color": "#d7c826"
+                },
+                {
+                  "at": 0.4563758389261745,
+                  "color": "#d5c927"
+                },
+                {
+                  "at": 0.46308724832214765,
+                  "color": "#cfc829"
+                },
+                {
+                  "at": 0.4697986577181208,
+                  "color": "#cec72a"
+                },
+                {
+                  "at": 0.47651006711409394,
+                  "color": "#cbc82b"
+                },
+                {
+                  "at": 0.4832214765100671,
+                  "color": "#c5c72e"
+                },
+                {
+                  "at": 0.4899328859060403,
+                  "color": "#c1c82f"
+                },
+                {
+                  "at": 0.4966442953020134,
+                  "color": "#bbc731"
+                },
+                {
+                  "at": 0.5033557046979865,
+                  "color": "#bac832"
+                },
+                {
+                  "at": 0.5100671140939598,
+                  "color": "#b8c833"
+                },
+                {
+                  "at": 0.5167785234899329,
+                  "color": "#b3c734"
+                },
+                {
+                  "at": 0.5234899328859061,
+                  "color": "#acc736"
+                },
+                {
+                  "at": 0.5302013422818792,
+                  "color": "#a9c737"
+                },
+                {
+                  "at": 0.5369127516778524,
+                  "color": "#a5c638"
+                },
+                {
+                  "at": 0.5436241610738255,
+                  "color": "#a5c738"
+                },
+                {
+                  "at": 0.5503355704697986,
+                  "color": "#9ec63a"
+                },
+                {
+                  "at": 0.5570469798657718,
+                  "color": "#99c63c"
+                },
+                {
+                  "at": 0.5637583892617449,
+                  "color": "#93c63d"
+                },
+                {
+                  "at": 0.5704697986577181,
+                  "color": "#92c63d"
+                },
+                {
+                  "at": 0.5771812080536912,
+                  "color": "#88c43f"
+                },
+                {
+                  "at": 0.5838926174496644,
+                  "color": "#82c241"
+                },
+                {
+                  "at": 0.5906040268456376,
+                  "color": "#7bc042"
+                },
+                {
+                  "at": 0.5973154362416108,
+                  "color": "#73be43"
+                },
+                {
+                  "at": 0.6040268456375839,
+                  "color": "#6fbd44"
+                },
+                {
+                  "at": 0.610738255033557,
+                  "color": "#61bb46"
+                },
+                {
+                  "at": 0.6174496644295302,
+                  "color": "#5eba46"
+                },
+                {
+                  "at": 0.6241610738255033,
+                  "color": "#56b847"
+                },
+                {
+                  "at": 0.6308724832214765,
+                  "color": "#4bb748"
+                },
+                {
+                  "at": 0.6375838926174496,
+                  "color": "#40b549"
+                },
+                {
+                  "at": 0.6442953020134228,
+                  "color": "#2fb34a"
+                },
+                {
+                  "at": 0.6510067114093959,
+                  "color": "#21b24a"
+                },
+                {
+                  "at": 0.6577181208053691,
+                  "color": "#12b14b"
+                },
+                {
+                  "at": 0.6644295302013423,
+                  "color": "#0bb14b"
+                },
+                {
+                  "at": 0.6711409395973155,
+                  "color": "#00ae4c"
+                },
+                {
+                  "at": 0.6778523489932886,
+                  "color": "#00ae4c"
+                },
+                {
+                  "at": 0.6845637583892618,
+                  "color": "#00ac4d"
+                },
+                {
+                  "at": 0.6912751677852349,
+                  "color": "#00aa4e"
+                },
+                {
+                  "at": 0.697986577181208,
+                  "color": "#00a94f"
+                },
+                {
+                  "at": 0.7046979865771812,
+                  "color": "#00a84f"
+                },
+                {
+                  "at": 0.7114093959731543,
+                  "color": "#00a750"
+                },
+                {
+                  "at": 0.7181208053691275,
+                  "color": "#00a550"
+                },
+                {
+                  "at": 0.7248322147651006,
+                  "color": "#00a550"
+                },
+                {
+                  "at": 0.7315436241610738,
+                  "color": "#00a550"
+                },
+                {
+                  "at": 0.7382550335570469,
+                  "color": "#00a550"
+                },
+                {
+                  "at": 0.7449664429530202,
+                  "color": "#00a550"
+                },
+                {
+                  "at": 0.7516778523489933,
+                  "color": "#00a24f"
+                },
+                {
+                  "at": 0.7583892617449665,
+                  "color": "#00a24f"
+                },
+                {
+                  "at": 0.7651006711409396,
+                  "color": "#00a04f"
+                },
+                {
+                  "at": 0.7718120805369127,
+                  "color": "#009d4e"
+                },
+                {
+                  "at": 0.7785234899328859,
+                  "color": "#009b4e"
+                },
+                {
+                  "at": 0.785234899328859,
+                  "color": "#009a4d"
+                },
+                {
+                  "at": 0.7919463087248322,
+                  "color": "#00994d"
+                },
+                {
+                  "at": 0.7986577181208053,
+                  "color": "#00974c"
+                },
+                {
+                  "at": 0.8053691275167785,
+                  "color": "#00944b"
+                },
+                {
+                  "at": 0.8120805369127516,
+                  "color": "#00914a"
+                },
+                {
+                  "at": 0.8187919463087248,
+                  "color": "#008e49"
+                },
+                {
+                  "at": 0.825503355704698,
+                  "color": "#008d49"
+                },
+                {
+                  "at": 0.8322147651006712,
+                  "color": "#008b48"
+                },
+                {
+                  "at": 0.8389261744966443,
+                  "color": "#008947"
+                },
+                {
+                  "at": 0.8456375838926175,
+                  "color": "#008847"
+                },
+                {
+                  "at": 0.8523489932885906,
+                  "color": "#008646"
+                },
+                {
+                  "at": 0.8590604026845637,
+                  "color": "#008546"
+                },
+                {
+                  "at": 0.8657718120805369,
+                  "color": "#008345"
+                },
+                {
+                  "at": 0.87248322147651,
+                  "color": "#007f45"
+                },
+                {
+                  "at": 0.8791946308724832,
+                  "color": "#007d4c"
+                },
+                {
+                  "at": 0.8859060402684563,
+                  "color": "#007a52"
+                },
+                {
+                  "at": 0.8926174496644295,
+                  "color": "#007954"
+                },
+                {
+                  "at": 0.8993288590604027,
+                  "color": "#00775a"
+                },
+                {
+                  "at": 0.9060402684563759,
+                  "color": "#00745d"
+                },
+                {
+                  "at": 0.912751677852349,
+                  "color": "#006f62"
+                },
+                {
+                  "at": 0.9194630872483222,
+                  "color": "#006c66"
+                },
+                {
+                  "at": 0.9261744966442953,
+                  "color": "#006b6a"
+                },
+                {
+                  "at": 0.9328859060402684,
+                  "color": "#00676d"
+                },
+                {
+                  "at": 0.9395973154362416,
+                  "color": "#00656e"
+                },
+                {
+                  "at": 0.9463087248322147,
+                  "color": "#006271"
+                },
+                {
+                  "at": 0.9530201342281879,
+                  "color": "#006075"
+                },
+                {
+                  "at": 0.959731543624161,
+                  "color": "#005d77"
+                },
+                {
+                  "at": 0.9664429530201342,
+                  "color": "#005a7b"
+                },
+                {
+                  "at": 0.9731543624161073,
+                  "color": "#00587a"
+                },
+                {
+                  "at": 0.9798657718120806,
+                  "color": "#00557b"
+                },
+                {
+                  "at": 0.9865771812080537,
+                  "color": "#00537d"
+                },
+                {
+                  "at": 0.9932885906040269,
+                  "color": "#02517f"
+                },
+                {
+                  "at": 1.0,
+                  "color": "#025180"
+                }
+              ],
+              "radialReference": 1.0,
+              "rescaleWindow": false,
+              "resolution": 128,
+              "reverse": false,
+              "rotation": 0.0,
+              "samples": [],
+              "scale": 179.62772006637127,
+              "showBounds": true,
+              "showCaps": true,
+              "showMean": true,
+              "statistics": null,
+              "strokeWidth": 2.05,
+              "window": [
+                0,
+                1
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "d9b73fbbb9c5ad1b93519729d61c3e4de6bf1cb0be81674fb93ed069dfc08414",
+        "imageSHA256": "9bacf7ad0e823e17cd7cd219888aeba233ea2cdb369d914b54cd25ff305d2424"
+      }
+    }
+  }
+}

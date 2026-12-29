@@ -1,0 +1,191 @@
+{
+  "designId": "ego-slider-side-bars",
+  "description": {
+    "label": "egoSlider · Bilateral bars",
+    "checkedComponent": "EgoSliderDesignGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Two vertical side bars depict an ego network at a given time.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Local relationship network of one central node at a single time."
+      },
+      "fields": {
+        "alters": {
+          "evidence": "observed",
+          "meaning": "Displayed shares of new, weakened, unchanged, and strengthened first-degree ties.",
+          "unit": "Relative share"
+        },
+        "density": {
+          "evidence": "observed",
+          "meaning": "Shades of grayish purple on the two side bars indicate ego network density.",
+          "unit": "Relative display value"
+        },
+        "first": {
+          "evidence": "observed",
+          "meaning": "Length of the left bar representing first-degree contacts.",
+          "unit": "SVG user units"
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Specifies an alternative egoSlider snapshot design.",
+          "unit": null
+        },
+        "radius": {
+          "evidence": "observed",
+          "meaning": "Display radius used to lay out the central category pie.",
+          "unit": "SVG user units"
+        },
+        "second": {
+          "evidence": "observed",
+          "meaning": "Length of the right bar representing second-degree contacts.",
+          "unit": "SVG user units"
+        },
+        "sourceEvidence.originalSnapshot": {
+          "evidence": "unknown",
+          "meaning": "Original network topology, actual contact counts, adjacency density, and display calibration.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Sector category color and angular width",
+          "evidence": "paper",
+          "fields": [
+            "alters"
+          ],
+          "mapping": "Green, blue, gray, and red indicate new, weakened, unchanged, and strengthened ties, respectively. Normalize all four weights together within the instance."
+        },
+        {
+          "channel": "Heights of the left and right bars",
+          "evidence": "paper",
+          "fields": [
+            "first",
+            "second"
+          ],
+          "mapping": "The bars indicate the numbers of first- and second-degree contacts, respectively."
+        },
+        {
+          "channel": "Grayish purple bar fill",
+          "evidence": "paper",
+          "fields": [
+            "density"
+          ],
+          "mapping": "Both bars use the same illustrative density color."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Provide comparison and placement context. Color meaning changes by mode.",
+          "role": "Center position, borders, legend, and design title"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "f7833d0f256d4c55df1dfbf81c76fcfef4129a1731ad976fbb19df3d73ab4cb7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ego-slider-side-bars",
+        "options": {},
+        "example": {
+          "density": 1,
+          "first": 19.588,
+          "second": 49.533,
+          "radius": 16.481,
+          "alters": [
+            37.40738888888888,
+            13.795277777777775,
+            23.796833333333336,
+            25.000500000000002
+          ]
+        },
+        "encoding": "Show first- and second-degree contact counts with left and right scales and first-degree composition with a category pie.\nMix #a4a1c9 with white for both vertical lines, weighting the main color by 0.4 + 0.6 × density.\nDraw a centered vertical bar at x=−26 with height first.\nDraw a centered vertical bar at x=26 with height second.\nSet the category pie radius independently of both bar heights.\nNormalize the four nonnegative weights by their sum within the record and divide the category pie clockwise from −90° in fixed order, green #98c456, blue #74a2be, gray #c9caca, red #e37871.\nKeep the central pie and side bars independent. Use bar width 1.3 and thin white borders on circular elements. Adapt the SVG bounds around the origin.\nPublic lengths, colors, and pie radius are visual estimates. The paper specifies the side bars’ meaning. The central radius is an independent display parameter in this alternative.\nScope. Figure 5(a), Alternative 3. Page 5 specifies left and right vertical lengths for first- and second-degree counts and line color for density. The center pie retains four fixed composition colors. Public lengths, colors, and pie radius are visual estimates. The paper specifies the side bars’ meaning. The central radius is an independent display parameter in this alternative.\nThe following rendering rules take precedence over the summary. Center the viewBox at the origin with half-side max(32,first,second,radius)+4, treating an omitted radius as 0. Use category colors #98c456, #74a2be, #c9caca, #e37871 in order and white separators of width 0.4. Set both scale stroke widths to 1.3.",
+        "input": "{ \"density\": number; \"first\": number; \"second\": number; \"radius\": number; \"alters\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {density:number; first:number; second:number; radius:number; alters:number[]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Four ordered category weights determine composition only. Left and right bar heights vary independently without ordering. Lengths are illustrative display values. Actual network values are unknown.\",\"fields\":{\"alters\":{\"items\":{\"max\":100,\"min\":0,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"density\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"first\":{\"max\":50,\"min\":0,\"type\":\"number\"},\"radius\":{\"max\":26,\"min\":0,\"type\":\"number\"},\"second\":{\"max\":50,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records. Use the specified array lengths. Represent empty visuals with valid zeros.\",\"missing\":\"Reject omission of any required display input.\",\"null\":\"This display contract rejects null. See the source fields for missing original data.\",\"zero\":\"All-zero category weights omit colored sectors. Zero radius or bar height collapses the shape. density=0 retains the palest purplish gray line.\"}},\"fields\":{\"alters\":{\"meaning\":\"Relative counts of new, weakened, unchanged and strengthened contacts.\",\"unit\":\"Nonnegative relative weights\"},\"density\":{\"meaning\":\"Normalized display value of network density.\",\"unit\":\"Relative display value 0–1\"},\"first\":{\"meaning\":\"Left scale height for first-degree ties.\",\"unit\":\"SVG display units\"},\"radius\":{\"meaning\":\"Comparison radius of the central pie, fixed except in synthetic probes.\",\"unit\":\"SVG display units\"},\"second\":{\"meaning\":\"Right scale height for second-degree ties.\",\"unit\":\"SVG display units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "density": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "first": {
+            "type": "number",
+            "min": 0,
+            "max": 50
+          },
+          "second": {
+            "type": "number",
+            "min": 0,
+            "max": 50
+          },
+          "radius": {
+            "type": "number",
+            "min": 0,
+            "max": 26
+          },
+          "alters": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 100
+            }
+          }
+        },
+        "constraints": "Four ordered category weights determine composition only. Left and right bar heights vary independently without ordering. Lengths are illustrative display values. Actual network values are unknown.",
+        "states": {
+          "zero": "All-zero category weights omit colored sectors. Zero radius or bar height collapses the shape. density=0 retains the palest purplish gray line.",
+          "null": "This display contract rejects null. See the source fields for missing original data.",
+          "missing": "Reject omission of any required display input.",
+          "empty": "Reject empty records. Use the specified array lengths. Represent empty visuals with valid zeros."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f7833d0f256d-p006-929b465899:3",
+        "referenceSource": {
+          "id": "f7833d0f256d-p006-929b465899:3",
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 6,
+          "figure": 5,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          438,
+          29,
+          576,
+          164
+        ],
+        "bundle": "bundles/791f25603833c8bd6ccca06e973c59f45866edc29760e8b8e5cdca84afdad2ad.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ego-slider-side-bars",
+          "style": {
+            "values": {
+              "mode": "side-bars"
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "de7e2c742c278ea9c56ac9f969560be301ef5def2287bfa4ff3873e859c50723",
+        "imageSHA256": "ede5828f534789424644de42c1898374a33b7ec7e90c0ba5f7e4147ac78ea997"
+      }
+    }
+  }
+}

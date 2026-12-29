@@ -42,7 +42,7 @@ const viewport = computed(() => {
 </script>
 
 <template>
-  <svg class="targetvue-behavior" :viewBox="viewport.join(' ')" role="img" aria-label="TargetVue 行为时间弧">
+  <svg class="targetvue-behavior" :viewBox="viewport.join(' ')" role="img" aria-label="TargetVue activity time arc">
     <rect :x="viewport[0]" :y="viewport[1]" :width="viewport[2]" :height="viewport[3]" fill="white" />
     <defs>
       <marker :id="marker" viewBox="0 0 8 8" markerWidth="3" markerHeight="3" refX="7" refY="4" orient="auto">

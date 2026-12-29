@@ -1,0 +1,655 @@
+{
+  "designId": "prediction-rings",
+  "description": {
+    "label": "Event prediction · Hierarchical candidate rings",
+    "checkedComponent": "PredictionRingsGlyph.vue",
+    "verifiedInstances": 10,
+    "semantics": {
+      "summary": "Concentric rings show a shared top-ranked event, alternative paths ranked by probability and prediction confidence.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Results at one prediction position for a set of sequence records sharing a top predicted category."
+      },
+      "fields": {
+        "displayCenterColor": {
+          "evidence": "observed",
+          "meaning": "Center gray level read from the fixed figure.",
+          "unit": null
+        },
+        "displaySectors": {
+          "evidence": "observed",
+          "meaning": "Visible sector colors, start and end angles and levels recorded from the fixed figure.",
+          "unit": null
+        },
+        "options.categoryColors": {
+          "evidence": "implementation",
+          "meaning": "Ring sector colors indexed by category.",
+          "unit": null
+        },
+        "options.maxAlternativeLevels": {
+          "evidence": "implementation",
+          "meaning": "Number of alternative rank levels to show.",
+          "unit": "Layers"
+        },
+        "options.probabilityThreshold": {
+          "evidence": "paper",
+          "meaning": "Candidate branches below this mean probability can be hidden.",
+          "unit": "0–1"
+        },
+        "options.selectedPath": {
+          "evidence": "implementation",
+          "meaning": "Ranking prefix selected in the current interaction.",
+          "unit": null
+        },
+        "record.records[].probabilities[].event": {
+          "evidence": "paper",
+          "meaning": "Next-event categories predicted for one record.",
+          "unit": null
+        },
+        "record.records[].probabilities[].probability": {
+          "evidence": "paper",
+          "meaning": "Model probabilities of each next event for a single record.",
+          "unit": "0–1"
+        },
+        "sourceEvidence.originalPredictionData": {
+          "evidence": "unknown",
+          "meaning": "Exact group counts for the original sectors, individual prediction probabilities and original probability-to-grayscale scale.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Category colors of the first ring and alternative annular sectors",
+          "evidence": "paper",
+          "fields": [
+            "record.records[].probabilities[].event",
+            "options.categoryColors",
+            "displaySectors"
+          ],
+          "mapping": "The thick first ring shows the shared top prediction. Outer segments are colored by alternative event under the same ranking prefix."
+        },
+        {
+          "channel": "Levels from inside out and sector angles",
+          "evidence": "implementation",
+          "fields": [
+            "record.records[].probabilities[].event",
+            "record.records[].probabilities[].probability",
+            "options.maxAlternativeLevels",
+            "options.probabilityThreshold",
+            "displaySectors"
+          ],
+          "mapping": "The levels correspond to the rankings of possible next events for each record, from highest to lowest probability. Each sector occupies a fraction of its parent's angular span equal to the subgroup's share of the parent group's population."
+        },
+        {
+          "channel": "Center gray level",
+          "evidence": "paper",
+          "fields": [
+            "record.records[].probabilities[].probability",
+            "options.selectedPath",
+            "displayCenterColor"
+          ],
+          "mapping": "A darker center indicates a higher mean probability of the event on the selected path. The default is the top choice. Hovering in the original system reveals alternatives."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Separate adjacent categories. Hover selection, links across nodes and task titles provide interface context.",
+          "role": "White gaps between sectors and outlines"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Survey on Visual Analysis of Event Sequence Data",
+          "page": 8,
+          "figure": 4,
+          "pdfSha256": "14bb89116ad2240dcb6162b650c5d2104c3505a98423a703423fcc5059349c25"
+        },
+        {
+          "paper": "Visualizing Uncertainty and Alternatives in Event Sequence Predictions",
+          "page": 6,
+          "figure": 4,
+          "pdfSha256": "5fbd5836c96dba973d3c3aa57ae282eabb5c2a1d7a8c0eb08a8f19f47f6eeb27"
+        },
+        {
+          "paper": "Visualizing Uncertainty and Alternatives in Event Sequence Predictions",
+          "page": 8,
+          "figure": 5,
+          "pdfSha256": "5fbd5836c96dba973d3c3aa57ae282eabb5c2a1d7a8c0eb08a8f19f47f6eeb27"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "prediction-rings",
+        "propsType": "{ record: { \"groupId\": \"Test group\"; \"records\": Array<{ \"id\": \"Test 1\" | \"Test 2\" | \"Test 3\" | \"Test 4\"; \"probabilities\": [{ \"event\": \"read-email\"; \"probability\": number }, { \"event\": \"meeting\"; \"probability\": number }, { \"event\": \"view-task\"; \"probability\": number }] }> }; context: { parameters: { \"categoryOrder\": [\"read-email\", \"meeting\", \"view-task\"]; \"categoryColors\": { \"read-email\": \"#4393c3\"; \"meeting\": \"#d97f51\"; \"view-task\": \"#8ba765\" }; \"maxAlternativeLevels\": number; \"probabilityThreshold\": number; \"grayRange\": [\"#f1f1f1\", \"#303030\"]; \"selectedPath\"?: Array<\"read-email\" | \"meeting\" | \"view-task\"> } }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "groupId": "Test group",
+            "records": [
+              {
+                "id": "Test 1",
+                "probabilities": [
+                  {
+                    "event": "read-email",
+                    "probability": 0.472
+                  },
+                  {
+                    "event": "meeting",
+                    "probability": 0.28
+                  },
+                  {
+                    "event": "view-task",
+                    "probability": 0.248
+                  }
+                ]
+              }
+            ]
+          },
+          "context": {
+            "parameters": {
+              "categoryOrder": [
+                "read-email",
+                "meeting",
+                "view-task"
+              ],
+              "categoryColors": {
+                "read-email": "#4393c3",
+                "meeting": "#d97f51",
+                "view-task": "#8ba765"
+              },
+              "maxAlternativeLevels": 0,
+              "probabilityThreshold": 0.09,
+              "grayRange": [
+                "#f1f1f1",
+                "#303030"
+              ]
+            }
+          }
+        },
+        "domain": {
+          "constraints": "Known records in the same group share a top-ranked event. Each row must provide a complete probability distribution summing to 1. Record IDs must be unique. Resolve ties by the fixed category order. Paths must be visible and consistent with the supplied probabilities.",
+          "fields": {
+            "record": {
+              "fields": {
+                "groupId": {
+                  "type": "enum",
+                  "values": [
+                    "Test group"
+                  ]
+                },
+                "records": {
+                  "items": {
+                    "fields": {
+                      "id": {
+                        "type": "enum",
+                        "values": [
+                          "Test 1",
+                          "Test 2",
+                          "Test 3",
+                          "Test 4"
+                        ]
+                      },
+                      "probabilities": {
+                        "items": [
+                          {
+                            "fields": {
+                              "event": {
+                                "type": "enum",
+                                "values": [
+                                  "read-email"
+                                ]
+                              },
+                              "probability": {
+                                "max": 1,
+                                "min": 0,
+                                "type": "number"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          {
+                            "fields": {
+                              "event": {
+                                "type": "enum",
+                                "values": [
+                                  "meeting"
+                                ]
+                              },
+                              "probability": {
+                                "max": 1,
+                                "min": 0,
+                                "type": "number"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          {
+                            "fields": {
+                              "event": {
+                                "type": "enum",
+                                "values": [
+                                  "view-task"
+                                ]
+                              },
+                              "probability": {
+                                "max": 1,
+                                "min": 0,
+                                "type": "number"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        ],
+                        "type": "tuple"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "maxItems": 4,
+                  "minItems": 1,
+                  "nullable": false,
+                  "sampleWithoutReplacement": true,
+                  "type": "array",
+                  "uniqueBy": [
+                    "id"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {
+                "parameters": {
+                  "fields": {
+                    "categoryColors": {
+                      "fields": {
+                        "meeting": {
+                          "type": "enum",
+                          "values": [
+                            "#d97f51"
+                          ]
+                        },
+                        "read-email": {
+                          "type": "enum",
+                          "values": [
+                            "#4393c3"
+                          ]
+                        },
+                        "view-task": {
+                          "type": "enum",
+                          "values": [
+                            "#8ba765"
+                          ]
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "categoryOrder": {
+                      "items": [
+                        {
+                          "type": "enum",
+                          "values": [
+                            "read-email"
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            "meeting"
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            "view-task"
+                          ]
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    "grayRange": {
+                      "items": [
+                        {
+                          "type": "enum",
+                          "values": [
+                            "#f1f1f1"
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            "#303030"
+                          ]
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    "maxAlternativeLevels": {
+                      "max": 2,
+                      "min": 0,
+                      "type": "integer"
+                    },
+                    "probabilityThreshold": {
+                      "max": 1,
+                      "min": 0,
+                      "type": "number"
+                    },
+                    "selectedPath": {
+                      "items": {
+                        "type": "enum",
+                        "values": [
+                          "read-email",
+                          "meeting",
+                          "view-task"
+                        ]
+                      },
+                      "maxItems": 3,
+                      "minItems": 0,
+                      "optional": true,
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "referenceGuard": "prediction-rings",
+          "states": {
+            "empty": "Visible probability and population comparisons require at least one record.",
+            "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+            "null": "Evaluate only known, nonempty prediction groups. Retain unknown states separately.",
+            "zero": "An event probability may be zero. Keep its category in any valid normalized distribution."
+          }
+        },
+        "fields": {
+          "context.parameters": {
+            "meaning": "Use a common category table across groups. Supply layer count, threshold and optional ordered event path.",
+            "unit": "Category order, palette, probabilities and path"
+          },
+          "record": {
+            "meaning": "Group sharing a top choice and each member's distribution over fixed categories.",
+            "unit": "Groups, record IDs and probabilities"
+          }
+        },
+        "encoding": "Use concentric prediction rings to summarize a group of sequence records with the same top-ranked event, showing alternative ranks and mean confidence.\nCommon ranking prefixes define nested layers. The root ring represents the shared top choice. Each subgroup in an outer layer spans an angle proportional to its share of the parent group. Map the mean probability of the selected event to the gray level at the center.\nA threshold or maximum layer count can hide descendant branches. If a visible path is selected, update the gray level to reflect its probability.\nDraw the confidence disk in grayscale first, then apply the colors for the top choice and alternatives around it, retaining the original radii and layer spacing. The reference image is a reprint in a survey.\nScope. The blue top-choice ring in the survey's Fig. 4(4) corresponds to Fig. 4(a) in the original paper. The public probabilities are synthetic proportions chosen to reproduce the printed tones. They do not represent the original observations. The original authors' Fig. 4(b,c) establishes the outer ranks and hierarchical grouping. Score only documented, known, nonempty groups.\nThe following rendering rules take precedence over the summary. The original frame starts at (0,0). Expand it on all four sides as needed to accommodate the outermost layer for the actual layer count, keeping the center fixed. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"frame\":[222,222],\"center\":[112.302277,114.610573],\"centerRadius\":52,\"rootRadius\":93,\"bandWidth\":7.826989,\"bandGap\":1.5,\"startAngle\":-90,\"outlineWidth\":0.5,\"separatorWidth\":0,\"opacity\":1,\"softness\":0,\"boundaryColor\":\"#ffffff\",\"emptyColor\":\"#999999\"}."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "groupId": {
+                "type": "enum",
+                "values": [
+                  "Test group"
+                ]
+              },
+              "records": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 4,
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "enum",
+                      "values": [
+                        "Test 1",
+                        "Test 2",
+                        "Test 3",
+                        "Test 4"
+                      ]
+                    },
+                    "probabilities": {
+                      "type": "tuple",
+                      "items": [
+                        {
+                          "type": "object",
+                          "fields": {
+                            "event": {
+                              "type": "enum",
+                              "values": [
+                                "read-email"
+                              ]
+                            },
+                            "probability": {
+                              "type": "number",
+                              "min": 0,
+                              "max": 1
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "fields": {
+                            "event": {
+                              "type": "enum",
+                              "values": [
+                                "meeting"
+                              ]
+                            },
+                            "probability": {
+                              "type": "number",
+                              "min": 0,
+                              "max": 1
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "fields": {
+                            "event": {
+                              "type": "enum",
+                              "values": [
+                                "view-task"
+                              ]
+                            },
+                            "probability": {
+                              "type": "number",
+                              "min": 0,
+                              "max": 1
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "nullable": false,
+                "uniqueBy": [
+                  "id"
+                ],
+                "sampleWithoutReplacement": true
+              }
+            }
+          },
+          "options": {
+            "type": "object",
+            "fields": {
+              "categoryOrder": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      "read-email"
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      "meeting"
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      "view-task"
+                    ]
+                  }
+                ]
+              },
+              "categoryColors": {
+                "type": "object",
+                "fields": {
+                  "read-email": {
+                    "type": "enum",
+                    "values": [
+                      "#4393c3"
+                    ]
+                  },
+                  "meeting": {
+                    "type": "enum",
+                    "values": [
+                      "#d97f51"
+                    ]
+                  },
+                  "view-task": {
+                    "type": "enum",
+                    "values": [
+                      "#8ba765"
+                    ]
+                  }
+                }
+              },
+              "maxAlternativeLevels": {
+                "type": "integer",
+                "min": 0,
+                "max": 2
+              },
+              "probabilityThreshold": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              "grayRange": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      "#f1f1f1"
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      "#303030"
+                    ]
+                  }
+                ]
+              },
+              "selectedPath": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 3,
+                "items": {
+                  "type": "enum",
+                  "values": [
+                    "read-email",
+                    "meeting",
+                    "view-task"
+                  ]
+                },
+                "optional": true
+              }
+            }
+          }
+        },
+        "constraints": "Known records in the same group share a top-ranked event. Each row must provide a complete probability distribution summing to 1. Record IDs must be unique. Resolve ties by the fixed category order. Paths must be visible and consistent with the supplied probabilities.",
+        "states": {
+          "zero": "An event probability may be zero. Keep its category in any valid normalized distribution.",
+          "null": "Evaluate only known, nonempty prediction groups. Retain unknown states separately.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Visible probability and population comparisons require at least one record."
+        },
+        "referenceGuard": "prediction-rings"
+      },
+      "reference": {
+        "frozenAnchor": "14bb89116ad2-p008-f80d48fe0f:1",
+        "referenceSource": {
+          "id": "14bb89116ad2-p008-f80d48fe0f:1",
+          "paper": "Survey on Visual Analysis of Event Sequence Data",
+          "page": 8,
+          "figure": 4,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          615,
+          428,
+          746,
+          559
+        ],
+        "bundle": "bundles/95fac1848dafd3e5e56e30c8c6b4ee74bfead8a52d6178416d0a01db226191b2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "prediction-rings",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "frame": [
+                222,
+                222
+              ],
+              "center": [
+                112.30227661132812,
+                114.6105728149414
+              ],
+              "centerRadius": 52,
+              "rootRadius": 93,
+              "bandWidth": 7.826988544464112,
+              "bandGap": 1.5,
+              "startAngle": -90,
+              "outlineWidth": 0.5,
+              "separatorWidth": 0,
+              "opacity": 1,
+              "softness": 0,
+              "boundaryColor": "#ffffff",
+              "emptyColor": "#999999",
+              "displayCenterColor": "#969696",
+              "displaySectors": [
+                {
+                  "id": "visible-0-0-0",
+                  "event": "read-email",
+                  "depth": 0,
+                  "start": 0,
+                  "end": 360,
+                  "color": "#4393c3"
+                }
+              ],
+              "reference": [
+                600,
+                450,
+                222,
+                222
+              ],
+              "atlasSize": [
+                1500,
+                900
+              ],
+              "layerStyles": []
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "18d4ddb84ddc91db9506ae47753da4b8d856222694b8e9b6dc6187ac55487259",
+        "imageSHA256": "971feeb8525f9fd0b8f9d78c294bb30f60e4c58cbd7c6e93d32a4a869c52f40f",
+        "recordKeys": [
+          "record",
+          "options"
+        ]
+      }
+    }
+  }
+}

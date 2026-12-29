@@ -11,7 +11,7 @@ const ringPath = computed(() => annularPath(50, 50, 50, 40, -90, -90 + 360*durat
 </script>
 
 <template>
-  <svg viewBox="-2 -2 104 104" role="img" aria-label="解树状态与耗时 glyph">
+  <svg viewBox="-2 -2 104 104" role="img" aria-label="Solution tree status and elapsed time glyph">
     <circle cx="50" cy="50" r="50" :fill="duration === 1 ? '#1d90ff' : '#ccc'"
       :data-fraction="duration" data-agent-duration />
     <path v-if="duration > 0 && duration < 1" :d="ringPath" fill="#1d90ff" />

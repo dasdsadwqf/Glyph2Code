@@ -1,0 +1,208 @@
+{
+  "designId": "distance-chevron",
+  "description": {
+    "label": "Distance error · Chevrons",
+    "checkedComponent": "DistanceAdjustmentGlyph.vue",
+    "verifiedInstances": 10,
+    "semantics": {
+      "summary": "Chevrons show relational distance error between two map points.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Error between a geographic point pair’s map separation and the separation required by target attribute dissimilarity."
+      },
+      "fields": {
+        "angle": {
+          "evidence": "observed",
+          "meaning": "Angle of the glyph’s connecting line on the map.",
+          "unit": "Degrees"
+        },
+        "error": {
+          "evidence": "observed",
+          "meaning": "Target distance minus displayed map distance. Fixed figures estimate relative error from direction, size, or level.",
+          "unit": "Display value from −1 to 1"
+        },
+        "ink": {
+          "evidence": "observed",
+          "meaning": "Gray-black strokes for overlay on a colored map.",
+          "unit": "sRGB"
+        },
+        "selected": {
+          "evidence": "paper",
+          "meaning": "Hollow endpoints indicate selection when present. Some encodings show only one side.",
+          "unit": null
+        },
+        "sourceEvidence.originalDistances": {
+          "evidence": "unknown",
+          "meaning": "Original geographic distance, attribute dissimilarity, absolute algorithmic error, and bin thresholds.",
+          "unit": null
+        },
+        "step": {
+          "evidence": "observed",
+          "meaning": "Spacing between repeated symbols.",
+          "unit": "Pixels"
+        },
+        "variant": {
+          "evidence": "paper",
+          "meaning": "Select chevron encoding.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Symbol shape and repetition count",
+          "evidence": "paper",
+          "fields": [
+            "error",
+            "step",
+            "angle"
+          ],
+          "mapping": "Chevrons point outward for positive error and inward for negative error. The reconstruction uses relative thresholds 1/3 and 2/3 for one to three marks. Actual data bins were not recovered."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Map background and links locate points. Hollow endpoints show selection. Color does not additionally encode error sign.",
+          "role": "Reference link, map background, hollow endpoints, and other marks"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual Encoding of Dissimilarity Data via Topology-Preserving Map Deformation",
+          "page": 7,
+          "figure": 7,
+          "pdfSha256": "8a7e9a7a89824d68b9bfe67a1ef37cbf1bc4f0358bd3441a7f0908ff430ea3bd"
+        },
+        {
+          "paper": "Visual Encoding of Dissimilarity Data via Topology-Preserving Map Deformation",
+          "page": 7,
+          "figure": 8,
+          "pdfSha256": "8a7e9a7a89824d68b9bfe67a1ef37cbf1bc4f0358bd3441a7f0908ff430ea3bd"
+        },
+        {
+          "paper": "Visual Encoding of Dissimilarity Data via Topology-Preserving Map Deformation",
+          "page": 10,
+          "figure": 12,
+          "pdfSha256": "8a7e9a7a89824d68b9bfe67a1ef37cbf1bc4f0358bd3441a7f0908ff430ea3bd"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "distance-chevron",
+        "options": {
+          "maxLength": 68.27586206896552,
+          "halfWidth": 9.9,
+          "step": 15.020689655172415,
+          "gap": 10.241379310344827,
+          "strokeWidth": 1.1606896551724137,
+          "ink": "#646464",
+          "frame": [
+            256,
+            256
+          ],
+          "center": [
+            128,
+            128
+          ],
+          "link": {
+            "halfLength": 99,
+            "radius": 7.1689655172413795,
+            "ink": "#aaa",
+            "strokeWidth": 0.9558620689655172
+          },
+          "signedGap": {
+            "outward": 16.386206896551727,
+            "inward": 31.406896551724138
+          },
+          "showCenter": true
+        },
+        "example": {
+          "error": -0.86,
+          "angle": 0
+        },
+        "encoding": "Error is a normalized display proxy for target distance minus map separation. Positive values call for moving apart and negative values for moving closer. Use a white 256×256 viewport centered at (128,128). Draw the unselected link along the local vertical axis with endpoint centers at y=±99. Use options.link for the underlying line and circle radius. Fill both endpoints with #343434. Measure angle clockwise from the vertical and rotate the line, endpoints, and marks together. At error 0 retain the complete underlying line. The ±90° cases look equivalent. For nonzero error draw a central dot of radius 2.6 in options.ink. Use absolute display error thresholds 1/3 and 2/3 to select 1, 2, or 3 chevrons per side. These are evaluation conventions. The paper gives no physical thresholds. Choose nominal gap from signedGap by error sign. Each chevron has half-width halfWidth and axial height 0.9×step. For side s=±1 set base y of chevron i to s×(gap/2+i×step+axial height for negative error only). Place arm endpoints at x=±halfWidth and the tip at (0,y+s×sign of error×axial height). Use ink, strokeWidth, and round joins.\nScope. Figure 8(d) shows the authors’ chosen discrete chevrons. Count encodes error level and direction indicates whether to move apart or closer. Figure 7 shows only a truncated underlying link for this symbol. Score the negative-error example with both complete endpoints in Figure 8(d).",
+        "input": "{ \"error\": number; \"angle\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { error: number; angle: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Normalized signed error from −1 to 1. Angle from −90° to 90° relative to vertical. Unselected symmetric marks and lines have a 180° period.\",\"fields\":{\"angle\":{\"max\":90,\"min\":-90,\"type\":\"number\"},\"error\":{\"max\":1,\"min\":-1,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Omit the symbol at zero error and retain the line between endpoints.\"}},\"fields\":{\"angle\":{\"meaning\":\"Clockwise rotation of the symbol relative to the local vertical\",\"unit\":\"°\"},\"error\":{\"meaning\":\"Signed deviation of the distance between two places from the target distance\",\"unit\":\"Ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "error": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          },
+          "angle": {
+            "type": "number",
+            "min": -90,
+            "max": 90
+          }
+        },
+        "constraints": "Normalized signed error from −1 to 1. Angle from −90° to 90° relative to vertical. Unselected symmetric marks and lines have a 180° period.",
+        "states": {
+          "zero": "Omit the symbol at zero error and retain the line between endpoints.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "8a7e9a7a8982-p007-20ab143e02:1",
+        "referenceSource": {
+          "id": "8a7e9a7a8982-p007-b0702ce436:16",
+          "paper": "Visual Encoding of Dissimilarity Data via Topology-Preserving Map Deformation",
+          "page": 7,
+          "figure": 8,
+          "panel": "d"
+        },
+        "referenceRectangle": [
+          929,
+          67,
+          949,
+          232
+        ],
+        "bundle": "bundles/29b57980b5daa630a91b4b49ca263db962416fa2bbb5acbfb7b3e8d63958e352.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "distance-chevron",
+          "style": {
+            "variant": "chevron"
+          },
+          "options": {
+            "maxLength": 68.27586206896552,
+            "halfWidth": 9.9,
+            "step": 15.020689655172415,
+            "gap": 10.241379310344827,
+            "strokeWidth": 1.1606896551724137,
+            "ink": "#646464",
+            "frame": [
+              256,
+              256
+            ],
+            "center": [
+              128,
+              128
+            ],
+            "link": {
+              "halfLength": 99,
+              "radius": 7.1689655172413795,
+              "ink": "#aaa",
+              "strokeWidth": 0.9558620689655172
+            },
+            "signedGap": {
+              "outward": 16.386206896551727,
+              "inward": 31.406896551724138
+            },
+            "showCenter": true
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "20be56393ab7f680e64b7d2e9efe02fdaa0285c7860851e22c6af2922e05e4f2",
+        "imageSHA256": "a29345654a6edb32741b0134b5febb3275859d7d24828b9100806ccc4dd386d5"
+      }
+    }
+  }
+}

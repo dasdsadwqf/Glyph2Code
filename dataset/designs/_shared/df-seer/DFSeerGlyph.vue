@@ -6,7 +6,7 @@ const box=computed(()=>{const [x,y,width,height]=(result.value.g?.viewBox??'0 0 
 </script>
 <template>
  <p v-if="result.error" role="status">{{result.error}}</p>
- <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="DFSeer 模型性能 glyph">
+ <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="DFSeer model performance glyph">
   <rect v-bind="box" fill="white"/>
   <g v-if="result.g!.kind==='circle' && data.kind==='circle'" stroke="#d7d9d9" :stroke-width="data.strokeWidth">
    <g v-for="s in result.g!.sectors" :key="s.id" :data-df-model="s.id"><path :d="s.outer" :fill="s.fill" data-df-accuracy/><path :d="s.band" :fill="s.varianceFill" data-df-variance/></g>

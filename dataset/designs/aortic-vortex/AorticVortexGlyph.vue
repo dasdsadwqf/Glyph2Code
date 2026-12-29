@@ -25,7 +25,7 @@ const matrix = computed(() => {
     :viewBox="geometry.viewBox"
     overflow="hidden"
     role="img"
-    aria-label="主动脉涡流 glyph"
+    aria-label="Aortic vortex glyph"
     :data-input-kind="geometry.inputKind"
     :data-state="geometry.state"
     :data-record-id="geometry.recordId ?? undefined"

@@ -1,0 +1,192 @@
+{
+  "designId": "persistent-cluster-radar",
+  "description": {
+    "label": "Persistent homology · Radial cluster summary",
+    "checkedComponent": "PersistentRadarGlyph.vue",
+    "verifiedInstances": 30,
+    "semantics": {
+      "summary": "Radial polylines, a gray minimum–maximum band and a quality background color summarize a cluster.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A multidimensional data cluster and the local topological features it preserves."
+      },
+      "fields": {
+        "data.band.maximum": {
+          "evidence": "paper",
+          "meaning": "Maximum of each attribute within the cluster.",
+          "unit": "Normalized display value"
+        },
+        "data.band.minimum": {
+          "evidence": "paper",
+          "meaning": "Minimum of each attribute within the cluster.",
+          "unit": "Normalized display value"
+        },
+        "data.central": {
+          "evidence": "inferred",
+          "meaning": "Unfilled central profiles across attribute axes, each representing a set of relative values. The original paper computes the mean and median.",
+          "unit": "Normalized display value"
+        },
+        "data.color": {
+          "evidence": "observed",
+          "meaning": "Quality background color observed in the published figure.",
+          "unit": "RGB color"
+        },
+        "data.dataset": {
+          "evidence": "observed",
+          "meaning": "Source identifier for olive oil or ocean data figures.",
+          "unit": "Category"
+        },
+        "data.quality": {
+          "evidence": "paper",
+          "meaning": "Quality class based on local topology.",
+          "unit": "High, medium or low"
+        },
+        "source.originalClusterStatistics": {
+          "evidence": "unknown",
+          "meaning": "Original cluster members, statistics for each attribute in its physical units and exact local quality value.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Attribute axis radii and gray outer band",
+          "evidence": "paper",
+          "fields": [
+            "data.central",
+            "data.band.minimum",
+            "data.band.maximum"
+          ],
+          "mapping": "Each attribute has a radial axis. Central profiles show mean and median. The outer band spans minimum to maximum. Fixed windows retain only visible or separable profiles."
+        },
+        {
+          "channel": "Disk background color",
+          "evidence": "paper",
+          "fields": [
+            "data.quality",
+            "data.color"
+          ],
+          "mapping": "Local topology quality σLocal is green for [0.80,1.00], yellow for [0.60,0.80) and red below 0.60. The component draws the source color."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "These features locate the cluster in the surrounding scene.",
+          "role": "Map position and lines connecting cluster centroids"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Exploring and Comparing Clusterings of Multivariate Data Sets Using Persistent Homology",
+          "page": 7,
+          "figure": 4
+        },
+        {
+          "paper": "Exploring and Comparing Clusterings of Multivariate Data Sets Using Persistent Homology",
+          "page": 8,
+          "figure": 5
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "persistent-cluster-radar",
+        "options": {},
+        "example": {
+          "axisRadii": [
+            0.60131,
+            0.41369,
+            0.60131,
+            0.48405,
+            0.39024,
+            0.43714,
+            0.39024,
+            0.48405
+          ]
+        },
+        "encoding": "Use viewBox (-43,-43,86,86), dark gray #303030 display-only background and a yellow #d4ae56 disk centered at (0,0) with radius 40. Form the outer boundary of the gray #aeaeae band along 8 equally spaced axes with radius factors [1.0, 1.0, 0.96613, 1.0, 0.85393, 1.0, 0.99107, 0.9412]. Collapse its inner boundary to the center. Draw each axis from the center to radius 40 with stroke #fbfbfb of width 1.03. Start both polygons and all 8 axes at the horizontal right and proceed clockwise on screen in steps of 45 degrees. Use vertex radii axisRadii[i] × 40 for the unfilled white outline. Connect adjacent vertices and close the path with stroke width 1.65 and round joins. Keep axes, background and gray band fixed across inputs.\nScope. One yellow eight-axis circular glyph in the Olive oils cluster plot in Fig. 4 on page 7. Page 5 summarizes dimension distributions using minimum, maximum, mean and median and defines yellow as local persistence σLocal in [0.60,0.80). Edit only the eight normalized radii of the single white central outline distinguishable in the crop. Fix the gray band, yellow disk and white axes to the observed figure. Raster readings cannot establish whether the line is the mean, median or both superimposed. They do not provide the actual σLocal, oleic acid ratio or named dimension order. Exclude touching edges of neighboring glyphs from the source comparison.\nThe following rendering rules take precedence over the summary. The full-frame solid background of the original figure is for display only. Leave the base of the submitted canvas transparent. Retain local fills, outlines and state-encoding marks, including their white portions. The public example uses viewBox -43 -43 86 86. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"axisRadii\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { axisRadii: [number, number, number, number, number, number, number, number] }\nField definitions and legal input domain: {\"domain\":{\"fields\":{\"axisRadii\":{\"items\":{\"max\":0.8,\"min\":0.22,\"type\":\"number\"},\"maxItems\":8,\"minItems\":8,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Outside the evaluation domain for visible inner contours.\"}},\"fields\":{\"axisRadii\":{\"meaning\":\"Normalized radii by axis for one visible contour, clockwise from the right.\",\"unit\":\"Fraction of disc radius\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "axisRadii": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "min": 0.22,
+              "max": 0.8
+            },
+            "minItems": 8,
+            "maxItems": 8
+          }
+        },
+        "states": {
+          "zero": "Outside the evaluation domain for visible inner contours.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "d60ce2bd707b-p007-975047225b:1",
+        "referenceSource": {
+          "id": "d60ce2bd707b-p007-975047225b:1",
+          "paper": "Exploring and Comparing Clusterings of Multivariate Data Sets Using Persistent Homology",
+          "page": 7,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          456,
+          869,
+          541,
+          954
+        ],
+        "bundle": "bundles/51542b9d6aa5afdfc91e0df7ab235c13821a08245d42d875c901e9829150b292.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "persistent-cluster-radar",
+          "style": {
+            "display": {
+              "band": {
+                "minimum": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": [
+                  1.0,
+                  1.0,
+                  0.96613,
+                  1.0,
+                  0.85393,
+                  1.0,
+                  0.99107,
+                  0.9412
+                ]
+              },
+              "color": "#d4ae56",
+              "dataset": "olive",
+              "quality": "middle"
+            },
+            "fitViewport": false
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "eb8b1e6dad33c21306672785db4ee814b59d05ad601120d4b13b5af9371c73ee",
+        "imageSHA256": "d1ba2d1dcbafc8487b86492d7c4f152ca9335ff4fa9b4d2c0c4835d5daba45e7"
+      }
+    }
+  }
+}

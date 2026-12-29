@@ -1,10 +1,10 @@
 # pedigree-errors
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/pedigree-errors/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/pedigree-errors/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `pedigree-errors` · **Catalog anchor** `6730780186f1-p008-9ad7123bfc:1`
 
@@ -12,7 +12,7 @@ Visualising Errors in Animal Pedigree Genotype Data, p. 8, Fig. 8
 
 **Drawing source**  [PedigreeErrorsGlyph.vue](PedigreeErrorsGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -28,7 +28,7 @@ Visualising Errors in Animal Pedigree Genotype Data, p. 8, Fig. 8
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

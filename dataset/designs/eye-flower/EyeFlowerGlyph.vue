@@ -8,7 +8,7 @@ const clipId = useId();
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="EyeFlower 分类置信度">
+  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="EyeFlower classification confidence">
     <defs>
       <clipPath :id="clipId"><circle :r="data.thumbnailRadius" /></clipPath>
     </defs>

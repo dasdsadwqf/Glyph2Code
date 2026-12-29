@@ -42,7 +42,7 @@ const rangePaths = computed(() => {
 
 <template>
   <svg class="smartadp-dashboard-glyph" :viewBox="`0 0 ${data.frameSize.join(' ')}`"
-    role="img" aria-label="SmartAdP 广告牌方案的成本、车速、覆盖量与兴趣点">
+    role="img" aria-label="SmartAdP billboard plan cost, traffic speed, reach and points of interest">
     <path :d="band(data.reach.radii,data.reach.domain)" :fill="data.reach.color" stroke="#c3c4c6"
       :stroke-width="data.lineWidth/2" />
     <path data-adp-reach :d="band(data.reach.radii,reach)" :fill="data.reachColor" />

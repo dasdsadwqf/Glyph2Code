@@ -17,7 +17,7 @@ watch(()=>props.data,data=>{
   <svg v-if="model" :viewBox="model.viewBox.join(' ')" role="img" :aria-labelledby="`${id}-title`" :data-input-kind="model.inputKind"
     :data-shortcutlens-mode="model.kind" :data-shortcutlens-coverage="model.record.coverage ?? 'unknown'"
     :data-shortcutlens-productivity="model.record.productivity ?? 'unknown'">
-    <title :id="`${id}-title`">{{model.kind==='statistics'?'捷径统计图符':'捷径匹配模板'}}，覆盖 {{model.record.coverage ?? '未知'}}，产出率 {{model.record.productivity ?? '未知'}}。</title>
+    <title :id="`${id}-title`">{{model.kind==='statistics'?'Shortcut statistics glyph':'Shortcut matching template'}}, Coverage {{model.record.coverage ?? 'Unknown'}}, Yield {{model.record.productivity ?? 'Unknown'}}.</title>
     <rect :width="model.viewBox[2]" :height="model.viewBox[3]" fill="#ffffff" />
     <template v-if="model.kind==='statistics' && showIndicators">
       <ellipse v-if="model.display.diskRadii" :cx="model.display.diskCenter[0]" :cy="model.display.diskCenter[1]" :rx="model.display.diskRadii[0]"

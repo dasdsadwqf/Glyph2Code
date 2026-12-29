@@ -1,0 +1,194 @@
+{
+  "designId": "popi-grid",
+  "description": {
+    "label": "PoPI · Slot filtering",
+    "checkedComponent": "PopiGlyph.vue",
+    "verifiedInstances": 14,
+    "semantics": {
+      "summary": "Five small cells in a fixed layout show which collaborators' filters match a data point.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One data point from a dataset shared on a tabletop."
+      },
+      "fields": {
+        "cellSize": {
+          "evidence": "implementation",
+          "meaning": "Redrawn side length of each equal-sized cell.",
+          "unit": "Display coordinates"
+        },
+        "filters[].color": {
+          "evidence": "observed",
+          "meaning": "Identifying color of each person's drop zone.",
+          "unit": "sRGB"
+        },
+        "filters[].matched": {
+          "evidence": "observed",
+          "meaning": "Whether the data point matches the filter for this slot.",
+          "unit": "Boolean"
+        },
+        "gap": {
+          "evidence": "implementation",
+          "meaning": "Layout distance between fixed cells.",
+          "unit": "Display coordinates"
+        },
+        "sourceEvidence.originalFilters": {
+          "evidence": "unknown",
+          "meaning": "Participant identities, original conditions, data point values and interaction history.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Cell positions and colors corresponding to drop zones",
+          "evidence": "paper",
+          "fields": [
+            "filters[].matched",
+            "filters[].color",
+            "cellSize",
+            "gap"
+          ],
+          "mapping": "Five fixed cells correspond to personal drop zones. A matching cell takes its zone's identifying color. All others remain gray."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "These two features arrange drop zones and collaborator positions. Cell size conveys no degree of match.",
+          "role": "Equal square sizes and empty layout cells"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "PoPI: Glyph Designs for Collaborative Filtering on Interactive Tabletops",
+          "page": 2,
+          "figure": 1,
+          "pdfSha256": "86bb935fcc8139a32f7599ecde60dc783214d411a05671107e2c13f90d940aae"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "popi-grid",
+        "options": {},
+        "example": {
+          "filters": [
+            {
+              "matched": true,
+              "color": "#00b9d8"
+            },
+            {
+              "matched": false,
+              "color": "#6bd149"
+            },
+            {
+              "matched": false,
+              "color": "#c800ba"
+            },
+            {
+              "matched": false,
+              "color": "#ddd592"
+            },
+            {
+              "matched": true,
+              "color": "#cc1d1b"
+            }
+          ]
+        },
+        "encoding": "Fix five filter slots as in the prototype in Fig. 1. Show the personal identification color for a match and #888988 otherwise. Use the width, height and spacing measured from the published example, with its dark blue background for display only.\nScope. Five personal filter cells in the prototype in Fig. 1. Each fixed position shows whether the object matches the corresponding filter.\nThe following rendering rules take precedence over the summary. The full-frame solid background of the original figure is for display only. Leave the base of the submitted canvas transparent. Retain local fills, outlines and state-encoding marks, including their white portions. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"anchor\":[8,8],\"scale\":8,\"cellSize\":1.74909,\"gap\":0.422194}. The public example uses viewBox 0 0 96 72. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"filters\": Array<{ \"color\": \"#00b9d8\" | \"#6bd149\" | \"#c800ba\" | \"#ddd592\" | \"#cc1d1b\"; \"matched\": true | false }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { filters: { color: string; matched: boolean }[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix five positions, cell size and spacing. Test only personal identity color and filter status.\",\"fields\":{\"filters\":{\"items\":{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#00b9d8\",\"#6bd149\",\"#c800ba\",\"#ddd592\",\"#cc1d1b\"]},\"matched\":{\"type\":\"enum\",\"values\":[true,false]}},\"type\":\"object\"},\"maxItems\":5,\"minItems\":5,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject empty records and arrays missing fixed slots.\",\"missing\":\"Reject any missing required display input.\",\"null\":\"Do not use null.\",\"zero\":\"Spacing 0 makes adjacent cells touch. Use matched=false for no match.\"}},\"fields\":{\"filters\":{\"meaning\":\"Match status and identity color for each of five drop zones.\",\"unit\":\"Boolean and sRGB\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "filters": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "fields": {
+                "color": {
+                  "type": "enum",
+                  "values": [
+                    "#00b9d8",
+                    "#6bd149",
+                    "#c800ba",
+                    "#ddd592",
+                    "#cc1d1b"
+                  ]
+                },
+                "matched": {
+                  "type": "enum",
+                  "values": [
+                    true,
+                    false
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "constraints": "Fix five positions, cell size and spacing. Test only personal identity color and filter status.",
+        "states": {
+          "zero": "Spacing 0 makes adjacent cells touch. Use matched=false for no match.",
+          "null": "Do not use null.",
+          "missing": "Reject any missing required display input.",
+          "empty": "Reject empty records and arrays missing fixed slots."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "86bb935fcc81-p002-963bcb41f2:1",
+        "referenceSource": {
+          "id": "86bb935fcc81-p002-963bcb41f2:1",
+          "paper": "PoPI: Glyph Designs for Collaborative Filtering on Interactive Tabletops",
+          "page": 2,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          170,
+          83,
+          186,
+          95
+        ],
+        "bundle": "bundles/5b5779df56212d5777874ca64bc8aeabbf930dd2ab25a511ca49e2430567fd78.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "popi-grid",
+          "style": {
+            "data": {
+              "mode": "grid",
+              "panel": "prototype",
+              "reference": [
+                0,
+                0,
+                96,
+                72
+              ],
+              "atlasSize": [
+                96,
+                72
+              ],
+              "anchor": [
+                8,
+                8
+              ],
+              "scale": 8,
+              "background": "#29485c",
+              "cellSize": 1.7490904006599821,
+              "gap": 0.4221942346420646
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "9c5b8c14473e999b564df32a99ef24483dcdc3e536957229005c56365bd2f78d",
+        "imageSHA256": "86618f756460a4116dbc50eecfd1ce5bbdadd687c16bbe54338cefbddeefd897"
+      }
+    }
+  }
+}

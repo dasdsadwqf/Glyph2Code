@@ -1,0 +1,391 @@
+{
+  "designId": "sky-color",
+  "description": {
+    "label": "SkyLens · Figure 4b",
+    "checkedComponent": "SkylineGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Color at a fixed radius shows a skyline point's multidimensional attributes alongside its central dominance score.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One skyline point illustrated in an alternative multidimensional glyph."
+      },
+      "fields": {
+        "data.attributes[]": {
+          "evidence": "inferred",
+          "meaning": "Normalized display values for ten equal-angle slots. Original values and attribute units are unknown.",
+          "unit": "0–1 display ratio"
+        },
+        "data.dominatingScore": {
+          "evidence": "inferred",
+          "meaning": "Dominance score represented by the center disk. Historical values were estimated from printed colors.",
+          "unit": "0–1 display ratio"
+        },
+        "design": {
+          "evidence": "paper",
+          "meaning": "Specifies how the outer geometry of the three alternative designs is constructed.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Color at a fixed radius",
+          "evidence": "paper",
+          "fields": [
+            "data.attributes[]"
+          ],
+          "mapping": "Fixed-radius sectors encode attribute values by color. The current window uses a light-to-dark blue scale for the outer sectors."
+        },
+        {
+          "channel": "Central orange color scale",
+          "evidence": "paper",
+          "fields": [
+            "data.dominatingScore"
+          ],
+          "mapping": "The center disk represents dominance score, with deeper orange indicating higher scores."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Positions of ten equal-angle slots identify attributes. Dashed or white dividers help read individual attributes.",
+          "role": "Fixed layout and slot order"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The ten actual attribute values, their physical dimensions and the exact dominance score in the source window are unavailable. Each of the three directly rendered windows uses its own normalized estimates.",
+          "role": "Original samples and scales"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "The text describes a red-blue diverging design. The caption calls it a continuous scale. All ten outer sectors in the fixed window are blue. The component follows the visible figure.",
+          "role": "Published color scale description"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "SkyLens: Visual Analysis of Skyline on Multi-Dimensional Data",
+          "page": 5,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "sky-color",
+        "options": {
+          "kind": "color",
+          "frame": [
+            -0.2586367502254703,
+            -0.4473130441707909,
+            62.7286367502255,
+            61.82661739693533
+          ],
+          "center": [
+            30.668710034179696,
+            30.465995654296876
+          ],
+          "maximumRadius": 29.413308698467667,
+          "core": {
+            "center": [
+              30.668710034179696,
+              30.465995654296876
+            ],
+            "radius": 7.5245208740234375,
+            "width": 0.29012998938560486,
+            "ramp": [
+              [
+                255,
+                220,
+                190
+              ],
+              [
+                239,
+                136,
+                63
+              ],
+              [
+                205,
+                90,
+                35
+              ]
+            ]
+          },
+          "slots": [
+            {
+              "angle": -90,
+              "center": [
+                30.654671948242196,
+                30.465995654296876
+              ]
+            },
+            {
+              "angle": -54,
+              "center": [
+                30.654671948242196,
+                30.465995654296876
+              ]
+            },
+            {
+              "angle": -18,
+              "center": [
+                30.654671948242196,
+                30.465995654296876
+              ]
+            },
+            {
+              "angle": 18,
+              "center": [
+                30.654671948242196,
+                30.465995654296876
+              ]
+            },
+            {
+              "angle": 54,
+              "center": [
+                30.654671948242196,
+                30.465995654296876
+              ]
+            },
+            {
+              "angle": 90,
+              "center": [
+                30.654671948242196,
+                30.465995654296876
+              ]
+            },
+            {
+              "angle": 126,
+              "center": [
+                30.654671948242196,
+                30.465995654296876
+              ]
+            },
+            {
+              "angle": 162,
+              "center": [
+                30.654671948242196,
+                30.465995654296876
+              ]
+            },
+            {
+              "angle": 198,
+              "center": [
+                30.654671948242196,
+                30.465995654296876
+              ]
+            },
+            {
+              "angle": 234,
+              "center": [
+                30.668832104492196,
+                30.465995654296876
+              ]
+            }
+          ],
+          "width": 0.29012998938560486,
+          "palette": [
+            "#cecfe3",
+            "#a2b8d5",
+            "#71a1c5",
+            "#3588b4",
+            "#106aa4",
+            "#004b76"
+          ]
+        },
+        "example": {
+          "attributes": [
+            4,
+            2,
+            5,
+            0,
+            2,
+            0,
+            1,
+            5,
+            0,
+            3
+          ],
+          "dominatingScore": 0.5
+        },
+        "encoding": "Original paper, Fig. 4(b), p. 5 and §6.1. Fix the outer radius. The caption calls the palette sequential, while the text explicitly describes a diverging red-blue scale. The ten sectors show only six intensities of blue. Strict evaluation covers only this visible blue side. The center fill represents the dominance score.\nUse the same outer radius for ten equal-angle slots. Accept only six blue intensities, selecting colors from light to dark in options.palette. Interpolate orange piecewise linearly between the three color anchors in options.core.ramp. The example is calibrated to visible radii and colors in the source image. The original record is unknown.",
+        "input": "{ \"attributes\": Array<number>; \"dominatingScore\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { attributes: readonly number[]; dominatingScore: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Ten attributes in fixed order. Integer indices 0–5 select six blue intensities. Actual units and the red-blue midpoint are unknown. Supply an upstream dominance score in 0–1.\",\"fields\":{\"attributes\":{\"items\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"maxItems\":10,\"minItems\":10,\"type\":\"array\"},\"dominatingScore\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records lacking required inputs.\",\"missing\":\"Reject omitted required fields.\",\"null\":\"Reject null. Preserve unknown source data in the provenance record.\",\"zero\":\"Use the palest blue sector. Dominance score 0 gives the palest orange.\"}},\"fields\":{\"attributes\":{\"meaning\":\"Supply ten positions following options.slots. Integer indices 0–5 select six blue intensities. Actual units and the red-blue midpoint are unknown.\",\"unit\":\"Dimensionless relative value in 0–1\"},\"dominatingScore\":{\"meaning\":\"Display scale for normalized dominance score. The visible orange calibrates the palette midpoint.\",\"unit\":\"Normalized score in 0–1\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "attributes": {
+            "type": "array",
+            "minItems": 10,
+            "maxItems": 10,
+            "items": {
+              "type": "integer",
+              "min": 0,
+              "max": 5
+            }
+          },
+          "dominatingScore": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Ten attributes in fixed order. Integer indices 0–5 select six blue intensities. Actual units and the red-blue midpoint are unknown. Supply an upstream dominance score in 0–1.",
+        "states": {
+          "zero": "Use the palest blue sector. Dominance score 0 gives the palest orange.",
+          "null": "Reject null. Preserve unknown source data in the provenance record.",
+          "missing": "Reject omitted required fields.",
+          "empty": "Reject empty records lacking required inputs."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "8b6019ba00e0-p005-3d00af77db:2",
+        "referenceSource": {
+          "id": "8b6019ba00e0-p005-3d00af77db:2",
+          "paper": "SkyLens: Visual Analysis of Skyline on Multi-Dimensional Data",
+          "page": 5,
+          "figure": 4,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          264.543,
+          36.202,
+          420.718,
+          188.784
+        ],
+        "bundle": "bundles/ef7e7cac6a94a062cdaee8d08d6bf8df498fa3c9eada1c6c9e918afeac621819.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "sky-color",
+          "style": {},
+          "options": {
+            "kind": "color",
+            "frame": [
+              -0.2586367502254703,
+              -0.4473130441707909,
+              62.7286367502255,
+              61.82661739693533
+            ],
+            "center": [
+              30.668710034179696,
+              30.465995654296876
+            ],
+            "maximumRadius": 29.413308698467667,
+            "core": {
+              "center": [
+                30.668710034179696,
+                30.465995654296876
+              ],
+              "radius": 7.5245208740234375,
+              "width": 0.29012998938560486,
+              "ramp": [
+                [
+                  255,
+                  220,
+                  190
+                ],
+                [
+                  239,
+                  136,
+                  63
+                ],
+                [
+                  205,
+                  90,
+                  35
+                ]
+              ]
+            },
+            "slots": [
+              {
+                "angle": -90,
+                "center": [
+                  30.654671948242196,
+                  30.465995654296876
+                ]
+              },
+              {
+                "angle": -54,
+                "center": [
+                  30.654671948242196,
+                  30.465995654296876
+                ]
+              },
+              {
+                "angle": -18,
+                "center": [
+                  30.654671948242196,
+                  30.465995654296876
+                ]
+              },
+              {
+                "angle": 18,
+                "center": [
+                  30.654671948242196,
+                  30.465995654296876
+                ]
+              },
+              {
+                "angle": 54,
+                "center": [
+                  30.654671948242196,
+                  30.465995654296876
+                ]
+              },
+              {
+                "angle": 90,
+                "center": [
+                  30.654671948242196,
+                  30.465995654296876
+                ]
+              },
+              {
+                "angle": 126,
+                "center": [
+                  30.654671948242196,
+                  30.465995654296876
+                ]
+              },
+              {
+                "angle": 162,
+                "center": [
+                  30.654671948242196,
+                  30.465995654296876
+                ]
+              },
+              {
+                "angle": 198,
+                "center": [
+                  30.654671948242196,
+                  30.465995654296876
+                ]
+              },
+              {
+                "angle": 234,
+                "center": [
+                  30.668832104492196,
+                  30.465995654296876
+                ]
+              }
+            ],
+            "width": 0.29012998938560486,
+            "palette": [
+              "#cecfe3",
+              "#a2b8d5",
+              "#71a1c5",
+              "#3588b4",
+              "#106aa4",
+              "#004b76"
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "6d062cddf1b28823bd7380b3a30565400bf3dbbec1246eac263dac345d412b12",
+        "imageSHA256": "9337def2852f3217a558e8366b1ffeaccd921effd90e1d42cc39873b67f1d02c"
+      }
+    }
+  }
+}

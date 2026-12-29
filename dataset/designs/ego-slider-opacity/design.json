@@ -1,0 +1,187 @@
+{
+  "designId": "ego-slider-opacity",
+  "description": {
+    "label": "egoSlider · Opacity snapshots",
+    "checkedComponent": "EgoSliderDesignGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "A category sector opacity design for an ego network at one time.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Local relationship network of one central node at a single time."
+      },
+      "fields": {
+        "alters": {
+          "evidence": "observed",
+          "meaning": "Displayed shares of new, weakened, unchanged, and strengthened first-degree ties.",
+          "unit": "Relative share"
+        },
+        "density": {
+          "evidence": "observed",
+          "meaning": "Visible opacity estimated from solid colors in the source image to represent ego network density.",
+          "unit": "Relative display value"
+        },
+        "first": {
+          "evidence": "observed",
+          "meaning": "Radius of the category pie for first-degree contacts.",
+          "unit": "SVG user units"
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Specifies an alternative egoSlider snapshot design.",
+          "unit": null
+        },
+        "second": {
+          "evidence": "observed",
+          "meaning": "Outer ring radius for second-degree contacts.",
+          "unit": "SVG user units"
+        },
+        "sourceEvidence.originalSnapshot": {
+          "evidence": "unknown",
+          "meaning": "Original network topology, actual contact counts, adjacency density, and display calibration.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Sector category color and angular width",
+          "evidence": "paper",
+          "fields": [
+            "alters"
+          ],
+          "mapping": "Green, blue, gray, and red indicate new, weakened, unchanged, and strengthened ties, respectively. Normalize all four weights together within the instance."
+        },
+        {
+          "channel": "Radii of the category pie and outer circle",
+          "evidence": "paper",
+          "fields": [
+            "first",
+            "second"
+          ],
+          "mapping": "The category pie represents first-degree contacts. A separate thin outer ring indicates the number of second-degree contacts."
+        },
+        {
+          "channel": "Overall opacity of category colors",
+          "evidence": "paper",
+          "fields": [
+            "density"
+          ],
+          "mapping": "Ego network density determines the opacity of all four category colors."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Provide comparison and placement context. Color meaning changes by mode.",
+          "role": "Center position, borders, legend, and design title"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "f7833d0f256d4c55df1dfbf81c76fcfef4129a1731ad976fbb19df3d73ab4cb7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ego-slider-opacity",
+        "options": {},
+        "example": {
+          "density": 0.60611,
+          "first": 16.136,
+          "second": 30.167,
+          "alters": [
+            37.4075,
+            13.79561111111111,
+            23.796916666666664,
+            24.999972222222222
+          ]
+        },
+        "encoding": "Show first-degree tie composition, second-degree size, and network density encoded by opacity.\nApply opacity to the whole category pie group, leaving the thin outer circle unchanged.\nSet the first-degree category pie radius.\nSet the radius of the separate second-degree circle with a thin gray outline.\nNormalize the four nonnegative weights by their sum within the record and divide the category pie clockwise from −90° in fixed order, green #98c456, blue #74a2be, gray #c9caca, red #e37871.\nApply uniform opacity to the central pie. Use fixed gray stroke width .55 for the second-degree circle. Adapt the SVG bounds around the origin.\nKeep the thin circle at or outside the colored pie boundary, first ≤ second.\nPublic radii, opacity, and composition are visual estimates. The separate thin circle is unaffected by color opacity.\nScope. Figure 5(a), Alternative 1. Page 5 specifies pie radius for first-degree tie count and color opacity for density. A separate thin outer circle indicates second-degree count. Public radii, opacity, and composition are visual estimates. The separate thin circle is unaffected by color opacity.\nThe following rendering rules take precedence over the summary. Center the viewBox at the origin with half-side max(32,first,second,radius)+4, treating an omitted radius as 0. Use category colors #98c456, #74a2be, #c9caca, #e37871 in order and white separators of width 0.4.",
+        "input": "{ \"density\": number; \"first\": number; \"second\": number; \"alters\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {density:number; first:number; second:number; alters:number[]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Four ordered category weights determine composition only. The independent second-degree circle may lie inside or outside the pie. Edit the two radii independently. Lengths are illustrative display values. Actual network values are unknown.\",\"fields\":{\"alters\":{\"items\":{\"max\":100,\"min\":0,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"density\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"first\":{\"max\":34,\"min\":0,\"type\":\"number\"},\"second\":{\"max\":34,\"min\":0,\"type\":\"number\"}},\"orderedPairs\":[[\"first\",\"second\"]],\"states\":{\"empty\":\"Reject empty records. Use the specified array lengths. Represent empty visuals with valid zeros.\",\"missing\":\"Reject omission of any required display input.\",\"null\":\"This display contract rejects null. See the source fields for missing original data.\",\"zero\":\"All-zero category weights omit colored sectors. Zero radius or bar height collapses the shape. density=0 hides the pie but retains the thin second-degree circle if known.\"}},\"fields\":{\"alters\":{\"meaning\":\"Relative counts of new, weakened, unchanged and strengthened contacts.\",\"unit\":\"Nonnegative relative weights\"},\"density\":{\"meaning\":\"Normalized display value of network density.\",\"unit\":\"Relative display value 0–1\"},\"first\":{\"meaning\":\"First-degree category pie radius.\",\"unit\":\"SVG display units\"},\"second\":{\"meaning\":\"Independent second-degree ring radius.\",\"unit\":\"SVG display units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "density": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "first": {
+            "type": "number",
+            "min": 0,
+            "max": 34
+          },
+          "second": {
+            "type": "number",
+            "min": 0,
+            "max": 34
+          },
+          "alters": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 100
+            }
+          }
+        },
+        "constraints": "Four ordered category weights determine composition only. The independent second-degree circle may lie inside or outside the pie. Edit the two radii independently. Lengths are illustrative display values. Actual network values are unknown.",
+        "states": {
+          "zero": "All-zero category weights omit colored sectors. Zero radius or bar height collapses the shape. density=0 hides the pie but retains the thin second-degree circle if known.",
+          "null": "This display contract rejects null. See the source fields for missing original data.",
+          "missing": "Reject omission of any required display input.",
+          "empty": "Reject empty records. Use the specified array lengths. Represent empty visuals with valid zeros."
+        },
+        "orderedPairs": [
+          [
+            "first",
+            "second"
+          ]
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "f7833d0f256d-p006-929b465899:1",
+        "referenceSource": {
+          "id": "f7833d0f256d-p006-929b465899:1",
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 6,
+          "figure": 5,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          37,
+          16,
+          194,
+          172
+        ],
+        "bundle": "bundles/791f25603833c8bd6ccca06e973c59f45866edc29760e8b8e5cdca84afdad2ad.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ego-slider-opacity",
+          "style": {
+            "values": {
+              "mode": "opacity",
+              "radius": 0
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "678db20dd0b5edcfb6c1cf0a95418c7eb867f62e5b6774da5ba86fa366c79b8d",
+        "imageSHA256": "a60f0f11600fdfa071eb7fe0c5821d2bc3865b24c33f480261646a68be920e03"
+      }
+    }
+  }
+}

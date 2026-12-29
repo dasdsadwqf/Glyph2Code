@@ -1,0 +1,671 @@
+{
+  "designId": "protego-segments",
+  "description": {
+    "label": "ProtEGOnist · Neighbor rings",
+    "checkedComponent": "ProtegoGlyph.vue",
+    "verifiedInstances": 11,
+    "semantics": {
+      "summary": "Ring segments for neighbors up to two hops away, degree colors and shared intervals show one ego network.",
+      "entity": {
+        "evidence": "paper",
+        "text": "An ego network in a detail view or within a group."
+      },
+      "fields": {
+        "bands[].shared": {
+          "evidence": "paper",
+          "meaning": "Pale blue indicates sharing between two networks and dark blue among three.",
+          "unit": null
+        },
+        "bands[].span": {
+          "evidence": "observed",
+          "meaning": "Printed angular extent of each shared band.",
+          "unit": "Degrees"
+        },
+        "bands[].start": {
+          "evidence": "observed",
+          "meaning": "Start angle of the shared marker on the outer arc.",
+          "unit": "Degrees"
+        },
+        "edges[]": {
+          "evidence": "observed",
+          "meaning": "Edges visible within one glyph on hover, recorded by neighbor marker index.",
+          "unit": null
+        },
+        "egoColor": {
+          "evidence": "observed",
+          "meaning": "Central ego node color. The original method uses a color scale for degree.",
+          "unit": "sRGB"
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Select the ring-band style.",
+          "unit": null
+        },
+        "nodes[].angle": {
+          "evidence": "observed",
+          "meaning": "Center angle of the printed mark.",
+          "unit": "Degrees"
+        },
+        "nodes[].degree": {
+          "evidence": "observed",
+          "meaning": "Position of the degree color on the current sequential scale. Actual degrees were not recovered.",
+          "unit": "Color scale position in 0–1"
+        },
+        "nodes[].hop": {
+          "evidence": "paper",
+          "meaning": "One or two hops from the ego.",
+          "unit": "Hop count"
+        },
+        "nodes[].span": {
+          "evidence": "observed",
+          "meaning": "Angle covered by a printed single-neighbor mark.",
+          "unit": "Degrees"
+        },
+        "relativeSize": {
+          "evidence": "observed",
+          "meaning": "Relative area fitted from the source outline, used in the paper to compare network sizes.",
+          "unit": "Relative area"
+        },
+        "sourceEvidence.originalGraph": {
+          "evidence": "unknown",
+          "meaning": "Original node identities, degrees, complete edge set, intersection members and total node count.",
+          "unit": null
+        },
+        "countRecord.firstHop": {
+          "evidence": "paper",
+          "meaning": "Number of one-hop coauthorship neighbors.",
+          "unit": "People"
+        },
+        "countRecord.secondHop": {
+          "evidence": "paper",
+          "meaning": "Number of coauthorship neighbors exactly two hops away.",
+          "unit": "People"
+        },
+        "countRecord.edges": {
+          "evidence": "paper",
+          "meaning": "Edge count of the induced network in the authors' supplement.",
+          "unit": "Edges"
+        },
+        "radiusPerNode": {
+          "evidence": "observed",
+          "meaning": "Display radius scale shared by the two windows in the same Fig. 8 view under the authors' linear mapping.",
+          "unit": "Pixels in the 4× source frame per node"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Inner and outer ring positions and relative area",
+          "evidence": "paper",
+          "fields": [
+            "nodes[].hop",
+            "nodes[].angle",
+            "nodes[].span",
+            "relativeSize"
+          ],
+          "mapping": "One-hop neighbors occupy the inner ring and two-hop neighbors the outer ring. Glyph area helps compare network sizes."
+        },
+        {
+          "channel": "Pink-to-dark-red colors of segments and center",
+          "evidence": "paper",
+          "fields": [
+            "nodes[].degree",
+            "egoColor"
+          ],
+          "mapping": "Darker colors indicate higher degree. Original window color values are relative display positions."
+        },
+        {
+          "channel": "Extent and blue intensity of the shared outer band",
+          "evidence": "paper",
+          "fields": [
+            "bands[].shared",
+            "bands[].start",
+            "bands[].span"
+          ],
+          "mapping": "The shared marker covers the corresponding neighbors' angular interval. Pale blue indicates two-way sharing and dark blue three-way sharing."
+        },
+        {
+          "channel": "Neighbor links visible on hover",
+          "evidence": "paper",
+          "fields": [
+            "edges[]"
+          ],
+          "mapping": "The hover illustration shows associated internal node indices and edges."
+        },
+        {
+          "channel": "Central disk radius in the detailed group of Fig. 8",
+          "evidence": "inferred",
+          "fields": [
+            "countRecord.firstHop",
+            "countRecord.secondHop",
+            "radiusPerNode"
+          ],
+          "mapping": "Add the ego to the one-hop and two-hop neighbor counts and multiply by the common scale for the layout radius. The center disk radius is one tenth of that radius."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "External ribbons link multiple glyphs. A single window retains this glyph's ring segments and its own shared outline.",
+          "role": "Identity ribbons and similarity links between glyphs"
+        },
+        {
+          "role": "Edge count reported in the supplement",
+          "evidence": "paper",
+          "meaning": "Retained to verify coauthorship network records. The central disk does not use this value."
+        }
+      ],
+      "sources": [
+        {
+          "paper": "ProtEGOnist: Visual Analysis of Interactions in Small World Networks Using Ego-graphs",
+          "page": 4,
+          "figure": 2,
+          "pdfSha256": "cfd88a92cfce8de54793c68f84051381509ad5e7f339a2c4f798defdfd316ee9"
+        },
+        {
+          "paper": "ProtEGOnist: Visual Analysis of Interactions in Small World Networks Using Ego-graphs",
+          "page": 5,
+          "figure": 3,
+          "pdfSha256": "cfd88a92cfce8de54793c68f84051381509ad5e7f339a2c4f798defdfd316ee9"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "protego-segments",
+        "options": {
+          "layout": {
+            "mode": "segments",
+            "frame": [
+              333,
+              324
+            ],
+            "center": [
+              164.39797210693342,
+              162.96218490600583
+            ],
+            "referenceRadius": 154.14588,
+            "levels": [
+              {
+                "inner": 0.200433,
+                "outer": 0.526098,
+                "nodeRadius": 0.02
+              },
+              {
+                "inner": 0.570537,
+                "outer": 0.985079,
+                "nodeRadius": 0.02
+              }
+            ],
+            "egoRadius": 0.1412043045394723,
+            "egoColor": "#a07a82",
+            "nestedRatio": 0.666667,
+            "border": "#333333",
+            "borderWidth": 0.7,
+            "nodes": [],
+            "bands": [],
+            "propertyColor": "#d98135"
+          },
+          "slots": {
+            "inner": [
+              {
+                "hop": 1,
+                "angle": -64.8125,
+                "span": 11.375,
+                "innerOffset": 0.0051899,
+                "radialOffset": 0.0087585
+              },
+              {
+                "hop": 1,
+                "angle": -12.375,
+                "span": 11.75,
+                "innerOffset": 0.0003244,
+                "radialOffset": -0.0019457
+              },
+              {
+                "hop": 1,
+                "angle": 23.625,
+                "span": 12.0,
+                "innerOffset": -0.0009731,
+                "radialOffset": -0.0113524
+              },
+              {
+                "hop": 1,
+                "angle": 79.375,
+                "span": 12.5,
+                "innerOffset": 0.0,
+                "radialOffset": -0.0214078
+              },
+              {
+                "hop": 1,
+                "angle": 135.625,
+                "span": 12.25,
+                "innerOffset": 0.0032437,
+                "radialOffset": -0.0178397
+              },
+              {
+                "hop": 1,
+                "angle": 190.5,
+                "span": 11.75,
+                "innerOffset": 0.0074605,
+                "radialOffset": -0.0042163
+              },
+              {
+                "hop": 1,
+                "angle": 243.4375,
+                "span": 11.375,
+                "innerOffset": 0.0081092,
+                "radialOffset": 0.0084341
+              }
+            ],
+            "outer": [
+              {
+                "hop": 2,
+                "angle": -66.25,
+                "span": 11.75,
+                "innerOffset": 0.0074605,
+                "radialOffset": 0.0061634
+              },
+              {
+                "hop": 2,
+                "angle": -30.375,
+                "span": 12.0,
+                "innerOffset": 0.0084336,
+                "radialOffset": -0.000324
+              },
+              {
+                "hop": 2,
+                "angle": 5.8125,
+                "span": 11.875,
+                "innerOffset": 0.006163,
+                "radialOffset": -0.006487
+              },
+              {
+                "hop": 2,
+                "angle": 42.25,
+                "span": 12.0,
+                "innerOffset": 0.003568,
+                "radialOffset": -0.0097307
+              },
+              {
+                "hop": 2,
+                "angle": 78.625,
+                "span": 12.0,
+                "innerOffset": -0.0,
+                "radialOffset": -0.0090819
+              },
+              {
+                "hop": 2,
+                "angle": 115.0,
+                "span": 12.0,
+                "innerOffset": -0.0012975,
+                "radialOffset": -0.0048651
+              },
+              {
+                "hop": 2,
+                "angle": 151.1875,
+                "span": 11.875,
+                "innerOffset": -0.0016218,
+                "radialOffset": 0.0016222
+              },
+              {
+                "hop": 2,
+                "angle": 186.9375,
+                "span": 11.625,
+                "innerOffset": -0.0009731,
+                "radialOffset": 0.0081096
+              },
+              {
+                "hop": 2,
+                "angle": 222.5,
+                "span": 11.75,
+                "innerOffset": 0.0019462,
+                "radialOffset": 0.0139482
+              },
+              {
+                "hop": 2,
+                "angle": 258.0625,
+                "span": 11.625,
+                "innerOffset": -0.0,
+                "radialOffset": 0.0103802
+              }
+            ]
+          },
+          "focusedSlot": 15,
+          "nativeEdges": [
+            [
+              5,
+              15
+            ],
+            [
+              15,
+              14
+            ],
+            [
+              6,
+              15
+            ],
+            [
+              15,
+              0
+            ]
+          ],
+          "frame": [
+            0,
+            0,
+            333,
+            324
+          ],
+          "degreePalette": [
+            [
+              246,
+              233,
+              234
+            ],
+            [
+              134,
+              0,
+              40
+            ]
+          ]
+        },
+        "example": {
+          "relativeSize": 1.0,
+          "innerDegrees": [
+            0.911294,
+            0.705817,
+            0.76237,
+            0.780452,
+            0.736075,
+            0.665528,
+            0.911294
+          ],
+          "outerDegrees": [
+            0.80666,
+            0.674774,
+            0.689468,
+            0.650461,
+            0.679647,
+            0.637912,
+            0.608975,
+            0.526577,
+            0.420019,
+            0.911294
+          ],
+          "focus": true
+        },
+        "encoding": "Original paper, p. 4, upper part of Fig. 2(a) and §3.1. Two tiers of ring segments represent one-hop and two-hop neighbors. Segment color encodes the displayed node degree. A neighbor's local interactive links appear only on hover. The black dashed line extending outside the layout is an explanatory annotation.\nScale radii by the square root of relative area. Use the original fixed slot positions, with innerDegrees and outerDegrees placing one-hop and two-hop neighbors, respectively. Map degree linearly from pale pink to dark red. Omit null entries. The original degrees, node count and topology were not archived. This portion of Fig. 2(a) excludes the shared band. Show the four local edges from the paper only on hover over the specified slot, with endpoints at the segment centers.",
+        "input": "{ \"relativeSize\": number; \"innerDegrees\": Array<number | null>; \"outerDegrees\": Array<number | null>; \"focus\": true | false } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { relativeSize: number; innerDegrees: (number | null)[]; outerDegrees: (number | null)[]; focus: boolean }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix degree coloring, relative area convention and layout from the source. Record display values when raw observations are unavailable. Detail slots are fixed in number and may be empty.\",\"fields\":{\"focus\":{\"type\":\"enum\",\"values\":[true,false]},\"innerDegrees\":{\"items\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"maxItems\":7,\"minItems\":7,\"type\":\"array\"},\"outerDegrees\":{\"items\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"maxItems\":10,\"minItems\":10,\"type\":\"array\"},\"relativeSize\":{\"max\":1,\"min\":0.1,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Reject.\",\"null\":\"Detailed neighbor slots may be null. Other fields are required.\",\"zero\":\"Zero degree uses the lightest color. Relative aggregate area may be zero.\"}},\"fields\":{\"focus\":{\"meaning\":\"Whether the slot highlighted in the paper is hovered. Draw original local links only when both endpoints remain in the figure.\",\"unit\":\"Boolean\"},\"innerDegrees\":{\"meaning\":\"Normalized degree in a one-hop neighbor slot. null denotes an empty slot.\",\"unit\":\"Display ratio\"},\"outerDegrees\":{\"meaning\":\"Normalized degree in a two-hop neighbor slot. null denotes an empty slot.\",\"unit\":\"Display ratio\"},\"relativeSize\":{\"meaning\":\"Relative glyph area, scaling the nodes in both rings and the ego node.\",\"unit\":\"Display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "relativeSize": {
+            "type": "number",
+            "min": 0.1,
+            "max": 1
+          },
+          "innerDegrees": {
+            "type": "array",
+            "minItems": 7,
+            "maxItems": 7,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1,
+              "nullable": true
+            }
+          },
+          "outerDegrees": {
+            "type": "array",
+            "minItems": 10,
+            "maxItems": 10,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1,
+              "nullable": true
+            }
+          },
+          "focus": {
+            "type": "enum",
+            "values": [
+              true,
+              false
+            ]
+          }
+        },
+        "constraints": "Fix degree coloring, relative area convention and layout from the source. Record display values when raw observations are unavailable. Detail slots are fixed in number and may be empty.",
+        "states": {
+          "zero": "Zero degree uses the lightest color. Relative aggregate area may be zero.",
+          "null": "Detailed neighbor slots may be null. Other fields are required.",
+          "missing": "Reject.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "cfd88a92cfce-p004-53afe8a1d0:1",
+        "referenceSource": {
+          "id": "cfd88a92cfce-p004-53afe8a1d0:1",
+          "paper": "ProtEGOnist: Visual Analysis of Interactions in Small World Networks Using Ego-graphs",
+          "page": 4,
+          "figure": 2,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          18,
+          83,
+          129,
+          191
+        ],
+        "bundle": "bundles/8c652d48c8651ee4f00e86558fe6df68fd841a0fa686f569260453e29d5d99e7.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "protego-segments",
+          "style": {},
+          "options": {
+            "layout": {
+              "mode": "segments",
+              "frame": [
+                333,
+                324
+              ],
+              "center": [
+                164.39797210693342,
+                162.96218490600583
+              ],
+              "referenceRadius": 154.14588,
+              "levels": [
+                {
+                  "inner": 0.200433,
+                  "outer": 0.526098,
+                  "nodeRadius": 0.02
+                },
+                {
+                  "inner": 0.570537,
+                  "outer": 0.985079,
+                  "nodeRadius": 0.02
+                }
+              ],
+              "egoRadius": 0.1412043045394723,
+              "egoColor": "#a07a82",
+              "nestedRatio": 0.666667,
+              "border": "#333333",
+              "borderWidth": 0.7,
+              "nodes": [],
+              "bands": [],
+              "propertyColor": "#d98135"
+            },
+            "slots": {
+              "inner": [
+                {
+                  "hop": 1,
+                  "angle": -64.8125,
+                  "span": 11.375,
+                  "innerOffset": 0.0051899,
+                  "radialOffset": 0.0087585
+                },
+                {
+                  "hop": 1,
+                  "angle": -12.375,
+                  "span": 11.75,
+                  "innerOffset": 0.0003244,
+                  "radialOffset": -0.0019457
+                },
+                {
+                  "hop": 1,
+                  "angle": 23.625,
+                  "span": 12.0,
+                  "innerOffset": -0.0009731,
+                  "radialOffset": -0.0113524
+                },
+                {
+                  "hop": 1,
+                  "angle": 79.375,
+                  "span": 12.5,
+                  "innerOffset": 0.0,
+                  "radialOffset": -0.0214078
+                },
+                {
+                  "hop": 1,
+                  "angle": 135.625,
+                  "span": 12.25,
+                  "innerOffset": 0.0032437,
+                  "radialOffset": -0.0178397
+                },
+                {
+                  "hop": 1,
+                  "angle": 190.5,
+                  "span": 11.75,
+                  "innerOffset": 0.0074605,
+                  "radialOffset": -0.0042163
+                },
+                {
+                  "hop": 1,
+                  "angle": 243.4375,
+                  "span": 11.375,
+                  "innerOffset": 0.0081092,
+                  "radialOffset": 0.0084341
+                }
+              ],
+              "outer": [
+                {
+                  "hop": 2,
+                  "angle": -66.25,
+                  "span": 11.75,
+                  "innerOffset": 0.0074605,
+                  "radialOffset": 0.0061634
+                },
+                {
+                  "hop": 2,
+                  "angle": -30.375,
+                  "span": 12.0,
+                  "innerOffset": 0.0084336,
+                  "radialOffset": -0.000324
+                },
+                {
+                  "hop": 2,
+                  "angle": 5.8125,
+                  "span": 11.875,
+                  "innerOffset": 0.006163,
+                  "radialOffset": -0.006487
+                },
+                {
+                  "hop": 2,
+                  "angle": 42.25,
+                  "span": 12.0,
+                  "innerOffset": 0.003568,
+                  "radialOffset": -0.0097307
+                },
+                {
+                  "hop": 2,
+                  "angle": 78.625,
+                  "span": 12.0,
+                  "innerOffset": -0.0,
+                  "radialOffset": -0.0090819
+                },
+                {
+                  "hop": 2,
+                  "angle": 115.0,
+                  "span": 12.0,
+                  "innerOffset": -0.0012975,
+                  "radialOffset": -0.0048651
+                },
+                {
+                  "hop": 2,
+                  "angle": 151.1875,
+                  "span": 11.875,
+                  "innerOffset": -0.0016218,
+                  "radialOffset": 0.0016222
+                },
+                {
+                  "hop": 2,
+                  "angle": 186.9375,
+                  "span": 11.625,
+                  "innerOffset": -0.0009731,
+                  "radialOffset": 0.0081096
+                },
+                {
+                  "hop": 2,
+                  "angle": 222.5,
+                  "span": 11.75,
+                  "innerOffset": 0.0019462,
+                  "radialOffset": 0.0139482
+                },
+                {
+                  "hop": 2,
+                  "angle": 258.0625,
+                  "span": 11.625,
+                  "innerOffset": -0.0,
+                  "radialOffset": 0.0103802
+                }
+              ]
+            },
+            "focusedSlot": 15,
+            "nativeEdges": [
+              [
+                5,
+                15
+              ],
+              [
+                15,
+                14
+              ],
+              [
+                6,
+                15
+              ],
+              [
+                15,
+                0
+              ]
+            ],
+            "frame": [
+              0,
+              0,
+              333,
+              324
+            ],
+            "degreePalette": [
+              [
+                246,
+                233,
+                234
+              ],
+              [
+                134,
+                0,
+                40
+              ]
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "3a9b55dfc3de8a5f5461961d589943ae6577eb3840b184e041404c1f291ad2e6",
+        "imageSHA256": "d404a55a161452e9ac704528a16cec5376ceb270ffd88ccb50e9f8c731bc67b9"
+      }
+    }
+  }
+}

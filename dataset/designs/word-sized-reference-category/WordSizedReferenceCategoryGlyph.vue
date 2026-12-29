@@ -9,7 +9,7 @@ const edge = useId()
 
 <template>
   <svg xmlns="http://www.w3.org/2000/svg" :viewBox="`0 0 ${geometry.frame.join(' ')}`" overflow="hidden"
-    role="img" aria-label="文献组结构分类符号" :data-input-kind="data.inputKind"
+    role="img" aria-label="Publication group structure symbol" :data-input-kind="data.inputKind"
     :data-category-axis="data.record.axis" :data-reference-category="data.record.category ?? undefined">
     <rect width="100%" height="100%" fill="white" />
     <rect v-if="geometry.rule" x="0" width="100%" :y="geometry.rule.top" :height="geometry.rule.height"

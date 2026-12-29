@@ -1,0 +1,517 @@
+{
+  "designId": "msc-operators",
+  "description": {
+    "label": "MSC · Semantic operations on marks",
+    "checkedComponent": "MscOperatorsGlyph.vue",
+    "verifiedInstances": 11,
+    "semantics": {
+      "summary": "Generate repeated, divided or densified structures from a base mark according to distinct attribute categories.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A base mark and an example of a structural operation on one discrete attribute."
+      },
+      "fields": {
+        "display.count": {
+          "evidence": "observed",
+          "meaning": "Verifiable number of categories or unmodified marks in the original output.",
+          "unit": "Count"
+        },
+        "operator": {
+          "evidence": "paper",
+          "meaning": "The paper demonstrates repetition, division and vertex densification and includes unbound input examples.",
+          "unit": null
+        },
+        "options.missing": {
+          "evidence": "implementation",
+          "meaning": "New input policy to exclude missing category keys or assign them a separate group.",
+          "unit": null
+        },
+        "originalAttribute": {
+          "evidence": "unknown",
+          "meaning": "Actual attribute names, category labels and row-level inputs of the examples.",
+          "unit": null
+        },
+        "record.rows[].key": {
+          "evidence": "paper",
+          "meaning": "Category key of each input row.",
+          "unit": null
+        },
+        "seed": {
+          "evidence": "paper",
+          "meaning": "Initial visual mark such as a line, rectangle or circle.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Mark count and grouping",
+          "evidence": "paper",
+          "fields": [
+            "operator",
+            "record.rows[].key"
+          ],
+          "mapping": "Repetition generates one copy per category. Division assigns each category part of the original mark."
+        },
+        {
+          "channel": "Vertices or control points",
+          "evidence": "paper",
+          "fields": [
+            "operator",
+            "record.rows[].key"
+          ],
+          "mapping": "Densification adds vertices for category binding while preserving the basic outline."
+        },
+        {
+          "channel": "Direction of division",
+          "evidence": "paper",
+          "fields": [
+            "seed",
+            "operator"
+          ],
+          "mapping": "Support lengthwise operations for lines, horizontal or vertical operations for rectangles and angular or radial operations for circles."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "role": "Layout aids",
+          "meaning": "Uniform vertex radius and color, styling guides and background distinguish examples. The unbound seed is a teaching reference."
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Manipulable Semantic Components: a Computational Representation of Data Visualization Scenes",
+          "page": 5,
+          "figure": 8,
+          "pdfSha256": "f9cac1fbd889d40fbaf1b0a7456712c073814da33c1d9b1efce5ae125a77a167"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "msc-operators",
+        "propsType": "{ record: { \"id\": \"categories-demo\"; \"rows\": Array<{ \"id\": \"a\" | \"b\" | \"c\" | \"d\" | \"e\"; \"key\": \"A\" | \"B\" | \"C\" | \"D\" | null }> }; context: { operator: { \"kind\": \"input\" } | { \"kind\": \"repeat\"; \"step\": [number, number] } | { \"kind\": \"divide\"; \"orientation\": \"length\"; \"gapRatio\": number } | { \"kind\": \"densify\"; \"orientation\": \"length\" }; parameters: { \"missing\": \"exclude\" | \"separate\" } }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "id": "categories-demo",
+            "rows": [
+              {
+                "id": "b",
+                "key": "B"
+              },
+              {
+                "id": "e",
+                "key": null
+              },
+              {
+                "id": "a",
+                "key": "D"
+              }
+            ]
+          },
+          "context": {
+            "operator": {
+              "kind": "input"
+            },
+            "parameters": {
+              "missing": "exclude"
+            }
+          }
+        },
+        "domain": {
+          "constraints": "IDs must be unique. repeat requires nonzero step, divide requires length and gapRatio, densify takes only length and input takes no extra parameters.",
+          "fields": {
+            "record": {
+              "fields": {
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "categories-demo"
+                  ]
+                },
+                "rows": {
+                  "items": {
+                    "fields": {
+                      "id": {
+                        "type": "enum",
+                        "values": [
+                          "a",
+                          "b",
+                          "c",
+                          "d",
+                          "e"
+                        ]
+                      },
+                      "key": {
+                        "type": "enum",
+                        "values": [
+                          "A",
+                          "B",
+                          "C",
+                          "D",
+                          null
+                        ]
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "maxItems": 5,
+                  "minItems": 0,
+                  "sampleWithoutReplacement": true,
+                  "type": "array",
+                  "uniqueBy": [
+                    "id"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {
+                "operator": {
+                  "type": "union",
+                  "variants": [
+                    {
+                      "fields": {
+                        "kind": {
+                          "type": "enum",
+                          "values": [
+                            "input"
+                          ]
+                        }
+                      },
+                      "type": "object"
+                    },
+                    {
+                      "fields": {
+                        "kind": {
+                          "type": "enum",
+                          "values": [
+                            "repeat"
+                          ]
+                        },
+                        "step": {
+                          "items": [
+                            {
+                              "max": 35,
+                              "min": 4,
+                              "type": "number"
+                            },
+                            {
+                              "max": 10,
+                              "min": -10,
+                              "type": "number"
+                            }
+                          ],
+                          "type": "tuple"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    {
+                      "fields": {
+                        "gapRatio": {
+                          "max": 0.6,
+                          "min": 0,
+                          "type": "number"
+                        },
+                        "kind": {
+                          "type": "enum",
+                          "values": [
+                            "divide"
+                          ]
+                        },
+                        "orientation": {
+                          "type": "enum",
+                          "values": [
+                            "length"
+                          ]
+                        }
+                      },
+                      "type": "object"
+                    },
+                    {
+                      "fields": {
+                        "kind": {
+                          "type": "enum",
+                          "values": [
+                            "densify"
+                          ]
+                        },
+                        "orientation": {
+                          "type": "enum",
+                          "values": [
+                            "length"
+                          ]
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                },
+                "parameters": {
+                  "fields": {
+                    "missing": {
+                      "type": "enum",
+                      "values": [
+                        "exclude",
+                        "separate"
+                      ]
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "states": {
+            "empty": "Empty rows indicate no categories to bind.",
+            "missing": "Supply operator-specific parameters. Records and policy are required.",
+            "null": "Category keys may be null, subject to the selected policy.",
+            "zero": "Zero gap permits contiguous segments."
+          }
+        },
+        "fields": {
+          "context.operator": {
+            "meaning": "Supported line segment operator and its parameters.",
+            "unit": "Categories, layout offsets and ratios"
+          },
+          "context.parameters": {
+            "meaning": "Whether unknown categories form a separate category.",
+            "unit": "Category"
+          },
+          "record": {
+            "meaning": "Data rows, each with a unique ID and a category key.",
+            "unit": "Ordered records and categories"
+          }
+        },
+        "encoding": "Use data categories to control repetition, division and vertex densification of a line segment.\nCount each distinct category once. Repetition makes a separate copy per category, division allocates one segment per category and densification preserves the contour while changing the vertices.\nrepeat applies translation, divide splits by length with the specified gap, densify adds vertices along the length and input retains the original segment.\nexclude skips unknowns. separate treats all unknowns as one drawable category.\nShare the same segment construction. Do not use published calibration coordinates to patch new inputs. Leave margin in the frame for known segment layouts.\nUse a 256×256 display window. Set the root SVG viewBox in the following design coordinates with xMidYMid meet. Scale uniformly once, center and leave margins transparent. Start with viewBox 0 0 230 150. Extend any side as needed to enclose strokes and endpoints fully. Draw the baseline from (10.461894,23.267597) to (75.812161,136.397554) at width 2.427516 with solid vertex radius 2.708954, all in #4472c4. Let n be the number of distinct categories after handling context.parameters.missing. For n=0 draw nothing for any operator. Read the operator from context.operator.\ninput draws one baseline. repeat draws n copies translated successively by i×step starting at i=0. For divide parameterize the baseline over [0,1], set g=gapRatio and use interval [i/(n−g),(i+1−g)/(n−g)] for segment i. All three operators draw vertices at both ends of each segment. densify keeps the whole baseline and draws vertices only at the n positions i/(n−1). For n=1 draw a single midpoint vertex."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "categories-demo"
+                ]
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "enum",
+                      "values": [
+                        "a",
+                        "b",
+                        "c",
+                        "d",
+                        "e"
+                      ]
+                    },
+                    "key": {
+                      "type": "enum",
+                      "values": [
+                        "A",
+                        "B",
+                        "C",
+                        "D",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 5,
+                "uniqueBy": [
+                  "id"
+                ],
+                "sampleWithoutReplacement": true
+              }
+            }
+          },
+          "operator": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "object",
+                "fields": {
+                  "kind": {
+                    "type": "enum",
+                    "values": [
+                      "input"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "kind": {
+                    "type": "enum",
+                    "values": [
+                      "repeat"
+                    ]
+                  },
+                  "step": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 4,
+                        "max": 35
+                      },
+                      {
+                        "type": "number",
+                        "min": -10,
+                        "max": 10
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "kind": {
+                    "type": "enum",
+                    "values": [
+                      "divide"
+                    ]
+                  },
+                  "orientation": {
+                    "type": "enum",
+                    "values": [
+                      "length"
+                    ]
+                  },
+                  "gapRatio": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.6
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "kind": {
+                    "type": "enum",
+                    "values": [
+                      "densify"
+                    ]
+                  },
+                  "orientation": {
+                    "type": "enum",
+                    "values": [
+                      "length"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "options": {
+            "type": "object",
+            "fields": {
+              "missing": {
+                "type": "enum",
+                "values": [
+                  "exclude",
+                  "separate"
+                ]
+              }
+            }
+          }
+        },
+        "states": {
+          "zero": "Zero gap permits contiguous segments.",
+          "null": "Category keys may be null, subject to the selected policy.",
+          "missing": "Supply operator-specific parameters. Records and policy are required.",
+          "empty": "Empty rows indicate no categories to bind."
+        },
+        "constraints": "IDs must be unique. repeat requires nonzero step, divide requires length and gapRatio, densify takes only length and input takes no extra parameters."
+      },
+      "reference": {
+        "frozenAnchor": "f9cac1fbd889-p005-71bc335285:2",
+        "referenceSource": {
+          "id": "f9cac1fbd889-p005-71bc335285:2",
+          "paper": "Manipulable Semantic Components: a Computational Representation of Data Visualization Scenes",
+          "page": 5,
+          "figure": 8
+        },
+        "referenceRectangle": [
+          108.329,
+          65.562,
+          231.401,
+          152.978
+        ],
+        "bundle": "bundles/1dd4a89ae45fe617755b86abe4bb3a46ca8d8f040e3db999a0c0d4f67386e49a.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "msc-operators",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "frame": [
+                0,
+                0,
+                230,
+                150
+              ],
+              "seed": {
+                "kind": "line",
+                "from": [
+                  10.461893510803804,
+                  23.26759733925644
+                ],
+                "to": [
+                  75.81216144180178,
+                  136.3975540612987
+                ]
+              },
+              "style": {
+                "background": "#ffffff",
+                "stroke": "#4472c4",
+                "strokeWidth": 2.4275159750882036,
+                "dotRadius": 2.708953700200017,
+                "dotFill": "#4472c4",
+                "fill": "#e1f1fc",
+                "backdropFill": "#e1f1fc",
+                "guideStroke": "#b4c7e7",
+                "guideWidth": 2.466047974692778,
+                "guideDash": [
+                  7.398143924078335,
+                  2.466047974692778
+                ],
+                "guideDashOffset": 0
+              },
+              "display": null
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "5dfed6d4d9bd7d5d87dc49693fb0c2bc28de36e012786cbb63dad04f48d6b7f4",
+        "imageSHA256": "e06d6311bb26233334b1ef5978464a6f7f94f3b194a29e8e62d913d0ba859554",
+        "recordKeys": [
+          "record",
+          "operator",
+          "options"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "designId": "text-genetics-search",
+  "description": {
+    "label": "TextGenetics · Search results",
+    "checkedComponent": "TextGeneticsGlyph.vue",
+    "verifiedInstances": 28,
+    "semantics": {
+      "summary": "Four alternative document bar styles show the frequency or relative positions of query phrase matches.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Matches for a given phrase query within one document."
+      },
+      "fields": {
+        "binCount": {
+          "evidence": "observed",
+          "meaning": "Number of horizontal segments in a document bar. The source reconstruction uses seven.",
+          "unit": "Segments"
+        },
+        "compatibleAllocations": {
+          "evidence": "implementation",
+          "meaning": "Number of candidate allocations consistent with the original tick count, regular bins and overflow bins.",
+          "unit": "Sets"
+        },
+        "hits": {
+          "evidence": "observed",
+          "meaning": "One set of relative hit position proxies reconstructed from the tick count and binning in the source.",
+          "unit": "Document position 0–1"
+        },
+        "mode": {
+          "evidence": "paper",
+          "meaning": "Display mode for grayscale, ticks, regular bins or overflow bins.",
+          "unit": null
+        },
+        "sourceEvidence.originalHitOffsets": {
+          "evidence": "unknown",
+          "meaning": "Original document text, query phrase and exact character or paragraph offset of each hit.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Background gray level or ticks on the right",
+          "evidence": "paper",
+          "fields": [
+            "mode",
+            "hits"
+          ],
+          "mapping": "Gray level and tick count each encode the number of hits without specifying their locations in the document."
+        },
+        {
+          "channel": "Bin positions along the document bar",
+          "evidence": "paper",
+          "fields": [
+            "mode",
+            "hits",
+            "binCount"
+          ],
+          "mapping": "Regular bins mark document sections with matches. On collisions, overflow bins fill nearby empty slots to display more hits simultaneously."
+        },
+        {
+          "channel": "Hit recovery and overflow rules",
+          "evidence": "implementation",
+          "fields": [
+            "hits",
+            "binCount",
+            "compatibleAllocations"
+          ],
+          "mapping": "The original constrains total hits and visible occupied slots. The component breaks equal-distance ties to the left. Indistinguishable positions within a bin remain proxies."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Fig. 3 compares the same seven documents side by side. The four design columns do not form four independent observation sets.",
+          "role": "Four column styles and bar positions"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "This group compares query designs in Fig. 3. Selection state colors belong to the separate document status demonstration in Fig. 2.",
+          "role": "User selection state"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualizing a Thinker's Life",
+          "page": 5,
+          "figure": 3,
+          "pdfSha256": "ad48e1cd166fa7b83de372838e9f35fdc2e07bc616bfb6ecbd6cd663c388cad9"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "text-genetics-search",
+        "options": {},
+        "example": {
+          "hits": [
+            0.071429
+          ],
+          "mode": "fade"
+        },
+        "encoding": "fade uses only grayscale. For 0, 1–3, 4–5 and 6 or more hits, use black at opacities .1, .33, .66 and 1, respectively. In other modes, use black for nonempty bins and opacity .1 for empty ones. ticks draws at most 11 white ticks. Tick i starts at w×(146.85−13.75i)/161+tickOffset, has width w×4.55/161 and spans the full bar height. naive draws each occupied slot only once. overflow first retains all originally occupied slots, then processes duplicate hits from left to right. Choose the nearest free slot, breaking ties to the left, and stop when all seven slots are full. Draw green blocks in the lower half of the bar. Map position p to min(6,floor(7p)). Each slot is w/7 wide. Inset the block's left edge by .1 of the slot width and use .8 of that width for the block. Use black as the base, red #ff0000 and green #9acd32. Blend each channel with white at the given opacity, rounding to an integer. Fixed view {\"bar\":[0,0,160,32],\"binCount\":7,\"compatibleAllocations\":1,\"essentials\":[],\"figure\":\"search\",\"frame\":[0,0,161,33],\"reference\":[0,0,161,33],\"status\":\"match\",\"tickOffset\":0}.\nScope. Four query display prototypes in Fig. 3. Fix the number of bins at seven. Opacity thresholds and leftward tie-breaking for overflow are display calibration and evaluation conventions.",
+        "input": "{ \"hits\": Array<number>; \"mode\": \"fade\" | \"ticks\" | \"naive\" | \"overflow\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { hits: number[]; mode: 'fade'|'ticks'|'naive'|'overflow' }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Seven fixed slots with positions normalized from the bar's left end. Assign the upper domain boundary to the last slot. Count repeated hits and let the binning policy determine separate marks.\",\"fields\":{\"hits\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":11,\"minItems\":0,\"type\":\"array\"},\"mode\":{\"type\":\"enum\",\"values\":[\"fade\",\"ticks\",\"naive\",\"overflow\"]}},\"states\":{\"empty\":\"Empty hits or essentials omit the corresponding hit or segment marks.\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Position 0 belongs to the first bin. With no hits draw the no-hit base bar.\"}},\"fields\":{\"hits\":{\"meaning\":\"Hit positions normalized by document length\",\"unit\":\"Document coordinates in 0–1\"},\"mode\":{\"meaning\":\"Search display scheme\",\"unit\":\"Discrete layout\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "hits": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 11,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "mode": {
+            "type": "enum",
+            "values": [
+              "fade",
+              "ticks",
+              "naive",
+              "overflow"
+            ]
+          }
+        },
+        "constraints": "Seven fixed slots with positions normalized from the bar's left end. Assign the upper domain boundary to the last slot. Count repeated hits and let the binning policy determine separate marks.",
+        "states": {
+          "zero": "Position 0 belongs to the first bin. With no hits draw the no-hit base bar.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Empty hits or essentials omit the corresponding hit or segment marks."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "ad48e1cd166f-p005-c01f0c8160:1",
+        "referenceSource": {
+          "id": "ad48e1cd166f-p005-c01f0c8160:1",
+          "paper": "Visualizing a Thinker's Life",
+          "page": 5,
+          "figure": 3,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          17,
+          18,
+          80,
+          32
+        ],
+        "bundle": "bundles/247bedf5bc2463b98b6c031e046e8e7360298d00ab50b3c977c83e3a38033a3a.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "text-genetics-search",
+          "style": {
+            "data": {
+              "figure": "search",
+              "reference": [
+                0,
+                0,
+                161,
+                33
+              ],
+              "frame": [
+                0,
+                0,
+                161,
+                33
+              ],
+              "bar": [
+                0,
+                0,
+                160,
+                32
+              ],
+              "tickOffset": 0,
+              "status": "match",
+              "binCount": 7,
+              "essentials": [],
+              "compatibleAllocations": 1
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "5bdff5f3b2b993a967f09e3e60d19f82af288c1303dc661c5ae915557305c05d",
+        "imageSHA256": "0195156868c96f4085adff5c7b352d680fd3aabd6321acb6e0f561b4874a0af9"
+      }
+    }
+  }
+}

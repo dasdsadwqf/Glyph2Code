@@ -1,0 +1,476 @@
+{
+  "designId": "implicit-document-cluster",
+  "description": {
+    "label": "Document cluster isosurfaces",
+    "checkedComponent": "ImplicitDocumentClusterGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "An isosurface of superimposed spherical potential fields shows how similar documents cluster in a three-dimensional layout.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A connected isosurface component in the three-dimensional corpus layout. One or more document field sources may contribute."
+      },
+      "fields": {
+        "data.display.center": {
+          "evidence": "observed",
+          "meaning": "Ellipse center of the shaded outline in the published crop.",
+          "unit": "Review pixels"
+        },
+        "data.display.radii": {
+          "evidence": "inferred",
+          "meaning": "Ellipse radii fitted to the outline in the published crop.",
+          "unit": "Review pixels"
+        },
+        "data.display.rgbCoefficients": {
+          "evidence": "inferred",
+          "meaning": "Nine RGB coefficients fitted to the visible interior to generate the entire crop's appearance.",
+          "unit": "RGB coefficients"
+        },
+        "data.record.isoLevel": {
+          "evidence": "implementation",
+          "meaning": "Isovalue of the summed potential. The paper reports 0.5 for the individual shape method. The exact setting for these crops is unknown.",
+          "unit": "Potential"
+        },
+        "data.record.kernel": {
+          "evidence": "implementation",
+          "meaning": "The component approximates the field using a compactly supported quartic kernel with value 1 at the center and 0 at the boundary.",
+          "unit": "Category"
+        },
+        "data.record.sources[].center3d": {
+          "evidence": "paper",
+          "meaning": "Three-dimensional source center for new records. The paper uses positions after layout convergence.",
+          "unit": "Caller-defined layout coordinates"
+        },
+        "data.record.sources[].supportRadius": {
+          "evidence": "implementation",
+          "meaning": "Finite support radius for new records. The paper gives no original support radius for these crops.",
+          "unit": "Caller-defined layout coordinates"
+        },
+        "data.record.sources[].weight": {
+          "evidence": "implementation",
+          "meaning": "Relative contribution of each source to potential in new records. The paper specifies no fixed color binding for this attribute.",
+          "unit": "Relative weight"
+        },
+        "data.record.view.azimuth": {
+          "evidence": "implementation",
+          "meaning": "Viewing angle about the vertical axis for new records.",
+          "unit": "Degrees"
+        },
+        "data.record.view.elevation": {
+          "evidence": "implementation",
+          "meaning": "Pitch about the horizontal axis for new records.",
+          "unit": "Degrees"
+        },
+        "data.record.view.light": {
+          "evidence": "implementation",
+          "meaning": "Lighting direction in camera coordinates for new records.",
+          "unit": "Direction vector"
+        },
+        "data.record.view.material": {
+          "evidence": "implementation",
+          "meaning": "Base red, green and blue channels for new records.",
+          "unit": "RGB 0–255"
+        },
+        "data.record.view.pixelsPerUnit": {
+          "evidence": "implementation",
+          "meaning": "Scale from layout coordinates to the orthographic view.",
+          "unit": "Pixels per layout unit"
+        },
+        "source.originalCorpus": {
+          "evidence": "unknown",
+          "meaning": "Actual documents, word vectors, vocabulary, normalization, similarity matrix and document count per cluster.",
+          "unit": null
+        },
+        "source.originalField": {
+          "evidence": "unknown",
+          "meaning": "Original centers in the stabilized layout, field parameters, lighting, materials, camera and original mesh.",
+          "unit": null
+        },
+        "data.display.logRadiusHarmonics": {
+          "evidence": "inferred",
+          "unit": "Normalized log-radius coefficients",
+          "meaning": "Optional two-dimensional polar harmonic coefficients correcting the contour in crop 3 of Fig. 8 in the ellipse-normalized plane."
+        },
+        "data.display.rimFloorRgbHarmonics": {
+          "evidence": "inferred",
+          "unit": "RGB channel coefficients",
+          "meaning": "Optional shadow coefficients fitted to samples just inside the published edge, giving lower color bounds by polar angle for each channel."
+        },
+        "data.display.foregroundOcclusion": {
+          "evidence": "observed",
+          "meaning": "Three coefficients for the visible contact boundary of the neighboring foreground cluster in the published projection.",
+          "unit": "Original review crop pixels"
+        },
+        "data.display.surfaceLighting.diffuseAxis": {
+          "evidence": "inferred",
+          "unit": "Radians",
+          "meaning": "Inclination and azimuth of the diffuse light direction fitted to the published projection."
+        },
+        "data.display.surfaceLighting.halfAxis": {
+          "evidence": "inferred",
+          "unit": "Radians",
+          "meaning": "Inclination and azimuth of the specular half-vector fitted to the published projection."
+        },
+        "data.display.surfaceLighting.shininess": {
+          "evidence": "inferred",
+          "unit": "Dimensionless",
+          "meaning": "Exponent fitted to the half-vector specular term, controlling highlight spread."
+        },
+        "data.display.surfaceLighting.ambientRgb": {
+          "evidence": "inferred",
+          "unit": "RGB display coefficients",
+          "meaning": "Ambient color component of the projected surface."
+        },
+        "data.display.surfaceLighting.diffuseRgb": {
+          "evidence": "inferred",
+          "unit": "RGB display coefficients",
+          "meaning": "Diffuse color component of the projected surface."
+        },
+        "data.display.surfaceLighting.specularRgb": {
+          "evidence": "inferred",
+          "unit": "RGB display coefficients",
+          "meaning": "Specular color component of the projected surface."
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Spatial adjacency and merging",
+          "evidence": "paper",
+          "fields": [
+            "data.record.sources[].center3d"
+          ],
+          "mapping": "The paper compares documents by word-vector dot products. Each document becomes a field source in a three-dimensional spring layout. Nearby sources can form a shared isosurface."
+        },
+        {
+          "channel": "Spatial outline and connectivity",
+          "evidence": "implementation",
+          "fields": [
+            "data.record.sources[].supportRadius",
+            "data.record.sources[].weight",
+            "data.record.kernel",
+            "data.record.isoLevel"
+          ],
+          "mapping": "Each spherical source's potential decays within its finite support. Sum the potentials pointwise, intersect camera rays with the threshold surface and shade using local normals."
+        },
+        {
+          "channel": "Shape and shading in the published crop",
+          "evidence": "inferred",
+          "fields": [
+            "data.display.center",
+            "data.display.radii",
+            "data.display.rgbCoefficients"
+          ],
+          "mapping": "Estimate ellipse shape and shading from the two-dimensional outline and visible RGB for fixed-crop display."
+        },
+        {
+          "evidence": "inferred",
+          "channel": "Published projection shape and edge shadows",
+          "fields": [
+            "data.display.logRadiusHarmonics",
+            "data.display.rimFloorRgbHarmonics"
+          ],
+          "mapping": "For crop 3 of Fig. 8 use angular harmonics to correct normalized radius. Compute RGB lower bounds by angle and take the larger of each bound and the corresponding base channel."
+        },
+        {
+          "evidence": "inferred",
+          "channel": "Lighting and highlights in the published projection",
+          "fields": [
+            "data.display.surfaceLighting.diffuseAxis",
+            "data.display.surfaceLighting.halfAxis",
+            "data.display.surfaceLighting.shininess",
+            "data.display.surfaceLighting.ambientRgb",
+            "data.display.surfaceLighting.diffuseRgb",
+            "data.display.surfaceLighting.specularRgb"
+          ],
+          "mapping": "The positive dot product of projected normal and light direction sets diffuse intensity. A power of the positive dot product with the half-vector sets specular intensity. Add ambient color per channel and clamp output. This is an adjustable appearance model."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Materials, lighting and background of the published scene. The paper provides no evidence of independent document attributes encoded by them.",
+          "role": "Red color, shading and black background"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Fig. 10 is a close-up of Fig. 9. Differences in displayed size and color cannot be read directly as data differences.",
+          "role": "Camera view"
+        },
+        {
+          "role": "Occlusion boundary",
+          "evidence": "observed",
+          "meaning": "Limits the visible region in the published projection. Original three-dimensional field records do not use this quadratic boundary."
+        }
+      ],
+      "sources": [
+        {
+          "paper": "The shape of Shakespeare: visualizing text using implicit surfaces",
+          "page": 6,
+          "figure": 8
+        },
+        {
+          "paper": "The shape of Shakespeare: visualizing text using implicit surfaces",
+          "page": 6,
+          "figure": 9
+        },
+        {
+          "paper": "The shape of Shakespeare: visualizing text using implicit surfaces",
+          "page": 6,
+          "figure": 10
+        }
+      ]
+    }
+  },
+  "variants": {},
+  "input": {
+    "design": "implicit-document-cluster",
+    "input_origin": "observed_document_cluster_projection",
+    "implicitDocumentCluster": {
+      "display": {
+        "inputKind": "display-proxy",
+        "frame": [
+          70,
+          67
+        ],
+        "scale": 4,
+        "record": null,
+        "display": {
+          "center": [
+            31.91495,
+            32.346296
+          ],
+          "radii": [
+            31.130043,
+            30.126346
+          ],
+          "rgbCoefficients": [
+            [
+              205.455292,
+              25.27364,
+              34.027636
+            ],
+            [
+              -25.512559,
+              2.619901,
+              3.685713
+            ],
+            [
+              -87.474171,
+              -11.790573,
+              -17.563458
+            ],
+            [
+              40.897613,
+              71.331603,
+              63.580012
+            ],
+            [
+              -59.429989,
+              5.412645,
+              -0.252484
+            ],
+            [
+              -73.10409,
+              10.426464,
+              3.64184
+            ],
+            [
+              37.362901,
+              34.690754,
+              34.834081
+            ],
+            [
+              -19.743615,
+              -34.760703,
+              -36.098471
+            ],
+            [
+              16.874324,
+              -39.117819,
+              -30.052148
+            ]
+          ],
+          "logRadiusHarmonics": [
+            -0.000504089,
+            -5.161e-06,
+            -0.000956473,
+            0.000725773,
+            0.005655215,
+            -0.0073159,
+            0.001231451,
+            0.003413928,
+            -0.00324361
+          ],
+          "surfaceLighting": {
+            "diffuseAxis": [
+              0.15608473460709513,
+              -0.49979431087639736
+            ],
+            "halfAxis": [
+              1.1437968738141162,
+              3.9770994766757113
+            ],
+            "shininess": 1.2500000000000002,
+            "ambientRgb": [
+              38.97167834586473,
+              12.64859551738632,
+              13.916085003352597
+            ],
+            "diffuseRgb": [
+              166.75737047945103,
+              63.78235676513295,
+              63.04735435996797
+            ],
+            "specularRgb": [
+              164.21452308095357,
+              66.6244307848084,
+              65.84495155856193
+            ]
+          },
+          "rimFloorRgbHarmonics": [
+            [
+              120.5165521170247,
+              50.86654404528875,
+              52.95872107888425
+            ],
+            [
+              -26.917454346161133,
+              -12.763476922492401,
+              -12.604833406865797
+            ],
+            [
+              -59.864099290332355,
+              -29.45063262197852,
+              -28.911251062172134
+            ],
+            [
+              -3.9983766309361077,
+              -2.6001648238287807,
+              -2.989433403357256
+            ],
+            [
+              27.252852740192502,
+              13.847697301980343,
+              13.670810552317995
+            ]
+          ]
+        }
+      },
+      "exampleInput": {
+        "inputKind": "record",
+        "frame": [
+          112,
+          104
+        ],
+        "record": {
+          "sources": [
+            {
+              "center3d": [
+                -0.43,
+                -0.08,
+                0.1
+              ],
+              "supportRadius": 1.08,
+              "weight": 1.0
+            },
+            {
+              "center3d": [
+                0.48,
+                0.27,
+                -0.28
+              ],
+              "supportRadius": 1.0,
+              "weight": 0.91
+            },
+            {
+              "center3d": [
+                0.18,
+                -0.42,
+                0.48
+              ],
+              "supportRadius": 0.75,
+              "weight": 0.54
+            }
+          ],
+          "kernel": "compact-quartic",
+          "isoLevel": 0.5,
+          "view": {
+            "azimuth": -9,
+            "elevation": 16,
+            "center": [
+              56,
+              53
+            ],
+            "pixelsPerUnit": 33,
+            "light": [
+              -0.6,
+              0.65,
+              1.0
+            ],
+            "material": [
+              232,
+              43,
+              54
+            ]
+          }
+        }
+      },
+      "sourceEvidence": {
+        "paper": "The shape of Shakespeare: visualizing text using implicit surfaces",
+        "page": 6,
+        "figure": 9,
+        "pdfSHA256": "813a8e46e66eaf52d8e8c451ad12147e7b345981bbde077fa8c5451dc732d771",
+        "sourceManifestSHA256": "7cb2b3b0c2c754fa8cb365eb3a0c401e5ceed514d9b8e445ade71537b74eea38",
+        "observationsSHA256": "08225fd62f1566c1eeb22e261f386ab25a3b4e2a6cc36bec58a2439822d25405",
+        "nativeXref": 32,
+        "referenceRGBSHA256": "2cd2ee984c63ba69f65d926a95cc8f2644c7ec2f54f2e3dce315ce280cd65a29",
+        "pdfFrame10x": [
+          4716,
+          1436,
+          4996,
+          1704
+        ],
+        "contourP90ReviewPixels": 0.491193,
+        "interiorTrainingHeldOutMAE": [
+          7.605939,
+          2.079921,
+          2.3367
+        ],
+        "sourceFullGlyphCaptured": true,
+        "originalDocumentId": null,
+        "originalDocumentCount": null,
+        "originalCenter3d": null,
+        "originalSourceRadius": null,
+        "originalSpringScore": null,
+        "originalPotentialParameters": null,
+        "originalCamera": null,
+        "originalLight": null,
+        "originalMaterial": null,
+        "pdfPage": 6,
+        "hypothesisNotice": "The published projection and shading were verified visually. Original documents, 3D field sources, camera, material and lighting are unknown.",
+        "qualityGatePassed": true,
+        "requiredLayersVerified": true,
+        "sourceOwnershipResolved": true,
+        "qualityReviewerSHA256": "1f0e3443ad05c7566e7542b0503d41f4f654d0515e1f761aac4721c72537a46e",
+        "publicationPresentationProofSHA256": "11c29ee48098121c7ce1c3e180486fbb8982517e8523fb4cf7ab2c7eee885288"
+      },
+      "referenceCrop": [
+        0,
+        3900,
+        280,
+        268
+      ],
+      "contextCrop": [
+        0,
+        832,
+        996,
+        820
+      ],
+      "atlasSize": [
+        996,
+        4868
+      ]
+    },
+    "instance": "813a8e46e66e-p006-e3f49f7862:6"
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "designId": "meta-burger-block",
+  "description": {
+    "label": "MetaGlyph burger · Rectangular layers",
+    "checkedComponent": "MetaBurgerGlyph.vue",
+    "verifiedInstances": 14,
+    "semantics": {
+      "summary": "Gallery design with rectangular layers and yellow buns.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One miniature burger metaphor or single template preview. The source interface compares designs using the same dataset."
+      },
+      "fields": {
+        "counts[]": {
+          "evidence": "implementation",
+          "meaning": "Editable counts by part index. The component repeats parts and rearranges the stack accordingly.",
+          "unit": "Displayed layer count"
+        },
+        "values.parts[].color": {
+          "evidence": "observed",
+          "meaning": "Displayed colors of visible parts.",
+          "unit": null
+        },
+        "values.parts[].count": {
+          "evidence": "observed",
+          "meaning": "Default repetition count estimated from printed layers and depth. Zero means no visible layer for this record.",
+          "unit": "Displayed layer count"
+        },
+        "values.parts[].curvature": {
+          "evidence": "inferred",
+          "meaning": "Fitted shape exponent of the current dome curve.",
+          "unit": "Dimensionless"
+        },
+        "values.parts[].cx": {
+          "evidence": "observed",
+          "meaning": "Horizontal offset of a part from the top bun center.",
+          "unit": "Relative display coordinates"
+        },
+        "values.parts[].height": {
+          "evidence": "observed",
+          "meaning": "Layer height calibrated from the published appearance.",
+          "unit": "Relative display length"
+        },
+        "values.parts[].role": {
+          "evidence": "implementation",
+          "meaning": "Component tags for part shapes and semantic categories, including buns, fillings and decorations. Some green bars in Fig. 5 have different names in the text and interface legend.",
+          "unit": null
+        },
+        "values.parts[].shape": {
+          "evidence": "observed",
+          "meaning": "Base shape category, such as dome, elongated rounded rectangle, rectangular bar, wave or triangle.",
+          "unit": null
+        },
+        "values.parts[].width": {
+          "evidence": "observed",
+          "meaning": "Part width calibrated from the published appearance.",
+          "unit": "Relative display length"
+        },
+        "values.parts[].y": {
+          "evidence": "observed",
+          "meaning": "Vertical position of a part relative to the top of the upper bun.",
+          "unit": "Relative display coordinates"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Base shape, color and part assignment",
+          "evidence": "implementation",
+          "fields": [
+            "values.parts[].role",
+            "values.parts[].shape",
+            "values.parts[].color"
+          ],
+          "mapping": "Each visual part represents a layer of the metaphor. Observed colors and geometry distinguish buns, fillings and triangular accents."
+        },
+        {
+          "channel": "Visible layer repetition count",
+          "evidence": "observed",
+          "fields": [
+            "values.parts[].count",
+            "counts[]"
+          ],
+          "mapping": "Alternative designs retain visible layer counts. Interpreting each count requires the original alternative mapping table."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The element library, original metaphor on hover, thumbnails and enlarged view in Fig. 5 explain or compare generated designs. Multiple windows can repeat the same examples.",
+          "role": "Templates, gallery and interface icons"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Actual nutrient units, raw values and original variable mappings for most gallery alternatives were not supplied with the fixed crops.",
+          "role": "Original table and mapping details"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "MetaGlyph: Automatic Generation of Metaphoric Glyph-based Visualization",
+          "page": 7,
+          "figure": 5
+        },
+        {
+          "paper": "MetaGlyph: Automatic Generation of Metaphoric Glyph-based Visualization",
+          "page": 8,
+          "figure": null
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "meta-burger-block",
+        "options": {},
+        "example": {
+          "totalFatG": 31,
+          "sugarsG": 12,
+          "greenLayers": 1,
+          "brownLayers": 2,
+          "ironDailyValuePercent": 28
+        },
+        "encoding": "Draw a block-style burger from the third gallery design in Fig. 5(d) of MetaGlyph. Center all elements at x=0. The top bun is a #ecd54e half-ellipse with top y=0, width W=61.5+1.94×totalFatG and height Y+5, where Y=W/2−6. The red bar is a #d45127 rectangle with top y=Y, width 21.5+7.75×sugarsG and height 20. Draw greenLayers wavy #bad53c strips of width 124. Start the first at y=Y+13 and space layers vertically by 10.5. Normalize local x in each layer to t∈[0,1]. For upper and lower edge y coordinates add 10.5×(.16+.13×cos(6πt)) and 10.5×(.84+.13×cos(6πt)) respectively to the layer top. Set G=greenLayers, B=brownLayers and C=Y+10+10.5×G. Starting at y=C−1[G>0] draw B brown #a57123 rectangles at intervals of 20, width 98, height 18 for the last layer and 20 otherwise. Use a #ecd54e bottom bun of width 112, height 29 and corner radius 8.12. Set its top to y=C+20×B−8 when brown layers are present and y=Y+10.5×G+2 otherwise. Give it opacity .2+.03×(ironDailyValuePercent−15) and draw it last with ordinary source-over blending. Keep its overlap with underlying layers. Draw in order from top bun to red bar, green layers, brown layers and bottom bun. Center the SVG on white and preserve its aspect ratio. Use horizontal bounds −r to r, where r is the greater of 58 and the largest visible half-width plus 4. Use vertical bounds −4 to max(82,lowest visible edge+5). Green and brown inputs specify visible repetition counts.\nThe public example uses synthetic demonstration data in the valid parameter domain.",
+        "input": "{ \"totalFatG\": number; \"sugarsG\": number; \"greenLayers\": number; \"brownLayers\": number; \"ironDailyValuePercent\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { totalFatG: number; sugarsG: number; greenLayers: number; brownLayers: number; ironDailyValuePercent: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Five integer fields. Omit the corresponding color band for zero layers.\",\"fields\":{\"brownLayers\":{\"max\":2,\"min\":0,\"type\":\"integer\"},\"greenLayers\":{\"max\":2,\"min\":0,\"type\":\"integer\"},\"ironDailyValuePercent\":{\"max\":35,\"min\":15,\"type\":\"integer\"},\"sugarsG\":{\"max\":14,\"min\":6,\"type\":\"integer\"},\"totalFatG\":{\"max\":43,\"min\":8,\"type\":\"integer\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Zero layers are allowed.\"}},\"fields\":{\"brownLayers\":{\"meaning\":\"Visible brown layers in the source figure\",\"unit\":\"Layers\"},\"greenLayers\":{\"meaning\":\"Visible green wavy layers in the source figure\",\"unit\":\"Layers\"},\"ironDailyValuePercent\":{\"meaning\":\"Iron as a percentage of the daily reference intake\",\"unit\":\"% DV\"},\"sugarsG\":{\"meaning\":\"Sugar amount controlling red bar width\",\"unit\":\"g\"},\"totalFatG\":{\"meaning\":\"Total fat controlling top bun size\",\"unit\":\"g\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "totalFatG": {
+            "type": "integer",
+            "min": 8,
+            "max": 43
+          },
+          "sugarsG": {
+            "type": "integer",
+            "min": 6,
+            "max": 14
+          },
+          "greenLayers": {
+            "type": "integer",
+            "min": 0,
+            "max": 2
+          },
+          "brownLayers": {
+            "type": "integer",
+            "min": 0,
+            "max": 2
+          },
+          "ironDailyValuePercent": {
+            "type": "integer",
+            "min": 15,
+            "max": 35
+          }
+        },
+        "constraints": "Five integer fields. Omit the corresponding color band for zero layers.",
+        "states": {
+          "zero": "Zero layers are allowed.",
+          "missing": "Reject.",
+          "null": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "edf2b597bc53-p007-03e8efa425:45",
+        "referenceSource": {
+          "id": "edf2b597bc53-p007-03e8efa425:45",
+          "paper": "MetaGlyph: Automatic Generation of Metaphoric Glyph-based Visualization",
+          "page": 7,
+          "figure": 5,
+          "panel": "Fig. 5(d) Gallery option 3, row 1 column 1"
+        },
+        "referenceRectangle": [
+          1053,
+          348,
+          1079,
+          374
+        ],
+        "bundle": "bundles/20213165b4d46b1839aae786a3772bd36877d7e65fe0791c96d580246f4eb087.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "meta-burger-block",
+          "style": {},
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "9c0cda8e92e1f22d993ca420db5d598f08bdfaed8135a3c27ad3bf8a3f8b581f",
+        "imageSHA256": "baeee04ebefbe023256a9baa27b90d4b93e5c4d1f0673878c8635f4b1b01a10d"
+      }
+    }
+  }
+}

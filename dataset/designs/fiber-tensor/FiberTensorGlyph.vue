@@ -9,7 +9,7 @@ const id = `fiber-${useId()}`;
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.frame[0]} ${data.frame[1]}`" role="img" aria-label="纤维取向张量 glyph">
+  <svg :viewBox="`0 0 ${data.frame[0]} ${data.frame[1]}`" role="img" aria-label="Fiber orientation tensor glyph">
     <defs>
       <filter :id="`${id}-smooth`" x="-.15" y="-.18" width="1.30" height="1.36"
         color-interpolation-filters="sRGB">

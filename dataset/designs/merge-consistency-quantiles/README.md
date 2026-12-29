@@ -1,18 +1,18 @@
 # merge-consistency-quantiles
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/merge-consistency-quantiles/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/merge-consistency-quantiles/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `merge-consistency-quantiles` · **Catalog anchor** `bda1f706a44e-p007-e928c525d6:15`
 
-A Structural Average of Labeled Merge Trees for Uncertainty Visualization, p. 7, Fig. 9, panel 右栏
+A Structural Average of Labeled Merge Trees for Uncertainty Visualization, p. 7, Fig. 9, panel right column
 
 **Drawing source**  [MergeConsistencyGlyph.vue](../_shared/merge-consistency/MergeConsistencyGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -26,7 +26,7 @@ A Structural Average of Labeled Merge Trees for Uncertainty Visualization, p. 7,
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

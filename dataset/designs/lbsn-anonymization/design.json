@@ -1,0 +1,543 @@
+{
+  "designId": "lbsn-anonymization",
+  "description": {
+    "label": "LBSN · Location network anonymization",
+    "checkedComponent": "LbsnAnonymizationGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "Compare changes in node degree and location displacement after anonymizing location-based social data.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A co-occurrence network node compared across two datasets, or an anonymized location with its associated original locations."
+      },
+      "fields": {
+        "data.display.anonymized": {
+          "evidence": "inferred",
+          "meaning": "Measured circle boundary, position and color for anonymized degree.",
+          "unit": "Fixed-frame pixels"
+        },
+        "data.display.change": {
+          "evidence": "paper",
+          "meaning": "Increase or decrease in degree confirmed by the paper's caption.",
+          "unit": null
+        },
+        "data.display.displacement.center": {
+          "evidence": "observed",
+          "meaning": "Displayed center of the anonymized point in the source screenshot.",
+          "unit": "Fixed-frame pixels"
+        },
+        "data.display.displacement.rays[]": {
+          "evidence": "inferred",
+          "meaning": "Projected endpoints of visible rays in the screenshot. The number of endpoint components is not a count of original check-ins.",
+          "unit": "Fixed-frame pixels"
+        },
+        "data.display.original": {
+          "evidence": "inferred",
+          "meaning": "Measured circle boundary, position and color for original degree.",
+          "unit": "Fixed-frame pixels"
+        },
+        "data.options.degreeDomain": {
+          "evidence": "implementation",
+          "meaning": "Caller-supplied nonnegative degree range.",
+          "unit": "Edges"
+        },
+        "data.options.degreeScale": {
+          "evidence": "implementation",
+          "meaning": "The caller explicitly selects radius or area for degree. The authors did not publish the exact conversion.",
+          "unit": null
+        },
+        "data.options.pixelsPerDistance": {
+          "evidence": "implementation",
+          "meaning": "Shared Euclidean distance scale for all rays in a star plot.",
+          "unit": "Pixels per displacement unit"
+        },
+        "data.record.anonymizedDegree": {
+          "evidence": "paper",
+          "meaning": "Edge count for the same node after anonymization.",
+          "unit": "Edges"
+        },
+        "data.record.originalDegree": {
+          "evidence": "paper",
+          "meaning": "Edge count for this co-occurrence network node before anonymization.",
+          "unit": "Edges"
+        },
+        "data.record.points[].id": {
+          "evidence": "implementation",
+          "meaning": "Caller-generated relative displacement record ID. The public figure does not identify individuals.",
+          "unit": null
+        },
+        "data.record.points[].offset": {
+          "evidence": "paper",
+          "meaning": "Local two-dimensional displacement from anonymized to original location. Absolute geographic coordinates are excluded.",
+          "unit": null
+        },
+        "data.record.variant": {
+          "evidence": "paper",
+          "meaning": "Degree change in SocialArcs or relative displacement in TravelLines.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Relative concentric circle sizes and blue region",
+          "evidence": "paper",
+          "fields": [
+            "data.record.originalDegree",
+            "data.record.anonymizedDegree",
+            "data.options.degreeDomain",
+            "data.options.degreeScale",
+            "data.display.original",
+            "data.display.anonymized",
+            "data.display.change"
+          ],
+          "mapping": "Blue denotes original degree. For an increase the blue inner disk shows original degree and the white outer ring anonymized degree. For a decrease the blue outer ring shows original degree and the white inner disk anonymized degree."
+        },
+        {
+          "channel": "Star plot ray angles and lengths",
+          "evidence": "paper",
+          "fields": [
+            "data.record.points[].offset",
+            "data.options.pixelsPerDistance",
+            "data.display.displacement.center",
+            "data.display.displacement.rays[]"
+          ],
+          "mapping": "Use the anonymized point as origin. Edge angle indicates the original location's direction and length is proportional to local Euclidean distance."
+        },
+        {
+          "channel": "Categorical endpoint colors in the star plot",
+          "evidence": "observed",
+          "fields": [
+            "data.display.displacement.center",
+            "data.display.displacement.rays[]"
+          ],
+          "mapping": "The magenta center marks the anonymized location. Cyan ray endpoints mark original locations."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Source screenshot layers and callouts. Original data inputs omit this background.",
+          "role": "Surrounding network links, TravelLines axes, gray selection circles and author arrows"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The figure gives no corresponding identities or geographic coordinates. Records retain only relative measurements within the figure.",
+          "role": "Participant identities and absolute geographic positions"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Using Visualization to Explore Original and Anonymized LBSN Data",
+          "page": 6,
+          "figure": 5
+        },
+        {
+          "paper": "Using Visualization to Explore Original and Anonymized LBSN Data",
+          "page": 7
+        },
+        {
+          "paper": "Using Visualization to Explore Original and Anonymized LBSN Data",
+          "page": 7
+        }
+      ]
+    }
+  },
+  "variants": {
+    "degree": {
+      "contract": {
+        "design": "lbsn-anonymization-degree",
+        "propsType": "{ record: { \"variant\": \"degree\"; \"originalDegree\": number | null; \"anonymizedDegree\": number | null }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "variant": "degree",
+            "originalDegree": 24,
+            "anonymizedDegree": 47
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Node degrees are integers in 0–64. Circles are concentric. The two known values give the same node's original and anonymized degrees.",
+          "fields": {
+            "record": {
+              "fields": {
+                "anonymizedDegree": {
+                  "max": 64,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "integer"
+                },
+                "originalDegree": {
+                  "max": 64,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "integer"
+                },
+                "variant": {
+                  "type": "enum",
+                  "values": [
+                    "degree"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Reject empty node records.",
+            "missing": "Both input keys are required.",
+            "null": "Use null for unknown degree without estimating magnitude.",
+            "zero": "Zero degree gives zero circle area."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Degree of the same node before and after anonymization.",
+            "unit": "Edge count"
+          }
+        },
+        "encoding": "Compare the degree of the same node before and after anonymization in Fig.5(a)(b). Show original degree as a blue disk and anonymized degree as a white disk or ring. For an increase place blue inside and white outside. For a decrease reverse their positions. Equal values coincide. The fixed reference convention makes radius proportional to the square root of degree, so area is proportional to degree. Use a shared center, colors and calibration and draw only this glyph's geometry.\nThe following rendering rules take precedence over the summary. Set radius=111.76√(degree/64). Use #a7eefd for original degree and white for anonymized degree with #5d686c outlines of width 1.25. Draw the larger disk first. Omit a disk if its degree is unknown or zero. For equal degrees draw only the original disk. If original degree is unknown, leave the anonymized circle unfilled. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"options.center\":[132.08,122.2],\"options.maxRadius\":111.76,\"options.degreeDomain\":[0,64]}. The public example uses viewBox 0 0 254 260. Apply any specified data-dependent frame expansion."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "variant": {
+                "type": "enum",
+                "values": [
+                  "degree"
+                ]
+              },
+              "originalDegree": {
+                "type": "integer",
+                "min": 0,
+                "max": 64,
+                "nullable": true
+              },
+              "anonymizedDegree": {
+                "type": "integer",
+                "min": 0,
+                "max": 64,
+                "nullable": true
+              }
+            }
+          }
+        },
+        "constraints": "Node degrees are integers in 0–64. Circles are concentric. The two known values give the same node's original and anonymized degrees.",
+        "states": {
+          "zero": "Zero degree gives zero circle area.",
+          "null": "Use null for unknown degree without estimating magnitude.",
+          "missing": "Both input keys are required.",
+          "empty": "Reject empty node records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "24d6fe98c5b3-p006-16d43323fe:1",
+        "referenceSource": {
+          "id": "24d6fe98c5b3-p006-16d43323fe:1",
+          "paper": "Using Visualization to Explore Original and Anonymized LBSN Data",
+          "page": 6,
+          "figure": 5,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          19,
+          57,
+          177,
+          219
+        ],
+        "bundle": "bundles/eb63135c67d25d943f40c86af40645fb0617abc9b7e8b33053959f6ed8a27196.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "lbsn-anonymization-degree",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "options": {
+                "frame": [
+                  254,
+                  260
+                ],
+                "center": [
+                  132.08,
+                  122.19999999999999
+                ],
+                "degreeDomain": [
+                  0,
+                  64
+                ],
+                "degreeScale": "area",
+                "maxRadius": 111.76,
+                "pixelsPerDistance": 2
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "353d203ad24b5d706d0c6d02028151a20d02316aa7597757986ed6e510a31578",
+        "imageSHA256": "0c0ae09ee9af2b27d0e5fd8e44fd1e8c1f33add192c173388c7ec9ecd45feb6f",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    },
+    "displacement": {
+      "contract": {
+        "design": "lbsn-anonymization-displacement",
+        "propsType": "{ record: { \"variant\": \"displacement\"; \"points\": Array<{ \"id\": \"synthetic-local-1\" | \"synthetic-local-2\" | \"synthetic-local-3\" | \"synthetic-local-4\" | \"synthetic-local-5\" | \"synthetic-local-6\"; \"offset\": [number, number] | null }> | null }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "variant": "displacement",
+            "points": [
+              {
+                "id": "synthetic-local-1",
+                "offset": [
+                  0,
+                  31
+                ]
+              },
+              {
+                "id": "synthetic-local-2",
+                "offset": [
+                  28,
+                  33
+                ]
+              },
+              {
+                "id": "synthetic-local-3",
+                "offset": [
+                  40,
+                  9
+                ]
+              },
+              {
+                "id": "synthetic-local-4",
+                "offset": [
+                  -32,
+                  12
+                ]
+              },
+              {
+                "id": "synthetic-local-5",
+                "offset": [
+                  -25,
+                  -40
+                ]
+              },
+              {
+                "id": "synthetic-local-6",
+                "offset": [
+                  -5,
+                  -20
+                ]
+              }
+            ]
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Fix the anonymized location at the local origin. Project all original locations at a common scale. Local point IDs must be unique.",
+          "fields": {
+            "record": {
+              "fields": {
+                "points": {
+                  "items": {
+                    "fields": {
+                      "id": {
+                        "type": "enum",
+                        "values": [
+                          "synthetic-local-1",
+                          "synthetic-local-2",
+                          "synthetic-local-3",
+                          "synthetic-local-4",
+                          "synthetic-local-5",
+                          "synthetic-local-6"
+                        ]
+                      },
+                      "offset": {
+                        "items": [
+                          {
+                            "max": 45,
+                            "min": -45,
+                            "type": "number"
+                          },
+                          {
+                            "max": 45,
+                            "min": -45,
+                            "type": "number"
+                          }
+                        ],
+                        "nullable": true,
+                        "type": "tuple"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "maxItems": 6,
+                  "minItems": 0,
+                  "nullable": true,
+                  "type": "array",
+                  "uniqueBy": [
+                    "id"
+                  ]
+                },
+                "variant": {
+                  "type": "enum",
+                  "values": [
+                    "displacement"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "An empty point set indicates a known absence of valid rays.",
+            "missing": "Provide the point set key and nonempty point IDs.",
+            "null": "Omit rays for null offsets. A null point set retains only the anonymized center.",
+            "zero": "Zero offset lies at the anonymized center."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Local offsets of original locations around one anonymized location, with one ray and endpoint per original location.",
+            "unit": "Local spatial distance units"
+          }
+        },
+        "encoding": "Draw the original locations around the anonymized location in Fig.5(c)(d). The central purple dot marks the anonymized location and blue endpoints mark the original locations. Each ray points from the anonymized location to an original location, with length scaled uniformly by Euclidean distance. Map offset [x,y] to SVG coordinates (cx+k×x,cy−k×y) with k fixed at 2. Local point IDs serve only for tracking. Scales, labels and nearby curves are outside this glyph's data encoding.\nThe following rendering rules take precedence over the summary. For offset=(x,y) add (2x,−2y) to the center to obtain the endpoint. Use center radius 3.4 and color #e917e9, and endpoint radius 2.5 and color #a7eefd. Use #343b41 for links and dot outlines at widths 1.25 and 1.15 respectively. Skip unknown offsets. Keep the center even if the list is empty or unknown. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"options.center\":[132.08,122.2],\"options.pixelsPerDistance\":2}. The public example uses viewBox 0 0 254 260. Apply any specified data-dependent frame expansion."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "variant": {
+                "type": "enum",
+                "values": [
+                  "displacement"
+                ]
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "enum",
+                      "values": [
+                        "synthetic-local-1",
+                        "synthetic-local-2",
+                        "synthetic-local-3",
+                        "synthetic-local-4",
+                        "synthetic-local-5",
+                        "synthetic-local-6"
+                      ]
+                    },
+                    "offset": {
+                      "type": "tuple",
+                      "items": [
+                        {
+                          "type": "number",
+                          "min": -45,
+                          "max": 45
+                        },
+                        {
+                          "type": "number",
+                          "min": -45,
+                          "max": 45
+                        }
+                      ],
+                      "nullable": true
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 6,
+                "nullable": true,
+                "uniqueBy": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "constraints": "Fix the anonymized location at the local origin. Project all original locations at a common scale. Local point IDs must be unique.",
+        "states": {
+          "zero": "Zero offset lies at the anonymized center.",
+          "null": "Omit rays for null offsets. A null point set retains only the anonymized center.",
+          "missing": "Provide the point set key and nonempty point IDs.",
+          "empty": "An empty point set indicates a known absence of valid rays."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "24d6fe98c5b3-p006-16d43323fe:1",
+        "referenceSource": {
+          "id": "24d6fe98c5b3-p006-16d43323fe:4",
+          "paper": "Using Visualization to Explore Original and Anonymized LBSN Data",
+          "page": 6,
+          "figure": 5,
+          "panel": "d"
+        },
+        "referenceRectangle": [
+          496,
+          59,
+          613,
+          214
+        ],
+        "bundle": "bundles/b580adfe6768ef396a76ef95f33e8f8fb5082386a99f6e126b0df5e5fb1c8d73.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "lbsn-anonymization-displacement",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "options": {
+                "frame": [
+                  254,
+                  260
+                ],
+                "center": [
+                  132.08,
+                  122.19999999999999
+                ],
+                "degreeDomain": [
+                  0,
+                  64
+                ],
+                "degreeScale": "area",
+                "maxRadius": 111.76,
+                "pixelsPerDistance": 2
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "2666778b23cdd56b0fa2cfaf9cf1e8b1b8d8f249ab6c78bfde311c7c0dd6f716",
+        "imageSHA256": "b65db62143c4a54635ad414323214da19249f791466adbb9d66ba6d2c1002ba8",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

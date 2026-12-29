@@ -11,7 +11,7 @@ function heatColor(intensity: number) {
 
 <template>
   <svg class="coivis-glyph" :viewBox="`0 0 ${data.frame.join(' ')}`" role="img"
-    :aria-label="data.mode==='concept' ? '概念讲解时长' : '学习状态特征'">
+    :aria-label="data.mode==='concept' ? 'Time spent explaining a concept' : 'Learning state features'">
     <circle v-if="data.mode==='concept'" data-coi-duration :cx="data.center[0]" :cy="data.center[1]"
       :r="coiRadius(data.width,data.duration)" :fill="data.color" stroke="#3f4948" :stroke-width="data.stroke" />
     <g v-else-if="data.mode==='features'">

@@ -9,7 +9,7 @@ const id = useId();
 </script>
 
 <template>
-  <svg class="ranking-wheel" :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="圆形排序比较">
+  <svg class="ranking-wheel" :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="Circular rank comparison">
     <rect width="100%" height="100%" fill="white" />
     <defs v-if="data.directed">
       <marker :id="`${id}-arrow`" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto">

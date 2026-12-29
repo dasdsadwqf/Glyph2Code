@@ -32,7 +32,7 @@ export function serendipPublicationPixels(data: SerendipData) {
   const cols = Math.ceil((width - ox) / sx / block) * block + block - left;
   const rows = Math.ceil((height - oy) / sy / block) * block + block - top;
   if (![left, top, cols, rows].every(Number.isSafeInteger) || cols <= 0 || rows <= 0 || cols > 576 || rows > 576)
-    throw Error('Serendip 出版采样坐标超出范围');
+    throw Error('Serendip sampling coordinates out of range');
   const luma = new Float64Array(cols * rows);
   const chromaWidth = cols / 2, chromaHeight = rows / 2;
   const cb = new Float64Array(chromaWidth * chromaHeight), cr = new Float64Array(cb.length);

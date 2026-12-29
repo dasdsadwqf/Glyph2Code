@@ -1,0 +1,360 @@
+{
+  "designId": "planning-plan",
+  "description": {
+    "label": "PlanningVis · Plan summary",
+    "checkedComponent": "PlanningPlanGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "Composite shapes summarize production plan performance and resource conditions in three designs combining bars and circles, a star or a treemap.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One production plan or a design variant for it."
+      },
+      "fields": {
+        "display": {
+          "evidence": "observed",
+          "meaning": "Relative heights, radii or area layout measured from the source window.",
+          "unit": null
+        },
+        "mode": {
+          "evidence": "paper",
+          "meaning": "Bar-and-circle, star or treemap design in the comparison.",
+          "unit": null
+        },
+        "options.configurationMax": {
+          "evidence": "paper",
+          "meaning": "Configuration upper limits determined from the specified comparison set.",
+          "unit": null
+        },
+        "options.performanceMax": {
+          "evidence": "paper",
+          "meaning": "Common upper limit for each performance measure across comparison plans.",
+          "unit": null
+        },
+        "originalPlanRecords": {
+          "evidence": "unknown",
+          "meaning": "Original plan ID, actual business values, shared comparison limits and unpublished units.",
+          "unit": null
+        },
+        "record.configuration.availableCapacity": {
+          "evidence": "paper",
+          "meaning": "Available capacity, which can be explicitly unlimited.",
+          "unit": null
+        },
+        "record.configuration.holidayCount": {
+          "evidence": "paper",
+          "meaning": "Configured number of days off.",
+          "unit": "Days"
+        },
+        "record.configuration.initialInventory": {
+          "evidence": "paper",
+          "meaning": "Initial inventory setting.",
+          "unit": null
+        },
+        "record.configuration.orderDemand": {
+          "evidence": "paper",
+          "meaning": "Order demand setting.",
+          "unit": null
+        },
+        "record.performance.inventoryCost": {
+          "evidence": "paper",
+          "meaning": "Inventory cost.",
+          "unit": null
+        },
+        "record.performance.orderDelayRate": {
+          "evidence": "paper",
+          "meaning": "Order delay rate.",
+          "unit": null
+        },
+        "record.performance.productionCost": {
+          "evidence": "paper",
+          "meaning": "Production cost.",
+          "unit": null
+        },
+        "record.performance.smoothingRate": {
+          "evidence": "paper",
+          "meaning": "Weekly capacity utilization smoothing rate.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Bars and gray references",
+          "evidence": "paper",
+          "fields": [
+            "record.performance.orderDelayRate",
+            "record.performance.productionCost",
+            "record.performance.inventoryCost",
+            "record.performance.smoothingRate",
+            "options.performanceMax"
+          ],
+          "mapping": "Normalize each metric by its own shared maximum. Colors distinguish metrics."
+        },
+        {
+          "channel": "Configuration circle radius",
+          "evidence": "paper",
+          "fields": [
+            "record.configuration.orderDemand",
+            "record.configuration.initialInventory",
+            "record.configuration.availableCapacity",
+            "record.configuration.holidayCount",
+            "options.configurationMax"
+          ],
+          "mapping": "Configuration values map to circle radii. Brown distinguishes unlimited capacity."
+        },
+        {
+          "channel": "Star and treemap",
+          "evidence": "paper",
+          "fields": [
+            "mode",
+            "display"
+          ],
+          "mapping": "The star's inner and outer layers show configuration and performance. The treemap represents normalized quantities by area. The two measures on a shared star axis need not be statistically related."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The red and blue borders in Fig. 8 identify currently or previously selected plans. They do not encode performance.",
+          "role": "Selection borders"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "PlanningVis: A Visual Analytics Approach to Production Planning in Smart Factories",
+          "page": 5,
+          "figure": 2,
+          "pdfSha256": "d416279836da053c6f4957386e2c0e466c9d75bb4d83b3734083a47cbdb7cfae"
+        },
+        {
+          "paper": "PlanningVis: A Visual Analytics Approach to Production Planning in Smart Factories",
+          "page": 8,
+          "figure": 8,
+          "pdfSha256": "d416279836da053c6f4957386e2c0e466c9d75bb4d83b3734083a47cbdb7cfae"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "planning-plan",
+        "options": {},
+        "example": {
+          "performance": [
+            0.87,
+            0.78,
+            1,
+            0.7
+          ],
+          "configuration": [
+            1,
+            1,
+            0.75,
+            0.88
+          ]
+        },
+        "encoding": "For each of the four colored upper bars multiply its performance fraction by the common plot height. For each lower disk multiply its configured fraction by the maximum radius. The third disk indicates capacity. For unbounded use the fixed brown special case. Keep gray reference blocks and the horizontal divider fixed. Use the following display parameters calibrated to the published figure. {\"colors\":{\"background\":\"#eff0f0\",\"configuration\":\"#f9daac\",\"label\":\"#111111\",\"outline\":\"#969696\",\"performance\":[\"#f1b7b0\",\"#b7cde1\",\"#d2eac8\",\"#dbcce2\"],\"selection\":{\"current\":\"#f8c8be\",\"previous\":\"#b7cde1\"},\"unbounded\":\"#b18675\",\"unknown\":\"#999999\"},\"frame\":[117,99],\"layout\":{\"barGap\":0.12,\"configuration\":[10.8,68,97.2,13],\"configurationOrder\":[0,1,2,3],\"maxCircleRadius\":9.1,\"performanceOrder\":[0,1,2,3],\"plot\":[10.5,10,97.2,51],\"selectionBox\":[10.410327147891937,9.055546862833832,98.09264976086696,77.77603293585797],\"selectionWidth\":1.5,\"separatorWidth\":1.6,\"separatorY\":63.4,\"unboundedRadius\":9.2},\"mode\":\"bars\",\"selected\":\"current\",\"softness\":0.25}.\nScope. Published plan summary and Plan glyph in Fig. 8. The four upper bars represent delay rate, production cost, inventory cost and capacity smoothing rate in order. The lower disks represent demand, initial inventory, available capacity and number of holidays in order.",
+        "input": "{ \"performance\": Array<number>; \"configuration\": [number, number, number | \"unbounded\", number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { performance: number[]; configuration: [number, number, number | \"unbounded\", number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Each array has four fixed-order slots. Represent percentages in 0–1 and differences in −1 to 1.\",\"fields\":{\"configuration\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"type\":\"union\",\"variants\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"type\":\"enum\",\"values\":[\"unbounded\"]}]},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"performance\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Zero gives valid zero area, radius or sweep.\"}},\"fields\":{\"configuration\":{\"meaning\":\"Display ratios of four configurations. Entry three accepts unbounded for unlimited capacity\",\"unit\":\"Dimensionless display ratio\"},\"performance\":{\"meaning\":\"Four performance measures relative to their respective reference maxima\",\"unit\":\"Dimensionless display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "performance": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "configuration": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      "unbounded"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            ]
+          }
+        },
+        "constraints": "Each array has four fixed-order slots. Represent percentages in 0–1 and differences in −1 to 1.",
+        "states": {
+          "zero": "Zero gives valid zero area, radius or sweep.",
+          "empty": "Reject.",
+          "missing": "Reject.",
+          "null": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "d416279836da-p008-b40d45ede8:1",
+        "referenceSource": {
+          "id": "d416279836da-p008-b40d45ede8:1",
+          "paper": "PlanningVis: A Visual Analytics Approach to Production Planning in Smart Factories",
+          "page": 8,
+          "figure": 8
+        },
+        "referenceRectangle": [
+          14,
+          29,
+          79,
+          83
+        ],
+        "bundle": "bundles/bc9087d0ba6f3284f6d8953800188890591eac8bbfd6109b606eb69bc2cbd702.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "planning-plan",
+          "style": {
+            "data": {
+              "inputKind": "display-proxy",
+              "mode": "bars",
+              "frame": [
+                117,
+                99
+              ],
+              "record": null,
+              "options": null,
+              "selected": "current",
+              "softness": 0.25,
+              "colors": {
+                "performance": [
+                  "#f1b7b0",
+                  "#b7cde1",
+                  "#d2eac8",
+                  "#dbcce2"
+                ],
+                "configuration": "#f9daac",
+                "unbounded": "#b18675",
+                "background": "#eff0f0",
+                "outline": "#969696",
+                "label": "#111111",
+                "unknown": "#999999",
+                "selection": {
+                  "current": "#f8c8be",
+                  "previous": "#b7cde1"
+                }
+              },
+              "layout": {
+                "plot": [
+                  10.5,
+                  10,
+                  97.2,
+                  51
+                ],
+                "configuration": [
+                  10.8,
+                  68,
+                  97.2,
+                  13
+                ],
+                "performanceOrder": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "configurationOrder": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "barGap": 0.12,
+                "maxCircleRadius": 9.1,
+                "unboundedRadius": 9.2,
+                "separatorY": 63.4,
+                "separatorWidth": 1.6,
+                "center": [
+                  58.5,
+                  49.5
+                ],
+                "starRadius": 120,
+                "configurationStarRadius": 40,
+                "axisAngles": [
+                  -90,
+                  0,
+                  90,
+                  180
+                ],
+                "lineWidth": 1,
+                "axisWidth": 2,
+                "tickLength": 3,
+                "tree": {
+                  "axis": "x",
+                  "first": {
+                    "axis": "y",
+                    "first": 0,
+                    "second": 1
+                  },
+                  "second": {
+                    "axis": "x",
+                    "first": 2,
+                    "second": 3
+                  }
+                },
+                "unboundedSlotFraction": 0.25,
+                "labelFontSize": 9,
+                "labelLineHeight": 10,
+                "labels": [],
+                "selectionBox": [
+                  10.410327147891937,
+                  9.055546862833832,
+                  98.09264976086696,
+                  77.77603293585797
+                ],
+                "selectionWidth": 1.5,
+                "showStarGuide": true
+              },
+              "reference": [
+                1080,
+                0,
+                117,
+                99
+              ],
+              "atlasSize": [
+                1440,
+                800
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "a1d54e7e699d25d0be9d70ed5b695bcb3d7f1c3a80dc69f3e25015850adbf339",
+        "imageSHA256": "b6cabb10bf4822858aae4faac2a81c19a8e286c6ccb949772feaafd38cddd928"
+      }
+    }
+  }
+}

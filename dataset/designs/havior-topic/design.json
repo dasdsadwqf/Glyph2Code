@@ -1,0 +1,271 @@
+{
+  "designId": "havior-topic",
+  "description": {
+    "label": "Havior · News topics",
+    "checkedComponent": "HaviorTopicGlyph.vue",
+    "verifiedInstances": 57,
+    "semantics": {
+      "summary": "Labeled hexagons show primary news topics and secondary tags. Fill intensity indicates related news volume. Outlines and strikethrough indicate interaction state.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A primary topic of a retrieved news cluster or a more specific secondary tag within it."
+      },
+      "fields": {
+        "data.center": {
+          "evidence": "observed",
+          "meaning": "Hexagon center. The single-cell renderer uses historical measurements. The full topic layout conveys grouping.",
+          "unit": "Source viewport pixels"
+        },
+        "data.countRange": {
+          "evidence": "observed",
+          "meaning": "Printed legend endpoints in this panel. The component uses estimated tone directly. Article counts per topic were not recovered.",
+          "unit": "Papers"
+        },
+        "data.fontSize": {
+          "evidence": "implementation",
+          "meaning": "Display font size based on fitted radii and label line count.",
+          "unit": "Source viewport pixels"
+        },
+        "data.frame": {
+          "evidence": "implementation",
+          "meaning": "Hexagon preview frame based on the historical fit.",
+          "unit": "Source viewport pixels"
+        },
+        "data.label[]": {
+          "evidence": "observed",
+          "meaning": "English topic or tag from the paper's interface, retaining original line breaks.",
+          "unit": null
+        },
+        "data.palette": {
+          "evidence": "implementation",
+          "meaning": "Neutral palettes used in the overview and enlarged figure respectively. Filtered states use separate grays.",
+          "unit": null
+        },
+        "data.radii": {
+          "evidence": "observed",
+          "meaning": "Horizontal and vertical display radii of the historical hexagon.",
+          "unit": "Source viewport pixels"
+        },
+        "data.state": {
+          "evidence": "observed",
+          "meaning": "Current state, normal, expanded to secondary topics, selected or excluded, inferred from published outlines and text styles.",
+          "unit": null
+        },
+        "data.tone": {
+          "evidence": "inferred",
+          "meaning": "Display scale from 0 for light to 1 for dark. Historical values are estimated by projecting original hexagon RGB values onto the scale.",
+          "unit": "0–1 display scale"
+        },
+        "haviorTopic.sourceEvidence.edgeSupport": {
+          "evidence": "implementation",
+          "meaning": "Local contrast support used to fit the source frame edges.",
+          "unit": null
+        },
+        "haviorTopic.sourceEvidence.fillRgb": {
+          "evidence": "observed",
+          "meaning": "Historical median RGB sampled inside the hexagon away from text.",
+          "unit": "RGB channels 0–255"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Centered hexagon text",
+          "evidence": "paper",
+          "fields": [
+            "data.label[]"
+          ],
+          "mapping": "Primary text names a news cluster. Secondary text gives a news tag under an expanded primary topic."
+        },
+        {
+          "channel": "Hexagon fill intensity",
+          "evidence": "paper",
+          "fields": [
+            "data.tone",
+            "data.countRange",
+            "data.palette"
+          ],
+          "mapping": "The authors use grayscale intensity for article volume by topic. Historical display values are estimated from each panel's scale."
+        },
+        {
+          "channel": "Outlines, bold text and strikethrough",
+          "evidence": "observed",
+          "fields": [
+            "data.state"
+          ],
+          "mapping": "An expanded overview topic has a red border. Selected topics in the enlarged view have orange borders. Excluded topics are lighter and struck through."
+        },
+        {
+          "channel": "Relative position in the original panel",
+          "evidence": "paper",
+          "fields": [
+            "data.center"
+          ],
+          "mapping": "The authors arrange topics in two dimensions to preserve relative positions and semantic relationships. The individual cell uses measured coordinates."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The hexagon contains a topic. Its dimensions depend on layout and canvas.",
+          "role": "Hexagonal shape and cell size"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Total document count belongs to panel state. Notes and arrows explain single-click expansion and double-click filtering.",
+          "role": "Total news count and explanatory arrows"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Exact news counts by topic, article lists and inputs to the authors' layout algorithm were not recovered.",
+          "role": "Original records by topic"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Save It for the “Hot” Day: An LLM-Empowered Visual Analytics System for Heat Risk Management",
+          "page": 6,
+          "figure": 2,
+          "panel": "B1"
+        },
+        {
+          "paper": "Save It for the “Hot” Day: An LLM-Empowered Visual Analytics System for Heat Risk Management",
+          "page": 7,
+          "figure": null
+        },
+        {
+          "paper": "Save It for the “Hot” Day: An LLM-Empowered Visual Analytics System for Heat Risk Management",
+          "page": 8,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "havior-topic",
+        "options": {},
+        "example": {
+          "tone": 0.93917,
+          "state": "normal",
+          "label": [
+            "High",
+            "temperature",
+            "hazard",
+            "response"
+          ]
+        },
+        "encoding": "Use a hexagonal news topic card to show the topic label, frequency intensity and interaction state.\nInterpolate RGB linearly between the light and dark endpoints of the fixed palette by intensity. Use white text when tone exceeds .56 unless excluded.\nUse border colors #343b40, #cf3b25, #ea9217 and #a6a7a9 for normal, active, selected and excluded respectively. Thicken active and selected borders. Use a grayscale fill and strikethrough for excluded topics.\nCenter the label in Arial. Support multiple lines with spacing equal to font size times 1.11.\nConstruct the background hexagon from the fixed center and two radii. Overlay the label in the foreground. Use bold text for active and selected topics.\nScope. Topic hexagon in Fig. 2. The label identifies the topic and blue-gray intensity serves as a visual proxy for frequency.\nAdditional rendering rules. For tone from 0 to 1 interpolate between the overview RGB endpoints (249,250,252) and (25,44,56). For excluded use (223,222,227) and (160,166,174). Interpolate each channel linearly between adjacent stops, round to the nearest integer and clamp out-of-range values to the nearest endpoint.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[1461.033,539.058],\"radii\":[51.686,58.899],\"fontSize\":15.314,\"countRange\":[15,1098]}. The public example uses viewBox 1404.4 475.6 112 125.357. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"tone\": number; \"state\": \"normal\" | \"active\" | \"selected\" | \"excluded\"; \"label\": Array<\"Economy\" | \"Fires\" | \"Farming\" | \"Trade\" | \"High\" | \"temperature\" | \"hazard\" | \"response\"> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {tone: number; state: \"normal\" | \"active\" | \"selected\" | \"excluded\"; label: string[]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Labels occupy one to four lines. State controls styling independently of the display proxy tone.\",\"fields\":{\"label\":{\"items\":{\"type\":\"enum\",\"values\":[\"Economy\",\"Fires\",\"Farming\",\"Trade\",\"High\",\"temperature\",\"hazard\",\"response\"]},\"maxItems\":4,\"minItems\":1,\"type\":\"array\"},\"state\":{\"type\":\"enum\",\"values\":[\"normal\",\"active\",\"selected\",\"excluded\"]},\"tone\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero intensity selects the lightest palette entry.\"}},\"fields\":{\"label\":{\"meaning\":\"News topic name with optional line breaks\",\"unit\":\"Text\"},\"state\":{\"meaning\":\"Interaction state\",\"unit\":\"Category\"},\"tone\":{\"meaning\":\"Prenormalized topic frequency intensity\",\"unit\":\"Proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "tone": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "state": {
+            "type": "enum",
+            "values": [
+              "normal",
+              "active",
+              "selected",
+              "excluded"
+            ]
+          },
+          "label": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "enum",
+              "values": [
+                "Economy",
+                "Fires",
+                "Farming",
+                "Trade",
+                "High",
+                "temperature",
+                "hazard",
+                "response"
+              ]
+            }
+          }
+        },
+        "constraints": "Labels occupy one to four lines. State controls styling independently of the display proxy tone.",
+        "states": {
+          "zero": "Zero intensity selects the lightest palette entry.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "dedf5b86fff8-p006-72ee6da733:1",
+        "referenceSource": {
+          "id": "dedf5b86fff8-p006-72ee6da733:1",
+          "paper": "Save It for the “Hot” Day: An LLM-Empowered Visual Analytics System for Heat Risk Management",
+          "page": 6,
+          "figure": 2,
+          "panel": "B1 left"
+        },
+        "referenceRectangle": [
+          502,
+          170,
+          542,
+          214
+        ],
+        "bundle": "bundles/5c351ba9390d7ff59806dcdb778e8ad66b1d020ef8aec285152e7e84be1a1eee.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "havior-topic",
+          "style": {
+            "label": [
+              "High",
+              "temperature",
+              "hazard",
+              "response"
+            ],
+            "tone": 0.93917,
+            "state": "normal",
+            "countRange": [
+              15,
+              1098
+            ],
+            "palette": "overview",
+            "frame": [
+              1404.4,
+              475.6,
+              112.0,
+              125.357
+            ],
+            "center": [
+              1461.033,
+              539.058
+            ],
+            "radii": [
+              51.686,
+              58.899
+            ],
+            "fontSize": 15.314,
+            "sourceEvidence": {
+              "fillRgb": [
+                39.0,
+                57.0,
+                67.0
+              ],
+              "edgeSupport": 140.0
+            }
+          },
+          "options": {}
+        },
+        "localAssets": [],
+        "contractSHA256": "74fe52b89df3a1117163134e4726cad207e452008daed349a916ecacb8d4e572",
+        "imageSHA256": "a7fd6c906b75ea65a53a0cb6b26787b635ea277d71c0c7cca8a7aef9d0777269"
+      }
+    }
+  }
+}

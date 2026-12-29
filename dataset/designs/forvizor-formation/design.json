@@ -1,0 +1,330 @@
+{
+  "designId": "forvizor-formation",
+  "description": {
+    "label": "ForVizor · Team formation",
+    "checkedComponent": "ForVizorFormationGlyph.vue",
+    "verifiedInstances": 6,
+    "semantics": {
+      "summary": "Dots and an outline show a football team's formation at one instant.",
+      "entity": {
+        "evidence": "paper",
+        "text": "The spatial arrangement of one team's players at a given time."
+      },
+      "fields": {
+        "display": {
+          "evidence": "observed",
+          "meaning": "Point locations measured from the published screenshot and one compatible boundary order.",
+          "unit": null
+        },
+        "originalMatchPositions": {
+          "evidence": "unknown",
+          "meaning": "Original identities, time, physical pitch coordinates, goalkeeper information and boundary algorithm.",
+          "unit": null
+        },
+        "record.boundaryPlayerIds": {
+          "evidence": "implementation",
+          "meaning": "The component input explicitly orders the player indices forming the boundary.",
+          "unit": null
+        },
+        "record.players[].x": {
+          "evidence": "paper",
+          "meaning": "Player's horizontal position in the formation.",
+          "unit": null
+        },
+        "record.players[].y": {
+          "evidence": "paper",
+          "meaning": "Player's vertical position in the formation.",
+          "unit": null
+        },
+        "record.team": {
+          "evidence": "paper",
+          "meaning": "Team identifier.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Two-dimensional point position",
+          "evidence": "paper",
+          "fields": [
+            "record.players[].x",
+            "record.players[].y"
+          ],
+          "mapping": "Each dot locates one player."
+        },
+        {
+          "channel": "Team and formation outline",
+          "evidence": "implementation",
+          "fields": [
+            "record.team",
+            "record.boundaryPlayerIds",
+            "display"
+          ],
+          "mapping": "Distinguish teams and show the outer contour. The recorded contour matches the visual evidence, but other construction orders may be possible."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Time and pitch context in the small multiples provide external references.",
+          "role": "Adjacent views"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "ForVizor: Visualizing Spatio-Temporal Team Formations in Soccer",
+          "page": 7,
+          "figure": 7,
+          "panel": "b",
+          "pdfSha256": "90454b636d7c8d9678870c528ad34a8c4708e1d1f75e86f229ae62d08557d8d8"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "forvizor-formation",
+        "options": {
+          "frame": [
+            256,
+            256
+          ],
+          "xDomain": [
+            0,
+            100
+          ],
+          "yDomain": [
+            0,
+            65
+          ],
+          "padding": 20,
+          "yDown": true,
+          "style": {
+            "nodeRadius": 7,
+            "outlineWidth": 2,
+            "nodeFill": "#666666",
+            "outlineFill": "#ffffff",
+            "outlineStroke": "#666666",
+            "teamColors": {
+              "teamA": "#94d5f0",
+              "teamB": "#ffc98f"
+            },
+            "unknownBackground": "#eeeeee"
+          }
+        },
+        "example": {
+          "id": "benchmark-formation",
+          "team": "teamB",
+          "players": [
+            {
+              "id": "p2",
+              "x": 14.527604612443312,
+              "y": 17.783213786180927
+            },
+            {
+              "id": "p3",
+              "x": 58.74466014208073,
+              "y": 10.650004639505282
+            },
+            {
+              "id": "p1",
+              "x": null,
+              "y": 35.246497820910456
+            },
+            {
+              "id": "p5",
+              "x": null,
+              "y": 29.703271351562897
+            },
+            {
+              "id": "p7",
+              "x": 27.414062463254908,
+              "y": 52.96203738869113
+            },
+            {
+              "id": "p6",
+              "x": 17.440027214663168,
+              "y": null
+            },
+            {
+              "id": "p4",
+              "x": 94.46919277255607,
+              "y": null
+            }
+          ],
+          "boundaryPlayerIds": null
+        },
+        "encoding": "Use one formation glyph to show player positions and the explicit formation boundary for one team at one instant.\nInclude the record ID only in SVG metadata.\nUse #94d5f0 for teamA, #ffc98f for teamB and #eeeeee for unknown.\nMap x=0–100 and y=0–65 to a centered region of the canvas at a uniform scale, with y increasing downward. Draw fixed-radius dark gray circles only for players with both coordinates known.\nJoin the corresponding projected points in input ID order and close the polygon. Draw it behind the players with white fill and a gray stroke. Draw it only if all boundary vertices have known coordinates.\nThe reference canvas is 256×256 with minimum margin 20 and uniform scale 2.16. The reference region starts at x=20 on the left and y=57.8 at the top. Player radius is 7 and outline width is 2. The pitch, sequence and neighboring panels are external context.\nThe following rendering rules take precedence over the summary. The background color encodes input data. Draw the data rectangle for this layer and update its fill as specified above. Do not omit it as a fixed canvas background. The public example uses viewBox 0 0 256 256. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"id\": \"benchmark-formation\"; \"team\": \"teamA\" | \"teamB\" | null; \"players\": Array<{ \"id\": \"p1\" | \"p2\" | \"p3\" | \"p4\" | \"p5\" | \"p6\" | \"p7\"; \"x\": number | null; \"y\": number | null }> | null; \"boundaryPlayerIds\": Array<\"p1\" | \"p2\" | \"p3\" | \"p4\" | \"p5\" | \"p6\" | \"p7\"> | Array<\"p1\" | \"p2\" | \"p3\" | \"p4\" | \"p5\" | \"p6\" | \"p7\"> | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { id: string; team: \"teamA\" | \"teamB\" | null; players: { id: string; x: number | null; y: number | null }[] | null; boundaryPlayerIds: string[] | null }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use only p1–p7 in this frozen configuration. Player IDs must be unique. Supply null, an empty boundary or at least three distinct vertices. With a known roster every boundary ID must occur in it. Both contract and production component validate uniqueness, minimum nonempty vertex count and known roster references.\",\"fields\":{\"boundaryPlayerIds\":{\"nullable\":true,\"type\":\"union\",\"variants\":[{\"items\":{\"type\":\"enum\",\"values\":[\"p1\",\"p2\",\"p3\",\"p4\",\"p5\",\"p6\",\"p7\"]},\"maxItems\":0,\"minItems\":0,\"type\":\"array\"},{\"items\":{\"type\":\"enum\",\"values\":[\"p1\",\"p2\",\"p3\",\"p4\",\"p5\",\"p6\",\"p7\"]},\"maxItems\":7,\"minItems\":3,\"type\":\"array\",\"uniqueItems\":true}]},\"id\":{\"type\":\"enum\",\"values\":[\"benchmark-formation\"]},\"players\":{\"items\":{\"fields\":{\"id\":{\"type\":\"enum\",\"values\":[\"p1\",\"p2\",\"p3\",\"p4\",\"p5\",\"p6\",\"p7\"]},\"x\":{\"max\":100,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"y\":{\"max\":65,\"min\":0,\"nullable\":true,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":7,\"minItems\":0,\"nullable\":true,\"sampleWithoutReplacement\":true,\"type\":\"array\",\"uniqueBy\":[\"id\"]},\"team\":{\"type\":\"enum\",\"values\":[\"teamA\",\"teamB\",null]}},\"states\":{\"empty\":\"An empty roster confirms that there are no players. An empty boundary confirms there is no outline. A known empty roster allows no vertex references.\",\"missing\":\"Reject omitted fields. Use explicit null for unknown coordinates or roster.\",\"null\":\"Gray indicates an unknown team. An unknown roster omits all player points. Unknown coordinates omit that player. Omit the polygon for an unknown boundary or any referenced player with incomplete coordinates.\",\"zero\":\"Field coordinate 0 is valid on the boundary. With zero players and no boundary show only the team background.\"},\"subsetOfKeys\":[{\"key\":\"id\",\"source\":\"players\",\"target\":\"boundaryPlayerIds\"}]},\"fields\":{\"boundaryPlayerIds\":{\"meaning\":\"Player IDs of outer vertices in traversal order around the closed boundary.\",\"unit\":\"Ordered player identifiers\"},\"id\":{\"meaning\":\"Frozen ID of this formation record.\",\"unit\":\"Label\",\"visual\":false},\"players\":{\"meaning\":\"Unique player IDs and current field coordinates. Use null for either unknown coordinate.\",\"unit\":\"Local field coordinates without physical units\"},\"team\":{\"meaning\":\"Team category selecting the fixed formation background, or null if unknown.\",\"unit\":\"Category\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "id": {
+            "type": "enum",
+            "values": [
+              "benchmark-formation"
+            ]
+          },
+          "team": {
+            "type": "enum",
+            "values": [
+              "teamA",
+              "teamB",
+              null
+            ]
+          },
+          "players": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 7,
+            "items": {
+              "type": "object",
+              "fields": {
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4",
+                    "p5",
+                    "p6",
+                    "p7"
+                  ]
+                },
+                "x": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 100,
+                  "nullable": true
+                },
+                "y": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 65,
+                  "nullable": true
+                }
+              }
+            },
+            "nullable": true,
+            "uniqueBy": [
+              "id"
+            ],
+            "sampleWithoutReplacement": true
+          },
+          "boundaryPlayerIds": {
+            "type": "union",
+            "nullable": true,
+            "variants": [
+              {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "items": {
+                  "type": "enum",
+                  "values": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4",
+                    "p5",
+                    "p6",
+                    "p7"
+                  ]
+                }
+              },
+              {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 7,
+                "items": {
+                  "type": "enum",
+                  "values": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4",
+                    "p5",
+                    "p6",
+                    "p7"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          }
+        },
+        "constraints": "Use only p1–p7 in this frozen configuration. Player IDs must be unique. Supply null, an empty boundary or at least three distinct vertices. With a known roster every boundary ID must occur in it. Both contract and production component validate uniqueness, minimum nonempty vertex count and known roster references.",
+        "states": {
+          "zero": "Field coordinate 0 is valid on the boundary. With zero players and no boundary show only the team background.",
+          "null": "Gray indicates an unknown team. An unknown roster omits all player points. Unknown coordinates omit that player. Omit the polygon for an unknown boundary or any referenced player with incomplete coordinates.",
+          "missing": "Reject omitted fields. Use explicit null for unknown coordinates or roster.",
+          "empty": "An empty roster confirms that there are no players. An empty boundary confirms there is no outline. A known empty roster allows no vertex references."
+        },
+        "subsetOfKeys": [
+          {
+            "source": "players",
+            "target": "boundaryPlayerIds",
+            "key": "id"
+          }
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "90454b636d7c-p007-75257732fd:1",
+        "referenceSource": {
+          "id": "90454b636d7c-p007-75257732fd:1",
+          "paper": "ForVizor: Visualizing Spatio-Temporal Team Formations in Soccer",
+          "page": 7,
+          "figure": 7,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          130,
+          250,
+          163,
+          279
+        ],
+        "bundle": "bundles/d94dce9bf09bcfeaa32d26764049d6e22a218a72c61d83128921eb5d39f75987.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "forvizor-formation",
+          "style": {},
+          "options": {
+            "frame": [
+              256,
+              256
+            ],
+            "xDomain": [
+              0,
+              100
+            ],
+            "yDomain": [
+              0,
+              65
+            ],
+            "padding": 20,
+            "yDown": true,
+            "style": {
+              "nodeRadius": 7,
+              "outlineWidth": 2,
+              "nodeFill": "#666666",
+              "outlineFill": "#ffffff",
+              "outlineStroke": "#666666",
+              "teamColors": {
+                "teamA": "#94d5f0",
+                "teamB": "#ffc98f"
+              },
+              "unknownBackground": "#eeeeee"
+            }
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "8a367b111b58ab669fdfe64b808342b57d96efa354f4b604937d6cac8e921006",
+        "imageSHA256": "2fe0464a444e136fe2c926d42fcee521f8fd2ccb1e915c7f6a11697615840819"
+      }
+    }
+  }
+}

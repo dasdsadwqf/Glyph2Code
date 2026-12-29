@@ -1,0 +1,143 @@
+{
+  "designId": "flow-arrow-outline",
+  "description": {
+    "label": "Flow Radar · Hollow arrows",
+    "checkedComponent": "FlowArrowGlyph.vue",
+    "verifiedInstances": 24,
+    "semantics": {
+      "summary": "White-outlined arrows on black show instantaneous flow direction for comparison with the polar time series plot.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A direction sample at one location and specified time."
+      },
+      "fields": {
+        "values.bearing": {
+          "evidence": "observed",
+          "meaning": "Arrow direction estimated using two ink thresholds on the source window. The component measures angles clockwise from 0° at the top of the screen.",
+          "unit": "Degrees"
+        },
+        "values.magnitude": {
+          "evidence": "observed",
+          "meaning": "Tail-to-tip distance obtained using two thresholds on the published image.",
+          "unit": "PDF points"
+        },
+        "values.profile": {
+          "evidence": "observed",
+          "meaning": "Draws the panel's direction samples as hollow white-outlined or solid black arrows.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Arrow direction",
+          "evidence": "paper",
+          "fields": [
+            "values.bearing"
+          ],
+          "mapping": "Direction runs from tail to tip. Each arrow represents one instantaneous direction."
+        },
+        {
+          "channel": "Displayed arrow length",
+          "evidence": "observed",
+          "fields": [
+            "values.magnitude"
+          ],
+          "mapping": "Tail-to-tip lengths are estimated from the PDF. Visible arrow lengths in the source window are approximately equal. Physical speed is unknown."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The arrow sequence in the figure establishes time order. Hollow white outlines on black and solid black arrows are styles of the published panels.",
+          "role": "Time order and original layout"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Exact measurement time, physical speed and speed units for each window are unknown.",
+          "role": "Original time and speed"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+          "page": 1,
+          "figure": 1
+        },
+        {
+          "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+          "page": 2,
+          "figure": 2
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "flow-arrow-outline",
+        "options": {},
+        "example": {
+          "bearing": 91.0715,
+          "magnitude": 23.2054
+        },
+        "encoding": "Use one arrow to show instantaneous flow direction and relative magnitude for comparison with the paper’s time series view.\nStart with a horizontal right-pointing arrow and rotate by bearing−90° about its center.\nSet total length to magnitude and use a fixed head length factor of 0.41. Use shaft and head half-width factors of 0.13 and 0.235, respectively.\nUse a black background and light arrow outline with transparent interior.\nScope. The classic instantaneous vector comparison on the right of Figure 1. Direction and length are display estimates. Physical speed and calibration are unknown.\nThe following rendering rules take precedence over the summary. The fixed full-frame background is for the source display only. Leave the root canvas transparent in the submission. Omit only the full background and retain local backplates, fills, outlines, and white marks.",
+        "input": "{ \"bearing\": number; \"magnitude\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { bearing: number; magnitude: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Finite nonnegative displayed length 0–35. Directions 0° and 360° coincide.\",\"fields\":{\"bearing\":{\"max\":360,\"min\":0,\"type\":\"number\"},\"magnitude\":{\"max\":35,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Magnitude 0 collapses the mark to the center.\"}},\"fields\":{\"bearing\":{\"meaning\":\"Vector direction clockwise from north\",\"unit\":\"Degrees\"},\"magnitude\":{\"meaning\":\"Display length for instantaneous flow strength\",\"unit\":\"Display length with unknown speed calibration\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "bearing": {
+            "type": "number",
+            "min": 0,
+            "max": 360
+          },
+          "magnitude": {
+            "type": "number",
+            "min": 0,
+            "max": 35
+          }
+        },
+        "constraints": "Finite nonnegative displayed length 0–35. Directions 0° and 360° coincide.",
+        "states": {
+          "zero": "Magnitude 0 collapses the mark to the center.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "c9dc32cfb64b-p001-1e38e38aae:16",
+        "referenceSource": {
+          "id": "c9dc32cfb64b-p001-1e38e38aae:16",
+          "paper": "Flow Radar Glyphs—Static Visualization of Unsteady Flow with Uncertainty",
+          "page": 1,
+          "figure": 1,
+          "panel": "right, index 1 panel row 1"
+        },
+        "referenceRectangle": [
+          487,
+          44,
+          551,
+          76
+        ],
+        "bundle": "bundles/247bedf5bc2463b98b6c031e046e8e7360298d00ab50b3c977c83e3a38033a3a.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "flow-arrow-outline",
+          "style": {
+            "values": {
+              "profile": "outline"
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "a9cbbcb6465adc62fe4bb714f85d819e392c5713d9c0778fd103c60cc4f22233",
+        "imageSHA256": "8329f6fd68060c86219df2a95233fb52f4ee8a688fd41bf27db78367d216d8d9"
+      }
+    }
+  }
+}

@@ -19,7 +19,7 @@ defineProps<{
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${plate.frame.join(' ')}`" role="img" aria-label="ProvenanceLens 水平位置 glyph">
+  <svg :viewBox="`0 0 ${plate.frame.join(' ')}`" role="img" aria-label="ProvenanceLens horizontal position glyph">
     <rect :width="plate.frame[0]" :height="plate.frame[1]" fill="#f7f7f7" />
     <rect :x="plate.panel[0]" :y="plate.panel[1]" :width="plate.panel[2]" :height="plate.panel[3]" fill="white" />
     <rect :x="plate.guides[valuePercent][0]" :y="plate.guideY - plate.guideHeight / 2"

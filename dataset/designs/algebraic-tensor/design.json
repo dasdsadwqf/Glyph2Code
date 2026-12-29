@@ -1,0 +1,490 @@
+{
+  "designId": "algebraic-tensor",
+  "description": {
+    "label": "Algebraic tensor transformation",
+    "checkedComponent": "AlgebraicTensorGlyph.vue",
+    "verifiedInstances": 7,
+    "semantics": {
+      "summary": "Use tensor surfaces to compare the algebraic effects of transforming data first or geometry first.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A glyph for an original tensor or one after specified operations."
+      },
+      "fields": {
+        "display.axes": {
+          "evidence": "implementation",
+          "meaning": "Assumed semiaxes for display reconstruction.",
+          "unit": null
+        },
+        "display.orientation": {
+          "evidence": "implementation",
+          "meaning": "Distinguish orientation read from the image from actual three-dimensional pose. Source model pose is a compatible assumption.",
+          "unit": "°"
+        },
+        "options.axisScale": {
+          "evidence": "implementation",
+          "meaning": "Scaling factors along eigenaxes for new records.",
+          "unit": "Dimensionless"
+        },
+        "options.gamma": {
+          "evidence": "implementation",
+          "meaning": "Sharpness control for new superquadrics.",
+          "unit": null
+        },
+        "options.operation": {
+          "evidence": "paper",
+          "meaning": "No transformation, scale the tensor first, or generate the shape before scaling.",
+          "unit": null
+        },
+        "options.shape": {
+          "evidence": "paper",
+          "meaning": "Choose ellipsoid or superquadric.",
+          "unit": null
+        },
+        "originalCamera": {
+          "evidence": "unknown",
+          "meaning": "Original camera and projection parameters.",
+          "unit": null
+        },
+        "originalLight": {
+          "evidence": "unknown",
+          "meaning": "Original material and lighting.",
+          "unit": null
+        },
+        "originalTensor": {
+          "evidence": "unknown",
+          "meaning": "Original eigenvalues and directional basis.",
+          "unit": null
+        },
+        "originalTransform": {
+          "evidence": "unknown",
+          "meaning": "Original scale factors or exact three-dimensional rotation matrix.",
+          "unit": null
+        },
+        "record.eigenvalues": {
+          "evidence": "implementation",
+          "meaning": "Three principal semiaxis magnitudes in the caller’s eigenbasis, in the record’s specified units.",
+          "unit": null
+        },
+        "record.orientation": {
+          "evidence": "implementation",
+          "meaning": "Yaw, pitch, and roll supplied by the caller.",
+          "unit": "°"
+        },
+        "absoluteEigenvalues": {
+          "evidence": "unknown",
+          "meaning": "Three original eigenvalues for the paper’s two equal-spectrum results.",
+          "unit": null
+        },
+        "tensorPhysicalUnits": {
+          "evidence": "unknown",
+          "meaning": "Physical dimensions and units of the original tensor.",
+          "unit": null
+        },
+        "publishedProjectionParameters": {
+          "evidence": "unknown",
+          "meaning": "Original projection parameters used to produce the figure.",
+          "unit": null
+        },
+        "paperDerivedSpectrum.normalizedEigenvalues": {
+          "evidence": "paper",
+          "meaning": "Three relative eigenvalues in units of the smaller, equal eigenvalues.",
+          "unit": "Dimensionless"
+        },
+        "paperIsotropicResult.construction": {
+          "evidence": "paper",
+          "meaning": "Construction sequence used in the paper to obtain a sphere with equal eigenvalues.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Body shape and axis lengths",
+          "evidence": "implementation",
+          "fields": [
+            "record.eigenvalues",
+            "options.shape",
+            "options.gamma",
+            "display.axes"
+          ],
+          "mapping": "The spectrum controls principal semiaxes. Superquadrics also depend on spectral shape and sharpness."
+        },
+        {
+          "channel": "Deformation order",
+          "evidence": "paper",
+          "fields": [
+            "options.operation",
+            "options.axisScale",
+            "record.eigenvalues"
+          ],
+          "mapping": "Scale along eigendirections. In Figure 4, transforming data first and geometry first differ for superquadrics but agree for the comparison ellipsoids."
+        },
+        {
+          "channel": "Spatial orientation",
+          "evidence": "paper",
+          "fields": [
+            "record.orientation",
+            "display.orientation"
+          ],
+          "mapping": "Figure 5 maps tensor rotation to shape rotation. The actual source rotation matrix is unknown."
+        },
+        {
+          "channel": "Body shape and axis lengths",
+          "evidence": "paper",
+          "fields": [
+            "paperDerivedSpectrum.normalizedEigenvalues",
+            "paperIsotropicResult.construction"
+          ],
+          "mapping": "Both equal-spectrum results in Figure 4 have ratios 1:1:1. Three equal relative eigenvalues produce a spherical target surface."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Shading displays three-dimensional surfaces. Equations, arrows, and neighboring figures provide comparison context.",
+          "role": "Materials and equation leaders"
+        },
+        {
+          "evidence": "inferred",
+          "role": "Sphere orientation, lighting, and outline",
+          "meaning": "The published sphere is rendered with analytic normals and a few calibration parameters. Grayscale reproduces print appearance. Lighting parameters carry no scientific meaning."
+        }
+      ],
+      "sources": [
+        {
+          "paper": "An Algebraic Process for Visualization Design",
+          "page": 5,
+          "figure": 4,
+          "pdfSha256": "a650bc9591f91003499fc8d64c1d76459975503a0dc49afb5f41f5624b7a73bd"
+        },
+        {
+          "paper": "An Algebraic Process for Visualization Design",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "a650bc9591f91003499fc8d64c1d76459975503a0dc49afb5f41f5624b7a73bd"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "algebraic-tensor",
+        "propsType": "{ record: { \"id\": \"new-spectral-record-2\"; \"eigenvalues\": [number, number, number]; \"orientation\": [number, number, number] }; context: { parameters: { \"shape\": \"superquadric\" | \"ellipsoid\"; \"operation\": \"tensor-scale\" | \"glyph-scale\"; \"axisScale\": [number, 1, 1] } }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "id": "new-spectral-record-2",
+            "eigenvalues": [
+              2,
+              1,
+              1
+            ],
+            "orientation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "context": {
+            "parameters": {
+              "shape": "superquadric",
+              "operation": "tensor-scale",
+              "axisScale": [
+                0.5,
+                1,
+                1
+              ]
+            }
+          }
+        },
+        "domain": {
+          "constraints": "Supply three eigenvalues in the original axis order. Scaling of original axis 1 may vary. Rotation is independent of the camera.",
+          "fields": {
+            "record": {
+              "fields": {
+                "eigenvalues": {
+                  "items": [
+                    {
+                      "max": 2,
+                      "min": 0.6,
+                      "type": "number"
+                    },
+                    {
+                      "max": 2,
+                      "min": 0.6,
+                      "type": "number"
+                    },
+                    {
+                      "max": 2,
+                      "min": 0.6,
+                      "type": "number"
+                    }
+                  ],
+                  "type": "tuple"
+                },
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "new-spectral-record-2"
+                  ]
+                },
+                "orientation": {
+                  "items": [
+                    {
+                      "max": 42,
+                      "min": -42,
+                      "type": "number"
+                    },
+                    {
+                      "max": 42,
+                      "min": -42,
+                      "type": "number"
+                    },
+                    {
+                      "max": 42,
+                      "min": -42,
+                      "type": "number"
+                    }
+                  ],
+                  "type": "tuple"
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {
+                "parameters": {
+                  "fields": {
+                    "axisScale": {
+                      "items": [
+                        {
+                          "max": 1.25,
+                          "min": 0.4,
+                          "type": "number"
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            1
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            1
+                          ]
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    "operation": {
+                      "type": "enum",
+                      "values": [
+                        "tensor-scale",
+                        "glyph-scale"
+                      ]
+                    },
+                    "shape": {
+                      "type": "enum",
+                      "values": [
+                        "superquadric",
+                        "ellipsoid"
+                      ]
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "states": {
+            "empty": "Reject.",
+            "missing": "Specify the spectrum, orientation, shape and transformation order.",
+            "null": "Reject.",
+            "zero": "0° is the identity rotation. Tensor scale must be positive."
+          }
+        },
+        "fields": {
+          "context.parameters": {
+            "meaning": "Shape, sharpness and operation order. Index axis scales in the caller’s original basis.",
+            "unit": "Display mode and relative scale factors"
+          },
+          "record": {
+            "meaning": "Input spectrum, three basis rotation angles and fixed identifier.",
+            "unit": "Relative eigenvalues and angles in degrees"
+          }
+        },
+        "encoding": "Both operation orders use the same effective axis lengths. Only the spectrum used to compute the superquadric exponents differs. When scaling the tensor first, sort the scaled spectrum as m≥b≥s. When rendering first, sort the original spectrum and compute the exponents, then multiply each original axis by its axisScale while preserving the original eigenbasis associations. Compute L=(m−b)/(m+b+s) and P=2(b−s)/(m+b+s). Set α=max(1−L,1−P)^γ and β=min(1−L,1−P)^γ with fixed γ=7.228262518959627. For ellipsoids use α=β=1 and the scaled axis lengths in either order. Let spow denote signed exponentiation. Use 20 latitude bands and 36 azimuthal segments. Parameterize points as [spow(sinφ,β),spow(cosφ,β)×spow(cosθ,α),spow(cosφ,β)×spow(sinθ,α)]. If P>L, first permute to [y,z,x]. In either case multiply by the corresponding ordered axis lengths and restore the original basis. Apply orientation and camera rotations in order, yaw about Y, pitch about X, and roll about Z. Use orthographic projection with x rightward and y upward. For visible faces, use smooth normals and a unit light vector in camera space. Compute brightness b=clamp(normal·light,0,1) and grayscale ambient+diffuse×b+specular×b^20. Fixed display parameters {\"ambient\":30.0,\"background\":\"#ffffff\",\"camera\":[33.532515621922855,0,22.4],\"center\":[190,190],\"diffuse\":190.0,\"frame\":[380,380],\"light\":[-0.6,0.8,1.0],\"pixelsPerUnit\":48,\"specular\":25.0}.\nScope. The operation order experiment in Figure 4(c–d). When the longest axis is shortened to match the other two equal axes, scaling the tensor before rendering produces a sphere. Rendering the superquadric before scaling its axes preserves the original surface exponents. Both orders agree for ellipsoids. The paper specifies equality relationships. Absolute units and lighting are unknown."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "new-spectral-record-2"
+                ]
+              },
+              "eigenvalues": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 0.6,
+                    "max": 2
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.6,
+                    "max": 2
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.6,
+                    "max": 2
+                  }
+                ]
+              },
+              "orientation": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": -42,
+                    "max": 42
+                  },
+                  {
+                    "type": "number",
+                    "min": -42,
+                    "max": 42
+                  },
+                  {
+                    "type": "number",
+                    "min": -42,
+                    "max": 42
+                  }
+                ]
+              }
+            }
+          },
+          "options": {
+            "type": "object",
+            "fields": {
+              "shape": {
+                "type": "enum",
+                "values": [
+                  "superquadric",
+                  "ellipsoid"
+                ]
+              },
+              "operation": {
+                "type": "enum",
+                "values": [
+                  "tensor-scale",
+                  "glyph-scale"
+                ]
+              },
+              "axisScale": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 0.4,
+                    "max": 1.25
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      1
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      1
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "constraints": "Supply three eigenvalues in the original axis order. Scaling of original axis 1 may vary. Rotation is independent of the camera.",
+        "states": {
+          "zero": "0° is the identity rotation. Tensor scale must be positive.",
+          "null": "Reject.",
+          "missing": "Specify the spectrum, orientation, shape and transformation order.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "a650bc9591f9-p005-d32d85628a:2",
+        "referenceSource": {
+          "id": "a650bc9591f9-p005-d32d85628a:2",
+          "paper": "An Algebraic Process for Visualization Design",
+          "page": 5,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          968,
+          156,
+          1037,
+          225
+        ],
+        "bundle": "bundles/59a61dc1d69bb644839a7cfd9ef3d908ca679bbfc2da15363cded8dd30307e86.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": true,
+        "payload": {
+          "design": "algebraic-tensor",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "display": null,
+              "sourceViewport": null,
+              "view": {
+                "frame": [
+                  380,
+                  380
+                ],
+                "center": [
+                  190,
+                  190
+                ],
+                "pixelsPerUnit": 48,
+                "camera": [
+                  33.532515621922855,
+                  0,
+                  22.4
+                ],
+                "light": [
+                  -0.6,
+                  0.8,
+                  1.0
+                ],
+                "ambient": 30.0,
+                "diffuse": 190.0,
+                "specular": 25.0,
+                "background": "#ffffff"
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "b25cce6fca2d0634d6465f4f66c2a51e7d0bd8a11800cc0a6df715b62d4b780c",
+        "imageSHA256": "9594c32857beb74358d86e63ac319f5a461aa606ff0b4fbfbb0ddec664d2a1c6",
+        "recordKeys": [
+          "record",
+          "options"
+        ]
+      }
+    }
+  }
+}

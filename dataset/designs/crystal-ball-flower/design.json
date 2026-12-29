@@ -1,0 +1,379 @@
+{
+  "designId": "crystal-ball-flower",
+  "description": {
+    "label": "CrystalBall · Five-petal event",
+    "checkedComponent": "CrystalBallGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "CrystalBall uses five petals to show five metrics of a candidate future event. Central text gives total related tweets. Radial red fills show relative scale positions.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A candidate event identified from social media and linked to tweets by joint mentions of a future time and place."
+      },
+      "fields": {
+        "display.values": {
+          "evidence": "observed",
+          "meaning": "Relative red fill lengths measured along the fixed figure’s axes. These fractions preserve appearance. The five original metrics were not measured.",
+          "unit": "Display fraction"
+        },
+        "record.metrics.hashtagRatio": {
+          "evidence": "paper",
+          "meaning": "Fraction of related tweets containing at least one hashtag.",
+          "unit": "0–1 ratio"
+        },
+        "record.metrics.linkRatio": {
+          "evidence": "paper",
+          "meaning": "Fraction of related tweets containing an external link.",
+          "unit": "0–1 ratio"
+        },
+        "record.metrics.npmi": {
+          "evidence": "paper",
+          "meaning": "Normalized pointwise mutual information for co-occurrence of time and location.",
+          "unit": "Dimensionless"
+        },
+        "record.metrics.tweetSimilarity": {
+          "evidence": "paper",
+          "meaning": "Mean pairwise text similarity among event tweets, reflecting content consistency. The system paper defines similarity using Levenshtein distance.",
+          "unit": "0–1 score"
+        },
+        "record.metrics.userDiversity": {
+          "evidence": "paper",
+          "meaning": "Number of distinct users in related tweets divided by total related tweets.",
+          "unit": "0–1 ratio"
+        },
+        "record.tweetCount": {
+          "evidence": "paper",
+          "meaning": "Total tweets related to the candidate event.",
+          "unit": "Edges"
+        },
+        "scales": {
+          "evidence": "implementation",
+          "meaning": "New inputs supply shared minimum and maximum values for each metric to derive 0–1 fill positions.",
+          "unit": null
+        },
+        "sourceEvidence.originalDisplayDomains": {
+          "evidence": "unknown",
+          "meaning": "Actual ranges and calibration used to render the five metrics in the experimental figure.",
+          "unit": null
+        },
+        "sourceEvidence.originalFiveMetricValues": {
+          "evidence": "unknown",
+          "meaning": "Five true metric values for the event shown in Figure 2A.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Central number",
+          "evidence": "paper",
+          "fields": [
+            "record.tweetCount"
+          ],
+          "mapping": "Central text directly reports the number of related tweets."
+        },
+        {
+          "channel": "Five clockwise directions",
+          "evidence": "observed",
+          "fields": [
+            "record.metrics.npmi",
+            "record.metrics.tweetSimilarity",
+            "record.metrics.userDiversity",
+            "record.metrics.hashtagRatio",
+            "record.metrics.linkRatio"
+          ],
+          "mapping": "Starting at 0° to the right, place NPMI, TS, UD, Hashtag, and Link in order at 72° intervals."
+        },
+        {
+          "channel": "Red and white radial fill",
+          "evidence": "paper",
+          "fields": [
+            "record.metrics.npmi",
+            "record.metrics.tweetSimilarity",
+            "record.metrics.userDiversity",
+            "record.metrics.hashtagRatio",
+            "record.metrics.linkRatio",
+            "display.values"
+          ],
+          "mapping": "The full petal contour represents the metric’s maximum scale. Red fill from the base marks its value and the white tip shows remaining length."
+        },
+        {
+          "channel": "Shared normalization for new inputs",
+          "evidence": "implementation",
+          "fields": [
+            "scales",
+            "record.metrics.npmi",
+            "record.metrics.tweetSimilarity",
+            "record.metrics.userDiversity",
+            "record.metrics.hashtagRatio",
+            "record.metrics.linkRatio"
+          ],
+          "mapping": "Map new records linearly to fill lengths using explicit bounds. Report an error for out-of-range input. Show a question mark for a petal with no value."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Two dashed gray circles help compare radial lengths. The upper left panel letter box is a publication annotation.",
+          "role": "Dashed gray circles and survey panel letter"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "In Figure 2, B–D are distinct bar charts, E shows keywords, and F opens favorites. Each is separate from the individual petal in Figure 2A.",
+          "role": "Adjacent interface regions"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "The Anchoring Effect in Decision-Making with Visual Analytics",
+          "page": 3,
+          "figure": 2
+        },
+        {
+          "paper": "CrystalBall: A Visual Analytic System for Future Event Discovery and Analysis from Social Media Data",
+          "page": 6,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "crystal-ball-flower",
+        "options": {
+          "kind": "flower",
+          "center": [
+            128.3,
+            104.6
+          ],
+          "radius": 23.7,
+          "frame": [
+            256,
+            211
+          ],
+          "fontFamily": "Arial, sans-serif",
+          "fontWeight": 700,
+          "textFill": "#161616",
+          "petals": [
+            {
+              "key": "npmi",
+              "label": "NPMI",
+              "anchor": [
+                225.5,
+                104.0
+              ]
+            },
+            {
+              "key": "tweetSimilarity",
+              "label": "TS",
+              "anchor": [
+                158.5,
+                197.5
+              ]
+            },
+            {
+              "key": "userDiversity",
+              "label": "UD",
+              "anchor": [
+                52.5,
+                158.5
+              ]
+            },
+            {
+              "key": "hashtagRatio",
+              "label": "Hashtag",
+              "anchor": [
+                48.5,
+                47.5
+              ]
+            },
+            {
+              "key": "linkRatio",
+              "label": "Link",
+              "anchor": [
+                158.5,
+                10.0
+              ]
+            }
+          ],
+          "guideRadii": [
+            2.15,
+            3.25
+          ],
+          "guideStroke": "#cccccc",
+          "guideWidth": 0.14,
+          "guideDash": ".32 .40",
+          "petalPath": "M .95 0 C 1.35 -.73 2.62 -.88 3.18 0 C 2.62 .88 1.35 .73 .95 0 Z",
+          "petalStroke": "#171214",
+          "petalFill": "#d41b44",
+          "petalEmptyFill": "#ffffff",
+          "petalWidth": 0.092,
+          "localFillStart": 1,
+          "localFillMax": 2.18,
+          "localFillHeight": 2,
+          "centerFill": "#ffecf3",
+          "centerStroke": "#171214",
+          "centerStrokeWidth": 0.091,
+          "numberSize": 19.4,
+          "labelSize": 22,
+          "labelWeight": 600
+        },
+        "example": {
+          "npmi": 0.60355,
+          "tweetSimilarity": 0.71328,
+          "userDiversity": 1.0,
+          "hashtagRatio": 0.82302,
+          "linkRatio": 0.87789,
+          "tweetCount": 17
+        },
+        "encoding": "Figure 6(A) and §6.1.2 on p. 6 of the paper. One flower represents a future event, with the related tweet count at the center. Five petal outlines indicate maximum display lengths and inner fill lengths show current values. Clockwise labels in the published example are NPMI, TS, UD, Hashtag, and Link.\nUse fixed frame and center and scale all local geometry by radius. First draw two light gray dashed reference rings using guideRadii. Arrange five petals clockwise every 72° from screen right. For each petal use petalPath as a closed white-filled outline. Clip a red horizontal rectangle starting at localFillStart with width localFillMax×metric value to the same path. Stroke the outline, cover the junctions with a pink central disk, and display tweetCount at its center. Fix the five labels’ positions, sizes, colors, and font weights according to the style. Include only the event flower in Figure 6(A). Original normalization factors and actual metrics are unknown. All five displayed values range from 0 to 1. The central number is an integer from 1 to 999. For a zero metric keep the petal outline and use zero red length. Reject missing, unknown, and null values.",
+        "input": "{ \"npmi\": number; \"tweetSimilarity\": number; \"userDiversity\": number; \"hashtagRatio\": number; \"linkRatio\": number; \"tweetCount\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { npmi: number; tweetSimilarity: number; userDiversity: number; hashtagRatio: number; linkRatio: number; tweetCount: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"All five display values lie in [0,1]. The small circle contains an integer from 1 to 999. Zero retains the petal outline with no red length. Reject missing, unknown and null values.\",\"fields\":{\"hashtagRatio\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"linkRatio\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"npmi\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"tweetCount\":{\"max\":999,\"min\":1,\"type\":\"integer\"},\"tweetSimilarity\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"userDiversity\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"All five display values lie in [0,1]. The small circle contains an integer from 1 to 999. Zero retains the petal outline with no red length. Reject missing, unknown and null values.\"}},\"fields\":{\"hashtagRatio\":{\"meaning\":\"Normalized length representing the hashtag fraction.\",\"unit\":\"Normalized display length\"},\"linkRatio\":{\"meaning\":\"Normalized length representing the link fraction.\",\"unit\":\"Normalized display length\"},\"npmi\":{\"meaning\":\"Normalized length representing normalized pointwise mutual information.\",\"unit\":\"Normalized display length\"},\"tweetCount\":{\"meaning\":\"Number of tweets related to this future event.\",\"unit\":\"Edges\"},\"tweetSimilarity\":{\"meaning\":\"Normalized length representing tweet similarity.\",\"unit\":\"Normalized display length\"},\"userDiversity\":{\"meaning\":\"Normalized length representing user diversity.\",\"unit\":\"Normalized display length\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "npmi": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "tweetSimilarity": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "userDiversity": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "hashtagRatio": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "linkRatio": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "tweetCount": {
+            "type": "integer",
+            "min": 1,
+            "max": 999
+          }
+        },
+        "constraints": "All five display values lie in [0,1]. The small circle contains an integer from 1 to 999. Zero retains the petal outline with no red length. Reject missing, unknown and null values.",
+        "states": {
+          "zero": "All five display values lie in [0,1]. The small circle contains an integer from 1 to 999. Zero retains the petal outline with no red length. Reject missing, unknown and null values.",
+          "missing": "Reject.",
+          "empty": "Reject empty records.",
+          "null": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "4a32c239fda0-p006-5cc792194a:1",
+        "referenceSource": {
+          "id": "4a32c239fda0-p006-5cc792194a:1",
+          "paper": "CrystalBall: A Visual Analytic System for Future Event Discovery and Analysis from Social Media Data",
+          "page": 6,
+          "figure": 6
+        },
+        "referenceRectangle": [
+          25,
+          63,
+          173,
+          185
+        ],
+        "bundle": "bundles/5da9720c29cc3ba76540614b1e24ede8a704dcdc874855552316ab4fb71c64c8.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "crystal-ball-flower",
+          "style": {},
+          "options": {
+            "kind": "flower",
+            "center": [
+              128.3,
+              104.6
+            ],
+            "radius": 23.7,
+            "frame": [
+              256,
+              211
+            ],
+            "fontFamily": "Arial, sans-serif",
+            "fontWeight": 700,
+            "textFill": "#161616",
+            "petals": [
+              {
+                "key": "npmi",
+                "label": "NPMI",
+                "anchor": [
+                  225.5,
+                  104.0
+                ]
+              },
+              {
+                "key": "tweetSimilarity",
+                "label": "TS",
+                "anchor": [
+                  158.5,
+                  197.5
+                ]
+              },
+              {
+                "key": "userDiversity",
+                "label": "UD",
+                "anchor": [
+                  52.5,
+                  158.5
+                ]
+              },
+              {
+                "key": "hashtagRatio",
+                "label": "Hashtag",
+                "anchor": [
+                  48.5,
+                  47.5
+                ]
+              },
+              {
+                "key": "linkRatio",
+                "label": "Link",
+                "anchor": [
+                  158.5,
+                  10.0
+                ]
+              }
+            ],
+            "guideRadii": [
+              2.15,
+              3.25
+            ],
+            "guideStroke": "#cccccc",
+            "guideWidth": 0.14,
+            "guideDash": ".32 .40",
+            "petalPath": "M .95 0 C 1.35 -.73 2.62 -.88 3.18 0 C 2.62 .88 1.35 .73 .95 0 Z",
+            "petalStroke": "#171214",
+            "petalFill": "#d41b44",
+            "petalEmptyFill": "#ffffff",
+            "petalWidth": 0.092,
+            "localFillStart": 1,
+            "localFillMax": 2.18,
+            "localFillHeight": 2,
+            "centerFill": "#ffecf3",
+            "centerStroke": "#171214",
+            "centerStrokeWidth": 0.091,
+            "numberSize": 19.4,
+            "labelSize": 22,
+            "labelWeight": 600
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "1e56b00d465ce8f26360d644b71d6e3e1411f9cc2e655faa9d20bbf9d15b04dc",
+        "imageSHA256": "6c28b7ec50e2ae7f3715f29315920bd80b2d868da61c88923614c06b5bc082e5"
+      }
+    }
+  }
+}

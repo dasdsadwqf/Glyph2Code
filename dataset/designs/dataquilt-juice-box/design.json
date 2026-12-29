@@ -1,0 +1,156 @@
+{
+  "designId": "dataquilt-juice-box",
+  "description": {
+    "label": "DataQuilt · Juice carton",
+    "checkedComponent": "DataQuiltJuiceBoxGlyph.vue",
+    "verifiedInstances": 9,
+    "semantics": {
+      "summary": "Stretch the carton body to show a value while preserving the cap, base, and straw styling.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Carton mark for a juice record from the same usability study in the third target chart."
+      },
+      "fields": {
+        "baseHeight": {
+          "evidence": "implementation",
+          "meaning": "Baseline height fitted per window in the frozen image.",
+          "unit": "PDF points"
+        },
+        "juiceId": {
+          "evidence": "observed",
+          "meaning": "Record index from 0 to 8 on the printed horizontal axis at right.",
+          "unit": null
+        },
+        "minSugar": {
+          "evidence": "implementation",
+          "meaning": "Reference sugar quantity used in the catalog reconstruction.",
+          "unit": "g"
+        },
+        "sourceEvidence.calories": {
+          "evidence": "unknown",
+          "meaning": "Actual calorie values driving carton height in the third task and the authors’ scaling factor. The target chart has no printed numeric vertical axis.",
+          "unit": null
+        },
+        "sugarGrams": {
+          "evidence": "observed",
+          "meaning": "Sugar content read from the neighboring chart. The catalog reconstruction fits carton height separately for each crop using this reading. The third task in the paper specifies calories.",
+          "unit": "g"
+        },
+        "unitsPerGram": {
+          "evidence": "implementation",
+          "meaning": "Slope used in the catalog reconstruction. Sugar above the reference amount increases body height.",
+          "unit": "PDF points/g"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Vertical stretching of the original carton body",
+          "evidence": "paper",
+          "fields": [
+            "sourceEvidence.calories"
+          ],
+          "mapping": "The paper’s third task binds juice calories to carton body height."
+        },
+        {
+          "channel": "Carton body height in the catalog reconstruction",
+          "evidence": "implementation",
+          "fields": [
+            "sugarGrams",
+            "baseHeight",
+            "minSugar",
+            "unitsPerGram"
+          ],
+          "mapping": "For the catalog instances, adjacent sugar readings and per-crop calibration reproduce the visible height. Editing sugar changes the reconstructed height. The original calorie values were unavailable. The benchmark component takes normalizedCalories."
+        },
+        {
+          "channel": "Horizontal record index in the source",
+          "evidence": "observed",
+          "fields": [
+            "juiceId"
+          ],
+          "mapping": "The chart at right places cartons left to right in record order. Individual windows omit this axis."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Shared juice carton styling drawn at fixed geometric proportions.",
+          "role": "Cap, base, straw, and uniform yellow fill"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizations",
+          "page": 8,
+          "figure": 10,
+          "pdfSha256": "bac1fe61d71417a70724c57bdc4f87b8285d322117eceaf42aa9132c0ed638d1"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "dataquilt-juice-box",
+        "options": {},
+        "example": {
+          "normalizedCalories": 0.56,
+          "juiceId": 1
+        },
+        "encoding": "The rightmost T3 panel in Figure 10. Each box represents a juice record. Stretch the box body vertically to encode calories.\nSet box height to 12.1 + 25.7 × normalizedCalories in SVG user units. This calibration maps to a synthetic display range and does not reproduce the paper’s original calorie conversion.\nThe index determines horizontal position in the original chart and does not affect the individual glyph or frame.\nUse fixed viewBox 0 0 9.2 41.6, width 6.2, left edge 0.8, and bottom anchor y=40.6. As height increases, move the box top upward and translate the cap and straw with it. Keep the gold front and side panels, dark folds, and gray straw fixed in style.",
+        "input": "{ \"normalizedCalories\": number; \"juiceId\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: QuiltCalorieRecord\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Both fields are required. The test range, base height and scaling factor are independent display conventions. Original units, intercept and absolute values are unknown.\",\"fields\":{\"juiceId\":{\"max\":8,\"min\":0,\"type\":\"integer\"},\"normalizedCalories\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Fields cannot be omitted.\",\"null\":\"Both fields must be present and non-null.\",\"zero\":\"At 0, the lower end of the test display range, the carton body remains visible. This value does not imply zero calories.\"}},\"fields\":{\"juiceId\":{\"meaning\":\"Juice ID in the full figure, used only for identification and accessibility on a single carton.\",\"unit\":\"Index\",\"visual\":false},\"normalizedCalories\":{\"meaning\":\"Normalized display value for juice calories in the synthetic evaluation range.\",\"unit\":\"Dimensionless [0,1]\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "normalizedCalories": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "juiceId": {
+            "type": "integer",
+            "min": 0,
+            "max": 8
+          }
+        },
+        "states": {
+          "zero": "At 0, the lower end of the test display range, the carton body remains visible. This value does not imply zero calories.",
+          "null": "Both fields must be present and non-null.",
+          "missing": "Fields cannot be omitted.",
+          "empty": "Reject empty records."
+        },
+        "constraints": "Both fields are required. The test range, base height and scaling factor are independent display conventions. Original units, intercept and absolute values are unknown."
+      },
+      "reference": {
+        "frozenAnchor": "bac1fe61d714-p008-cc865b9afd:19",
+        "referenceSource": {
+          "id": "bac1fe61d714-p008-cc865b9afd:19",
+          "paper": "DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizations",
+          "page": 8,
+          "figure": 10,
+          "panel": "right"
+        },
+        "referenceRectangle": [
+          972,
+          69,
+          995,
+          173
+        ],
+        "bundle": "bundles/f080fccaf77ce043ec1f1bfd2ceafcb9281d22cca29afd5a5df45e1bcab4af2b.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "dataquilt-juice-box",
+          "style": {},
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "c8821749d8334ca78fa02f39f9d600e70fe58a5a965dd285abdb57cc6bf58790",
+        "imageSHA256": "4aeaed18d4599459d70bed2643a16dfe1b74d643c2b51c37b7395b3523e858c1"
+      }
+    }
+  }
+}

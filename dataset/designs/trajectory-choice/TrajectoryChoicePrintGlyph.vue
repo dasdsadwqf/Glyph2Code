@@ -15,7 +15,7 @@ watchEffect(() => {
     element.width = width;
     element.height = height;
     const context = element.getContext('2d');
-    if (!context) throw new Error('无法绘制轨迹选项');
+    if (!context) throw new Error('Cannot draw trajectory choice');
     const image = context.createImageData(width, height);
     image.data.set(rgba);
     context.putImageData(image, 0, 0);
@@ -29,7 +29,7 @@ watchEffect(() => {
 </script>
 
 <template>
-  <canvas ref="canvas" v-show="!error" role="img" aria-label="运动轨迹选项"
+  <canvas ref="canvas" v-show="!error" role="img" aria-label="Motion trajectory options"
     data-input-kind="display-proxy" data-trajectory-state="display-observed"
     data-trajectory-print data-trajectory-duration="unknown" data-trajectory-time-units="unknown"
     data-trajectory-space-units="unknown" data-trajectory-sample-count="unknown"

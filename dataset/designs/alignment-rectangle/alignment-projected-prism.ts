@@ -42,14 +42,14 @@ function rotate([x,y]: Point, angle: number): Point {
 export function alignmentProjectedPrismGeometry(input: AlignmentProjectedPrismInput, edits: AlignmentFaceObservationEdits={}) {
   if (input?.displaySampling !== undefined
       && (input.inputKind !== 'display-proxy' || input.displaySampling !== 'native-pixel-centers')) {
-    throw Error('原生像素采样仅用于已知原栅格的图面估计。');
+    throw Error('Native pixel sampling requires estimates on a known source raster.');
   }
   let top: readonly Point[], frame: Point, bearing: number, topColor: string;
   let projection: AlignmentProjectedPrismProjection;
   let depthAngle = 0;
   if (input?.inputKind === 'display-proxy') {
     const g = alignmentFaceObservationGeometry(input.observation,edits);
-    if (g.kind !== 'complete-visible-top-face') throw Error('绘制侧面需要可核实的完整顶面。');
+    if (g.kind !== 'complete-visible-top-face') throw Error('Drawing sides requires a verifiable complete top face.');
     ({frame,bearing,points:top,color:topColor} = g);
     projection = input.projection;
     depthAngle = axial(bearing-input.observation.observedChannels.bearing+90)-90;
@@ -58,9 +58,9 @@ export function alignmentProjectedPrismGeometry(input: AlignmentProjectedPrismIn
     frame = input.frame;
     if (!point(frame) || frame.some(value => value<=0) || !point(r?.center)
         || ![r.length,r.width].every(value => Number.isFinite(value) && value>0) || r.length<r.width || !rgb(r.topColor)) {
-      throw Error('投影记录需要有效画布、中心、长宽和顶面颜色。');
+      throw Error('Projection record requires valid canvas, center, dimensions and top color.');
     }
-    if (!point(r.director) || r.director.every(value=>value===0)) throw Error('无向主向须为非零二维向量。');
+    if (!point(r.director) || r.director.every(value=>value===0)) throw Error('Unoriented principal axis requires a nonzero planar vector.');
     bearing=axial(Math.atan2(r.director[1],r.director[0])*180/Math.PI);
     topColor=r.topColor;
     const l=r.length/2,w=r.width/2;
@@ -68,26 +68,26 @@ export function alignmentProjectedPrismGeometry(input: AlignmentProjectedPrismIn
     top=corners.map(p=>translate(rotate(p,bearing),r.center));
     projection=r;
   } else {
-    throw Error('取向矩形输入须为显示估计或新的投影记录。');
+    throw Error('Oriented rectangles require display estimates or new projection records.');
   }
   if (!point(projection?.depth) || !Array.isArray(projection.sideColors) || projection.sideColors.length!==4
       || projection.sideColors.some(color=>color!==null && !rgb(color))) {
-    throw Error('侧面投影及四条顶边的侧面颜色需明确；隐藏侧允许为空值。');
+    throw Error('Specify side projections and side colors of the four top edges. Hidden sides may be null.');
   }
   const depth=rotate(projection.depth,depthAngle);
   const orientation=Math.sign(top.reduce((sum,[x,y],i)=>{
     const [u,v]=top[(i+1)%4]!;
     return sum+x*v-u*y;
   },0));
-  if (!orientation || top.some(p=>!point(p))) throw Error('投影顶面不可退化。');
+  if (!orientation || top.some(p=>!point(p))) throw Error('Projected top face must not degenerate.');
   const sides=top.flatMap((a,edge)=>{
     const b=top[(edge+1)%4]!;
     const signed=orientation*((b[1]-a[1])*depth[0]-(b[0]-a[0])*depth[1]);
     if (signed<=1e-9) return [];
     const color=projection.sideColors[edge];
-    if (!color) throw Error('具体可见侧面颜色未知，请明确提供侧面色。');
+    if (!color) throw Error('Unknown visible face color. Specify it explicitly.');
     const points=[a,b,translate(b,depth),translate(a,depth)];
-    if (points.some(p=>!point(p))) throw Error('投影侧面坐标超出可显示范围。');
+    if (points.some(p=>!point(p))) throw Error('Projected side coordinates outside display range.');
     return [{edge,color,points}];
   });
   return {frame,bearing,top,topColor,sides,depth};
@@ -100,7 +100,7 @@ export function alignmentProjectedPrismNativeRaster<
   const [width,height] = geometry.frame;
   if (![width,height].every(value => Number.isSafeInteger(value) && value > 0)
       || !Number.isSafeInteger(width*height*4)) {
-    throw Error('原生像素画布需要有效的整数宽高。');
+    throw Error('Native pixel canvas requires valid integer dimensions.');
   }
   const pixels = new Uint8ClampedArray(width*height*4).fill(255);
   const faces: {points:readonly Point[];color:string}[] = [

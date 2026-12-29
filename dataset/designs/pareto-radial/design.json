@@ -1,0 +1,278 @@
+{
+  "designId": "pareto-radial",
+  "description": {
+    "label": "Pareto SOM · Radial bars for traffic objectives",
+    "checkedComponent": "ParetoRadialGlyph.vue",
+    "verifiedInstances": 41,
+    "semantics": {
+      "summary": "Five fixed-angle sectors show the objective values of a transportation asset management investment plan. Color identifies the objective, and the normalized value and selected scale determine sector radius.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One investment plan on a multiobjective Pareto front for transportation asset management, placed on a self-organizing map in Fig. 4. Fig. 1 compares three radius scales for the same plan."
+      },
+      "fields": {
+        "data.center": {
+          "evidence": "inferred",
+          "meaning": "Center in the original crop, calibrated from a screenshot in Fig. 1 and read from the white background circle in the PDF in Fig. 4.",
+          "unit": "PDF points"
+        },
+        "data.frame": {
+          "evidence": "observed",
+          "meaning": "Crop width and height determined on the original PDF page.",
+          "unit": "PDF points"
+        },
+        "data.marker": {
+          "evidence": "paper",
+          "meaning": "Browsing state. focus highlights the selection with a yellow ring, basket adds peripheral plus signs for a plan in the selection basket, and none gives the standard appearance.",
+          "unit": "Category"
+        },
+        "data.palette[]": {
+          "evidence": "observed",
+          "meaning": "Objective sector color overrides fitted to the Fig. 1 screenshot. Fig. 4 uses the component's fixed objective palette.",
+          "unit": "RGB"
+        },
+        "data.radius": {
+          "evidence": "inferred",
+          "meaning": "Outer display radius at a normalized radius of 1, calibrated from a screenshot in Fig. 1 and read from the PDF's white background circle in Fig. 4.",
+          "unit": "PDF points"
+        },
+        "data.scale": {
+          "evidence": "paper",
+          "meaning": "proposed uses the piecewise scale in Eq. 1, sqrt the square root scale and linear the linear scale. Fig. 4 uses proposed.",
+          "unit": "Category"
+        },
+        "data.sourceEvidence.disk": {
+          "evidence": "observed",
+          "meaning": "Drawing sequence number of the white background circle in the original PDF for Fig. 4.",
+          "unit": "Index"
+        },
+        "data.sourceEvidence.figure": {
+          "evidence": "observed",
+          "meaning": "Figure number in the source publication.",
+          "unit": null
+        },
+        "data.sourceEvidence.labeledPixelOverlap": {
+          "evidence": "implementation",
+          "meaning": "Overlap between the frozen Fig. 1 input and the objective color classification of the printed figure.",
+          "unit": "Proportion"
+        },
+        "data.sourceEvidence.pageOrigin": {
+          "evidence": "observed",
+          "meaning": "Position of the crop's upper left corner on the PDF page.",
+          "unit": "PDF points"
+        },
+        "data.sourceEvidence.sectors[]": {
+          "evidence": "observed",
+          "meaning": "Original PDF drawing sequence numbers of the colored sectors in Fig. 4, ordered by the five objectives. Absent entries are null.",
+          "unit": "Index"
+        },
+        "data.values[0]": {
+          "evidence": "paper",
+          "meaning": "Normalized air quality objective. The original legend gives a maximum of 15.0 with no physical unit.",
+          "unit": "0–1 normalized value"
+        },
+        "data.values[1]": {
+          "evidence": "paper",
+          "meaning": "Normalized economic growth objective. The original legend gives a maximum of 10.00 with no physical unit.",
+          "unit": "0–1 normalized value"
+        },
+        "data.values[2]": {
+          "evidence": "paper",
+          "meaning": "Normalized cycling and walking infrastructure objective. The original unit in the Fig. 4 legend is km, with a maximum of 984 km.",
+          "unit": "0–1 normalized value"
+        },
+        "data.values[3]": {
+          "evidence": "paper",
+          "meaning": "Normalized safety objective. The original legend gives a maximum of 10.00 with no physical unit.",
+          "unit": "0–1 normalized value"
+        },
+        "data.values[4]": {
+          "evidence": "paper",
+          "meaning": "Normalized congestion relief objective. The original unit in the Fig. 4 legend is lane-km/vehicle, with a maximum of 67.0.",
+          "unit": "0–1 normalized value"
+        },
+        "source.figureOnePrintedReadouts": {
+          "evidence": "paper",
+          "meaning": "Printed raw values and normalized percentages for the plan in Fig. 1, in objective order, are 14.0/92.9%, 10.0/100%, 80.0/6.4%, 6.00/60.0% and 56.0/81.4%. The legends for the corresponding objectives in Fig. 4 give two physical units.",
+          "unit": null
+        },
+        "source.rawTAMReadouts": {
+          "evidence": "unknown",
+          "meaning": "Actual transportation objective values before normalization for each plan in Fig. 4.",
+          "unit": null
+        },
+        "source.solutionIdentity": {
+          "evidence": "unknown",
+          "meaning": "Original identifiers, decision variables or generation records of the plans shown.",
+          "unit": null
+        },
+        "source.unpublishedObjectiveScaleAndUnits": {
+          "evidence": "unknown",
+          "meaning": "Full lower and upper normalization bounds and exact transformations for each objective. Physical units for air quality, economic growth and safety are unspecified.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Fixed-angle sectors and colors",
+          "evidence": "paper",
+          "fields": [
+            "data.values[0]",
+            "data.values[1]",
+            "data.values[2]",
+            "data.values[3]",
+            "data.values[4]",
+            "data.palette[]"
+          ],
+          "mapping": "Each objective occupies 72° clockwise from twelve o'clock. Yellow represents air quality, pink economic growth, purple cycling and walking infrastructure, orange safety and green congestion relief."
+        },
+        {
+          "channel": "Sector radius",
+          "evidence": "paper",
+          "fields": [
+            "data.values[0]",
+            "data.values[1]",
+            "data.values[2]",
+            "data.values[3]",
+            "data.values[4]",
+            "data.scale",
+            "data.radius"
+          ],
+          "mapping": "For normalized value v, the piecewise relative radius is 0.6√(2v) for v < 0.5, 0.6 + (v − 0.5)/2 for 0.5 ≤ v < 0.7, and 1 − 0.3√((1 − v)/0.3) for v ≥ 0.7. In Fig. 1, sqrt makes equal-angle sector area proportional to v, and linear makes radius proportional to v."
+        },
+        {
+          "channel": "Visible sectors in the source figure",
+          "evidence": "inferred",
+          "fields": [
+            "data.sourceEvidence.sectors[]"
+          ],
+          "mapping": "In Fig. 4, measure each color's radius relative to the outer ring and invert Eq. 1 to recover the display value. Absent colors remain display zeros in the component input."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Outer-ring symbols record browsing interactions. The component generates 23 plus signs at regular angular intervals.",
+          "role": "Yellow selection ring and basket plus signs"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Provide references for the maximum display radius and objective positions.",
+          "role": "Equal-angle white guides and radial dividers"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Colored regions, maximum labels and solutions' positions on the map belong to the broader context of the self-organizing map.",
+          "role": "Map background and legend"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Self-organizing maps for multi-objective pareto frontiers",
+          "page": 4,
+          "figure": 1
+        },
+        {
+          "paper": "Self-organizing maps for multi-objective pareto frontiers",
+          "page": 5
+        },
+        {
+          "paper": "Self-organizing maps for multi-objective pareto frontiers",
+          "page": 6,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "pareto-radial",
+        "options": {},
+        "example": {
+          "values": [
+            0.929,
+            1,
+            0.064,
+            0.6,
+            0.814
+          ]
+        },
+        "encoding": "Arrange five 72° sectors clockwise starting at the top. Multiply the fixed radius by this piecewise function. On [0,.5) use .6√(2v), on [.5,.7) use .6+(v−.5)/2 and on [.7,1] use 1−.3√((1−v)/.3). Leave zero values uncolored. Use canvas 26.8×27.6, reference radius 11.86832259 and center (13.42511779,13.99955586). Assign #f1b52b, #e93b90, #7775bb, #e86727 and #45af83 in order. Draw equally spaced spokes and the outline in gray #808080 at width .177.\nScope. The example at left in Fig. 1 uses the authors' recommended scale. The five values are the actual proportions printed on the right. Use the three-part function in Eq. (1) and the same color map. Exclude the two alternative scales at right from scoring.",
+        "input": "{ \"values\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {values:[number,number,number,number,number]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Exactly five entries in [0,1]. Use the recommended scale from Fig. 1.\",\"fields\":{\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":5,\"minItems\":5,\"type\":\"array\"}},\"states\":{\"empty\":\"Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them.\",\"missing\":\"Apply component defaults to optional fields. Missing required fields invalidate the input.\",\"null\":\"Reject nulls unless explicitly allowed.\",\"zero\":\"Omit sectors with zero values. All zeros still allow reference circles and ticks.\"}},\"fields\":{\"values\":{\"meaning\":\"Normalized air quality, economic growth, cycling and walking paths, safety and congestion relief\",\"unit\":\"Proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "constraints": "Exactly five entries in [0,1]. Use the recommended scale from Fig. 1.",
+        "states": {
+          "zero": "Omit sectors with zero values. All zeros still allow reference circles and ticks.",
+          "null": "Reject nulls unless explicitly allowed.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "680f0b3b9dba-p004-4c74cc48a4:1",
+        "referenceSource": {
+          "id": "680f0b3b9dba-p004-4c74cc48a4:1",
+          "paper": "Self-organizing maps for multi-objective pareto frontiers",
+          "page": 4,
+          "figure": 1,
+          "panel": "proposed"
+        },
+        "referenceRectangle": [
+          19,
+          17,
+          86,
+          86
+        ],
+        "bundle": "bundles/3233d72bc8fe75aa17c5688ec7dcfeac71d774463f7ca9d82b43a9020d108a07.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "pareto-radial",
+          "style": {
+            "data": {
+              "center": [
+                13.425117794981816,
+                13.99955586070498
+              ],
+              "frame": [
+                26.799999999999997,
+                27.6
+              ],
+              "scale": "proposed",
+              "radius": 11.868322588012665,
+              "palette": [
+                "#f1b52b",
+                "#e93b90",
+                "#7775bb",
+                "#e86727",
+                "#45af83"
+              ],
+              "marker": "none"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "b2b0952110f7e5b9e89d17f0bd5fb2bcb5a2ab61224012aaf78bcc1a466f38e7",
+        "imageSHA256": "47b21ab67c72198ed0e86ff646eaaceb0d80f9df84e71dcd32e84edf49c7ab98"
+      }
+    }
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "designId": "dropout-study",
+  "description": {
+    "label": "DropoutSeer · Views and clicks",
+    "checkedComponent": "DropoutStudyGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Reconstruct three editable designs from DropoutSeer Figure 4, a video-level view and weekly bar and ring views.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Activity in one video or a learner subgroup’s weekly viewing, click, and assignment statistics."
+      },
+      "fields": {
+        "data.record.assignment": {
+          "evidence": "paper",
+          "meaning": "Mean and standard deviation of assignment score fractions.",
+          "unit": "Proportion"
+        },
+        "data.record.averageWatchedVideos": {
+          "evidence": "paper",
+          "meaning": "Mean number of videos watched by the subgroup.",
+          "unit": "Videos"
+        },
+        "data.record.clickCounts": {
+          "evidence": "paper",
+          "meaning": "Weekly click counts for four actions, ordered play, pause, replay, and skip in the input array.",
+          "unit": "Count"
+        },
+        "data.record.confidence": {
+          "evidence": "paper",
+          "meaning": "Subgroup confidence shown by the bar chart background. Explicit 0–1 inputs may use the component’s example grayscale.",
+          "unit": "Dimensionless"
+        },
+        "data.record.durationSeconds": {
+          "evidence": "paper",
+          "meaning": "Full duration of the individual video shown in the prototype.",
+          "unit": "Seconds"
+        },
+        "data.record.events": {
+          "evidence": "paper",
+          "meaning": "Click action and time, with optional jump target. Exact original event color-to-category correspondences are unknown.",
+          "unit": "Seconds"
+        },
+        "data.record.watchedSegments": {
+          "evidence": "paper",
+          "meaning": "Time range of a watched segment of this video.",
+          "unit": "Seconds"
+        },
+        "data.record.watchedVideoDeviation": {
+          "evidence": "paper",
+          "meaning": "Standard deviation of video counts watched by the subgroup.",
+          "unit": "Videos"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Video time axis and color blocks",
+          "evidence": "paper",
+          "fields": [
+            "data.record.durationSeconds",
+            "data.record.watchedSegments"
+          ],
+          "mapping": "Green intervals denote viewing and blank intervals skipping."
+        },
+        {
+          "channel": "Horizontal positions of click lines",
+          "evidence": "paper",
+          "fields": [
+            "data.record.events"
+          ],
+          "mapping": "Each click line is located at its video time. New records can also show supplied jump targets."
+        },
+        {
+          "channel": "Bar height or sector angle",
+          "evidence": "paper",
+          "fields": [
+            "data.record.clickCounts"
+          ],
+          "mapping": "Bar heights compare counts of four click types. Ring sector angles show their proportions."
+        },
+        {
+          "channel": "Overall group width or inner and outer radii",
+          "evidence": "paper",
+          "fields": [
+            "data.record.averageWatchedVideos",
+            "data.record.watchedVideoDeviation"
+          ],
+          "mapping": "The mean number of videos watched controls the total width of the bar group and the ring's outer radius. The standard deviation controls the inner radius."
+        },
+        {
+          "channel": "Bar chart background color",
+          "evidence": "paper",
+          "fields": [
+            "data.record.confidence"
+          ],
+          "mapping": "The paper uses background color for confidence. Higher values in component examples are darker. Original calibration is unknown."
+        },
+        {
+          "channel": "Outer arc, ticks, and dot or simplified box",
+          "evidence": "paper",
+          "fields": [
+            "data.record.assignment"
+          ],
+          "mapping": "Assignment score mean and dispersion use independent channels."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Identify the positions of color, assignment, confidence, and other channels.",
+          "role": "Published explanatory leaders and adjacent text fragments"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "DropoutSeer: Visualizing learning patterns in Massive Open Online Courses for dropout reasoning and prediction",
+          "page": 6,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "dropout-study",
+        "options": {},
+        "example": {
+          "watched": [
+            {
+              "from": 0.0,
+              "to": 0.5819935691318328
+            },
+            {
+              "from": 0.639871382636656,
+              "to": 0.7138263665594855
+            },
+            {
+              "from": 0.7781350482315113,
+              "to": 1.0
+            }
+          ],
+          "events": [
+            {
+              "kind": "rewatch",
+              "at": 0.39228295819935693,
+              "target": 0.1189710610932476
+            },
+            {
+              "kind": "pause",
+              "at": 0.454983922829582
+            },
+            {
+              "kind": "pause",
+              "at": 0.48231511254019294
+            },
+            {
+              "kind": "pause",
+              "at": 0.5088424437299035
+            },
+            {
+              "kind": "pause",
+              "at": 0.5385852090032154
+            },
+            {
+              "kind": "skip",
+              "at": 0.5755627009646302,
+              "target": 0.6495176848874598
+            },
+            {
+              "kind": "skip",
+              "at": 0.7138263665594855,
+              "target": 0.7877813504823151
+            }
+          ]
+        },
+        "encoding": "Reproduce one video glyph in Figure 4(a) on a fixed white 416×151 background. Map time by x(t)=3.0191+409.0552t, with top y≈5.1229 and bottom y≈147.1742. Fill each watched interval green #8dd3c7 between these same vertical bounds. Leave the rest blank. There is no vertical data scale. Use the at field for the top of each event line and target for the bottom. Pause endpoints share the same x. Use #fff866 for pause at width about 3.68, #fb8072 for replay and #377eb8 for skip at width about 3.95. Limit actions to these three. Exclude the play legend from other screenshots. Public click positions and colors are calibrated from the published figure. Actual times in seconds, original action logs, and learner identities are unknown. Treat nearly vertical pause lines as constant-x lines to account for antialiasing error.",
+        "input": "{ \"watched\": Array<{ \"from\": number; \"to\": number }>; \"events\": Array<{ \"kind\": \"pause\"; \"at\": number } | { \"kind\": \"rewatch\"; \"at\": number; \"target\": number } | { \"kind\": \"skip\"; \"at\": number; \"target\": number }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { watched: Array<{from:number;to:number}>; events:Array<{kind:\"pause\";at:number} | {kind:\"rewatch\"|\"skip\";at:number;target:number}> }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use a [0,1] timeline for one video. Viewing segments have positive length, run left to right and do not overlap. Pauses specify a time only. Replays jump backward and skips jump forward.\",\"fields\":{\"events\":{\"items\":{\"type\":\"union\",\"variants\":[{\"fields\":{\"at\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"kind\":{\"type\":\"enum\",\"values\":[\"pause\"]}},\"type\":\"object\"},{\"different\":[[\"at\",\"target\"]],\"fields\":{\"at\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"kind\":{\"type\":\"enum\",\"values\":[\"rewatch\"]},\"target\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"orderedKeys\":[\"target\",\"at\"],\"type\":\"object\"},{\"different\":[[\"at\",\"target\"]],\"fields\":{\"at\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"kind\":{\"type\":\"enum\",\"values\":[\"skip\"]},\"target\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"orderedKeys\":[\"at\",\"target\"],\"type\":\"object\"}]},\"maxItems\":12,\"minItems\":0,\"type\":\"array\"},\"watched\":{\"items\":{\"fields\":{\"from\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"to\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":8,\"minItems\":0,\"nonOverlapping\":{\"end\":\"to\",\"start\":\"from\"},\"type\":\"array\"}},\"states\":{\"empty\":\"The viewing segments or click list may independently be empty.\",\"missing\":\"Only pauses lack a target.\",\"null\":\"Not accepted.\",\"zero\":\"t=0 is the origin.\"}},\"fields\":{\"events\":{\"meaning\":\"Click category, original timestamp and jump destination\",\"unit\":\"Fraction of video duration\"},\"watched\":{\"meaning\":\"Viewed video intervals calibrated to the original layout\",\"unit\":\"Fraction of video duration\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "watched": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "fields": {
+                "from": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                },
+                "to": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                }
+              }
+            },
+            "nonOverlapping": {
+              "start": "from",
+              "end": "to"
+            }
+          },
+          "events": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 12,
+            "items": {
+              "type": "union",
+              "variants": [
+                {
+                  "type": "object",
+                  "fields": {
+                    "kind": {
+                      "type": "enum",
+                      "values": [
+                        "pause"
+                      ]
+                    },
+                    "at": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "fields": {
+                    "kind": {
+                      "type": "enum",
+                      "values": [
+                        "rewatch"
+                      ]
+                    },
+                    "at": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1
+                    },
+                    "target": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1
+                    }
+                  },
+                  "orderedKeys": [
+                    "target",
+                    "at"
+                  ],
+                  "different": [
+                    [
+                      "at",
+                      "target"
+                    ]
+                  ]
+                },
+                {
+                  "type": "object",
+                  "fields": {
+                    "kind": {
+                      "type": "enum",
+                      "values": [
+                        "skip"
+                      ]
+                    },
+                    "at": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1
+                    },
+                    "target": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 1
+                    }
+                  },
+                  "orderedKeys": [
+                    "at",
+                    "target"
+                  ],
+                  "different": [
+                    [
+                      "at",
+                      "target"
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "constraints": "Use a [0,1] timeline for one video. Viewing segments have positive length, run left to right and do not overlap. Pauses specify a time only. Replays jump backward and skips jump forward.",
+        "states": {
+          "zero": "t=0 is the origin.",
+          "null": "Not accepted.",
+          "missing": "Only pauses lack a target.",
+          "empty": "The viewing segments or click list may independently be empty."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "71d3e58d2fd6-p006-8586a5a061:1",
+        "referenceSource": {
+          "id": "71d3e58d2fd6-p006-8586a5a061:1",
+          "paper": "DropoutSeer: Visualizing learning patterns in Massive Open Online Courses for dropout reasoning and prediction",
+          "page": 6,
+          "figure": 4,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          145,
+          16,
+          405,
+          110
+        ],
+        "bundle": "bundles/5e39dfc959de8753cf24b44755d9ceaac08e8291af7225c843419a81e7af6308.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "dropout-study",
+          "style": {
+            "calibration": {
+              "frame": [
+                416,
+                151
+              ],
+              "sourceKey": "71d3e58d2fd6-p006-8586a5a061:1",
+              "transform": [
+                1.3152900591288528,
+                1.3152899614239104,
+                -228.47198486328125,
+                -9.34527587890625
+              ],
+              "geometry": {
+                "start": 176,
+                "length": 311,
+                "top": 11,
+                "bottom": 119
+              },
+              "paint": {
+                "watched": "#8dd3c7",
+                "pause": [
+                  "#fff866",
+                  2.8
+                ],
+                "rewatch": [
+                  "#fb8072",
+                  3
+                ],
+                "skip": [
+                  "#377eb8",
+                  3
+                ]
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "2f4ed9047375c282fa714152e72b09c5af5c07806f9b0610ff8c57d4ad0a5980",
+        "imageSHA256": "811a58997d710665f0aca5bae705852accabe82569a15e358e4ea700e4263282"
+      }
+    }
+  }
+}

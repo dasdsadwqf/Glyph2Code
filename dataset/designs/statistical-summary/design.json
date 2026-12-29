@@ -1,0 +1,284 @@
+{
+  "designId": "statistical-summary",
+  "description": {
+    "label": "MSC · Statistical summary",
+    "checkedComponent": "StatisticalSummaryGlyph.vue",
+    "verifiedInstances": 8,
+    "semantics": {
+      "summary": "A single box plot, violin plot or bullet chart combines statistics over a common data range.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Distribution summary for a set of observations, or a measure, target and contextual reference ranges for one object."
+      },
+      "fields": {
+        "bands": {
+          "evidence": "observed",
+          "meaning": "Visible endpoints of qualitative background bands in the bullet chart.",
+          "unit": "Relative display value"
+        },
+        "density": {
+          "evidence": "observed",
+          "meaning": "Ordered samples of visible positions and relative widths along the violin outline.",
+          "unit": "Relative display value"
+        },
+        "densityMax": {
+          "evidence": "implementation",
+          "meaning": "Explicit reference density used to map half-widths in the component.",
+          "unit": null
+        },
+        "domain": {
+          "evidence": "implementation",
+          "meaning": "Data axis input domain. Each fixed window uses its own normalized domain.",
+          "unit": null
+        },
+        "kind": {
+          "evidence": "implementation",
+          "meaning": "Box plot, violin plot or bullet chart layout.",
+          "unit": null
+        },
+        "measure": {
+          "evidence": "observed",
+          "meaning": "Endpoint of the short actual measure bar in a bullet chart.",
+          "unit": "Relative display value"
+        },
+        "range": {
+          "evidence": "implementation",
+          "meaning": "Canvas coordinates corresponding to both ends of the data axis.",
+          "unit": "Display coordinates"
+        },
+        "sourceEvidence.originalStatistics": {
+          "evidence": "unknown",
+          "meaning": "Actual annual income, currency, original samples and detailed whisker algorithm, or true thresholds for the bullet chart levels.",
+          "unit": null
+        },
+        "summary.high": {
+          "evidence": "observed",
+          "meaning": "Relative position of the upper whisker endpoint in the fixed window.",
+          "unit": "Relative display value"
+        },
+        "summary.low": {
+          "evidence": "observed",
+          "meaning": "Relative position of the lower whisker endpoint in the fixed window.",
+          "unit": "Relative display value"
+        },
+        "summary.median": {
+          "evidence": "observed",
+          "meaning": "Relative position of the median mark in the fixed window.",
+          "unit": "Relative display value"
+        },
+        "summary.q1": {
+          "evidence": "observed",
+          "meaning": "Relative position of the first quartile endpoint in the fixed window.",
+          "unit": "Relative display value"
+        },
+        "summary.q3": {
+          "evidence": "observed",
+          "meaning": "Relative position of the third quartile endpoint in the fixed window.",
+          "unit": "Relative display value"
+        },
+        "target": {
+          "evidence": "observed",
+          "meaning": "Target line position in the bullet chart.",
+          "unit": "Relative display value"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Axial endpoints of the box and whiskers",
+          "evidence": "observed",
+          "fields": [
+            "kind",
+            "summary.low",
+            "summary.q1",
+            "summary.median",
+            "summary.q3",
+            "summary.high",
+            "domain",
+            "range"
+          ],
+          "mapping": "Boundaries and line marks show five positions along the distribution axis. Fixed values preserve visible source geometry."
+        },
+        {
+          "channel": "Bilateral violin width and internal summary",
+          "evidence": "observed",
+          "fields": [
+            "kind",
+            "density",
+            "densityMax",
+            "summary.low",
+            "summary.q1",
+            "summary.median",
+            "summary.q3",
+            "summary.high"
+          ],
+          "mapping": "Both sides of the outline are symmetric about the main axis. Width represents relative density and the interior shows a summary of the same group."
+        },
+        {
+          "channel": "Horizontal bar, target tick and background bands",
+          "evidence": "observed",
+          "fields": [
+            "kind",
+            "measure",
+            "target",
+            "bands",
+            "domain",
+            "range"
+          ],
+          "mapping": "The narrow bar length gives the measure, the short vertical line marks the target and broad background segments provide comparison ranges."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Panel letters and shared axes belong to the parent chart. Each pay-grade income window retains its displayed axis positions. The current domains do not recover the original currency scale.",
+          "role": "Panel letters, income axis and adjacent columns"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Manipulable Semantic Components: a Computational Representation of Data Visualization Scenes",
+          "page": 3,
+          "figure": 4,
+          "pdfSha256": "f9cac1fbd889d40fbaf1b0a7456712c073814da33c1d9b1efce5ae125a77a167"
+        },
+        {
+          "paper": "Manipulable Semantic Components: a Computational Representation of Data Visualization Scenes",
+          "page": 3,
+          "figure": 5,
+          "pdfSha256": "f9cac1fbd889d40fbaf1b0a7456712c073814da33c1d9b1efce5ae125a77a167"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "statistical-summary",
+        "options": {},
+        "example": {
+          "summary": {
+            "low": 0.03152364273204904,
+            "q1": 0.23380035026269702,
+            "median": 0.43257443082311736,
+            "q3": 0.8327495621716288,
+            "high": 0.967600700525394
+          }
+        },
+        "encoding": "Use a white canvas 571 wide and 136 high. Multiply each of the five normalized values by 571 to obtain its x-coordinate. Draw a shared horizontal gray whisker line at y=63 with a cap of height 67 at each end. The orange box runs from q1 to q3 with height 99. A white median line crosses the full box. Use line width 3 and fixed colors and vertical layout.\nScope. The standalone orange horizontal box-and-whisker plot in Fig. 4(d), p. 3, scored separately from the other boxes in the panel. The five positions are normalized coordinates from the printed figure. Original samples, units and whisker endpoint rules are unknown.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":63,\"domain\":[0,1],\"range\":[0,571],\"width\":99.0,\"capWidth\":67.0,\"strokeWidth\":3.0,\"stroke\":\"#777777\",\"fill\":\"#ff7f0f\"}. The public example uses viewBox 0 0 571 136. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"summary\": { \"low\": number; \"q1\": number; \"median\": number; \"q3\": number; \"high\": number } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {summary:{low:number;q1:number;median:number;q3:number;high:number}}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Require low ≤ q1 ≤ median ≤ q3 ≤ high in the common normalized domain [0,1].\",\"fields\":{\"summary\":{\"fields\":{\"high\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"low\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"median\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"q1\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"q3\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"orderedKeys\":[\"low\",\"q1\",\"median\",\"q3\",\"high\"],\"type\":\"object\"}},\"states\":{\"empty\":\"Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them.\",\"missing\":\"Apply component defaults to optional fields. Missing required fields invalidate the input.\",\"null\":\"Reject nulls unless explicitly allowed.\",\"zero\":\"Position 0 starts the horizontal scale. Equal adjacent positions may coincide.\"}},\"fields\":{\"summary\":{\"meaning\":\"Horizontal positions of the left whisker cap, first quartile, median line, third quartile and right whisker cap\",\"unit\":\"Normalized display units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "summary": {
+            "type": "object",
+            "fields": {
+              "low": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              "q1": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              "median": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              "q3": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              "high": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            },
+            "orderedKeys": [
+              "low",
+              "q1",
+              "median",
+              "q3",
+              "high"
+            ]
+          }
+        },
+        "constraints": "Require low ≤ q1 ≤ median ≤ q3 ≤ high in the common normalized domain [0,1].",
+        "states": {
+          "zero": "Position 0 starts the horizontal scale. Equal adjacent positions may coincide.",
+          "null": "Reject nulls unless explicitly allowed.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f9cac1fbd889-p003-b20baf5daf:4",
+        "referenceSource": {
+          "id": "f9cac1fbd889-p003-b20baf5daf:4",
+          "paper": "Manipulable Semantic Components: a Computational Representation of Data Visualization Scenes",
+          "page": 3,
+          "figure": 4,
+          "panel": "d"
+        },
+        "referenceRectangle": [
+          425,
+          111,
+          563,
+          144
+        ],
+        "bundle": "bundles/246d0ef33c68fa1ac3dc37bb88ef3e992f7af7e70929268c1dc51190bfd8329d.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "statistical-summary",
+          "style": {
+            "data": {
+              "frame": [
+                571,
+                136
+              ],
+              "domain": [
+                0,
+                1
+              ],
+              "range": [
+                0,
+                571
+              ],
+              "unit": "normalized display scale; physical data not recovered",
+              "kind": "box",
+              "orientation": "horizontal",
+              "center": 63,
+              "stroke": "#777777",
+              "reference": [
+                2200,
+                0,
+                571,
+                136
+              ],
+              "atlasSize": [
+                4400,
+                1300
+              ],
+              "width": 99.0,
+              "capWidth": 67.0,
+              "strokeWidth": 3.0,
+              "fill": "#ff7f0f"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "42c0f1d2c77acf3287369eeb65c1fdc39a8ea188dfaf109eed24aae9c6c4b0db",
+        "imageSHA256": "5f091e61380ba2ca0a654bdba3b8c1d5032c78bfc6ca4f0e94e5eab689c058c4"
+      }
+    }
+  }
+}

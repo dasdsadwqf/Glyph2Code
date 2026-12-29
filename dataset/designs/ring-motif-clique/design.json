@@ -1,0 +1,257 @@
+{
+  "designId": "ring-motif-clique",
+  "description": {
+    "label": "Ring Motifs · Clique ring",
+    "checkedComponent": "RingMotifGlyph.vue",
+    "verifiedInstances": 7,
+    "semantics": {
+      "summary": "Ring area summarizes a noisy clique motif.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One clique motif in a reordered adjacency matrix. The white hole represents missing edges within the motif."
+      },
+      "fields": {
+        "color": {
+          "evidence": "paper",
+          "meaning": "Body and boundary identification colors assigned to each motif by the paper.",
+          "unit": "sRGB"
+        },
+        "coveredCells": {
+          "evidence": "observed",
+          "meaning": "Area proxy for the candidate adjacency cell count, inferred from the PDF outline.",
+          "unit": "Relative PDF area"
+        },
+        "kind": {
+          "evidence": "paper",
+          "meaning": "Select the clique outline.",
+          "unit": null
+        },
+        "pixelScale": {
+          "evidence": "implementation",
+          "meaning": "Common linear coordinate scale for reconstructing the area model.",
+          "unit": "Pixels per PDF point"
+        },
+        "presentCells": {
+          "evidence": "observed",
+          "meaning": "Area proxy for the number of present adjacency cells, equal to outer area minus hole area.",
+          "unit": "Relative PDF area"
+        },
+        "rotation": {
+          "evidence": "observed",
+          "meaning": "Rotation restoring boundary segment positions in the source layout.",
+          "unit": "Degrees"
+        },
+        "shared[].length": {
+          "evidence": "observed",
+          "meaning": "Length along the perimeter spanned by the highlighted shared boundary in the source.",
+          "unit": "Fraction of perimeter"
+        },
+        "shared[].start": {
+          "evidence": "observed",
+          "meaning": "Starting position of the shared boundary segment along the source perimeter.",
+          "unit": "Fraction of perimeter"
+        },
+        "sourceEvidence.graph": {
+          "evidence": "unknown",
+          "meaning": "Original graph data, true integer counts of candidate and present cells, vertex names and order.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Shape, colored area and hole for missing edges",
+          "evidence": "paper",
+          "fields": [
+            "kind",
+            "coveredCells",
+            "presentCells",
+            "pixelScale"
+          ],
+          "mapping": "Outer radius is √(candidate cell count/π) and hole radius is √(missing cell count/π), both times the common scale. Colored area represents present edge cells. No hole appears if no edges are missing."
+        },
+        {
+          "channel": "Perimeter interval of the highlighted boundary",
+          "evidence": "paper",
+          "fields": [
+            "shared[].start",
+            "shared[].length",
+            "rotation"
+          ],
+          "mapping": "The paper allocates peripheral regions in vertex order. Thicker strokes indicate vertices shared with other glyphs. The visible intervals are fixed here."
+        },
+        {
+          "channel": "Fill and outline colors of a motif",
+          "evidence": "paper",
+          "fields": [
+            "color"
+          ],
+          "mapping": "Color identifies the same motif in the figure and linked examples."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "These elements explain layout and relationships between modules. The glyph retains the highlighted boundaries of shared vertices.",
+          "role": "Force arrows, adjacent links and underlying matrix grid"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Noisy Graph Patterns via Ordered Matrices",
+          "page": 7,
+          "figure": 3,
+          "pdfSha256": "b3ce2855ac58061f5a186a8db62e7df1b0c895c587611f11bff17e503c7279be"
+        },
+        {
+          "paper": "Noisy Graph Patterns via Ordered Matrices",
+          "page": 9,
+          "figure": 7,
+          "pdfSha256": "b3ce2855ac58061f5a186a8db62e7df1b0c895c587611f11bff17e503c7279be"
+        },
+        {
+          "paper": "Noisy Graph Patterns via Ordered Matrices",
+          "page": 9,
+          "figure": 6,
+          "pdfSha256": "b3ce2855ac58061f5a186a8db62e7df1b0c895c587611f11bff17e503c7279be"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ring-motif-clique",
+        "options": {
+          "display": {
+            "kind": "clique",
+            "frame": [
+              167,
+              167
+            ],
+            "center": [
+              83.696044921875,
+              83.462158203125
+            ],
+            "pixelScale": 4,
+            "rotation": 0.0,
+            "color": "#1f78b4",
+            "opacity": 0.5,
+            "highlightWidth": 6.0,
+            "casingWidth": 12.0
+          },
+          "frame": [
+            -10.707829525491334,
+            -10.941716244241334,
+            188.80774889473264,
+            188.80774889473264
+          ]
+        },
+        "example": {
+          "coveredAreaUnits": 1109.3908072826835,
+          "presentAreaUnits": 1109.3908072826835,
+          "shared": {
+            "start": 0.9124756165641432,
+            "length": 0.24821210243654993
+          }
+        },
+        "encoding": "Original paper, §4.1 on p. 6 and Fig. 3(a) on p. 7. The area within the outer circle represents candidate cells, the central hole represents missing cells and the colored area corresponds to present edges. Divide the outer circumference into equal arcs in the vertex order of the original matrix.\nThe outer area is coveredAreaUnits×pixelScale² and the hole area is (coveredAreaUnits−presentAreaUnits)×pixelScale². Use the original colors and layout. Highlight an interval with a white under-stroke followed by the color of the same role. Use normalized positions clockwise from the top. A shared interval may wrap across the start and span the entire circumference. The standalone glyph excludes the external connecting bands, force arrows, figure number and variable labels in Fig. 3. Example values come from visible areas in the PDF. The actual integer edge counts and vertex IDs were not recovered.",
+        "input": "{ \"coveredAreaUnits\": number; \"presentAreaUnits\": number; \"shared\": { \"start\": number; \"length\": number } | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { coveredAreaUnits: number; presentAreaUnits: number; shared: { start: number; length: number } | null }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"0≤presentAreaUnits≤coveredAreaUnits≤1500. Normalize positions clockwise around the circle from the top. A shared interval may wrap around the origin or span a full turn.\",\"fields\":{\"coveredAreaUnits\":{\"max\":1500,\"min\":0,\"type\":\"number\"},\"presentAreaUnits\":{\"max\":1500,\"min\":0,\"type\":\"number\"},\"shared\":{\"fields\":{\"length\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"start\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"nullable\":true,\"type\":\"object\"}},\"orderedPairs\":[[\"presentAreaUnits\",\"coveredAreaUnits\"]],\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Reject.\",\"null\":\"A null shared value gives no protruding shared edge.\",\"zero\":\"Zero candidate amount gives a blank view.\"}},\"fields\":{\"coveredAreaUnits\":{\"meaning\":\"Normalized display area of candidate matrix cells.\",\"unit\":\"Relative area\"},\"presentAreaUnits\":{\"meaning\":\"Relative area of cells with existing edges.\",\"unit\":\"Relative area\"},\"shared\":{\"meaning\":\"One shared interval after assigning ordered vertices to the outer boundary.\",\"unit\":\"Normalized position\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "coveredAreaUnits": {
+            "type": "number",
+            "min": 0,
+            "max": 1500
+          },
+          "presentAreaUnits": {
+            "type": "number",
+            "min": 0,
+            "max": 1500
+          },
+          "shared": {
+            "type": "object",
+            "fields": {
+              "start": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              "length": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            },
+            "nullable": true
+          }
+        },
+        "constraints": "0≤presentAreaUnits≤coveredAreaUnits≤1500. Normalize positions clockwise around the circle from the top. A shared interval may wrap around the origin or span a full turn.",
+        "orderedPairs": [
+          [
+            "presentAreaUnits",
+            "coveredAreaUnits"
+          ]
+        ],
+        "states": {
+          "zero": "Zero candidate amount gives a blank view.",
+          "null": "A null shared value gives no protruding shared edge.",
+          "missing": "Reject.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "b3ce2855ac58-p007-8c4adb74f9:1",
+        "referenceSource": {
+          "id": "b3ce2855ac58-p007-8c4adb74f9:1",
+          "paper": "Noisy Graph Patterns via Ordered Matrices",
+          "page": 7,
+          "figure": 3,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          35,
+          181,
+          138,
+          284
+        ],
+        "bundle": "bundles/c7e8e5e8715fe723336e3527d4af0abf6f0e1cc566a416c7f156fa3f236ee754.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ring-motif-clique",
+          "style": {},
+          "options": {
+            "display": {
+              "kind": "clique",
+              "frame": [
+                167,
+                167
+              ],
+              "center": [
+                83.696044921875,
+                83.462158203125
+              ],
+              "pixelScale": 4,
+              "rotation": 0.0,
+              "color": "#1f78b4",
+              "opacity": 0.5,
+              "highlightWidth": 6.0,
+              "casingWidth": 12.0
+            },
+            "frame": [
+              -10.707829525491334,
+              -10.941716244241334,
+              188.80774889473264,
+              188.80774889473264
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "c3574502508f65225e43e8622e3b6d27d266f21e1a42197c5bf635643d50bbf5",
+        "imageSHA256": "8e4e2c5e320a9adda53369152b8589f98fbcb7d7653a48b0e4b3eb7f9145b7ba"
+      }
+    }
+  }
+}

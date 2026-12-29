@@ -11,7 +11,7 @@ export interface CasualtyData {
   reportedCounts?: Triple<number | null>;
 }
 
-export const casualtyNames = ['死亡', '受伤', '受影响'] as const;
+export const casualtyNames = ['Death', 'Injured', 'Affected'] as const;
 const exampleColors = ['#fb8072', '#bc80bd', '#8dd3c7'];
 const applicationColors = ['#ff8073', '#ba80be', '#8fd3cc'];
 

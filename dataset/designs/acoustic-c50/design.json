@@ -1,0 +1,226 @@
+{
+  "designId": "acoustic-c50",
+  "description": {
+    "label": "Acoustic clarity C50",
+    "checkedComponent": "ClarityGlyph.vue",
+    "verifiedInstances": 83,
+    "semantics": {
+      "summary": "The upper and lower semicircles show early and late sound energy reaching the listener, respectively. The hue of the lower semicircle indicates whether clarity C50 exceeds the threshold.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Clarity at one listener position under specified acoustic conditions. Figure 5 shows examples on either side of the threshold. Figure 7 compares three material conditions in one lecture hall."
+      },
+      "fields": {
+        "example": {
+          "evidence": "implementation",
+          "meaning": "Select the default display range for the legend or lecture hall scene.",
+          "unit": null
+        },
+        "observed": {
+          "evidence": "implementation",
+          "meaning": "Initially use the observed threshold category in the source window. After radius or threshold edits, compute it from the radius proxies.",
+          "unit": "Boolean category"
+        },
+        "values.earlyColor": {
+          "evidence": "observed",
+          "meaning": "Representative fill sampled from the upper semicircle in the source window.",
+          "unit": "RGB color"
+        },
+        "values.earlyRadius": {
+          "evidence": "observed",
+          "meaning": "The upper radius represents early sound energy received within 50 ms of arrival. The source window uses the measured projected radius.",
+          "unit": "Layout radius"
+        },
+        "values.flatten": {
+          "evidence": "observed",
+          "meaning": "Vertical compression reproducing the perspective projection.",
+          "unit": "Proportion"
+        },
+        "values.lateColor": {
+          "evidence": "observed",
+          "meaning": "Representative fill sampled from the lower semicircle in the source window.",
+          "unit": "RGB color"
+        },
+        "values.lateRadius": {
+          "evidence": "observed",
+          "meaning": "The lower radius represents late sound energy received after 50 ms. The source window uses the measured projected radius.",
+          "unit": "Layout radius"
+        },
+        "values.shear": {
+          "evidence": "observed",
+          "meaning": "Shear reproducing the perspective projection.",
+          "unit": "Proportion"
+        },
+        "values.sourceAbove": {
+          "evidence": "observed",
+          "meaning": "Threshold category read from the green or red lower semicircle in the source.",
+          "unit": "Boolean category"
+        },
+        "values.thresholdDb": {
+          "evidence": "paper",
+          "meaning": "Clarity threshold, 3 dB in the published figure.",
+          "unit": "dB"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Upper and lower semicircle radii",
+          "evidence": "paper",
+          "fields": [
+            "values.earlyRadius",
+            "values.lateRadius"
+          ],
+          "mapping": "The upper semicircle represents early sound energy and the lower semicircle represents late sound energy. Compare their radii to assess the energy received in each period."
+        },
+        {
+          "channel": "Lower semicircle color",
+          "evidence": "paper",
+          "fields": [
+            "values.thresholdDb",
+            "values.sourceAbove",
+            "observed",
+            "values.lateColor"
+          ],
+          "mapping": "Green indicates above the set threshold and red below. The paper tests whether C50 exceeds 3 dB. The original window prioritizes the visible category."
+        },
+        {
+          "channel": "Estimated C50 after edits",
+          "evidence": "implementation",
+          "fields": [
+            "values.earlyRadius",
+            "values.lateRadius",
+            "values.thresholdDb"
+          ],
+          "mapping": "Compute C50 as 10 log₁₀(E_early/E_late). Display radii stand in for original energies, giving a display estimate in dB."
+        },
+        {
+          "channel": "Projection viewpoint",
+          "evidence": "observed",
+          "fields": [
+            "values.flatten",
+            "values.shear"
+          ],
+          "mapping": "Compression and shear reproduce the projected semicircle geometry in the lecture hall."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Published annotations for scene comparison and listeners with problematic acoustics. The three upper panels show different material conditions.",
+          "role": "Lecture hall walls, seats, and circled A/B labels"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Figure 7 compares the listener glyphs above. The lower surface plots in Figures 8 and 9 show reflection contributions by color.",
+          "role": "Material surface heatmap"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "C50 is calculated by integrating energy at the listener position. Display orientation in a three-dimensional scene comes from projection.",
+          "role": "Glyph orientation"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Listener-based Analysis of Surface Importance for Acoustic Metrics",
+          "page": 4,
+          "figure": 5
+        },
+        {
+          "paper": "Listener-based Analysis of Surface Importance for Acoustic Metrics",
+          "page": 5,
+          "figure": 5
+        },
+        {
+          "paper": "Listener-based Analysis of Surface Importance for Acoustic Metrics",
+          "page": 5,
+          "figure": 7
+        },
+        {
+          "paper": "Listener-based Analysis of Surface Importance for Acoustic Metrics",
+          "page": 6,
+          "figure": 7
+        },
+        {
+          "paper": "Listener-based Analysis of Surface Importance for Acoustic Metrics",
+          "page": 7,
+          "figure": 7
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "acoustic-c50",
+        "options": {},
+        "example": {
+          "earlyEnergy": 116.817,
+          "lateEnergy": 31.941
+        },
+        "encoding": "Draw two semicircles on a common baseline, early arrivals above and late arrivals below. Each radius equals its corresponding input. C50 = 10 log10(earlyEnergy / lateEnergy). The lower semicircle is green only when this value is strictly greater than 3 dB and red otherwise. Use #5dbf87 above and #83ca9d or #f47960 below. Use solid colors sampled from the original color gradations. Transform the axes with y×0.9998 and x−0.0003y. Center the 252×252 viewport on (0,0).\nScope. Section 5, Figure 5 shows clarity at two listening positions. The upper and lower radii are proportional to early and late sound energy, respectively. The legend specifies green below for 10 log10(early/late)>3 dB and red otherwise. The original sound energies are unknown. The public example supplies energy proxies at a common display scale.",
+        "input": "{ \"earlyEnergy\": number; \"lateEnergy\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {earlyEnergy:number; lateEnergy:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Both finite positive inputs share a display scale. Radius is in display coordinates, without physical energy units.\",\"fields\":{\"earlyEnergy\":{\"max\":120,\"min\":1,\"type\":\"number\"},\"lateEnergy\":{\"max\":120,\"min\":1,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject. Comparing both semicircles and computing clarity requires two positive energies.\",\"missing\":\"Reject. Comparing both semicircles and computing clarity requires two positive energies.\",\"null\":\"Reject. Comparing both semicircles and computing clarity requires two positive energies.\",\"zero\":\"Reject. Comparing both semicircles and computing clarity requires two positive energies.\"}},\"fields\":{\"earlyEnergy\":{\"meaning\":\"Energy received during the first 50 ms\",\"unit\":\"Energy proxy at a common scale\"},\"lateEnergy\":{\"meaning\":\"Energy received after 50 ms\",\"unit\":\"Energy proxy at a common scale\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "earlyEnergy": {
+            "type": "number",
+            "min": 1,
+            "max": 120
+          },
+          "lateEnergy": {
+            "type": "number",
+            "min": 1,
+            "max": 120
+          }
+        },
+        "constraints": "Both finite positive inputs share a display scale. Radius is in display coordinates, without physical energy units.",
+        "states": {
+          "zero": "Reject. Comparing both semicircles and computing clarity requires two positive energies.",
+          "null": "Reject. Comparing both semicircles and computing clarity requires two positive energies.",
+          "missing": "Reject. Comparing both semicircles and computing clarity requires two positive energies.",
+          "empty": "Reject. Comparing both semicircles and computing clarity requires two positive energies."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e1db29e73470-p005-b2cbe52849:1",
+        "referenceSource": {
+          "id": "e1db29e73470-p005-b2cbe52849:1",
+          "paper": "Listener-based Analysis of Surface Importance for Acoustic Metrics",
+          "page": 5,
+          "figure": 5,
+          "panel": "left threshold example"
+        },
+        "referenceRectangle": [
+          72,
+          75,
+          223,
+          175
+        ],
+        "bundle": "bundles/c0bdcb29d5d944467e73ecdb43f84562be589034c03837a362124c3808a23794.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "acoustic-c50",
+          "style": {
+            "example": true,
+            "values": {
+              "flatten": 0.9998,
+              "shear": -0.0003,
+              "earlyColor": "#5dbf87",
+              "lateColor": "#83ca9d",
+              "sourceAbove": true
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "b0520e86dc22997f17501428ed511e3490d4775ebe8f4debf70396b405abf0e2",
+        "imageSHA256": "ec0a1632d63f915f460289dab4b03ec2cbfd75515c7da9401b9006b3ee2697c0"
+      }
+    }
+  }
+}

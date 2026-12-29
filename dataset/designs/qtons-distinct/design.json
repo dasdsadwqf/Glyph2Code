@@ -1,0 +1,156 @@
+{
+  "designId": "qtons-distinct",
+  "description": {
+    "label": "QTonS · Quantity by shape",
+    "checkedComponent": "QtonsGlyph.vue",
+    "verifiedInstances": 10,
+    "semantics": {
+      "summary": "Distinct shapes encode the signed level of one quantitative texture element on a bivariate map.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One quantitative texture element in a diverging sequence, representing a single signed level at one location."
+      },
+      "fields": {
+        "background": {
+          "evidence": "observed",
+          "meaning": "Color sampled from the yellow-green backing of the original image.",
+          "unit": "sRGB"
+        },
+        "mode": {
+          "evidence": "paper",
+          "meaning": "Use the source's distinct-shape rules.",
+          "unit": null
+        },
+        "size": {
+          "evidence": "observed",
+          "meaning": "Local size fitted to the printed marker dimensions.",
+          "unit": "Image pixels"
+        },
+        "sourceEvidence.originalScalar": {
+          "evidence": "unknown",
+          "meaning": "Original scalar, bin thresholds and value of the map's other color dimension.",
+          "unit": null
+        },
+        "value": {
+          "evidence": "inferred",
+          "meaning": "Signed ordinal level inferred from the ten printed marks, five levels per side. The convention that zero gives an empty style applies only to the component.",
+          "unit": "Display level from −1 to 1"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Black and white ink",
+          "evidence": "paper",
+          "fields": [
+            "value"
+          ],
+          "mapping": "Black indicates a value below the reference and white a value above it."
+        },
+        {
+          "channel": "Ordered outline shapes and ink area",
+          "evidence": "paper",
+          "fields": [
+            "value",
+            "mode",
+            "size"
+          ],
+          "mapping": "With increasing magnitude, use a dot, short dash, hollow ring, filled circle and diamond. Both shape and area distinguish adjacent levels."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The background in the single Fig. 1 window makes black and white marks legible. The paper also uses background color to encode another variable on bivariate maps. This window retains the printed background.",
+          "role": "Yellow-green backing and nearby symbols"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Quantitative Texton Sequences for Legible Bivariate Maps",
+          "page": 2,
+          "figure": 1,
+          "pdfSha256": "30a8084c2f70219af808b2675fabe476bcf63b56165a3d106720cb4d52e2204b"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "qtons-distinct",
+        "options": {},
+        "example": {
+          "value": -1.0
+        },
+        "encoding": "Use a graduated shape as a quantitative texture element for deviations in one variable on a bivariate map.\nUse dark gray for negative values and white for positive values. Quantize magnitude into five levels using ceil(5 × |v|). The five shapes are a dot, short dash, ring, filled circle and diamond, with increasing ink coverage at higher levels.\nKeep the background color, shape center and working cell fixed. Extend the frame to the actual stroke bounds to avoid clipping the highest level.\nScope. The original frame in Fig. 1(b) contains the highest-level diamond. Test coordinates represent synthetic signed levels. The true measure and original endpoints are unknown.\nAdditional rendering rules. Scale all dimensions below uniformly by size/100 and center all shapes symmetrically on center. Take the union of the original frame and the actual ink bounds, rounding down at the upper left and up at the lower right. Use white for positive values and #38393a for negative values. In order, draw a dot of radius 16, a 76×12.5 horizontal bar, a ring of outer diameter 90 and inner diameter 66, a disk of diameter 90 and a diamond with both diagonals of length 124. Fixed calibration {\"frame\":[138,136],\"center\":[72.5,69.5],\"size\":97.58065,\"background\":\"#b8bd4b\"}.\nThe following rendering rules take precedence over the summary. The full-frame background is for display in the original figure only. Leave the submitted root canvas transparent. Retain local fills, outlines and marks that convey state, including their white areas. The public example uses viewBox 0 0 138 136. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"value\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { value: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use finite signed coordinates only. This is an ordinal scale with unknown absolute variable units.\",\"fields\":{\"value\":{\"max\":1,\"min\":-1,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Value 0 renders only the background without a visible mark.\"}},\"fields\":{\"value\":{\"meaning\":\"Signed display coordinate relative to the reference level. Magnitude selects the ordered symbol level\",\"unit\":\"Dimensionless display coordinate from −1 to 1\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "value": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          }
+        },
+        "constraints": "Use finite signed coordinates only. This is an ordinal scale with unknown absolute variable units.",
+        "states": {
+          "zero": "Value 0 renders only the background without a visible mark.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "30a8084c2f70-p002-53f172ab6e:11",
+        "referenceSource": {
+          "id": "30a8084c2f70-p002-53f172ab6e:11",
+          "paper": "Quantitative Texton Sequences for Legible Bivariate Maps",
+          "page": 2,
+          "figure": 1,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          53,
+          191,
+          117,
+          254
+        ],
+        "bundle": "bundles/a5a6c32066a90ebfaf6ba44a113d53cb7ca217a2b209aa8d9d13e9e3bf81176f.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "qtons-distinct",
+          "style": {
+            "data": {
+              "frame": [
+                138,
+                136
+              ],
+              "reference": [
+                0,
+                129,
+                138,
+                136
+              ],
+              "mode": "distinct",
+              "center": [
+                72.5,
+                69.5
+              ],
+              "size": 97.58065,
+              "background": "#b8bd4b"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "5c325e2f0ab11a43447e473e6a253a4136fd9893ac2e3b77861cd17b36d9e746",
+        "imageSHA256": "7e11b8f72ba12f0520082442bd5bb768b56c57c94dad448bd08fe5fba3d8094c"
+      }
+    }
+  }
+}

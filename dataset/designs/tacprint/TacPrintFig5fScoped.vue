@@ -32,7 +32,7 @@ watchPostEffect(() => {
   canvas.value.width = width
   canvas.value.height = height
   const context = canvas.value.getContext('2d', { alpha: false })
-  if (!context) throw Error('TacPrint 需要 Canvas 2D')
+  if (!context) throw Error('TacPrint requires Canvas 2D')
   const data = new ImageData(width, height)
   data.data.set(renderTacPrintFig5fPublication(plan.value, false))
   context.putImageData(data, 0, 0)
@@ -40,5 +40,5 @@ watchPostEffect(() => {
 </script>
 
 <template>
-  <canvas ref="figure" role="img" aria-label="TacPrint 图5F 展开的任务注意力视图" />
+  <canvas ref="figure" role="img" aria-label="TacPrint expanded task attention view in Fig. 5F" />
 </template>

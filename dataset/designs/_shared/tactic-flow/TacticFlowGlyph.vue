@@ -11,7 +11,7 @@ const circle=computed(()=>props.data.mode==='circle'?circleParts(props.data):und
 </script>
 <template>
   <p v-if="result.error" role="status">{{result.error}}</p>
-  <svg v-else :viewBox="viewBox" role="img" aria-label="TacticFlow 战术 glyph">
+  <svg v-else :viewBox="viewBox" role="img" aria-label="TacticFlow tactic glyph">
     <rect v-bind="viewport" fill="white" />
     <g v-if="timeline && data.mode==='timeline'" :stroke="data.outline??'#858585'" :stroke-width="data.strokeWidth">
       <rect v-if="timeline.head.width>0 && timeline.head.fill!==null" v-bind="timeline.head" :fill="timeline.head.fill" data-tactic-head />

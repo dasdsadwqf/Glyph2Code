@@ -9,7 +9,7 @@ const hue = computed(() => `rgb(${encoding.value.rgb.join(',')})`);
 </script>
 
 <template>
-  <svg viewBox="-8 -8 16 16" role="img" aria-label="视觉通道排序实验 glyph" data-orderability>
+  <svg viewBox="-8 -8 16 16" role="img" aria-label="Visual channel ranking experiment glyph" data-orderability>
     <g stroke="#000" stroke-width=".2994" fill="#fff">
       <circle v-if="channel === 'value'" :r="radius" :fill="gray" />
       <circle v-else-if="channel === 'size'" :r="encoding.radius" fill="#a4a4a4" />

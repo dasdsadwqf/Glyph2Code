@@ -1,4 +1,4 @@
-export const proteinFoods=['红肉','白肉','蛋','奶','鱼','水果／蔬菜','淀粉','坚果','谷物'];
+export const proteinFoods=['Red meat','White meat','Egg','Milk','Fish','Fruit and vegetables','Starch','Nuts','Grains'];
 export interface ProteinAutoglyphData {
   frame:[number,number];
   origin:[number,number];

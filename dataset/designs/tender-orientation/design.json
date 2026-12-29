@@ -1,0 +1,150 @@
+{
+  "designId": "tender-orientation",
+  "description": {
+    "label": "Tender · Tensor orientation difference",
+    "checkedComponent": "TenderOrientationGlyph.vue",
+    "verifiedInstances": 8,
+    "semantics": {
+      "summary": "A green arc's opening angle shows the orientation difference between unit-scale tensors and its disappearance at isotropy.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A pair of synthetic axisymmetric tensors at unit scale. The blue reference stays fixed as the red tensor approaches a sphere."
+      },
+      "fields": {
+        "values.firstFa": {
+          "evidence": "paper",
+          "meaning": "Fractional anisotropy FA of the blue reference tensor. The paper's rounded spectrum yields approximately 0.7 for the example.",
+          "unit": "0–1 fraction"
+        },
+        "values.rotation": {
+          "evidence": "paper",
+          "meaning": "Relative rotation of the two principal axes in the synthetic example, derived from their orientations in the paper's two matrices. The last frame has a spherical tensor.",
+          "unit": "Degrees"
+        },
+        "values.secondFa": {
+          "evidence": "inferred",
+          "meaning": "FA of the red tensor. Intermediate steps are checked against the original green wedge angles. The paper explicitly gives zero for the last frame.",
+          "unit": "0–1 fraction"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Blue and red surface shapes",
+          "evidence": "paper",
+          "fields": [
+            "values.firstFa",
+            "values.secondFa"
+          ],
+          "mapping": "At a common unit scale, FA determines axisymmetric surface elongation. Lower FA approaches a sphere."
+        },
+        {
+          "channel": "Opening angle of the green arc",
+          "evidence": "paper",
+          "fields": [
+            "values.firstFa",
+            "values.secondFa",
+            "values.rotation"
+          ],
+          "mapping": "The paper maps scalar orientation difference to the opening angle of an arc aligned to the viewing plane. For this synthetic axisymmetric family, the difference is analytically computable. The angle falls to zero as red tensor FA decreases to zero."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Distinguish the two tensor sources.",
+          "role": "Blue and red fills"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Aid visibility and depth perception. Opening angle conveys orientation difference.",
+          "role": "Arc radius and gradient"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Glyph-Based Comparative Visualization for Diffusion Tensor Fields",
+          "page": 4,
+          "figure": null
+        },
+        {
+          "paper": "Glyph-Based Comparative Visualization for Diffusion Tensor Fields",
+          "page": 5,
+          "figure": 7
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tender-orientation",
+        "options": {},
+        "example": {
+          "firstFa": 0.7,
+          "secondFa": 0.7,
+          "rotation": 90
+        },
+        "encoding": "Use tensor shapes in two colors and an angle marker to show the relationship between two sets of orientations and anisotropies.\nAn axisymmetric spectrum determines how elongated or flattened the blue shape is. Low FA approaches a sphere. FA also contributes to the green angle mapping.\nThe other value determines how elongated or flattened the red shape is and also adjusts the angle.\nRotate the red shape in the specified viewing plane. Compute the green symmetric opening angle from the rotation and both FA values.\nComposite the blue and red triangular surface meshes by depth and add a symmetric green sector at the center using 47 as the reference radius. The current implementation uses opening angle 90×(1−√(1−√(FA₁×FA₂)×|sin θ|)) as the visual mapping for this illustration.\nThe following rendering rules take precedence over the summary. Stroke each projected facet with its own fill color at width .18. For the green mark, use a vertical gradient from y=49 to 143, running from #18866b through #05241c back to #18866b, and a #123a2e stroke of width .7. The public example uses viewBox -49 -46 98 191. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"firstFa\": number; \"secondFa\": number; \"rotation\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: TenderOrientationData (synthetic axisymmetric family in the illustration)\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"FA ranges from 0 to 1 and rotation from 0 to 180°. The implementation constructs a synthetic axisymmetric example from FA. This mapping from FA to a spectrum does not uniquely determine a real tensor.\",\"fields\":{\"firstFa\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"rotation\":{\"max\":180,\"min\":0,\"type\":\"number\"},\"secondFa\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them.\",\"missing\":\"Apply component defaults to optional fields. Missing required fields invalidate the input.\",\"null\":\"Reject nulls unless explicitly allowed.\",\"zero\":\"The green sector disappears at zero angle or if either anisotropy is zero.\"}},\"fields\":{\"firstFa\":{\"meaning\":\"Fractional anisotropy of the blue body.\",\"unit\":\"Dimensionless FA\"},\"rotation\":{\"meaning\":\"Rotation of the red tensor relative to the blue tensor.\",\"unit\":\"Degrees\"},\"secondFa\":{\"meaning\":\"Fractional anisotropy of the red body.\",\"unit\":\"Dimensionless FA\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "firstFa": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "secondFa": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "rotation": {
+            "type": "number",
+            "min": 0,
+            "max": 180
+          }
+        },
+        "constraints": "FA ranges from 0 to 1 and rotation from 0 to 180°. The implementation constructs a synthetic axisymmetric example from FA. This mapping from FA to a spectrum does not uniquely determine a real tensor.",
+        "states": {
+          "zero": "The green sector disappears at zero angle or if either anisotropy is zero.",
+          "null": "Reject nulls unless explicitly allowed.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e23865f571da-p005-e7c2821397:1",
+        "referenceSource": {
+          "id": "e23865f571da-p005-e7c2821397:1",
+          "paper": "Glyph-Based Comparative Visualization for Diffusion Tensor Fields",
+          "page": 5,
+          "figure": 7,
+          "panel": "column 1"
+        },
+        "referenceRectangle": [
+          14.49,
+          18.228,
+          89.46,
+          180.712
+        ],
+        "bundle": "bundles/10aaef46dbddac74ae83424d383765af674141a5481282e262b31fbca09dd3f2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tender-orientation",
+          "style": {
+            "values": {}
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "381ef4f1cb1d6a11f1122f019a7e3b0fe006d1d03699df789af8532da3ff2c4d",
+        "imageSHA256": "4549f7371a4fc43e87fbdd3da41119e3f7c13ed2cc308c58cf7bea0f7ebf9e70"
+      }
+    }
+  }
+}

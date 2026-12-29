@@ -1,18 +1,18 @@
 # cluster-scatter-radar
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/cluster-scatter-radar/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/cluster-scatter-radar/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `cluster-scatter-radar` · **Catalog anchor** `ed7d039a1adf-p003-73769d4da9:1`
 
-Cluster-Based Visual Abstraction for Multivariate Scatterplots, p. 3, Fig. 2, panel c，流程图数据抽象结果第 1 窗
+Cluster-Based Visual Abstraction for Multivariate Scatterplots, p. 3, Fig. 2, panel c, workflow data abstraction 1 crop
 
 **Drawing source**  [ClusterScatterGlyph.vue](../_shared/cluster-scatter/ClusterScatterGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -51,7 +51,7 @@ Cluster-Based Visual Abstraction for Multivariate Scatterplots, p. 3, Fig. 2, pa
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

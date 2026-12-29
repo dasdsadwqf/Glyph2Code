@@ -1,10 +1,10 @@
 # wildfire-flame
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/wildfire-flame/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/wildfire-flame/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `wildfire-flame` · **Catalog anchor** `71cb92cf8952-p009-9825a97634:1`
 
@@ -12,7 +12,7 @@ The Language of Infographics: Toward Understanding Conceptual Metaphor Use in Sc
 
 **Drawing source**  [WildfireFigure8Scoped.vue](WildfireFigure8Scoped.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -20,7 +20,7 @@ The Language of Infographics: Toward Understanding Conceptual Metaphor Use in Sc
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

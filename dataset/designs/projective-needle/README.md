@@ -1,10 +1,10 @@
 # projective-needle
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/projective-needle/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/projective-needle/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `projective-needle` · **Catalog anchor** `55b0624ac694-p003-c74095cd4c:1`
 
@@ -12,7 +12,7 @@ Comparison of Projective Augmented Reality Concepts to Support Medical Needle In
 
 **Drawing source**  [ProjectiveNeedleGlyph.vue](ProjectiveNeedleGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -26,7 +26,7 @@ Comparison of Projective Augmented Reality Concepts to Support Medical Needle In
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

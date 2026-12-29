@@ -17,7 +17,7 @@ const outcome = computed(() => {
 <template>
   <p v-if="!outcome.scene" role="status">{{ outcome.error }}</p>
   <svg v-else :viewBox="`0 0 ${outcome.scene.frame.join(' ')}`" role="img"
-    :aria-label="`LiveRetro 分段表现 glyph ${data.variant}`" :data-input-kind="data.inputKind"
+    :aria-label="`LiveRetro Segment performance glyph ${data.variant}`" :data-input-kind="data.inputKind"
     :data-liveretro-variant="data.variant" overflow="hidden" xmlns="http://www.w3.org/2000/svg">
     <g :transform="outcome.scene.transform || undefined">
       <template v-for="(mark, index) of outcome.scene.marks" :key="index">

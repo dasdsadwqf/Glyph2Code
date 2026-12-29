@@ -1,0 +1,220 @@
+{
+  "designId": "force-arrow",
+  "description": {
+    "label": "Sketching Uncertainty · Local force field",
+    "checkedComponent": "ForceArrowGlyph.vue",
+    "verifiedInstances": 49,
+    "semantics": {
+      "summary": "Arrows show force vectors sampled in a local force field within a three-dimensional simulation. Color represents force magnitude.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One local force vector sample in the arrow plot of Fig. 7. The paper uses local force fields to test obstacle stability."
+      },
+      "fields": {
+        "data.bearing": {
+          "evidence": "inferred",
+          "meaning": "Projected screen bearing from arrow tail to tip, with zero pointing right. The original three-dimensional vector is unknown.",
+          "unit": "Degrees"
+        },
+        "data.endAspect": {
+          "evidence": "inferred",
+          "meaning": "Axis ratio of the elliptical end faces.",
+          "unit": "Proportion"
+        },
+        "data.forceLevel": {
+          "evidence": "inferred",
+          "meaning": "Relative position on the current color scale from 0–1. Historical values are estimated from visible hues. Original forces, physical units and the authors' transfer function are unknown.",
+          "unit": "Proportion"
+        },
+        "data.frame": {
+          "evidence": "implementation",
+          "meaning": "Local crop frame.",
+          "unit": "Display coordinate units"
+        },
+        "data.headLength": {
+          "evidence": "inferred",
+          "meaning": "Projected arrowhead length parameter.",
+          "unit": "Display coordinate units"
+        },
+        "data.headRadius": {
+          "evidence": "inferred",
+          "meaning": "Transverse radius at the arrowhead base for rendering.",
+          "unit": "Display coordinate units"
+        },
+        "data.light": {
+          "evidence": "inferred",
+          "meaning": "Shadow, midtone and highlight brightness settings for the gradient.",
+          "unit": "Proportion"
+        },
+        "data.saturation": {
+          "evidence": "inferred",
+          "meaning": "Gradient color saturation.",
+          "unit": "Proportion"
+        },
+        "data.shaftLength": {
+          "evidence": "inferred",
+          "meaning": "Projected cylindrical shaft length parameter.",
+          "unit": "Display coordinate units"
+        },
+        "data.shaftRadius": {
+          "evidence": "inferred",
+          "meaning": "Transverse shaft radius for rendering.",
+          "unit": "Display coordinate units"
+        },
+        "data.tail": {
+          "evidence": "observed",
+          "meaning": "Projected tail position in the current crop. The original scene coordinates are unknown.",
+          "unit": "Display coordinate units"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Arrow tail position and bearing",
+          "evidence": "paper",
+          "fields": [
+            "data.tail",
+            "data.bearing"
+          ],
+          "mapping": "The arrow depicts force at one point. Its tail locates the projected sample and its tip indicates projected direction."
+        },
+        {
+          "channel": "Color",
+          "evidence": "paper",
+          "fields": [
+            "data.forceLevel"
+          ],
+          "mapping": "The paper maps force magnitude to color through a transfer function. The reproduction uses relative display values to decrease hue by 130° from 126°, crossing zero on the color wheel."
+        },
+        {
+          "channel": "Screen projection of the three-dimensional arrow",
+          "evidence": "inferred",
+          "fields": [
+            "data.shaftLength",
+            "data.headLength",
+            "data.shaftRadius",
+            "data.headRadius",
+            "data.endAspect"
+          ],
+          "mapping": "Approximate the cylindrical shaft and conical head in screen space. The paper explicitly encodes force magnitude by color and provides no calibration between projected length and force."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The black arrow adjusts overall field strength and the pink handle adjusts the radius of influence. Both are interactive controls.",
+          "role": "Black arrow and pink handle"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The paper explicitly identifies this label as the overall radius of influence.",
+          "role": "Radius 38.2 m label"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Provide context for position, projection and occlusion.",
+          "role": "Obstacles, terrain and surroundings"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "Approximate the projected arrow's highlights, shadows and composition.",
+          "role": "Shading, saturation and frame"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Sketching Uncertainty into Simulations",
+          "page": 5,
+          "figure": 7
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "force-arrow",
+        "options": {},
+        "example": {
+          "bearing": 56.338,
+          "forceLevel": 0.1846
+        },
+        "encoding": "Rotate about the fixed tail by bearing degrees, measured clockwise from 0° at right. Draw the shaft as a rectangle of half-height shaftRadius with a half-ellipse at each end. The vertical radius equals the shaft radius and the horizontal radius is that radius times endAspect. Center the head at the end of the shaft with vertical radius h=headRadius and horizontal radius hr=h×endAspect. If head length L≤hr, draw just this ellipse. Otherwise join its tangent points (hr²/L, ±h×sqrt(1−(hr/L)²)) to (L,0) and close the base along the rear elliptical arc. Set hue to (126−130×forceLevel+360) mod 360. Convert HSV to sRGB. Use value stops [.9main,.96bright,main,.91dark] at [0,.26,.56,1] for the shaft and [main,bright,.98main,.88dark] at [0,.30,.53,1] for the head. Overlay a radial highlight on the head with value bright+.05, saturation multiplied by .9, center (.91,.41), radius .56 and opacity fading from .7 to 0. Expand the transparent canvas to contain the entire mark. Fixed geometry and colors {\"endAspect\":0.8325,\"frame\":[15,16],\"headLength\":4.192,\"headRadius\":4.495,\"light\":[0.6118,0.7373,0.7882],\"saturation\":0.6275,\"shaftLength\":6.19,\"shaftRadius\":1.769,\"tail\":[5.535,6.825]}.\nScope. Detail of the arrow plot in Fig. 7 and accompanying text. Arrow orientation encodes the projected two-dimensional direction and hue encodes relative force level. Display dimensions and lighting are fixed.",
+        "input": "{ \"bearing\": number; \"forceLevel\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {bearing:number;forceLevel:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Vary only projected direction and relative force level. Keep geometric length, lighting and tail position as estimated from the published instance.\",\"fields\":{\"bearing\":{\"max\":180,\"min\":-180,\"type\":\"number\"},\"forceLevel\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject missing required fields.\",\"null\":\"Reject\",\"zero\":\"Zero relative force gives the green endpoint. 0° points right.\"}},\"fields\":{\"bearing\":{\"meaning\":\"Direction in the projection plane\",\"unit\":\"SVG degrees\"},\"forceLevel\":{\"meaning\":\"Relative force level controlling display color\",\"unit\":\"Normalized proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "bearing": {
+            "type": "number",
+            "min": -180,
+            "max": 180
+          },
+          "forceLevel": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Vary only projected direction and relative force level. Keep geometric length, lighting and tail position as estimated from the published instance.",
+        "states": {
+          "zero": "Zero relative force gives the green endpoint. 0° points right.",
+          "null": "Reject",
+          "missing": "Reject missing required fields.",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "b732dd9dbce3-p005-c4482eb2d3:2",
+        "referenceSource": {
+          "id": "b732dd9dbce3-p005-c4482eb2d3:2",
+          "paper": "Sketching Uncertainty into Simulations",
+          "page": 5,
+          "figure": 7,
+          "panel": "local force-field arrows"
+        },
+        "referenceRectangle": [
+          37,
+          37,
+          42,
+          42
+        ],
+        "bundle": "bundles/528d150e857720f8605a9539edd415e86e4365d3770981fee2879923a2b25932.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "force-arrow",
+          "style": {
+            "data": {
+              "frame": [
+                15,
+                16
+              ],
+              "tail": [
+                5.535,
+                6.825
+              ],
+              "shaftRadius": 1.769,
+              "headRadius": 4.495,
+              "endAspect": 0.8325,
+              "saturation": 0.6275,
+              "light": [
+                0.6118,
+                0.7373,
+                0.7882
+              ],
+              "headLength": 4.192,
+              "shaftLength": 6.19
+            },
+            "fitViewport": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "2540f8ed1d7cbd83fd8a8b8697f78232457d1b4738f4f39a607fd7138d824394",
+        "imageSHA256": "3bc60446e9c7c1ee09267417014bcb9fdb499ed2f67bfb7bae674148e5910dcb"
+      }
+    }
+  }
+}

@@ -25,14 +25,14 @@ export function strainPrintFaces(surface: StrainPrintSurface) {
       !Number.isFinite(d.highlightExponent) || d.highlightExponent <= 0 ||
       (d.lighting !== undefined && d.lighting !== 'opposed-quantized') ||
       !Number.isInteger(d.intervals) || d.intervals < 3 || d.intervals > 96) {
-    throw Error('椭球印刷参数无效');
+    throw Error('Invalid printed ellipsoid parameters');
   }
   const rowX = d.axes.map(axis => axis[0]);
   const rowY = d.axes.map(axis => axis[1]);
   const [ax, bx, cx] = rowX;
   const [ay, by, cy] = rowY;
   if (!Math.hypot(bx! * cy! - cx! * by!, cx! * ay! - ax! * cy!, ax! * by! - bx! * ay!)) {
-    throw Error('椭球印刷投影须覆盖二维');
+    throw Error('The printed ellipsoid projection must span two dimensions');
   }
   const n = d.intervals;
   const opposed = d.lighting === 'opposed-quantized';
@@ -56,7 +56,7 @@ export function strainPrintFaces(surface: StrainPrintSurface) {
       const highlight = dot(d.highlight, lightingNormal);
       const specular = opposed ? Math.abs(highlight) : Math.max(0, highlight);
       const shade = 89 + Math.max(0, dot(d.diffuse, lightingNormal)) + d.highlightIntensity * specular ** d.highlightExponent;
-      if (!Number.isFinite(shade)) throw Error('椭球印刷光照超出范围');
+      if (!Number.isFinite(shade)) throw Error('Printed ellipsoid lighting out of range');
       const gray = opposed ? Math.round(shade * 63 / 255) * 255 / 63 : shade;
       faces.push({
         points: [a[slot], a[next], b[next], b[slot]].join(' '),

@@ -1,0 +1,228 @@
+{
+  "designId": "glyphcreator-cancer",
+  "description": {
+    "label": "GlyphCreator · Cancer risk",
+    "checkedComponent": "GlyphCreatorCancer.vue",
+    "verifiedInstances": 19,
+    "semantics": {
+      "summary": "Sector bars and an inner risk disk compare cancer statistics for one region.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A region's 2020 cancer summary and its visualization options in the case study."
+      },
+      "fields": {
+        "barHeight": {
+          "evidence": "implementation",
+          "meaning": "Sector bar height scale for this display option.",
+          "unit": "Display coordinates"
+        },
+        "cases": {
+          "evidence": "paper",
+          "meaning": "Percentages of new cases attributable to each of the five selected cancers.",
+          "unit": "Percentage"
+        },
+        "heights": {
+          "evidence": "observed",
+          "meaning": "Reference radial bar heights estimated from one display option.",
+          "unit": "Relative bar height"
+        },
+        "name": {
+          "evidence": "paper",
+          "meaning": "Region name used for data binding.",
+          "unit": null
+        },
+        "populationRatio": {
+          "evidence": "paper",
+          "meaning": "Ratio of new cases to the region's total population.",
+          "unit": "Percentage"
+        },
+        "radius": {
+          "evidence": "observed",
+          "meaning": "Reference disk radius for this display option.",
+          "unit": "Display coordinates"
+        },
+        "risk": {
+          "evidence": "paper",
+          "meaning": "Risk of developing cancer before age 75.",
+          "unit": "Percentage"
+        },
+        "riskColor": {
+          "evidence": "observed",
+          "meaning": "Risk color anchors selected for this display option.",
+          "unit": "sRGB"
+        },
+        "sourceEvidence.optionSliders": {
+          "evidence": "unknown",
+          "meaning": "Exact exploratory inputs for each option, tool slider states and original color scale function.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Angular width and radial height of annular bars",
+          "evidence": "implementation",
+          "fields": [
+            "cases",
+            "heights",
+            "barHeight"
+          ],
+          "mapping": "The paper uses bars surrounding the inner disk to show case shares by cancer type. The component allocates sectors by the relative shares of the five types and recalibrates bar heights using an editable scale."
+        },
+        {
+          "channel": "Inner disk size and fill",
+          "evidence": "paper",
+          "fields": [
+            "populationRatio",
+            "radius",
+            "risk",
+            "riskColor"
+          ],
+          "mapping": "Disk size indicates new cases relative to total population. Disk color indicates cancer risk before age 75."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Screenshot positions, option grid, palette controls, bar gaps and start and end angles belong to the design layout.",
+          "role": "Option margins, rotations and interface"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "GlyphCreator: Towards Example-based Automatic Generation of Circular Glyphs",
+          "page": 6,
+          "figure": 7,
+          "pdfSha256": "e8415bb5f6a1e316e159017ccfae5e44790b18619ff68ba934748c1752ae8594"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "glyphcreator-cancer",
+        "options": {},
+        "example": {
+          "cases": [
+            16.8,
+            4.1,
+            8.4,
+            3,
+            2.9
+          ],
+          "risk": 13.7,
+          "populationRatio": 0.83
+        },
+        "encoding": "Africa preview in Fig. 7(e). Each glyph represents a region. See Fig. 2(a2) for the published data. Fix the center at (61.47,239.04) on a nominal white 300×423 frame. Arrange positive case counts clockwise from −89.12°. Subtract 0.79° per gap between adjacent slots from the total span of 179.5°, then allocate the remainder in proportion to the five counts. Omit zero slots. The outer ring has inner radius 167.4 and fixed outer radii 233.635090, 181.089982, 198.784598, 177.797682, 176.564566 in slot order. The angular spans can be checked directly against the figure. Each slot retains its visible radial depth as a fixed layout parameter. Use #c61c1d for the red ring. Draw the center disk with radius 54.47×populationRatio/0.83. At risk=13.7% use #da84a1. From this point interpolate each channel linearly toward #fff9fb at 0% or #940032 at 100%. These radius and color conversions calibrate the display for this reference task. The paper provides only the binding rules and example values for Africa. For extreme layouts expand the viewBox outward only as required by the resulting paths and center disk, retaining world coordinates. Exclude orange interaction arrows and data handles.",
+        "input": "{ \"cases\": Array<0 | number>; \"risk\": number; \"populationRatio\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { cases:[number,number,number,number,number]; risk:number; populationRatio:number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Five fixed cancer slots with percentages of 0 or [0.05,20]. Normalize the outer ring by their sum. Risk lies in [0,100] and population percentage in [0,0.93].\",\"fields\":{\"cases\":{\"items\":{\"type\":\"union\",\"variants\":[{\"type\":\"enum\",\"values\":[0]},{\"max\":20,\"min\":0.05,\"type\":\"number\"}]},\"maxItems\":5,\"minItems\":5,\"type\":\"array\"},\"populationRatio\":{\"max\":0.93,\"min\":0,\"type\":\"number\"},\"risk\":{\"max\":100,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Require all three fields.\",\"null\":\"Reject.\",\"zero\":\"Omit zero-case slots. Five zeros remove the outer ring. Zero population share removes the central circle.\"}},\"fields\":{\"cases\":{\"meaning\":\"New cases in each of five cancer categories as a percentage of all cancer cases, in source order\",\"unit\":\"Percentage\"},\"populationRatio\":{\"meaning\":\"New cancer cases divided by local population\",\"unit\":\"Percentage\"},\"risk\":{\"meaning\":\"Overall cancer risk before age 75\",\"unit\":\"Percentage\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "cases": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "union",
+              "variants": [
+                {
+                  "type": "enum",
+                  "values": [
+                    0
+                  ]
+                },
+                {
+                  "type": "number",
+                  "min": 0.05,
+                  "max": 20
+                }
+              ]
+            }
+          },
+          "risk": {
+            "type": "number",
+            "min": 0,
+            "max": 100
+          },
+          "populationRatio": {
+            "type": "number",
+            "min": 0,
+            "max": 0.93
+          }
+        },
+        "constraints": "Five fixed cancer slots with percentages of 0 or [0.05,20]. Normalize the outer ring by their sum. Risk lies in [0,100] and population percentage in [0,0.93].",
+        "states": {
+          "zero": "Omit zero-case slots. Five zeros remove the outer ring. Zero population share removes the central circle.",
+          "null": "Reject.",
+          "missing": "Require all three fields.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e8415bb5f6a1-p006-d45808d003:2",
+        "referenceSource": {
+          "id": "e8415bb5f6a1-p006-d45808d003:2",
+          "paper": "GlyphCreator: Towards Example-based Automatic Generation of Circular Glyphs",
+          "page": 6,
+          "figure": 7,
+          "panel": "e"
+        },
+        "referenceRectangle": [
+          290,
+          100,
+          390,
+          241
+        ],
+        "bundle": "bundles/609e368f7c467b53c873bc67e06c0aaf577ca7ccf068857424794fe3b1ef6397.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "glyphcreator-cancer",
+          "style": {
+            "data": {
+              "name": "Africa",
+              "frame": [
+                300,
+                423
+              ],
+              "center": [
+                61.47,
+                239.04
+              ],
+              "radius": 54.47,
+              "base": 167.4,
+              "barHeight": 59.86,
+              "start": -89.12,
+              "span": 179.5,
+              "gap": 0.79,
+              "riskColor": "#da84a1",
+              "barColor": "#c61c1d",
+              "sourceCases": [
+                16.8,
+                4.1,
+                8.4,
+                3,
+                2.9
+              ],
+              "radialFactors": [
+                1.1065,
+                0.2287,
+                0.5243,
+                0.1737,
+                0.1531
+              ]
+            },
+            "autoExtent": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ebaa288b51528f15a531748401ec9a2a506da8750151d3bf5fdf65f901e090f8",
+        "imageSHA256": "29d889d6a2606cd4cd54281dc484b3d83cd2f290bb109f9120cb808d24a2cbbb"
+      }
+    }
+  }
+}

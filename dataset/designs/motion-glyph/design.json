@@ -1,0 +1,1036 @@
+{
+  "designId": "motion-glyph",
+  "description": {
+    "label": "MotionGlyphs · Individuals and groups",
+    "checkedComponent": "MotionGlyphView.vue",
+    "verifiedInstances": 43,
+    "semantics": {
+      "summary": "A disk center and directional arrow describe a moving entity or group. Surrounding marks summarize links to other entities. Internal marks show member positions and network structure.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A moving individual or aggregate group at a selected time step in the prototype. Fig. 5 also shows early designs for nested groups and two individual ego networks."
+      },
+      "fields": {
+        "data.appearance": {
+          "evidence": "implementation",
+          "meaning": "Screenshot, published schematic and outer network settings selecting palettes, ring strokes and arrow templates.",
+          "unit": "Category"
+        },
+        "data.arrowPlacement": {
+          "evidence": "implementation",
+          "meaning": "Explicit radial arrow setting used for nested glyphs.",
+          "unit": "Category"
+        },
+        "data.bands[]": {
+          "evidence": "inferred",
+          "meaning": "Clockwise ring color intensities. Historical screenshots use 36 equally spaced angular samples. The component leaves null entries blank.",
+          "unit": "0–1 normalized value or null"
+        },
+        "data.center": {
+          "evidence": "observed",
+          "meaning": "Main disk center coordinates within the local crop. The prototype places groups at their spatial centroid.",
+          "unit": "Display pixels"
+        },
+        "data.coreRatio": {
+          "evidence": "observed",
+          "meaning": "Inner radius as a fraction of outer radius.",
+          "unit": "Proportion"
+        },
+        "data.direction": {
+          "evidence": "inferred",
+          "meaning": "Direction fitted to the original black arrow. In screenshots 0 degrees points right and angles increase clockwise. Schematic variants rotate relative to their arrow templates.",
+          "unit": "Degrees"
+        },
+        "data.edges[].from": {
+          "evidence": "inferred",
+          "meaning": "Start node index for a visible link.",
+          "unit": "Index"
+        },
+        "data.edges[].strength": {
+          "evidence": "inferred",
+          "meaning": "Normalized link color intensity fitted to visible colors.",
+          "unit": "0–1 normalized value"
+        },
+        "data.edges[].to": {
+          "evidence": "inferred",
+          "meaning": "End node index for a visible link.",
+          "unit": "Index"
+        },
+        "data.frame": {
+          "evidence": "observed",
+          "meaning": "Width and height of the fixed screenshot crop.",
+          "unit": "Display pixels"
+        },
+        "data.ink": {
+          "evidence": "implementation",
+          "meaning": "Display intensity multiplier shared by ring samples and edge colors.",
+          "unit": "Multiplier"
+        },
+        "data.nested[]": {
+          "evidence": "inferred",
+          "meaning": "Four fitted subglyphs in the left panel of Fig. 5, each with local position, size, core color, arrow angle and ring array.",
+          "unit": null
+        },
+        "data.nodeRadius": {
+          "evidence": "implementation",
+          "meaning": "Node disk size relative to outer radius. Zero hides the disk while allowing links to remain.",
+          "unit": "Multiples of outer radius"
+        },
+        "data.nodes[].muted": {
+          "evidence": "implementation",
+          "meaning": "Whether this node is individually visible. Its position remains available for edges.",
+          "unit": null
+        },
+        "data.nodes[].speed": {
+          "evidence": "inferred",
+          "meaning": "Normalized node color proxy. Internal group members may use it for speed. In the center panel of Fig. 5 the authors use it to match outer link weight colors.",
+          "unit": "0–1 normalized value"
+        },
+        "data.nodes[].x": {
+          "evidence": "inferred",
+          "meaning": "Horizontal offset of a visible internal or peripheral node from the glyph center, normalized by outer radius.",
+          "unit": "Multiples of outer radius"
+        },
+        "data.nodes[].y": {
+          "evidence": "inferred",
+          "meaning": "Vertical offset of a visible internal or peripheral node from the glyph center, normalized by outer radius.",
+          "unit": "Multiples of outer radius"
+        },
+        "data.radius": {
+          "evidence": "observed",
+          "meaning": "Outer radius of the main disk in local crop coordinates. The prototype sets group size by node count. Historical inputs use visible size.",
+          "unit": "Display pixels"
+        },
+        "data.scale": {
+          "evidence": "implementation",
+          "meaning": "Display multiplier applied to the outer radius.",
+          "unit": "Multiplier"
+        },
+        "data.sourceEvidence": {
+          "evidence": "implementation",
+          "meaning": "Existing calibration metadata identifying the figure, frame or schematic source.",
+          "unit": null
+        },
+        "data.sourceOrigin": {
+          "evidence": "observed",
+          "meaning": "Raster crop origin from the earlier calibration record for source registration.",
+          "unit": "Image pixels"
+        },
+        "data.speed": {
+          "evidence": "inferred",
+          "meaning": "Normalized core color. Fig. 3 uses speed. The group core represents the mean attribute. Current values are inferred from published colors.",
+          "unit": "0–1 normalized value"
+        },
+        "source.originalClusteringAndScale": {
+          "evidence": "unknown",
+          "meaning": "Actual group membership, user settings and color scaling parameters.",
+          "unit": null
+        },
+        "source.originalMoverIDsAndPositions": {
+          "evidence": "unknown",
+          "meaning": "Original moving entity identities, positions per frame and actual trajectories for the published crops.",
+          "unit": null
+        },
+        "source.originalNetworkWeightsAndTopology": {
+          "evidence": "unknown",
+          "meaning": "Original network links, complete topology, similarity weights and normalization bounds of the published data.",
+          "unit": null
+        },
+        "source.originalSpeedAndDirection": {
+          "evidence": "unknown",
+          "meaning": "Absolute speeds, original directions and physical scales corresponding to the figure.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Center color",
+          "evidence": "paper",
+          "fields": [
+            "data.speed"
+          ],
+          "mapping": "Fig. 3 shows speed from low to high in blue through red. Core color represents the group mean of the selected attribute. The component accepts a normalized color proxy. Physical speeds are unknown."
+        },
+        {
+          "channel": "Arrow orientation",
+          "evidence": "paper",
+          "fields": [
+            "data.direction",
+            "data.arrowPlacement"
+          ],
+          "mapping": "An arrow indicates individual motion direction or mean group direction in the prototype. Calibrate its direction against the original arrow in the crop."
+        },
+        {
+          "channel": "Outer ring angular intervals and intensity",
+          "evidence": "paper",
+          "fields": [
+            "data.bands[]",
+            "data.ink",
+            "data.appearance"
+          ],
+          "mapping": "Intervals represent link directions. The paper colors them by median link weight within each interval. The adjustable default is 12 sectors of 30 degrees. Historical components use 36 equally spaced samples to reproduce fixed crops."
+        },
+        {
+          "channel": "Internal group network",
+          "evidence": "paper",
+          "fields": [
+            "data.nodes[].x",
+            "data.nodes[].y",
+            "data.nodes[].speed",
+            "data.edges[].from",
+            "data.edges[].to",
+            "data.edges[].strength"
+          ],
+          "mapping": "Internal nodes retain their relative positions. Node color encodes the selected attribute and edge color encodes weight. The current layout and intensities are fitted to the visible regions."
+        },
+        {
+          "channel": "Group position and size",
+          "evidence": "paper",
+          "fields": [
+            "data.center",
+            "data.radius",
+            "data.scale"
+          ],
+          "mapping": "The prototype places groups at spatial centroids and normalizes size by group node count. Historical instances directly edit measured positions and radii."
+        },
+        {
+          "channel": "Nested member glyphs",
+          "evidence": "paper",
+          "fields": [
+            "data.nested[]"
+          ],
+          "mapping": "The early group design at left in Fig. 5 arranges member glyphs inside the group core, retaining local direction and attribute displays."
+        },
+        {
+          "channel": "Positions and links in the peripheral ego network",
+          "evidence": "paper",
+          "fields": [
+            "data.nodes[].x",
+            "data.nodes[].y",
+            "data.nodes[].speed",
+            "data.edges[].from",
+            "data.edges[].to"
+          ],
+          "mapping": "The center panel of Fig. 5 places neighbors by distance and direction. Dot color represents the corresponding link weight. The right panel adds links among neighbors. Inputs use radius-normalized coordinates and color proxies."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Annotations in Figs. 4 and 5 explain directions, attributes and glyph structure. The component draws only data marks and their outlines.",
+          "role": "Explanatory leaders, endpoints and dimension brackets"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Time navigation, filters, event notes and magnification frames in Fig. 3 provide system or publication context.",
+          "role": "Screenshot navigation controls and magnification marks"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "Borders and crops separate display regions and locate instances.",
+          "role": "Borders and local crops"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "MotionGlyphs: Visual Abstraction of Spatio-Temporal Networks in Collective Animal Behavior",
+          "page": 5,
+          "figure": 3
+        },
+        {
+          "paper": "MotionGlyphs: Visual Abstraction of Spatio-Temporal Networks in Collective Animal Behavior",
+          "page": 6,
+          "figure": 4
+        },
+        {
+          "paper": "MotionGlyphs: Visual Abstraction of Spatio-Temporal Networks in Collective Animal Behavior",
+          "page": 7
+        },
+        {
+          "paper": "MotionGlyphs: Visual Abstraction of Spatio-Temporal Networks in Collective Animal Behavior",
+          "page": 8,
+          "figure": 5
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "motion-glyph",
+        "options": {
+          "nativeCalibration": {
+            "shape": [
+              21.849680179709015,
+              21.23857525573771,
+              18.659166094074813,
+              11.306748224210777,
+              0.5558560183332445,
+              0.6761711100671417,
+              0.6162763328868152,
+              1.5258498631178339,
+              24.832224794312026,
+              18.139101151861173,
+              3.7819174933188826,
+              0.5963696592550953,
+              24.768657160698602,
+              13.213897662224067,
+              18.527838234947765,
+              30.69793880911509,
+              1.706745366429154,
+              0.4395143537425383,
+              0.5473103602305103
+            ],
+            "observed": {
+              "speed": 0.69,
+              "direction": 87,
+              "scale": 1,
+              "bands": [
+                0.84,
+                0.4967,
+                0.7167,
+                0.8167,
+                0.4933,
+                0.7967,
+                0.7667,
+                0.4933,
+                0.8633,
+                0.7367,
+                0.1167,
+                0.3267,
+                0.5233,
+                0.1033,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                0.1367,
+                0.5133,
+                0.4967,
+                0.6467
+              ],
+              "line": {
+                "from": [
+                  0.16,
+                  -0.43
+                ],
+                "to": [
+                  -0.17,
+                  0.43
+                ],
+                "strength": 0.84
+              }
+            },
+            "anchorColors": [
+              [
+                66.84050918588018,
+                85.64367327090326,
+                94.97219647874944
+              ],
+              [
+                110.91574192001663,
+                123.59294846244075,
+                129.52078467029713
+              ],
+              [
+                68.27813284390754,
+                86.58464247910453,
+                96.42910065591289
+              ],
+              [
+                66.15029825145417,
+                84.89435271977821,
+                92.5047821104558
+              ],
+              [
+                109.71164825775475,
+                122.56816432068229,
+                129.70231770228963
+              ],
+              [
+                66.47803549984914,
+                84.95454579632093,
+                93.44633405963428
+              ],
+              [
+                64.92940529606612,
+                83.19054296919248,
+                93.29834744192607
+              ],
+              [
+                111.70994765744716,
+                124.35020763539409,
+                129.97490275422058
+              ],
+              [
+                67.59617642936085,
+                86.25189058591349,
+                95.13032277998842
+              ],
+              [
+                51.4560002070086,
+                72.18000047371594,
+                81.51726739042934
+              ],
+              [
+                195.29096125837447,
+                198.3934684581657,
+                201.5981225803175
+              ],
+              [
+                175.20296284070392,
+                181.75973315246884,
+                184.63562655703208
+              ],
+              [
+                64.5655664332332,
+                83.31077185512399,
+                92.62666210782632
+              ],
+              [
+                184.57876938187053,
+                189.41399996177438,
+                192.6987553783333
+              ],
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              [
+                170.53800446981668,
+                177.22004035453156,
+                180.90313591206777
+              ],
+              [
+                79.22950160735067,
+                96.60203067417719,
+                104.8105264294811
+              ],
+              [
+                107.65284433491952,
+                121.6219246771664,
+                127.54788975844754
+              ],
+              [
+                68.47064327308583,
+                85.73138602535816,
+                95.5538025996417
+              ]
+            ],
+            "speedPalette": [
+              [
+                33,
+                111,
+                170
+              ],
+              [
+                70,
+                153,
+                199
+              ],
+              [
+                147,
+                195,
+                222
+              ],
+              [
+                216,
+                232,
+                241
+              ],
+              [
+                247,
+                247,
+                247
+              ],
+              [
+                250,
+                219,
+                199
+              ],
+              [
+                244,
+                162,
+                126
+              ],
+              [
+                212,
+                91,
+                72
+              ],
+              [
+                170,
+                48,
+                53
+              ]
+            ],
+            "linkPalette": [
+              [
+                229,
+                233,
+                232
+              ],
+              [
+                150,
+                164,
+                167
+              ],
+              [
+                98,
+                113,
+                120
+              ],
+              [
+                75,
+                95,
+                104
+              ],
+              [
+                50,
+                72,
+                84
+              ]
+            ],
+            "paint": {
+              "background": [
+                244.05975564186133,
+                243.98340433851993,
+                240.08089141785493
+              ],
+              "arrow": [
+                0.0,
+                0.0,
+                0.4341069094219563
+              ],
+              "ringPaper": [
+                251.19312398917427,
+                251.12181819669215,
+                250.6570302972976
+              ],
+              "outline": [
+                9.964392464727993,
+                2.2624467022838894,
+                0.0
+              ],
+              "core": [
+                245.92016930909253,
+                189.2802533944253,
+                161.31336422408341
+              ],
+              "coreOutline": [
+                33.76473639108732,
+                38.41311996900588,
+                39.396520068321585
+              ],
+              "line": [
+                130.77711231612557,
+                112.67511104478639,
+                106.24889616474631
+              ]
+            }
+          }
+        },
+        "example": {
+          "speed": 0.69,
+          "direction": 87,
+          "scale": 1,
+          "bands": [
+            0.84,
+            0.4967,
+            0.7167,
+            0.8167,
+            0.4933,
+            0.7967,
+            0.7667,
+            0.4933,
+            0.8633,
+            0.7367,
+            0.1167,
+            0.3267,
+            0.5233,
+            0.1033,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            0.1367,
+            0.5133,
+            0.4967,
+            0.6467
+          ],
+          "line": {
+            "from": [
+              0.16,
+              -0.43
+            ],
+            "to": [
+              -0.17,
+              0.43
+            ],
+            "strength": 0.84
+          }
+        },
+        "encoding": "Use a 44×48 canvas. All fixed calibration parameters come from options.nativeCalibration. In order, shape gives center x/y, outer and center circle radii, center stroke width, outer and center edge blur scales, reference arrow axis in radians, distances of arrow tip and base from the center, half-base width, arrow edge blur scale, x/y coordinates of both endpoints, inner line width, inner line edge blur scale and outer circle stroke width. Scale all positions about the center by scale. Multiply all three stroke widths by scale and keep edge blur scales fixed. direction is a clockwise angle in degrees. Add its angular difference from observed.direction to the reference arrow axis. For the inner line start with the calibrated endpoints, add each input endpoint's coordinate difference from its observed counterpart times the outer radius, then apply the overall scale. Draw the arrow, outer disk background, direction sectors, outer outline, center disk, center outline and inner line in that order. Unfilled intervals retain the outer ring background. Arrange 36 bins clockwise from the right at 10° each. Use round line caps. Determine coverage from the standard normal cumulative distribution evaluated at the ratio of signed boundary distance to the corresponding edge blur scale. Interpolate linearly between adjacent equally spaced RGB stops. For the center, intervals and inner line with published colors, apply color difference corrections at their respective reference display values. Reduce correction weight linearly to zero one color stop away, then clamp channels to 0 through 255. Use the regular color scale for other intervals. Omit each sector whose direction value is null. Omit the inner line for null line. Calibration parameters are display measurements from the published screenshot. Recompute and redraw the entire glyph whenever inputs change.\nScope. Score only one warm-colored group in the fixed frame of Fig. 3. Section 4.2 supports center color for speed, an arrow for mean motion direction, size for group node count, external links aggregated by direction bin and detailed internal nodes and edges. Only one internal link is clearly readable. Do not assign fish IDs or speeds to its endpoints or infer total cluster membership. Speed, granularity, band color and edge weight inputs are normalized display proxies. The 36 entries approximate samples from the figure and do not reproduce the authors' underlying bin data. Exclude the nearby horizontal interface line from scoring.",
+        "input": "{ \"speed\": number; \"direction\": number; \"scale\": number; \"bands\": Array<number | null>; \"line\": { \"from\": [number, number]; \"to\": [number, number]; \"strength\": number } | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: type Point=[number,number]; type Input={speed:number;direction:number;scale:number;bands:(number|null)[];line:{from:Point;to:Point;strength:number}|null};\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix 36 projected direction bins and keep the entire scale within the source frame. Draw only one visible internal line with endpoints above and below the center.\",\"fields\":{\"bands\":{\"items\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"maxItems\":36,\"minItems\":36,\"type\":\"array\"},\"direction\":{\"max\":120,\"min\":55,\"nullable\":false,\"type\":\"number\"},\"line\":{\"fields\":{\"from\":{\"items\":[{\"max\":0.34,\"min\":-0.34,\"nullable\":false,\"type\":\"number\"},{\"max\":-0.18,\"min\":-0.46,\"nullable\":false,\"type\":\"number\"}],\"type\":\"tuple\"},\"strength\":{\"max\":1,\"min\":0,\"nullable\":false,\"type\":\"number\"},\"to\":{\"items\":[{\"max\":0.34,\"min\":-0.34,\"nullable\":false,\"type\":\"number\"},{\"max\":0.46,\"min\":0.16,\"nullable\":false,\"type\":\"number\"}],\"type\":\"tuple\"}},\"nullable\":true,\"type\":\"object\"},\"scale\":{\"max\":1.035,\"min\":0.77,\"nullable\":false,\"type\":\"number\"},\"speed\":{\"max\":1,\"min\":0,\"nullable\":false,\"type\":\"number\"}},\"states\":{\"empty\":\"Even if all bands are null, draw the circle, center and arrow.\",\"missing\":\"All fields are mandatory.\",\"null\":\"Omit null intervals and null lines.\",\"zero\":\"0 is the weakest display endpoint, distinct from a missing value.\"}},\"fields\":{\"bands\":{\"meaning\":\"Outer link display values for 36 direction bins clockwise from the right\",\"unit\":\"0–1 display proxy\"},\"direction\":{\"meaning\":\"Arrow axis measured clockwise from the right\",\"unit\":\"Degrees\"},\"line.from\":{\"meaning\":\"Visible source line start with coordinates divided by glyph radius\",\"unit\":\"Relative coordinates\"},\"line.strength\":{\"meaning\":\"Display color of the interior line\",\"unit\":\"0–1 display proxy\"},\"line.to\":{\"meaning\":\"Visible line end with coordinates divided by glyph radius\",\"unit\":\"Relative coordinates\"},\"scale\":{\"meaning\":\"Relative scale of the full glyph\",\"unit\":\"Multiplier\"},\"speed\":{\"meaning\":\"Group center color representing relative speed\",\"unit\":\"0–1 display proxy\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "speed": {
+            "type": "number",
+            "min": 0,
+            "max": 1,
+            "nullable": false
+          },
+          "direction": {
+            "type": "number",
+            "min": 55,
+            "max": 120,
+            "nullable": false
+          },
+          "scale": {
+            "type": "number",
+            "min": 0.77,
+            "max": 1.035,
+            "nullable": false
+          },
+          "bands": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1,
+              "nullable": true
+            },
+            "minItems": 36,
+            "maxItems": 36
+          },
+          "line": {
+            "type": "object",
+            "nullable": true,
+            "fields": {
+              "from": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": -0.34,
+                    "max": 0.34,
+                    "nullable": false
+                  },
+                  {
+                    "type": "number",
+                    "min": -0.46,
+                    "max": -0.18,
+                    "nullable": false
+                  }
+                ]
+              },
+              "to": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": -0.34,
+                    "max": 0.34,
+                    "nullable": false
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.16,
+                    "max": 0.46,
+                    "nullable": false
+                  }
+                ]
+              },
+              "strength": {
+                "type": "number",
+                "min": 0,
+                "max": 1,
+                "nullable": false
+              }
+            }
+          }
+        },
+        "constraints": "Fix 36 projected direction bins and keep the entire scale within the source frame. Draw only one visible internal line with endpoints above and below the center.",
+        "states": {
+          "zero": "0 is the weakest display endpoint, distinct from a missing value.",
+          "null": "Omit null intervals and null lines.",
+          "missing": "All fields are mandatory.",
+          "empty": "Even if all bands are null, draw the circle, center and arrow."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "b4582be1afcc-p005-2772932113:1",
+        "referenceSource": {
+          "id": "b4582be1afcc-p005-2772932113:1",
+          "paper": "MotionGlyphs: Visual Abstraction of Spatio-Temporal Networks in Collective Animal Behavior",
+          "page": 5,
+          "figure": 3,
+          "panel": "index 3654 frame · reviewed instance 1"
+        },
+        "referenceRectangle": [
+          238.95,
+          72.216,
+          290.988,
+          128.52
+        ],
+        "bundle": "bundles/ba5391824a90acd27622de6f470aed706202f5a762a12b619fe67d54b69bc404.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "motion-glyph",
+          "style": {
+            "calibration": {
+              "shape": [
+                21.849680179709015,
+                21.23857525573771,
+                18.659166094074813,
+                11.306748224210777,
+                0.5558560183332445,
+                0.6761711100671417,
+                0.6162763328868152,
+                1.5258498631178339,
+                24.832224794312026,
+                18.139101151861173,
+                3.7819174933188826,
+                0.5963696592550953,
+                24.768657160698602,
+                13.213897662224067,
+                18.527838234947765,
+                30.69793880911509,
+                1.706745366429154,
+                0.4395143537425383,
+                0.5473103602305103
+              ],
+              "observed": {
+                "speed": 0.69,
+                "direction": 87,
+                "scale": 1,
+                "bands": [
+                  0.84,
+                  0.4967,
+                  0.7167,
+                  0.8167,
+                  0.4933,
+                  0.7967,
+                  0.7667,
+                  0.4933,
+                  0.8633,
+                  0.7367,
+                  0.1167,
+                  0.3267,
+                  0.5233,
+                  0.1033,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0.1367,
+                  0.5133,
+                  0.4967,
+                  0.6467
+                ],
+                "line": {
+                  "from": [
+                    0.16,
+                    -0.43
+                  ],
+                  "to": [
+                    -0.17,
+                    0.43
+                  ],
+                  "strength": 0.84
+                }
+              },
+              "anchorColors": [
+                [
+                  66.84050918588018,
+                  85.64367327090326,
+                  94.97219647874944
+                ],
+                [
+                  110.91574192001663,
+                  123.59294846244075,
+                  129.52078467029713
+                ],
+                [
+                  68.27813284390754,
+                  86.58464247910453,
+                  96.42910065591289
+                ],
+                [
+                  66.15029825145417,
+                  84.89435271977821,
+                  92.5047821104558
+                ],
+                [
+                  109.71164825775475,
+                  122.56816432068229,
+                  129.70231770228963
+                ],
+                [
+                  66.47803549984914,
+                  84.95454579632093,
+                  93.44633405963428
+                ],
+                [
+                  64.92940529606612,
+                  83.19054296919248,
+                  93.29834744192607
+                ],
+                [
+                  111.70994765744716,
+                  124.35020763539409,
+                  129.97490275422058
+                ],
+                [
+                  67.59617642936085,
+                  86.25189058591349,
+                  95.13032277998842
+                ],
+                [
+                  51.4560002070086,
+                  72.18000047371594,
+                  81.51726739042934
+                ],
+                [
+                  195.29096125837447,
+                  198.3934684581657,
+                  201.5981225803175
+                ],
+                [
+                  175.20296284070392,
+                  181.75973315246884,
+                  184.63562655703208
+                ],
+                [
+                  64.5655664332332,
+                  83.31077185512399,
+                  92.62666210782632
+                ],
+                [
+                  184.57876938187053,
+                  189.41399996177438,
+                  192.6987553783333
+                ],
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                [
+                  170.53800446981668,
+                  177.22004035453156,
+                  180.90313591206777
+                ],
+                [
+                  79.22950160735067,
+                  96.60203067417719,
+                  104.8105264294811
+                ],
+                [
+                  107.65284433491952,
+                  121.6219246771664,
+                  127.54788975844754
+                ],
+                [
+                  68.47064327308583,
+                  85.73138602535816,
+                  95.5538025996417
+                ]
+              ],
+              "speedPalette": [
+                [
+                  33,
+                  111,
+                  170
+                ],
+                [
+                  70,
+                  153,
+                  199
+                ],
+                [
+                  147,
+                  195,
+                  222
+                ],
+                [
+                  216,
+                  232,
+                  241
+                ],
+                [
+                  247,
+                  247,
+                  247
+                ],
+                [
+                  250,
+                  219,
+                  199
+                ],
+                [
+                  244,
+                  162,
+                  126
+                ],
+                [
+                  212,
+                  91,
+                  72
+                ],
+                [
+                  170,
+                  48,
+                  53
+                ]
+              ],
+              "linkPalette": [
+                [
+                  229,
+                  233,
+                  232
+                ],
+                [
+                  150,
+                  164,
+                  167
+                ],
+                [
+                  98,
+                  113,
+                  120
+                ],
+                [
+                  75,
+                  95,
+                  104
+                ],
+                [
+                  50,
+                  72,
+                  84
+                ]
+              ],
+              "paint": {
+                "background": [
+                  244.05975564186133,
+                  243.98340433851993,
+                  240.08089141785493
+                ],
+                "arrow": [
+                  0.0,
+                  0.0,
+                  0.4341069094219563
+                ],
+                "ringPaper": [
+                  251.19312398917427,
+                  251.12181819669215,
+                  250.6570302972976
+                ],
+                "outline": [
+                  9.964392464727993,
+                  2.2624467022838894,
+                  0.0
+                ],
+                "core": [
+                  245.92016930909253,
+                  189.2802533944253,
+                  161.31336422408341
+                ],
+                "coreOutline": [
+                  33.76473639108732,
+                  38.41311996900588,
+                  39.396520068321585
+                ],
+                "line": [
+                  130.77711231612557,
+                  112.67511104478639,
+                  106.24889616474631
+                ]
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "07f44fa9eb234afe797a029e8e557d2ac42d3959178c1586750815b4386474ad",
+        "imageSHA256": "cd831ca05fba7895bc6bd2488274b75789cfe93472ddebfe447284e0795e6c75"
+      }
+    }
+  }
+}

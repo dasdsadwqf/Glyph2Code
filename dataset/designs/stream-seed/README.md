@@ -1,10 +1,10 @@
 # stream-seed
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/stream-seed/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/stream-seed/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `stream-seed` · **Catalog anchor** `ba80062e5f35-p005-f6759d09c3:1`
 
@@ -12,7 +12,7 @@ Automatic Stream Surface Seeding: A Feature Centered Approach, p. 5, Fig. 4
 
 **Drawing source**  [StreamSeedGlyph.vue](StreamSeedGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -37,7 +37,7 @@ Automatic Stream Surface Seeding: A Feature Centered Approach, p. 5, Fig. 4
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

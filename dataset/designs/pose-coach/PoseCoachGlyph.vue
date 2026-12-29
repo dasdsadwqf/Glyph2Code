@@ -13,7 +13,7 @@ const center = computed(() => p.value ? profilePoint(p.value) : [0,0] as const);
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.frame[0]} ${data.frame[1]}`" role="img" aria-label="PoseCoach 跑姿 glyph">
+  <svg :viewBox="`0 0 ${data.frame[0]} ${data.frame[1]}`" role="img" aria-label="PoseCoach running posture glyph">
     <template v-if="p">
       <defs><clipPath :id="id"><circle :cx="p.center[0]" :cy="p.center[1]" :r="p.radius" /></clipPath></defs>
       <circle :cx="p.center[0]" :cy="p.center[1]" :r="p.radius" :fill="p.surface" data-pose-disc />

@@ -1,0 +1,173 @@
+{
+  "designId": "biofabric-motif-diagram",
+  "description": {
+    "label": "BioFabric motifs · Node connectivity",
+    "checkedComponent": "BioFabricMotifGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "Compact outlines on the node-link side summarize a semi-clique, connector, or fan.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One simplified network motif in a node-link diagram."
+      },
+      "fields": {
+        "color": {
+          "evidence": "observed",
+          "meaning": "Published color retained for each motif.",
+          "unit": "sRGB"
+        },
+        "fan.angle": {
+          "evidence": "observed",
+          "meaning": "Visible angular extent of the fan.",
+          "unit": "Degrees"
+        },
+        "fan.radius": {
+          "evidence": "implementation",
+          "meaning": "Reconstruction scale obtained by dividing total fan radius by node count in this project.",
+          "unit": "PDF user units/node"
+        },
+        "fan.start": {
+          "evidence": "observed",
+          "meaning": "Display angle of the fan’s starting edge.",
+          "unit": "Degrees"
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Select the paper’s representation of the relationship motif.",
+          "unit": null
+        },
+        "nodes": {
+          "evidence": "observed",
+          "meaning": "Number of discernible nodes in the illustration, used here to adjust outline size.",
+          "unit": "Count"
+        },
+        "origin": {
+          "evidence": "observed",
+          "meaning": "Displayed outline origin or fan center.",
+          "unit": "PDF user units"
+        },
+        "scale": {
+          "evidence": "implementation",
+          "meaning": "Size scale for redrawing nonfan outlines.",
+          "unit": "PDF user units/node"
+        },
+        "sourceEvidence.authorSizeTransfer": {
+          "evidence": "unknown",
+          "meaning": "The authors’ shape parameters and whether they applied a common size rule based on node count.",
+          "unit": null
+        },
+        "sourceEvidence.originalNetwork": {
+          "evidence": "unknown",
+          "meaning": "Complete network records beyond the illustrated box and the original ordering algorithm’s state.",
+          "unit": null
+        },
+        "type": {
+          "evidence": "paper",
+          "meaning": "Current simplified outline type, semi-clique, connector, or fan.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Outline shape and illustrative colors",
+          "evidence": "observed",
+          "fields": [
+            "type",
+            "color"
+          ],
+          "mapping": "A semi-clique is flower-shaped, a connector narrows between two anchors, and a fan is a circular sector."
+        },
+        {
+          "channel": "Outline size and position",
+          "evidence": "implementation",
+          "fields": [
+            "nodes",
+            "scale",
+            "origin",
+            "fan.start",
+            "fan.angle",
+            "fan.radius"
+          ],
+          "mapping": "The project recalculates overall size or fan radius from node count while allowing separate adjustment of fan angle."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Original labels and node links serve only to compare the two representations.",
+          "role": "Contour strokes, external nodes, legend terms, and vertical divider"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation",
+          "page": 1,
+          "figure": 1,
+          "pdfSha256": "6c6cebf05c997a58e57327c697061ef4424bc5974ec8b593c70c7db9e69bc89b"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "biofabric-motif-diagram",
+        "options": {},
+        "example": {
+          "kind": "semi-clique"
+        },
+        "encoding": "Reproduce one network motif category mark from the simplified node-link view in Figure 1 of the paper. Input kind specifies an already identified pattern category. Use a white 36×36 canvas with the origin at the upper left. Close all shapes and use gray #767171 strokes of width .2687 with miter joins. For semi-clique draw a yellow #f9c351 four-lobed X. Repeat a single quadrant contour at 90° increments around (18,18) and rotate the whole shape an additional .006 radians clockwise. Start at local (0,−9.08). In each quadrant draw a line to (.65,−9.59), a cubic Bézier with control points (6.12,−13.58) and (11.15,−15.15) to (13.16,−13.17), another cubic with controls (15.17,−11.16) and (13.61,−6.14) to (9.64,−.65), then a line to (9.08,0). For connector draw a red #f04a4b concave four-pointed shape, again repeating quarter turns around (18,18). Start at (0,−7.685), draw a line to (.352,−7.074), a cubic Bézier with controls (1.99,−4.38) and (4.38,−1.99) to (7.074,−.352), then a line to (7.685,0). For fan draw a single orange #f47531 sector with center (6.66,6.668) and radius 22.845, spanning .11845 to 1.44515 radians clockwise from positive x. This mark denotes a category in the original figure. Fix each category’s dimensions and outline to that figure’s style. Node count is not an input. Gray lines, other nodes, co-occurring motifs, and figure text are contextual.",
+        "input": "{ \"kind\": \"semi-clique\" | \"connector\" | \"fan\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { kind: \"semi-clique\" | \"connector\" | \"fan\" }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Choose one of the three verified single-mark categories. Use the fixed dimensions for the selected style.\",\"fields\":{\"kind\":{\"type\":\"enum\",\"values\":[\"semi-clique\",\"connector\",\"fan\"]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Not applicable.\"}},\"fields\":{\"kind\":{\"meaning\":\"Network motif represented by a simplified node-link mark.\",\"unit\":\"Category\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "kind": {
+            "type": "enum",
+            "values": [
+              "semi-clique",
+              "connector",
+              "fan"
+            ]
+          }
+        },
+        "constraints": "Choose one of the three verified single-mark categories. Use the fixed dimensions for the selected style.",
+        "states": {
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject.",
+          "zero": "Not applicable."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "6c6cebf05c99-p001-21a8659677:1",
+        "referenceSource": {
+          "id": "6c6cebf05c99-p001-21a8659677:1",
+          "paper": "Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation",
+          "page": 1,
+          "figure": 1,
+          "panel": "node-link simplification"
+        },
+        "referenceRectangle": [
+          251,
+          65,
+          330,
+          150
+        ],
+        "bundle": "bundles/c16011b40c18a0a93d4b03a0a03475561d9cbb9f30e7ded1db64944706534378.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "biofabric-motif-diagram",
+          "style": {},
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ca0514e5c131ad97222d4e66ad0f163b0e5ef32cd507c9645b955dd8128c46f6",
+        "imageSHA256": "6e268d776969cf8a89aee8f045065dec79bcb2365bd418e9c67700ef79103486"
+      }
+    }
+  }
+}

@@ -1,0 +1,722 @@
+{
+  "designId": "finger-linear",
+  "description": {
+    "label": "Fingering · Linear branches",
+    "checkedComponent": "FingerLinearGlyph.vue",
+    "verifiedInstances": 11,
+    "semantics": {
+      "summary": "Vertical branches, links and density gradients summarize a single fluid finger.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Displayed skeletal branches and visible links of one finger at a given time."
+      },
+      "fields": {
+        "branches[].density[].offset": {
+          "evidence": "implementation",
+          "meaning": "Gradient sample position along a branch from root to tip.",
+          "unit": "0–1"
+        },
+        "branches[].density[].value": {
+          "evidence": "observed",
+          "meaning": "Display brightness at a relative branch position. The original physical density is unknown.",
+          "unit": "Display brightness, 0–1"
+        },
+        "branches[].id": {
+          "evidence": "implementation",
+          "meaning": "Branch identifier for establishing links and associating the current selection.",
+          "unit": null
+        },
+        "branches[].root": {
+          "evidence": "observed",
+          "meaning": "Vertical depth of the branch root.",
+          "unit": "Shared display depth"
+        },
+        "branches[].tip": {
+          "evidence": "observed",
+          "meaning": "Vertical depth of the branch tip.",
+          "unit": "Shared display depth"
+        },
+        "branches[].width": {
+          "evidence": "observed",
+          "meaning": "Branch stroke width read from the fixed image.",
+          "unit": "Image pixels"
+        },
+        "connection": {
+          "evidence": "paper",
+          "meaning": "Horizontal link or raised curved link.",
+          "unit": null
+        },
+        "depthOffset": {
+          "evidence": "implementation",
+          "meaning": "Shared vertical origin offset.",
+          "unit": "Image pixels"
+        },
+        "depthScale": {
+          "evidence": "implementation",
+          "meaning": "Shared vertical position scale.",
+          "unit": null
+        },
+        "links[].from": {
+          "evidence": "implementation",
+          "meaning": "Branch ID at one end of the link.",
+          "unit": null
+        },
+        "links[].fromDepth": {
+          "evidence": "observed",
+          "meaning": "Display depth at the start of the link.",
+          "unit": "Shared display depth"
+        },
+        "links[].to": {
+          "evidence": "implementation",
+          "meaning": "Branch ID at the other end of the link.",
+          "unit": null
+        },
+        "links[].toDepth": {
+          "evidence": "observed",
+          "meaning": "Display depth at the end of the link.",
+          "unit": "Shared display depth"
+        },
+        "positions": {
+          "evidence": "implementation",
+          "meaning": "Fixed inputs may specify horizontal branch positions in the image. The component may arrange new inputs.",
+          "unit": "Image pixels"
+        },
+        "selected": {
+          "evidence": "paper",
+          "meaning": "Set of branches associated with the hovered tracking link.",
+          "unit": null
+        },
+        "sourceEvidence.originalLayoutOptimizer": {
+          "evidence": "unknown",
+          "meaning": "Results and full parameter set of the authors' layout optimizer.",
+          "unit": null
+        },
+        "sourceEvidence.originalPhysicalDepthsAndDensities": {
+          "evidence": "unknown",
+          "meaning": "Original three-dimensional geometry, units of physical depth and density, and absolute values at every point along each branch.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Endpoints and lengths of vertical lines",
+          "evidence": "paper",
+          "fields": [
+            "branches[].root",
+            "branches[].tip",
+            "depthScale",
+            "depthOffset"
+          ],
+          "mapping": "A shared vertical scale preserves the depth difference between root and tip."
+        },
+        {
+          "channel": "Endpoints and curved layout of branch links",
+          "evidence": "paper",
+          "fields": [
+            "branches[].id",
+            "links[].from",
+            "links[].to",
+            "links[].fromDepth",
+            "links[].toDepth",
+            "connection",
+            "positions"
+          ],
+          "mapping": "Each link meets its associated branches at known depths. Horizontal placement serves layout purposes."
+        },
+        {
+          "channel": "Brightness gradient along each branch",
+          "evidence": "paper",
+          "fields": [
+            "branches[].density[].offset",
+            "branches[].density[].value"
+          ],
+          "mapping": "High density is emphasized and low density subdued. Fixed values are sampled from the image."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Hover feedback in the tracking view is independent of grayscale density encoding.",
+          "role": "Selected branches and links in reddish purple"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Branch widths reproduce the image. External tracking links and annotations provide context for the fixed window.",
+          "role": "Branch stroke width, selection outlines, text and external temporal links"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitational Fingers",
+          "page": 7,
+          "figure": 5,
+          "pdfSha256": "50d1d9d2c766ea802d0c9e5c9eccca5c29cf92918803eea53013a99175c1f3c0"
+        },
+        {
+          "paper": "Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitational Fingers",
+          "page": 7,
+          "figure": 4,
+          "pdfSha256": "50d1d9d2c766ea802d0c9e5c9eccca5c29cf92918803eea53013a99175c1f3c0"
+        },
+        {
+          "paper": "Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitational Fingers",
+          "page": 10,
+          "figure": 9,
+          "pdfSha256": "50d1d9d2c766ea802d0c9e5c9eccca5c29cf92918803eea53013a99175c1f3c0"
+        },
+        {
+          "paper": "Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitational Fingers",
+          "page": 13,
+          "figure": 13,
+          "pdfSha256": "50d1d9d2c766ea802d0c9e5c9eccca5c29cf92918803eea53013a99175c1f3c0"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "finger-linear",
+        "options": {},
+        "example": {
+          "branches": [
+            {
+              "id": "1",
+              "root": 88,
+              "tip": 839,
+              "width": 14,
+              "density": [
+                {
+                  "offset": 0,
+                  "value": 0.96078
+                },
+                {
+                  "offset": 0.25,
+                  "value": 0.7451
+                },
+                {
+                  "offset": 0.5,
+                  "value": 0.52941
+                },
+                {
+                  "offset": 0.75,
+                  "value": 0.31765
+                },
+                {
+                  "offset": 1,
+                  "value": 0.10196
+                }
+              ]
+            },
+            {
+              "id": "2",
+              "root": 88,
+              "tip": 149,
+              "width": 14,
+              "density": [
+                {
+                  "offset": 0,
+                  "value": 0.99216
+                },
+                {
+                  "offset": 0.25,
+                  "value": 0.91765
+                },
+                {
+                  "offset": 0.5,
+                  "value": 0.83137
+                },
+                {
+                  "offset": 0.75,
+                  "value": 0.73725
+                },
+                {
+                  "offset": 1,
+                  "value": 0.73333
+                }
+              ]
+            },
+            {
+              "id": "3",
+              "root": 126,
+              "tip": 227,
+              "width": 14,
+              "density": [
+                {
+                  "offset": 0,
+                  "value": 0.27451
+                },
+                {
+                  "offset": 0.25,
+                  "value": 0.25098
+                },
+                {
+                  "offset": 0.5,
+                  "value": 0.22745
+                },
+                {
+                  "offset": 0.75,
+                  "value": 0.2
+                },
+                {
+                  "offset": 1,
+                  "value": 0.22745
+                }
+              ]
+            },
+            {
+              "id": "4",
+              "root": 201,
+              "tip": 244,
+              "width": 14,
+              "density": [
+                {
+                  "offset": 0,
+                  "value": 0.31373
+                },
+                {
+                  "offset": 0.25,
+                  "value": 0.29412
+                },
+                {
+                  "offset": 0.5,
+                  "value": 0.27451
+                },
+                {
+                  "offset": 0.75,
+                  "value": 0.36863
+                },
+                {
+                  "offset": 1,
+                  "value": 0.31373
+                }
+              ]
+            },
+            {
+              "id": "5",
+              "root": 88,
+              "tip": 726,
+              "width": 9,
+              "density": [
+                {
+                  "offset": 0,
+                  "value": 1.0
+                },
+                {
+                  "offset": 0.25,
+                  "value": 0.77647
+                },
+                {
+                  "offset": 0.5,
+                  "value": 0.55686
+                },
+                {
+                  "offset": 0.75,
+                  "value": 0.33333
+                },
+                {
+                  "offset": 1,
+                  "value": 0.11373
+                }
+              ]
+            },
+            {
+              "id": "6",
+              "root": 88,
+              "tip": 153,
+              "width": 4,
+              "density": [
+                {
+                  "offset": 0,
+                  "value": 0.98431
+                },
+                {
+                  "offset": 0.25,
+                  "value": 0.8902
+                },
+                {
+                  "offset": 0.5,
+                  "value": 0.78039
+                },
+                {
+                  "offset": 0.75,
+                  "value": 0.66667
+                },
+                {
+                  "offset": 1,
+                  "value": 0.59216
+                }
+              ]
+            },
+            {
+              "id": "7",
+              "root": 88,
+              "tip": 182,
+              "width": 4,
+              "density": [
+                {
+                  "offset": 0,
+                  "value": 0.98824
+                },
+                {
+                  "offset": 0.25,
+                  "value": 0.87843
+                },
+                {
+                  "offset": 0.5,
+                  "value": 0.75686
+                },
+                {
+                  "offset": 0.75,
+                  "value": 0.64314
+                },
+                {
+                  "offset": 1,
+                  "value": 0.61176
+                }
+              ]
+            },
+            {
+              "id": "8",
+              "root": 148,
+              "tip": 244,
+              "width": 4,
+              "density": [
+                {
+                  "offset": 0,
+                  "value": 0.42353
+                },
+                {
+                  "offset": 0.25,
+                  "value": 0.36863
+                },
+                {
+                  "offset": 0.5,
+                  "value": 0.3098
+                },
+                {
+                  "offset": 0.75,
+                  "value": 0.25098
+                },
+                {
+                  "offset": 1,
+                  "value": 0.33333
+                }
+              ]
+            },
+            {
+              "id": "9",
+              "root": 487,
+              "tip": 575,
+              "width": 4,
+              "density": [
+                {
+                  "offset": 0,
+                  "value": 0.4
+                },
+                {
+                  "offset": 0.25,
+                  "value": 0.28627
+                },
+                {
+                  "offset": 0.5,
+                  "value": 0.24314
+                },
+                {
+                  "offset": 0.75,
+                  "value": 0.2
+                },
+                {
+                  "offset": 1,
+                  "value": 0.16078
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "to": "2",
+              "fromDepth": 149,
+              "toDepth": 149,
+              "from": "1"
+            },
+            {
+              "to": "3",
+              "fromDepth": 227,
+              "toDepth": 227,
+              "from": "1"
+            },
+            {
+              "to": "4",
+              "fromDepth": 244,
+              "toDepth": 244,
+              "from": "1"
+            },
+            {
+              "to": "6",
+              "fromDepth": 153,
+              "toDepth": 153,
+              "from": "5"
+            },
+            {
+              "to": "7",
+              "fromDepth": 182,
+              "toDepth": 182,
+              "from": "5"
+            },
+            {
+              "to": "8",
+              "fromDepth": 244,
+              "toDepth": 244,
+              "from": "5"
+            },
+            {
+              "to": "9",
+              "fromDepth": 487,
+              "toDepth": 487,
+              "from": "5"
+            }
+          ],
+          "positions": [
+            32,
+            95,
+            157,
+            220,
+            282,
+            345,
+            470,
+            532,
+            407
+          ],
+          "selected": [],
+          "connection": "horizontal"
+        },
+        "encoding": "Summarize a fluid finger with vertical branches, links, and density gradients.\nPlot roots and tips on a shared vertical axis. Represent density samples with a linear gradient from light to dark.\nHorizontal mode connects specific depths on each branch. Arc mode shows the same relationships with arcs at the top.\nIf positions are empty, place branches longest to shortest at fixed intervals.\nHorizontal mode links corresponding depths. Arc mode connects branch x-coordinates at a fixed upper boundary.\nHighlight selected branches and associated links without changing depths.\nUse a shared depth scale. Explicit positions preserve source layout. Otherwise sort by length with fixed spacing.\nScope. Only the nine visible branches in Figure 5(h) and the alternative links of the same topology in Figure 9(d). Depth, density, and horizontal position are display proxies. Branch numbers are input identifiers. Printed labels remain in the source evidence.\nAdditional rendering rules. Apply a linear gradient from branch start to end by offset. At each stop set all three RGB channels to round(255×(1−density)). Use black for missing density. Use selectedColor and selectedLinkColor for selected branches and associated links, respectively. Default to spacing. Fixed calibration {\"spacing\":48,\"linkWidth\":5,\"linkColor\":\"#aaaaaa\",\"selectedColor\":\"#e6288a\",\"selectedLinkColor\":\"#ee93c2\"}\nThe following rendering rules take precedence over the summary. Use the original frame as a minimum and expand it for endpoints or links outside the frame. Do not invent branches for empty input. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"frame\":[571,874],\"depthScale\":1,\"depthOffset\":0,\"spacing\":48,\"linkWidth\":5,\"linkColor\":\"#aaaaaa\",\"selectedColor\":\"#e6288a\",\"selectedLinkColor\":\"#ee93c2\"}.",
+        "input": "{ \"branches\": Array<{ \"id\": \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\"; \"root\": number; \"tip\": number; \"width\": number; \"density\": Array<{ \"offset\": number; \"value\": number }> | null }>; \"links\": Array<{ \"from\": \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\"; \"to\": \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\"; \"fromDepth\": number; \"toDepth\": number; \"highlighted\"?: false | true }>; \"positions\": Array<number> | null; \"connection\": \"horizontal\" | \"arcs\"; \"selected\": Array<\"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\"> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: FingerLinearData with branches and links\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Branch IDs are unique. Tip depth must be at least root depth. Each link endpoint depth must lie within the depth range of its own branch. Links form an acyclic forest. Assign one unique position per branch. Density sample positions increase strictly from 0 to 1.\",\"fields\":{\"branches\":{\"items\":{\"fields\":{\"density\":{\"increasingKey\":\"offset\",\"items\":{\"fields\":{\"offset\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"value\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":20,\"minItems\":2,\"nullable\":true,\"type\":\"array\"},\"id\":{\"type\":\"enum\",\"values\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\"]},\"root\":{\"max\":1300,\"min\":-20,\"type\":\"number\"},\"tip\":{\"max\":1400,\"min\":-20,\"type\":\"number\"},\"width\":{\"max\":80,\"min\":0.1,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":9,\"minItems\":0,\"sampleWithoutReplacement\":true,\"type\":\"array\",\"uniqueBy\":[\"id\"]},\"connection\":{\"type\":\"enum\",\"values\":[\"horizontal\",\"arcs\"]},\"links\":{\"items\":{\"fields\":{\"from\":{\"type\":\"enum\",\"values\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\"]},\"fromDepth\":{\"max\":1400,\"min\":-20,\"type\":\"number\"},\"highlighted\":{\"optional\":true,\"type\":\"enum\",\"values\":[false,true]},\"to\":{\"type\":\"enum\",\"values\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\"]},\"toDepth\":{\"max\":1400,\"min\":-20,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":32,\"minItems\":0,\"type\":\"array\"},\"positions\":{\"items\":{\"max\":2400,\"min\":-10,\"type\":\"number\"},\"maxItems\":32,\"minItems\":0,\"nullable\":true,\"type\":\"array\"},\"selected\":{\"items\":{\"type\":\"enum\",\"values\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\"]},\"maxItems\":9,\"minItems\":0,\"type\":\"array\",\"uniqueItems\":true}},\"referenceGuard\":\"finger-linear\",\"states\":{\"empty\":\"With no branches, supply empty arrays for links and selected and provide no explicit positions.\",\"missing\":\"Provide each main field explicitly. Per-line highlighting is optional.\",\"null\":\"A null density array means unknown density. A null position array selects the default layout.\",\"zero\":\"Equal root and tip depths give a zero-length branch. Zero depth and zero density are valid.\"},\"subsetOfKeys\":[{\"key\":\"id\",\"source\":\"branches\",\"target\":\"selected\"}]},\"fields\":{\"branches\":{\"meaning\":\"Branch IDs, root and tip depths, stroke widths and density samples along the length\",\"unit\":\"Consistent depth units and stroke widths in SVG user units\"},\"connection\":{\"meaning\":\"Relationship link mode\",\"unit\":\"Category\"},\"links\":{\"meaning\":\"Two linked branches with respective link depths and optional highlighting\",\"unit\":\"Depth units and relationships\"},\"positions\":{\"meaning\":\"Explicit horizontal positions of branches\",\"unit\":\"SVG user units\"},\"selected\":{\"meaning\":\"List of selected branch IDs\",\"unit\":\"IDs\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "branches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "fields": {
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9"
+                  ]
+                },
+                "root": {
+                  "type": "number",
+                  "min": -20,
+                  "max": 1300
+                },
+                "tip": {
+                  "type": "number",
+                  "min": -20,
+                  "max": 1400
+                },
+                "width": {
+                  "type": "number",
+                  "min": 0.1,
+                  "max": 80
+                },
+                "density": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "offset": {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      "value": {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    }
+                  },
+                  "minItems": 2,
+                  "maxItems": 20,
+                  "increasingKey": "offset",
+                  "nullable": true
+                }
+              }
+            },
+            "minItems": 0,
+            "maxItems": 9,
+            "uniqueBy": [
+              "id"
+            ],
+            "sampleWithoutReplacement": true
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "fields": {
+                "from": {
+                  "type": "enum",
+                  "values": [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9"
+                  ]
+                },
+                "to": {
+                  "type": "enum",
+                  "values": [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9"
+                  ]
+                },
+                "fromDepth": {
+                  "type": "number",
+                  "min": -20,
+                  "max": 1400
+                },
+                "toDepth": {
+                  "type": "number",
+                  "min": -20,
+                  "max": 1400
+                },
+                "highlighted": {
+                  "type": "enum",
+                  "values": [
+                    false,
+                    true
+                  ],
+                  "optional": true
+                }
+              }
+            },
+            "minItems": 0,
+            "maxItems": 32
+          },
+          "positions": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "min": -10,
+              "max": 2400
+            },
+            "minItems": 0,
+            "maxItems": 32,
+            "nullable": true
+          },
+          "connection": {
+            "type": "enum",
+            "values": [
+              "horizontal",
+              "arcs"
+            ]
+          },
+          "selected": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 9,
+            "uniqueItems": true
+          }
+        },
+        "constraints": "Branch IDs are unique. Tip depth must be at least root depth. Each link endpoint depth must lie within the depth range of its own branch. Links form an acyclic forest. Assign one unique position per branch. Density sample positions increase strictly from 0 to 1.",
+        "states": {
+          "zero": "Equal root and tip depths give a zero-length branch. Zero depth and zero density are valid.",
+          "null": "A null density array means unknown density. A null position array selects the default layout.",
+          "missing": "Provide each main field explicitly. Per-line highlighting is optional.",
+          "empty": "With no branches, supply empty arrays for links and selected and provide no explicit positions."
+        },
+        "referenceGuard": "finger-linear",
+        "subsetOfKeys": [
+          {
+            "source": "branches",
+            "target": "selected",
+            "key": "id"
+          }
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "50d1d9d2c766-p007-459e6868f5:2",
+        "referenceSource": {
+          "id": "50d1d9d2c766-p007-459e6868f5:2",
+          "paper": "Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitational Fingers",
+          "page": 7,
+          "figure": 5,
+          "panel": "h"
+        },
+        "referenceRectangle": [
+          456,
+          255,
+          580,
+          445
+        ],
+        "bundle": "bundles/95fac1848dafd3e5e56e30c8c6b4ee74bfead8a52d6178416d0a01db226191b2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "finger-linear",
+          "style": {
+            "data": {
+              "mode": "linear",
+              "frame": [
+                571,
+                874
+              ],
+              "depthScale": 1,
+              "depthOffset": 0,
+              "spacing": 48,
+              "linkWidth": 5,
+              "linkColor": "#aaaaaa",
+              "selectedColor": "#e6288a",
+              "selectedLinkColor": "#ee93c2"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "1e46c1ab343f430a98a3885aaeb57a7766c04ad7c4135376afefd0a77d18d424",
+        "imageSHA256": "2f35794c548e3aad5be96a7cb2a643fd1ca5c0336da8bd48ead654b2323b1c65"
+      }
+    }
+  }
+}

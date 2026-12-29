@@ -1,17 +1,17 @@
 export const participants = {
   L1: '#8c3bff', L2: '#e6a500', P1: '#00acc6', P2: '#ff7ed1', P3: '#005659', P4: '#a17569',
 } as const;
-export const usageLabels = ['低', '中', '高'] as const;
+export const usageLabels = ['Low', 'Medium', 'High'] as const;
 export const featureNames = {
-  poi: '兴趣地点', priority: '类别优先级', map: '地图', ratings: '评分', trend: '趋势', sentiment: '情感',
+  poi: 'Point of interest', priority: 'Category priority', map: 'Map', ratings: 'Rating', trend: 'Trend', sentiment: 'Sentiment',
 } as const;
 export const hotelCategories = [
-  { name: '位置', color: '#1f77b4', pale: '#ddebf4' },
-  { name: '性价比', color: '#ff7f0e', pale: '#ffecdb' },
-  { name: '客房', color: '#9467bd', pale: '#efe8f5' },
-  { name: '服务', color: '#17becf', pale: '#dcf5f8' },
-  { name: '整洁度', color: '#bcbd22', pale: '#f5f5de' },
-  { name: '睡眠质量', color: '#e377c2', pale: '#fbebf6' },
+  { name: 'Position', color: '#1f77b4', pale: '#ddebf4' },
+  { name: 'Value for money', color: '#ff7f0e', pale: '#ffecdb' },
+  { name: 'Rooms', color: '#9467bd', pale: '#efe8f5' },
+  { name: 'Service', color: '#17becf', pale: '#dcf5f8' },
+  { name: 'Cleanliness', color: '#bcbd22', pale: '#f5f5de' },
+  { name: 'Sleep quality', color: '#e377c2', pale: '#fbebf6' },
 ] as const;
 export interface UsageData {
   mode: 'usage';

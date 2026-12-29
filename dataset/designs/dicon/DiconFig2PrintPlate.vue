@@ -9,7 +9,7 @@ const uid = useId();
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${model.frame.join(' ')}`" role="img" aria-label="DICON 特征簇 glyph" data-status="display-estimate">
+  <svg :viewBox="`0 0 ${model.frame.join(' ')}`" role="img" aria-label="DICON feature cluster glyph" data-status="display-estimate">
     <defs>
       <linearGradient v-for="edge in model.transitions" :id="`${uid}-${edge.id}`" :key="edge.id"
         x1="0" y1="0" :x2="edge.axis === 'x' ? 1 : 0" :y2="edge.axis === 'y' ? 1 : 0">

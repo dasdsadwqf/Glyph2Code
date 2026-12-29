@@ -10,7 +10,7 @@ const layers = computed(() => props.data.distribution ? streamLayers(props.data.
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.reference[2]} ${data.reference[3]}`" role="img" aria-label="BaobabView 数据 glyph">
+  <svg :viewBox="`0 0 ${data.reference[2]} ${data.reference[3]}`" role="img" aria-label="BaobabView data glyph">
     <template v-if="data.mode==='node'">
       <rect v-if="data.distribution" :x="data.card[0]" :y="data.card[1]+data.card[3]-1"
         :width="data.card[2]" :height="Math.max(0,data.reference[3]-data.card[1]-data.card[3]-9)"

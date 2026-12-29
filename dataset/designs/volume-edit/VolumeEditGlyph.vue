@@ -66,7 +66,7 @@ watchEffect(() => {
 
 <template>
   <canvas ref="canvas" :width="data.reference[2]" :height="data.reference[3]" role="img"
-    aria-label="体数据分割校正 glyph" class="volume-edit-glyph" />
+    aria-label="Volume segmentation correction glyph" class="volume-edit-glyph" />
 </template>
 
 <style scoped>

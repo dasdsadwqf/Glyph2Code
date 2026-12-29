@@ -1,0 +1,163 @@
+{
+  "designId": "dataquilt-gas",
+  "description": {
+    "label": "DataQuilt · Planetary atmospheres",
+    "checkedComponent": "DataQuiltCategoryGlyph.vue",
+    "verifiedInstances": 8,
+    "semantics": {
+      "summary": "The dominant atmospheric gas determines the chemical symbol and fill of each planet mark.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Dominant atmospheric gas category of one planet in Figure 7."
+      },
+      "fields": {
+        "bounds": {
+          "evidence": "observed",
+          "meaning": "Local coordinates and displayed dimensions in one window.",
+          "unit": "PDF points"
+        },
+        "category": {
+          "evidence": "paper",
+          "meaning": "Dominant gas from the table in Figure 3(b), shown as H₂, CO₂, N₂, or O₂ in Figure 7.",
+          "unit": null
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "The current component uses the gas category template.",
+          "unit": null
+        },
+        "sourceEvidence.gasFractions": {
+          "evidence": "unknown",
+          "meaning": "Actual gas volume fractions or other chemical composition ratios. The source distinguishes categories only.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Color patch and chemical formula",
+          "evidence": "observed",
+          "fields": [
+            "category"
+          ],
+          "mapping": "Use a consistent patch and formula per gas, such as purple for H₂, pale yellow for CO₂, green for N₂, and light blue for O₂."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The frame is reusable styling. Names and temperature positions provide context in the source. The component reconstructs one gas mark.",
+          "role": "Mark frame and temperature scatterplot axes"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizations",
+          "page": 6,
+          "figure": 7,
+          "pdfSha256": "bac1fe61d71417a70724c57bdc4f87b8285d322117eceaf42aa9132c0ed638d1"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "dataquilt-gas",
+        "options": {},
+        "example": {
+          "category": "hydrogen",
+          "bounds": [
+            5.0,
+            5.529411764705882,
+            10.0,
+            8.941176470588236
+          ]
+        },
+        "encoding": "Identify a gas component with a hand-drawn color patch labeled with its chemical formula.\nChoose the patch and local skew for purple H₂, yellow CO₂, green N₂, or light blue O₂.\nTranslate to (x,y) and scale the normalized category shape independently by width and height.\nUse a 20×20 composite frame. Apply fixed styling transforms to place the normalized category shape within the specified local bounds.\nScope. The individual gas mark on the right of Figure 7. Select the hand-drawn background color and formula by dominant gas.\nAdditional rendering rules. Scale a 100×100 local grid to bounds. Use an approximately quadrilateral outline with corners near (7,6), (94,5), (97,90), and (9,95), slightly outward-curving top and left edges, and a black stroke of width 5 with round joins. Skew the whole mark horizontally by category. Use H₂ #caaacb −4°, CO₂ #fff1aa 1°, N₂ #9ccb73 −1°, and O₂ #afdfeb −4°. Center the formula in black italic handwriting at baseline anchor (51,67), font size 50 or 40 for three characters.",
+        "input": "{ \"category\": \"hydrogen\" | \"carbonDioxide\" | \"nitrogen\" | \"oxygen\"; \"bounds\": [number, number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { category: 'hydrogen'|'carbonDioxide'|'nitrogen'|'oxygen'; bounds:[number,number,number,number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Each patch identifies a component category. The outer layout encodes proportions, with no proportional length encoding inside a patch.\",\"fields\":{\"bounds\":{\"items\":[{\"max\":6,\"min\":0,\"type\":\"number\"},{\"max\":6,\"min\":0,\"type\":\"number\"},{\"max\":13,\"min\":4,\"type\":\"number\"},{\"max\":13,\"min\":4,\"type\":\"number\"}],\"type\":\"tuple\"},\"category\":{\"type\":\"enum\",\"values\":[\"hydrogen\",\"carbonDioxide\",\"nitrogen\",\"oxygen\"]}},\"states\":{\"empty\":\"An empty record is invalid.\",\"missing\":\"Reject omitted required inputs.\",\"null\":\"Do not substitute null for a known value.\",\"zero\":\"Either x or y may be 0. Width and height must be positive.\"}},\"fields\":{\"bounds\":{\"meaning\":\"Local bounding box of one mark with x, y, width and height.\",\"unit\":\"SVG drawing units\"},\"category\":{\"meaning\":\"Gas category of the current component.\",\"unit\":\"Category\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "category": {
+            "type": "enum",
+            "values": [
+              "hydrogen",
+              "carbonDioxide",
+              "nitrogen",
+              "oxygen"
+            ]
+          },
+          "bounds": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 6
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 6
+              },
+              {
+                "type": "number",
+                "min": 4,
+                "max": 13
+              },
+              {
+                "type": "number",
+                "min": 4,
+                "max": 13
+              }
+            ]
+          }
+        },
+        "constraints": "Each patch identifies a component category. The outer layout encodes proportions, with no proportional length encoding inside a patch.",
+        "states": {
+          "zero": "Either x or y may be 0. Width and height must be positive.",
+          "null": "Do not substitute null for a known value.",
+          "missing": "Reject omitted required inputs.",
+          "empty": "An empty record is invalid."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "bac1fe61d714-p006-8b18c4b159:1",
+        "referenceSource": {
+          "id": "bac1fe61d714-p006-8b18c4b159:1",
+          "paper": "DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizations",
+          "page": 6,
+          "figure": 7
+        },
+        "referenceRectangle": [
+          317,
+          134,
+          340,
+          157
+        ],
+        "bundle": "bundles/d411fd45126c795a5b606b9a7c24031b9828fc7579e40eb97eea6a086ef593f0.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "dataquilt-gas",
+          "style": {
+            "data": {
+              "mode": "gas",
+              "frame": [
+                20,
+                20
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "70006ddaa8954877c8180891144146a092969614313f4415bbd2b57297eefd38",
+        "imageSHA256": "7b28d4e894e8cebc4ea4334cc80815a6b5a1a670dc369e81fa9289ffd79de69f"
+      }
+    }
+  }
+}

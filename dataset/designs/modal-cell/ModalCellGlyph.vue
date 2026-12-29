@@ -8,25 +8,25 @@ const result = computed(() => {
   try {
     return { model: modalCellGeometry(props.data), error: '' };
   } catch (error) {
-    return { model: null, error: error instanceof Error ? error.message : 'ModalCell 输入无效' };
+    return { model: null, error: error instanceof Error ? error.message : 'Invalid ModalCell input' };
   }
 });
 const model = computed(() => result.value.model);
 const descriptions = {
-  'display-proxy': '源图显示测量，原始出行次数未知',
-  unknown: '出行次数未知',
-  empty: '空记录',
-  zero: '所有出行次数均为零',
+  'display-proxy': 'Measured from the source display. Original trip count unknown',
+  unknown: 'Unknown trip count',
+  empty: 'Empty record',
+  zero: 'All trip counts are zero',
 } as const;
 const description = computed(() => {
   if (!model.value) return undefined;
-  return model.value.state === 'known' ? `出行次数合计 ${model.value.summary.total}` : descriptions[model.value.state];
+  return model.value.state === 'known' ? `Total trips ${model.value.summary.total}` : descriptions[model.value.state];
 });
 </script>
 
 <template>
   <svg
-    v-if="model" :viewBox="model.viewBox.join(' ')" role="img" aria-label="ModalCell 交通流 glyph"
+    v-if="model" :viewBox="model.viewBox.join(' ')" role="img" aria-label="ModalCell traffic flow glyph"
     :data-input-kind="data.inputKind" :data-modal-cell-mode="model.mode" :data-modal-cell-status="model.state"
     :data-modal-cell-record-id="model.recordId ?? undefined"
     :data-modal-cell-total="data.inputKind === 'record' ? model.summary.total ?? 'unknown' : undefined"

@@ -28,10 +28,10 @@ watchPostEffect(() => {
 
 <template>
   <canvas v-if="image" ref="canvas" class="implicit-document-cluster" :width="image.width" :height="image.height"
-    role="img" aria-label="文档语料聚类等值面" :data-input-kind="image.inputKind"
+    role="img" aria-label="Document corpus cluster isosurface" :data-input-kind="image.inputKind"
     :data-cluster-ink="image.inkPixels" :data-cluster-state="image.state" data-cluster-renderer="cpu" />
   <p v-if="error" role="alert" data-cluster-error>{{ error }}</p>
-  <p v-else-if="image?.state === 'empty'" role="status">当前阈值下没有可见的等值面。</p>
+  <p v-else-if="image?.state === 'empty'" role="status">No visible isosurface at the current threshold.</p>
 </template>
 
 <style scoped>

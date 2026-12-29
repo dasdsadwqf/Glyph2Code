@@ -1,0 +1,331 @@
+{
+  "designId": "vasabi-task",
+  "description": {
+    "label": "VASABI · Task action summary",
+    "checkedComponent": "VasabiTaskGlyph.vue",
+    "verifiedInstances": 12,
+    "semantics": {
+      "summary": "Equal-width blocks colored by action group and two frequency bars summarize an interaction task.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A user interaction task characterized by a probability distribution over actions and its frequency in two sets of sessions."
+      },
+      "fields": {
+        "actions[].group": {
+          "evidence": "observed",
+          "meaning": "Action group of the visible square.",
+          "unit": null
+        },
+        "barColors": {
+          "evidence": "paper",
+          "meaning": "Dark gray identifies the session set of interest and light gray the comparison set.",
+          "unit": null
+        },
+        "frequencies": {
+          "evidence": "observed",
+          "meaning": "Relative lengths of the two gray bars on the left, estimated from visible widths in the fixed image.",
+          "unit": "Relative display value"
+        },
+        "inputKind": {
+          "evidence": "implementation",
+          "meaning": "Distinguishes screenshot-based display estimates from newly supplied action records.",
+          "unit": null
+        },
+        "label.text": {
+          "evidence": "observed",
+          "meaning": "Task number in the paper.",
+          "unit": null
+        },
+        "options.frequencyDomain": {
+          "evidence": "implementation",
+          "meaning": "Common frequency domain for both bars, starting at zero.",
+          "unit": null
+        },
+        "options.order": {
+          "evidence": "implementation",
+          "meaning": "The implementation supports ordering by probability or input order.",
+          "unit": null
+        },
+        "options.threshold": {
+          "evidence": "paper",
+          "meaning": "Threshold for selecting actions, 0.1 in the paper's example.",
+          "unit": "0–1"
+        },
+        "options.topK": {
+          "evidence": "paper",
+          "meaning": "Maximum number of actions to retain, 5 in the paper's example.",
+          "unit": null
+        },
+        "palette": {
+          "evidence": "implementation",
+          "meaning": "Explicit mapping from action groups to display colors.",
+          "unit": "sRGB"
+        },
+        "record.actions[].group": {
+          "evidence": "implementation",
+          "meaning": "Action group category in a new record.",
+          "unit": null
+        },
+        "record.actions[].probability": {
+          "evidence": "paper",
+          "meaning": "Probability that the action occurs in this task.",
+          "unit": "0–1"
+        },
+        "record.frequencies": {
+          "evidence": "implementation",
+          "meaning": "Task frequency supplied separately for each set.",
+          "unit": "Consistent frequency units specified by the caller"
+        },
+        "record.task": {
+          "evidence": "implementation",
+          "meaning": "Task identifier in a new record.",
+          "unit": null
+        },
+        "sourceEvidence.originalActionNamesAndProbabilities": {
+          "evidence": "unknown",
+          "meaning": "Original action identities, probability values and algorithm for determining display order.",
+          "unit": null
+        },
+        "sourceEvidence.originalFrequencyCounts": {
+          "evidence": "unknown",
+          "meaning": "Comparable denominators and absolute frequencies for the two sets.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Hue and presence of equal-width squares",
+          "evidence": "paper",
+          "fields": [
+            "actions[].group",
+            "palette",
+            "record.actions[].group",
+            "record.actions[].probability",
+            "options.threshold",
+            "options.topK",
+            "options.order"
+          ],
+          "mapping": "Each qualifying action gets one square of equal width, with color indicating its category. The paper's example selects only the five most probable actions and excludes those with a probability below 0.1."
+        },
+        {
+          "channel": "Two leftward gray bars",
+          "evidence": "paper",
+          "fields": [
+            "frequencies",
+            "barColors",
+            "record.frequencies",
+            "options.frequencyDomain"
+          ],
+          "mapping": "On a shared scale, longer bars indicate more frequent tasks. Dark and light gray distinguish the two session sets."
+        },
+        {
+          "channel": "Task number label",
+          "evidence": "paper",
+          "fields": [
+            "label.text",
+            "record.task"
+          ],
+          "mapping": "Use the task number to identify the same task in other views."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The layout and crop context do not convey action probability magnitudes.",
+          "role": "Square spacing, adjacent rows and background colors of neighboring cells"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "VASABI: Hierarchical User Profiles for Interactive Visual User Behaviour Analytics",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "c3aab5bf8178de17d3a1d20cfdec3e77f3ac2b59bc6cbec13897f730b46f41c9"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "vasabi-task",
+        "options": {
+          "threshold": 0.1,
+          "topK": 4,
+          "order": "probability",
+          "frequencyDomain": [
+            0,
+            100
+          ],
+          "palette": {
+            "g0": "#8fd2c7",
+            "g1": "#bebad9",
+            "g2": "#feeb78"
+          }
+        },
+        "example": {
+          "taskId": "0",
+          "groups": [
+            "g0",
+            "g0",
+            "g1",
+            "g2",
+            "g2"
+          ],
+          "frequencies": [
+            0.035,
+            0.08
+          ]
+        },
+        "encoding": "Use a white 238×54 canvas. Starting at (27,6.7), draw five square action blocks of side 40.6 with g0 #8fd2c7, g1 #bebad9 and g2 #feeb78. Right-align two leftward bars with their shared right edge 2 pixels before the blocks. Each width is frequency×200. Draw the light gray #cccccc background-group bar first at height 40.6, then the dark gray #666666 focus-group bar at height 20.3. Align their vertical midpoints. Set the task ID in 31.25-pixel Calibri, color #4d4d4d, with baseline at (30,37).\nScope. Task 0 in the top row of Fig. 5. The paper explicitly shows five primary actions in green, green, purple, yellow and yellow with two gray frequency bars. Inputs for scoring are the selected primary actions and display proportions. Original upstream action probabilities are unknown.",
+        "input": "{ \"taskId\": \"0\" | \"1\" | \"2\"; \"groups\": Array<\"g0\" | \"g1\" | \"g2\">; \"frequencies\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {taskId:\"0\"|\"1\"|\"2\";groups:ActionGroup[];frequencies:[number,number]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Five actions selected upstream. Both frequencies span 0 to .12 as display ratios within the fixed viewport.\",\"fields\":{\"frequencies\":{\"items\":{\"max\":0.12,\"min\":0,\"type\":\"number\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"},\"groups\":{\"items\":{\"type\":\"enum\",\"values\":[\"g0\",\"g1\",\"g2\"]},\"maxItems\":5,\"minItems\":5,\"type\":\"array\"},\"taskId\":{\"type\":\"enum\",\"values\":[\"0\",\"1\",\"2\"]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"At frequency 0 the bar has no area.\"}},\"fields\":{\"frequencies\":{\"meaning\":\"Displayed frequencies for the focus group and larger context group\",\"unit\":\"Proportion\"},\"groups\":{\"meaning\":\"Categories of five main actions in display order\",\"unit\":\"Category\"},\"taskId\":{\"meaning\":\"Task ID\",\"unit\":\"Text\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "taskId": {
+            "type": "enum",
+            "values": [
+              "0",
+              "1",
+              "2"
+            ]
+          },
+          "groups": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "enum",
+              "values": [
+                "g0",
+                "g1",
+                "g2"
+              ]
+            }
+          },
+          "frequencies": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 0.12
+            }
+          }
+        },
+        "constraints": "Five actions selected upstream. Both frequencies span 0 to .12 as display ratios within the fixed viewport.",
+        "states": {
+          "zero": "At frequency 0 the bar has no area.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "c3aab5bf8178-p006-cbe7ddce0d:1",
+        "referenceSource": {
+          "id": "c3aab5bf8178-p006-cbe7ddce0d:1",
+          "paper": "VASABI: Hierarchical User Profiles for Interactive Visual User Behaviour Analytics",
+          "page": 6,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          117,
+          18,
+          258,
+          44
+        ],
+        "bundle": "bundles/ca804f1275d792b935c7cbd1049a96f6e2fc478fe84acf790f106f1e79b97f32.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "vasabi-task",
+          "style": {
+            "inputKind": "display-proxy",
+            "frame": [
+              238,
+              54
+            ],
+            "origin": [
+              27.0,
+              6.699999999999999
+            ],
+            "cellSize": 40.6,
+            "actions": [
+              {
+                "id": "action1",
+                "group": "g0"
+              },
+              {
+                "id": "action2",
+                "group": "g0"
+              },
+              {
+                "id": "action3",
+                "group": "g1"
+              },
+              {
+                "id": "action4",
+                "group": "g2"
+              },
+              {
+                "id": "action5",
+                "group": "g2"
+              }
+            ],
+            "frequencies": [
+              0.035,
+              0.08
+            ],
+            "barSpan": 200,
+            "barGap": 2.0,
+            "barHeightRatios": [
+              0.5,
+              1
+            ],
+            "barColors": [
+              "#666666",
+              "#cccccc"
+            ],
+            "palette": {
+              "g0": "#8fd2c7",
+              "g1": "#bebad9",
+              "g2": "#feeb78"
+            },
+            "label": {
+              "text": "0",
+              "offset": [
+                3.0,
+                30.3
+              ],
+              "size": 31.25,
+              "color": "#4d4d4d",
+              "family": "Calibri"
+            },
+            "record": null,
+            "options": null
+          },
+          "options": {
+            "threshold": 0.1,
+            "topK": 4,
+            "order": "probability",
+            "frequencyDomain": [
+              0,
+              100
+            ],
+            "palette": {
+              "g0": "#8fd2c7",
+              "g1": "#bebad9",
+              "g2": "#feeb78"
+            }
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "851a535467546eb17448754086ecbf319140f5c21ab5ae6b9ea0186fd785a3a4",
+        "imageSHA256": "3ef280138cda601714d5de6997985cc4e2d27a5bfabbf1d679b070422034449f"
+      }
+    }
+  }
+}

@@ -44,12 +44,12 @@ function chevron(radius:number,i:number,count:number){
 <template>
     <canvas v-if="publication && model?.kind === 'author'" ref="printCanvas"
     :width="publication.placement.sampling.outputSize[0]" :height="publication.placement.sampling.outputSize[1]"
-    role="img" :aria-label="`作者贡献评分，${model.score ?? '未知'}。`"
+    role="img" :aria-label="`Author contribution score, ${model.score ?? 'Unknown'}.`"
     data-puresuggest-author-publication data-puresuggest-score-kind="author" data-input-kind="source"
     :data-puresuggest-score="model.score ?? 'unknown'" />
   <svg v-else-if="model" :viewBox="model.viewBox.join(' ')" role="img" :aria-labelledby="`${id}-title`"
     :data-input-kind="model.inputKind" :data-puresuggest-score-kind="model.kind" :data-puresuggest-score="model.score ?? 'unknown'">
-    <title :id="`${id}-title`">{{ model.kind === 'publication' ? '出版物推荐评分' : '作者贡献评分' }}，{{ model.score ?? '未知' }}。</title>
+    <title :id="`${id}-title`">{{ model.kind === 'publication' ? 'Publication recommendation score' : 'Author contribution score' }}, {{ model.score ?? 'Unknown' }}.</title>
     <rect :width="model.viewBox[2]" :height="model.viewBox[3]" fill="#ffffff" />
     <g font-family="Arial, sans-serif" text-anchor="middle">
       <template v-if="model.kind==='publication'">

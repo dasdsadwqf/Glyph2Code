@@ -1,0 +1,388 @@
+{
+  "designId": "particle-density-sphere",
+  "description": {
+    "label": "Particle density sphere",
+    "checkedComponent": "ParticleDensitySphereGlyph.vue",
+    "verifiedInstances": 4,
+    "semantics": {
+      "summary": "A projected sphere represents a particle. Radial ray integration determines its displayed color and opacity. The paper illustrates four optical density modes.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One particle sphere. Fig. 3 compares the appearance of four optical models and supplies no actual per-particle records."
+      },
+      "fields": {
+        "data.display.color": {
+          "evidence": "inferred",
+          "meaning": "Shared blue emission color cross-checked against the intensities of three adjacent curves.",
+          "unit": "RGB 0–255"
+        },
+        "data.display.density": {
+          "evidence": "inferred",
+          "meaning": "Display model and inferred cavity for the published schematic. The printed caption for d says constant density. The published pixels match a hollow sphere with density proportional to squared distance.",
+          "unit": null
+        },
+        "data.display.matte": {
+          "evidence": "observed",
+          "meaning": "Black square background of the original printed figure.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.opacityReference": {
+          "evidence": "inferred",
+          "meaning": "Reference opacity inferred from the source RGB values and an analytical curve using the common palette. Original shader parameters were unpublished.",
+          "unit": "0–1"
+        },
+        "data.display.radii": {
+          "evidence": "observed",
+          "meaning": "Projected radius of the published tile in the fixed window, verifiable from the image transform and boundaries.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.record.color": {
+          "evidence": "paper",
+          "meaning": "Emission color composited using the opacity integrated along the ray.",
+          "unit": "RGB 0–255"
+        },
+        "data.record.density.base": {
+          "evidence": "paper",
+          "meaning": "Constant or distance-squared density in the shell of a hollow sphere.",
+          "unit": null
+        },
+        "data.record.density.cavityRatio": {
+          "evidence": "paper",
+          "meaning": "Cavity radius divided by outer radius. A value of 0.9 gives a shell thickness of one tenth of the radius.",
+          "unit": "0–1"
+        },
+        "data.record.density.kind": {
+          "evidence": "paper",
+          "meaning": "Density modes include naive planar optics, constant density, squared distance from the sphere center and a hollow interior.",
+          "unit": null
+        },
+        "data.record.density.normalization": {
+          "evidence": "implementation",
+          "meaning": "Allows the hollow model to use the corresponding solid sphere's reference peak or treat the specified reference opacity as the actual peak of the hollow sphere.",
+          "unit": null
+        },
+        "data.record.maximumOpacity": {
+          "evidence": "paper",
+          "meaning": "Reference opacity for a single particle's optical density. A hollow sphere can normalize to the peak of the solid sphere with the same base model or that of the visible hollow sphere.",
+          "unit": "0–1"
+        },
+        "data.record.projectedRadius": {
+          "evidence": "paper",
+          "meaning": "Particle sphere radius in orthographic projection. The physical scene radius cannot be inferred from the source figure.",
+          "unit": "Local drawing units"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Outer sphere radius",
+          "evidence": "paper",
+          "fields": [
+            "data.record.projectedRadius",
+            "data.display.radii"
+          ],
+          "mapping": "The particle radius and projection scale determine the circular footprint in orthographic projection."
+        },
+        {
+          "channel": "Emission color and opacity from center to edge",
+          "evidence": "paper",
+          "fields": [
+            "data.record.maximumOpacity",
+            "data.record.color",
+            "data.record.density.kind",
+            "data.record.density.base",
+            "data.record.density.cavityRatio",
+            "data.record.density.normalization"
+          ],
+          "mapping": "Except in the naive planar model, integrate density along the ray through the sphere. For a hollow sphere, subtract the integral over the cavity before computing exponential transmittance. Combine the resulting opacity with particle color to obtain the illustrated color."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Setting and fixed crop boundaries of the original printed schematic.",
+          "role": "Black figure background and white paper margin"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The four fixed example windows independently show volume integration for a single particle. No evidence is available for the original model files or ambient lighting parameters.",
+          "role": "Scene camera, particle coordinates and ambient light"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualization of Particle-based Data with Transparency and Ambient Occlusion",
+          "page": 5,
+          "figure": "Figure 3"
+        },
+        {
+          "paper": "Visualization of Particle-based Data with Transparency and Ambient Occlusion",
+          "page": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "particle-density-sphere",
+        "propsType": "{ record: { \"projectedRadius\": number | null; \"maximumOpacity\": number | null; \"color\": [number, number, number]; \"density\": { \"kind\": \"hollow\"; \"base\": \"constant\" | \"l2-squared\"; \"cavityRatio\": number; \"normalization\": \"full-volume\" | \"visible-maximum\" } }; context: {  }; options: { \"nativeFrame\": { \"frame\": Array<number>; \"center\": Array<number>; \"background\": string; \"matte\": Array<number> } } }",
+        "fixedOptions": {
+          "nativeFrame": {
+            "frame": [
+              219,
+              220
+            ],
+            "center": [
+              108.17294311523438,
+              109.64303588867188
+            ],
+            "background": "#ffffff",
+            "matte": [
+              3,
+              4,
+              211,
+              211
+            ]
+          }
+        },
+        "example": {
+          "record": {
+            "projectedRadius": 105.02297973632812,
+            "maximumOpacity": 0.4,
+            "color": [
+              128,
+              191,
+              255
+            ],
+            "density": {
+              "kind": "hollow",
+              "base": "l2-squared",
+              "cavityRatio": 0.9,
+              "normalization": "full-volume"
+            }
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Fix a white frame and black interior. Keep the radius within the black area. Support both densities and normalization modes.",
+          "fields": {
+            "record": {
+              "fields": {
+                "color": {
+                  "items": [
+                    {
+                      "max": 255,
+                      "min": 0,
+                      "type": "integer"
+                    },
+                    {
+                      "max": 255,
+                      "min": 0,
+                      "type": "integer"
+                    },
+                    {
+                      "max": 255,
+                      "min": 0,
+                      "type": "integer"
+                    }
+                  ],
+                  "type": "tuple"
+                },
+                "density": {
+                  "fields": {
+                    "base": {
+                      "type": "enum",
+                      "values": [
+                        "constant",
+                        "l2-squared"
+                      ]
+                    },
+                    "cavityRatio": {
+                      "max": 0.9,
+                      "min": 0,
+                      "type": "number"
+                    },
+                    "kind": {
+                      "type": "enum",
+                      "values": [
+                        "hollow"
+                      ]
+                    },
+                    "normalization": {
+                      "type": "enum",
+                      "values": [
+                        "full-volume",
+                        "visible-maximum"
+                      ]
+                    }
+                  },
+                  "type": "object"
+                },
+                "maximumOpacity": {
+                  "max": 1,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                },
+                "projectedRadius": {
+                  "max": 105.02297973632812,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Reject an empty record.",
+            "missing": "Specify the density mode explicitly.",
+            "null": "Omit the sphere for null radius or opacity.",
+            "zero": "A zero cavity ratio gives the integral for a solid sphere. Zero outer radius or maximum opacity leaves no visible sphere."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Outer radius uses fixed display units. Opacity caps the selected reference. Color is straight RGB without premultiplication. Density type specifies the hollow sphere's density basis, cavity radius ratio and opacity normalization.",
+            "unit": "Screen pixels, ratios and sRGB"
+          }
+        },
+        "encoding": "Use frame, center, background and matte in options.nativeFrame for the fixed view. Let r be the distance to the sphere center divided by projectedRadius. Set z=√max(0,R²−r²). The chord integral through a solid sphere is 2z for constant density and 2z(r²+z²/3) for squared L2 density. Subtract the integral for R=cavityRatio from the integral for outer radius R=1 to obtain the shell integral. For full-volume normalize by the maximum for the underlying solid sphere, attained at r=0 for constant density and r=√(1/2) for squared L2 density. For visible-maximum normalize by the visible hollow sphere's maximum, attained at the greater of the underlying peak radius and the cavity radius. For normalized integral t use pixel opacity 1−(1−maximumOpacity)^t and composite color over black. Draw nothing outside the sphere. For missing or zero radius or opacity retain only the base layer.\nScope. The frozen anchor is the hollow particle in Fig. 3(d). The caption specifies constant density and a 10% rim. After calibration against Fig. 3(b/c), the visible color profile in Fig. 3(d) agrees with a hollow sphere of squared L2 density. The public task reproduces the visible display while documenting this caption discrepancy. Hidden tasks cover constant and squared L2 densities as defined in the paper and specify normalization explicitly. Input radius and color are projection and display quantities. Physical particle size and the authors' actual interface settings are unknown."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "projectedRadius": {
+                "type": "number",
+                "min": 0,
+                "max": 105.02297973632812,
+                "nullable": true
+              },
+              "maximumOpacity": {
+                "type": "number",
+                "min": 0,
+                "max": 1,
+                "nullable": true
+              },
+              "color": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 255
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 255
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 255
+                  }
+                ]
+              },
+              "density": {
+                "type": "object",
+                "fields": {
+                  "kind": {
+                    "type": "enum",
+                    "values": [
+                      "hollow"
+                    ]
+                  },
+                  "base": {
+                    "type": "enum",
+                    "values": [
+                      "constant",
+                      "l2-squared"
+                    ]
+                  },
+                  "cavityRatio": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.9
+                  },
+                  "normalization": {
+                    "type": "enum",
+                    "values": [
+                      "full-volume",
+                      "visible-maximum"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "constraints": "Fix a white frame and black interior. Keep the radius within the black area. Support both densities and normalization modes.",
+        "states": {
+          "zero": "A zero cavity ratio gives the integral for a solid sphere. Zero outer radius or maximum opacity leaves no visible sphere.",
+          "null": "Omit the sphere for null radius or opacity.",
+          "missing": "Specify the density mode explicitly.",
+          "empty": "Reject an empty record."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "be6700fb79fa-p005-4c8916e8ec:4",
+        "referenceSource": {
+          "id": "be6700fb79fa-p005-4c8916e8ec:4",
+          "paper": "Visualization of Particle-based Data with Transparency and Ambient Occlusion",
+          "page": 5,
+          "figure": "Figure 3",
+          "panel": "d"
+        },
+        "referenceRectangle": [
+          421,
+          15,
+          557,
+          152
+        ],
+        "bundle": "bundles/68e427f2e51678c1b7da86eefc160d85d9dd4881c2bbdcff6ffb9af82a4b242d.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "particle-density-sphere",
+          "style": {
+            "nativeFrame": {
+              "frame": [
+                219,
+                220
+              ],
+              "center": [
+                108.17294311523438,
+                109.64303588867188
+              ],
+              "background": "#ffffff",
+              "matte": [
+                3,
+                4,
+                211,
+                211
+              ]
+            },
+            "nativeSource": "be6700fb79fa-p005-4c8916e8ec:4"
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "a898ef577a3be3a5f931d78c17107e17bdb2dab99ef6b827cc6d576506a4768b",
+        "imageSHA256": "ff91faafc9ec84eda190f4b9183e7eea82388a12c0c26afa2aa9305502785e6d",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

@@ -28,17 +28,17 @@ export type RankingOrders = Pick<RankingWheel, 'frame' | 'center' | 'radii' | 'p
 
 export function rankingWheelFromOrders(input: RankingOrders) {
   const [base, ...comparisons] = input.rankings;
-  if (!base?.length) throw new RangeError('基准排序须包含至少一个条目。');
+  if (!base?.length) throw new RangeError('Reference ranking requires at least one entry.');
   if (input.comparisonColors.length !== comparisons.length ||
       !input.comparisonColors.every(color => /^#[0-9a-f]{6}$/i.test(color))) {
-    throw new RangeError('每组对照排序须有一个十六进制颜色。');
+    throw new RangeError('Each comparison ranking needs a hex color.');
   }
 
   const indices = new Map<string, number>();
   const counts = new Map<string, number>();
   for (const order of input.rankings) {
     if (new Set(order).size !== order.length || order.some(item => typeof item !== 'string' || !item.trim())) {
-      throw new RangeError('每组排序的条目须有 ID 且不可重复。');
+      throw new RangeError('Each item in a ranking needs a unique ID.');
     }
     for (const item of order) {
       if (!indices.has(item)) indices.set(item, indices.size);
@@ -52,7 +52,7 @@ export function rankingWheelFromOrders(input: RankingOrders) {
   const nodePositionAgreement = nodeIds.map(id => {
     const value = agreement && Object.hasOwn(agreement, id) ? agreement[id] : null;
     if (value == null) return null;
-    if (!Number.isFinite(value) || value < 0 || value > 1) throw new RangeError('位置一致度须在 0–1 内。');
+    if (!Number.isFinite(value) || value < 0 || value > 1) throw new RangeError('Position consistency must be in 0–1.');
     return value;
   });
   return {

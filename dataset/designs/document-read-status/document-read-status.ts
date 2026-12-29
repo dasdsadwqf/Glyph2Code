@@ -98,23 +98,23 @@ function validBackground(rects: readonly ContextRect[]) {
 }
 
 export function documentReadStatusGeometry(data: DocumentReadStatusData) {
-  require(data?.inputKind === 'record' || data?.inputKind === 'display-proxy', '输入来源无法识别。');
+  require(data?.inputKind === 'record' || data?.inputKind === 'display-proxy', 'Unrecognized input source.');
   const options = data.inputKind === 'record' ? data.options : data.display;
   require(options && point(options.frame) && options.frame.every(n => n > 0) &&
-    point(options.center) && color(options.backdrop), '画框位置或颜色范围无效。');
+    point(options.center) && color(options.backdrop), 'Invalid frame position or color range.');
   const base = {inputKind:data.inputKind, frame:[...options.frame] as Point, backdrop:options.backdrop};
   if (data.inputKind === 'display-proxy') {
     const {center,corners,sectors,transform,background=[],softness=0} = data.display;
-    require(validQuad(center,corners), '归档三角分区范围无效。');
+    require(validQuad(center,corners), 'Invalid archived triangular partition bounds.');
     require(data.record === null && isArray(sectors) && sectors.length === 4 && sectors.every(s =>
       s && state(s.read) && (s.role === null || s.role === 'blue' || s.role === 'orange') &&
-      (s.fill === null || color(s.fill))), '归档分析员或阅读状态无效。');
+      (s.fill === null || color(s.fill))), 'Invalid archived analyst or reading state.');
     require(validBackground(background) && coordinate(softness) && softness >= 0 && softness <= 4,
-      '归档屏幕背景或柔化范围无效。');
+      'Invalid archived screen background or softening range.');
     if (transform) {
       const [sx,sy,tx,ty] = transform;
       require(isArray(transform) && transform.length === 4 && transform.every(coordinate) &&
-        sx > 0 && sy > 0 && sx <= 16 && sy <= 16 && coordinate(tx) && coordinate(ty), '归档变换范围无效。');
+        sx > 0 && sy > 0 && sx <= 16 && sy <= 16 && coordinate(tx) && coordinate(ty), 'Invalid archived transform bounds.');
     }
     return {...base, orientationKnown:false, transform:transform ? 'matrix(' + [transform[0],0,0,
       transform[1],transform[2],transform[3]].join(' ') + ')' : '', background, softness,
@@ -123,13 +123,13 @@ export function documentReadStatusGeometry(data: DocumentReadStatusData) {
   }
   const {analystSeats,ownerQuarter} = data.record ?? {};
   const {side,center,unreadOpacity} = data.options;
-  require(ownerQuarter === null || quarter(ownerQuarter), '读者视角方位无效。');
+  require(ownerQuarter === null || quarter(ownerQuarter), 'Invalid viewer orientation.');
   require(coordinate(side) && side>0 && center.every(n => coordinate(Math.abs(n)+side/2)) &&
-    coordinate(unreadOpacity) && unreadOpacity>0 && unreadOpacity<1, '方形大小和未读透明度范围无效。');
+    coordinate(unreadOpacity) && unreadOpacity>0 && unreadOpacity<1, 'Invalid square size or unread opacity range.');
   require(analystSeats && isArray(analystSeats) && analystSeats.length <= 4 && analystSeats.every(s =>
     s && typeof s.id === 'string' && s.id.trim() !== '' && color(s.color) && quarter(s.workspaceQuarter) && state(s.read)) &&
     new Set(analystSeats.map(s=>s.id)).size===analystSeats.length &&
-    new Set(analystSeats.map(s=>s.workspaceQuarter)).size===analystSeats.length, '分析员及座位须唯一且阅读状态有效。');
+    new Set(analystSeats.map(s=>s.workspaceQuarter)).size===analystSeats.length, 'Analysts and seats must be unique with valid reading states.');
   const [x,y] = center;
   const r = side/2;
   const corners: Quad = [[x-r,y-r],[x+r,y-r],[x+r,y+r],[x-r,y+r]];

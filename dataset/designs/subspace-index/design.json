@@ -1,0 +1,295 @@
+{
+  "designId": "subspace-index",
+  "description": {
+    "label": "Subspace · Dimension indices",
+    "checkedComponent": "SubspaceIndexGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "A row of ordered index slots marks the dimensions included in a subspace.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A subspace defined by selected dimensions of a high-dimensional dataset."
+      },
+      "fields": {
+        "display.selectedFill": {
+          "evidence": "observed",
+          "meaning": "Observed fill color of selected slots in the source.",
+          "unit": null
+        },
+        "layout.columns": {
+          "evidence": "implementation",
+          "meaning": "Horizontal start and end positions of each index slot in the window.",
+          "unit": "Viewport units"
+        },
+        "record.dimensionCount": {
+          "evidence": "observed",
+          "meaning": "Total selectable dimensions in the index strip. Each of the three original windows has 12 slots.",
+          "unit": "Dimensions"
+        },
+        "record.includedIndices": {
+          "evidence": "observed",
+          "meaning": "Indices of selected dimensions, numbered left to right from 0.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Slot count and horizontal position",
+          "evidence": "implementation",
+          "fields": [
+            "record.dimensionCount",
+            "layout.columns"
+          ],
+          "mapping": "Each original dimension has a fixed slot. Editable examples retain slot order. Original dimension names were not recovered."
+        },
+        {
+          "channel": "Presence of slot fill",
+          "evidence": "observed",
+          "fields": [
+            "record.includedIndices"
+          ],
+          "mapping": "Solid gray slots indicate selected dimensions. White interiors indicate unselected ones. Pale gray lines separate cells."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Aid index location. The gray lines encode no additional dimension values.",
+          "role": "Pale gray index strip border and dividers"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "The fixed source window retains the scatterplot edge and a few point traces from the adjacent projection view. Read index membership from the complete strip above.",
+          "role": "Top fragment of the scatterplot below"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Subspace search and visualization to make sense of alternative clusterings in high-dimensional data",
+          "page": 4,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "subspace-index",
+        "propsType": "{ record: { \"dimensionCount\": 12; \"includedIndices\": Array<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11> }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "dimensionCount": 12,
+            "includedIndices": [
+              2,
+              3,
+              7,
+              10,
+              11
+            ]
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Keep 12 fixed columns. Indices must be distinct and in 0–11. The implementation rejects duplicates.",
+          "fields": {
+            "record": {
+              "fields": {
+                "dimensionCount": {
+                  "type": "enum",
+                  "values": [
+                    12
+                  ]
+                },
+                "includedIndices": {
+                  "items": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11
+                    ]
+                  },
+                  "maxItems": 12,
+                  "minItems": 0,
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Retain slots for an empty set.",
+            "missing": "Supply the full set.",
+            "null": "Do not interpret an unknown subset as empty.",
+            "zero": "0 indexes the first dimension."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Subset of 12 dimensions included in this analysis.",
+            "unit": "Zero-based dimension indices"
+          }
+        },
+        "encoding": "Use 12 fixed equal-width slots in their original spatial order. Fill selected slots in gray and leave the others with light gray outlines. The new 246×72 viewport retains the complete index strip only. Omit the scatterplot outline and data points.\nThe following rendering rules take precedence over the summary. Start slots at x=4.766632 with width 19.799415 each and span the full vertical extent of row below. Use a #dfdfdf stroke of width 1 and #bfbfbf fill for selections. For an empty list, draw all slots empty. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"layout.row\":[4.710662,71.657769]}. The public example uses viewBox 0 0 246 72. Apply any specified data-dependent frame expansion."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "dimensionCount": {
+                "type": "enum",
+                "values": [
+                  12
+                ]
+              },
+              "includedIndices": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 12,
+                "items": {
+                  "type": "enum",
+                  "values": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                  ]
+                },
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        "constraints": "Keep 12 fixed columns. Indices must be distinct and in 0–11. The implementation rejects duplicates.",
+        "states": {
+          "zero": "0 indexes the first dimension.",
+          "null": "Do not interpret an unknown subset as empty.",
+          "missing": "Supply the full set.",
+          "empty": "Retain slots for an empty set."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "34c1f87626b4-p004-c454d70616:1",
+        "referenceSource": {
+          "id": "34c1f87626b4-p004-c454d70616:1",
+          "paper": "Subspace search and visualization to make sense of alternative clusterings in high-dimensional data",
+          "page": 4,
+          "figure": 4,
+          "panel": 1
+        },
+        "referenceRectangle": [
+          14,
+          14,
+          167,
+          60
+        ],
+        "bundle": "bundles/95fac1848dafd3e5e56e30c8c6b4ee74bfead8a52d6178416d0a01db226191b2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "subspace-index",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "layout": {
+                "frame": [
+                  246,
+                  72
+                ],
+                "columns": [
+                  [
+                    4.766632452243712,
+                    24.56604711020865
+                  ],
+                  [
+                    24.56604711020865,
+                    44.36546176817359
+                  ],
+                  [
+                    44.36546176817359,
+                    64.16487642613852
+                  ],
+                  [
+                    64.16487642613852,
+                    83.96429108410346
+                  ],
+                  [
+                    83.96429108410346,
+                    103.7637057420684
+                  ],
+                  [
+                    103.7637057420684,
+                    123.56312040003334
+                  ],
+                  [
+                    123.56312040003334,
+                    143.3625350579983
+                  ],
+                  [
+                    143.3625350579983,
+                    163.1619497159632
+                  ],
+                  [
+                    163.1619497159632,
+                    182.96136437392815
+                  ],
+                  [
+                    182.96136437392815,
+                    202.7607790318931
+                  ],
+                  [
+                    202.7607790318931,
+                    222.56019368985804
+                  ],
+                  [
+                    222.56019368985804,
+                    242.35960834782296
+                  ]
+                ],
+                "row": [
+                  4.710662158567514,
+                  71.65776904661264
+                ]
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "7df0ab766641a3968d549b9ad968f6431b21cf7c9ddebfe34851c4dab5eceaf3",
+        "imageSHA256": "f06d1bf55cd452c6ea1d8a16a225d8f6846306c9b7b5034aafba6191055844f0",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

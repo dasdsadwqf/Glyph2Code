@@ -13,7 +13,7 @@ watchEffect(() => {
 <template>
   <p v-if="error" role="status">{{error}}</p>
   <canvas v-show="!error" ref="canvas" width="240" height="240" role="img"
-    aria-label="非对称二维张量 glyph" data-asymmetric-tensor />
+    aria-label="Asymmetric two-dimensional tensor glyph" data-asymmetric-tensor />
 </template>
 
 <style scoped>

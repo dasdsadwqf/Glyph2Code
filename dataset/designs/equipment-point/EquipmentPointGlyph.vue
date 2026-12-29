@@ -8,7 +8,7 @@ const marks = computed(() => props.data.points.map(point =>
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.reference[2]} ${data.reference[3]}`" role="img" aria-label="设备状态时段 glyph">
+  <svg :viewBox="`0 0 ${data.reference[2]} ${data.reference[3]}`" role="img" aria-label="Device status interval glyph">
     <circle v-for="(mark,index) in marks" :key="index" :cx="mark.center[0]" :cy="mark.center[1]" :r="mark.radius"
       :fill="mark.color" :stroke="mark.stroke" :stroke-width="mark.strokeWidth" :stroke-opacity="mark.strokeOpacity"
       :data-equipment-point="index" />

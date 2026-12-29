@@ -1,0 +1,237 @@
+{
+  "designId": "poetry-radial",
+  "description": {
+    "label": "Poetry · Radial vowel plot",
+    "checkedComponent": "PoetryRadialGlyph.vue",
+    "verifiedInstances": 12,
+    "semantics": {
+      "summary": "Clock-face slots and three vowel articulation features summarize a line of verse.",
+      "entity": {
+        "evidence": "paper",
+        "text": "The ordered sequence of vowel phonemes in a line of poetry, shown as one static macro glyph."
+      },
+      "fields": {
+        "mode": {
+          "evidence": "paper",
+          "meaning": "height-color encodes vowel height by color and frontness-color encodes frontness by color. The original layouts swap the attributes encoded by color and radius.",
+          "unit": null
+        },
+        "sourceEvidence.originalTranscription": {
+          "evidence": "unknown",
+          "meaning": "The complete phonetic transcription source, reader and physical durations were not recovered. The component contains only observed categories and order.",
+          "unit": null
+        },
+        "step": {
+          "evidence": "observed",
+          "meaning": "Spacing between adjacent radial levels fitted to the original figure.",
+          "unit": "Image pixels"
+        },
+        "vowels[]": {
+          "evidence": "observed",
+          "meaning": "Vowel order in the line. The same sequence was extracted by comparing the two layouts with swapped encodings.",
+          "unit": null
+        },
+        "vowels[].frontness": {
+          "evidence": "observed",
+          "meaning": "Front, central and back categories identified from visible radii or colors.",
+          "unit": "Three categories"
+        },
+        "vowels[].height": {
+          "evidence": "observed",
+          "meaning": "Open, mid and close height categories identified from visible colors or radii.",
+          "unit": "Three categories"
+        },
+        "vowels[].rounded": {
+          "evidence": "observed",
+          "meaning": "Lip rounding determined from the circle or square in the figure.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Equal-angle clock-face slots",
+          "evidence": "paper",
+          "fields": [
+            "vowels[]"
+          ],
+          "mapping": "Arrange vowels clockwise from twelve o'clock in up to twelve slots. Angle serves as a proxy for order."
+        },
+        {
+          "channel": "Three radial levels and discrete colors",
+          "evidence": "paper",
+          "fields": [
+            "mode",
+            "step",
+            "vowels[].frontness",
+            "vowels[].height"
+          ],
+          "mapping": "The original frontness layout uses radius for frontness and color for height. The vowel height layout swaps these channels."
+        },
+        {
+          "channel": "Circles and squares",
+          "evidence": "paper",
+          "fields": [
+            "vowels[].rounded"
+          ],
+          "mapping": "Circles indicate rounded vowels and squares unrounded vowels."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The grid provides orientation and category references. Words and phonetic symbols outside the glyph belong to the original context.",
+          "role": "Radial grid and surrounding words and IPA labels"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Comparing Three Designs of Macro-Glyphs for Poetry Visualization",
+          "page": 3,
+          "figure": 2,
+          "pdfSha256": "65c555fb304bf4dd540173ca2e73420a617c5877c43e8381fb003a7c5360ca7b"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "poetry-radial",
+        "options": {},
+        "example": {
+          "vowels": [
+            {
+              "frontness": 2,
+              "height": 2,
+              "rounded": false
+            },
+            {
+              "frontness": 2,
+              "height": 0,
+              "rounded": false
+            },
+            {
+              "frontness": 1,
+              "height": 1,
+              "rounded": false
+            },
+            {
+              "frontness": 2,
+              "height": 0,
+              "rounded": false
+            },
+            {
+              "frontness": 1,
+              "height": 1,
+              "rounded": false
+            },
+            {
+              "frontness": 1,
+              "height": 1,
+              "rounded": false
+            },
+            {
+              "frontness": 2,
+              "height": 2,
+              "rounded": false
+            },
+            {
+              "frontness": 0,
+              "height": 0,
+              "rounded": true
+            }
+          ],
+          "mode": "height-color"
+        },
+        "encoding": "Show vowels in a line of poetry using twelve equally spaced radial axes and three concentric circles. Slot zero points up. Advance clockwise by 30° per slot. Connect adjacent valid slots in order and retain the background tracks of empty slots. Use a fixed 71×70 frame centered at (35.133,34.839) with radii 9.992, 19.984 and 29.976. Use orange #e57e25, gray #7f8c8d and cyan #00aeef for the three vowel height classes. Rounded vowels use dots and unrounded vowels use squares with dark outlines.\nScope. Static radial macro glyph for a line of poetry in Fig. 2(a) on page 3. Place vowels in order of occurrence along 12 fixed directions. The rings from inside out encode back, central and front. Orange, gray and cyan encode open, mid and close. Dots and squares encode rounded and unrounded vowels. Public inputs are the three categories recovered from the figure. Words and small phonetic diagrams on the right are adjacent aids.",
+        "input": "{ \"vowels\": Array<{ \"frontness\": number; \"height\": number; \"rounded\": true | false }>; \"mode\": \"height-color\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { vowels: { frontness: number; height: number; rounded: boolean }[]; mode: 'height-color' }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"List vowels in verse order. Use three levels per articulation axis and classify rounding independently. Each slot index has a fixed direction.\",\"fields\":{\"mode\":{\"type\":\"enum\",\"values\":[\"height-color\"]},\"vowels\":{\"items\":{\"fields\":{\"frontness\":{\"max\":2,\"min\":0,\"type\":\"integer\"},\"height\":{\"max\":2,\"min\":0,\"type\":\"integer\"},\"rounded\":{\"type\":\"enum\",\"values\":[true,false]}},\"type\":\"object\"},\"maxItems\":12,\"minItems\":0,\"type\":\"array\"}},\"states\":{\"empty\":\"With empty input omit vowels and links but keep layout tracks.\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Articulation index 0 selects the first category level.\"}},\"fields\":{\"mode\":{\"meaning\":\"Fixed layout from Fig. 2(a) mapping backness to radius.\",\"unit\":\"Layout category\"},\"vowels\":{\"meaning\":\"Vowels in verse order, each classified by backness, height and rounding\",\"unit\":\"Two categories in 0–2 and a Boolean rounding flag\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "vowels": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "fields": {
+                "frontness": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 2
+                },
+                "height": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 2
+                },
+                "rounded": {
+                  "type": "enum",
+                  "values": [
+                    true,
+                    false
+                  ]
+                }
+              }
+            }
+          },
+          "mode": {
+            "type": "enum",
+            "values": [
+              "height-color"
+            ]
+          }
+        },
+        "constraints": "List vowels in verse order. Use three levels per articulation axis and classify rounding independently. Each slot index has a fixed direction.",
+        "states": {
+          "zero": "Articulation index 0 selects the first category level.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "With empty input omit vowels and links but keep layout tracks."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "65c555fb304b-p003-a4ae973b81:1",
+        "referenceSource": {
+          "id": "65c555fb304b-p003-a4ae973b81:1",
+          "paper": "Comparing Three Designs of Macro-Glyphs for Poetry Visualization",
+          "page": 3,
+          "figure": 2,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          19,
+          31,
+          73,
+          84
+        ],
+        "bundle": "bundles/731492844d5df34477a37d8aff8b3cff2d412707e3a68aed7bee42bf246833ad.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "poetry-radial",
+          "style": {
+            "data": {
+              "frame": [
+                71,
+                70
+              ],
+              "center": [
+                35.133,
+                34.839
+              ],
+              "step": 9.992
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "1d2e6cc9a5d4ad3609277fff720a9652ca0e62638389be4ecf185786fded9871",
+        "imageSHA256": "c7c1f6c74a609028e560332b7bc2f9fb9728396bb9dfa8bda096556658f37590"
+      }
+    }
+  }
+}

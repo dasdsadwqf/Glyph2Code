@@ -46,7 +46,7 @@ const domain = (pair: Pair) => validPair(pair) && pair[1] > pair[0] && finite(pa
 
 function normalize(value: number | null, extent: Pair, label: string) {
   if (value === null) return null;
-  if (!finite(value) || value < extent[0] || value > extent[1]) throw new Error(`${label}超出显式范围。`);
+  if (!finite(value) || value < extent[0] || value > extent[1]) throw new Error(`${label} is outside the specified range.`);
   return (value - extent[0]) / (extent[1] - extent[0]);
 }
 
@@ -59,17 +59,17 @@ function blend(a: string, b: string, weight: number) {
 
 function projectRecord(record: FluxFlowRecord, options: FluxFlowOptions) {
   if (Object.values(options).some(extent => !domain(extent)) || options.usersDomain[0] < 0 || options.radiusRange[0] < 7) {
-    throw new Error('需要递增的显式数值域与有效的外圆半径范围。');
+    throw new Error('Specify an increasing numeric domain and valid outer radius range.');
   }
   if (record.participatingUsers !== null && !Number.isSafeInteger(record.participatingUsers)) {
-    throw new Error('参与用户量是整数。');
+    throw new Error('Participating user count must be an integer.');
   }
-  const count = normalize(record.participatingUsers, options.usersDomain, '参与用户量');
-  const sentiment = normalize(record.sentimentScore, options.sentimentDomain, '情感分');
-  const anomaly = normalize(record.anomalyScore, options.anomalyDomain, '异常分');
-  const start = normalize(record.startTime, options.clockDomain, '开始时间');
-  const end = normalize(record.endTime, options.clockDomain, '结束时间');
-  if (start !== null && end !== null && end < start) throw new Error('线程结束时间须晚于或等于开始时间。');
+  const count = normalize(record.participatingUsers, options.usersDomain, 'Participating users');
+  const sentiment = normalize(record.sentimentScore, options.sentimentDomain, 'Sentiment score');
+  const anomaly = normalize(record.anomalyScore, options.anomalyDomain, 'Anomaly score');
+  const start = normalize(record.startTime, options.clockDomain, 'Start time');
+  const end = normalize(record.endTime, options.clockDomain, 'End time');
+  if (start !== null && end !== null && end < start) throw new Error('Thread cannot end before it starts.');
 
   const outerRadius = count === null ? null : options.radiusRange[0] + count * (options.radiusRange[1] - options.radiusRange[0]);
   const sentimentColor = sentiment === null ? null : sentiment <= .5
@@ -77,7 +77,7 @@ function projectRecord(record: FluxFlowRecord, options: FluxFlowOptions) {
   const anomalyColor = anomaly === null ? null : blend('#fff7bc', '#54278f', anomaly);
   const clockAngles: Pair | null = start === null || end === null ? null : [360 * start - 90, 360 * end - 90];
   const size = Math.max(120, 2 * (options.radiusRange[1] + 4));
-  if (!finite(size)) throw new Error('半径范围超出有效显示框。');
+  if (!finite(size)) throw new Error('Radius range exceeds the display frame.');
   const layout: Layout = {frame:[size,size], center:[size/2,size/2], outlineWidth:1.5, outlineColor:'#010202'};
   const display: FluxFlowDisplay = {outerRadius, sentimentRadius:5.5, clockAngles, anomalyColor,
     timeColor:anomalyColor ? blend(anomalyColor, '#ffffff', .6) : '#eeeeee', sentimentColor};
@@ -93,9 +93,9 @@ function validateDisplay(layout: Layout, display: FluxFlowDisplay) {
     || !finite(display.sentimentRadius) || display.sentimentRadius < 0
     || radius !== null && (!finite(radius) || radius <= display.sentimentRadius)
     || display.clockAngles && (!validPair(display.clockAngles) || display.clockAngles[0] > display.clockAngles[1]
-      || display.clockAngles[1] - display.clockAngles[0] > 360)) throw new Error('线程显示几何或颜色无效。');
+      || display.clockAngles[1] - display.clockAngles[0] > 360)) throw new Error('Invalid thread geometry or color.');
   if (display.timeline && (![display.timeline.x, display.timeline.y, display.timeline.width, display.timeline.height].every(finite)
-    || display.timeline.width < 0 || display.timeline.height < 0)) throw new Error('时间线裁片无效。');
+    || display.timeline.width < 0 || display.timeline.height < 0)) throw new Error('Invalid timeline slice.');
 }
 
 type CompoundPaint = {

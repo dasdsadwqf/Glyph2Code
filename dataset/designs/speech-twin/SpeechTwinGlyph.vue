@@ -4,7 +4,7 @@ import {speechTwinGeometry,type SpeechTwinData} from './speech-twin';
 const props=defineProps<{data:SpeechTwinData;autoExtent?:boolean}>(),clip=useId();const model=computed(()=>speechTwinGeometry(props.data,props.autoExtent));
 </script>
 <template>
- <svg :viewBox="model.viewport.join(' ')" role="img" aria-label="SpeechMirror 复合角色 glyph">
+ <svg :viewBox="model.viewport.join(' ')" role="img" aria-label="SpeechMirror composite role glyph">
   <rect :x="model.viewport[0]" :y="model.viewport[1]" :width="model.viewport[2]" :height="model.viewport[3]" fill="white" />
   <g fill="none" stroke="black" :stroke-width="data.shoulders.lineWidth" stroke-linecap="round">
    <path :d="model.shoulders" :stroke-opacity="data.shoulders.opacity" data-twin-shoulders />

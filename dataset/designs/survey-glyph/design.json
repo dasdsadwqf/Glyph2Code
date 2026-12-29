@@ -1,0 +1,474 @@
+{
+  "designId": "survey-glyph",
+  "description": {
+    "label": "Survey responses",
+    "checkedComponent": "SurveyGlyph.vue",
+    "verifiedInstances": 56,
+    "semantics": {
+      "summary": "Translucent polylines connect each respondent's answers and can be overlaid. Two vertical variants show response time.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One questionnaire forms one response profile. A cell overlays responses associated with the same photo, participant or article."
+      },
+      "fields": {
+        "data.baseline": {
+          "evidence": "paper",
+          "meaning": "Optional zero-reference position in the horizontal response-time line variant.",
+          "unit": "Display pixels"
+        },
+        "data.columns": {
+          "evidence": "implementation",
+          "meaning": "Number of category slots. Photo questions may leave gaps between answer categories. Encyclopedia ratings use five columns with an optional missing-value column.",
+          "unit": null
+        },
+        "data.firstCategory": {
+          "evidence": "implementation",
+          "meaning": "Code of the first category column. For encyclopedia ratings it is 1, or 0 in missing-value mode.",
+          "unit": null
+        },
+        "data.frame": {
+          "evidence": "observed",
+          "meaning": "Source crop width and height.",
+          "unit": "Display pixels"
+        },
+        "data.gain": {
+          "evidence": "implementation",
+          "meaning": "Display weight for effective repetitions, used in the normalized encyclopedia variant or interactive adjustments.",
+          "unit": "Dimensionless weight"
+        },
+        "data.labels[]": {
+          "evidence": "observed",
+          "meaning": "Row and column labels and text positions read directly from the vector construction diagram.",
+          "unit": null
+        },
+        "data.mode": {
+          "evidence": "paper",
+          "meaning": "Basic categorical polyline, time-scaled polyline or horizontal line showing time alone.",
+          "unit": null
+        },
+        "data.opacity": {
+          "evidence": "paper",
+          "meaning": "Base opacity of one response, 15% in the photo example.",
+          "unit": "0–1 opacity"
+        },
+        "data.origin": {
+          "evidence": "observed",
+          "meaning": "Canvas coordinates of the first category for the first question.",
+          "unit": "Display pixels"
+        },
+        "data.responses[].count": {
+          "evidence": "implementation",
+          "meaning": "Repetitions of an identical response profile and, where applicable, duration. Photo counts aggregate public responses. Encyclopedia profile counts are fitted estimates from the source.",
+          "unit": "Responses"
+        },
+        "data.responses[].ratings[]": {
+          "evidence": "paper",
+          "meaning": "Sequence of answer categories. Photo responses use category column coordinates reordered for each question. Encyclopedia ratings use 1–5 per dimension and 0 for skipped items in missing-value mode.",
+          "unit": null
+        },
+        "data.responses[].seconds": {
+          "evidence": "paper",
+          "meaning": "Total response time for each photo questionnaire released by the authors. Some responses may lack times. The vector construction and encyclopedia ratings do not use this channel.",
+          "unit": "Seconds"
+        },
+        "data.responses[].selected": {
+          "evidence": "implementation",
+          "meaning": "Specified interactive highlight in Fig. 7. The selected polyline doubles in width.",
+          "unit": null
+        },
+        "data.rows": {
+          "evidence": "paper",
+          "meaning": "Number of question or rating dimension rows.",
+          "unit": null
+        },
+        "data.shade": {
+          "evidence": "observed",
+          "meaning": "Pale background region marking the left missing-value column in the encyclopedia variant with missing values.",
+          "unit": null
+        },
+        "data.sourceEvidence.count": {
+          "evidence": "paper",
+          "meaning": "Total responses in the group for this window. Encyclopedia examples are checked against the complete or total response counts printed in Fig. 13.",
+          "unit": "Responses"
+        },
+        "data.sourceEvidence.title": {
+          "evidence": "paper",
+          "meaning": "Article title in the encyclopedia example.",
+          "unit": null
+        },
+        "data.step": {
+          "evidence": "observed",
+          "meaning": "Horizontal category spacing and vertical question spacing.",
+          "unit": "Display pixels"
+        },
+        "data.strokeWidth": {
+          "evidence": "implementation",
+          "meaning": "Normal polyline width, keeping strokes legible within the viewport.",
+          "unit": "Display pixels"
+        },
+        "data.windowSeconds": {
+          "evidence": "paper",
+          "meaning": "Reference time window. Figs. 6 and 7 use 30-second or 60-second display settings.",
+          "unit": "Seconds"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Horizontal category and vertical question order of polyline points",
+          "evidence": "paper",
+          "fields": [
+            "data.responses[].ratings[]",
+            "data.rows",
+            "data.columns",
+            "data.firstCategory"
+          ],
+          "mapping": "Each row is a question and each column an answer slot. Connect one response in question order."
+        },
+        {
+          "channel": "Intensity from overlapping strokes",
+          "evidence": "implementation",
+          "fields": [
+            "data.responses[].count",
+            "data.opacity",
+            "data.gain"
+          ],
+          "mapping": "Repeated lines darken through layering. The current formula is 1−(1−opacity)^(gain×count). The normalized version allows gain adjustment."
+        },
+        {
+          "channel": "Vertical stretch or horizontal line distance from zero",
+          "evidence": "implementation",
+          "fields": [
+            "data.responses[].seconds",
+            "data.windowSeconds",
+            "data.mode"
+          ],
+          "mapping": "The stretch variant scales all question intervals uniformly by total response time divided by the reference duration. The horizontal line variant shows only total time, capping displacement from the top at one window height."
+        },
+        {
+          "channel": "Highlighted polyline width",
+          "evidence": "implementation",
+          "fields": [
+            "data.responses[].selected",
+            "data.strokeWidth"
+          ],
+          "mapping": "In the historical interaction view, responses matching the specified condition are thickened for recognition."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Indicate the time origin, nominal missing slot and coordinates of the construction diagram, respectively. Missing values in Fig. 13 have no rating order.",
+          "role": "Horizontal reference line, pale missing column and row and column labels"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Standard and goal-oriented photo orderings change question positions and the order of available responses. Panel numbers and printed statistics are publication context.",
+          "role": "Combined ordering and panel captions"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Article identity and printed totals are verifiable. Individual response identities and exact joint frequencies in the historical figure were not recovered.",
+          "role": "Original encyclopedia records"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Glyphs for Exploring Crowd-sourced Subjective Survey Classification",
+          "page": 2,
+          "figure": 2
+        },
+        {
+          "paper": "Glyphs for Exploring Crowd-sourced Subjective Survey Classification",
+          "page": 4,
+          "figure": 4
+        },
+        {
+          "paper": "Glyphs for Exploring Crowd-sourced Subjective Survey Classification",
+          "page": 4,
+          "figure": 5
+        },
+        {
+          "paper": "Glyphs for Exploring Crowd-sourced Subjective Survey Classification",
+          "page": 5,
+          "figure": 6
+        },
+        {
+          "paper": "Glyphs for Exploring Crowd-sourced Subjective Survey Classification",
+          "page": 5,
+          "figure": 7
+        },
+        {
+          "paper": "Glyphs for Exploring Crowd-sourced Subjective Survey Classification",
+          "page": 9,
+          "figure": 13
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "survey-glyph",
+        "options": {},
+        "example": {
+          "responses": [
+            {
+              "answers": [
+                1,
+                1,
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "count": 8
+            }
+          ]
+        },
+        "encoding": "The seven rows, in order, are real photograph, outdoors, daylight, temporary, people present, taken by a pedestrian and attractiveness. For all questions except daylight, map responses 0=no, −1=hard to tell, 1=yes and null=N/A to columns 0, 2, 4 and 6, respectively. For daylight, map 2=night, 1=dusk, −1=hard to tell, 0=daytime and null=N/A to columns 0, 1, 2, 4 and 6. If real photograph is no, questions 2–7 must be N/A. If outdoors is no, daylight, temporary, taken by a pedestrian and attractiveness must be N/A. Use x=20.5 + 52.6×column number and y=22.5 + 55.1×question index (starting at 0). Connect answers in question order with a black polyline of width 12, round joins and round caps, at opacity 0.15 per respondent. Composite identical responses to opacity 1−0.85^count. Start with a white 244×373 viewport and expand as needed for the outermost answer plus half the stroke width.\nScope. Standard order for Photo 385 in Fig. 5, p. 4. Each glyph represents multiple participants' responses to one photograph, one row per question, positioned horizontally by the response categories in Fig. 4(a). Repeated responses darken through layering. The public record comes from eight responses for photo_id=385 in the authors' public SQL. Treat N/A as an explicit visual category. The input already accounts for survey skip logic. Score only the response patterns in this figure.",
+        "input": "{ \"responses\": Array<{ \"answers\": [-1 | 1, -1 | 1, 2 | 1 | -1 | 0, 0 | -1 | 1, 0 | -1 | 1, 0 | -1 | 1, 0 | -1 | 1] | [-1 | 1, 0, null, null, 0 | -1 | 1, null, null] | [0, null, null, null, null, null, null]; \"count\": number }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { responses: { answers: [0|-1|1|null, 0|-1|1|null, 2|1|-1|0|null, 0|-1|1|null, 0|-1|1|null, 0|-1|1|null, 0|-1|1|null]; count: number }[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Each response covers seven standard questions and at least 1 participant. If real photo is no, set questions 2–7 to null. If outdoor is no, set questions 3, 4, 6 and 7 to null. Supply actual answer categories for all remaining enabled questions.\",\"fields\":{\"responses\":{\"items\":{\"fields\":{\"answers\":{\"type\":\"union\",\"variants\":[{\"items\":[{\"type\":\"enum\",\"values\":[-1,1]},{\"type\":\"enum\",\"values\":[-1,1]},{\"type\":\"enum\",\"values\":[2,1,-1,0]},{\"type\":\"enum\",\"values\":[0,-1,1]},{\"type\":\"enum\",\"values\":[0,-1,1]},{\"type\":\"enum\",\"values\":[0,-1,1]},{\"type\":\"enum\",\"values\":[0,-1,1]}],\"type\":\"tuple\"},{\"items\":[{\"type\":\"enum\",\"values\":[-1,1]},{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[null]},{\"type\":\"enum\",\"values\":[null]},{\"type\":\"enum\",\"values\":[0,-1,1]},{\"type\":\"enum\",\"values\":[null]},{\"type\":\"enum\",\"values\":[null]}],\"type\":\"tuple\"},{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[null]},{\"type\":\"enum\",\"values\":[null]},{\"type\":\"enum\",\"values\":[null]},{\"type\":\"enum\",\"values\":[null]},{\"type\":\"enum\",\"values\":[null]},{\"type\":\"enum\",\"values\":[null]}],\"type\":\"tuple\"}]},\"count\":{\"max\":20,\"min\":1,\"type\":\"integer\"}},\"type\":\"object\"},\"maxItems\":20,\"minItems\":0,\"type\":\"array\"}},\"states\":{\"empty\":\"Empty response lists leave only the white background.\",\"missing\":\"Provide all seven entries. Use null only for known inapplicability.\",\"null\":\"Explicit N/A for one question, in the rightmost column.\",\"zero\":\"No for ordinary questions and daytime for the daylight question. Counts must be positive.\"}},\"fields\":{\"responses\":{\"meaning\":\"Each entry describes one response path. The answers field gives the original response category for each of seven questions. The count field gives the number of participants with that response pattern.\",\"unit\":\"Categories and headcounts\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "responses": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "fields": {
+                "answers": {
+                  "type": "union",
+                  "variants": [
+                    {
+                      "type": "tuple",
+                      "items": [
+                        {
+                          "type": "enum",
+                          "values": [
+                            -1,
+                            1
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            -1,
+                            1
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            2,
+                            1,
+                            -1,
+                            0
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            0,
+                            -1,
+                            1
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            0,
+                            -1,
+                            1
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            0,
+                            -1,
+                            1
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            0,
+                            -1,
+                            1
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "tuple",
+                      "items": [
+                        {
+                          "type": "enum",
+                          "values": [
+                            -1,
+                            1
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            0
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            null
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            null
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            0,
+                            -1,
+                            1
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            null
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            null
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "tuple",
+                      "items": [
+                        {
+                          "type": "enum",
+                          "values": [
+                            0
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            null
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            null
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            null
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            null
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            null
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            null
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "count": {
+                  "type": "integer",
+                  "min": 1,
+                  "max": 20
+                }
+              }
+            }
+          }
+        },
+        "constraints": "Each response covers seven standard questions and at least 1 participant. If real photo is no, set questions 2–7 to null. If outdoor is no, set questions 3, 4, 6 and 7 to null. Supply actual answer categories for all remaining enabled questions.",
+        "states": {
+          "zero": "No for ordinary questions and daytime for the daylight question. Counts must be positive.",
+          "null": "Explicit N/A for one question, in the rightmost column.",
+          "missing": "Provide all seven entries. Use null only for known inapplicability.",
+          "empty": "Empty response lists leave only the white background."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "8aaee2180f56-p004-f715f9865d:1",
+        "referenceSource": {
+          "id": "8aaee2180f56-p004-f715f9865d:1",
+          "paper": "Glyphs for Exploring Crowd-sourced Subjective Survey Classification",
+          "page": 4,
+          "figure": 5,
+          "panel": "photo 385"
+        },
+        "referenceRectangle": [
+          18,
+          60,
+          65,
+          129
+        ],
+        "bundle": "bundles/254b23302b2b83e87d41b1adff3656b0e39ae329c0559a3a91d75ff8d895afee.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "survey-glyph",
+          "style": {
+            "data": {
+              "frame": [
+                244,
+                373
+              ],
+              "origin": [
+                20.5,
+                22.5
+              ],
+              "step": [
+                52.6,
+                55.1
+              ],
+              "rows": 7,
+              "columns": 7,
+              "windowSeconds": 30,
+              "opacity": 0.15,
+              "gain": 1,
+              "strokeWidth": 12
+            },
+            "autoExtent": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "84749ff3d6c0e271603098ae8f3a009683f765256a2d398b29a98bc78fb29f9d",
+        "imageSHA256": "18f14e4b0b2291f4c3233fd1444082e03064465ab39b583ca3d1b68ce9b299a2"
+      }
+    }
+  }
+}

@@ -30,7 +30,7 @@ const matrix = computed(() => {
     :viewBox="snapshot.viewBox"
     :overflow="snapshot.clipToFrame ? 'hidden' : 'visible'"
     role="img"
-    aria-label="LifeLines 日期事件 glyph"
+    aria-label="LifeLines dated event glyph"
     :data-input-kind="snapshot.inputKind"
     :data-state="snapshot.state"
     :data-record-id="snapshot.recordId ?? undefined"

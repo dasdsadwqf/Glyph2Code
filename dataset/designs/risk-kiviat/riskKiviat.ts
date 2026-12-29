@@ -1,7 +1,7 @@
 import { jointPoint } from '../_shared/mcdaRotation.ts';
 
 export const riskAxes = ['Chem', 'L_Ther', 'Eth', 'Site', 'Tcat', 'Gend', 'Nod', 'ecog'];
-export const riskAxesChinese = ['化疗', '局部治疗', '族裔', '肿瘤位置', 'T 分期', '性别', '淋巴结状态', 'ECOG'];
+export const riskAxesChinese = ['Chemotherapy', 'Local treatment', 'Ethnicity', 'Tumor location', 'T stage', 'Gender', 'Lymph node status', 'ECOG'];
 
 export interface RiskKiviatData {
   frame: [number, number];

@@ -13,7 +13,7 @@ const mark = computed(() => legacyData.value ? layoutCopeGlyph(legacyData.value)
 
 <template>
   <CopeRecordGlyph v-if="recordData" :data="recordData" />
-  <svg v-else-if="legacyData && mark" role="img" aria-label="COPE 共现" :viewBox="`0 0 ${legacyData.frame.join(' ')}`">
+  <svg v-else-if="legacyData && mark" role="img" aria-label="COPE co-occurrence" :viewBox="`0 0 ${legacyData.frame.join(' ')}`">
     <path :d="`M ${legacyData.center[0]} ${legacyData.stemStart} V ${legacyData.center[1]}`" fill="none"
       stroke="#cfcfcf" :stroke-width="legacyData.stemWidth" />
     <rect v-for="(bar, row) in mark.bars" :key="row" :x="bar.x" :y="bar.y"

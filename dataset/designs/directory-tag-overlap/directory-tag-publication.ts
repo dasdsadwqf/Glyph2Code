@@ -27,25 +27,25 @@ export function validateDirectoryTagPublication(source: Observation) {
   if (!profile || !ints(profile.tileSize, 2) || !profile.tileSize.every(n => n > 0 && n <= 2048) ||
       !ints(profile.pageImageBounds, 4) || !ints(profile.sourceWindowOrigin, 2) ||
       !ints(source.layout.frame, 2) || !source.layout.frame.every(n => n > 0 && n <= 2048) ||
-      !profile.rectangles) throw new RangeError('目录标签出版参数无效。')
+      !profile.rectangles) throw new RangeError('Invalid published directory tag parameters.')
   const [left, top, right, bottom] = profile.pageImageBounds
   const [x, y] = profile.sourceWindowOrigin
   const [width, height] = source.layout.frame
   if (x < left || y < top || x + width > right || y + height > bottom)
-    throw new RangeError('目录标签原框超出出版图。')
+    throw new RangeError('Original directory tag frame extends beyond the published figure.')
   for (const role of roles) {
     const target = source.display[role], edge = profile.rectangles[role]
     if (target === null && edge === undefined) continue
     if (!target || !edge || !ints(edge.gridBounds, 4) || !Array.isArray(edge.edgeColor) ||
         edge.edgeColor.length !== 4 ||
         !edge.edgeColor.every(c => ints(c, 3) && c.every(v => v >= 0 && v <= 255)))
-      throw new RangeError('目录标签出版色边和矩形不匹配。')
+      throw new RangeError('Published directory tag color borders and rectangles disagree.')
     const [u, v, w, h] = target.box
     const measured = [Math.floor(u), Math.floor(v), Math.floor(u + w) + 1, Math.floor(v + h) + 1]
     const [l, t, r, b] = edge.gridBounds
     if (l < 0 || t < 0 || r > profile.tileSize[0] || b > profile.tileSize[1] || r - l < 2 || b - t < 2 ||
         !measured.every((value, i) => edge.gridBounds[i] === value))
-      throw new RangeError('目录标签原刊色边已和尺寸脱离。')
+      throw new RangeError('Source directory tag color borders no longer match the dimensions.')
   }
   return profile
 }

@@ -1,0 +1,216 @@
+{
+  "designId": "relmap",
+  "description": {
+    "label": "RelMap · Sensor reliability",
+    "checkedComponent": "RelMapGlyph.vue",
+    "verifiedInstances": 13,
+    "semantics": {
+      "summary": "Light and dark arrow layers distinguish measurement deviation within a cell from uncertainty due to interpolation distance.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A reliability summary for one sensor heatmap cell. Fig. 8 includes illustrative samples of the encoding channels."
+      },
+      "fields": {
+        "hatch.density": {
+          "evidence": "observed",
+          "meaning": "Normalized KDE sensor density for the hatched overlay. Non-null values in schematic windows are inferred from printed hatch opacity.",
+          "unit": "Opacity proxy 0–1"
+        },
+        "hatch.threshold": {
+          "evidence": "paper",
+          "meaning": "Hatching disappears when density reaches this threshold.",
+          "unit": "Normalized density"
+        },
+        "heightScale": {
+          "evidence": "implementation",
+          "meaning": "Rendering scale converting normalized deviation to vertical display distance.",
+          "unit": "Image pixels"
+        },
+        "lower": {
+          "evidence": "observed",
+          "meaning": "First quartile of signed deviations, read from the lower tip of the pale shape in the frozen example.",
+          "unit": "Relative display height"
+        },
+        "maxWidth": {
+          "evidence": "implementation",
+          "meaning": "Maximum drawing width corresponding to the common normalized width scale.",
+          "unit": "Image pixels"
+        },
+        "mean": {
+          "evidence": "observed",
+          "meaning": "Mean signed difference between observations and GNN reference values, computed as observed minus reference. The frozen example reads normalized height from the central dark vertex.",
+          "unit": "Relative display height"
+        },
+        "sourceEvidence.originalSensorData": {
+          "evidence": "unknown",
+          "meaning": "Raw sensor readings, positions, grid neighborhood, GNN reference values, authors' normalization scale and actual KDE density.",
+          "unit": null
+        },
+        "upper": {
+          "evidence": "observed",
+          "meaning": "Third quartile of signed deviations, read from the upper tip of the pale shape in the frozen example.",
+          "unit": "Relative display height"
+        },
+        "width": {
+          "evidence": "observed",
+          "meaning": "Normalized width for interpolation reliability. Cells closer to neighboring sensors appear wider. The frozen example uses a display proxy.",
+          "unit": "Display width 0–1"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Direction and height of the dark polyline vertex",
+          "evidence": "paper",
+          "fields": [
+            "mean",
+            "heightScale"
+          ],
+          "mapping": "Position above or below the baseline indicates the sign of the mean deviation. Height gives its magnitude."
+        },
+        {
+          "channel": "Upper and lower boundaries of the pale arrow",
+          "evidence": "paper",
+          "fields": [
+            "lower",
+            "upper",
+            "heightScale"
+          ],
+          "mapping": "Quartiles of grid cell deviations determine the two tips. The dark mean line overlays the pale region."
+        },
+        {
+          "channel": "Arrow span and sharpness",
+          "evidence": "paper",
+          "fields": [
+            "width",
+            "maxWidth"
+          ],
+          "mapping": "Equation 17 defines width as one minus normalized mean neighbor distance. Greater mean distance makes the glyph narrower and sharper."
+        },
+        {
+          "channel": "Hatch opacity on a separate base map",
+          "evidence": "paper",
+          "fields": [
+            "hatch.density",
+            "hatch.threshold"
+          ],
+          "mapping": "More opaque hatching denotes regions with sparser sensors. Hatching disappears above the threshold."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "These elements explain channel definitions. The adjacent shading in the full illustration encodes an independent background and does not define the boundaries of the arrows.",
+          "role": "Leaders, dimension symbols, baseline and nearby examples"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "RelMap: Reliable Spatiotemporal Sensor Data Visualization via Imputative Spatial Interpolation",
+          "page": 6,
+          "figure": 8,
+          "pdfSha256": "06a6674c219e1abc577a671be246c3ab5dff632d164a5792b498c7a08f491756"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "relmap",
+        "options": {},
+        "example": {
+          "mean": 0.43647947,
+          "lower": 0.38266821,
+          "upper": 0.49575397,
+          "width": 0.80334875
+        },
+        "encoding": "Use a white 192×240 canvas and a fixed baseline origin (95.264090, 120.310670). Offset the left and right anchors horizontally by ±(170×width/2) from the origin. For the secondary mark, connect the left anchor, upper-quartile tip, right anchor and lower-quartile tip in order and close the shape. Fill with #bdbec0 without a stroke. Connect the left anchor, mean tip and right anchor for the main path. Use no fill and a #6d6e71 stroke of width 5.44 with round caps and a miter join. Each tip shares the origin's x-coordinate. Its y-coordinate equals the origin's y-coordinate minus 200×the corresponding statistic. Both layers share the same width. Positive deviations point up and negative ones down.\nScope. Only the dark main arrow and light quartile arrow in Fig. 8, p. 6. Equation (16) on p. 6 defines heights by the mean and upper and lower quartiles of normalized signed sensor deviations. Equation (17) on p. 7 narrows the glyph with increasing distance from the sensor. The input statistics and width are already mapped to a common scale. Public values are estimates from the illustration in Fig. 8. The original sensor, reference, KDE and actual scale are unknown. Dashed explanatory lines, background shading and the heatmap area are contextual.",
+        "input": "{ \"mean\": number; \"lower\": number; \"upper\": number; \"width\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { mean: number; lower: number; upper: number; width: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Require lower≤upper. Use a shared zero baseline and vertical scale. Width is normalized. The mean may lie outside the quartile interval.\",\"fields\":{\"lower\":{\"max\":0.5,\"min\":-0.48,\"type\":\"number\"},\"mean\":{\"max\":0.5,\"min\":-0.48,\"type\":\"number\"},\"upper\":{\"max\":0.5,\"min\":-0.48,\"type\":\"number\"},\"width\":{\"max\":0.92,\"min\":0.2,\"type\":\"number\"}},\"orderedPairs\":[[\"lower\",\"upper\"]],\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"The corresponding height returns to the baseline.\"}},\"fields\":{\"lower\":{\"meaning\":\"Lower quartile on the same scale.\",\"unit\":\"Common normalized scale\"},\"mean\":{\"meaning\":\"Normalized mean signed deviation.\",\"unit\":\"Common normalized scale\"},\"upper\":{\"meaning\":\"Upper quartile on the same scale.\",\"unit\":\"Common normalized scale\"},\"width\":{\"meaning\":\"Normalized width for interpolation reliability.\",\"unit\":\"Proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "mean": {
+            "type": "number",
+            "min": -0.48,
+            "max": 0.5
+          },
+          "lower": {
+            "type": "number",
+            "min": -0.48,
+            "max": 0.5
+          },
+          "upper": {
+            "type": "number",
+            "min": -0.48,
+            "max": 0.5
+          },
+          "width": {
+            "type": "number",
+            "min": 0.2,
+            "max": 0.92
+          }
+        },
+        "constraints": "Require lower≤upper. Use a shared zero baseline and vertical scale. Width is normalized. The mean may lie outside the quartile interval.",
+        "orderedPairs": [
+          [
+            "lower",
+            "upper"
+          ]
+        ],
+        "states": {
+          "zero": "The corresponding height returns to the baseline.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "06a6674c219e-p006-6821b50ce1:1",
+        "referenceSource": {
+          "id": "06a6674c219e-p006-6821b50ce1:1",
+          "paper": "RelMap: Reliable Spatiotemporal Sensor Data Visualization via Imputative Spatial Interpolation",
+          "page": 6,
+          "figure": 8
+        },
+        "referenceRectangle": [
+          25,
+          55,
+          59,
+          82
+        ],
+        "bundle": "bundles/10aaef46dbddac74ae83424d383765af674141a5481282e262b31fbca09dd3f2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "relmap",
+          "style": {
+            "data": {
+              "maxWidth": 170,
+              "heightScale": 200,
+              "viewScale": 1,
+              "strokeWidth": 5.44,
+              "showBaseline": false,
+              "hatch": null,
+              "frame": [
+                192,
+                240
+              ],
+              "origin": [
+                95.26409,
+                120.31067
+              ]
+            },
+            "fitViewport": false
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "f4f8942d25b925f2e0f039faf3fa6815a837cc77bbd64d8038a47ac16cad5a4e",
+        "imageSHA256": "1eee11822eb656d58750ea7541d714ace9a014b670e57f7fff0cfa5141dbbc0c"
+      }
+    }
+  }
+}

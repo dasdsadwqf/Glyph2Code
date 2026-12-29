@@ -1,0 +1,221 @@
+{
+  "designId": "go-compass",
+  "description": {
+    "label": "GO-Compass · Gene information",
+    "checkedComponent": "GoCompassGlyph.vue",
+    "verifiedInstances": 17,
+    "semantics": {
+      "summary": "A gray base, bar length and blue–white–red signal summarize the gene set of one GO term.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Gene information for one GO term in a selected list or condition."
+      },
+      "fields": {
+        "hasGeneInfo": {
+          "evidence": "paper",
+          "meaning": "Whether gene information is available for display.",
+          "unit": null
+        },
+        "mode": {
+          "evidence": "paper",
+          "meaning": "The signal represents the positive fraction among nonzero signed entries, a numerical median or no signal.",
+          "unit": null
+        },
+        "orientation": {
+          "evidence": "implementation",
+          "meaning": "Horizontal or vertical orientation chosen to fit the enclosing cell.",
+          "unit": null
+        },
+        "presentFraction": {
+          "evidence": "observed",
+          "meaning": "Fraction of the full gene set present in the corresponding list.",
+          "unit": "0–1 share"
+        },
+        "signal": {
+          "evidence": "observed",
+          "meaning": "Values in Figs. 1 and 2 are positive fractions inferred from colors. Fig. 5 uses the median SNP count per gene.",
+          "unit": null
+        },
+        "signalMax": {
+          "evidence": "implementation",
+          "meaning": "Display reference for mapping the median to blue–white–red saturation.",
+          "unit": null
+        },
+        "sizeDomain": {
+          "evidence": "implementation",
+          "meaning": "Range used to generate the grayscale mapping.",
+          "unit": null
+        },
+        "sizeValue": {
+          "evidence": "observed",
+          "meaning": "Set size. Figs. 1 and 2 use grayscale proxies. The five examples in Fig. 5 retain printed counts.",
+          "unit": null
+        },
+        "sourceEvidence.originalListInputs": {
+          "evidence": "unknown",
+          "meaning": "Original sets, values and runtime domain of the main figure. Only the three published summaries are confirmed for Fig. 5.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Background lightness",
+          "evidence": "paper",
+          "fields": [
+            "sizeValue",
+            "sizeDomain"
+          ],
+          "mapping": "Larger sets use darker gray. The caption of Fig. 2 states the opposite. This record follows the main text and the authors' released implementation."
+        },
+        {
+          "channel": "Central bar length",
+          "evidence": "paper",
+          "fields": [
+            "presentFraction",
+            "hasGeneInfo"
+          ],
+          "mapping": "When available, bar length represents the fraction of set members present."
+        },
+        {
+          "channel": "Diverging color of the bar and triangular flag",
+          "evidence": "paper",
+          "fields": [
+            "mode",
+            "signal",
+            "signalMax",
+            "hasGeneInfo"
+          ],
+          "mapping": "Blue through red represents negative through positive, with neutral white at the midpoint. The flag makes short bars' colors easier to read. A black bar may indicate missing supplementary values."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Rotation accommodates narrow cells. The zoomable treemap, letters and surrounding annotations are external to the gene information unit.",
+          "role": "Overall orientation, adjacent treemap and explanatory letters"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "GO-Compass: Visual Navigation of Multiple Lists of GO terms",
+          "page": 5,
+          "figure": 1,
+          "pdfSha256": "0113a1a524cefe6f6cc2fbc08947b032a2af39db9d970f85778dba9d8548cd43"
+        },
+        {
+          "paper": "GO-Compass: Visual Navigation of Multiple Lists of GO terms",
+          "page": 5,
+          "figure": 2,
+          "pdfSha256": "0113a1a524cefe6f6cc2fbc08947b032a2af39db9d970f85778dba9d8548cd43"
+        },
+        {
+          "paper": "GO-Compass: Visual Navigation of Multiple Lists of GO terms",
+          "page": 8,
+          "figure": 5,
+          "pdfSha256": "0113a1a524cefe6f6cc2fbc08947b032a2af39db9d970f85778dba9d8548cd43"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "go-compass",
+        "options": {},
+        "example": {
+          "sizeValue": 0.10236220472440945,
+          "presentFraction": 0.7724014336917563,
+          "signal": 0.18823529411764706
+        },
+        "encoding": "Use a 109×83 canvas. Place the 55.8×18.6 body at top left (30.9,39.9). Interpolate its gray fill linearly from #ffffff to #808080 using sizeValue. Start the colored bar at the left edge with width 55.8×presentFraction. Its top is 1/4 of the way down the body and its height is 1/2 the body height. Align the 3.72-wide flagpole with the bar's right end, extending from −1/4 to 3/4 of the body height relative to its top. The triangular flag extends 18.6 left from the bar's right end, is 9.3 high and has its base level with the top of the body. Color the bar, flag and pole by signal, interpolating piecewise linearly from blue #0000ff at 0 through white at .5 to red #ff0000 at 1. Stroke the two direction guides in white at width 1.86. Omit surrounding stripes and labels.\nScope. GO term bar and attached flag in the main panel of Fig. 1 on page 5. Size controls the gray background, the fraction present controls bar length, and the balance of positive and negative signals controls the color of both bar and flag. The three editable inputs are display ratios independent of the surrounding treemap blocks and hatching.",
+        "input": "{ \"sizeValue\": number; \"presentFraction\": number; \"signal\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {sizeValue:number;presentFraction:number;signal:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fixed horizontal positive/negative balance mode. Size and signal span 0–1. Bar length uses .4–1. Show the full flag.\",\"fields\":{\"presentFraction\":{\"max\":1,\"min\":0.4,\"type\":\"number\"},\"signal\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"sizeValue\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Zero set size gives white. Signal 0 gives pure blue.\"}},\"fields\":{\"presentFraction\":{\"meaning\":\"Fraction of relevant genes present, controlling colored bar length\",\"unit\":\"Proportion\"},\"signal\":{\"meaning\":\"Positive fraction among genes with directional labels. 0.5 is neutral\",\"unit\":\"Proportion\"},\"sizeValue\":{\"meaning\":\"Normalized gene set size controlling background gray level\",\"unit\":\"Proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "sizeValue": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "presentFraction": {
+            "type": "number",
+            "min": 0.4,
+            "max": 1
+          },
+          "signal": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "states": {
+          "zero": "Zero set size gives white. Signal 0 gives pure blue.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        },
+        "constraints": "Fixed horizontal positive/negative balance mode. Size and signal span 0–1. Bar length uses .4–1. Show the full flag."
+      },
+      "reference": {
+        "frozenAnchor": "0113a1a524ce-p005-2ac2014d5f:1",
+        "referenceSource": {
+          "id": "0113a1a524ce-p005-2ac2014d5f:1",
+          "paper": "GO-Compass: Visual Navigation of Multiple Lists of GO terms",
+          "page": 5,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          578,
+          109,
+          607,
+          126
+        ],
+        "bundle": "bundles/95fac1848dafd3e5e56e30c8c6b4ee74bfead8a52d6178416d0a01db226191b2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "go-compass",
+          "style": {
+            "data": {
+              "frame": [
+                109,
+                83
+              ],
+              "origin": [
+                30.9,
+                39.9
+              ],
+              "body": [
+                55.800000000000004,
+                18.6
+              ],
+              "postWidth": 3.7200000000000006,
+              "borderWidth": 1.86,
+              "sizeDomain": [
+                0,
+                1
+              ],
+              "backgroundRange": [
+                "#ffffff",
+                "#808080"
+              ],
+              "signalMax": 1,
+              "negativeColor": "#0000ff",
+              "positiveColor": "#ff0000",
+              "orientation": "horizontal",
+              "mode": "positive",
+              "hasGeneInfo": true
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "6423c2ce18fe022119ddfb46e5451bcadd5d58a4e3973358ef65b6c45cbde744",
+        "imageSHA256": "e1165d9587799a8d973ab2fc8224a69457ec9e33dc6b9cf9648c972f06b8f502"
+      }
+    }
+  }
+}

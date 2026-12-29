@@ -8,7 +8,7 @@ const crosses = computed(() => Array.from({ length: 23 }, (_, i) => polarPoint(p
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="交通目标径向条">
+  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="Traffic objective radial bars">
     <g :transform="`translate(${data.center.join(' ')})`">
       <circle :r="data.radius" fill="white" stroke="#808080" stroke-width=".177" />
       <path v-for="(objective,i) in paretoObjectives" :key="objective.label" :data-objective="i"

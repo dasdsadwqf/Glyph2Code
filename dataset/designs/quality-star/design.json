@@ -1,0 +1,225 @@
+{
+  "designId": "quality-star",
+  "description": {
+    "label": "Record and value quality · Star",
+    "checkedComponent": "QualityStarGlyph.vue",
+    "verifiedInstances": 24,
+    "semantics": {
+      "summary": "A star glyph shows a record's multidimensional values, individual value quality and overall record quality.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One record in an example adapted from automobile data."
+      },
+      "fields": {
+        "axisWidth": {
+          "evidence": "implementation",
+          "meaning": "Range the component uses to convert relative quality to stroke width.",
+          "unit": "Display coordinates"
+        },
+        "phase": {
+          "evidence": "observed",
+          "meaning": "Fitted parameters for the overall orientation of the seven axes in the source comparison.",
+          "unit": "Degrees"
+        },
+        "recordQuality": {
+          "evidence": "observed",
+          "meaning": "Overall record quality fraction estimated from polygon outline brightness.",
+          "unit": "Display brightness fraction 0–1"
+        },
+        "sourceEvidence.originalCarData": {
+          "evidence": "unknown",
+          "meaning": "Original vehicle model, exact order of the seven dimensions, values and quality scores.",
+          "unit": null
+        },
+        "valueQuality": {
+          "evidence": "observed",
+          "meaning": "Quality fractions derived from visible axis widths. Retain null for indiscernible widths.",
+          "unit": "Display stroke width fraction 0–1"
+        },
+        "values": {
+          "evidence": "observed",
+          "meaning": "Relative axis lengths measured along seven directions in the source.",
+          "unit": "Display radius fraction 0–1"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Radial axis length and outline position",
+          "evidence": "paper",
+          "fields": [
+            "values"
+          ],
+          "mapping": "Each radial axis represents one numeric dimension. Connect the endpoints to form the data outline."
+        },
+        {
+          "channel": "Radial stroke width",
+          "evidence": "paper",
+          "fields": [
+            "valueQuality",
+            "axisWidth"
+          ],
+          "mapping": "Higher value quality gives a wider axis stroke. Axes with indiscernible quality retain their outline positions without implying known stroke widths."
+        },
+        {
+          "channel": "Perimeter brightness",
+          "evidence": "paper",
+          "fields": [
+            "recordQuality"
+          ],
+          "mapping": "Greater brightness indicates higher overall record quality."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "These are printed or fitted styles. The current seven-axis order follows visible directions without specific field names.",
+          "role": "Black background, image compression and axis orientation offset"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Exploratory Visualization of Multivariate Data with Variable Quality",
+          "page": 6,
+          "figure": 10,
+          "pdfSha256": "75fee6a264519359e7992b00cca619643938ad823140fc12ba5b3f265b88a8cb"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "quality-star",
+        "options": {},
+        "example": {
+          "visibleLengths": [
+            0.5492560847101766,
+            0.5195460003930253,
+            0.38859752818874865,
+            0.9019033887416089
+          ],
+          "visibleQualities": [
+            0.7916666666666666,
+            0.625
+          ],
+          "recordQuality": 0.9504950495049505
+        },
+        "encoding": "Use a black 134×112 background. Index seven axes from 0, with angles 0.35120396645°+i×360°/7 clockwise on screen. The center is (66.8634814250,60.5621071908). Each point's x offset is 60×length×cos(angle) and its y offset is 60×length×sin(angle)×0.7091938360322222. Fix the first three radial lengths at [0.04662141841555134, 0.03736784496508264, 0.08351266029502362]. First draw interior rays on axes 1, 5 and 6 in #61f369 with stroke width 1+6×quality and butt caps. Fix the short stroke on axis 1 at quality 0.8333333333333334. Use visibleQualities for axes 5 and 6. The other axes contribute only to the outline. Then connect the seven points in order to form a closed, unfilled outline with round joins and width 5.585012358905118. For record brightness, interpolate each channel linearly from #001f02 to #00e90d and round to the nearest integer.\nScope. Fig. 10, p. 6 encodes values by radial length, individual value quality by axis width and record quality by outline brightness. Of the seven endpoints, only the last four are distinguishable and editable. Only axes 5 and 6 can be located independently for quality edits. Retain the display settings for the other axes near the center or obscured in the source. The original car record, order of the seven fields and quality values are unknown.\nThe following rendering rules take precedence over the summary. The fixed full-frame background is for the original display only. Leave the submitted root canvas transparent. Omit only the full-frame color, preserving local panels, fills, outlines and white marks. The public example uses viewBox 0 0 134 112. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"visibleLengths\": [number, number, number, number]; \"visibleQualities\": [number, number]; \"recordQuality\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { visibleLengths: [number,number,number,number]; visibleQualities: [number,number]; recordQuality: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Length indices map to axes 4–7 and quality indices to axes 5–6. All are normalized display values.\",\"fields\":{\"recordQuality\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"visibleLengths\":{\"items\":[{\"max\":0.97,\"min\":0.18,\"type\":\"number\"},{\"max\":0.97,\"min\":0.18,\"type\":\"number\"},{\"max\":0.97,\"min\":0.18,\"type\":\"number\"},{\"max\":0.97,\"min\":0.18,\"type\":\"number\"}],\"type\":\"tuple\"},\"visibleQualities\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Thinnest line or darkest outline. Variable-length axes remain positive.\"}},\"fields\":{\"recordQuality\":{\"meaning\":\"Display quality of the whole record.\",\"unit\":\"Proportion\"},\"visibleLengths\":{\"meaning\":\"Normalized display radii on axes 4–7.\",\"unit\":\"Proportion\"},\"visibleQualities\":{\"meaning\":\"Independent display quality on axes 5 and 6.\",\"unit\":\"Proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "visibleLengths": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0.18,
+                "max": 0.97
+              },
+              {
+                "type": "number",
+                "min": 0.18,
+                "max": 0.97
+              },
+              {
+                "type": "number",
+                "min": 0.18,
+                "max": 0.97
+              },
+              {
+                "type": "number",
+                "min": 0.18,
+                "max": 0.97
+              }
+            ]
+          },
+          "visibleQualities": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            ]
+          },
+          "recordQuality": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Length indices map to axes 4–7 and quality indices to axes 5–6. All are normalized display values.",
+        "states": {
+          "zero": "Thinnest line or darkest outline. Variable-length axes remain positive.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "75fee6a26451-p006-7db1b5f5b8:1",
+        "referenceSource": {
+          "id": "75fee6a26451-p006-7db1b5f5b8:1",
+          "paper": "Exploratory Visualization of Multivariate Data with Variable Quality",
+          "page": 6,
+          "figure": 10
+        },
+        "referenceRectangle": [
+          25,
+          22,
+          77,
+          59
+        ],
+        "bundle": "bundles/724b8667450b3d5773f8aedcc8e31f0b1a065f29eca2852cc152039cd060305d.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "quality-star",
+          "style": {
+            "data": {
+              "radius": 60,
+              "verticalRatio": 0.7091938360322222,
+              "phase": 0.35120396644894825,
+              "axisColor": "#61f369",
+              "recordLow": "#001f02",
+              "recordHigh": "#00e90d",
+              "axisWidth": [
+                1,
+                7
+              ],
+              "perimeterWidth": 5.585012358905118,
+              "frame": [
+                134,
+                112
+              ],
+              "center": [
+                66.863481425046,
+                60.5621071908314
+              ],
+              "fixedValues": [
+                0.04662141841555134,
+                0.03736784496508264,
+                0.08351266029502362
+              ],
+              "centerQuality": 0.8333333333333334
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "54390d66756f0967d742036e37a23be0bf92a35e817b5f536851069abf85bd5c",
+        "imageSHA256": "7a5d3eeb2c2eff742cb0696a4796591a401b68b5e96f8a004c043300002a2b72"
+      }
+    }
+  }
+}

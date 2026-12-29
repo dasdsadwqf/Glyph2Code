@@ -1,18 +1,18 @@
 # dataink-tree
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/dataink-tree/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/dataink-tree/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `dataink-tree` · **Catalog anchor** `c165ad1393ab-p003-8b74f4afe8:1`
 
-DataInk: Direct and Creative Data-Oriented Drawing, p. 3, Fig. 2, panel c，为果树属性增加黑点，固定窗 1
+DataInk: Direct and Creative Data-Oriented Drawing, p. 3, Fig. 2, panel c, black dots for fruit trees, fixed crop 1
 
 **Drawing source**  [DataInkTreeGlyph.vue](DataInkTreeGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -21,7 +21,7 @@ DataInk: Direct and Creative Data-Oriented Drawing, p. 3, Fig. 2, panel c，为�
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

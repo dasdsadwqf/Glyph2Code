@@ -1,0 +1,214 @@
+{
+  "designId": "tensor-superellipsoid",
+  "description": {
+    "label": "Experimental tensor · Superellipsoid",
+    "checkedComponent": "TensorGlyph.vue",
+    "verifiedInstances": 48,
+    "semantics": {
+      "summary": "A superellipsoid represents principal axis orientation, uniaxiality and biaxiality of a real symmetric traceless tensor in a perception experiment.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A liquid crystal alignment tensor example constructed at specified experimental levels. Fig. 2 also shows the same conditions with other base shapes."
+      },
+      "fields": {
+        "biaxiality": {
+          "evidence": "paper",
+          "meaning": "Reflection symmetry strength b in the paper. The experiment selects relative flattening levels at a given S. The inventory records the value of each published cell.",
+          "unit": "Dimensionless"
+        },
+        "orientation": {
+          "evidence": "paper",
+          "meaning": "One of four experimental directions in eye coordinates. The director axis does not distinguish positive and negative ends. At isotropy its physical direction is undefined.",
+          "unit": null
+        },
+        "referenceExtent": {
+          "evidence": "implementation",
+          "meaning": "Optional component canvas range determining crop scale.",
+          "unit": "SVG view units"
+        },
+        "shape": {
+          "evidence": "paper",
+          "meaning": "Base shape selected in the authors' experiment. This design ID uses a superellipsoid.",
+          "unit": null
+        },
+        "uniaxiality": {
+          "evidence": "paper",
+          "meaning": "Scalar order parameter S in the paper. Positive values indicate molecular alignment along the director, negative values indicate a preference for the orthogonal plane, and zero denotes isotropy.",
+          "unit": "Dimensionless"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Three-dimensional principal axis orientation",
+          "evidence": "paper",
+          "fields": [
+            "orientation"
+          ],
+          "mapping": "Rotate the local principal axis to one of four study orientations B-T, F-N, LBF-RTN or RBF-LTN, then project."
+        },
+        {
+          "channel": "Spectral axis ratios and outline",
+          "evidence": "paper",
+          "fields": [
+            "uniaxiality",
+            "biaxiality"
+          ],
+          "mapping": "Equation (1) defines the traceless spectrum by λ₁=2S/3, λ₂=−S/3−sgn(S)b and λ₃=−S/3+sgn(S)b. Besides scaling the three axes, eigenvalues alter superellipsoid exponents α and β, shifting the outline between box-like, spherical and cylindrical shapes. The component follows the positive and negative branches in Table 1 and sets a minimum exponent."
+        },
+        {
+          "channel": "Base shape family",
+          "evidence": "paper",
+          "fields": [
+            "shape"
+          ],
+          "mapping": "The study uses a superellipsoid as the base shape for this group and compares the same tensor parameters across base shapes."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "The component uses approximate grayscale lighting to clarify three-dimensional shape. Current gray levels are estimated from normals and lighting.",
+          "role": "Grayscale shading"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Horizontal groups distinguish four directions. Vertical levels give S and horizontal levels within each group give b. Blank cells are invalid parameter combinations left undrawn.",
+          "role": "Horizontal groups, level labels and invalid empty cells in Fig. 2"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Cells are controlled parameter examples. User selection error and reaction time are external experimental results. Original spatial records of the liquid crystal field are absent from the symbols.",
+          "role": "Experimental evaluation and original liquid crystal field"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "An Evaluation of Glyph Perception for Real Symmetric Traceless Tensor Properties",
+          "page": 2,
+          "figure": 2
+        },
+        {
+          "paper": "An Evaluation of Glyph Perception for Real Symmetric Traceless Tensor Properties",
+          "page": 3,
+          "figure": "table 1"
+        },
+        {
+          "paper": "An Evaluation of Glyph Perception for Real Symmetric Traceless Tensor Properties",
+          "page": 4,
+          "figure": null
+        },
+        {
+          "paper": "An Evaluation of Glyph Perception for Real Symmetric Traceless Tensor Properties",
+          "page": 5,
+          "figure": null
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tensor-superellipsoid",
+        "options": {
+          "extent": 100,
+          "axisMaximum": 0.51,
+          "axisMinimumRatio": 0.2,
+          "displayScaleX": 0.89,
+          "exponentFloor": 0.035,
+          "light": [
+            3,
+            2,
+            4
+          ],
+          "strokeWidth": 0.13
+        },
+        "example": {
+          "orientation": "B-T",
+          "uniaxiality": 1.0,
+          "biaxiality": 0.16666666666666666
+        },
+        "encoding": "Fig. 2(d) and Eq. 1 on p. 2, Table 1 on p. 3 and Table 2 on p. 4. The eigenvalues of a real symmetric traceless liquid crystal orientation tensor determine the superellipsoid semiaxes and exponents. The published B–T and F–N cells for positive uniaxiality and isotropy provide independent paired measurements.\nSet λ0=2S/3, λ1=−S/3−b and λ2=−S/3+b. Following Table 1 use semiaxes a=M, d=m+(M−m)(1+3λ2), c=m+(M−m)(1−1.5λ0). Set M=axisMaximum and m=M×axisMinimumRatio. Infer the latter from the two original F–N cells without fitting the public B–T cell. Divide t over [−π/2,π/2] into 20 equal steps and a0 over [0,2π] into 36 equal steps. Define p(x,e)=sign(x)|x|^e. Use α=max(exponentFloor,1−|3λ0+6λ2|) and β=max(exponentFloor,1+3λ2). Local vertex coordinates are (a·p(sin t,β),d·p(cos t,β)·p(cos a0,α),c·p(cos t,β)·p(sin a0,α)), denoted by (x,y,z). Eye coordinates are (z,x,y) for B–T and (y,z,x) for F–N. displayScaleX represents the recorded isotropic cell's screen width-to-height ratio. Draw about the center of a 100×100 square with projected points (44×displayScaleX×X,−44×Y). Draw viewer-facing facets from far to near using outward normal n. Use gray level round(49+144×max(0,dot(n,normalize(light)))) and a thin matching stroke. Direction comes from the paper's light source. Gray coefficients and the exponent floor are deterministic styling conventions of the reference.",
+        "input": "{ \"uniaxiality\": number; \"biaxiality\": number; \"orientation\": \"B-T\" | \"F-N\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { uniaxiality: number; biaxiality: number; orientation: \"B-T\" | \"F-N\" }\nField definitions and legal input domain: {\"domain\":{\"absUpperBounds\":[{\"divisor\":3,\"exception\":[1,6],\"field\":\"biaxiality\",\"relativeTo\":\"uniaxiality\"}],\"constraints\":\"0≤S≤1 and 0≤b≤min(1/6,S/3). Use only the orthogonal B–T and F–N views in Fig. 2(d).\",\"fields\":{\"biaxiality\":{\"max\":0.16666666666666666,\"min\":0,\"type\":\"number\"},\"orientation\":{\"type\":\"enum\",\"values\":[\"B-T\",\"F-N\"]},\"uniaxiality\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Reject missing fields.\",\"null\":\"Reject.\",\"zero\":\"S=b=0 gives isotropy with identical views. At b=0 remove biaxiality and retain the contour controlled by S.\"}},\"fields\":{\"biaxiality\":{\"meaning\":\"Unsigned normalized biaxiality b\",\"unit\":\"Dimensionless\"},\"orientation\":{\"meaning\":\"Discrete orientation level of the first principal axis\",\"unit\":\"Direction category\"},\"uniaxiality\":{\"meaning\":\"Signed normalized uniaxiality S\",\"unit\":\"Dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "uniaxiality": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "biaxiality": {
+            "type": "number",
+            "min": 0,
+            "max": 0.16666666666666666
+          },
+          "orientation": {
+            "type": "enum",
+            "values": [
+              "B-T",
+              "F-N"
+            ]
+          }
+        },
+        "constraints": "0≤S≤1 and 0≤b≤min(1/6,S/3). Use only the orthogonal B–T and F–N views in Fig. 2(d).",
+        "states": {
+          "zero": "S=b=0 gives isotropy with identical views. At b=0 remove biaxiality and retain the contour controlled by S.",
+          "null": "Reject.",
+          "missing": "Reject missing fields.",
+          "empty": "Reject empty records."
+        },
+        "absUpperBounds": [
+          {
+            "field": "biaxiality",
+            "relativeTo": "uniaxiality",
+            "divisor": 3,
+            "exception": [
+              1,
+              6
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "6fa79f5d4fde-p002-e17656f384:145",
+        "referenceSource": {
+          "id": "6fa79f5d4fde-p002-e17656f384:145",
+          "paper": "An Evaluation of Glyph Perception for Real Symmetric Traceless Tensor Properties",
+          "page": 2,
+          "figure": 2,
+          "panel": "d, B-T group, S level ++, b level −"
+        },
+        "referenceRectangle": [
+          74,
+          919,
+          83,
+          954
+        ],
+        "bundle": "bundles/b6dd5f984dd8620ebcc48c6705d70e8d91c4c14986bb3f2722a8331e55d10e88.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tensor-superellipsoid",
+          "style": {},
+          "options": {
+            "extent": 100,
+            "axisMaximum": 0.51,
+            "axisMinimumRatio": 0.2,
+            "displayScaleX": 0.89,
+            "exponentFloor": 0.035,
+            "light": [
+              3,
+              2,
+              4
+            ],
+            "strokeWidth": 0.13
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "cfe2c051b9c3dc2fb983bedfd3984973d3d0a2f74d596d5f6fd9b362b0f97a2a",
+        "imageSHA256": "61b11805385dc4bb149b5bc47948794156257149ebe788beef18ede158f7efce"
+      }
+    }
+  }
+}

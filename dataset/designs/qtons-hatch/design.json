@@ -1,0 +1,156 @@
+{
+  "designId": "qtons-hatch",
+  "description": {
+    "label": "QTonS · Quantity by line texture",
+    "checkedComponent": "QtonsGlyph.vue",
+    "verifiedInstances": 10,
+    "semantics": {
+      "summary": "Crosshatching encodes the signed level of one quantitative texture element on a bivariate map.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One quantitative texture element in a diverging sequence, representing a single signed level at one location."
+      },
+      "fields": {
+        "background": {
+          "evidence": "observed",
+          "meaning": "Color sampled from the yellow-green backing of the original image.",
+          "unit": "sRGB"
+        },
+        "mode": {
+          "evidence": "paper",
+          "meaning": "Use the original crosshatching rules.",
+          "unit": null
+        },
+        "size": {
+          "evidence": "observed",
+          "meaning": "Local size fitted to the printed marker dimensions.",
+          "unit": "Image pixels"
+        },
+        "sourceEvidence.originalScalar": {
+          "evidence": "unknown",
+          "meaning": "Original scalar, bin thresholds and value of the map's other color dimension.",
+          "unit": null
+        },
+        "value": {
+          "evidence": "inferred",
+          "meaning": "Signed ordinal level inferred from the ten printed marks, five levels per side. The convention that zero gives an empty style applies only to the component.",
+          "unit": "Display level from −1 to 1"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Black and white ink",
+          "evidence": "paper",
+          "fields": [
+            "value"
+          ],
+          "mapping": "Black indicates a value below the reference and white a value above it."
+        },
+        {
+          "channel": "Horizontal line length and combinations of orthogonal and diagonal strokes",
+          "evidence": "paper",
+          "fields": [
+            "value",
+            "mode",
+            "size"
+          ],
+          "mapping": "Levels of absolute magnitude progressively vary line length and count, eventually forming crosshatching that can connect across a regular grid."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The background in the single Fig. 1 window makes black and white marks legible. The paper also uses background color to encode another variable on bivariate maps. This window retains the printed background.",
+          "role": "Yellow-green backing and nearby symbols"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Quantitative Texton Sequences for Legible Bivariate Maps",
+          "page": 2,
+          "figure": 1,
+          "pdfSha256": "30a8084c2f70219af808b2675fabe476bcf63b56165a3d106720cb4d52e2204b"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "qtons-hatch",
+        "options": {},
+        "example": {
+          "value": -1.0
+        },
+        "encoding": "Use crosshatching as a quantitative texture element for deviations in one variable on a bivariate map.\nUse dark gray for negative values and white for positive values. Quantize magnitude into five levels using ceil(5 × |v|). Start with a short horizontal stroke, extend it, then add vertical and diagonal strokes. The sign determines the slope of the first diagonal at level four.\nKeep the background color, shape center and working cell fixed. Extend the frame to the actual stroke bounds to avoid clipping the highest level.\nScope. The original frame in Fig. 1(a) contains the highest level of crosshatching. Assess only the diagonal orientation and coverage within one cell. Continuous texture requires neighboring cells.\nAdditional rendering rules. Scale all dimensions below uniformly by size/100 and center all shapes symmetrically on center. Take the union of the original frame and the actual ink bounds, rounding down at the upper left and up at the lower right. Use white for positive values and #38393a for negative values. Use stroke width 12.2 and butt caps. The first level has a horizontal line of length 60. Extend it to 110 at level two and add an equally long vertical line at level three. At level four, add a diagonal with horizontal and vertical half-spans of 51, from upper left to lower right for positive values and with the opposite slope for negative values. Add the other diagonal at level five. Fixed calibration {\"frame\":[125,123],\"center\":[62.5,61],\"size\":102.72727,\"background\":\"#b8bd4b\"}.\nThe following rendering rules take precedence over the summary. The full-frame background is for display in the original figure only. Leave the submitted root canvas transparent. Retain local fills, outlines and marks that convey state, including their white areas. The public example uses viewBox 0 0 125 123. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"value\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { value: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use finite signed coordinates only. This is an ordinal scale with unknown absolute variable units.\",\"fields\":{\"value\":{\"max\":1,\"min\":-1,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Value 0 renders only the background without a visible mark.\"}},\"fields\":{\"value\":{\"meaning\":\"Signed display coordinate relative to the reference level. Magnitude selects the ordered symbol level\",\"unit\":\"Dimensionless display coordinate from −1 to 1\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "value": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          }
+        },
+        "constraints": "Use finite signed coordinates only. This is an ordinal scale with unknown absolute variable units.",
+        "states": {
+          "zero": "Value 0 renders only the background without a visible mark.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "30a8084c2f70-p002-53f172ab6e:1",
+        "referenceSource": {
+          "id": "30a8084c2f70-p002-53f172ab6e:1",
+          "paper": "Quantitative Texton Sequences for Legible Bivariate Maps",
+          "page": 2,
+          "figure": 1,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          54,
+          40,
+          112,
+          97
+        ],
+        "bundle": "bundles/a5a6c32066a90ebfaf6ba44a113d53cb7ca217a2b209aa8d9d13e9e3bf81176f.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "qtons-hatch",
+          "style": {
+            "data": {
+              "frame": [
+                125,
+                123
+              ],
+              "reference": [
+                0,
+                0,
+                125,
+                123
+              ],
+              "mode": "hatch",
+              "center": [
+                62.5,
+                61
+              ],
+              "size": 102.72727,
+              "background": "#b8bd4b"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "00491485cc4a6d35c61dac1927be507b1d65ea3da8bd774a610780b2b4d3a446",
+        "imageSHA256": "d910cb2b8ae4f385cbc378887672bf65860d630a64e9ad85074c117c43d040ed"
+      }
+    }
+  }
+}

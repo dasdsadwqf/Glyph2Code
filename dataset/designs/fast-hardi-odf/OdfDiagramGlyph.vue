@@ -7,7 +7,7 @@ const point = (angle:number,length:number) => jointPoint(angle,length,[0,0]);
 </script>
 
 <template>
-  <svg :viewBox="data.view.join(' ')" preserveAspectRatio="none" role="img" aria-label="HARDI ODF 流程 glyph">
+  <svg :viewBox="data.view.join(' ')" preserveAspectRatio="none" role="img" aria-label="HARDI ODF workflow glyph">
     <g v-if="data.axesRadius>0" stroke="#030505" stroke-width=".74">
       <line v-for="i in 6" :key="i" :x1="-data.axesRadius" :x2="data.axesRadius" :transform="'rotate('+i*30+')'" />
     </g>

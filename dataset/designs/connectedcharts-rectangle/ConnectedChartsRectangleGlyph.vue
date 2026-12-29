@@ -17,7 +17,7 @@ watch(()=>props.data,data=>{
 </script>
 
 <template>
-  <svg v-if="model" :viewBox="'0 0 '+model.frame.join(' ')" role="img" aria-label="多变量矩形散点"
+  <svg v-if="model" :viewBox="'0 0 '+model.frame.join(' ')" role="img" aria-label="Multivariate rectangle scatterplot"
        :data-input-kind="model.inputKind" :data-rectangle-state="model.state" style="overflow:hidden">
     <defs v-if="model.edgeSoftness">
       <filter :id="uid+'-edge'" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB">

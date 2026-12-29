@@ -1,0 +1,315 @@
+{
+  "designId": "finger-voronoi",
+  "description": {
+    "label": "Fingering · Voronoi cells",
+    "checkedComponent": "FingerVoronoiGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Partitions inside a convex hull show the relative spatial distribution of a finger's branches.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Projection of a single finger and its branches at a given time."
+      },
+      "fields": {
+        "hull": {
+          "evidence": "observed",
+          "meaning": "Convex hull estimated from the overall projected outline.",
+          "unit": "Image pixels"
+        },
+        "selected": {
+          "evidence": "implementation",
+          "meaning": "Editable set of highlighted sites.",
+          "unit": null
+        },
+        "sites[].power": {
+          "evidence": "implementation",
+          "meaning": "Offset fitted to the display for use in the project's weighted distance.",
+          "unit": "Squared image pixels"
+        },
+        "sites[].shade": {
+          "evidence": "observed",
+          "meaning": "Original cell gray level. A null value produces a neutral display.",
+          "unit": "Display brightness, 0–1"
+        },
+        "sites[].x": {
+          "evidence": "implementation",
+          "meaning": "Horizontal coordinate of a planar site used to reconstruct partition boundaries.",
+          "unit": "Image pixels"
+        },
+        "sites[].y": {
+          "evidence": "implementation",
+          "meaning": "Vertical coordinate of a planar site used to reconstruct partition boundaries.",
+          "unit": "Image pixels"
+        },
+        "sourceEvidence.originalMeanDepths": {
+          "evidence": "unknown",
+          "meaning": "Original mean depth of the critical points of each branch and its physical unit.",
+          "unit": null
+        },
+        "sourceEvidence.originalSitesAndExtents": {
+          "evidence": "unknown",
+          "meaning": "Sites used in the authors' optimization, original projected branch extents and solver parameters.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Convex hull shape and cell positions and extents",
+          "evidence": "paper",
+          "fields": [
+            "hull",
+            "sites[].x",
+            "sites[].y",
+            "sites[].power"
+          ],
+          "mapping": "The hull encloses the full projection. Cell positions indicate relative branch positions and cell extents reflect branch extents. The project recomputes the partition using fitted sites and weighted distances."
+        },
+        {
+          "channel": "Cell gray level",
+          "evidence": "paper",
+          "fields": [
+            "sites[].shade"
+          ],
+          "mapping": "Greater mean critical point depth corresponds to a darker color. Only display brightness can be read from the fixed image."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Original numbers aid comparison. Selection color in the rendering is a style independent of depth.",
+          "role": "Cell numbers, outlines and highlight color"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitational Fingers",
+          "page": 10,
+          "figure": 9,
+          "pdfSha256": "50d1d9d2c766ea802d0c9e5c9eccca5c29cf92918803eea53013a99175c1f3c0"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "finger-voronoi",
+        "options": {
+          "frame": [
+            475,
+            410
+          ],
+          "outlineRatio": 1.2962962962962963,
+          "neutral": "#eeeeee",
+          "selectedColor": "#e6288a"
+        },
+        "example": {
+          "hull": [
+            [
+              20.839777172975346,
+              387.5296712678654
+            ],
+            [
+              33.322434949388615,
+              269.7833375573742
+            ],
+            [
+              87.35440480198315,
+              75.5147204166894
+            ],
+            [
+              117.0564451229731,
+              31.38744182169262
+            ],
+            [
+              448.0358766678382,
+              91.69767488170584
+            ],
+            [
+              413.38669825564176,
+              224.48280527203144
+            ]
+          ],
+          "sites": [
+            {
+              "id": "1",
+              "x": 130.9118001441523,
+              "y": 253.18755476975184,
+              "power": 0.0,
+              "shade": 0.9176470588235294
+            },
+            {
+              "id": "2",
+              "x": 209.4193055505501,
+              "y": 108.46259256015372,
+              "power": -7128.026291281715,
+              "shade": 0.9490196078431372
+            },
+            {
+              "id": "3",
+              "x": 110.71505323775914,
+              "y": 93.22585315848792,
+              "power": -10253.895279777396,
+              "shade": 0.8745098039215686
+            },
+            {
+              "id": "4",
+              "x": 336.9380610229091,
+              "y": 166.45270076298283,
+              "power": -5907.818021167226,
+              "shade": 0.8941176470588236
+            }
+          ],
+          "selected": [],
+          "strokeWidth": 6.75
+        },
+        "encoding": "Restrict each site i’s cell to the convex hull and intersect the half-planes defined by all other sites j. A point p belongs to i when ||p−si||²−poweri ≤ ||p−sj||²−powerj. Fill each polygon with grayscale shade×255 rounded to the nearest integer, using options.neutral for missing shade. For sites in selected use options.selectedColor. Draw black internal edges of width strokeWidth and multiply that width by options.outlineRatio for the black outer boundary. Omit the paper’s red cell numbers.\nScope. Figure 9(f) uses Voronoi cells for branches of a finger structure. Compute the planar partition from the supplied display hull, sites, and power offsets. Use the already converted grayscale values. Figure 9(g) separately shows shading for the same four branches. Sites and power offsets are display parameters reproducing the edges. Physical branch extent, depth, and the authors’ optimizer are unknown. The published red numbers cross-reference other diagrams and remain external annotations.",
+        "input": "{ \"hull\": Array<[number, number]>; \"sites\": Array<{ \"id\": \"1\" | \"2\" | \"3\" | \"4\"; \"x\": number; \"y\": number; \"power\": number; \"shade\": number | null }>; \"selected\": Array<\"1\" | \"2\" | \"3\" | \"4\">; \"strokeWidth\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<FingerVoronoiData, 'hull' | 'sites' | 'selected' | 'strokeWidth'>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"List convex hull vertices clockwise or counterclockwise. Distinct collinear vertices are allowed. Reject duplicates and degenerate boundaries. Allow at most 4 sites using the example IDs. Both IDs and coordinate pairs must be unique. Selected IDs must be distinct and present. With no sites keep the cell set empty.\",\"fields\":{\"hull\":{\"items\":{\"items\":[{\"max\":475,\"min\":0,\"type\":\"number\"},{\"max\":410,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"maxItems\":8,\"minItems\":3,\"type\":\"array\"},\"selected\":{\"items\":{\"type\":\"enum\",\"values\":[\"1\",\"2\",\"3\",\"4\"]},\"maxItems\":4,\"minItems\":0,\"type\":\"array\",\"uniqueItems\":true},\"sites\":{\"items\":{\"fields\":{\"id\":{\"type\":\"enum\",\"values\":[\"1\",\"2\",\"3\",\"4\"]},\"power\":{\"max\":6000,\"min\":-14000,\"type\":\"number\"},\"shade\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"x\":{\"max\":475,\"min\":0,\"type\":\"number\"},\"y\":{\"max\":410,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":4,\"minItems\":0,\"type\":\"array\",\"uniqueFields\":[\"id\"]},\"strokeWidth\":{\"max\":9,\"min\":1,\"type\":\"number\"}},\"referenceGuard\":\"finger-voronoi\",\"states\":{\"empty\":\"Generate no cells when there are no sites.\",\"missing\":\"Apply component defaults to optional fields. Missing required fields invalidate the input.\",\"null\":\"shade=null uses a neutral color.\",\"zero\":\"Zero power is a valid baseline weight. Gray level zero gives black.\"},\"subsetOfKeys\":[{\"key\":\"id\",\"source\":\"sites\",\"target\":\"selected\"}]},\"fields\":{\"hull\":{\"meaning\":\"Ordered convex boundary around projected branches.\",\"unit\":\"SVG coordinates\"},\"selected\":{\"meaning\":\"Existing branch IDs to highlight.\",\"unit\":\"Identifier\"},\"sites\":{\"meaning\":\"Branch sites, power weights and gray levels.\",\"unit\":\"SVG coordinates, squared distance proxies and gray levels\"},\"strokeWidth\":{\"meaning\":\"Cell stroke width.\",\"unit\":\"SVG units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "hull": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 8,
+            "items": {
+              "type": "tuple",
+              "items": [
+                {
+                  "type": "number",
+                  "min": 0,
+                  "max": 475
+                },
+                {
+                  "type": "number",
+                  "min": 0,
+                  "max": 410
+                }
+              ]
+            }
+          },
+          "sites": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "fields": {
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "x": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 475
+                },
+                "y": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 410
+                },
+                "power": {
+                  "type": "number",
+                  "min": -14000,
+                  "max": 6000
+                },
+                "shade": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1,
+                  "nullable": true
+                }
+              }
+            },
+            "uniqueFields": [
+              "id"
+            ]
+          },
+          "selected": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 4,
+            "items": {
+              "type": "enum",
+              "values": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "strokeWidth": {
+            "type": "number",
+            "min": 1,
+            "max": 9
+          }
+        },
+        "constraints": "List convex hull vertices clockwise or counterclockwise. Distinct collinear vertices are allowed. Reject duplicates and degenerate boundaries. Allow at most 4 sites using the example IDs. Both IDs and coordinate pairs must be unique. Selected IDs must be distinct and present. With no sites keep the cell set empty.",
+        "states": {
+          "zero": "Zero power is a valid baseline weight. Gray level zero gives black.",
+          "null": "shade=null uses a neutral color.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Generate no cells when there are no sites."
+        },
+        "subsetOfKeys": [
+          {
+            "source": "sites",
+            "target": "selected",
+            "key": "id"
+          }
+        ],
+        "referenceGuard": "finger-voronoi"
+      },
+      "reference": {
+        "frozenAnchor": "50d1d9d2c766-p010-adc49379a6:3",
+        "referenceSource": {
+          "id": "50d1d9d2c766-p010-adc49379a6:3",
+          "paper": "Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitational Fingers",
+          "page": 10,
+          "figure": 9,
+          "panel": "f"
+        },
+        "referenceRectangle": [
+          499,
+          60,
+          646,
+          187
+        ],
+        "bundle": "bundles/ead1c5d911d0864ff5f9e60b9b743f0492bd03c0b03ad2b0c8dbb5cbceacaa03.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "finger-voronoi",
+          "style": {
+            "data": {
+              "mode": "voronoi",
+              "frame": [
+                475,
+                410
+              ],
+              "stroke": "#000000",
+              "neutral": "#eeeeee",
+              "selectedColor": "#e6288a"
+            },
+            "outlineRatio": 1.2962962962962963
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "a2ec7105ca6a79df309e3ca8ad58b9af55db6a17db460f8b43f01026f768750e",
+        "imageSHA256": "565f51db3c46097635a77975d1b9e111edcb6d8dd78b5ca27909ca36c3bb5377"
+      }
+    }
+  }
+}

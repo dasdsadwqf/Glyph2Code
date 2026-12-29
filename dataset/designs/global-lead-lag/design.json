@@ -1,0 +1,279 @@
+{
+  "designId": "global-lead-lag",
+  "description": {
+    "label": "Proportion of time in the lead",
+    "checkedComponent": "GlobalLeadLagGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Show an idea's keywords alongside the fraction of time points at which each social group leads on that idea.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One idea and its overall leadership pattern across social groups."
+      },
+      "fields": {
+        "data.display.barLabels": {
+          "evidence": "observed",
+          "meaning": "R and D labels and their published positions.",
+          "unit": "Text and pixels at fourfold PDF zoom"
+        },
+        "data.display.barRatios": {
+          "evidence": "observed",
+          "meaning": "Observed fraction obtained by dividing the filled bar height by the total height in the published crop.",
+          "unit": "Normalized display ratio"
+        },
+        "data.display.keywords": {
+          "evidence": "observed",
+          "meaning": "Readable keywords and their printed orientations in the crop.",
+          "unit": "Text and pixels at fourfold PDF zoom"
+        },
+        "data.display.plot": {
+          "evidence": "observed",
+          "meaning": "Published bar group frame, total height and divider.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.record.groups[].label": {
+          "evidence": "paper",
+          "meaning": "Group label for reference.",
+          "unit": "Text"
+        },
+        "data.record.groups[].ledTimepoints": {
+          "evidence": "paper",
+          "meaning": "Number of time points T_l at which the group leads on the specified idea.",
+          "unit": "Time points"
+        },
+        "data.record.keywords": {
+          "evidence": "paper",
+          "meaning": "Keywords summarizing the idea.",
+          "unit": "Text"
+        },
+        "data.record.totalTimepoints": {
+          "evidence": "paper",
+          "meaning": "Total number of time points T in the analysis dataset, supplied by the caller.",
+          "unit": "Time points"
+        },
+        "source.originalTimeSeries": {
+          "evidence": "unknown",
+          "meaning": "T, each group's T_l, temporal resolution and underlying time series for the published example.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Side-by-side text",
+          "evidence": "paper",
+          "fields": [
+            "data.record.keywords",
+            "data.display.keywords"
+          ],
+          "mapping": "Keywords summarize the idea."
+        },
+        {
+          "channel": "Bars and labels beneath them",
+          "evidence": "paper",
+          "fields": [
+            "data.record.groups[].label",
+            "data.display.barLabels"
+          ],
+          "mapping": "Each social group has one vertical bar rising from the baseline."
+        },
+        {
+          "channel": "Filled height",
+          "evidence": "paper",
+          "fields": [
+            "data.record.groups[].ledTimepoints",
+            "data.record.totalTimepoints",
+            "data.display.barRatios",
+            "data.display.plot"
+          ],
+          "mapping": "For total bar height h_b, filled height is h_b × T_l / T. The published schematic uses the original printed height ratios."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Illustrates the common height of the bars in the published design.",
+          "role": "h_b label and four scale lines"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Help compare the two proportions. Color has no independent data variable.",
+          "role": "Outer frame and divider between bars"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "How ideas flow across multiple social groups",
+          "page": 5,
+          "figure": 5
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "global-lead-lag",
+        "options": {},
+        "example": {
+          "barRatios": [
+            0.45479182,
+            0.16503554
+          ]
+        },
+        "encoding": "Use a 372×117 canvas. Place two equal-width slots R and D inside the blue-gray rounded frame on the left. Align both bars at the bottom and fill each to the total bar height times its corresponding share. Fix the layout of the bar frame, divider, R and D labels, h_b scale and three topic words.\nThe fixed words in order are obamacare, premiums and brokenpromises.\nScope. The R and D bars and three fixed keywords on the right in Fig. 5 on page 5. The paper defines bar height as total bar height times the share of time points at which the group leads. The public input uses height ratios from the original vector artwork. The total number of time points and the original lead counts for both groups are unknown.",
+        "input": "{ \"barRatios\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {barRatios:[number,number]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply only the displayed fractions for R and D, each in 0–1.\",\"fields\":{\"barRatios\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Only the corresponding foreground bar has zero height.\"}},\"fields\":{\"barRatios\":{\"meaning\":\"Displayed fractions of time points led by R and D respectively\",\"unit\":\"Ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "barRatios": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "constraints": "Supply only the displayed fractions for R and D, each in 0–1.",
+        "states": {
+          "zero": "Only the corresponding foreground bar has zero height.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "43e04a84a5ee-p005-eb9b679aee:1",
+        "referenceSource": {
+          "id": "43e04a84a5ee-p005-eb9b679aee:1",
+          "paper": "How ideas flow across multiple social groups",
+          "page": 5,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          18,
+          25,
+          250,
+          98
+        ],
+        "bundle": "bundles/4df5df52ac9cbb9dd85fcb445ef52232455c8f738eee390d45484247dee39244.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "global-lead-lag",
+          "style": {
+            "data": {
+              "inputKind": "display-proxy",
+              "frame": [
+                372,
+                117
+              ],
+              "record": null,
+              "display": {
+                "plot": {
+                  "x": 37.23206,
+                  "y": 16.10803,
+                  "width": 42.67993,
+                  "height": 46.93591,
+                  "radius": 6.40002,
+                  "strokeWidth": 3.1994,
+                  "dividerWidth": 3.20007
+                },
+                "barLabels": [
+                  {
+                    "text": "R",
+                    "x": 39.50403,
+                    "y": 89.52002,
+                    "size": 29.86104
+                  },
+                  {
+                    "text": "D",
+                    "x": 59.828,
+                    "y": 89.52002,
+                    "size": 29.86104
+                  }
+                ],
+                "barRatios": [
+                  0.45479182,
+                  0.16503554
+                ],
+                "keywords": [
+                  {
+                    "text": "obamacare",
+                    "x": 130.85596,
+                    "y": 28.45605,
+                    "size": 38.39276
+                  },
+                  {
+                    "text": "premiums",
+                    "x": 139.18726,
+                    "y": 66.84827,
+                    "size": 38.39276
+                  },
+                  {
+                    "text": "brokenpromises",
+                    "x": 92.69202,
+                    "y": 105.24207,
+                    "size": 38.39276
+                  }
+                ],
+                "guide": {
+                  "segments": [
+                    [
+                      35.55603,
+                      15.65601,
+                      4.08008,
+                      15.65601
+                    ],
+                    [
+                      35.55603,
+                      63.66406,
+                      4.08008,
+                      63.66406
+                    ],
+                    [
+                      19.88403,
+                      26.05994,
+                      19.88403,
+                      16.65198
+                    ],
+                    [
+                      19.88403,
+                      63.98401,
+                      19.88403,
+                      54.58008
+                    ]
+                  ],
+                  "text": [
+                    {
+                      "text": "h",
+                      "x": 1.91077,
+                      "y": 47.9657,
+                      "size": 38.39276
+                    },
+                    {
+                      "text": "b",
+                      "x": 20.8186,
+                      "y": 53.25317,
+                      "size": 25.59516
+                    }
+                  ],
+                  "strokeWidth": 2.13293
+                }
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "34ee5f71d6df9c3580baa6122073ccf2cd45066500e7ac68e62a54f9031d1e07",
+        "imageSHA256": "db28f118424dabfb240f0887750c3a3a184805d467dc0c29b316dfb07c3f20e2"
+      }
+    }
+  }
+}

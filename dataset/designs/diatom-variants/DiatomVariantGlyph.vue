@@ -23,7 +23,7 @@ const regions = {
 
 <template>
   <svg :viewBox="printStyle?.frame ?? (data.figure===3 && (data.sample-1)%4>=2 ? '0 0 148 138' : '0 0 148 122')" preserveAspectRatio="none"
-    role="img" aria-label="Diatoms 设计变体">
+    role="img" aria-label="Diatoms design variant">
     <g data-scaffold :fill="printStyle ? '#f8f6f6' : '#f2f2f2'">
       <circle v-if="design.scaffold==='circle'" cx="74" cy="61" r="51" />
       <polyline v-else-if="design.scaffold==='spiral'" :points="spiral" fill="none" stroke="#f1f1f1" stroke-width="4.1" />

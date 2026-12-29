@@ -1,0 +1,263 @@
+{
+  "designId": "attribute-bin",
+  "description": {
+    "label": "Multivariate relationships · Attributes and bins",
+    "checkedComponent": "BinAttributeGlyph.vue",
+    "verifiedInstances": 21,
+    "semantics": {
+      "summary": "An attribute histogram shows the distribution across bins, highlights the current bin, and uses multicolored outlines for cluster membership.",
+      "entity": {
+        "evidence": "paper",
+        "text": "An entire attribute or one highlighted bin of its histogram."
+      },
+      "fields": {
+        "data.clusterOutline": {
+          "evidence": "implementation",
+          "meaning": "Color index and endpoint along the perimeter of each colored outline segment. Fixed windows use estimates from visible positions.",
+          "unit": "Fraction of perimeter"
+        },
+        "data.colors": {
+          "evidence": "paper",
+          "meaning": "Categorical colors for linking clusters.",
+          "unit": "RGB color"
+        },
+        "data.histogram": {
+          "evidence": "implementation",
+          "meaning": "Whether to render the expanded distribution.",
+          "unit": "Boolean"
+        },
+        "data.label": {
+          "evidence": "paper",
+          "meaning": "Bin category or numeric interval.",
+          "unit": "Original attribute units or category"
+        },
+        "data.selected": {
+          "evidence": "implementation",
+          "meaning": "Selected histogram bin index.",
+          "unit": "Index"
+        },
+        "data.title": {
+          "evidence": "paper",
+          "meaning": "Attribute name, optionally including units.",
+          "unit": "Text"
+        },
+        "data.values": {
+          "evidence": "implementation",
+          "meaning": "Counts or relative frequencies by bin. The component takes relative bar heights on a common scale.",
+          "unit": "Normalized proportion"
+        },
+        "source.originalRecords": {
+          "evidence": "unknown",
+          "meaning": "Original age counts, other age bin boundaries, cluster identities, and membership.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Top and bottom labels",
+          "evidence": "paper",
+          "fields": [
+            "data.title",
+            "data.label"
+          ],
+          "mapping": "The upper label identifies the attribute. The lower label gives the highlighted bin’s category or interval."
+        },
+        {
+          "channel": "Horizontal arrangement and bar heights",
+          "evidence": "paper",
+          "fields": [
+            "data.values",
+            "data.histogram"
+          ],
+          "mapping": "Bar position gives bin order and bar height gives relative frequency."
+        },
+        {
+          "channel": "Selected bar emphasis and color stripes",
+          "evidence": "paper",
+          "fields": [
+            "data.selected",
+            "data.colors"
+          ],
+          "mapping": "Color highlights the target bin. Multicolored stripes indicate membership in multiple clusters."
+        },
+        {
+          "channel": "Categorical outline colors",
+          "evidence": "paper",
+          "fields": [
+            "data.colors",
+            "data.clusterOutline"
+          ],
+          "mapping": "Different border segments link different clusters. Perimeter fractions serve layout. The paper does not define them as cluster weights."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Part of the analysis context and design explanation, retained for comparison in the original window.",
+          "role": "Relationship lines, attachment points, and nearby numbers"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Mark stages of design evolution in the paper’s user study.",
+          "role": "Dashed display frame and process arrows"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual-interactive Exploration of Interesting Multivariate Relations in Mixed Research Data Sets",
+          "page": 5,
+          "figure": 3
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "attribute-bin",
+        "options": {},
+        "example": {
+          "values": [
+            0.010891,
+            0.08335,
+            0.273636,
+            0.660075,
+            1,
+            0.885427,
+            0.593803,
+            0.000236
+          ],
+          "selected": 2,
+          "range": [
+            -31.1,
+            -24.6
+          ]
+        },
+        "encoding": "Draw eight bins in input order on a common baseline. Each bar height equals its value times 165.61117. Fill the bar at index selected with #6c6e70 and the others with white. Use #9da1a2 for outlines and the top and bottom horizontal lines. Display [lower bound - upper bound] below, formatting both numbers to one decimal place. Use a white 459×318 background and fixed rounded frame, Air_Temp[C] title, and label positions. This legend has no color cluster indicator. The color cluster example comes from another source.\nScope. The middle Air_Temp[C] histogram in Figure 2, §4.1. Each bar shows the frequency in a temperature bin, with the current bin in gray and its interval below to one decimal place. Fix the eight-slot layout at this level. Original sample counts are unknown.",
+        "input": "{ \"values\": Array<number>; \"selected\": number; \"range\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: number[]; selected: number; range: [number, number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Eight fixed bin positions. Supply the interval for the selected bin with lower bound at most the upper bound. Equal bounds represent a point. Resolve unknown bounds before use.\",\"fields\":{\"range\":{\"items\":{\"max\":20.9,\"min\":-31.1,\"type\":\"number\"},\"maxItems\":2,\"minItems\":2,\"nonDecreasing\":true,\"type\":\"array\"},\"selected\":{\"max\":7,\"min\":0,\"type\":\"integer\"},\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":8,\"minItems\":8,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Reject missing required fields. Use explicit unknown states when allowed by the contract.\",\"null\":\"Unknown frequencies and intervals are invalid.\",\"zero\":\"At frequency 0 the bin has zero height. Index 0 selects the first bin. Temperature 0°C is a valid endpoint.\"}},\"fields\":{\"range\":{\"meaning\":\"Lower and upper temperature bounds of the current bin.\",\"unit\":\"°C\"},\"selected\":{\"meaning\":\"Index of the selected bin.\",\"unit\":\"Zero-based integer index\"},\"values\":{\"meaning\":\"Normalized frequencies of eight histogram bins from left to right.\",\"unit\":\"Relative height in [0,1]\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 8,
+            "maxItems": 8,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "selected": {
+            "type": "integer",
+            "min": 0,
+            "max": 7
+          },
+          "range": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "min": -31.1,
+              "max": 20.9
+            },
+            "nonDecreasing": true
+          }
+        },
+        "constraints": "Eight fixed bin positions. Supply the interval for the selected bin with lower bound at most the upper bound. Equal bounds represent a point. Resolve unknown bounds before use.",
+        "states": {
+          "zero": "At frequency 0 the bin has zero height. Index 0 selects the first bin. Temperature 0°C is a valid endpoint.",
+          "null": "Unknown frequencies and intervals are invalid.",
+          "missing": "Reject missing required fields. Use explicit unknown states when allowed by the contract.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "270d37f5aacb-p005-2f86f4dfd8:2",
+        "referenceSource": {
+          "id": "270d37f5aacb-p005-2f86f4dfd8:2",
+          "paper": "Visual-interactive Exploration of Interesting Multivariate Relations in Mixed Research Data Sets",
+          "page": 5,
+          "figure": 2
+        },
+        "referenceRectangle": [
+          208,
+          14,
+          361,
+          120
+        ],
+        "bundle": "bundles/5c351ba9390d7ff59806dcdb778e8ad66b1d020ef8aec285152e7e84be1a1eee.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "attribute-bin",
+          "style": {
+            "frame": [
+              459,
+              318
+            ],
+            "box": [
+              8.15744,
+              6.63183,
+              439.32907,
+              299.62795
+            ],
+            "radii": [
+              43.93291,
+              29.96109
+            ],
+            "plot": [
+              8.15767,
+              73.64133,
+              439.32919,
+              165.61117
+            ],
+            "title": "Air_Temp[C]",
+            "titleX": 209.00428,
+            "titleY": 62.94649,
+            "labelX": 227.15255,
+            "labelY": 289.09971,
+            "fontSize": 55.84031,
+            "titleSize": 55.84031,
+            "strokeWidth": 2.79202,
+            "borderWidth": 2.79202,
+            "barWidth": 50.10841,
+            "step": 55.6002,
+            "values": [
+              0.010891,
+              0.08335,
+              0.273636,
+              0.660075,
+              1,
+              0.885427,
+              0.593803,
+              0.000236
+            ],
+            "selected": 2,
+            "colors": [],
+            "label": {
+              "range": [
+                -31.1,
+                -24.6
+              ],
+              "decimals": [
+                1,
+                1
+              ]
+            },
+            "stroke": "#9da1a2",
+            "selection": "#6c6e70",
+            "histogram": true,
+            "fontFamily": "Tahoma,sans-serif"
+          },
+          "options": {}
+        },
+        "localAssets": [],
+        "contractSHA256": "cf321e444742c02505e07b6c8df2960e3ecfe60a00742ad67e62cfe95c970bb4",
+        "imageSHA256": "a63fbd40d6f339a0b0aaece64d48928dd5648428c7c2385418b72a96e5c8f819"
+      }
+    }
+  }
+}

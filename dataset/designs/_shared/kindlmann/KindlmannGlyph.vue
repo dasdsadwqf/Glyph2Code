@@ -37,8 +37,8 @@ const placement=computed(()=>{
 
 <template>
   <canvas v-if="image" ref="canvas" :width="image.width" :height="image.height" :data-origin="image.origin.join(' ')"
-    role="img" aria-label="Kindlmann 张量 glyph" class="posed-kindlmann" />
-  <svg v-else :viewBox="placement?.viewBox??`-${extent} -${extent} ${2*extent} ${2*extent}`" role="img" aria-label="Kindlmann 张量 glyph"
+    role="img" aria-label="Kindlmann tensor glyph" class="posed-kindlmann" />
+  <svg v-else :viewBox="placement?.viewBox??`-${extent} -${extent} ${2*extent} ${2*extent}`" role="img" aria-label="Kindlmann tensor glyph"
     :data-alpha="model.alpha" :data-beta="model.beta" :data-pole="model.pole">
     <g :transform="placement?.transform">
     <polygon v-for="(face,i) in model.faces" :key="i" :points="face.points"

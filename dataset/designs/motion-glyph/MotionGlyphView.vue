@@ -8,7 +8,7 @@ const points = computed(() => geometry.value.arrow.map(p=>p.join(',')).join(' ')
 </script>
 
 <template>
-  <svg :viewBox="'0 0 '+data.frame.join(' ')" role="img" aria-label="MotionGlyphs 运动关系"
+  <svg :viewBox="'0 0 '+data.frame.join(' ')" role="img" aria-label="MotionGlyphs motion relationships"
     :data-motion-network="geometry.internalNetworkKnown ? undefined : 'unknown'"
     class="motion-glyph">
     <polygon data-motion-arrow :points="points" :fill="data.appearance==='snapshot' ? '#141719' : '#41484a'" />

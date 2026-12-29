@@ -1,10 +1,10 @@
 # network-timeseries-node
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/network-timeseries-node/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/network-timeseries-node/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `network-timeseries-node` · **Reference source** `3493c616671c-p004-f07-n1` · **Catalog anchor** `a6118dc12986-p002-9477c1ea8a:1`
 
@@ -12,7 +12,7 @@ Visualization of graphs with associated timeseries data, p. 4, Fig. 7, panel Gra
 
 **Drawing source**  [PathVisStudyNodeGlyph.vue](PathVisStudyNodeGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -21,7 +21,7 @@ Visualization of graphs with associated timeseries data, p. 4, Fig. 7, panel Gra
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

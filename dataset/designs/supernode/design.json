@@ -1,0 +1,241 @@
+{
+  "designId": "supernode",
+  "description": {
+    "label": "Dataopsy · Figure 6",
+    "checkedComponent": "SupernodeGlyph.vue",
+    "verifiedInstances": 7,
+    "semantics": {
+      "summary": "A circular aggregate node represents a group by color and a central count.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A set of automobile records grouped or merged by mileage interval."
+      },
+      "fields": {
+        "count": {
+          "evidence": "observed",
+          "meaning": "Printed record count read directly at the disk center.",
+          "unit": "Records"
+        },
+        "countDomain": {
+          "evidence": "implementation",
+          "meaning": "Common count domain for interpolation between white, pale yellow and dark yellow in the component.",
+          "unit": "Records"
+        },
+        "radius": {
+          "evidence": "observed",
+          "meaning": "Circle size in the layout, approximately equal across groups in one panel.",
+          "unit": "SVG user units"
+        },
+        "sourceEvidence.originalCountColorFunction": {
+          "evidence": "unknown",
+          "meaning": "Exact count palette in the original system.",
+          "unit": null
+        },
+        "sourceEvidence.originalRows": {
+          "evidence": "unknown",
+          "meaning": "Source record IDs for each group and measured fuel consumption of each car.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Central number",
+          "evidence": "observed",
+          "fields": [
+            "count"
+          ],
+          "mapping": "The central label gives the total size of the aggregate subset."
+        },
+        {
+          "channel": "Disk lightness and hue",
+          "evidence": "implementation",
+          "fields": [
+            "count",
+            "countDomain"
+          ],
+          "mapping": "Count maps from white through pale yellow to dark yellow. The component first normalizes to a shared scale, then interpolates piecewise."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Interval labels locate subsets. Selection and merge pointers indicate external interactions. The two panels set disk radii separately.",
+          "role": "Mileage interval labels, panel headings, selection pointers and disk radius"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Dataopsy: Scalable and Fluid Visual Exploration using Aggregate Query Sculpting",
+          "page": 4,
+          "figure": 6,
+          "pdfSha256": "e04346eef3b20aa15c901251dd4774343ad5abd63dd9164533839d3b949a1666"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "supernode",
+        "options": {
+          "frame": [
+            61,
+            60
+          ],
+          "center": [
+            30.30279541015625,
+            29.756484985351562
+          ],
+          "radius": 24.049216151237488,
+          "outlineColor": "#1a1a1a",
+          "outlineWidth": 2.107724905014038,
+          "separatorWidth": 0,
+          "label": {
+            "anchor": [
+              30.39801025390625,
+              37.344635009765625
+            ],
+            "size": 23.793901443481445,
+            "color": "#000000",
+            "haloColor": "#ffffff",
+            "haloWidth": 0,
+            "maxWidth": 42
+          },
+          "countStops": [
+            {
+              "count": 25,
+              "color": "#ffffff"
+            },
+            {
+              "count": 75,
+              "color": "#ffeeaa"
+            },
+            {
+              "count": 200,
+              "color": "#d4aa00"
+            }
+          ]
+        },
+        "example": {
+          "count": 200
+        },
+        "encoding": "Draw a single default supernode from Fig. 6(a), omitting other nodes, pointers and axes. Keep the frame, center, diameter, outline and number styling in options fixed. Approximate the slight anisotropy of the original raster with an equivalent circle. Use white for the background and dark gray for the outline. Use countStops as the common color scale. Find the two stops bracketing count and linearly interpolate according to count, rounding each RGB channel to the nearest integer. Outside the range clamp only the color. The stops come from unselected nodes in the same panel, white at 25, pale yellow at 75 and deep gold at 200. The authors did not publish the full exact color function or domain. Scoring uses this explicit calibration. Show count in the disk center in black Source Sans Pro Regular with no white halo. Set the baseline at label.anchor[1], center the text width on label.anchor[0] and use font size label.size. Scale down proportionally if the text exceeds label.maxWidth.",
+        "input": "{ \"count\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {count:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use nonnegative integers. Interpolate and saturate colors piecewise using fixed anchors measured in the same panel. Always display the actual integer.\",\"fields\":{\"count\":{\"max\":400,\"min\":0,\"type\":\"integer\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"All fields are required.\",\"null\":\"Reject null values.\",\"zero\":\"The default circle permits a count of 0 and keeps the label 0. The three-sector task excludes empty groups.\"}},\"fields\":{\"count\":{\"meaning\":\"Total records in the supernode controlling both central text and fill.\",\"unit\":\"Record count\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "count": {
+            "type": "integer",
+            "min": 0,
+            "max": 400
+          }
+        },
+        "constraints": "Use nonnegative integers. Interpolate and saturate colors piecewise using fixed anchors measured in the same panel. Always display the actual integer.",
+        "states": {
+          "zero": "The default circle permits a count of 0 and keeps the label 0. The three-sector task excludes empty groups.",
+          "null": "Reject null values.",
+          "missing": "All fields are required.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e04346eef3b2-p004-c5a1c379b9:3",
+        "referenceSource": {
+          "id": "e04346eef3b2-p004-c5a1c379b9:3",
+          "paper": "Dataopsy: Scalable and Fluid Visual Exploration using Aggregate Query Sculpting",
+          "page": 4,
+          "figure": 6,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          138,
+          58,
+          176,
+          95
+        ],
+        "bundle": "bundles/e333d5c10a06c86dc1707643f14ae993f83a2958951757258480675646285df9.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "supernode",
+          "style": {
+            "inputKind": "display-proxy",
+            "mode": "count",
+            "frame": [
+              61,
+              60
+            ],
+            "center": [
+              30.30279541015625,
+              29.756484985351562
+            ],
+            "radius": 24.049216151237488,
+            "outlineColor": "#1a1a1a",
+            "outlineWidth": 2.107724905014038,
+            "separatorWidth": 0,
+            "displayCount": 200,
+            "displayColor": "#d4aa00",
+            "displayStartAngle": 0,
+            "displaySlices": [],
+            "label": {
+              "anchor": [
+                30.39801025390625,
+                37.344635009765625
+              ],
+              "size": 23.793901443481445,
+              "color": "#000000",
+              "haloColor": "#ffffff",
+              "haloWidth": 0,
+              "maxWidth": 42
+            },
+            "record": null,
+            "options": null
+          },
+          "options": {
+            "frame": [
+              61,
+              60
+            ],
+            "center": [
+              30.30279541015625,
+              29.756484985351562
+            ],
+            "radius": 24.049216151237488,
+            "outlineColor": "#1a1a1a",
+            "outlineWidth": 2.107724905014038,
+            "separatorWidth": 0,
+            "label": {
+              "anchor": [
+                30.39801025390625,
+                37.344635009765625
+              ],
+              "size": 23.793901443481445,
+              "color": "#000000",
+              "haloColor": "#ffffff",
+              "haloWidth": 0,
+              "maxWidth": 42
+            },
+            "countStops": [
+              {
+                "count": 25,
+                "color": "#ffffff"
+              },
+              {
+                "count": 75,
+                "color": "#ffeeaa"
+              },
+              {
+                "count": 200,
+                "color": "#d4aa00"
+              }
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "748c7db95c0f78e80bcd05b33b79f48ef301991624be0551c2f6f5f57268620b",
+        "imageSHA256": "f766678814c7cc3a6736814009889f88c092cf607e03f22e4ea5043c26e6bc20"
+      }
+    }
+  }
+}

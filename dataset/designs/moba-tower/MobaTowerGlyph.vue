@@ -28,10 +28,10 @@ function pictogram({left, top}: {left: number; top: number}) {
 </script>
 
 <template>
-  <svg :viewBox="viewport.join(' ')" role="img" aria-label="MOBA 光塔占领 glyph" overflow="hidden"
+  <svg :viewBox="viewport.join(' ')" role="img" aria-label="MOBA beacon capture glyph" overflow="hidden"
        :data-team="primary.team ?? 'unknown'" :data-time="primary.timeSeconds ?? 'unknown'" :data-event-id="primary.eventId"
        :data-center-x="primary.center[0]" :data-center-y="primary.center[1]" :data-marks="marks.length">
-    <title>光塔占领 · {{ primary.team ?? '占领方未知' }}</title>
+    <title>Beacon capture · {{ primary.team ?? 'Unknown capturing team' }}</title>
     <rect :x="viewport[0]" :y="viewport[1]" :width="viewport[2]" :height="viewport[3]" :fill="data.layout.backgroundColor" />
     <g v-for="geometry in marks" :key="geometry.eventId" :data-moba-tower-event="geometry.eventId">
     <line v-if="geometry.connector" :x1="geometry.connector.x" :x2="geometry.connector.x"

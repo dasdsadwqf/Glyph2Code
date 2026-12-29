@@ -1,0 +1,436 @@
+{
+  "designId": "dataopsy-aggregate",
+  "description": {
+    "label": "Dataopsy · Aggregate counts and category distribution",
+    "checkedComponent": "DataopsyGlyph.vue",
+    "verifiedInstances": 9,
+    "semantics": {
+      "summary": "A count disk or category pie summarizes one query subset.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A subset of car records after splitting, peeking, or pruning."
+      },
+      "fields": {
+        "displayColor": {
+          "evidence": "observed",
+          "meaning": "Original fill sampled in count mode.",
+          "unit": "sRGB"
+        },
+        "displayCount": {
+          "evidence": "observed",
+          "meaning": "Printed total inside the disk.",
+          "unit": "Records"
+        },
+        "displaySlices[].color": {
+          "evidence": "observed",
+          "meaning": "Original colors by origin, yellow for Europe, dark olive for the USA, and gray for Asia.",
+          "unit": "sRGB"
+        },
+        "displaySlices[].key": {
+          "evidence": "paper",
+          "meaning": "Car origin category for each slice, confirmed by the legend.",
+          "unit": null
+        },
+        "displaySlices[].weight": {
+          "evidence": "observed",
+          "meaning": "Relative display amount measured from printed sector boundaries.",
+          "unit": "Relative weight"
+        },
+        "displayStartAngle": {
+          "evidence": "observed",
+          "meaning": "Starting angle reproducing the original pie orientation.",
+          "unit": "Degrees"
+        },
+        "inputKind": {
+          "evidence": "implementation",
+          "meaning": "Indicates display-derived inputs or values recomputed from individual records.",
+          "unit": null
+        },
+        "mode": {
+          "evidence": "paper",
+          "meaning": "Count disk or category pie.",
+          "unit": null
+        },
+        "options.categoryColors": {
+          "evidence": "implementation",
+          "meaning": "Category colors explicitly supplied by the caller.",
+          "unit": "sRGB"
+        },
+        "options.categoryOrder": {
+          "evidence": "implementation",
+          "meaning": "Category order specified by the caller.",
+          "unit": null
+        },
+        "options.countStops": {
+          "evidence": "implementation",
+          "meaning": "Shared piecewise count palette for reconstruction.",
+          "unit": null
+        },
+        "options.missingCategory": {
+          "evidence": "implementation",
+          "meaning": "Reject missing categories or assign them to an explicit missing category.",
+          "unit": null
+        },
+        "options.overflow": {
+          "evidence": "implementation",
+          "meaning": "Reject counts outside the scale range or clamp to its endpoints.",
+          "unit": null
+        },
+        "radius": {
+          "evidence": "observed",
+          "meaning": "Circle radius in the display layout.",
+          "unit": "Image pixels"
+        },
+        "record.rows[]": {
+          "evidence": "implementation",
+          "meaning": "Editable data rows with unique IDs, explicitly distinguishing empty from unknown.",
+          "unit": "Records"
+        },
+        "record.rows[].category": {
+          "evidence": "implementation",
+          "meaning": "Origin or caller-defined category of a classified record.",
+          "unit": null
+        },
+        "sourceEvidence.originalCategoryCounts": {
+          "evidence": "unknown",
+          "meaning": "Original sample count in each pie sector.",
+          "unit": null
+        },
+        "sourceEvidence.originalCountColorFunction": {
+          "evidence": "unknown",
+          "meaning": "Original system’s exact count palette and range.",
+          "unit": null
+        },
+        "sourceEvidence.originalRows": {
+          "evidence": "unknown",
+          "meaning": "Source row records and full filter state used to export this figure.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Central number",
+          "evidence": "implementation",
+          "fields": [
+            "displayCount",
+            "record.rows[]"
+          ],
+          "mapping": "Retain the printed number directly. For new records count rows and leave blank if unknown."
+        },
+        {
+          "channel": "Disk fill",
+          "evidence": "implementation",
+          "fields": [
+            "mode",
+            "displayColor",
+            "record.rows[]",
+            "options.countStops",
+            "options.overflow"
+          ],
+          "mapping": "In count mode color encodes subset size. For new data interpolate on the explicit palette."
+        },
+        {
+          "channel": "Pie slice angle and category color",
+          "evidence": "paper",
+          "fields": [
+            "mode",
+            "displaySlices[].key",
+            "displaySlices[].weight",
+            "displaySlices[].color",
+            "displayStartAngle",
+            "record.rows[].category",
+            "options.categoryOrder",
+            "options.categoryColors",
+            "options.missingCategory"
+          ],
+          "mapping": "Origin shares determine angles. For new data count individually classified records in explicit groups and handle missing categories explicitly."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The original disk radius is taken from the layout. External partition labels, selection pointer, and operation instructions provide context.",
+          "role": "Layout radius, capacity frame, hand pointer, and cut indicator"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Dataopsy: Scalable and Fluid Visual Exploration using Aggregate Query Sculpting",
+          "page": 4,
+          "figure": 5,
+          "pdfSha256": "e04346eef3b20aa15c901251dd4774343ad5abd63dd9164533839d3b949a1666"
+        },
+        {
+          "paper": "Dataopsy: Scalable and Fluid Visual Exploration using Aggregate Query Sculpting",
+          "page": 4,
+          "figure": 8,
+          "pdfSha256": "e04346eef3b20aa15c901251dd4774343ad5abd63dd9164533839d3b949a1666"
+        },
+        {
+          "paper": "Dataopsy: Scalable and Fluid Visual Exploration using Aggregate Query Sculpting",
+          "page": 4,
+          "figure": 3,
+          "pdfSha256": "e04346eef3b20aa15c901251dd4774343ad5abd63dd9164533839d3b949a1666"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "dataopsy-aggregate",
+        "options": {
+          "frame": [
+            168,
+            170
+          ],
+          "center": [
+            83.86349487304688,
+            83.6705322265625
+          ],
+          "radius": 71.05274081230164,
+          "outlineColor": "#1a1a1a",
+          "outlineWidth": 3.7355170249938965,
+          "separatorWidth": 3.7355170249938965,
+          "label": {
+            "anchor": [
+              83.59597778320312,
+              95.046875
+            ],
+            "size": 42.16988754272461,
+            "color": "#000000",
+            "haloColor": "#ffffff",
+            "haloWidth": 7.471034049987793,
+            "maxWidth": 117.61446990966796
+          },
+          "categories": [
+            [
+              "USA",
+              "#aa8800"
+            ],
+            [
+              "Europe",
+              "#ffcc00"
+            ],
+            [
+              "Asia",
+              "#e3e2db"
+            ]
+          ],
+          "startAngle": 0.0
+        },
+        "example": {
+          "count": 250,
+          "weights": [
+            111.67338647044053,
+            117.42894494572107,
+            130.8976685838384
+          ]
+        },
+        "encoding": "With the authors’ Peek enabled, a single supernode displays three car origins. Preserve the frame, center, radius, borders, and number styling in options. Proceed clockwise from horizontal right at startAngle=0° in order USA/#aa8800, Europe/#ffcc00, Asia/#e3e2db. Each sector spans 360°×its weight/total weight. Draw the outer outline and three thin radial lines in outlineColor using outlineWidth and separatorWidth. Display count in Source Sans Pro Regular with horizontal anchor label.anchor[0], baseline label.anchor[1], and font size label.size. Scale uniformly to fit label.maxWidth if too wide. Use black text with a white halo and paint-order: stroke fill. Weights were read from visible sectors in Figure 5. Original records for each category are unpublished. Keep circle radius and number styling fixed. Omit external axes, the Cylinders label, neighboring nodes, and the color key.",
+        "input": "{ \"count\": number; \"weights\": [number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {count:number;weights:[number,number,number]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use the three visible sources in Fig. 5 with positive weights. The integer at the center and sector shares are independent summaries.\",\"fields\":{\"count\":{\"max\":400,\"min\":1,\"type\":\"integer\"},\"weights\":{\"items\":[{\"max\":360,\"min\":1,\"type\":\"number\"},{\"max\":360,\"min\":1,\"type\":\"number\"},{\"max\":360,\"min\":1,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"All fields are required.\",\"null\":\"Reject null values.\",\"zero\":\"The default circle permits a count of 0 and keeps the label 0. The three-sector task excludes empty groups.\"}},\"fields\":{\"count\":{\"meaning\":\"Total records in the aggregate group.\",\"unit\":\"Record count\"},\"weights\":{\"meaning\":\"Relative angular spans for the US, Europe and Asia.\",\"unit\":\"Positive display weight\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "count": {
+            "type": "integer",
+            "min": 1,
+            "max": 400
+          },
+          "weights": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 1,
+                "max": 360
+              },
+              {
+                "type": "number",
+                "min": 1,
+                "max": 360
+              },
+              {
+                "type": "number",
+                "min": 1,
+                "max": 360
+              }
+            ]
+          }
+        },
+        "constraints": "Use the three visible sources in Fig. 5 with positive weights. The integer at the center and sector shares are independent summaries.",
+        "states": {
+          "zero": "The default circle permits a count of 0 and keeps the label 0. The three-sector task excludes empty groups.",
+          "null": "Reject null values.",
+          "missing": "All fields are required.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e04346eef3b2-p004-82991a6204:1",
+        "referenceSource": {
+          "id": "e04346eef3b2-p004-82991a6204:1",
+          "paper": "Dataopsy: Scalable and Fluid Visual Exploration using Aggregate Query Sculpting",
+          "page": 4,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          78,
+          89,
+          175,
+          187
+        ],
+        "bundle": "bundles/e333d5c10a06c86dc1707643f14ae993f83a2958951757258480675646285df9.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "dataopsy-aggregate",
+          "style": {
+            "inputKind": "display-proxy",
+            "mode": "pie",
+            "frame": [
+              168,
+              170
+            ],
+            "center": [
+              83.86349487304688,
+              83.6705322265625
+            ],
+            "radius": 71.05274081230164,
+            "outlineColor": "#1a1a1a",
+            "outlineWidth": 3.7355170249938965,
+            "separatorWidth": 3.7355170249938965,
+            "displayCount": 250,
+            "displayColor": "#e3e2db",
+            "displayStartAngle": 0.0,
+            "displaySlices": [
+              {
+                "key": "USA",
+                "weight": 111.67338647044053,
+                "color": "#aa8800"
+              },
+              {
+                "key": "Europe",
+                "weight": 117.42894494572107,
+                "color": "#ffcc00"
+              },
+              {
+                "key": "Asia",
+                "weight": 130.8976685838384,
+                "color": "#e3e2db"
+              }
+            ],
+            "label": {
+              "anchor": [
+                83.59597778320312,
+                95.046875
+              ],
+              "size": 42.16988754272461,
+              "color": "#000000",
+              "haloColor": "#ffffff",
+              "haloWidth": 7.471034049987793,
+              "maxWidth": 117.61446990966796
+            },
+            "record": null,
+            "options": null,
+            "reference": [
+              0,
+              0,
+              168,
+              170
+            ],
+            "atlasSize": [
+              630,
+              630
+            ],
+            "sourceEvidence": {
+              "n": 1,
+              "reviewBBox": [
+                78,
+                89,
+                175,
+                187
+              ],
+              "reviewAsset": "c7aead5b1e3199e51aecc263501a62955522de56df3869237adad8ccea2e2940",
+              "sourcePDFSHA256": "e04346eef3b20aa15c901251dd4774343ad5abd63dd9164533839d3b949a1666",
+              "sourcePage": 4,
+              "sourceFigure": "5",
+              "workingPixelOrigin": [
+                419,
+                2291
+              ],
+              "workingFrame": [
+                168,
+                170
+              ],
+              "referenceScale": 4,
+              "familySourceN": 1,
+              "dataOrigin": "published_total_and_visible_category_weights",
+              "sourceSemanticsKnown": true,
+              "sourceOriginalRowsKnown": false,
+              "sourceOriginalCategoryCountsKnown": false,
+              "sourceOriginalCountColorFunctionKnown": false,
+              "publishedCount": 250,
+              "sourceCategoryMeaning": "car origin; USA olive, Europe yellow, Asia gray",
+              "sourcePruningRemovesUSA": false,
+              "sourceFont": "SourceSansPro-Regular 2.045; official digit outlines match all embedded 0-8",
+              "parametersComplete": true,
+              "requiredLayersVerified": true,
+              "qualityGatePassed": true,
+              "sourceSVGPathReused": false,
+              "visualReview": "assistant_checked_display",
+              "qualityCandidate": "matched_candidate",
+              "qualityFrameUnscaled": true,
+              "qualityMinimum2pxCoverage": 0.9930895479412611,
+              "qualityColorP90": 11.0
+            }
+          },
+          "options": {
+            "frame": [
+              168,
+              170
+            ],
+            "center": [
+              83.86349487304688,
+              83.6705322265625
+            ],
+            "radius": 71.05274081230164,
+            "outlineColor": "#1a1a1a",
+            "outlineWidth": 3.7355170249938965,
+            "separatorWidth": 3.7355170249938965,
+            "label": {
+              "anchor": [
+                83.59597778320312,
+                95.046875
+              ],
+              "size": 42.16988754272461,
+              "color": "#000000",
+              "haloColor": "#ffffff",
+              "haloWidth": 7.471034049987793,
+              "maxWidth": 117.61446990966796
+            },
+            "categories": [
+              [
+                "USA",
+                "#aa8800"
+              ],
+              [
+                "Europe",
+                "#ffcc00"
+              ],
+              [
+                "Asia",
+                "#e3e2db"
+              ]
+            ],
+            "startAngle": 0.0
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ec74b64b13616bd2665938f16093e4c62c49ea8cd1e3e57a2501a0bd7961f3ed",
+        "imageSHA256": "05fddb71ed5ba5821dae0c63126017e2fc17dce6183d32cd47068f07ca5e32e3"
+      }
+    }
+  }
+}

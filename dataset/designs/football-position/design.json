@@ -1,0 +1,515 @@
+{
+  "designId": "football-position",
+  "description": {
+    "label": "Soccer positions · Time in nine zones",
+    "checkedComponent": "FootballPositionGlyph.vue",
+    "verifiedInstances": 15,
+    "semantics": {
+      "summary": "A house-shaped nine-zone grid and optional playing-time bar summarize a football player's usual position in a team-relative coordinate system and time on the pitch.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One football player's position distribution during a selected match or segment."
+      },
+      "fields": {
+        "data.options.normalization": {
+          "evidence": "implementation",
+          "meaning": "New inputs can map zone durations to opacity using their sum, the longest duration or an explicit common scale. The paper's transfer function for this figure is unknown.",
+          "unit": null
+        },
+        "data.record.matchDuration": {
+          "evidence": "implementation",
+          "meaning": "Full match time domain used to convert playing interval endpoints to relative positions for new inputs.",
+          "unit": null
+        },
+        "data.record.onPitchIntervals": {
+          "evidence": "paper",
+          "meaning": "Interval when the player was on the pitch. New endpoints use the same units as the full match domain.",
+          "unit": null
+        },
+        "data.record.playerId": {
+          "evidence": "implementation",
+          "meaning": "An optional player ID in new inputs, distinct from historical player identities that could not be resolved uniquely.",
+          "unit": null
+        },
+        "data.record.zoneDurations": {
+          "evidence": "paper",
+          "meaning": "Cumulative time in each of nine team-relative zones. The paper defines a central zone within 10 m of the team center and eight outer zones.",
+          "unit": null
+        },
+        "data.timeline.intervals": {
+          "evidence": "inferred",
+          "meaning": "Playing interval endpoints on the published supplementary bar, normalized by axis length.",
+          "unit": "0–1 fraction of axis length"
+        },
+        "data.values": {
+          "evidence": "inferred",
+          "meaning": "Displayed opacities for the nine zones ordered front, middle, back and left, center, right, estimated from published fills.",
+          "unit": "0–1 display ratio"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Cell position and fill intensity",
+          "evidence": "paper",
+          "fields": [
+            "data.record.zoneDurations",
+            "data.values"
+          ],
+          "mapping": "Each cell in the house represents a fixed team-relative zone. Fill intensity shows the relative distribution of time spent there. Historical crops record only published shading."
+        },
+        {
+          "channel": "Fill opacity for new inputs",
+          "evidence": "implementation",
+          "fields": [
+            "data.record.zoneDurations",
+            "data.options.normalization"
+          ],
+          "mapping": "For new records normalize by the selected duration scale and multiply by maximum opacity. Do not infer original match values or normalization parameters from published crops."
+        },
+        {
+          "channel": "Horizontal position and length of the playing-time bar",
+          "evidence": "paper",
+          "fields": [
+            "data.record.onPitchIntervals",
+            "data.record.matchDuration",
+            "data.timeline.intervals"
+          ],
+          "mapping": "Time runs horizontally. The thick segment spans the player's time on the pitch. Historical crops record only relative positions on the visible axis. New inputs support conversion using a supplied time domain."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "References for fixed zones and times. Sampling phase, tick dimensions and red color are visual parameters of the source crop.",
+          "role": "House outline, grid lines and time ticks"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Surrounding elements in the original overview, handled separately from an individual position distribution and its playing-time bar.",
+          "role": "Team formation on the pitch, ball marker and nearby names"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Constructing Spaces and Times for Tactical Analysis in Football",
+          "page": 8,
+          "figure": 4
+        },
+        {
+          "paper": "Constructing Spaces and Times for Tactical Analysis in Football",
+          "page": 9,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "football-position",
+        "options": {
+          "frame": [
+            307,
+            349
+          ],
+          "grid": {
+            "eaveRise": 44.500575641254116,
+            "firstY": 123.27687086500568,
+            "left": 22.70907732989343,
+            "roofRise": 104.44012650498406,
+            "rowHeight": 84.46027621707401,
+            "width": 251.7461136276658
+          },
+          "background": "#ffffff",
+          "gridColor": "#cd0522",
+          "color": "#d6364c",
+          "gridOpacity": 0.14,
+          "gridStrokeWidth": 5.449050078520903,
+          "timeline": {
+            "color": "#cb0320",
+            "intervalHeight": 28.95941333071003,
+            "intervalOpacity": 0.71,
+            "opacity": 1,
+            "show": true,
+            "startX": 9.0,
+            "strokeWidth": 2.5212645737135517,
+            "tickFractions": [
+              0,
+              0.5,
+              1
+            ],
+            "tickHeight": 22.63013945578012,
+            "width": 278.0,
+            "y": 322.48758920798105
+          },
+          "timelineSampling": {
+            "analyticMarks": {
+              "axis": [
+                7,
+                67,
+                58,
+                67.71
+              ],
+              "nativeTimeEndpoints": [
+                7.45,
+                57.45
+              ],
+              "playingBarBandY": [
+                65,
+                70
+              ],
+              "ticks": [
+                [
+                  7,
+                  65,
+                  7.71,
+                  70
+                ],
+                [
+                  32,
+                  65,
+                  32.71,
+                  70
+                ],
+                [
+                  57,
+                  65,
+                  57.71,
+                  70
+                ]
+              ]
+            },
+            "firstSampleNative": [
+              4.824229542789993,
+              7.634873217205046
+            ],
+            "kernel": "nearest",
+            "nativeSampleStep": [
+              0.18351822530349018,
+              0.18351822530349018
+            ]
+          }
+        },
+        "example": {
+          "zoneOpacity": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.19762702769590346,
+            0.0,
+            0.6874447973792258,
+            0.3269111639359468,
+            0.0
+          ],
+          "onPitchFraction": [
+            0.0,
+            0.7086330935251799
+          ]
+        },
+        "encoding": "Use a white 307×349 canvas. Arrange the central roof peak, sloping shoulders, and horizontal top edges into a fixed 3×3 partition following options.grid. Fill all nine zones in row-major order with #d6364c and per-cell opacity. Zero is transparent. Use options.gridColor, gridOpacity, and gridStrokeWidth for grid lines, drawing shared edges once per adjacent cell. Preserve the three ticks and full baseline of the red playing-time scale below. Project this auxiliary scale through the original embedded image grid in options.timelineSampling. The source grid endpoints are x=7.45 and 57.45. Map both endpoints and round to the nearest source grid pixels to determine interval width. Fill the bar over y=65..70, lower bound inclusive and upper bound exclusive, using intervalOpacity. Overlay the baseline and three fixed ticks from options.timelineSampling.analyticMarks. Compute each layer’s alpha from rectangle overlap with source pixels, then map to canvas pixels by nearest neighbor. Include no text labels.\nScope. M. Hummels alone at the upper left of Figure 4. Red intensity in nine zones encodes time spent in each area relative to the player’s team. The playing-time bar below complements the substitute example at the lower left of Figure 4. Use measured cell opacities and displayed entry and exit fractions directly. Do not infer minutes from color or normalize total time with an assumed formula. Exclude nearby players, team position scatterplots, and names.",
+        "input": "{ \"zoneOpacity\": [number, number, number, number, number, number, number, number, number]; \"onPitchFraction\": [number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {zoneOpacity:[number,number,number,number,number,number,number,number,number];onPitchFraction:[number,number]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Nine fixed-order opacity values in 0–1 need not sum to 1. Supply playing time as two strictly increasing display endpoints in 0–1.\",\"fields\":{\"onPitchFraction\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"strictlyIncreasing\":true,\"type\":\"tuple\"},\"zoneOpacity\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Cell fill is transparent. An endpoint of 0 marks the scale origin.\"}},\"fields\":{\"onPitchFraction\":{\"meaning\":\"Start and end of this player's single known playing interval.\",\"unit\":\"Display fractions with 0 at the left end and 1 at the right\"},\"zoneOpacity\":{\"meaning\":\"Three rows top to bottom and three columns left to right. Each value directly specifies opacity for occupancy intensity.\",\"unit\":\"Dimensionless display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "zoneOpacity": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            ]
+          },
+          "onPitchFraction": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            ],
+            "strictlyIncreasing": true
+          }
+        },
+        "constraints": "Nine fixed-order opacity values in 0–1 need not sum to 1. Supply playing time as two strictly increasing display endpoints in 0–1.",
+        "states": {
+          "zero": "Cell fill is transparent. An endpoint of 0 marks the scale origin.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "6b2487bcee3b-p009-979dcc5506:1",
+        "referenceSource": {
+          "id": "6b2487bcee3b-p009-979dcc5506:1",
+          "paper": "Constructing Spaces and Times for Tactical Analysis in Football",
+          "page": 9,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          14,
+          119,
+          198,
+          329
+        ],
+        "bundle": "bundles/2d771e028b4e935fbc55628790dc9d7fe3bbe13f025bcef40c51f058f7eb2d91.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "football-position",
+          "style": {
+            "atlasSize": [
+              1700,
+              1200
+            ],
+            "background": "#ffffff",
+            "color": "#d6364c",
+            "frame": [
+              307,
+              349
+            ],
+            "grid": {
+              "eaveRise": 44.500575641254116,
+              "firstY": 123.27687086500568,
+              "left": 22.70907732989343,
+              "roofRise": 104.44012650498406,
+              "rowHeight": 84.46027621707401,
+              "width": 251.7461136276658
+            },
+            "gridColor": "#cd0522",
+            "gridOpacity": 0.14,
+            "gridStrokeWidth": 5.449050078520903,
+            "inputKind": "display-proxy",
+            "options": null,
+            "playerId": "M.Hummels",
+            "record": null,
+            "reference": [
+              0,
+              0,
+              307,
+              349
+            ],
+            "softness": 0,
+            "timeline": {
+              "color": "#cb0320",
+              "intervalHeight": 28.95941333071003,
+              "intervalOpacity": 0.71,
+              "intervals": [
+                [
+                  0.0,
+                  0.7086330935251799
+                ]
+              ],
+              "opacity": 1,
+              "show": true,
+              "startX": 9.0,
+              "strokeWidth": 2.5212645737135517,
+              "tickFractions": [
+                0,
+                0.5,
+                1
+              ],
+              "tickHeight": 22.63013945578012,
+              "width": 278.0,
+              "y": 322.48758920798105
+            },
+            "timelineSampling": {
+              "analyticMarks": {
+                "axis": [
+                  7,
+                  67,
+                  58,
+                  67.71
+                ],
+                "nativeTimeEndpoints": [
+                  7.45,
+                  57.45
+                ],
+                "playingBarBandY": [
+                  65,
+                  70
+                ],
+                "ticks": [
+                  [
+                    7,
+                    65,
+                    7.71,
+                    70
+                  ],
+                  [
+                    32,
+                    65,
+                    32.71,
+                    70
+                  ],
+                  [
+                    57,
+                    65,
+                    57.71,
+                    70
+                  ]
+                ]
+              },
+              "firstSampleNative": [
+                4.824229542789993,
+                7.634873217205046
+              ],
+              "kernel": "nearest",
+              "nativeSampleStep": [
+                0.18351822530349018,
+                0.18351822530349018
+              ]
+            },
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.19762702769590346,
+              0.0,
+              0.6874447973792258,
+              0.3269111639359468,
+              0.0
+            ]
+          },
+          "options": {
+            "frame": [
+              307,
+              349
+            ],
+            "grid": {
+              "eaveRise": 44.500575641254116,
+              "firstY": 123.27687086500568,
+              "left": 22.70907732989343,
+              "roofRise": 104.44012650498406,
+              "rowHeight": 84.46027621707401,
+              "width": 251.7461136276658
+            },
+            "background": "#ffffff",
+            "gridColor": "#cd0522",
+            "color": "#d6364c",
+            "gridOpacity": 0.14,
+            "gridStrokeWidth": 5.449050078520903,
+            "timeline": {
+              "color": "#cb0320",
+              "intervalHeight": 28.95941333071003,
+              "intervalOpacity": 0.71,
+              "opacity": 1,
+              "show": true,
+              "startX": 9.0,
+              "strokeWidth": 2.5212645737135517,
+              "tickFractions": [
+                0,
+                0.5,
+                1
+              ],
+              "tickHeight": 22.63013945578012,
+              "width": 278.0,
+              "y": 322.48758920798105
+            },
+            "timelineSampling": {
+              "analyticMarks": {
+                "axis": [
+                  7,
+                  67,
+                  58,
+                  67.71
+                ],
+                "nativeTimeEndpoints": [
+                  7.45,
+                  57.45
+                ],
+                "playingBarBandY": [
+                  65,
+                  70
+                ],
+                "ticks": [
+                  [
+                    7,
+                    65,
+                    7.71,
+                    70
+                  ],
+                  [
+                    32,
+                    65,
+                    32.71,
+                    70
+                  ],
+                  [
+                    57,
+                    65,
+                    57.71,
+                    70
+                  ]
+                ]
+              },
+              "firstSampleNative": [
+                4.824229542789993,
+                7.634873217205046
+              ],
+              "kernel": "nearest",
+              "nativeSampleStep": [
+                0.18351822530349018,
+                0.18351822530349018
+              ]
+            }
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "9239dd2d0369d6d12109b0dd7c66eeb6b20106617d86179845ad890d0d884aa3",
+        "imageSHA256": "0a4445524cd1f95d5082cf1a2cb212ea4fe0be56aef35973e9d5c4a76cac2b4d"
+      }
+    }
+  }
+}

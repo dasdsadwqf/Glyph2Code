@@ -15,7 +15,7 @@ const g=computed(()=>result.value.geometry)
 
 <template>
   <svg v-if="g" :viewBox="`0 0 ${g.frame.join(' ')}`" xmlns="http://www.w3.org/2000/svg" overflow="hidden"
-    role="img" aria-label="Rich Telepointer 信息遥指器 glyph" :data-input-kind="g.inputKind"
+    role="img" aria-label="Rich Telepointer information glyph" :data-input-kind="g.inputKind"
     :data-source-key="g.sourceKey" :data-state="g.state" :data-age="g.age" :data-pointer-name="g.name"
     :data-tool-identity="g.toolIdentity" :data-pointer-size="g.renderedActivitySize?.join(' ')">
     <rect :width="g.frame[0]" :height="g.frame[1]" fill="white" data-telepointer-background />

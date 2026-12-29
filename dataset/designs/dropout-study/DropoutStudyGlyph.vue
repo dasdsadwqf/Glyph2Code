@@ -11,7 +11,7 @@ const transform = computed(() => {
 </script>
 
 <template>
-  <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DropoutSeer 图 4 glyph"
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DropoutSeer Fig. 4 glyph"
     :viewBox="`0 0 ${glyph.frame.join(' ')}`" overflow="hidden"
     :data-input-kind="data.inputKind" :data-dropout-study-mode="data.mode">
     <rect width="100%" height="100%" fill="white" />

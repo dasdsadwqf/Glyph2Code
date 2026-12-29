@@ -1,0 +1,267 @@
+{
+  "designId": "wall-shear-stress",
+  "description": {
+    "label": "Blood flow · Wall shear stress",
+    "checkedComponent": "WallShearStressGlyph.vue",
+    "verifiedInstances": 4,
+    "semantics": {
+      "summary": "Compare wall shear stress (WSS) across stent configurations and over the cardiac cycle at a vessel wall anchor. Zooming progressively reveals the overall maximum, maxima by configuration, five representative time points and finer changes over the cycle.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One anchor on the vessel wall linked to WSS time series for different stent configurations."
+      },
+      "fields": {
+        "options.stevensExponent": {
+          "evidence": "paper",
+          "meaning": "Exponent for mapping values to disk diameters using Stevens' power law. The authors' value is unknown.",
+          "unit": "Dimensionless"
+        },
+        "options.variant": {
+          "evidence": "paper",
+          "meaning": "Level of detail for new records, corresponding to Disk, Flower, Web 3a and Web 3b.",
+          "unit": null
+        },
+        "options.wss95": {
+          "evidence": "paper",
+          "meaning": "The 95% quantile of WSS across the study sets the upper size limit for the overall disk. The original figure does not give this quantile value.",
+          "unit": null
+        },
+        "record.configurations[].id": {
+          "evidence": "paper",
+          "meaning": "Stent configuration number. The legend in Figure 3 shows 1–5.",
+          "unit": null
+        },
+        "record.configurations[].wss": {
+          "evidence": "paper",
+          "meaning": "Time series of WSS magnitudes at the anchor for this configuration, with each value corresponding to a time in the cycle. Figure 3 gives neither the original series nor its units.",
+          "unit": null
+        },
+        "record.sampleIndices": {
+          "evidence": "implementation",
+          "meaning": "Series indices used to draw five representative small circles. The paper identifies the 2nd as peak systole and the 4th as peak diastole.",
+          "unit": "Array index starting at 0"
+        },
+        "record.times": {
+          "evidence": "implementation",
+          "meaning": "Normalized position of each time point within the cardiac cycle in an independent new record. The exact original time positions are unknown.",
+          "unit": "Normalized cycle position"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Layout and levels",
+          "evidence": "paper",
+          "fields": [
+            "options.variant"
+          ],
+          "mapping": "Zoom level 1 shows a single disk, level 2 a flower of disks, level 3a a web of time nodes and level 3b additional fine-grained time bands."
+        },
+        {
+          "channel": "Category colors and radial axes",
+          "evidence": "observed",
+          "fields": [
+            "record.configurations[].id"
+          ],
+          "mapping": "1 cyan, 2 green, 3 orange, 4 purple and 5 brown. Each configuration has one axis in the web view."
+        },
+        {
+          "channel": "Disk diameter and red outline",
+          "evidence": "paper",
+          "fields": [
+            "record.configurations[].wss",
+            "options.wss95",
+            "options.stevensExponent"
+          ],
+          "mapping": "The overall disk uses the maximum WSS across all configurations and time points. A power function determines its diameter. Above the 95% quantile the diameter is capped and a red outline indicates overflow."
+        },
+        {
+          "channel": "Petal disk diameter and stacking order",
+          "evidence": "paper",
+          "fields": [
+            "record.configurations[].wss"
+          ],
+          "mapping": "One translucent disk per configuration shows its maximum WSS. Place the largest disk on top."
+        },
+        {
+          "channel": "Position on the radial axis and sample circle diameter",
+          "evidence": "implementation",
+          "fields": [
+            "record.times",
+            "record.sampleIndices",
+            "record.configurations[].wss"
+          ],
+          "mapping": "Five small circles on each axis show WSS at five times. Gray bands connect samples at the same time across adjacent configurations. Position new inputs by normalized time within the cycle."
+        },
+        {
+          "channel": "Position along the axis and width of the yellow time band",
+          "evidence": "implementation",
+          "fields": [
+            "record.times",
+            "record.configurations[].wss"
+          ],
+          "mapping": "At level 3b, band width along the axis shows finer time variation. For new inputs, use the same specified quantile and power exponent for band width."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The gray background and fragments of white zoom titles at the top of two windows belong to the reference display.",
+          "role": "Gray panel background and text"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The original glyph lies tangent to the vessel wall. Figure 3 preserves its final position on the page. New examples show the correspondence using planar geometry.",
+          "role": "Projection from the original view to the page"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Comparative Blood Flow Visualization for Cerebral Aneurysm Treatment Assessment",
+          "page": 5,
+          "figure": 3
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "wall-shear-stress",
+        "options": {
+          "frame": [
+            84,
+            86
+          ],
+          "background": "#606161",
+          "center": [
+            42.2208252,
+            43.116333
+          ],
+          "radiusLimit": 37.7478027,
+          "exponent": 0.65,
+          "colors": [
+            "#54b3ab",
+            "#57903f",
+            "#f47e1f",
+            "#914a9c",
+            "#8c5222"
+          ],
+          "overLimitStroke": "#b82426",
+          "strokeRadiusFraction": 0.1
+        },
+        "example": {
+          "peak": 1.0,
+          "configuration": 3
+        },
+        "encoding": "Show maximum wall shear stress at a single pressure measurement site. Fixed options supply the center, limiting radius, background and five configuration colors. Leave the glyph empty for a peak of zero. The disk radius equals the limiting radius times min(1,peak) raised to a Stevens power. Add a red outline for peaks above 1. Exponent 0.65 is a reconstruction convention. The public example uses peak=1 solely to reproduce the visible source radius. The actual threshold and physical value cannot be read from the paper.\nThe following rendering rules take precedence over the summary. The full-frame background is for display in the original figure only. Leave the submitted root canvas transparent. Retain local fills, outlines and marks that convey state, including their white areas. The public example uses viewBox 0 0 84 86. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"peak\": number; \"configuration\": 1 | 2 | 3 | 4 | 5 } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { peak: number; configuration: 1 | 2 | 3 | 4 | 5 }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"peak is a normalized display input. At values above the display maximum of 1 keep the radius and add a red line.\",\"fields\":{\"configuration\":{\"type\":\"enum\",\"values\":[1,2,3,4,5]},\"peak\":{\"max\":1.6,\"min\":0,\"type\":\"number\"}}},\"fields\":{\"configuration\":{\"meaning\":\"Configuration ID producing this peak.\",\"unit\":\"Category\"},\"peak\":{\"meaning\":\"Peak WSS as a fraction of the display limit.\",\"unit\":\"Dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "peak": {
+            "type": "number",
+            "min": 0,
+            "max": 1.6
+          },
+          "configuration": {
+            "type": "enum",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "constraints": "peak is a normalized display input. At values above the display maximum of 1 keep the radius and add a red line."
+      },
+      "reference": {
+        "frozenAnchor": "7b26a96f2ad8-p005-dc61cdb951:1",
+        "referenceSource": {
+          "id": "7b26a96f2ad8-p005-dc61cdb951:1",
+          "paper": "Comparative Blood Flow Visualization for Cerebral Aneurysm Treatment Assessment",
+          "page": 5,
+          "figure": 3,
+          "panel": "Zoom 1"
+        },
+        "referenceRectangle": [
+          106,
+          71,
+          158,
+          124
+        ],
+        "bundle": "bundles/22f6fc5ec18834ed55135c31db1b7a75db6f6ca5ab7599703ea41c15d33e9e3c.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "wall-shear-stress",
+          "style": {
+            "data": {
+              "inputKind": "display-proxy",
+              "sourceKey": "7b26a96f2ad8-p005-dc61cdb951:1",
+              "record": {
+                "times": null,
+                "sampleIndices": null,
+                "configurations": [
+                  {
+                    "id": 1,
+                    "wss": null
+                  },
+                  {
+                    "id": 2,
+                    "wss": null
+                  },
+                  {
+                    "id": 3,
+                    "wss": null
+                  },
+                  {
+                    "id": 4,
+                    "wss": null
+                  },
+                  {
+                    "id": 5,
+                    "wss": null
+                  }
+                ]
+              },
+              "display": {
+                "frame": [
+                  84,
+                  86
+                ],
+                "variant": "disk",
+                "background": "#606161",
+                "disks": [
+                  {
+                    "center": [
+                      42.2208252,
+                      43.116333
+                    ],
+                    "r": 37.7478027,
+                    "color": "#f47e1f",
+                    "opacity": 1,
+                    "configId": 3
+                  }
+                ],
+                "grayColor": "#8c8c8c",
+                "timeColor": "#fedb95",
+                "grayRibbons": [],
+                "timeRibbons": [],
+                "contextText": []
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "91f6d5396fafa06511423b2a7714a60334df9e7310f15199abb926e8f318d74e",
+        "imageSHA256": "23c2210eb9717ac6beb8e38ecca519ce011c43006ea8d78de9fb3441f2a8123d"
+      }
+    }
+  }
+}

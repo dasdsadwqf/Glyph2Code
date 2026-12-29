@@ -11,7 +11,7 @@ const viewport = computed(() => props.fitViewport ? stressStreamlineViewport(pro
 </script>
 
 <template>
-  <svg :viewBox="viewport.join(' ')" role="img" aria-label="主应力流线双带">
+  <svg :viewBox="viewport.join(' ')" role="img" aria-label="Dual principal stress streamline bands">
     <rect :x="viewport[0] || undefined" :y="viewport[1] || undefined"
       :width="fitViewport ? viewport[2] : '100%'" :height="fitViewport ? viewport[3] : '100%'" fill="white" />
     <g v-for="({ ribbon, geometry }, index) in models" :key="index" :data-stress-ribbon="index"

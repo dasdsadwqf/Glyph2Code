@@ -25,13 +25,13 @@ function registration(data: SpatialFrequencyData, geometry: Geometry, sampling: 
       !validPair(sampling.gridOrigin) || !validPair(sampling.gridStep) || !frameValid(sampling.gridSize) ||
       sampling.gridSize.some(n=>n<2) || sampling.gridStep.some(n=>n<.5||n>2) ||
       geometry.viewBox.some((n,i)=>n!==[0,0,...frame][i])) {
-    throw new Error('空间频率来源图的采样画布无效')
+    throw new Error('Invalid source sampling canvas for spatial frequency')
   }
   const [cols,rows]=sampling.gridSize
   const [gx,gy]=sampling.gridOrigin
   const [sx,sy]=sampling.gridStep
   if (gx+sx/2>.5 || gy+sy/2>.5 || gx+(cols-.5)*sx<frame[0]-.5 || gy+(rows-.5)*sy<frame[1]-.5) {
-    throw new Error('空间频率来源采样格未覆盖固定框')
+    throw new Error('Spatial frequency source sampling grid does not cover the fixed frame')
   }
   return {cols,rows,gx,gy,sx,sy}
 }

@@ -13,8 +13,8 @@ export function hslRGB(h:number,s:number,l:number):[number,number,number]{
   return c.map(v=>Math.round((v+l-chroma/2)*255))as[number,number,number];
 }
 export function edgeAttributesGeometry(d:EdgeAttributesData){
-  if(![...d.frame,...d.center,d.length,d.strength,d.certainty,d.grainPhase??0,...(d.checkerOrigin??[0,0])].every(Number.isFinite)||d.length<=0||d.frame.some(v=>v<=0))throw new Error('请输入有效的边强度、确定性与正数长度。');
-  if(!['none','width','hue','saturation'].includes(d.strengthChannel)||!['none','lightness','fuzziness','grain','transparency'].includes(d.certaintyChannel))throw new Error('请选择有效的强度和确定性视觉通道。');
+  if(![...d.frame,...d.center,d.length,d.strength,d.certainty,d.grainPhase??0,...(d.checkerOrigin??[0,0])].every(Number.isFinite)||d.length<=0||d.frame.some(v=>v<=0))throw new Error('Enter valid edge strength, certainty and positive length.');
+  if(!['none','width','hue','saturation'].includes(d.strengthChannel)||!['none','lightness','fuzziness','grain','transparency'].includes(d.certaintyChannel))throw new Error('Choose valid visual channels for strength and certainty.');
   const strength=clamp(d.strength),certainty=clamp(d.certainty);
   const width=d.strengthChannel==='width'?lerp(style.widthRange,strength):style.baseWidth;
   const hue=d.strengthChannel==='hue'?lerp(style.hueRange,strength):style.displayBaseHSL[0]!;

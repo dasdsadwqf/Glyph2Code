@@ -1,0 +1,546 @@
+{
+  "designId": "data-garden-plant",
+  "description": {
+    "label": "DataGarden · Activity plants",
+    "checkedComponent": "DataGardenPlantGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "One stem represents a day. Activity category determines leaf or flower shape and time maps to relative position along the stem.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Activities in one day. Child marks represent individual activities. Six windows in Figure 4 show the same three draft stems at authoring stages A and C."
+      },
+      "fields": {
+        "data.inputKind": {
+          "evidence": "implementation",
+          "meaning": "In record mode derive positions from activity times. In display-proxy mode use positions measurable in the original draft.",
+          "unit": null
+        },
+        "data.layout.frame": {
+          "evidence": "observed",
+          "meaning": "Width and height of the individual crop.",
+          "unit": "Layout pixels"
+        },
+        "data.layout.spineColor": {
+          "evidence": "implementation",
+          "meaning": "Optional display color for the gray stem.",
+          "unit": "RGB color"
+        },
+        "data.layout.spineWidth": {
+          "evidence": "implementation",
+          "meaning": "Stem stroke width.",
+          "unit": "Layout pixels"
+        },
+        "data.layout.spine[]": {
+          "evidence": "observed",
+          "meaning": "Two-dimensional points along the stem centerline. Source mode measures the scanned stroke. New inputs may specify a layout path.",
+          "unit": "Layout pixels"
+        },
+        "data.layout.symbolLength": {
+          "evidence": "implementation",
+          "meaning": "Default activity shape length scale for new records.",
+          "unit": "Layout pixels"
+        },
+        "data.record.activities[].category": {
+          "evidence": "paper",
+          "meaning": "Activity type, Creative, Fun, or Work. Figure 4 records visible shapes matched against the source text.",
+          "unit": null
+        },
+        "data.record.activities[].hour": {
+          "evidence": "paper",
+          "meaning": "Numeric activity time. The original draft gives no individual times.",
+          "unit": "Hours"
+        },
+        "data.record.activities[].id": {
+          "evidence": "implementation",
+          "meaning": "Activity identifier. Progressive drafts use project-assigned visible symbol numbers.",
+          "unit": null
+        },
+        "data.record.day": {
+          "evidence": "paper",
+          "meaning": "Parent mark’s date label, inherited by activities on that day. The Figure 4 draft gives no actual dates for individual stems.",
+          "unit": null
+        },
+        "data.record.domainHours": {
+          "evidence": "paper",
+          "meaning": "Continuous time interval mapped along the stem. Endpoints may be forward or reversed. The authors’ published final template runs from 24 to 6.",
+          "unit": "Hours"
+        },
+        "data.record.spineRange": {
+          "evidence": "paper",
+          "meaning": "Positions of time endpoints as fractions of total stem arc length. The published final template runs from 0 to about 0.8951. Exact draft settings are unknown.",
+          "unit": "Dimensionless"
+        },
+        "data.symbols[].activityId": {
+          "evidence": "observed",
+          "meaning": "Association between visible marks and activity identifiers in the fixed window.",
+          "unit": null
+        },
+        "data.symbols[].fill": {
+          "evidence": "observed",
+          "meaning": "Measured main color of the visible source symbol.",
+          "unit": "RGB color"
+        },
+        "data.symbols[].root": {
+          "evidence": "observed",
+          "meaning": "Shape origin estimated from source symbol and stem positions.",
+          "unit": "Layout pixels"
+        },
+        "data.symbols[].tip": {
+          "evidence": "observed",
+          "meaning": "Shape endpoint estimated from the source symbol’s main axis.",
+          "unit": "Layout pixels"
+        },
+        "data.symbols[].width": {
+          "evidence": "observed",
+          "meaning": "Lateral display scale of the symbol.",
+          "unit": "Layout pixels"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Parent stem membership",
+          "evidence": "paper",
+          "fields": [
+            "data.record.day"
+          ],
+          "mapping": "Each stem represents a day. Child activities inherit its date."
+        },
+        {
+          "channel": "Symbol shape",
+          "evidence": "paper",
+          "fields": [
+            "data.record.activities[].category"
+          ],
+          "mapping": "Draw Work as a leaf, Creative as a rose, and Fun as a carnation."
+        },
+        {
+          "channel": "Position along stem arc length",
+          "evidence": "paper",
+          "fields": [
+            "data.record.activities[].hour",
+            "data.record.domainHours",
+            "data.record.spineRange",
+            "data.layout.spine[]"
+          ],
+          "mapping": "Normalize activity time over a linear time domain, then map it to stem arc length. The authors’ template supports endpoints and data-constrained path segments."
+        },
+        {
+          "channel": "Visible draft symbol position and appearance",
+          "evidence": "observed",
+          "fields": [
+            "data.symbols[].activityId",
+            "data.symbols[].root",
+            "data.symbols[].tip",
+            "data.symbols[].width",
+            "data.symbols[].fill"
+          ],
+          "mapping": "Two-dimensional observations give visible draft symbols’ orientation and size. Activity times remain unknown."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The original illustrates authoring. Crops retain visible neighboring lines and overlaid hand shapes.",
+          "role": "Interface edges, panel labels, and drawing gestures"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "Shape conventions identify activity categories here. The component explicitly configures default angles and display sizes for new records.",
+          "role": "Leaf and petal colors and default shape angle and size"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "A starts the draft and C illustrates a hierarchy correction. Activity symbols visible in the three positions belong to the draft demonstration.",
+          "role": "Figure 4 stages A/C"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "DataGarden: Formalizing Personal Sketches into Structured Visualization Templates",
+          "page": 4,
+          "figure": 4
+        },
+        {
+          "paper": "DataGarden: Formalizing Personal Sketches into Structured Visualization Templates",
+          "page": 5,
+          "figure": 5
+        },
+        {
+          "paper": "DataGarden: Formalizing Personal Sketches into Structured Visualization Templates",
+          "page": 5,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "data-garden-plant",
+        "propsType": "{ record: { \"day\": null | \"Day1\" | \"Day0\" | \"Day2\"; \"domainHours\": [number, number] | [number, number]; \"spineRange\": [number, number]; \"activities\": Array<{ \"id\": \"Element_1709824208369_69\" | \"Element_1709824208369_70\" | \"Element_1709824208369_73\" | \"Element_1709824208369_66\" | \"Element_1709824208369_67\" | \"Element_1709824208369_68\" | \"Element_1709824208369_72\" | \"Element_1709824208369_71\"; \"category\": \"work\" | \"creative\" | \"fun\" | null; \"hour\": number | null }> }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "day": "Day1",
+            "domainHours": [
+              17.040250342879165,
+              10.723565307920698
+            ],
+            "spineRange": [
+              0.016190270146189012,
+              0.37299993693315003
+            ],
+            "activities": [
+              {
+                "id": "Element_1709824208369_70",
+                "category": "fun",
+                "hour": 5.978175239921603
+              },
+              {
+                "id": "Element_1709824208369_73",
+                "category": "creative",
+                "hour": 16.482888560835264
+              },
+              {
+                "id": "Element_1709824208369_72",
+                "category": "work",
+                "hour": null
+              },
+              {
+                "id": "Element_1709824208369_66",
+                "category": "fun",
+                "hour": null
+              },
+              {
+                "id": "Element_1709824208369_71",
+                "category": "work",
+                "hour": null
+              },
+              {
+                "id": "Element_1709824208369_68",
+                "category": "creative",
+                "hour": 13.109716855760244
+              }
+            ]
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Each activity ID is unique. Time endpoints differ and may descend. Times span 0–24 hours and branch length fractions span 0–1. Clamp times outside the domain to the nearest endpoint. Sample one endpoint in 0≤h<12 and the other in 12≤h≤24, allowing either direction.",
+          "fields": {
+            "record": {
+              "fields": {
+                "activities": {
+                  "items": {
+                    "fields": {
+                      "category": {
+                        "type": "enum",
+                        "values": [
+                          "work",
+                          "creative",
+                          "fun",
+                          null
+                        ]
+                      },
+                      "hour": {
+                        "max": 24,
+                        "min": 0,
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "id": {
+                        "type": "enum",
+                        "values": [
+                          "Element_1709824208369_69",
+                          "Element_1709824208369_70",
+                          "Element_1709824208369_73",
+                          "Element_1709824208369_66",
+                          "Element_1709824208369_67",
+                          "Element_1709824208369_68",
+                          "Element_1709824208369_72",
+                          "Element_1709824208369_71"
+                        ]
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "maxItems": 8,
+                  "minItems": 0,
+                  "type": "array",
+                  "uniqueBy": [
+                    "id"
+                  ]
+                },
+                "day": {
+                  "type": "enum",
+                  "values": [
+                    null,
+                    "Day1",
+                    "Day0",
+                    "Day2"
+                  ]
+                },
+                "domainHours": {
+                  "type": "union",
+                  "variants": [
+                    {
+                      "items": [
+                        {
+                          "max": 24,
+                          "min": 12,
+                          "type": "number"
+                        },
+                        {
+                          "max": 11.99999,
+                          "min": 0,
+                          "type": "number"
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    {
+                      "items": [
+                        {
+                          "max": 11.99999,
+                          "min": 0,
+                          "type": "number"
+                        },
+                        {
+                          "max": 24,
+                          "min": 12,
+                          "type": "number"
+                        }
+                      ],
+                      "type": "tuple"
+                    }
+                  ]
+                },
+                "spineRange": {
+                  "items": [
+                    {
+                      "max": 1,
+                      "min": 0,
+                      "type": "number"
+                    },
+                    {
+                      "max": 1,
+                      "min": 0,
+                      "type": "number"
+                    }
+                  ],
+                  "type": "tuple"
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "An empty activities array leaves only the supporting branches.",
+            "missing": "Specify all member fields explicitly. Use null for unknowns.",
+            "null": "Omit activities with an unknown category or time. A null date leaves day assignment unknown.",
+            "zero": "Hour 0 is valid at a domain endpoint or clamped to it. Branch length fractions may be 0."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Day, time scale endpoints, interval along the branch, activity categories and occurrence times",
+            "unit": "Hours and fractions of branch arc length"
+          }
+        },
+        "encoding": "One plant stem represents a day. Activity category determines the leaf or flower shape and time determines relative position along the stem.\nDate identifies the parent group. Use leaves for work, roses for creative activity, and carnations for entertainment. Map time linearly from the time domain to the arc length interval. Activity IDs distinguish marks.\nKeep stem geometry and category colors fixed. Orient symbols along the stem tangent and draw each grouped activity separately.\nAdditional rendering rules. Accumulate Euclidean distances between consecutive points in spine order. Multiply normalized time by total length, find the corresponding segment, and interpolate linearly along it. Use the segment’s forward unit vector as tangent and a perpendicular normal. Use symbolLength for length. Fixed calibration {\"layout\":{\"frame\":[125,190],\"spine\":[[79,32],[73,58],[65,90],[51,124],[47,158],[49,180]],\"spineWidth\":1.6,\"symbolLength\":35}}"
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "day": {
+                "type": "enum",
+                "values": [
+                  null,
+                  "Day1",
+                  "Day0",
+                  "Day2"
+                ]
+              },
+              "domainHours": {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 12,
+                        "max": 24
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 11.99999
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 11.99999
+                      },
+                      {
+                        "type": "number",
+                        "min": 12,
+                        "max": 24
+                      }
+                    ]
+                  }
+                ]
+              },
+              "spineRange": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  }
+                ]
+              },
+              "activities": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "enum",
+                      "values": [
+                        "Element_1709824208369_69",
+                        "Element_1709824208369_70",
+                        "Element_1709824208369_73",
+                        "Element_1709824208369_66",
+                        "Element_1709824208369_67",
+                        "Element_1709824208369_68",
+                        "Element_1709824208369_72",
+                        "Element_1709824208369_71"
+                      ]
+                    },
+                    "category": {
+                      "type": "enum",
+                      "values": [
+                        "work",
+                        "creative",
+                        "fun",
+                        null
+                      ]
+                    },
+                    "hour": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 24,
+                      "nullable": true
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 8,
+                "uniqueBy": [
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "constraints": "Each activity ID is unique. Time endpoints differ and may descend. Times span 0–24 hours and branch length fractions span 0–1. Clamp times outside the domain to the nearest endpoint. Sample one endpoint in 0≤h<12 and the other in 12≤h≤24, allowing either direction.",
+        "states": {
+          "zero": "Hour 0 is valid at a domain endpoint or clamped to it. Branch length fractions may be 0.",
+          "null": "Omit activities with an unknown category or time. A null date leaves day assignment unknown.",
+          "missing": "Specify all member fields explicitly. Use null for unknowns.",
+          "empty": "An empty activities array leaves only the supporting branches."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "0e1b79e19cdd-p004-5721ad4763:2",
+        "referenceSource": {
+          "id": "0e1b79e19cdd-p004-5721ad4763:2",
+          "paper": "DataGarden: Formalizing Personal Sketches into Structured Visualization Templates",
+          "page": 4,
+          "figure": 4,
+          "panel": "A panel branch 2"
+        },
+        "referenceRectangle": [
+          176,
+          87,
+          244,
+          289
+        ],
+        "bundle": "bundles/43c86fa6ce7caba7adc116861648ffe4a3f077bc9dddcc2bee76ad0e01498fa8.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "data-garden-plant",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "layout": {
+                "frame": [
+                  125,
+                  190
+                ],
+                "spine": [
+                  [
+                    79,
+                    32
+                  ],
+                  [
+                    73,
+                    58
+                  ],
+                  [
+                    65,
+                    90
+                  ],
+                  [
+                    51,
+                    124
+                  ],
+                  [
+                    47,
+                    158
+                  ],
+                  [
+                    49,
+                    180
+                  ]
+                ],
+                "spineWidth": 1.6,
+                "symbolLength": 35
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "dad4af905996bc9a1b83423ce59a1d61cec4aac6924751096d70be8f61582b84",
+        "imageSHA256": "5fb26eb2e50f8754956c5d231ae9995330bbc8368d07370be63bf19b2e98d9ae",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

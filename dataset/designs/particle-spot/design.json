@@ -1,0 +1,157 @@
+{
+  "designId": "particle-spot",
+  "description": {
+    "label": "Nanoparticles · Gaussian points",
+    "checkedComponent": "ParticleSpotGlyph.vue",
+    "verifiedInstances": 350,
+    "semantics": {
+      "summary": "Bright spots represent particle size statistics at sample locations in a flow field. Gaussian falloff determines visual size. The size distribution of nearby spots conveys mean particle diameter and its standard deviation.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One potential sampling location in the flow field. After jitter and overlap filtering it may produce a displayed spot."
+      },
+      "fields": {
+        "color": {
+          "evidence": "inferred",
+          "meaning": "Spot center RGB fitted from the source image. The authors describe spot color as representing local mean diameter. Actual values and the color transfer function are unknown.",
+          "unit": null
+        },
+        "extent": {
+          "evidence": "implementation",
+          "meaning": "Side length of the square display frame centered on the spot.",
+          "unit": "Layout units"
+        },
+        "sigma": {
+          "evidence": "inferred",
+          "meaning": "Effective Gaussian width of the source spot, fitted to the decay in visible pixels. The paper determines shading width from local mean diameter and a random perturbation.",
+          "unit": "Display pixels"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Radial brightness decay and visual size",
+          "evidence": "paper",
+          "fields": [
+            "sigma"
+          ],
+          "mapping": "In the paper, Gaussian shading width varies with local mean diameter and a random perturbation controlled by the local standard deviation of particle diameter. Average spot size in a region represents mean diameter and the spread of sizes represents standard deviation."
+        },
+        {
+          "channel": "Center fill",
+          "evidence": "paper",
+          "fields": [
+            "color"
+          ],
+          "mapping": "The authors associate spot color with mean particle diameter at that location. Each source window uses the observed center color. Original color scale parameters are unknown."
+        },
+        {
+          "channel": "Spot profile for new inputs",
+          "evidence": "implementation",
+          "fields": [
+            "sigma",
+            "color"
+          ],
+          "mapping": "Use center RGB as the peak and effective width to control radial Gaussian decay. Draw out to three times the effective width."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Jittered candidate grid points are filtered to avoid overlap. The layout process influences both final positions and density.",
+          "role": "Spot positions and density in the source scene"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "The black background, square clipping and neighboring spots within the frame belong to the source scene and display extent.",
+          "role": "Black background and display frame"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "A single spot's fitted width cannot uniquely determine the original local mean diameter, standard deviation or random perturbation.",
+          "role": "Underlying scientific quantities"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Pointillist and Glyph-based Visualization of Nanoparticles in Formation",
+          "page": 3,
+          "figure": 2
+        },
+        {
+          "paper": "Pointillist and Glyph-based Visualization of Nanoparticles in Formation",
+          "page": 4,
+          "figure": 3
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "particle-spot",
+        "options": {},
+        "example": {
+          "sigma": 7.0,
+          "color": "#ffd539"
+        },
+        "encoding": "Show a local particle size statistic in a flow field. A single spot uses radial Gaussian brightness and center color as visual proxies for particle size.\nDraw a disk of radius 3σ with its peak at the center r=0. Decay opacity with actual radial distance according to exp(−r²/(2σ²)), approximated by 17 equally spaced stops.\nUse the same RGB at every radial gradient stop and vary only opacity.\nFor display, center the spot on black in a square viewport of side 64, large enough for the entire spot of radius 3σ. Original scene position, array layout and neighboring spots are external context.\nScope. Only a single sampled spot in Fig. 3. Width and peak color are display parameters. The paper generates a group of spots using local mean particle size and random perturbations scaled by standard deviation. Do not infer those statistics from one spot. Enlarge the fixed black background to fit the maximum valid 3σ extent.\nThe following rendering rules take precedence over the summary. The full-frame solid background of the original figure is for display only. Leave the base of the submitted canvas transparent. Retain local fills, outlines and state-encoding marks, including their white portions. The public example uses viewBox -32 -32 64 64. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"sigma\": number; \"color\": \"#ffd539\" | \"#ffb53d\" | \"#ffc738\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { sigma: number; color: \"#ffd539\" | \"#ffb53d\" | \"#ffc738\" }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"sigma is a finite nonnegative display width. Sample the three observed peak colors. The original component accepts other valid colors.\",\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#ffd539\",\"#ffb53d\",\"#ffc738\"]},\"sigma\":{\"max\":10,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"sigma 0 removes the visible spot and retains the black background.\"}},\"fields\":{\"color\":{\"meaning\":\"Center color. The authors associate spot color with local mean diameter. Evaluation uses observed source styles\",\"unit\":\"RGB color\"},\"sigma\":{\"meaning\":\"Effective Gaussian width fitted to source pixels for the original instance\",\"unit\":\"Display pixels\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "sigma": {
+            "type": "number",
+            "min": 0,
+            "max": 10
+          },
+          "color": {
+            "type": "enum",
+            "values": [
+              "#ffd539",
+              "#ffb53d",
+              "#ffc738"
+            ]
+          }
+        },
+        "constraints": "sigma is a finite nonnegative display width. Sample the three observed peak colors. The original component accepts other valid colors.",
+        "states": {
+          "zero": "sigma 0 removes the visible spot and retains the black background.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "022ea6dd8eb3-p004-e77f872632:1",
+        "referenceSource": {
+          "id": "022ea6dd8eb3-p004-e77f872632:1",
+          "paper": "Pointillist and Glyph-based Visualization of Nanoparticles in Formation",
+          "page": 4,
+          "figure": 3
+        },
+        "referenceRectangle": [
+          100.44893646240234,
+          473.88165283203125,
+          125.78471374511719,
+          499.48858642578125
+        ],
+        "bundle": "bundles/d437e535678d3d6d3a2d981809aec887f380f6e7f7ecf523c3e18b0e4ecc82b1.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "particle-spot",
+          "style": {
+            "extent": 64
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "8ef4c122f34f1273aad11bee0e1a5f86ff937c6beb6a9d150634aa770fe6c091",
+        "imageSHA256": "3d17bd57867d73abe591094cc728b3b3279c218037aa71b13e4c5262a347ca11"
+      }
+    }
+  }
+}

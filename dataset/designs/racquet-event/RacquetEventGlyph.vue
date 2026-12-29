@@ -24,7 +24,7 @@ const box=([x,y,width,height]:readonly [number,number,number,number])=>({x,y,wid
 
 <template>
   <svg v-if="g" :viewBox="`0 0 ${g.frame.join(' ')}`" xmlns="http://www.w3.org/2000/svg" overflow="hidden"
-    role="img" aria-label="球拍运动击球事件 glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey"
+    role="img" aria-label="Racket sport stroke event glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey"
     :data-racquet-variant="g.variant">
     <rect :width="g.frame[0]" :height="g.frame[1]" :fill="g.colors.background" data-racquet-role="background" />
     <g :transform="`matrix(${g.transform.join(' ')})`">

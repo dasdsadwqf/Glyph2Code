@@ -86,7 +86,7 @@ const unknownMarkers = computed(() => unknown.value.map(sector => {
 <template>
   <svg :viewBox="viewBox.join(' ')" data-ivo-context
     :width="viewBox[2]" :height="viewBox[3]" role="img"
-    :aria-label="`GPUVis 局部层次复现，主节点 ${unknown.length} 个扇区未知`">
+    :aria-label="`GPUVis Local hierarchy reproduction, primary node ${unknown.length} unknown sectors`">
     <rect :x="viewBox[0]" :y="viewBox[1]" :width="viewBox[2]" :height="viewBox[3]" fill="#fff" />
     <path v-if="edgePath" :d="edgePath" fill="#000" shape-rendering="crispEdges" data-layer-role="observed-edges" />
     <g v-for="node in cells" :key="node.key" :data-layer-role="node.role">

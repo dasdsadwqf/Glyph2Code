@@ -1,0 +1,363 @@
+{
+  "designId": "wind-barb",
+  "description": {
+    "label": "Wind barb",
+    "checkedComponent": "WindGlyph.vue",
+    "verifiedInstances": 169,
+    "semantics": {
+      "summary": "The feathered end of the staff points toward the wind's origin. The combination of barbs indicates speed. The earlier wind profile retains image fits, while labeled speed examples retain the authors' annotations.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Direction of origin and speed of one horizontal wind vector. Figure 17 shows a time–height grid from a NOAA wind profiler. Figure 1 by Pilar and Ware shows standard wind barb legend examples."
+      },
+      "fields": {
+        "bearing": {
+          "evidence": "inferred",
+          "meaning": "Bearing of the feathered end in the earlier wind profile, increasing clockwise from north at the top of the page.",
+          "unit": "°"
+        },
+        "data.inputKind": {
+          "evidence": "implementation",
+          "meaning": "source-example uses the frozen page orientation. record uses the geographic direction from which the wind blows.",
+          "unit": null
+        },
+        "data.record.fromBearingDegrees": {
+          "evidence": "paper",
+          "meaning": "Geographic direction of wind origin, increasing clockwise from north at 0°. In Figure 1, only the southeast example explicitly gives a geographic direction. The calm example has none.",
+          "unit": "°"
+        },
+        "data.record.id": {
+          "evidence": "implementation",
+          "meaning": "Input record identifier. Legend entries use the project's caseKey.",
+          "unit": null
+        },
+        "data.record.speedKnots": {
+          "evidence": "paper",
+          "meaning": "Incoming wind speed. Figure 1 uses the authors' legend labels, with Calm represented as 0. For user records, null indicates unknown speed.",
+          "unit": "Knots"
+        },
+        "data.sourcePose.fromPageBearingDegrees": {
+          "evidence": "observed",
+          "meaning": "Measured page orientation in Figure 1 from the bare tip to the feathered tail, increasing clockwise from 0° at the top of the page. The double circle for calm has no orientation.",
+          "unit": "°"
+        },
+        "data.sourceViewport": {
+          "evidence": "observed",
+          "meaning": "Coordinate registration and crop bounds of the original legend window.",
+          "unit": "Layout pixels"
+        },
+        "data.style": {
+          "evidence": "observed",
+          "meaning": "Display styles for the staff, pennants, barbs, double circle for calm and gray edges.",
+          "unit": null
+        },
+        "kind": {
+          "evidence": "implementation",
+          "meaning": "Earlier scanned inputs use barb. Records and legend inputs use barb-record.",
+          "unit": null
+        },
+        "magnitude": {
+          "evidence": "inferred",
+          "meaning": "Speed class in knots inferred by matching visible barb strokes in the earlier wind profile. A value of 0 means the current match has no discernible barbs.",
+          "unit": "Knots"
+        },
+        "referenceMagnitude": {
+          "evidence": "implementation",
+          "meaning": "Default reference value accepted by the legacy branch. The wind barb branch uses a fixed viewport.",
+          "unit": "Knots"
+        },
+        "windBarbPublication.nativeAnchor": {
+          "meaning": "Measurement point of the fixed window on the published binary grid, expressed as an index within the figure.",
+          "unit": "px",
+          "evidence": "observed"
+        },
+        "windBarbPublication.anchorDotRadius": {
+          "meaning": "Radius of the measurement dot at the bare end, reconstructed from single-cell markers in adjacent repeated instances.",
+          "unit": "px",
+          "evidence": "observed"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Orientation of the feathered end",
+          "evidence": "paper",
+          "fields": [
+            "bearing",
+            "data.record.fromBearingDegrees",
+            "data.sourcePose.fromPageBearingDegrees"
+          ],
+          "mapping": "The feathered end points toward the wind's origin. Air flows from that end toward the bare measurement point. The two directions differ by 180° in the panel."
+        },
+        {
+          "channel": "Short and long barbs in the earlier Figure 17",
+          "evidence": "paper",
+          "fields": [
+            "magnitude"
+          ],
+          "mapping": "The paper assigns 5 knots to each short barb and 10 knots to each long barb. Matching against the scan retains estimated barb classes."
+        },
+        {
+          "channel": "Pennants, long and short barbs and double circle for calm in Figure 1",
+          "evidence": "paper",
+          "fields": [
+            "data.record.speedKnots"
+          ],
+          "mapping": "Pilar and Ware's legend sums 5 knots per short barb, 10 knots per long barb and 50 knots per solid triangular pennant. Calm appears as two concentric circles."
+        },
+        {
+          "channel": "Editable wind speed and direction states",
+          "evidence": "implementation",
+          "fields": [
+            "data.record.speedKnots",
+            "data.record.fromBearingDegrees",
+            "data.inputKind"
+          ],
+          "mapping": "Record mode reads the geographic wind origin and draws the nearest 5-knot class, rounding halfway cases up while preserving the submitted speed. Unknown speed, the calm class and unknown direction for noncalm winds are handled separately."
+        },
+        {
+          "fields": [
+            "windBarbPublication.nativeAnchor",
+            "windBarbPublication.anchorDotRadius"
+          ],
+          "channel": "Dot position at the bare end",
+          "mapping": "The dot locates the sample in the time–height chart. The discrete grid of the source figure determines display position.",
+          "evidence": "observed"
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The time–height grid locates measurements. Legend labels explain standard wind barb conventions and give example values.",
+          "role": "Time–height grid and authors' legend text"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "The earlier wind profile component uses a fixed staff length and barbs to represent discrete speed classes.",
+          "role": "Line width and fixed viewport of the earlier wind barbs"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Used to check visibility in the source. Speed encoding follows the paper's conventions and visible barbs. Page orientation is recorded separately.",
+          "role": "Original scan boundaries and grayscale"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Glyphs for visualizing uncertainty in vector fields",
+          "page": 7,
+          "figure": 3
+        },
+        {
+          "paper": "Glyphs for visualizing uncertainty in vector fields",
+          "page": 19,
+          "figure": 17
+        },
+        {
+          "paper": "Representing Flow Patterns by Using Streamlines with Glyphs",
+          "page": 1,
+          "figure": 1
+        },
+        {
+          "paper": "Representing Flow Patterns by Using Streamlines with Glyphs",
+          "page": 2,
+          "figure": 1
+        },
+        {
+          "paper": "Representing Flow Patterns by Using Streamlines with Glyphs",
+          "page": 3,
+          "figure": 3,
+          "panel": "a",
+          "pdfSha256": "e0a866a454d0d804b6c08e49a858f77e6fd008e36e968d39f8644543a1015674"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "wind-barb",
+        "propsType": "{ record: { \"id\": \"wind\"; \"speedKnots\": number | null; \"fromBearingDegrees\": number | null }; context: {  }; options: { \"style\": { \"shaftLength\": number; \"shaftWidth\": number; \"featherWidth\": number; \"fullFeatherAxial\": number; \"fullFeatherCross\": number; \"halfFeatherAxial\": number; \"halfFeatherCross\": number; \"featherSpacing\": number; \"loneHalfFeatherInset\": number; \"flagAxial\": number; \"flagCross\": number; \"flagFeatherGap\": number; \"calmRadii\": Array<number>; \"calmWidths\": Array<number>; \"edgeSoftness\": number; \"strokeColor\": string; \"background\": string; \"padding\": number } } }",
+        "fixedOptions": {
+          "style": {
+            "shaftLength": 220,
+            "shaftWidth": 6,
+            "featherWidth": 4,
+            "fullFeatherAxial": 44,
+            "fullFeatherCross": 43,
+            "halfFeatherAxial": 22,
+            "halfFeatherCross": 21,
+            "featherSpacing": 22,
+            "loneHalfFeatherInset": 23,
+            "flagAxial": 45,
+            "flagCross": 42,
+            "flagFeatherGap": 21,
+            "calmRadii": [
+              9,
+              15
+            ],
+            "calmWidths": [
+              2,
+              3
+            ],
+            "edgeSoftness": 1,
+            "strokeColor": "#101010",
+            "background": "#ffffff",
+            "padding": 8
+          }
+        },
+        "example": {
+          "record": {
+            "id": "wind",
+            "speedKnots": 15,
+            "fromBearingDegrees": 315
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Supply speed in knots. Round to the nearest 5 knots with ties up. Measure incoming direction clockwise from north. 360 and 0 coincide.",
+          "fields": {
+            "record": {
+              "fields": {
+                "fromBearingDegrees": {
+                  "max": 360,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                },
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "wind"
+                  ]
+                },
+                "speedKnots": {
+                  "max": 100,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Reject empty objects.",
+            "missing": "Supply all three fields. Use null for unknown speed or direction.",
+            "null": "Omit the barb for unknown speed or unknown direction of noncalm wind. Distinguish the cases in metadata.",
+            "zero": "Draw two circles in the zero-knot bin. Bearing does not rotate them."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Horizontal wind at one station with separate speed and incoming direction.",
+            "unit": "Knots and degrees clockwise from north"
+          }
+        },
+        "encoding": "A standard wind barb shows horizontal wind speed and the direction of origin at one measurement site. The shaft points from the observation site into the incoming wind, with north at 0°. Encode speed to the nearest 5 knots. Use one triangular pennant per 50 knots, one full feather per remaining 10 knots and a half feather for a final 5 knots. Draw two concentric circles and no shaft for calm. Draw no barb if speed is unknown or non-calm direction is unknown. Use the fixed configuration for all display styles. Omit measurement grid lines. The printed legend angle does not give an actual wind direction.\nThe display window is 256×256. Use the design coordinates below for the root SVG viewBox. Center uniformly with xMidYMid meet, scaling only once and keeping margins transparent. Take dimensions from options.style. If speed is null or quantized wind is non-calm and direction is null, retain an empty SVG with no shaft, circles, text or placeholder. First quantize to the nearest 5 knots, rounding ties upward. At quantized zero, regardless of direction, draw only concentric unfilled circles, pairing calmRadii with calmWidths. Otherwise use the measurement point as origin, draw the shaft along local +x and rotate the entire group about the origin by fromBearingDegrees−90 degrees. Put feathers and pennants on the local +y side.\nPlace pennants from the shaft tip toward the origin at intervals of flagAxial+flagFeatherGap. At pennant anchor x, draw the filled triangle (x−flagAxial,0), (x,0), (x,flagCross). Inset the first feather from the shaft tip by the pennant count times the pennant interval. If there are no pennants and only one half feather, use loneHalfFeatherInset instead. Draw full feathers before half feathers, moving the anchors inward by featherSpacing. Add the corresponding (Axial,Cross) to each anchor for its feather tip. Normally use shaftLength for shaft length. If the maximum inset of the innermost anchor or pennant base reaches the shaft length, use that maximum inset plus max(shaftWidth,featherSpacing). Use round caps on the shaft and feathers with configured widths and strokeColor.\nCalculate the axis-aligned bounding box of the actual rotated geometry. Include half the stroke width at endpoints, triangle vertices or the outermost edge of the calm circles. Add padding+4×edgeSoftness on each side for the dynamic viewBox. Use Gaussian blur with standard deviation edgeSoftness."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "wind"
+                ]
+              },
+              "speedKnots": {
+                "type": "number",
+                "min": 0,
+                "max": 100,
+                "nullable": true
+              },
+              "fromBearingDegrees": {
+                "type": "number",
+                "min": 0,
+                "max": 360,
+                "nullable": true
+              }
+            }
+          }
+        },
+        "constraints": "Supply speed in knots. Round to the nearest 5 knots with ties up. Measure incoming direction clockwise from north. 360 and 0 coincide.",
+        "states": {
+          "zero": "Draw two circles in the zero-knot bin. Bearing does not rotate them.",
+          "null": "Omit the barb for unknown speed or unknown direction of noncalm wind. Distinguish the cases in metadata.",
+          "missing": "Supply all three fields. Use null for unknown speed or direction.",
+          "empty": "Reject empty objects."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "4af1c4d354fc-p019-efa9d5a0ac:1",
+        "referenceSource": {
+          "id": "4af1c4d354fc-p019-efa9d5a0ac:1",
+          "paper": "Glyphs for visualizing uncertainty in vector fields",
+          "page": 19,
+          "figure": 17,
+          "panel": "time-height grid column 9, row 1"
+        },
+        "referenceRectangle": [
+          781,
+          88,
+          795,
+          105
+        ],
+        "bundle": "bundles/635051d8ea3cd038453348013ac5358f35025acc3bec0193af77437b588d8e9b.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "wind-barb",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "style": {
+                "shaftLength": 220,
+                "shaftWidth": 6,
+                "featherWidth": 4,
+                "fullFeatherAxial": 44,
+                "fullFeatherCross": 43,
+                "halfFeatherAxial": 22,
+                "halfFeatherCross": 21,
+                "featherSpacing": 22,
+                "loneHalfFeatherInset": 23,
+                "flagAxial": 45,
+                "flagCross": 42,
+                "flagFeatherGap": 21,
+                "calmRadii": [
+                  9,
+                  15
+                ],
+                "calmWidths": [
+                  2,
+                  3
+                ],
+                "edgeSoftness": 1,
+                "strokeColor": "#101010",
+                "background": "#ffffff",
+                "padding": 8
+              },
+              "sourcePose": null,
+              "sourceViewport": null
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "05a91644980a9697b4a1867be913f73412ee71a6b8bb6527fda75a3c2f4e736f",
+        "imageSHA256": "7f61934f6228fee01af85206f2d548e52a409a4d4842457a3a73c3f462762cf9",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

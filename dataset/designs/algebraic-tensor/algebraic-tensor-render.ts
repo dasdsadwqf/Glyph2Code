@@ -138,13 +138,13 @@ function paintSourceSphere(geometry: AlgebraicTensorGeometry, frame: RasterFrame
 }
 
 const browserPng: AlgebraicTensorEncoder = ({ width, height }, paint) => {
-  if (typeof document === 'undefined') throw new Error('代数变换张量 glyph 需要 Canvas')
+  if (typeof document === 'undefined') throw new Error('Algebraic tensor glyph requires Canvas')
   const canvas = document.createElement('canvas')
   canvas.width = width
   canvas.height = height
-  if (canvas.width !== width || canvas.height !== height) throw new Error('代数变换张量 glyph 的 Canvas 尺寸无效')
+  if (canvas.width !== width || canvas.height !== height) throw new Error('Invalid algebraic tensor glyph canvas dimensions')
   const context = canvas.getContext('2d')
-  if (!context) throw new Error('代数变换张量 glyph 无法创建 Canvas 2D 上下文')
+  if (!context) throw new Error('Cannot create Canvas 2D context for the algebraic tensor glyph')
   const image = context.createImageData(width, height)
   paint(image.data)
   context.putImageData(image, 0, 0)
@@ -172,7 +172,7 @@ export function prepareAlgebraicTensorRender(
   const paint = geometry.sourceSphere ? paintSourceSphere : paintSurface
   const nativeHref = frame ? encode(frame, pixels => paint(geometry, frame, pixels)) : null
   if (frame && !/^data:image\/png;base64,.+/.test(nativeHref ?? '')) {
-    throw new Error('代数变换张量 glyph 的 PNG 编码失败')
+    throw new Error('Algebraic tensor glyph PNG encoding failed')
   }
   const snapshot = Object.freeze({ geometry: freezeGenerated(geometry), nativeHref })
   preparedByInput.set(key, { signature, encode, snapshot })

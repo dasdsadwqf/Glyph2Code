@@ -21,7 +21,7 @@ watch(()=>props.data,data=>{
 
 <template>
   <svg v-if="model" :viewBox="'0 0 '+model.frame.join(' ')" style="overflow:hidden" role="img"
-       aria-label="社区人口构成与访问图形" :data-input-kind="model.inputKind" :data-inclusiviz-design="model.variant">
+       aria-label="Community demographics and visits" :data-input-kind="model.inputKind" :data-inclusiviz-design="model.variant">
     <defs v-if="model.flow?.kind==='arc'&&model.flow.stops">
       <linearGradient :id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop v-for="stop in model.flow.stops" :key="stop.offset" :offset="stop.offset" :stop-color="stop.color" />
@@ -70,6 +70,6 @@ watch(()=>props.data,data=>{
         :font-size="text.size" :font-weight="text.bold?700:400" font-family="Arial,sans-serif" :fill="text.color">{{ text.text }}</text>
     </g>
   </svg>
-  <p v-if="model?.unknown.length" role="status">部分数据未知。</p>
+  <p v-if="model?.unknown.length" role="status">Some data unknown.</p>
   <p v-if="error" role="alert">{{ error }}</p>
 </template>

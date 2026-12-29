@@ -53,7 +53,7 @@ const sizeWidth = computed(() => (ringWidth - 1.03) * props.data.clusterSizeFrac
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${frame.join(' ')}`" role="img" aria-label="AirLens 污染模式簇">
+  <svg :viewBox="`0 0 ${frame.join(' ')}`" role="img" aria-label="AirLens pollution pattern cluster">
     <circle :cx="center[0]" :cy="center[1]" :r="radius" fill="#f7f7f7" />
     <circle :cx="center[0]" :cy="center[1]" :r="radius + ringWidth / 2"
       fill="none" stroke="#ededed" :stroke-width="ringWidth" />

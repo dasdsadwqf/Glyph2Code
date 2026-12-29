@@ -3,7 +3,7 @@ import{computed}from'vue';import{contoviGeometry,type ContoviData}from'./contovi
 </script>
 <template>
  <p v-if="result.error" role="status">{{result.error}}</p>
- <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="ConToVi 发言 glyph" overflow="visible">
+ <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="ConToVi utterance glyph" overflow="visible">
   <path :d="result.g!.reason.path" :fill="result.g!.reason.fill" data-contovi-reason/>
   <path :d="result.g!.conclusion.path" :fill="result.g!.conclusion.fill" data-contovi-conclusion/>
   <line v-if="result.g!.radius>0" v-bind="result.g!.tick" stroke="#bfbfbf" :stroke-width="data.tickWidth"/>

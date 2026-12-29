@@ -9,7 +9,7 @@ const centerY = computed(() => props.data.y + props.data.height / 2);
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="采样点类别">
+  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="Sample point category">
     <polygon v-if="mark.shape === 'polygon'" :fill="mark.fill"
       :points="`${centerX},${data.y} ${data.x + data.width},${data.y + data.height} ${data.x},${data.y + data.height}`" />
     <rect v-else-if="mark.shape === 'rect'" :x="data.x" :y="data.y" :width="data.width" :height="data.height" :fill="mark.fill" />

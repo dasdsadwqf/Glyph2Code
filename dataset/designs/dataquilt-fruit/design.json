@@ -1,0 +1,191 @@
+{
+  "designId": "dataquilt-fruit",
+  "description": {
+    "label": "DataQuilt · Juice types",
+    "checkedComponent": "DataQuiltCategoryGlyph.vue",
+    "verifiedInstances": 9,
+    "semantics": {
+      "summary": "Fruit shapes distinguish juice types while retaining the authors’ scatterplot coordinates for sugar and vitamin C.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One of nine juice records in the usability study."
+      },
+      "fields": {
+        "bounds": {
+          "evidence": "observed",
+          "meaning": "Size and offset positioning the fruit in an individual window.",
+          "unit": "PDF points"
+        },
+        "category": {
+          "evidence": "observed",
+          "meaning": "Fruit category identified from the printed mark.",
+          "unit": null
+        },
+        "juiceId": {
+          "evidence": "observed",
+          "meaning": "Scatterplot text identifier for the juice, numbered 1 through 9.",
+          "unit": null
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Select the component’s fruit shape lookup table.",
+          "unit": null
+        },
+        "sourceEvidence.experimentDataTable": {
+          "evidence": "unknown",
+          "meaning": "Original juice table from the user study, serving volumes, and other unprinted measurements.",
+          "unit": null
+        },
+        "sugarGrams": {
+          "evidence": "observed",
+          "meaning": "Sugar content read from the horizontal coordinate.",
+          "unit": "g"
+        },
+        "vitaminCMg": {
+          "evidence": "observed",
+          "meaning": "Vitamin C content read from the vertical coordinate.",
+          "unit": "mg"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Fruit outline and category fill",
+          "evidence": "observed",
+          "fields": [
+            "category"
+          ],
+          "mapping": "Use a consistent fruit shape and fill for each category in individual windows."
+        },
+        {
+          "channel": "Original scatterplot horizontal and vertical positions",
+          "evidence": "observed",
+          "fields": [
+            "sugarGrams",
+            "vitaminCMg"
+          ],
+          "mapping": "In the original scatterplot, the horizontal coordinate represents sugar content and the vertical coordinate represents vitamin C content. The individual component retains both as record fields. Its local SVG has no axes."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The collage at left contains assets for extraction. Scatter labels, axes, and relative sample positions belong to the original chart.",
+          "role": "Asset board and adjacent ticks"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizations",
+          "page": 8,
+          "figure": 10,
+          "pdfSha256": "bac1fe61d71417a70724c57bdc4f87b8285d322117eceaf42aa9132c0ed638d1"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "dataquilt-fruit",
+        "options": {},
+        "example": {
+          "category": "apple",
+          "bounds": [
+            5.89041095890411,
+            5.0,
+            8.21917808219178,
+            10.0
+          ]
+        },
+        "encoding": "Identify the current scatterplot point’s fruit category with a fruit shape.\nSelect the outline, gradient, and leaf for apple, orange, pear, or peach.\nTranslate to (x,y) and scale the normalized category shape independently by width and height.\nUse a 20×20 composite frame. Apply fixed styling transforms to place the normalized category shape within the specified local bounds.\nScope. A fruit mark in the first target chart of Figure 10. Fruit category selects the outline. Original scatterplot axis values are contextual.\nAdditional rendering rules. Define the fruit on a 100-unit design grid and scale its bounding box proportionally along each target axis. Apple has two shoulders with a top notch and a bilobed base, bounds (9,4,82,91), and colors #fd9439 to #dc3021. Orange is round, bounds (13,4,75,91), #ffd371 to #ed961d. Pear is narrow above and broad below, bounds (17,4,62,92), #f4e475 to #a4b837. Peach is broadly heart-shaped, bounds (6,7,91,90), #ffd46a to #e06a2f. Use a radial gradient centered at (32%,26%) with radius 70%. Extend a green #649423 leaf up and left from (50,20) to (19,8). For orange mirror it about x=52. For peach substitute a brown notch from (35,10) via (48,22) to (60,10).",
+        "input": "{ \"category\": \"apple\" | \"orange\" | \"pear\" | \"peach\"; \"bounds\": [number, number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { category: 'apple'|'orange'|'pear'|'peach'; bounds:[number,number,number,number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Each category has one fruit shape. The outer scatterplot axes encode sugar and vitamin C. For this glyph, retain juiceId, sugarGrams and vitaminCMg from the paper as fixed sample metadata.\",\"fields\":{\"bounds\":{\"items\":[{\"max\":6,\"min\":0,\"type\":\"number\"},{\"max\":6,\"min\":0,\"type\":\"number\"},{\"max\":13,\"min\":4,\"type\":\"number\"},{\"max\":13,\"min\":4,\"type\":\"number\"}],\"type\":\"tuple\"},\"category\":{\"type\":\"enum\",\"values\":[\"apple\",\"orange\",\"pear\",\"peach\"]}},\"states\":{\"empty\":\"An empty record is invalid.\",\"missing\":\"Reject omitted required inputs.\",\"null\":\"Do not substitute null for a known value.\",\"zero\":\"Either x or y may be 0. Width and height must be positive.\"}},\"fields\":{\"bounds\":{\"meaning\":\"Local bounding box of one mark with x, y, width and height.\",\"unit\":\"SVG drawing units\"},\"category\":{\"meaning\":\"Fruit category of the current sample.\",\"unit\":\"Category\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "category": {
+            "type": "enum",
+            "values": [
+              "apple",
+              "orange",
+              "pear",
+              "peach"
+            ]
+          },
+          "bounds": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 6
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 6
+              },
+              {
+                "type": "number",
+                "min": 4,
+                "max": 13
+              },
+              {
+                "type": "number",
+                "min": 4,
+                "max": 13
+              }
+            ]
+          }
+        },
+        "constraints": "Each category has one fruit shape. The outer scatterplot axes encode sugar and vitamin C. For this glyph, retain juiceId, sugarGrams and vitaminCMg from the paper as fixed sample metadata.",
+        "states": {
+          "zero": "Either x or y may be 0. Width and height must be positive.",
+          "null": "Do not substitute null for a known value.",
+          "missing": "Reject omitted required inputs.",
+          "empty": "An empty record is invalid."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "bac1fe61d714-p008-cc865b9afd:1",
+        "referenceSource": {
+          "id": "bac1fe61d714-p008-cc865b9afd:1",
+          "paper": "DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizations",
+          "page": 8,
+          "figure": 10,
+          "panel": "left"
+        },
+        "referenceRectangle": [
+          172,
+          35,
+          191,
+          59
+        ],
+        "bundle": "bundles/d411fd45126c795a5b606b9a7c24031b9828fc7579e40eb97eea6a086ef593f0.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "dataquilt-fruit",
+          "style": {
+            "data": {
+              "mode": "fruit",
+              "frame": [
+                20,
+                20
+              ],
+              "juiceId": 2,
+              "sugarGrams": 11,
+              "vitaminCMg": 3
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "b55ddca101f54b0b2d8c519dbf30730e2d789803af1ad512b8de4fb7fdf7fe23",
+        "imageSHA256": "abf64b230128661e461f54fed843e0367fbd3c62ee09c1cb91586e148be753fe"
+      }
+    }
+  }
+}

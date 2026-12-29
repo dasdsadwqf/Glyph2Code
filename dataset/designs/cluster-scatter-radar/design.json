@@ -1,0 +1,220 @@
+{
+  "designId": "cluster-scatter-radar",
+  "description": {
+    "label": "Scatterplot clusters · Radar summary",
+    "checkedComponent": "ClusterScatterGlyph.vue",
+    "verifiedInstances": 62,
+    "semantics": {
+      "summary": "A black polygon and orange band show means and standard deviations across variables for one scatterplot cluster.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One multivariate cluster in a projected scatterplot. Design illustrations and user study tables also show the statistical glyph in isolation."
+      },
+      "fields": {
+        "values.deviations[]": {
+          "evidence": "observed",
+          "meaning": "Standard deviation half-widths aligned with means by axis. Historical windows estimate them from the orange band boundaries. When an axis has no discernible band, the stored proxy may be zero.",
+          "unit": "Fraction of reference radius"
+        },
+        "values.means[]": {
+          "evidence": "observed",
+          "meaning": "Mean radius fractions in radar axis order. Historical values were measured from the black line or band midpoint.",
+          "unit": "Fraction of reference radius"
+        },
+        "values.mode": {
+          "evidence": "implementation",
+          "meaning": "Component rendering mode, set to radar for this group.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Black radial contour",
+          "evidence": "paper",
+          "fields": [
+            "values.means[]"
+          ],
+          "mapping": "Each axis represents one variable. The distance of the black vertex from the center shows that variable’s cluster mean."
+        },
+        {
+          "channel": "Radial half-width of orange band",
+          "evidence": "paper",
+          "fields": [
+            "values.means[]",
+            "values.deviations[]"
+          ],
+          "mapping": "The orange band’s radial half-width on each axis represents standard deviation. Draw closed boundaries at mean plus and minus half-width, clipped to the 0–1 display domain."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Equally spaced axes identify variables in input index order. The reference circle calibrates relative radius.",
+          "role": "Axes and reference circle"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Scatterplot positions, expansion marks, and comparison arrows belong to surrounding views in the paper.",
+          "role": "Scatter points, plus signs, and arrows"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The α in Figure 9 and N_g in Figure 10 switch external clustering results. One radar glyph receives normalized means and standard deviations.",
+          "role": "Clustering conditions"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Cluster-Based Visual Abstraction for Multivariate Scatterplots",
+          "page": 3,
+          "figure": 2
+        },
+        {
+          "paper": "Cluster-Based Visual Abstraction for Multivariate Scatterplots",
+          "page": 5,
+          "figure": 3
+        },
+        {
+          "paper": "Cluster-Based Visual Abstraction for Multivariate Scatterplots",
+          "page": 6,
+          "figure": 4
+        },
+        {
+          "paper": "Cluster-Based Visual Abstraction for Multivariate Scatterplots",
+          "page": 7,
+          "figure": 6
+        },
+        {
+          "paper": "Cluster-Based Visual Abstraction for Multivariate Scatterplots",
+          "page": 8,
+          "figure": 9
+        },
+        {
+          "paper": "Cluster-Based Visual Abstraction for Multivariate Scatterplots",
+          "page": 8,
+          "figure": 10
+        },
+        {
+          "paper": "Cluster-Based Visual Abstraction for Multivariate Scatterplots",
+          "page": 12,
+          "figure": "table 2"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "cluster-scatter-radar",
+        "options": {},
+        "example": {
+          "means": [
+            0.5248,
+            0.3168,
+            0.6464,
+            0.5792,
+            0.272,
+            0.5984,
+            0.3328,
+            0.5152,
+            0.656,
+            0.4288,
+            0.4864,
+            0.4864,
+            0.3008,
+            0.3712
+          ],
+          "deviations": [
+            0.0,
+            0.1344,
+            0.1248,
+            0.2,
+            0.0816,
+            0.2128,
+            0.2,
+            0.1424,
+            0.1792,
+            0.2688,
+            0.1488,
+            0.1616,
+            0.2,
+            0.1888
+          ]
+        },
+        "encoding": "Summarize one cluster in a multivariate scatterplot using radial means and standard deviations.\nThe mean determines the location of a contour vertex or black horizontal line. The ith mean and ith standard deviation together locate the center of the shaded band.\nThe normalized band bounds are clamp(mean ± standard deviation, 0, 1).\nDraw equally spaced angular axes, an outer ring, and a black mean contour. Fill the area between the outer and inner bound contours with orange. Use fixed gray axes and radius 49 in a centered square 106×106 viewBox. Exclude the external legend, variable annotations, and selection indicators from this reference layout.\nScope. Only the 14-axis radar chart of means and standard deviations in Figure 2(c), using the black mean line and orange band confirmed by Figure 3(a). Peripheral scatter points and plus signs belong to the external analysis and expandable hierarchy. The Z-Glyph in Figure 3(b) uses a different encoding. Color, domain, and clamping are display conventions.",
+        "input": "{ \"means\": Array<number>; \"deviations\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { means: number[]; deviations: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply paired arrays of exactly 14 finite values each in [0,1]. Pair means with standard deviations in a fixed variable order. Clip bounds outside the display range.\",\"equalLengths\":[[\"means\",\"deviations\"]],\"fields\":{\"deviations\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":14,\"minItems\":14,\"type\":\"array\"},\"means\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":14,\"minItems\":14,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Mean 0 lies at the axis origin. Standard deviation 0 collapses the band.\"}},\"fields\":{\"deviations\":{\"meaning\":\"Standard deviations on a common display scale in the same order as the means\",\"unit\":\"Normalized proportion\"},\"means\":{\"meaning\":\"Within-cluster means mapped to the common display domain\",\"unit\":\"Normalized proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "means": {
+            "type": "array",
+            "minItems": 14,
+            "maxItems": 14,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "deviations": {
+            "type": "array",
+            "minItems": 14,
+            "maxItems": 14,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "constraints": "Supply paired arrays of exactly 14 finite values each in [0,1]. Pair means with standard deviations in a fixed variable order. Clip bounds outside the display range.",
+        "states": {
+          "zero": "Mean 0 lies at the axis origin. Standard deviation 0 collapses the band.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        },
+        "equalLengths": [
+          [
+            "means",
+            "deviations"
+          ]
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "ed7d039a1adf-p003-73769d4da9:1",
+        "referenceSource": {
+          "id": "ed7d039a1adf-p003-73769d4da9:1",
+          "paper": "Cluster-Based Visual Abstraction for Multivariate Scatterplots",
+          "page": 3,
+          "figure": 2,
+          "panel": "c, workflow data abstraction 1 crop"
+        },
+        "referenceRectangle": [
+          743,
+          23,
+          795,
+          75
+        ],
+        "bundle": "bundles/f3a9b76dd36dd6867f79a2cfbc628afd998b23ecb211b872ac74e0818b23fcea.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "cluster-scatter-radar",
+          "style": {
+            "values": {
+              "mode": "radar"
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "5bbc91b62646755f68df35780fc03883aff13abf08ecff3ed845840852f70030",
+        "imageSHA256": "31adf317394284634d7c48083aecc83a00cb7c3cea5d1a3ffaff46815aa0c92c"
+      }
+    }
+  }
+}

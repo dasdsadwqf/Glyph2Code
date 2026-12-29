@@ -1,0 +1,275 @@
+{
+  "designId": "gnnlens-node",
+  "description": {
+    "label": "GNNLens · Node classes and model predictions",
+    "checkedComponent": "GnnLensGlyph.vue",
+    "verifiedInstances": 18,
+    "semantics": {
+      "summary": "A class-colored center and equal sectors in the outer ring compare a node's true class with predictions from selected models.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One graph node and the currently selected models in a graph neural network analysis."
+      },
+      "fields": {
+        "classes[].color": {
+          "evidence": "observed",
+          "meaning": "Color in the authors' class palette.",
+          "unit": "sRGB"
+        },
+        "classes[].name": {
+          "evidence": "observed",
+          "meaning": "Node class identifier.",
+          "unit": null
+        },
+        "groundTruth": {
+          "evidence": "observed",
+          "meaning": "True node class verified against the authors' color key.",
+          "unit": null
+        },
+        "predictions[].label": {
+          "evidence": "observed",
+          "meaning": "Predicted class identified from the corresponding model sector's color.",
+          "unit": null
+        },
+        "predictions[].model": {
+          "evidence": "paper",
+          "meaning": "Selected model IDs and outer ring sector order.",
+          "unit": null
+        },
+        "selected": {
+          "evidence": "observed",
+          "meaning": "Whether the node is selected for inspection.",
+          "unit": "Boolean"
+        },
+        "sourceEvidence.originalGraphNode": {
+          "evidence": "unknown",
+          "meaning": "Original node ID, classification confidence, degree and model output vectors.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Center fill",
+          "evidence": "paper",
+          "fields": [
+            "groundTruth",
+            "classes[].name",
+            "classes[].color"
+          ],
+          "mapping": "Use the true label's class color at the center."
+        },
+        {
+          "channel": "Equal-angle outer sectors and colors",
+          "evidence": "paper",
+          "fields": [
+            "predictions[].model",
+            "predictions[].label",
+            "classes[].name",
+            "classes[].color"
+          ],
+          "mapping": "Give each model an equal angle and its predicted class color. One model occupies the full ring. The two-model key places GAT above and MLP below."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Selection enlarges the mark in the authors' Graph View. A separator divides center and ring. Other network edges are background.",
+          "role": "Selection enlargement, separators and graph edges"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "<i>GNNLens</i>\n                    : A Visual Analytics Approach for Prediction Error Diagnosis of Graph Neural Networks",
+          "page": 17,
+          "figure": 11,
+          "pdfSha256": "518d85edc0dd6361ece3586a2d06ddda6710a36eb8c88d8a210114e0fd62f906"
+        },
+        {
+          "paper": "<i>GNNLens</i>\n                    : A Visual Analytics Approach for Prediction Error Diagnosis of Graph Neural Networks",
+          "page": 17,
+          "figure": 10,
+          "pdfSha256": "518d85edc0dd6361ece3586a2d06ddda6710a36eb8c88d8a210114e0fd62f906"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "gnnlens-node",
+        "options": {},
+        "example": {
+          "groundTruth": "Neural_Networks",
+          "predictions": [
+            {
+              "model": "GAT",
+              "label": "Probabilistic_Methods"
+            },
+            {
+              "model": "MLP",
+              "label": "Probabilistic_Methods"
+            }
+          ],
+          "selected": true
+        },
+        "encoding": "Use a white background and fixed selected-node outer radius R=2×radius. Fill the annulus from R×innerRatio to R with class colors, GAT above and MLP below. Separate the halves with two horizontal white radial lines. Draw a white disk of radius R×innerRatio, then a concentric disk of radius R×innerRatio−separatorWidth in the true class color. Omit external links and text. The following values are in viewport units and the palette is fixed. {\"frame\": [211, 210], \"center\": [105.52048124514371, 105.14965081328867], \"radius\": 50.33881818881913, \"innerRatio\": 0.5, \"separatorWidth\": 2.5169409094409567, \"separatorColor\": \"#ffffff\", \"opacity\": 1, \"classes\": [{\"name\": \"Case-Based\", \"color\": \"#1f77b4\"}, {\"name\": \"Theory\", \"color\": \"#ff7f0e\"}, {\"name\": \"Genetic_Algorithms\", \"color\": \"#2ca02c\"}, {\"name\": \"Probabilistic_Methods\", \"color\": \"#d62728\"}, {\"name\": \"Neural_Networks\", \"color\": \"#9467bd\"}, {\"name\": \"Rule_Learning\", \"color\": \"#8c564b\"}, {\"name\": \"Reinforcement_Learning\", \"color\": \"#e377c2\"}]}\nScope. Two-model node ring in Fig. 11. The center shows the true class, the upper half-ring the GAT prediction and the lower half-ring the MLP prediction. The anchor has a purple center and two red half-rings. Retain the observed size of the selected node. Exclude surrounding links and selection interactions from scoring.",
+        "input": "{ \"groundTruth\": \"Case-Based\" | \"Theory\" | \"Genetic_Algorithms\" | \"Probabilistic_Methods\" | \"Neural_Networks\" | \"Rule_Learning\" | \"Reinforcement_Learning\"; \"predictions\": [{ \"model\": \"GAT\"; \"label\": \"Case-Based\" | \"Theory\" | \"Genetic_Algorithms\" | \"Probabilistic_Methods\" | \"Neural_Networks\" | \"Rule_Learning\" | \"Reinforcement_Learning\" }, { \"model\": \"MLP\"; \"label\": \"Case-Based\" | \"Theory\" | \"Genetic_Algorithms\" | \"Probabilistic_Methods\" | \"Neural_Networks\" | \"Rule_Learning\" | \"Reinforcement_Learning\" }]; \"selected\": true } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {groundTruth: Class; predictions: [{model:'GAT',label:Class},{model:'MLP',label:Class}]; selected: true}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Two distinct slots in GAT, MLP order. Fix selection and use the source category palette.\",\"fields\":{\"groundTruth\":{\"type\":\"enum\",\"values\":[\"Case-Based\",\"Theory\",\"Genetic_Algorithms\",\"Probabilistic_Methods\",\"Neural_Networks\",\"Rule_Learning\",\"Reinforcement_Learning\"]},\"predictions\":{\"items\":[{\"fields\":{\"label\":{\"type\":\"enum\",\"values\":[\"Case-Based\",\"Theory\",\"Genetic_Algorithms\",\"Probabilistic_Methods\",\"Neural_Networks\",\"Rule_Learning\",\"Reinforcement_Learning\"]},\"model\":{\"type\":\"enum\",\"values\":[\"GAT\"]}},\"type\":\"object\"},{\"fields\":{\"label\":{\"type\":\"enum\",\"values\":[\"Case-Based\",\"Theory\",\"Genetic_Algorithms\",\"Probabilistic_Methods\",\"Neural_Networks\",\"Rule_Learning\",\"Reinforcement_Learning\"]},\"model\":{\"type\":\"enum\",\"values\":[\"MLP\"]}},\"type\":\"object\"}],\"type\":\"tuple\"},\"selected\":{\"type\":\"enum\",\"values\":[true]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"All three fields are required.\",\"null\":\"Reject.\",\"zero\":\"Not applicable to categories.\"}},\"fields\":{\"groundTruth\":{\"meaning\":\"True class at the center\",\"unit\":\"Category\"},\"predictions\":{\"meaning\":\"Predicted classes for GAT above and MLP below\",\"unit\":\"Category\"},\"selected\":{\"meaning\":\"Fixed to true for the selected node in the figure\",\"unit\":\"State\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "groundTruth": {
+            "type": "enum",
+            "values": [
+              "Case-Based",
+              "Theory",
+              "Genetic_Algorithms",
+              "Probabilistic_Methods",
+              "Neural_Networks",
+              "Rule_Learning",
+              "Reinforcement_Learning"
+            ]
+          },
+          "predictions": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "model": {
+                    "type": "enum",
+                    "values": [
+                      "GAT"
+                    ]
+                  },
+                  "label": {
+                    "type": "enum",
+                    "values": [
+                      "Case-Based",
+                      "Theory",
+                      "Genetic_Algorithms",
+                      "Probabilistic_Methods",
+                      "Neural_Networks",
+                      "Rule_Learning",
+                      "Reinforcement_Learning"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "model": {
+                    "type": "enum",
+                    "values": [
+                      "MLP"
+                    ]
+                  },
+                  "label": {
+                    "type": "enum",
+                    "values": [
+                      "Case-Based",
+                      "Theory",
+                      "Genetic_Algorithms",
+                      "Probabilistic_Methods",
+                      "Neural_Networks",
+                      "Rule_Learning",
+                      "Reinforcement_Learning"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "selected": {
+            "type": "enum",
+            "values": [
+              true
+            ]
+          }
+        },
+        "constraints": "Two distinct slots in GAT, MLP order. Fix selection and use the source category palette.",
+        "states": {
+          "zero": "Not applicable to categories.",
+          "null": "Reject.",
+          "missing": "All three fields are required.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "518d85edc0dd-p017-4846a48036:1",
+        "referenceSource": {
+          "id": "518d85edc0dd-p017-4846a48036:1",
+          "paper": "<i>GNNLens</i>\n                    : A Visual Analytics Approach for Prediction Error Diagnosis of Graph Neural Networks",
+          "page": 17,
+          "figure": 11
+        },
+        "referenceRectangle": [
+          425.35,
+          209.04,
+          462.982,
+          246.96
+        ],
+        "bundle": "bundles/0352ad8d561d88d988fb024fe96b4887f5d94310f3e1115f96ac03040ce38530.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "gnnlens-node",
+          "style": {
+            "data": {
+              "frame": [
+                211,
+                210
+              ],
+              "center": [
+                105.52048124514371,
+                105.14965081328867
+              ],
+              "radius": 50.33881818881913,
+              "innerRatio": 0.5,
+              "separatorWidth": 2.5169409094409567,
+              "separatorColor": "#ffffff",
+              "opacity": 1,
+              "classes": [
+                {
+                  "name": "Case-Based",
+                  "color": "#1f77b4"
+                },
+                {
+                  "name": "Theory",
+                  "color": "#ff7f0e"
+                },
+                {
+                  "name": "Genetic_Algorithms",
+                  "color": "#2ca02c"
+                },
+                {
+                  "name": "Probabilistic_Methods",
+                  "color": "#d62728"
+                },
+                {
+                  "name": "Neural_Networks",
+                  "color": "#9467bd"
+                },
+                {
+                  "name": "Rule_Learning",
+                  "color": "#8c564b"
+                },
+                {
+                  "name": "Reinforcement_Learning",
+                  "color": "#e377c2"
+                }
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "345335370c0fba87fee902f06df9cece5bde6ee18f9b04c3bb7f6d0bbb7cd599",
+        "imageSHA256": "103e347c2098b893cf1ac9ab2f7f884deb7f463602c014ec09f839985819c6ef"
+      }
+    }
+  }
+}

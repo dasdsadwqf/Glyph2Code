@@ -18,7 +18,7 @@ watch([canvas,frame], ([node,image]) => {
 
 <template>
   <canvas v-if="frame" ref="canvas" :width="frame.width" :height="frame.height" role="img"
-          :aria-label="data.options.mode === 'absolute' ? 'FPSSeer 帧率绝对分布原刊视图' : 'FPSSeer 帧率累计分布原刊视图'"
+          :aria-label="data.options.mode === 'absolute' ? 'Published FPSSeer absolute frame rate distribution' : 'Published FPSSeer cumulative frame rate distribution'"
           data-fpsseer-publication />
   <FpsseerDistributionGlyph v-else :data="data" />
 </template>

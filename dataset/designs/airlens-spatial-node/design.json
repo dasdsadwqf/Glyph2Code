@@ -1,0 +1,3851 @@
+{
+  "designId": "airlens-spatial-node",
+  "description": {
+    "label": "AirLens · City membership",
+    "checkedComponent": "AirLensGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "Show city membership, filtering, or preceding and following pollution patterns within a spatial flow node.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Cities associated with a particular pollution pattern at one time."
+      },
+      "fields": {
+        "cities[].grid": {
+          "evidence": "observed",
+          "meaning": "Regularized grid positions of 31 cities.",
+          "unit": "Grid coordinates"
+        },
+        "cities[].included": {
+          "evidence": "paper",
+          "meaning": "Whether an assigned city remains in the current filter results.",
+          "unit": null
+        },
+        "cities[].member": {
+          "evidence": "paper",
+          "meaning": "Whether a city belongs to this node.",
+          "unit": null
+        },
+        "cities[].next": {
+          "evidence": "paper",
+          "meaning": "Next day’s pollution pattern category relative to the current node.",
+          "unit": null
+        },
+        "cities[].previous": {
+          "evidence": "paper",
+          "meaning": "Previous day’s pollution pattern category relative to the current node.",
+          "unit": null
+        },
+        "hovered": {
+          "evidence": "paper",
+          "meaning": "Whether hover mode shows patterns on adjacent days.",
+          "unit": null
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Enable the city membership grid in place of frequency distribution.",
+          "unit": null
+        },
+        "patternColors": {
+          "evidence": "implementation",
+          "meaning": "Mapping from categories to display colors.",
+          "unit": "sRGB"
+        },
+        "sourceEvidence.originalCityIDsAndCategorySeries": {
+          "evidence": "unknown",
+          "meaning": "Original city IDs, longitude and latitude, times, and complete daily monitoring records.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Grid position and solid fill",
+          "evidence": "paper",
+          "fields": [
+            "cities[].grid",
+            "cities[].member",
+            "cities[].included"
+          ],
+          "mapping": "Gray indicates a nonmember, orange a retained member, and blue a filtered-out member."
+        },
+        {
+          "channel": "Category colors of left and right arcs on hover",
+          "evidence": "paper",
+          "fields": [
+            "hovered",
+            "cities[].member",
+            "cities[].included",
+            "cities[].previous",
+            "cities[].next",
+            "patternColors"
+          ],
+          "mapping": "For retained cities only, color the left arc by the previous day’s pattern and the right arc by the next day’s."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Indicate node bounds and interaction state. Default dot size has no independent quantitative meaning.",
+          "role": "Gray outer ring, hover enlargement, and shrinking of inactive dots"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "AirLens: Multi-Level Visual Exploration of Air Quality Evolution in Urban Agglomerations",
+          "page": 7,
+          "figure": 7,
+          "pdfSha256": "35e05ee6dae73750c344b888a86bb6a1c6e84286ce183376fbafe172704916f9"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "airlens-spatial-node",
+        "options": {
+          "frame": [
+            413,
+            410
+          ],
+          "center": [
+            204,
+            202
+          ],
+          "radius": 197,
+          "cityOrigin": [
+            64.76174976658048,
+            65.57076119909954
+          ],
+          "spacing": 45.656838399585205,
+          "dotRadius": 19.0,
+          "strokeWidth": 4.5,
+          "inactiveDotScale": 0.8
+        },
+        "example": {
+          "cities": [
+            {
+              "grid": [
+                2,
+                0
+              ],
+              "member": false,
+              "included": false,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                5,
+                0
+              ],
+              "member": false,
+              "included": false,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                3,
+                1
+              ],
+              "member": true,
+              "included": true,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                4,
+                1
+              ],
+              "member": false,
+              "included": false,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                5,
+                1
+              ],
+              "member": true,
+              "included": true,
+              "frequency": 0,
+              "previous": 2,
+              "next": 3
+            },
+            {
+              "grid": [
+                6,
+                1
+              ],
+              "member": true,
+              "included": true,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                0,
+                2
+              ],
+              "member": false,
+              "included": false,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                3,
+                2
+              ],
+              "member": false,
+              "included": false,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                4,
+                2
+              ],
+              "member": true,
+              "included": true,
+              "frequency": 0,
+              "previous": 2,
+              "next": 3
+            },
+            {
+              "grid": [
+                0,
+                3
+              ],
+              "member": true,
+              "included": false,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                1,
+                3
+              ],
+              "member": false,
+              "included": false,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                2,
+                3
+              ],
+              "member": false,
+              "included": false,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                3,
+                3
+              ],
+              "member": true,
+              "included": true,
+              "frequency": 0,
+              "previous": 3,
+              "next": 3
+            },
+            {
+              "grid": [
+                4,
+                3
+              ],
+              "member": false,
+              "included": false,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                5,
+                3
+              ],
+              "member": true,
+              "included": true,
+              "frequency": 0,
+              "previous": 2,
+              "next": 3
+            },
+            {
+              "grid": [
+                0,
+                4
+              ],
+              "member": true,
+              "included": true,
+              "frequency": 0,
+              "previous": 2,
+              "next": 3
+            },
+            {
+              "grid": [
+                1,
+                4
+              ],
+              "member": true,
+              "included": true,
+              "frequency": 0,
+              "previous": 2,
+              "next": 3
+            },
+            {
+              "grid": [
+                2,
+                4
+              ],
+              "member": false,
+              "included": false,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                3,
+                4
+              ],
+              "member": true,
+              "included": true,
+              "frequency": 0,
+              "previous": 3,
+              "next": 3
+            },
+            {
+              "grid": [
+                4,
+                4
+              ],
+              "member": false,
+              "included": false,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                5,
+                4
+              ],
+              "member": true,
+              "included": true,
+              "frequency": 0,
+              "previous": 2,
+              "next": 3
+            },
+            {
+              "grid": [
+                0,
+                5
+              ],
+              "member": true,
+              "included": false,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                1,
+                5
+              ],
+              "member": true,
+              "included": true,
+              "frequency": 0,
+              "previous": 3,
+              "next": 3
+            },
+            {
+              "grid": [
+                2,
+                5
+              ],
+              "member": false,
+              "included": false,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                3,
+                5
+              ],
+              "member": true,
+              "included": true,
+              "frequency": 0,
+              "previous": 3,
+              "next": 3
+            },
+            {
+              "grid": [
+                4,
+                5
+              ],
+              "member": true,
+              "included": false,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                0,
+                6
+              ],
+              "member": true,
+              "included": false,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                1,
+                6
+              ],
+              "member": false,
+              "included": false,
+              "frequency": 0,
+              "previous": 0,
+              "next": 3
+            },
+            {
+              "grid": [
+                2,
+                6
+              ],
+              "member": true,
+              "included": true,
+              "frequency": 0,
+              "previous": 3,
+              "next": 3
+            },
+            {
+              "grid": [
+                3,
+                6
+              ],
+              "member": true,
+              "included": true,
+              "frequency": 0,
+              "previous": 3,
+              "next": 3
+            },
+            {
+              "grid": [
+                4,
+                6
+              ],
+              "member": true,
+              "included": true,
+              "frequency": 0,
+              "previous": 3,
+              "next": 3
+            }
+          ],
+          "hovered": true
+        },
+        "encoding": "Draw one spatial node from Figure 7(B–C) with 31 fixed city slots in the published schematic layout. Gray dots denote nonmembers, blue dots filtered-out members, and orange dots retained members in the unhovered state. On hover replace each retained member with two equal-angle arcs. Map indices 0–5 to #1a9850, #ffff33, #ff991f, #ff3b30, #6a3d9a, and #b2182b, respectively. The left arc uses the previous day’s category and the right arc the next day’s. Scale gray and blue dots down by a fixed factor of 0.8. Use options for the circular frame, city slots, colors, and geometry. The external circled C is outside the data mark. Actual location IDs and measured pollution values are unknown. Category indices follow a display convention for evaluation.",
+        "input": "{ \"cities\": [{ \"grid\": [2, 0]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [2, 0]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [5, 0]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [5, 0]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [3, 1]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [3, 1]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [4, 1]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [4, 1]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [5, 1]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [5, 1]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [6, 1]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [6, 1]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [0, 2]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [0, 2]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [3, 2]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [3, 2]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [4, 2]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [4, 2]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [0, 3]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [0, 3]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [1, 3]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [1, 3]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [2, 3]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [2, 3]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [3, 3]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [3, 3]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [4, 3]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [4, 3]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [5, 3]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [5, 3]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [0, 4]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [0, 4]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [1, 4]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [1, 4]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [2, 4]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [2, 4]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [3, 4]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [3, 4]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [4, 4]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [4, 4]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [5, 4]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [5, 4]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [0, 5]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [0, 5]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [1, 5]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [1, 5]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [2, 5]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [2, 5]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [3, 5]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [3, 5]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [4, 5]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [4, 5]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [0, 6]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [0, 6]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [1, 6]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [1, 6]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [2, 6]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [2, 6]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [3, 6]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [3, 6]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }, { \"grid\": [4, 6]; \"member\": true; \"included\": true | false; \"frequency\": 0; \"previous\": number; \"next\": number } | { \"grid\": [4, 6]; \"member\": false; \"included\": false; \"frequency\": 0; \"previous\": number; \"next\": number }]; \"hovered\": false | true } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { cities: AirLensCity[]; hovered: boolean }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Keep the 31 cities and their cells fixed. Nonmembers cannot pass this node’s filter. Use category indices 0–5 for previous and next. Keep frequency at 0 for interface compatibility.\",\"fields\":{\"cities\":{\"items\":[{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[2]},{\"type\":\"enum\",\"values\":[0]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[2]},{\"type\":\"enum\",\"values\":[0]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[5]},{\"type\":\"enum\",\"values\":[0]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[5]},{\"type\":\"enum\",\"values\":[0]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[3]},{\"type\":\"enum\",\"values\":[1]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[3]},{\"type\":\"enum\",\"values\":[1]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[4]},{\"type\":\"enum\",\"values\":[1]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[4]},{\"type\":\"enum\",\"values\":[1]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[5]},{\"type\":\"enum\",\"values\":[1]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[5]},{\"type\":\"enum\",\"values\":[1]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[6]},{\"type\":\"enum\",\"values\":[1]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[6]},{\"type\":\"enum\",\"values\":[1]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[2]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[2]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[3]},{\"type\":\"enum\",\"values\":[2]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[3]},{\"type\":\"enum\",\"values\":[2]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[4]},{\"type\":\"enum\",\"values\":[2]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[4]},{\"type\":\"enum\",\"values\":[2]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[3]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[3]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[1]},{\"type\":\"enum\",\"values\":[3]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[1]},{\"type\":\"enum\",\"values\":[3]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[2]},{\"type\":\"enum\",\"values\":[3]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[2]},{\"type\":\"enum\",\"values\":[3]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[3]},{\"type\":\"enum\",\"values\":[3]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[3]},{\"type\":\"enum\",\"values\":[3]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[4]},{\"type\":\"enum\",\"values\":[3]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[4]},{\"type\":\"enum\",\"values\":[3]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[5]},{\"type\":\"enum\",\"values\":[3]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[5]},{\"type\":\"enum\",\"values\":[3]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[4]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[4]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[1]},{\"type\":\"enum\",\"values\":[4]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[1]},{\"type\":\"enum\",\"values\":[4]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[2]},{\"type\":\"enum\",\"values\":[4]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[2]},{\"type\":\"enum\",\"values\":[4]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[3]},{\"type\":\"enum\",\"values\":[4]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[3]},{\"type\":\"enum\",\"values\":[4]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[4]},{\"type\":\"enum\",\"values\":[4]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[4]},{\"type\":\"enum\",\"values\":[4]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[5]},{\"type\":\"enum\",\"values\":[4]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[5]},{\"type\":\"enum\",\"values\":[4]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[5]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[5]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[1]},{\"type\":\"enum\",\"values\":[5]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[1]},{\"type\":\"enum\",\"values\":[5]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[2]},{\"type\":\"enum\",\"values\":[5]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[2]},{\"type\":\"enum\",\"values\":[5]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[3]},{\"type\":\"enum\",\"values\":[5]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[3]},{\"type\":\"enum\",\"values\":[5]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[4]},{\"type\":\"enum\",\"values\":[5]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[4]},{\"type\":\"enum\",\"values\":[5]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[6]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[6]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[1]},{\"type\":\"enum\",\"values\":[6]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[1]},{\"type\":\"enum\",\"values\":[6]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[2]},{\"type\":\"enum\",\"values\":[6]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[2]},{\"type\":\"enum\",\"values\":[6]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[3]},{\"type\":\"enum\",\"values\":[6]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[3]},{\"type\":\"enum\",\"values\":[6]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]},{\"type\":\"union\",\"variants\":[{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[4]},{\"type\":\"enum\",\"values\":[6]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[true,false]},\"member\":{\"type\":\"enum\",\"values\":[true]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},{\"fields\":{\"frequency\":{\"type\":\"enum\",\"values\":[0]},\"grid\":{\"items\":[{\"type\":\"enum\",\"values\":[4]},{\"type\":\"enum\",\"values\":[6]}],\"type\":\"tuple\"},\"included\":{\"type\":\"enum\",\"values\":[false]},\"member\":{\"type\":\"enum\",\"values\":[false]},\"next\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"previous\":{\"max\":5,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"}]}],\"type\":\"tuple\"},\"hovered\":{\"type\":\"enum\",\"values\":[false,true]}},\"states\":{\"empty\":\"An empty city list is undefined. All cities may be nonmembers.\",\"missing\":\"Every field is required.\",\"null\":\"Supply valid Boolean and categorical values.\",\"zero\":\"Category 0 is a valid pattern index. Zero frequency has no visual effect.\"}},\"fields\":{\"cities\":{\"meaning\":\"Pattern membership, filter status, and previous and next day pattern classes for 31 city slots. This variant ignores frequency.\",\"unit\":\"Categories and fixed cell positions\"},\"hovered\":{\"meaning\":\"Enable the hover state shown in panel C of the paper.\",\"unit\":\"Boolean display state\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "cities": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              2
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              0
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              2
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              0
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              0
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              0
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              1
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              1
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              1
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              1
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              1
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              1
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              6
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              1
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              6
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              1
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              0
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              2
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              0
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              2
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              2
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              2
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              2
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              2
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              0
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              0
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              1
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              1
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              2
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              2
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              0
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              0
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              1
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              1
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              2
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              2
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              0
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              0
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              1
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              1
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              2
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              2
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              5
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              0
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              6
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              0
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              6
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              1
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              6
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              1
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              6
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              2
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              6
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              2
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              6
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              6
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              3
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              6
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              6
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          true
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          true,
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "grid": {
+                        "type": "tuple",
+                        "items": [
+                          {
+                            "type": "enum",
+                            "values": [
+                              4
+                            ]
+                          },
+                          {
+                            "type": "enum",
+                            "values": [
+                              6
+                            ]
+                          }
+                        ]
+                      },
+                      "member": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "included": {
+                        "type": "enum",
+                        "values": [
+                          false
+                        ]
+                      },
+                      "frequency": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "previous": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      },
+                      "next": {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 5
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "hovered": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          }
+        },
+        "constraints": "Keep the 31 cities and their cells fixed. Nonmembers cannot pass this node’s filter. Use category indices 0–5 for previous and next. Keep frequency at 0 for interface compatibility.",
+        "states": {
+          "zero": "Category 0 is a valid pattern index. Zero frequency has no visual effect.",
+          "null": "Supply valid Boolean and categorical values.",
+          "missing": "Every field is required.",
+          "empty": "An empty city list is undefined. All cities may be nonmembers."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "35e05ee6dae7-p007-b17736054f:3",
+        "referenceSource": {
+          "id": "35e05ee6dae7-p007-b17736054f:3",
+          "paper": "AirLens: Multi-Level Visual Exploration of Air Quality Evolution in Urban Agglomerations",
+          "page": 7,
+          "figure": 7,
+          "panel": "C"
+        },
+        "referenceRectangle": [
+          456,
+          20,
+          588,
+          151
+        ],
+        "bundle": "bundles/a71a5761e0b3357b20cb99e3a03707c38fdb0447ae1ccbe31c276d0dad2b7156.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "airlens-spatial-node",
+          "style": {
+            "data": {
+              "kind": "city",
+              "mode": "membership",
+              "frame": [
+                413,
+                410
+              ],
+              "center": [
+                204,
+                202
+              ],
+              "radius": 197,
+              "ringWidth": 0.0,
+              "cityOrigin": [
+                64.76174976658048,
+                65.57076119909954
+              ],
+              "spacing": 45.656838399585205,
+              "dotRadius": 19.0,
+              "strokeWidth": 4.5,
+              "temporal": [
+                0
+              ],
+              "reference": [
+                1740,
+                2070,
+                413,
+                410
+              ],
+              "atlasSize": [
+                2320,
+                2760
+              ],
+              "inactiveDotScale": 0.8
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "a65282ee7e53797175ba70d84924b9a632530f7dacb2845e708072a3a083e8c9",
+        "imageSHA256": "6bc63a10dfc14fde87d13359ea4f0b9bb965163f0d22508904ef3ead6aebc063"
+      }
+    }
+  }
+}

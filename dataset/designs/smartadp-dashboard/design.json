@@ -1,0 +1,699 @@
+{
+  "designId": "smartadp-dashboard",
+  "description": {
+    "label": "SmartAdP · Billboard plan",
+    "checkedComponent": "SmartAdpDashboardGlyph.vue",
+    "verifiedInstances": 13,
+    "semantics": {
+      "summary": "A gauge summarizes weekday and weekend coverage, traffic speed distribution, cost and nearby points of interest for a candidate billboard placement plan.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A candidate plan that may include multiple billboard locations. Figs. 1 and 5 place several plans in a scatterplot-style view."
+      },
+      "fields": {
+        "data.circleColor": {
+          "evidence": "paper",
+          "meaning": "Identifying color matching the same plan in the preview and ranking table.",
+          "unit": "RGB color"
+        },
+        "data.costScale": {
+          "evidence": "implementation",
+          "meaning": "Reference display scale for the inner disk radius.",
+          "unit": "Layout units"
+        },
+        "data.divider": {
+          "evidence": "observed",
+          "meaning": "Orientation of the divider between weekday and weekend coverage.",
+          "unit": "°"
+        },
+        "data.pointScale": {
+          "evidence": "implementation",
+          "meaning": "Reference display radius of dots for surrounding points of interest.",
+          "unit": "Layout units"
+        },
+        "data.pointsOfInterest[].angle": {
+          "evidence": "observed",
+          "meaning": "Angular positions of nearby point-of-interest categories.",
+          "unit": "°"
+        },
+        "data.pointsOfInterest[].value": {
+          "evidence": "inferred",
+          "meaning": "Relative dot radius proxy for the count in this category.",
+          "unit": "Normalized display ratio"
+        },
+        "data.reach.domain": {
+          "evidence": "observed",
+          "meaning": "Angular domain of the total coverage reference arc. The paper uses 180°.",
+          "unit": "°"
+        },
+        "data.relativeCost": {
+          "evidence": "inferred",
+          "meaning": "Default display input for total plan cost, stored as the ratio of original inner disk radius to fitted reference radius.",
+          "unit": "Normalized display ratio"
+        },
+        "data.speed": {
+          "evidence": "inferred",
+          "meaning": "Mean vehicle speed of target trajectories passing the plan's billboards. The current value is the needle angle's normalized position on the measured scale.",
+          "unit": "Normalized display ratio"
+        },
+        "data.speedBand.domain": {
+          "evidence": "observed",
+          "meaning": "Display angle range of the speed scale.",
+          "unit": "°"
+        },
+        "data.speedBand.palette": {
+          "evidence": "observed",
+          "meaning": "Speed scale color segments from pale gray to dark red.",
+          "unit": "RGB color"
+        },
+        "data.speedRange.quartiles": {
+          "evidence": "inferred",
+          "meaning": "First-to-third quartile interval of the radial box plot, estimated from angles.",
+          "unit": "Normalized display ratio"
+        },
+        "data.speedRange.range": {
+          "evidence": "inferred",
+          "meaning": "Statistical range of the radial box plot, converted from angles to normalized display values.",
+          "unit": "Normalized display ratio"
+        },
+        "data.weekdayReach": {
+          "evidence": "inferred",
+          "meaning": "Weekday coverage estimated as the blue arc's share of the total angle on the weekday side.",
+          "unit": "Normalized display ratio"
+        },
+        "data.weekendReach": {
+          "evidence": "inferred",
+          "meaning": "Weekend coverage estimated as the blue arc's share of the total angle on the weekend side.",
+          "unit": "Normalized display ratio"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Inner disk color and radius",
+          "evidence": "paper",
+          "fields": [
+            "data.circleColor",
+            "data.relativeCost",
+            "data.costScale"
+          ],
+          "mapping": "Inner disk color identifies the current plan. Radius represents total cost by default. The current rendering uses a relative display scale."
+        },
+        {
+          "channel": "Blue arc on the outer ring",
+          "evidence": "paper",
+          "fields": [
+            "data.weekdayReach",
+            "data.weekendReach",
+            "data.reach.domain",
+            "data.divider"
+          ],
+          "mapping": "The dashed divider separates weekdays on the left from weekends on the right. Each blue arc shows covered target trajectories as a fraction of that side's reference total. The full outer arc spans 180°."
+        },
+        {
+          "channel": "Speed needle and segmented scale",
+          "evidence": "paper",
+          "fields": [
+            "data.speed",
+            "data.speedBand.domain",
+            "data.speedBand.palette"
+          ],
+          "mapping": "Needle angle represents mean speed past the selected locations. The dark red end of the scale indicates higher speeds."
+        },
+        {
+          "channel": "Radial speed box plot",
+          "evidence": "paper",
+          "fields": [
+            "data.speedRange.range",
+            "data.speedRange.quartiles",
+            "data.speedBand.domain"
+          ],
+          "mapping": "The range between extremes and the interquartile span follow the speed scale to help compare speed distributions."
+        },
+        {
+          "channel": "Dots for nine point-of-interest categories",
+          "evidence": "paper",
+          "fields": [
+            "data.pointsOfInterest[].value",
+            "data.pointsOfInterest[].angle",
+            "data.pointScale"
+          ],
+          "mapping": "Position distinguishes predefined categories and dot size shows count. From top to bottom, Fig. 3(A) lists public transit, education and research, housing, hotels, sports, everyday services, shopping, dining and automotive services."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Proximity in the plan layout of Fig. 1 represents shared target trajectories. Dashed cluster outlines and links between views belong to the broader layout.",
+          "role": "Plan scatterplot positions, cluster borders and cross-view links"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Aid scale reading and layout. The source calibration for actual cost, speed, coverage and point-of-interest counts is unknown.",
+          "role": "Gauge outline and ticks"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "SmartAdP: Visual Analytics of Large-scale Taxi Trajectories for Selecting Billboard Locations",
+          "page": 1,
+          "figure": 1
+        },
+        {
+          "paper": "SmartAdP: Visual Analytics of Large-scale Taxi Trajectories for Selecting Billboard Locations",
+          "page": 6,
+          "figure": 3
+        },
+        {
+          "paper": "SmartAdP: Visual Analytics of Large-scale Taxi Trajectories for Selecting Billboard Locations",
+          "page": 8,
+          "figure": 5
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "smartadp-dashboard",
+        "options": {
+          "frameSize": [
+            23.3,
+            23.3
+          ],
+          "center": [
+            11.6,
+            11.6
+          ],
+          "rim": 7.427001953125,
+          "lineWidth": 0.23399999737739563,
+          "circleColor": "#b1b242",
+          "reach": {
+            "radii": [
+              7.4271054030575385,
+              9.283447759453976
+            ],
+            "domain": [
+              -222.63719267934493,
+              -42.62964441557796
+            ],
+            "color": "#e8e7e6"
+          },
+          "reachColor": "#5aa9d9",
+          "divider": -90,
+          "ticks": [
+            {
+              "angle": -89.99811654669887,
+              "start": 8.354629522175253,
+              "end": 9.28363037610969,
+              "color": "#77797c"
+            },
+            {
+              "angle": -104.99778214799613,
+              "start": 8.72658460363681,
+              "end": 9.283520443519432,
+              "color": "#77797c"
+            },
+            {
+              "angle": -119.99954756812815,
+              "start": 8.726597785718285,
+              "end": 9.283513201467494,
+              "color": "#77797c"
+            },
+            {
+              "angle": -134.9990677224659,
+              "start": 8.726266940281059,
+              "end": 9.28347390260706,
+              "color": "#77797c"
+            },
+            {
+              "angle": -149.99939803973794,
+              "start": 8.726980878091327,
+              "end": 9.283400404070093,
+              "color": "#77797c"
+            },
+            {
+              "angle": -164.99937834312888,
+              "start": 8.354897636575142,
+              "end": 9.283454150235585,
+              "color": "#77797c"
+            },
+            {
+              "angle": -180,
+              "start": 8.726287841796875,
+              "end": 9.283294677734375,
+              "color": "#77797c"
+            },
+            {
+              "angle": -194.99989393222182,
+              "start": 8.72649067014429,
+              "end": 9.283422555583345,
+              "color": "#77797c"
+            },
+            {
+              "angle": -210.0006019602621,
+              "start": 8.726980878091327,
+              "end": 9.283400404070093,
+              "color": "#77797c"
+            },
+            {
+              "angle": -74.99803350570727,
+              "start": 8.726766278964229,
+              "end": 9.283702108232252,
+              "color": "#77797c"
+            },
+            {
+              "angle": -59.99882131225243,
+              "start": 8.727238637701241,
+              "end": 9.283665791033142,
+              "color": "#77797c"
+            },
+            {
+              "angle": -44.999200929117194,
+              "start": 8.726547469011,
+              "end": 9.28375443170468,
+              "color": "#77797c"
+            }
+          ],
+          "speedBand": {
+            "radii": [
+              5.941349401145503,
+              7.055476142388761
+            ],
+            "domain": [
+              -210.00246546849564,
+              29.999276647368788
+            ],
+            "color": "",
+            "gap": 1.9992569395610928,
+            "palette": [
+              "#d4d4d5",
+              "#ccc5c7",
+              "#c7b4b8",
+              "#c4a4a7",
+              "#c19296",
+              "#c18185",
+              "#c37074",
+              "#c55c61",
+              "#ca464a",
+              "#d03233",
+              "#c72b2c",
+              "#be272e"
+            ]
+          },
+          "needle": {
+            "length": 6.126418595425633,
+            "halfWidth": 0.9281424552846653
+          },
+          "pointScale": 1.78248046875,
+          "costScale": 7.427001953125,
+          "fixedPOISlots": [
+            {
+              "angle": -28.18846511443883,
+              "distance": 8.726556143498497
+            },
+            {
+              "angle": -9.29956776335454,
+              "distance": 8.726787799287136
+            },
+            {
+              "angle": 9.589884148271006,
+              "distance": 8.726548451021838
+            },
+            {
+              "angle": 28.47693801438159,
+              "distance": 8.726860708575321
+            },
+            {
+              "angle": 47.364920163208694,
+              "distance": 8.7268159683659
+            },
+            {
+              "angle": 66.25648802986625,
+              "distance": 8.726556247766679
+            },
+            {
+              "angle": 85.14424033903906,
+              "distance": 8.726510285587992
+            },
+            {
+              "angle": 104.0342996039496,
+              "distance": 8.726545482403752
+            },
+            {
+              "angle": 122.9228323919027,
+              "distance": 8.726451081412142
+            }
+          ],
+          "speedLabels": [
+            {
+              "text": "0",
+              "x": -5.56951904296875,
+              "y": 4.08001708984375,
+              "angle": 42.9992467477049,
+              "size": 2.227895975112915,
+              "color": "#77797c"
+            },
+            {
+              "text": "34",
+              "x": 3.7891845703125,
+              "y": 5.74127197265625,
+              "angle": -42.9992467477049,
+              "size": 2.227895975112915,
+              "color": "#77797c"
+            }
+          ],
+          "speedRangeStyle": {
+            "rangeRadii": [
+              5.152485835843495,
+              5.245131578090105
+            ],
+            "quartileRadii": [
+              4.827247156059456,
+              5.570101431105341
+            ],
+            "quartileColor": "#c3c4c6"
+          }
+        },
+        "example": {
+          "relativeCost": 0.48343866079353076,
+          "speed": 0.4881752955922983,
+          "weekdayReach": 0.7941896251153003,
+          "weekendReach": 0.7396634898517065,
+          "poiValues": [
+            0.13464691331645903,
+            0.1795292177552787,
+            0.2479698097805244,
+            0.06367243570778958,
+            0.10350408982829844,
+            0.335491587499863,
+            0.39215303573189575,
+            0.311085817910873,
+            0.058630345813747084
+          ],
+          "speedSpread": [
+            0.6319650054763175,
+            0.5466014928095402,
+            0.42541661058433294,
+            0.363810337449043
+          ]
+        },
+        "encoding": "One gauge represents one candidate billboard plan. options provides the full fixed layout. The central radius is costScale × relativeCost. Map the speed needle linearly over speedBand.domain. Keep ticks at 0 and 34, with label baselines relative to the center. Coverage arcs extend proportionally to the left and right from the dividing boundary. At nine fixed positions, set each circle radius to pointScale × the corresponding poiValues entry. For the optional full-range and interquartile bands, use speed interval endpoints to draw narrow concentric annular sectors with fixed radii and colors.",
+        "input": "{ \"relativeCost\": number; \"speed\": number; \"weekdayReach\": number; \"weekendReach\": number; \"poiValues\": Array<number>; \"speedSpread\"?: [number, number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { relativeCost: number; speed: number; weekdayReach: number; weekendReach: number; poiValues: number[]; speedSpread?: [number,number,number,number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Four primary ratios range from 0 to 1. Nine point-of-interest radius ratios range from 0 to 0.8 so neighboring circles fit their slots. Optional speed summary descends from maximum to third quartile, first quartile and minimum.\",\"fields\":{\"poiValues\":{\"items\":{\"max\":0.8,\"min\":0.0,\"type\":\"number\"},\"maxItems\":9,\"minItems\":9,\"type\":\"array\"},\"relativeCost\":{\"max\":1.0,\"min\":0.0,\"type\":\"number\"},\"speed\":{\"max\":1.0,\"min\":0.0,\"type\":\"number\"},\"speedSpread\":{\"items\":[{\"max\":1.0,\"min\":0.0,\"type\":\"number\"},{\"max\":1.0,\"min\":0.0,\"type\":\"number\"},{\"max\":1.0,\"min\":0.0,\"type\":\"number\"},{\"max\":1.0,\"min\":0.0,\"type\":\"number\"}],\"nonIncreasing\":true,\"optional\":true,\"type\":\"tuple\"},\"weekdayReach\":{\"max\":1.0,\"min\":0.0,\"type\":\"number\"},\"weekendReach\":{\"max\":1.0,\"min\":0.0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty point-of-interest arrays.\",\"missing\":\"Omitting speedSpread removes the range and quartile bands. Other fields are required.\",\"null\":\"Reject\",\"zero\":\"Zero reach gives zero sweep for that arc. Zero cost or point-of-interest value gives zero radius. Speed 0 places the needle at its start angle.\"}},\"fields\":{\"poiValues\":{\"meaning\":\"Nine fixed point-of-interest radius ratios in paper order, public transit, education and research, housing, hotels, sports, everyday services, shopping, dining and automotive services\",\"unit\":\"Dimensionless display ratio\"},\"relativeCost\":{\"meaning\":\"Cost relative to a common reference across plans.\",\"unit\":\"Normalized cost\"},\"speed\":{\"meaning\":\"Mean speed position on the common scale.\",\"unit\":\"Normalized relative speed\"},\"speedSpread\":{\"meaning\":\"Normalized angular positions of maximum, third quartile, first quartile and minimum.\",\"unit\":\"Dimensionless display ratio\"},\"weekdayReach\":{\"meaning\":\"Weekday reach.\",\"unit\":\"Proportion\"},\"weekendReach\":{\"meaning\":\"Weekend reach.\",\"unit\":\"Proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "relativeCost": {
+            "type": "number",
+            "min": 0.0,
+            "max": 1.0
+          },
+          "speed": {
+            "type": "number",
+            "min": 0.0,
+            "max": 1.0
+          },
+          "weekdayReach": {
+            "type": "number",
+            "min": 0.0,
+            "max": 1.0
+          },
+          "weekendReach": {
+            "type": "number",
+            "min": 0.0,
+            "max": 1.0
+          },
+          "poiValues": {
+            "type": "array",
+            "minItems": 9,
+            "maxItems": 9,
+            "items": {
+              "type": "number",
+              "min": 0.0,
+              "max": 0.8
+            }
+          },
+          "speedSpread": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0.0,
+                "max": 1.0
+              },
+              {
+                "type": "number",
+                "min": 0.0,
+                "max": 1.0
+              },
+              {
+                "type": "number",
+                "min": 0.0,
+                "max": 1.0
+              },
+              {
+                "type": "number",
+                "min": 0.0,
+                "max": 1.0
+              }
+            ],
+            "nonIncreasing": true,
+            "optional": true
+          }
+        },
+        "constraints": "Four primary ratios range from 0 to 1. Nine point-of-interest radius ratios range from 0 to 0.8 so neighboring circles fit their slots. Optional speed summary descends from maximum to third quartile, first quartile and minimum.",
+        "states": {
+          "zero": "Zero reach gives zero sweep for that arc. Zero cost or point-of-interest value gives zero radius. Speed 0 places the needle at its start angle.",
+          "missing": "Omitting speedSpread removes the range and quartile bands. Other fields are required.",
+          "null": "Reject",
+          "empty": "Reject empty point-of-interest arrays."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "4151f1421203-p001-975c881fe7:1",
+        "referenceSource": {
+          "id": "4151f1421203-p001-975c881fe7:1",
+          "paper": "SmartAdP: Visual Analytics of Large-scale Taxi Trajectories for Selecting Billboard Locations",
+          "page": 1,
+          "figure": 1,
+          "panel": "D · C1 · plan #9"
+        },
+        "referenceRectangle": [
+          617,
+          38,
+          668,
+          92
+        ],
+        "bundle": "bundles/1c5e433bcff68d89e85807c8b5a250e053e61a8a7a624ef317aa51d1bf31d5ae.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "smartadp-dashboard",
+          "style": {},
+          "options": {
+            "frameSize": [
+              23.3,
+              23.3
+            ],
+            "center": [
+              11.6,
+              11.6
+            ],
+            "rim": 7.427001953125,
+            "lineWidth": 0.23399999737739563,
+            "circleColor": "#b1b242",
+            "reach": {
+              "radii": [
+                7.4271054030575385,
+                9.283447759453976
+              ],
+              "domain": [
+                -222.63719267934493,
+                -42.62964441557796
+              ],
+              "color": "#e8e7e6"
+            },
+            "reachColor": "#5aa9d9",
+            "divider": -90,
+            "ticks": [
+              {
+                "angle": -89.99811654669887,
+                "start": 8.354629522175253,
+                "end": 9.28363037610969,
+                "color": "#77797c"
+              },
+              {
+                "angle": -104.99778214799613,
+                "start": 8.72658460363681,
+                "end": 9.283520443519432,
+                "color": "#77797c"
+              },
+              {
+                "angle": -119.99954756812815,
+                "start": 8.726597785718285,
+                "end": 9.283513201467494,
+                "color": "#77797c"
+              },
+              {
+                "angle": -134.9990677224659,
+                "start": 8.726266940281059,
+                "end": 9.28347390260706,
+                "color": "#77797c"
+              },
+              {
+                "angle": -149.99939803973794,
+                "start": 8.726980878091327,
+                "end": 9.283400404070093,
+                "color": "#77797c"
+              },
+              {
+                "angle": -164.99937834312888,
+                "start": 8.354897636575142,
+                "end": 9.283454150235585,
+                "color": "#77797c"
+              },
+              {
+                "angle": -180,
+                "start": 8.726287841796875,
+                "end": 9.283294677734375,
+                "color": "#77797c"
+              },
+              {
+                "angle": -194.99989393222182,
+                "start": 8.72649067014429,
+                "end": 9.283422555583345,
+                "color": "#77797c"
+              },
+              {
+                "angle": -210.0006019602621,
+                "start": 8.726980878091327,
+                "end": 9.283400404070093,
+                "color": "#77797c"
+              },
+              {
+                "angle": -74.99803350570727,
+                "start": 8.726766278964229,
+                "end": 9.283702108232252,
+                "color": "#77797c"
+              },
+              {
+                "angle": -59.99882131225243,
+                "start": 8.727238637701241,
+                "end": 9.283665791033142,
+                "color": "#77797c"
+              },
+              {
+                "angle": -44.999200929117194,
+                "start": 8.726547469011,
+                "end": 9.28375443170468,
+                "color": "#77797c"
+              }
+            ],
+            "speedBand": {
+              "radii": [
+                5.941349401145503,
+                7.055476142388761
+              ],
+              "domain": [
+                -210.00246546849564,
+                29.999276647368788
+              ],
+              "color": "",
+              "gap": 1.9992569395610928,
+              "palette": [
+                "#d4d4d5",
+                "#ccc5c7",
+                "#c7b4b8",
+                "#c4a4a7",
+                "#c19296",
+                "#c18185",
+                "#c37074",
+                "#c55c61",
+                "#ca464a",
+                "#d03233",
+                "#c72b2c",
+                "#be272e"
+              ]
+            },
+            "needle": {
+              "length": 6.126418595425633,
+              "halfWidth": 0.9281424552846653
+            },
+            "pointScale": 1.78248046875,
+            "costScale": 7.427001953125,
+            "fixedPOISlots": [
+              {
+                "angle": -28.18846511443883,
+                "distance": 8.726556143498497
+              },
+              {
+                "angle": -9.29956776335454,
+                "distance": 8.726787799287136
+              },
+              {
+                "angle": 9.589884148271006,
+                "distance": 8.726548451021838
+              },
+              {
+                "angle": 28.47693801438159,
+                "distance": 8.726860708575321
+              },
+              {
+                "angle": 47.364920163208694,
+                "distance": 8.7268159683659
+              },
+              {
+                "angle": 66.25648802986625,
+                "distance": 8.726556247766679
+              },
+              {
+                "angle": 85.14424033903906,
+                "distance": 8.726510285587992
+              },
+              {
+                "angle": 104.0342996039496,
+                "distance": 8.726545482403752
+              },
+              {
+                "angle": 122.9228323919027,
+                "distance": 8.726451081412142
+              }
+            ],
+            "speedLabels": [
+              {
+                "text": "0",
+                "x": -5.56951904296875,
+                "y": 4.08001708984375,
+                "angle": 42.9992467477049,
+                "size": 2.227895975112915,
+                "color": "#77797c"
+              },
+              {
+                "text": "34",
+                "x": 3.7891845703125,
+                "y": 5.74127197265625,
+                "angle": -42.9992467477049,
+                "size": 2.227895975112915,
+                "color": "#77797c"
+              }
+            ],
+            "speedRangeStyle": {
+              "rangeRadii": [
+                5.152485835843495,
+                5.245131578090105
+              ],
+              "quartileRadii": [
+                4.827247156059456,
+                5.570101431105341
+              ],
+              "quartileColor": "#c3c4c6"
+            }
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "c291989e0bb4e92f433de1b68a91a9d29f478b50e74449c3244e42e269222f1d",
+        "imageSHA256": "85cf73f5f234e50bfde56a2e908e7e1bb0964d4a360e6565f4e8bf43842a9b4a"
+      }
+    }
+  }
+}

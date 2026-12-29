@@ -32,11 +32,11 @@ export function geoPropagationGeometry(d:GeoPropagationData){
   ||d.frame.some(v=>v<=0)||d.cell.some(v=>v<=0)||!Number.isInteger(d.columns)||d.columns<1||d.values.some(v=>v<0)
   ||d.positiveDomain[0]<=0||d.positiveDomain[1]<=d.positiveDomain[0]||!Object.hasOwn(GEO_PALETTES,d.palette)
   ||!Number.isInteger(d.selected)||!(d.selected===-1||(d.selected>=1&&d.selected<=d.values.length))||d.gridWidth<0||d.selectionWidth<0)
-  throw Error('请检查时间格数值、正值色阶范围、列数和当前时间；零值保留白色。');
+  throw Error('Check time cell values, positive color scale range, column count and current time. Zero remains white.');
  const rows=Math.ceil(d.values.length/d.columns),cells=d.values.map((value,i)=>({index:i+1,x:d.origin[0]+i%d.columns*d.cell[0],y:d.origin[1]+Math.floor(i/d.columns)*d.cell[1],width:d.cell[0],height:d.cell[1],value,fill:geoPropagationColor(value,d)}));
  const selected=d.selected===-1?null:cells[d.selected-1]!,pad=Math.max(d.gridWidth,d.selectionWidth)/2+1;
  const x=Math.min(0,d.origin[0]-pad),y=Math.min(0,d.origin[1]-pad),right=Math.max(d.frame[0],d.origin[0]+Math.min(d.columns,d.values.length)*d.cell[0]+pad),bottom=Math.max(d.frame[1],d.origin[1]+rows*d.cell[1]+pad);
- if(![x,y,right,bottom].every(finite))throw Error('时间网格尺寸超出可显示范围。');
+ if(![x,y,right,bottom].every(finite))throw Error('Time grid exceeds display range.');
  const edges=new Set<string>();
  for(let i=0;i<cells.length;i++){
   const c=i%d.columns,r=Math.floor(i/d.columns);

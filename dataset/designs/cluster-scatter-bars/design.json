@@ -1,0 +1,166 @@
+{
+  "designId": "cluster-scatter-bars",
+  "description": {
+    "label": "Scatterplot clusters · Mean deviation bars",
+    "checkedComponent": "ClusterScatterGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Independent bars on either side of a baseline show deviations of cluster means from overall means.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Multivariate statistical summary of one scatterplot cluster."
+      },
+      "fields": {
+        "colors": {
+          "evidence": "observed",
+          "meaning": "Bar colors observed in the source window.",
+          "unit": "RGB"
+        },
+        "departures": {
+          "evidence": "observed",
+          "meaning": "Signed difference in display units for each variable, computed as the cluster mean minus the overall mean.",
+          "unit": "Relative scale"
+        },
+        "originalCluster": {
+          "evidence": "unknown",
+          "meaning": "Whether the alternatives shown derive from the same original cluster or record.",
+          "unit": null
+        },
+        "originalNormalization": {
+          "evidence": "unknown",
+          "meaning": "Exact calibration from original statistics to plot coordinates.",
+          "unit": null
+        },
+        "originalRows": {
+          "evidence": "unknown",
+          "meaning": "Original scatterplot observations, cluster counts, and actual statistics.",
+          "unit": null
+        },
+        "originalVariableIds": {
+          "evidence": "unknown",
+          "meaning": "Original variable and physical units represented by each illustrated slot.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Bar endpoint height and side of baseline",
+          "evidence": "paper",
+          "fields": [
+            "departures",
+            "colors"
+          ],
+          "mapping": "Each bar represents one variable. Distance from zero shows deviation magnitude and side indicates sign."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Published titles, panel numbers, and statistical table values provide context. The baseline is a comparison reference.",
+          "role": "Chart title and baseline"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Cluster-Based Visual Abstraction for Multivariate Scatterplots",
+          "page": 7,
+          "figure": 6,
+          "pdfSha256": "ed7d039a1adf4e79e134c86644655db1d60f47fd69822d7d8c6288756f8a598d"
+        },
+        {
+          "paper": "Cluster-Based Visual Abstraction for Multivariate Scatterplots",
+          "page": 12,
+          "figure": "table 2",
+          "pdfSha256": "ed7d039a1adf4e79e134c86644655db1d60f47fd69822d7d8c6288756f8a598d"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "cluster-scatter-bars",
+        "options": {},
+        "example": {
+          "departures": [
+            0.0331,
+            0.2517,
+            0.0312,
+            0.0408,
+            -0.0769,
+            -0.153,
+            0.025,
+            0.0528
+          ]
+        },
+        "encoding": "Summarize one cluster in a multivariate scatterplot using deviation bars.\nArrange variable-colored bars at equal horizontal intervals in input order. Extend each from y=0 to −100×deviation, upward for positive and downward for negative values. Use a black baseline and expand the viewBox with bar height.\nArrange variable-colored bars at equal horizontal intervals in input order. Extend each from y=0 to −100×deviation, upward for positive and downward for negative values. Use a black baseline and expand the viewBox with bar height. Exclude the external legend, variable annotations, and selection indicators from this reference layout.\nUse fixed width 106, bar pitch 12.5, and bar width 11.5. The horizontal axis runs from x=3 to x=103. Fix the baseline and side margins and extend the height according to the largest deviation. Use the eight fixed bar colors #3276a9, #f47c34, #fab17c, #479d47, #90cc8e, #ca3435, #f59192, #9fbcdd.\nScope. The eight individual variable bars in Figure 6(c). Bar height represents deviation of the cluster mean from the full dataset mean. The zero baseline separates positive values above from negative values below.",
+        "input": "{ \"departures\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { departures: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Exactly 8 values in [−0.5,0.5]. Use the same variable order and normalization reference across the batch.\",\"fields\":{\"departures\":{\"items\":{\"max\":0.5,\"min\":-0.5,\"type\":\"number\"},\"maxItems\":8,\"minItems\":8,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero deviation lies on the reference line with no positive or negative area on that axis.\"}},\"fields\":{\"departures\":{\"meaning\":\"Signed deviation of the cluster mean from the reference distribution in the original variable order\",\"unit\":\"Normalized deviation\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "departures": {
+            "type": "array",
+            "minItems": 8,
+            "maxItems": 8,
+            "items": {
+              "type": "number",
+              "min": -0.5,
+              "max": 0.5
+            }
+          }
+        },
+        "constraints": "Exactly 8 values in [−0.5,0.5]. Use the same variable order and normalization reference across the batch.",
+        "states": {
+          "zero": "Zero deviation lies on the reference line with no positive or negative area on that axis.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "ed7d039a1adf-p007-9bc6b6c06f:3",
+        "referenceSource": {
+          "id": "ed7d039a1adf-p007-9bc6b6c06f:3",
+          "paper": "Cluster-Based Visual Abstraction for Multivariate Scatterplots",
+          "page": 7,
+          "figure": 6,
+          "panel": "c"
+        },
+        "referenceRectangle": [
+          55,
+          238,
+          249,
+          320
+        ],
+        "bundle": "bundles/f3a9b76dd36dd6867f79a2cfbc628afd998b23ecb211b872ac74e0818b23fcea.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "cluster-scatter-bars",
+          "style": {
+            "values": {
+              "mode": "bars",
+              "colors": [
+                "#3276a9",
+                "#f47c34",
+                "#fab17c",
+                "#479d47",
+                "#90cc8e",
+                "#ca3435",
+                "#f59192",
+                "#9fbcdd"
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "f24834cb80a39f714ef5eda5a8f91f5530b541d1301e58929b00dcad8cd75903",
+        "imageSHA256": "bb948de95259053bbf54c3261c42601b7494c7649c04b29169f2924760674312"
+      }
+    }
+  }
+}

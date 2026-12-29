@@ -15,5 +15,5 @@ watchPostEffect(()=>{
 
 <template>
   <canvas ref="canvas" :width="data.frame[0]" :height="data.frame[1]" role="img"
-    aria-label="Q-ball 扩散幅值的球面 Voronoi 字典" class="qball-raw" />
+    aria-label="Spherical Voronoi dictionary of Q-ball diffusion amplitudes" class="qball-raw" />
 </template>

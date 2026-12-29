@@ -14,7 +14,7 @@ const id = useId();
 </script>
 
 <template>
-  <svg viewBox="-100 -95 200 190" role="img" aria-label="二维对称张量 glyph" data-symmetric-tensor>
+  <svg viewBox="-100 -95 200 190" role="img" aria-label="Two-dimensional symmetric tensor glyph" data-symmetric-tensor>
     <defs>
       <clipPath :id="`${id}-panel`"><rect x="-100" :y="-panelHeight/2" width="200" :height="panelHeight" /></clipPath>
       <clipPath :id="`${id}-body`"><path :d="geometry.body" /></clipPath>

@@ -1,0 +1,422 @@
+{
+  "designId": "nftracer-stakeholder",
+  "description": {
+    "label": "NFTracer · Stakeholder co-occurrence",
+    "checkedComponent": "NFTracerStakeholderGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Compares the counts of three types of participants shared by two NFT projects alongside their time-series correlations.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Co-occurrence and correlation of holders, buyers and sellers across a pair of NFT projects over the selected period."
+      },
+      "fields": {
+        "display.display": {
+          "evidence": "observed",
+          "meaning": "Estimates of sector radii, arc extents, colors or proportions for each category in the published figure.",
+          "unit": "Display units"
+        },
+        "display.variant": {
+          "evidence": "paper",
+          "meaning": "The final split-ring arc design, a split rose chart or a nested pie chart.",
+          "unit": null
+        },
+        "options.countAtFullRadius": {
+          "evidence": "implementation",
+          "meaning": "Total participant count corresponding to full size, specified by the caller.",
+          "unit": "People"
+        },
+        "options.sizeScaling": {
+          "evidence": "implementation",
+          "meaning": "New records can encode the total count by area or radius.",
+          "unit": null
+        },
+        "originalAlternativeCorrelations": {
+          "evidence": "unknown",
+          "meaning": "Exact original correlations for each role in the alternative designs.",
+          "unit": null
+        },
+        "originalAlternativeCounts": {
+          "evidence": "unknown",
+          "meaning": "Original absolute counts in the alternatives and whether they reuse all the records from A.",
+          "unit": null
+        },
+        "originalCountScale": {
+          "evidence": "unknown",
+          "meaning": "Exact calibration of overall size to total count in the paper.",
+          "unit": null
+        },
+        "originalTimeSeries": {
+          "evidence": "unknown",
+          "meaning": "Original time series and time window.",
+          "unit": null
+        },
+        "originalTransactionRows": {
+          "evidence": "unknown",
+          "meaning": "Original transaction rows and their mapping to project identifiers.",
+          "unit": null
+        },
+        "record.correlations": {
+          "evidence": "paper",
+          "meaning": "Time-series correlation by role, with explicit unknowns allowed.",
+          "unit": "−1 to 1"
+        },
+        "record.counts": {
+          "evidence": "paper",
+          "meaning": "Counts of participants common to both projects, broken down by holders, buyers and sellers.",
+          "unit": "People"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Role partitions and size",
+          "evidence": "paper",
+          "fields": [
+            "record.counts",
+            "display.variant",
+            "display.display",
+            "options.countAtFullRadius",
+            "options.sizeScaling"
+          ],
+          "mapping": "In the final design, the radii of three equal-angle sectors on the right show the proportions of the roles. Overall size shows participant count. Proportions and scales in the alternatives come solely from figure observations. New records can specify proportional area or radius."
+        },
+        {
+          "channel": "Arc angle, radial extent and color indicating sign",
+          "evidence": "paper",
+          "fields": [
+            "record.correlations",
+            "display.variant",
+            "display.display"
+          ],
+          "mapping": "In the final design, absolute correlations determine the lengths of three arcs in the left half. Alternatives use radial extent. Red indicates positive correlation and blue negative."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Six printed values and their leaders explain the final example. External labels are separate from the ring's data arcs.",
+          "role": "Published labels and connectors"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "<i>NFTracer</i>: Tracing NFT Impact Dynamics in Transaction-Flow Substitutive Systems With Visual Analytics",
+          "page": 12,
+          "figure": 10,
+          "pdfSha256": "ed99b02a2e7ecfcc29ed66bf76d518769c8d720ef9be66378decb698bbcb3ceb"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "nftracer-stakeholder",
+        "propsType": "{ record: { \"counts\": { \"holder\": number | null; \"buyer\": number | null; \"seller\": number | null }; \"correlations\": { \"holder\": number | null; \"buyer\": number | null; \"seller\": number | null } } | null; context: { variant: \"nested-pie\" | \"split-rose\" | \"split-arcs\"; parameters: { \"countAtFullRadius\": number; \"sizeScaling\": \"area\" | \"radius\" } }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "counts": {
+              "holder": 282,
+              "buyer": 470,
+              "seller": 460
+            },
+            "correlations": {
+              "holder": 0.97,
+              "buyer": 0.63,
+              "seller": 0.64
+            }
+          },
+          "context": {
+            "variant": "nested-pie",
+            "parameters": {
+              "countAtFullRadius": 1600,
+              "sizeScaling": "area"
+            }
+          }
+        },
+        "domain": {
+          "constraints": "Known correlations for the three roles lie in −1–1. Layout choice, size reference and source viewport are independent. Use the retained main-text example without interpreting fitted appearances as counts. When all counts are known their sum cannot exceed the positive integer scale. Never infer total headcount from partial counts.",
+          "fields": {
+            "record": {
+              "fields": {
+                "correlations": {
+                  "fields": {
+                    "buyer": {
+                      "max": 1,
+                      "min": -1,
+                      "nullable": true,
+                      "type": "number"
+                    },
+                    "holder": {
+                      "max": 1,
+                      "min": -1,
+                      "nullable": true,
+                      "type": "number"
+                    },
+                    "seller": {
+                      "max": 1,
+                      "min": -1,
+                      "nullable": true,
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                },
+                "counts": {
+                  "fields": {
+                    "buyer": {
+                      "max": 900,
+                      "min": 0,
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "holder": {
+                      "max": 900,
+                      "min": 0,
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "seller": {
+                      "max": 900,
+                      "min": 0,
+                      "nullable": true,
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "nullable": true,
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {
+                "parameters": {
+                  "fields": {
+                    "countAtFullRadius": {
+                      "max": 2300,
+                      "min": 1300,
+                      "type": "integer"
+                    },
+                    "sizeScaling": {
+                      "type": "enum",
+                      "values": [
+                        "area",
+                        "radius"
+                      ]
+                    }
+                  },
+                  "type": "object"
+                },
+                "variant": {
+                  "type": "enum",
+                  "values": [
+                    "nested-pie",
+                    "split-rose",
+                    "split-arcs"
+                  ]
+                }
+              }
+            }
+          },
+          "relativeCaps": [
+            {
+              "maxFrom": [
+                "context",
+                "parameters",
+                "countAtFullRadius"
+              ],
+              "paths": [
+                [
+                  "record",
+                  "counts",
+                  "*"
+                ]
+              ],
+              "skipUnknown": true,
+              "sum": true
+            }
+          ],
+          "states": {
+            "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them.",
+            "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+            "null": "An entire record or individual entries may be explicitly unknown.",
+            "zero": "Zero correlation omits its arc. Zero size gives no person marks."
+          }
+        },
+        "fields": {
+          "context.parameters": {
+            "meaning": "Shared reference headcount for radius and sizing convention.",
+            "unit": "Headcounts and categories"
+          },
+          "record": {
+            "meaning": "Counts and signed correlations for three roles.",
+            "unit": "Headcounts and correlations from −1 to 1"
+          },
+          "context.variant": {
+            "meaning": "Three existing layouts.",
+            "unit": "Category"
+          }
+        },
+        "encoding": "Compare the distribution of NFT holders, buyers and sellers by count and their signed correlations.\nSelect the annular arc or rose length encoding for correlations and the sector layout for counts.\nTotal count controls overall scale and population share sets the radial extent of each slot. Absolute correlation determines arc length or radial size. Use red for positive and blue for negative.\nUse square-root radius scaling for the area convention and linear scaling for the radius convention.\nArrange role-colored statistics and signed correlation marks in one circular panel according to the selected layout.\nScope. The left cell of Fig. 10(A) and the left and right cells of (B) show split arcs, a split rose and a concentric pie respectively. Use the printed values from A as a common editable example. The exact source data for the other two are unknown. The public example uses the right-hand layout of the anchor frame.\nAdditional rendering rules. Order roles holder, buyer, seller, indexing i from 0. Measure clockwise from the right. Let R be half the scaled outer diameter. In the concentric pie start at −90° and allocate angles by count. Use outer ring radii 0.79R to R and inner radius 0.78R×|correlation|. On the right of the split layouts allocate 60° per slot starting at −90° and interpolate radius from 0.29R to R by count/maximum count. In the split rose use the same scale with |correlation| for mirrored slots on the left. For split arcs use radius (0.38+0.265i)R and width 0.175R for ring i. Sweep a fraction |correlation| of the full arc in decreasing angle from a=256°+3°i toward 360°−a. Use RGB(250,29,57) for positive, (36,165,242) for negative and (238,238,238) for tracks. Fixed calibration {\"layout\":{\"frame\":[264,258],\"center\":[131.42606725,128.49582868],\"radius\":124.4}}"
+      },
+      "domain": {
+        "fields": {
+          "variant": {
+            "type": "enum",
+            "values": [
+              "nested-pie",
+              "split-rose",
+              "split-arcs"
+            ]
+          },
+          "record": {
+            "type": "object",
+            "fields": {
+              "counts": {
+                "type": "object",
+                "fields": {
+                  "holder": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 900,
+                    "nullable": true
+                  },
+                  "buyer": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 900,
+                    "nullable": true
+                  },
+                  "seller": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 900,
+                    "nullable": true
+                  }
+                }
+              },
+              "correlations": {
+                "type": "object",
+                "fields": {
+                  "holder": {
+                    "type": "number",
+                    "min": -1,
+                    "max": 1,
+                    "nullable": true
+                  },
+                  "buyer": {
+                    "type": "number",
+                    "min": -1,
+                    "max": 1,
+                    "nullable": true
+                  },
+                  "seller": {
+                    "type": "number",
+                    "min": -1,
+                    "max": 1,
+                    "nullable": true
+                  }
+                }
+              }
+            },
+            "nullable": true
+          },
+          "options": {
+            "type": "object",
+            "fields": {
+              "countAtFullRadius": {
+                "type": "integer",
+                "min": 1300,
+                "max": 2300
+              },
+              "sizeScaling": {
+                "type": "enum",
+                "values": [
+                  "area",
+                  "radius"
+                ]
+              }
+            }
+          }
+        },
+        "constraints": "Known correlations for the three roles lie in −1–1. Layout choice, size reference and source viewport are independent. Use the retained main-text example without interpreting fitted appearances as counts. When all counts are known their sum cannot exceed the positive integer scale. Never infer total headcount from partial counts.",
+        "states": {
+          "zero": "Zero correlation omits its arc. Zero size gives no person marks.",
+          "null": "An entire record or individual entries may be explicitly unknown.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them."
+        },
+        "relativeCaps": [
+          {
+            "paths": [
+              [
+                "record",
+                "counts",
+                "*"
+              ]
+            ],
+            "maxFrom": [
+              "options",
+              "countAtFullRadius"
+            ],
+            "sum": true,
+            "skipUnknown": true
+          }
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "ed99b02a2e7e-p012-e0e56751bb:3",
+        "referenceSource": {
+          "id": "ed99b02a2e7e-p012-e0e56751bb:3",
+          "paper": "<i>NFTracer</i>: Tracing NFT Impact Dynamics in Transaction-Flow Substitutive Systems With Visual Analytics",
+          "page": 12,
+          "figure": 10,
+          "panel": "B right"
+        },
+        "referenceRectangle": [
+          468,
+          70,
+          632,
+          231
+        ],
+        "bundle": "bundles/1dd4a89ae45fe617755b86abe4bb3a46ca8d8f040e3db999a0c0d4f67386e49a.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "nftracer-stakeholder",
+          "style": {
+            "data": {
+              "layout": {
+                "frame": [
+                  264,
+                  258
+                ],
+                "center": [
+                  131.42606725304617,
+                  128.49582867758022
+                ],
+                "radius": 124.40000000000018
+              },
+              "inputKind": "record"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "85660d4e3e37f7564abd4d05132c421b41b74f759195848b6dc890f92310244d",
+        "imageSHA256": "fa9e0bcaec895c3fe22e51277aa0cc33eec254d938b4c0d64fedd0ca13242e7a",
+        "recordKeys": [
+          "variant",
+          "record",
+          "options"
+        ]
+      }
+    }
+  }
+}

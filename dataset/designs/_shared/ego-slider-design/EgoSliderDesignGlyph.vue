@@ -21,13 +21,13 @@ const snapshotSize = computed(() => 'radius' in props.values
 
 <template>
   <svg v-if="'amount' in values" :viewBox="`-8 ${-transitionHeight} 116 ${2*transitionHeight}`"
-    role="img" aria-label="egoSlider 转移 glyph">
+    role="img" aria-label="egoSlider transition glyph">
     <line v-for="(stroke, i) in strokes" :key="i" :data-ego-stroke="i"
       :x1="stroke.x1" :x2="stroke.x2" :y1="stroke.y1" :y2="stroke.y2"
       :stroke-width="stroke.width" :stroke="stroke.color" :stroke-dasharray="stroke.dash ? '3 3' : undefined" />
   </svg>
   <svg v-else :viewBox="`${-snapshotSize} ${-snapshotSize} ${2*snapshotSize} ${2*snapshotSize}`"
-    role="img" aria-label="egoSlider 备选快照 glyph">
+    role="img" aria-label="egoSlider alternative snapshot glyph">
     <g :opacity="values.mode === 'opacity' ? Math.min(1, Math.max(0, values.density)) : 1">
       <template v-for="sector in sectors" :key="sector.index">
         <circle v-if="sectors.length === 1" :r="outer"

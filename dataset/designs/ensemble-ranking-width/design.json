@@ -1,0 +1,177 @@
+{
+  "designId": "ensemble-ranking-width",
+  "description": {
+    "label": "EnsembleLens · Score-scaled row widths",
+    "checkedComponent": "EnsembleRankingGlyph.vue",
+    "verifiedInstances": 6,
+    "semantics": {
+      "summary": "A single record in an outlier ranking with row width adjusted by score.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One data point in an outlier ranking and its four attributes."
+      },
+      "fields": {
+        "attributes[]": {
+          "evidence": "observed",
+          "meaning": "Normalized color scale proxies for the four features relative to their means, recovered separately for each design from printed fills.",
+          "unit": "Color scale position from −1 to 1"
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Selects the design that adjusts row width by score.",
+          "unit": null
+        },
+        "score": {
+          "evidence": "observed",
+          "meaning": "The six example outlier scores are legible in Figure 6(b). All three designs share the record.",
+          "unit": "Dimensionless score"
+        },
+        "sourceEvidence.rawFeatures": {
+          "evidence": "unknown",
+          "meaning": "Four original features, their units, the record ID in the original dataset and rank variance across detectors.",
+          "unit": null
+        },
+        "sourceScore": {
+          "evidence": "observed",
+          "meaning": "Baseline score printed for the same record in the table design.",
+          "unit": "Dimensionless score"
+        },
+        "width": {
+          "evidence": "observed",
+          "meaning": "Visible source row width used as the baseline before score changes.",
+          "unit": "Source pixels"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Blue–white–red fill of each attribute block",
+          "evidence": "paper",
+          "fields": [
+            "attributes[]"
+          ],
+          "mapping": "Blue indicates a value below the mean, white the mean and red a value above the mean. Darker colors indicate greater deviations."
+        },
+        {
+          "channel": "Total row width shared by four blocks",
+          "evidence": "paper",
+          "fields": [
+            "score",
+            "sourceScore",
+            "width"
+          ],
+          "mapping": "The paper encodes outlier score by total row width. The component starts from the source width of this row and adjusts it as the score rises or falls."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Row order, labels, color keys and borders aid reading. In the single-row rendering, marks receive fields for the current sample only.",
+          "role": "List context, column headers, external color key and column borders"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "EnsembleLens: Ensemble-based Visual Exploration of Anomaly Detection Algorithms with Multidimensional Data",
+          "page": 7,
+          "figure": 6,
+          "pdfSha256": "e53f4a04ab2d739026c651ca8bd54d69682b7233233973a6159fd6b94c28b971"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ensemble-ranking-width",
+        "options": {},
+        "example": {
+          "attributes": [
+            -0.6625,
+            -0.5088,
+            0.6487,
+            0.25
+          ],
+          "height": 23.0,
+          "score": 0.91
+        },
+        "encoding": "Show one outlier ranking record with total row width varying by score.\nMap each normalized deviation to the existing blue–white–red scale, blue for negative, near-white for zero, and red for positive. Interpolate between adjacent RGB stops.\nUse a common height for the colored marks. The mapping from rank variance to pixels is supplied upstream.\nCompute total width W = source width + 165 × (score − sourceScore). Divide it into four equal segments and place a color block at each segment start with width equal to segment width minus the fixed gap.\nRetain gaps between equal-width blocks and adjust total width according to score change from the source anchor. Fix the start position. Each record provides its row’s display height. Expand the evaluation viewBox to fit the colored strips’ actual bounds. Preserve the fixed layout for source data coordinates, strokes, and table marks. Keep the source image’s viewBox fixed.\nScope. One row of Figure 6(c). Deviation color represents each feature, row height shows rank variation, and total width reflects anomaly score.\nAdditional rendering rules. Space color stops equally over [−1,1] with white at zero. Interpolate linearly per channel between consecutive stops, round to the nearest integer, and clamp out-of-range values to the nearest endpoint. Fixed calibration {\"rgb\":[[105,173,213],[138,190,222],[177,210,233],[211,227,240],[255,255,255],[246,202,156],[239,177,106],[237,148,73],[253,61,73]]}",
+        "input": "{ \"attributes\": Array<number>; \"height\": number; \"score\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { attributes: number[]; height: number; score: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply four feature colors in source column order. Fix column labels and frame. Sample finite relative readings.\",\"fields\":{\"attributes\":{\"items\":{\"max\":1,\"min\":-1,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"height\":{\"max\":34,\"min\":0,\"type\":\"number\"},\"score\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Use near-white at zero deviation. Zero row height hides colored bars. Grid lines and score labels remain in their fixed layout.\"}},\"fields\":{\"attributes\":{\"meaning\":\"Signed normalized deviations of four features per row in source column order\",\"unit\":\"Color scale position from −1 to 1\"},\"height\":{\"meaning\":\"Displayed row height, originally encoding stability of outlier rank across models\",\"unit\":\"Display length\"},\"score\":{\"meaning\":\"Outlier score for this record\",\"unit\":\"Normalized score 0–1\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "attributes": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": -1,
+              "max": 1
+            }
+          },
+          "height": {
+            "type": "number",
+            "min": 0,
+            "max": 34
+          },
+          "score": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Supply four feature colors in source column order. Fix column labels and frame. Sample finite relative readings.",
+        "states": {
+          "zero": "Use near-white at zero deviation. Zero row height hides colored bars. Grid lines and score labels remain in their fixed layout.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e53f4a04ab2d-p007-aa591418e3:13",
+        "referenceSource": {
+          "id": "e53f4a04ab2d-p007-aa591418e3:13",
+          "paper": "EnsembleLens: Ensemble-based Visual Exploration of Anomaly Detection Algorithms with Multidimensional Data",
+          "page": 7,
+          "figure": 6,
+          "panel": "c"
+        },
+        "referenceRectangle": [
+          16,
+          251,
+          204,
+          274
+        ],
+        "bundle": "bundles/b1b9cdc3b6c941e97f7c898308c57a6f1f8353c2fa282638912cbca0d60981d0.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ensemble-ranking-width",
+          "style": {
+            "data": {
+              "mode": "width",
+              "frame": [
+                205,
+                25
+              ],
+              "left": 3,
+              "top": 1,
+              "width": 200,
+              "gap": 1.15,
+              "sourceScore": 0.91
+            },
+            "autoExtent": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "64f3236035599b1b557c4f95e6fbd6f227921d8ed314c1bca2a4da85a299d1e0",
+        "imageSHA256": "61efb69de5acc92eb067f431d3c8ee53a7d2d5c467d976fcbd2a3c326b2cb963"
+      }
+    }
+  }
+}

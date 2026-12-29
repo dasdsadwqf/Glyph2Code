@@ -1,0 +1,438 @@
+{
+  "designId": "qball-odf",
+  "description": {
+    "label": "Q-ball · Orientation distribution",
+    "checkedComponent": "QBallOdfGlyph.vue",
+    "verifiedInstances": 128,
+    "semantics": {
+      "summary": "An even-degree spherical harmonic expansion generates the antipodally symmetric orientation distribution surface of a dictionary atom. Local coefficients estimated from the published figure control the current surface.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One ODF dictionary atom trained under Group 2, trun1 in Fig. 10. The paper shows its projection onto spherical harmonic basis functions."
+      },
+      "fields": {
+        "data.center": {
+          "evidence": "observed",
+          "meaning": "Display center fitted within the source window.",
+          "unit": "Layout pixels"
+        },
+        "data.coefficients[]": {
+          "evidence": "inferred",
+          "meaning": "45 local real spherical harmonic coefficients estimated from the published projection and colors. Degree l takes 0, 2, 4, 6 and 8, with order m ranging from −l through +l at each degree. The authors' original coefficients are unavailable.",
+          "unit": "Normalized display amplitude"
+        },
+        "data.frame": {
+          "evidence": "observed",
+          "meaning": "Canvas width and height for the source window's display proxy.",
+          "unit": "Layout pixels"
+        },
+        "data.gain": {
+          "evidence": "implementation",
+          "meaning": "Overall display multiplier for the local surface.",
+          "unit": "Scale factor"
+        },
+        "data.scale": {
+          "evidence": "observed",
+          "meaning": "Fitted scale mapping local field intensity to the dimensions of the original layout.",
+          "unit": "Layout pixels per unit of display amplitude"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Antipodally symmetric orientation distribution shape",
+          "evidence": "paper",
+          "fields": [
+            "data.coefficients[]"
+          ],
+          "mapping": "The paper shows an ODF dictionary atom in a spherical harmonic basis. Even-degree harmonics make the shape symmetric in opposite directions."
+        },
+        {
+          "channel": "Radial length of the local surface",
+          "evidence": "implementation",
+          "fields": [
+            "data.coefficients[]",
+            "data.scale",
+            "data.gain"
+          ],
+          "mapping": "Sum the 45 local spherical harmonic terms in each direction. Multiply the absolute expansion value by the display scale and gain to obtain radial length. Coefficient order and phase follow the local basis."
+        },
+        {
+          "channel": "Local diverging color scale",
+          "evidence": "implementation",
+          "fields": [
+            "data.coefficients[]"
+          ],
+          "mapping": "Normalize by the surface's maximum absolute value, using 0.01 as the denominator if the maximum is below 0.01. Negative values trend toward warm colors and positive values toward cool colors."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Compute normals and brightness locally from the triangular mesh to reveal surface relief.",
+          "role": "Lighting intensity and highlights"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Multiple dictionary atoms appear side by side. Project window numbers locate the corresponding publication crops.",
+          "role": "Panel position and background"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Sparse q-ball imaging towards efficient visual exploration of HARDI data",
+          "page": 3,
+          "figure": 10
+        },
+        {
+          "paper": "Sparse q-ball imaging towards efficient visual exploration of HARDI data",
+          "page": 8,
+          "figure": 10
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "qball-odf",
+        "options": {},
+        "example": {
+          "coefficients": [
+            -0.625241,
+            -0.2308295,
+            0.3497219,
+            -0.2860717,
+            0.07822,
+            -0.3995255,
+            0.2530326,
+            -0.126655,
+            -0.0977839,
+            -0.1899723,
+            0.0508942,
+            0.1194481,
+            0.0050339,
+            0.1374038,
+            -0.1425741,
+            -0.1792785,
+            0.351791,
+            -0.3953597,
+            0.5815774,
+            -0.0778744,
+            -0.0539826,
+            0.0301028,
+            -0.0815508,
+            -0.1924416,
+            0.1873384,
+            -0.07643,
+            0.2557312,
+            0.2603299,
+            -0.393584,
+            0.4282938,
+            0.4404631,
+            -0.5189549,
+            0.0166401,
+            0.070564,
+            0.0429577,
+            -0.1004157,
+            0.0516586,
+            0.1000352,
+            -0.042236,
+            -0.0272673,
+            -0.0266523,
+            0.3853967,
+            -0.0703767,
+            -0.0129995,
+            0.21089
+          ]
+        },
+        "encoding": "Show the orientation distribution of one diffusion dictionary atom as an antipodally symmetric spherical harmonic surface.\nCompute the weighted sum of basis functions in each direction. Use sine for negative m and cosine for nonnegative m, with associated Legendre functions and real spherical harmonic normalization. The surface radius equals the absolute weighted sum times the base scale and gain. Normalize each signed directional value by the maximum absolute value for coloring, with cool green-blue for positive values and warm orange for negative values.\nForm a triangular mesh with 96 azimuthal and 48 polar steps. Use a fixed view and depth testing to select the front surface. Face normals determine shading and highlights. Retain the frame and pixel scale of the qualifying reference. Reversing the sign can preserve the silhouette while changing the colors. The canvas retains the original window's fixed viewing range. The revised viewport expands to cover projected bounds for valid records without changing the viewing direction or display scale.\nScope. The antipodally symmetric ODF in Fig. 10 uses even-order spherical harmonics through order eight. Radius and color encode surface magnitude and sign. Scoring covers only perturbations of coefficients near the reference.\nAdditional rendering rules. Keep the orientation fixed with no further rotation. Multiply each unit direction by the absolute field value, scale and gain to obtain (x,y,z). Screen position is the center plus (x,y), with larger z in front. For lighting, take the dot product of the unit normal and (0.42,−0.58,0.70), clamped to a minimum of zero. Map the signed field value divided by the maximum absolute field value to the color scale. Use the original frame as the minimum and expand it to fit the projection. Fixed calibration {\"frame\":[403,406],\"center\":[201.5,203.0],\"scale\":150.75,\"gain\":1}. Canvas refers to the original drawing method. Follow the common SVG output convention for this task, using local projected facets or line segments.",
+        "input": "{ \"coefficients\": [number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { coefficients: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"45 coefficients follow the even real spherical harmonic order through degree eight. Vary each independently around its public display estimate. The domain follows the fitted shape and keeps it fully visible.\",\"fields\":{\"coefficients\":{\"items\":[{\"max\":-0.591241,\"min\":-0.6592410000000001,\"type\":\"number\"},{\"max\":-0.1968295,\"min\":-0.2648295,\"type\":\"number\"},{\"max\":0.38372189999999995,\"min\":0.3157219,\"type\":\"number\"},{\"max\":-0.2520717,\"min\":-0.32007169999999996,\"type\":\"number\"},{\"max\":0.11222,\"min\":0.044219999999999995,\"type\":\"number\"},{\"max\":-0.36552549999999995,\"min\":-0.4335255,\"type\":\"number\"},{\"max\":0.28703259999999997,\"min\":0.2190326,\"type\":\"number\"},{\"max\":-0.09265499999999999,\"min\":-0.160655,\"type\":\"number\"},{\"max\":-0.0637839,\"min\":-0.1317839,\"type\":\"number\"},{\"max\":-0.1559723,\"min\":-0.2239723,\"type\":\"number\"},{\"max\":0.0848942,\"min\":0.016894199999999998,\"type\":\"number\"},{\"max\":0.1534481,\"min\":0.0854481,\"type\":\"number\"},{\"max\":0.0390339,\"min\":-0.0289661,\"type\":\"number\"},{\"max\":0.1714038,\"min\":0.10340379999999999,\"type\":\"number\"},{\"max\":-0.1085741,\"min\":-0.1765741,\"type\":\"number\"},{\"max\":-0.1452785,\"min\":-0.2132785,\"type\":\"number\"},{\"max\":0.385791,\"min\":0.31779100000000005,\"type\":\"number\"},{\"max\":-0.36135969999999995,\"min\":-0.4293597,\"type\":\"number\"},{\"max\":0.6155774,\"min\":0.5475774,\"type\":\"number\"},{\"max\":-0.043874399999999994,\"min\":-0.1118744,\"type\":\"number\"},{\"max\":-0.019982599999999996,\"min\":-0.0879826,\"type\":\"number\"},{\"max\":0.0641028,\"min\":-0.0038972000000000034,\"type\":\"number\"},{\"max\":-0.047550800000000004,\"min\":-0.11555080000000001,\"type\":\"number\"},{\"max\":-0.1584416,\"min\":-0.2264416,\"type\":\"number\"},{\"max\":0.2213384,\"min\":0.15333839999999999,\"type\":\"number\"},{\"max\":-0.042429999999999995,\"min\":-0.11043,\"type\":\"number\"},{\"max\":0.28973119999999997,\"min\":0.2217312,\"type\":\"number\"},{\"max\":0.29432990000000003,\"min\":0.2263299,\"type\":\"number\"},{\"max\":-0.359584,\"min\":-0.42758399999999996,\"type\":\"number\"},{\"max\":0.4622938,\"min\":0.3942938,\"type\":\"number\"},{\"max\":0.4744631,\"min\":0.40646309999999997,\"type\":\"number\"},{\"max\":-0.48495489999999997,\"min\":-0.5529549,\"type\":\"number\"},{\"max\":0.05064010000000001,\"min\":-0.0173599,\"type\":\"number\"},{\"max\":0.104564,\"min\":0.036564,\"type\":\"number\"},{\"max\":0.0769577,\"min\":0.008957699999999999,\"type\":\"number\"},{\"max\":-0.0664157,\"min\":-0.1344157,\"type\":\"number\"},{\"max\":0.0856586,\"min\":0.017658599999999997,\"type\":\"number\"},{\"max\":0.13403520000000002,\"min\":0.0660352,\"type\":\"number\"},{\"max\":-0.008236,\"min\":-0.076236,\"type\":\"number\"},{\"max\":0.006732700000000001,\"min\":-0.061267300000000004,\"type\":\"number\"},{\"max\":0.007347700000000002,\"min\":-0.060652300000000006,\"type\":\"number\"},{\"max\":0.41939669999999996,\"min\":0.3513967,\"type\":\"number\"},{\"max\":-0.0363767,\"min\":-0.1043767,\"type\":\"number\"},{\"max\":0.021000500000000002,\"min\":-0.0469995,\"type\":\"number\"},{\"max\":0.24489,\"min\":0.17689,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"An all-zero record lies outside this anchor's domain.\"}},\"fields\":{\"coefficients\":{\"meaning\":\"Even-degree real spherical harmonic coefficients grouped by l=0,2,4,6,8 with m=−l to l in each group.\",\"unit\":\"Normalized basis coefficients\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "coefficients": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -0.6592410000000001,
+                "max": -0.591241
+              },
+              {
+                "type": "number",
+                "min": -0.2648295,
+                "max": -0.1968295
+              },
+              {
+                "type": "number",
+                "min": 0.3157219,
+                "max": 0.38372189999999995
+              },
+              {
+                "type": "number",
+                "min": -0.32007169999999996,
+                "max": -0.2520717
+              },
+              {
+                "type": "number",
+                "min": 0.044219999999999995,
+                "max": 0.11222
+              },
+              {
+                "type": "number",
+                "min": -0.4335255,
+                "max": -0.36552549999999995
+              },
+              {
+                "type": "number",
+                "min": 0.2190326,
+                "max": 0.28703259999999997
+              },
+              {
+                "type": "number",
+                "min": -0.160655,
+                "max": -0.09265499999999999
+              },
+              {
+                "type": "number",
+                "min": -0.1317839,
+                "max": -0.0637839
+              },
+              {
+                "type": "number",
+                "min": -0.2239723,
+                "max": -0.1559723
+              },
+              {
+                "type": "number",
+                "min": 0.016894199999999998,
+                "max": 0.0848942
+              },
+              {
+                "type": "number",
+                "min": 0.0854481,
+                "max": 0.1534481
+              },
+              {
+                "type": "number",
+                "min": -0.0289661,
+                "max": 0.0390339
+              },
+              {
+                "type": "number",
+                "min": 0.10340379999999999,
+                "max": 0.1714038
+              },
+              {
+                "type": "number",
+                "min": -0.1765741,
+                "max": -0.1085741
+              },
+              {
+                "type": "number",
+                "min": -0.2132785,
+                "max": -0.1452785
+              },
+              {
+                "type": "number",
+                "min": 0.31779100000000005,
+                "max": 0.385791
+              },
+              {
+                "type": "number",
+                "min": -0.4293597,
+                "max": -0.36135969999999995
+              },
+              {
+                "type": "number",
+                "min": 0.5475774,
+                "max": 0.6155774
+              },
+              {
+                "type": "number",
+                "min": -0.1118744,
+                "max": -0.043874399999999994
+              },
+              {
+                "type": "number",
+                "min": -0.0879826,
+                "max": -0.019982599999999996
+              },
+              {
+                "type": "number",
+                "min": -0.0038972000000000034,
+                "max": 0.0641028
+              },
+              {
+                "type": "number",
+                "min": -0.11555080000000001,
+                "max": -0.047550800000000004
+              },
+              {
+                "type": "number",
+                "min": -0.2264416,
+                "max": -0.1584416
+              },
+              {
+                "type": "number",
+                "min": 0.15333839999999999,
+                "max": 0.2213384
+              },
+              {
+                "type": "number",
+                "min": -0.11043,
+                "max": -0.042429999999999995
+              },
+              {
+                "type": "number",
+                "min": 0.2217312,
+                "max": 0.28973119999999997
+              },
+              {
+                "type": "number",
+                "min": 0.2263299,
+                "max": 0.29432990000000003
+              },
+              {
+                "type": "number",
+                "min": -0.42758399999999996,
+                "max": -0.359584
+              },
+              {
+                "type": "number",
+                "min": 0.3942938,
+                "max": 0.4622938
+              },
+              {
+                "type": "number",
+                "min": 0.40646309999999997,
+                "max": 0.4744631
+              },
+              {
+                "type": "number",
+                "min": -0.5529549,
+                "max": -0.48495489999999997
+              },
+              {
+                "type": "number",
+                "min": -0.0173599,
+                "max": 0.05064010000000001
+              },
+              {
+                "type": "number",
+                "min": 0.036564,
+                "max": 0.104564
+              },
+              {
+                "type": "number",
+                "min": 0.008957699999999999,
+                "max": 0.0769577
+              },
+              {
+                "type": "number",
+                "min": -0.1344157,
+                "max": -0.0664157
+              },
+              {
+                "type": "number",
+                "min": 0.017658599999999997,
+                "max": 0.0856586
+              },
+              {
+                "type": "number",
+                "min": 0.0660352,
+                "max": 0.13403520000000002
+              },
+              {
+                "type": "number",
+                "min": -0.076236,
+                "max": -0.008236
+              },
+              {
+                "type": "number",
+                "min": -0.061267300000000004,
+                "max": 0.006732700000000001
+              },
+              {
+                "type": "number",
+                "min": -0.060652300000000006,
+                "max": 0.007347700000000002
+              },
+              {
+                "type": "number",
+                "min": 0.3513967,
+                "max": 0.41939669999999996
+              },
+              {
+                "type": "number",
+                "min": -0.1043767,
+                "max": -0.0363767
+              },
+              {
+                "type": "number",
+                "min": -0.0469995,
+                "max": 0.021000500000000002
+              },
+              {
+                "type": "number",
+                "min": 0.17689,
+                "max": 0.24489
+              }
+            ]
+          }
+        },
+        "constraints": "45 coefficients follow the even real spherical harmonic order through degree eight. Vary each independently around its public display estimate. The domain follows the fitted shape and keeps it fully visible.",
+        "states": {
+          "zero": "An all-zero record lies outside this anchor's domain.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "0d76f296386a-p008-69b7924b83:1",
+        "referenceSource": {
+          "id": "0d76f296386a-p008-69b7924b83:1",
+          "paper": "Sparse q-ball imaging towards efficient visual exploration of HARDI data",
+          "page": 8,
+          "figure": 10,
+          "panel": "dictionary panel"
+        },
+        "referenceRectangle": [
+          23,
+          25,
+          66,
+          65
+        ],
+        "bundle": "bundles/6e1814de89262a6887b4ee1eb936d724c390d405fab612461a278bed4b698b76.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "qball-odf",
+          "style": {
+            "data": {
+              "frame": [
+                403,
+                406
+              ],
+              "center": [
+                201.5,
+                203.0
+              ],
+              "scale": 150.75,
+              "gain": 1
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "7b3caeb43502d37a540a2d18e9acdfa8adad8c32f7bfe3ea6f7f88bd8066c71d",
+        "imageSHA256": "9a6b858e3a874f6029ea59278219746237c3d13ca7a63096770c98e8ac9af73a"
+      }
+    }
+  }
+}

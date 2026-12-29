@@ -57,14 +57,14 @@ function checkedProfiles(profiles:readonly RibbonProfile[]) {
       p.stops.length>=2&&p.stops.length<=17&&p.stops.every((s:{x:number;rgb:string},i,a)=>s&&coordinate(s.x)&&
         hex(s.rgb)&&(i===0||s.x>a[i-1]!.x))&&Array.isArray(p.layers)&&p.layers.length===profileOpacity.length&&
       p.layers.every((l:CoverageLayer,i)=>l&&l.opacity===profileOpacity[i]&&Array.isArray(l.points)&&
-        l.points.length>=4&&l.points.length<=512&&l.points.every(point)))) throw new Error('原图曲线覆盖轮廓无效')
+        l.points.length>=4&&l.points.length<=512&&l.points.every(point)))) throw new Error('Invalid source curve overlay outline')
 }
 
 function checkedRecord(raw:unknown):ArrivalVelocityRecord {
   const r=raw as ArrivalVelocityRecord|null
   if(!r||!positive(r.particleDiameterMicrometers)||!Array.isArray(r.samples)||r.samples.length<2||r.samples.length>2048||
     !r.samples.every((s,i,a)=>s&&coordinate(s.tau)&&s.tau>=0&&(i===0||s.tau-a[i-1]!.tau>=1e-9)&&point(s.velocity)&&
-      (s.influenceOffset===null||point(s.influenceOffset)))) throw new Error('粒径、到达速度、时间顺序或空间偏移无效')
+      (s.influenceOffset===null||point(s.influenceOffset)))) throw new Error('Invalid particle size, arrival speed, time order or spatial offset')
   return r
 }
 
@@ -75,7 +75,7 @@ function checkedDisplay(d:SourceDisplay):SourceDisplay {
     t[1]!==0||t[2]!==0||!coordinate(t[4])||!coordinate(t[5])||!Array.isArray(d.ribbons)||d.ribbons.length!==2||
     new Set(d.ribbons.map(r=>r?.role)).size!==2||!d.ribbons.every((r:Ribbon)=>r&&(r.role==='arrival'||r.role==='influence')&&
       Array.isArray(r.sections)&&r.sections.length>=2&&r.sections.length<=1024&&r.sections.every((s:Slice,i,a)=>s&&coordinate(s.x)&&coordinate(s.lowY)&&
-        coordinate(s.highY)&&s.highY>s.lowY&&hex(s.color)&&(i===0||s.x>a[i-1]!.x)))) throw new Error('原图速度域或曲线截面无效')
+        coordinate(s.highY)&&s.highY>s.lowY&&hex(s.color)&&(i===0||s.x>a[i-1]!.x)))) throw new Error('Invalid source speed domain or curve section')
   if(d.ribbonProfiles!==undefined) checkedProfiles(d.ribbonProfiles)
   return d
 }
@@ -100,16 +100,16 @@ function shape(r:Ribbon,profile?:RibbonProfile):Shape {
 
 function recordGeometry(record:ArrivalVelocityRecord,o:ArrivalVelocityOptions) {
   if(!o||!frame(o.frame)||!positive(o.maxVelocity)||!positive(o.spaceScale)||!positive(o.velocityChangeScale)) {
-    throw new Error('视窗、速度上限、空间比例或速度变化比例无效')
+    throw new Error('Invalid viewport, speed limit, spatial scale or speed change scale')
   }
   if (record.samples.some(sample => Math.hypot(...sample.velocity) > o.maxVelocity * (1 + 1e-12))) {
-    throw new Error('速度大小超过速度圆的显示上限')
+    throw new Error('Speed exceeds the speed circle display limit')
   }
   const center:Point=[o.frame[0]/2,o.frame[1]/2],radius=Math.min(...o.frame)*.464
   const project=([x,y]:Point,scale:number):Point=>[center[0]+x*scale,center[1]-y*scale]
   const scale=radius/o.maxVelocity, segments:Segment[]=[]
   const add=(role:Role,from:Point,to:Point,convergence:number)=>{
-    if(!from.every(finite)||!to.every(finite)) throw new Error('投影超出可用坐标范围')
+    if(!from.every(finite)||!to.every(finite)) throw new Error('Projection exceeds coordinate range')
     if(from[0]===to[0]&&from[1]===to[1]) return
     segments.push({role,from,to,width:radius*(.012+.039*convergence),color:mix(colors[role],convergence)})
   }
@@ -138,7 +138,7 @@ export function arrivalVelocityGeometry(input:ArrivalVelocityInput) {
     return {...d,transform:d.nativeToViewport,segments:[] as Segment[],ribbons,sourceKey:input.sourceKey,
       inputKind:input.inputKind,particleDiameterMicrometers:input.record.particleDiameterMicrometers}
   }
-  throw new Error('到达速度 glyph 输入类型无效')
+  throw new Error('Invalid arrival velocity glyph input type')
 }
 
 export function arrivalVelocityFromRecord(raw:unknown,options:ArrivalVelocityOptions):ArrivalVelocityInput {

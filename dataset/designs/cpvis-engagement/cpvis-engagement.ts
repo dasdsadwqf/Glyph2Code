@@ -48,7 +48,7 @@ function checkedRecord(input:unknown):CPVisEngagementRecord {
       nullable(q.cognitive)&&(q.role===null||roles.includes(q.role)))||new Set(r.questions.map(q=>q.id)).size!==r.questions.length||
     (r.overallCognitive!==undefined&&!nullable(r.overallCognitive))||(r.teacherScaffold!=null&&!Object.hasOwn(scaffold,r.teacherScaffold))||
     (r.collaborationButterflies!=null&&(!Number.isInteger(r.collaborationButterflies)||r.collaborationButterflies<0||r.collaborationButterflies>8))) {
-    throw new Error('题目、参与度、角色或协作数据无效')
+    throw new Error('Invalid question, engagement, role or collaboration data')
   }
   return r
 }
@@ -139,7 +139,7 @@ function recordMarks(r:CPVisEngagementRecord,frame:Point):CPVisMark[] {
 
 export function cpvisEngagementGeometry(input:CPVisEngagementInput) {
   const frame=input?.layout?.frame
-  if(!point(frame)||!frame.every(size))throw new Error('参与度 glyph 视窗无效')
+  if(!point(frame)||!frame.every(size))throw new Error('Invalid engagement glyph viewport')
   if(input.inputKind==='record') {
     const record=checkedRecord(input.record)
     return {frame,variant:record.variant,marks:recordMarks(record,frame),inputKind:input.inputKind,sourceKey:null}
@@ -148,7 +148,7 @@ export function cpvisEngagementGeometry(input:CPVisEngagementInput) {
     Array.isArray(input.display?.marks)&&input.display.marks.length<=160&&input.display.marks.every(checkedMark)) {
     return {frame,variant:input.record.variant,marks:input.display.marks,inputKind:input.inputKind,sourceKey:input.sourceKey}
   }
-  throw new Error('原图参与度标记或来源无效')
+  throw new Error('Invalid source engagement mark or provenance')
 }
 
 export function cpvisEngagementFromRecord(raw:unknown,layout:{frame:Point}):CPVisEngagementInput {

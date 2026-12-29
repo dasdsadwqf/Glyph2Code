@@ -1,0 +1,255 @@
+{
+  "designId": "missig-full-block",
+  "description": {
+    "label": "MissiG · Full-width missing blocks",
+    "checkedComponent": "MissiGlyph.vue",
+    "verifiedInstances": 7,
+    "semantics": {
+      "summary": "Full-width missingness blocks and paired histograms show total, joint and conditional missingness patterns for a variable.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One dataset variable, with joint or conditional missingness read relative to the selected reference variable."
+      },
+      "fields": {
+        "conditional": {
+          "evidence": "observed",
+          "meaning": "Fixed samples of the right histogram profile showing observed values of this variable when the reference variable is missing.",
+          "unit": "Relative display value"
+        },
+        "joint": {
+          "evidence": "observed",
+          "meaning": "Visible height of records missing both target and reference variables.",
+          "unit": "0–1"
+        },
+        "missing": {
+          "evidence": "observed",
+          "meaning": "Relative height of total missingness for the target variable in the frame.",
+          "unit": "0–1"
+        },
+        "recorded": {
+          "evidence": "observed",
+          "meaning": "Fixed samples of the left histogram profile of observed values.",
+          "unit": "Relative display value"
+        },
+        "selected": {
+          "evidence": "observed",
+          "meaning": "Whether this variable is the current reference.",
+          "unit": null
+        },
+        "sourceEvidence.originalMissingness": {
+          "evidence": "unknown",
+          "meaning": "Original variable names, row-level data, raw bin counts and exact sample size used in the statistics.",
+          "unit": null
+        },
+        "style": {
+          "evidence": "implementation",
+          "meaning": "Colors and graphics of the paper's early design or experimental interface.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Bottom block height",
+          "evidence": "paper",
+          "fields": [
+            "missing",
+            "joint",
+            "selected",
+            "style"
+          ],
+          "mapping": "Full height represents 100%. The blue main block shows the variable's missing rate and the overlap shows the joint missing rate. The current interface highlights the reference variable's main block."
+        },
+        {
+          "channel": "Left and right histogram widths and vertical bin order",
+          "evidence": "paper",
+          "fields": [
+            "recorded",
+            "conditional",
+            "missing"
+          ],
+          "mapping": "The left shows observed values of this variable. The right shows their conditional distribution when the reference variable is missing. Lower values appear below higher values."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "The selection outline identifies the reference variable. Task text and neighboring glyphs lie outside the frame. Frozen profiles use 40 samples to record the visible shape.",
+          "role": "Outlines, instructions and complete experimental interface"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "To Explore What Isn't There—Glyph-Based Visualization for Analysis of Missing Values",
+          "page": 9,
+          "figure": 9,
+          "pdfSha256": "47c9e6fc30724067fa9b6ab0ab2f6258c85d9ead216445866ce1208056612cfa"
+        },
+        {
+          "paper": "To Explore What Isn't There—Glyph-Based Visualization for Analysis of Missing Values",
+          "page": 10,
+          "figure": 10,
+          "pdfSha256": "47c9e6fc30724067fa9b6ab0ab2f6258c85d9ead216445866ce1208056612cfa"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "missig-full-block",
+        "options": {},
+        "example": {
+          "selected": true,
+          "missing": 0.11659,
+          "joint": null,
+          "recorded": [
+            0.073,
+            0.0943,
+            0.0943,
+            0.1063,
+            0.1887,
+            0.1887,
+            0.1887,
+            0.261,
+            0.3396,
+            0.3396,
+            0.3396,
+            0.4277,
+            0.4717,
+            0.4717,
+            0.4717,
+            0.5546,
+            0.5849,
+            0.5849,
+            0.5849,
+            0.4606,
+            0.6604,
+            0.6604,
+            0.6604,
+            0.4971,
+            0.4717,
+            0.4717,
+            0.4717,
+            0.2599,
+            0.3396,
+            0.3396,
+            0.3396,
+            0.1263,
+            0.1887,
+            0.1887,
+            0.1887,
+            0.1039,
+            0.0943,
+            0.0943,
+            0.0943,
+            0.0
+          ],
+          "conditional": null
+        },
+        "encoding": "On white, use a plot of height 100 and width 48.43 with outer margin 3. Set the frame stroke width to 2 and corner radius to 0. Use #960f0f when selected and #7d8cc8 otherwise. Extend the missingness block upward from the bottom to height 100×missing, using #960f0f when selected and #7d8cc8 otherwise. Overlay the joint missingness block from the same bottom edge with height 100×joint and color #960f0f. Both blocks span the full width. Place histograms above the blocks using only height 100×(1−missing). To the left of the centerline use #bfbfbf for overall bin frequencies and to the right use #960f0f for the conditional distribution. Divide each column from bottom to top into 40 equal-height slots. Extend each bin left or right by half the plot width times its normalized frequency. Close the stepped outer contour back to the centerline. Stroke in #222 at width .35.\nScope. Section 5 and Fig. 9. The initial design assigns the full width to the missingness background and compresses both distributions into the observed region. The public example retains only the overall distribution and missingness of the selected variable.",
+        "input": "{ \"selected\": false | true; \"missing\": number; \"joint\": number | null; \"recorded\": Array<number> | null; \"conditional\": Array<number> | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {selected:boolean; missing:number; joint:number|null; recorded:number[]|null; conditional:number[]|null}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Joint missingness is the population fraction missing both variables. It cannot exceed this variable's missing rate. For the selected variable, joint missingness and conditional distribution are null.\",\"fields\":{\"conditional\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":40,\"minItems\":40,\"nullable\":true,\"type\":\"array\"},\"joint\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"missing\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"recorded\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":40,\"minItems\":40,\"nullable\":true,\"type\":\"array\"},\"selected\":{\"type\":\"enum\",\"values\":[false,true]}},\"nullWhen\":[{\"equals\":true,\"field\":\"joint\",\"when\":\"selected\"},{\"equals\":true,\"field\":\"conditional\",\"when\":\"selected\"}],\"orderedPairs\":[[\"joint\",\"missing\"]],\"states\":{\"empty\":\"Use null for unavailable distributions. Existing distributions use 40 evenly spaced slots.\",\"missing\":\"Supply fields explicitly.\",\"null\":\"Omit the corresponding layer for null distributions or joint missingness.\",\"zero\":\"Zero missingness or joint missingness removes the corresponding fill. Zero-frequency bins have zero width.\"}},\"fields\":{\"conditional\":{\"meaning\":\"Normalized bin frequencies of observed values of this variable in records missing the reference variable\",\"unit\":\"0–1 display ratio\"},\"joint\":{\"meaning\":\"Fraction of all records missing both this and the reference variable\",\"unit\":\"0–1\"},\"missing\":{\"meaning\":\"Fraction of records missing this variable\",\"unit\":\"0–1\"},\"recorded\":{\"meaning\":\"Normalized bin frequencies of all observed values of this variable\",\"unit\":\"0–1 display ratio\"},\"selected\":{\"meaning\":\"Whether this is the reference variable for conditional comparison\",\"unit\":\"Boolean\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "selected": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          },
+          "missing": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "joint": {
+            "type": "number",
+            "min": 0,
+            "max": 1,
+            "nullable": true
+          },
+          "recorded": {
+            "type": "array",
+            "minItems": 40,
+            "maxItems": 40,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            },
+            "nullable": true
+          },
+          "conditional": {
+            "type": "array",
+            "minItems": 40,
+            "maxItems": 40,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            },
+            "nullable": true
+          }
+        },
+        "orderedPairs": [
+          [
+            "joint",
+            "missing"
+          ]
+        ],
+        "nullWhen": [
+          {
+            "when": "selected",
+            "equals": true,
+            "field": "joint"
+          },
+          {
+            "when": "selected",
+            "equals": true,
+            "field": "conditional"
+          }
+        ],
+        "constraints": "Joint missingness is the population fraction missing both variables. It cannot exceed this variable's missing rate. For the selected variable, joint missingness and conditional distribution are null.",
+        "states": {
+          "zero": "Zero missingness or joint missingness removes the corresponding fill. Zero-frequency bins have zero width.",
+          "null": "Omit the corresponding layer for null distributions or joint missingness.",
+          "missing": "Supply fields explicitly.",
+          "empty": "Use null for unavailable distributions. Existing distributions use 40 evenly spaced slots."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "47c9e6fc3072-p009-36b7c034d7:1",
+        "referenceSource": {
+          "id": "47c9e6fc3072-p009-36b7c034d7:1",
+          "paper": "To Explore What Isn't There—Glyph-Based Visualization for Analysis of Missing Values",
+          "page": 9,
+          "figure": 9
+        },
+        "referenceRectangle": [
+          81,
+          40,
+          149,
+          178
+        ],
+        "bundle": "bundles/d2902be13ec249125b0c899086a8844e22ce3401cd7d02800bbbf938b46457fe.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "missig-full-block",
+          "style": {
+            "style": "early",
+            "aspect": 0.4843
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "8ea7bd6afaf979193f56fb7836c02172cbd7ba985a688b17f11c6d1cc7306d62",
+        "imageSHA256": "2b6cd635a2d6a9363fdf0b2d15c8c0a6cb3d264f854fd8866769c509bc7d874b"
+      }
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "designId": "contovi-argumentation",
+  "description": {
+    "label": "ConToVi · Speaker arguments",
+    "checkedComponent": "ConToViGlyph.vue",
+    "verifiedInstances": 17,
+    "semantics": {
+      "summary": "Represent one utterance with inner stances, outer argument components, and overall size.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One bounded utterance in a multiparty conversation."
+      },
+      "fields": {
+        "conclusion": {
+          "evidence": "observed",
+          "meaning": "Proportion of the utterance serving as a conclusion, estimated from the figure.",
+          "unit": "0–1 share"
+        },
+        "length": {
+          "evidence": "observed",
+          "meaning": "Relative utterance length proxy read from the main circle size.",
+          "unit": "Relative display value"
+        },
+        "reason": {
+          "evidence": "observed",
+          "meaning": "Proportion of the utterance providing reasons, estimated from the figure.",
+          "unit": "0–1 share"
+        },
+        "referenceLength": {
+          "evidence": "implementation",
+          "meaning": "Reference utterance length for sizing.",
+          "unit": null
+        },
+        "referenceRadius": {
+          "evidence": "implementation",
+          "meaning": "Display radius for the reference length.",
+          "unit": "Display coordinates"
+        },
+        "sizeEncoding": {
+          "evidence": "implementation",
+          "meaning": "Supports area or radius mapping. The original example uses an area proxy.",
+          "unit": null
+        },
+        "sourceEvidence.originalAnnotations": {
+          "evidence": "unknown",
+          "meaning": "Original word count, annotated argument spans, and original size and grayscale functions. The legend and detail highlight disagree on the names of teal slot 1 and purple slot 3.",
+          "unit": null
+        },
+        "stances": {
+          "evidence": "observed",
+          "meaning": "Presence of each of eight stances in fixed slot order.",
+          "unit": "Binary"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Central disk size",
+          "evidence": "paper",
+          "fields": [
+            "length",
+            "referenceLength",
+            "referenceRadius",
+            "sizeEncoding"
+          ],
+          "mapping": "Overall size represents utterance length. Calibrate the reconstruction using a reference length and its corresponding radius."
+        },
+        {
+          "channel": "Angular span and grayscale of upper and lower outer rings",
+          "evidence": "paper",
+          "fields": [
+            "reason",
+            "conclusion"
+          ],
+          "mapping": "The upper half represents reasons and the lower half conclusions. Each fraction is relative to the entire utterance. Larger fractions give longer arcs and darker gray."
+        },
+        {
+          "channel": "Angular positions and category colors of eight inner slots",
+          "evidence": "paper",
+          "fields": [
+            "stances"
+          ],
+          "mapping": "Each stance occupies a fixed 45-degree slot. Fill it with its category color only when present. Preserve visible colors in the two disputed slots."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The divider aids reading. Enlarged views can reuse the same utterance’s semantic values.",
+          "role": "Center divider, nearby utterances, and detail interface"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "ConToVi: Multi-Party Conversation Exploration using Topic-Space Views",
+          "page": 7,
+          "figure": 6,
+          "pdfSha256": "dc223d777efabdc5765d4f2b334470352aef65737e2bc472c3ab62328f5442f1"
+        },
+        {
+          "paper": "ConToVi: Multi-Party Conversation Exploration using Topic-Space Views",
+          "page": 8,
+          "figure": 7,
+          "pdfSha256": "dc223d777efabdc5765d4f2b334470352aef65737e2bc472c3ab62328f5442f1"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "contovi-argumentation",
+        "options": {},
+        "example": {
+          "radius": 55.423455803983,
+          "reason": 0.08055555555555556,
+          "conclusion": 0.12222222222222222,
+          "stances": [
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "encoding": "Use a white background and measure angles clockwise on screen from the right. Set R=radius. The two gray outer sectors have inner radius R and outer radius R×outerRatio. Reason spans 180° to 180°+180°×reason from the left horizontal ray in the upper half. Conclusion spans 180°−180°×conclusion to 180° in the lower half. Hide any sector with zero fraction. For each use floor(7×fraction) to index the grayscale palette ['#f0f0f0', '#d9d9d9', '#bdbdbd', '#969696', '#737373', '#525252', '#252525', '#000000']. This reproduction rule matches the printed endpoints. Overlay a horizontal centerline in #bfbfbf spanning center x±R×tickExtent, then a white inner disk. Starting at −90° straight up, draw eight 45° color slots clockwise in index order with fixed colors ['#8dd3c7', '#ffffb3', '#bebada', '#fb8072', '#80b1d3', '#fdb462', '#b3de69', '#fccde5']. For false leave the slot white. For true fill the entire sector from the center to radius R. Draw the #555555 disk outline last. Omit text, legends, frames, and annotations. Measured print layout {\"frame\": [174, 173], \"center\": [86.94723960937756, 86.45437775049261], \"outerRatio\": 1.5, \"strokeWidth\": 2.7439857949933275, \"tickWidth\": 2.4390984844385133, \"tickExtent\": 1.5}\nScope. Visible display parameters for the utterance mark in Figure 6(a). Disk radius represents displayed utterance length. The outer sectors show the relative amounts of reasons and conclusions, respectively. Presence of a stance determines each of eight equal inner color slots. The paper gives neither the original word count of this utterance nor the full grayscale quantization formula. The figure and text interchange the names of slots 1/3. Inputs retain indices and colors.",
+        "input": "{ \"radius\": number; \"reason\": number; \"conclusion\": number; \"stances\": Array<true | false> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: ConToViDisplay = {radius: number; reason: number; conclusion: number; stances: [boolean × 8]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Disc radius 20–56. The two independent 0–1 fractions may overlap. Supply eight stance flags in display slot order.\",\"fields\":{\"conclusion\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"radius\":{\"max\":56,\"min\":20,\"type\":\"number\"},\"reason\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"stances\":{\"items\":{\"type\":\"enum\",\"values\":[true,false]},\"maxItems\":8,\"minItems\":8,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"All four fields are required.\",\"null\":\"Reject.\",\"zero\":\"Zero for reasons or conclusions hides the corresponding outer sector.\"}},\"fields\":{\"conclusion\":{\"meaning\":\"Displayed fraction of conclusions\",\"unit\":\"Dimensionless\"},\"radius\":{\"meaning\":\"Disc radius derived from utterance length\",\"unit\":\"Viewport units\"},\"reason\":{\"meaning\":\"Displayed fraction of reasons\",\"unit\":\"Dimensionless\"},\"stances\":{\"meaning\":\"Presence of each of the eight stance colors\",\"unit\":\"Boolean\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "radius": {
+            "type": "number",
+            "min": 20,
+            "max": 56
+          },
+          "reason": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "conclusion": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "stances": {
+            "type": "array",
+            "minItems": 8,
+            "maxItems": 8,
+            "items": {
+              "type": "enum",
+              "values": [
+                true,
+                false
+              ]
+            }
+          }
+        },
+        "constraints": "Disc radius 20–56. The two independent 0–1 fractions may overlap. Supply eight stance flags in display slot order.",
+        "states": {
+          "zero": "Zero for reasons or conclusions hides the corresponding outer sector.",
+          "empty": "Reject.",
+          "missing": "All four fields are required.",
+          "null": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "dc223d777efa-p007-1be12e667f:1",
+        "referenceSource": {
+          "id": "dc223d777efa-p007-1be12e667f:1",
+          "paper": "ConToVi: Multi-Party Conversation Exploration using Topic-Space Views",
+          "page": 7,
+          "figure": 6
+        },
+        "referenceRectangle": [
+          20,
+          17,
+          92,
+          71
+        ],
+        "bundle": "bundles/f2fce9d8a20d5b11664f1f0e73de81440012d03f929b0df153dab13beaecf94d.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "contovi-argumentation",
+          "style": {
+            "frame": [
+              174,
+              173
+            ],
+            "center": [
+              86.94723960937756,
+              86.45437775049261
+            ],
+            "outerRatio": 1.5,
+            "strokeWidth": 2.7439857949933275,
+            "tickWidth": 2.4390984844385133,
+            "tickExtent": 1.5
+          },
+          "options": {}
+        },
+        "localAssets": [],
+        "contractSHA256": "5519f8ded4cab95e6f767958d46201ddbf96823dd6beec338cba47eb891bfb90",
+        "imageSHA256": "8457f7687a253f10d885c9cebf9566b4453a75e15229592e437c7d7a41cb476f"
+      }
+    }
+  }
+}

@@ -23,7 +23,7 @@ export interface BurgerData {
 }
 
 export const burgerRoles: Record<BurgerRole,string> = {
-  top: '上层面包', base: '下层面包', lettuce: '生菜', bacon: '培根', cheese: '奶酪', patty: '肉饼', sauce: '酱层',
+  top: 'Top bun', base: 'Bottom bun', lettuce: 'Lettuce', bacon: 'Bacon', cheese: 'Cheese', patty: 'Patty', sauce: 'Sauce layer',
 };
 
 export function layoutBurger(data: BurgerData, counts: readonly number[], sugar: number) {

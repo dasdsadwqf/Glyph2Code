@@ -1,0 +1,353 @@
+{
+  "designId": "net2vis",
+  "description": {
+    "label": "Net2Vis · Network layers",
+    "checkedComponent": "Net2VisGlyph.vue",
+    "verifiedInstances": 46,
+    "semantics": {
+      "summary": "Comparable two-dimensional shapes represent CNN layers or aggregate blocks. Color or texture identifies layer type. Horizontal width and input and output heights convey feature and spatial dimensions.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One CNN layer or aggregated sequential block. Fig. 1 shows a U-Net variant, Fig. 4 ResNet50 and Fig. 5 accessibility textures."
+      },
+      "fields": {
+        "data.channels": {
+          "evidence": "paper",
+          "meaning": "Number of feature channels printed below the layer. For a fully connected layer, this field stores the layer dimension in neurons.",
+          "unit": "Count"
+        },
+        "data.fill": {
+          "evidence": "observed",
+          "meaning": "Interior color observed in the paper, part of the type encoding.",
+          "unit": "RGB"
+        },
+        "data.frame": {
+          "evidence": "implementation",
+          "meaning": "Width and height of the current source reference frame.",
+          "unit": "Display coordinate units"
+        },
+        "data.heightByChannels": {
+          "evidence": "implementation",
+          "meaning": "Height increment per change in neuron count for fully connected layers.",
+          "unit": "Display coordinate units per neuron"
+        },
+        "data.heightScale": {
+          "evidence": "implementation",
+          "meaning": "Height increment per change in port resolution used by the component for this figure.",
+          "unit": "Display coordinate units per grid cell"
+        },
+        "data.input": {
+          "evidence": "implementation",
+          "meaning": "Input ports in top-to-bottom page order.",
+          "unit": null
+        },
+        "data.input[].center": {
+          "evidence": "observed",
+          "meaning": "Vertical center of an input port in the crop.",
+          "unit": "Display coordinate units"
+        },
+        "data.input[].height": {
+          "evidence": "observed",
+          "meaning": "Published reference span on the input side, measured from PDF contour endpoints.",
+          "unit": "Display coordinate units"
+        },
+        "data.input[].referenceResolution": {
+          "evidence": "implementation",
+          "meaning": "Published baseline for converting input resolution changes to display height increments.",
+          "unit": null
+        },
+        "data.input[].resolution": {
+          "evidence": "paper",
+          "meaning": "Input spatial resolution. Illustrated square spatial tensors use side length. Special one-dimensional nodes use a single value.",
+          "unit": "Grid cells per side"
+        },
+        "data.kind": {
+          "evidence": "paper",
+          "meaning": "Layer or aggregate block category ID, also used for accessible naming.",
+          "unit": "Category"
+        },
+        "data.notch": {
+          "evidence": "observed",
+          "meaning": "Depth and position ratios of the notch between separated ports, retaining the measured contour layout.",
+          "unit": "Proportion"
+        },
+        "data.output": {
+          "evidence": "implementation",
+          "meaning": "Output ports in top-to-bottom page order.",
+          "unit": null
+        },
+        "data.output[].center": {
+          "evidence": "observed",
+          "meaning": "Vertical center of an output port in the crop.",
+          "unit": "Display coordinate units"
+        },
+        "data.output[].height": {
+          "evidence": "observed",
+          "meaning": "Published reference span on the output side, measured from PDF contour endpoints.",
+          "unit": "Display coordinate units"
+        },
+        "data.output[].referenceResolution": {
+          "evidence": "implementation",
+          "meaning": "Published baseline for converting output resolution changes to display height increments.",
+          "unit": null
+        },
+        "data.output[].resolution": {
+          "evidence": "paper",
+          "meaning": "Output spatial resolution. Illustrated square spatial tensors use side length. Special one-dimensional nodes use a single value.",
+          "unit": "Grid cells per side"
+        },
+        "data.pattern": {
+          "evidence": "observed",
+          "meaning": "Monochrome category encoding. Fig. 5 uses diagonal grids for input layers, checkerboards for convolution layers and dots for max pooling.",
+          "unit": "Category"
+        },
+        "data.patternOrigin": {
+          "evidence": "observed",
+          "meaning": "Tiling origin of the monochrome texture in the local frame.",
+          "unit": "Display coordinate units"
+        },
+        "data.referenceChannels": {
+          "evidence": "implementation",
+          "meaning": "Reference count for computing changes when channel count is edited.",
+          "unit": "Count"
+        },
+        "data.referenceWidth": {
+          "evidence": "observed",
+          "meaning": "Measured width of the original glyph used as the baseline for contour generation.",
+          "unit": "Display coordinate units"
+        },
+        "data.stroke": {
+          "evidence": "observed",
+          "meaning": "Border color observed in the paper. Fill, outline and optional texture jointly convey type.",
+          "unit": "RGB"
+        },
+        "data.strokeWidth": {
+          "evidence": "observed",
+          "meaning": "Displayed outline width.",
+          "unit": "Display coordinate units"
+        },
+        "data.widthScale": {
+          "evidence": "implementation",
+          "meaning": "Width increment per change in channel count used by the component for this figure.",
+          "unit": "Display coordinate units per channel"
+        },
+        "data.x": {
+          "evidence": "observed",
+          "meaning": "Horizontal coordinate of the left end in the local frame.",
+          "unit": "Display coordinate units"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Categorical color or monochrome texture",
+          "evidence": "paper",
+          "fields": [
+            "data.kind",
+            "data.fill",
+            "data.stroke",
+            "data.pattern"
+          ],
+          "mapping": "The original method identifies layer type by color or distinct texture. Generate the display from the corresponding type and color or texture inputs."
+        },
+        {
+          "channel": "Standard layer width",
+          "evidence": "paper",
+          "fields": [
+            "data.channels",
+            "data.referenceChannels",
+            "data.referenceWidth",
+            "data.widthScale"
+          ],
+          "mapping": "Horizontal extent of a standard layer varies with feature channel count. The component demonstrates editing with the measured reference width and figure-specific increment."
+        },
+        {
+          "channel": "Left and right port heights",
+          "evidence": "paper",
+          "fields": [
+            "data.input[].resolution",
+            "data.output[].resolution",
+            "data.input[].height",
+            "data.output[].height",
+            "data.heightScale"
+          ],
+          "mapping": "Left height encodes input spatial resolution and right height output spatial resolution. Resolution labels across layers provide exact values."
+        },
+        {
+          "channel": "Branch ports and contour notch",
+          "evidence": "paper",
+          "fields": [
+            "data.input",
+            "data.output"
+          ],
+          "mapping": "Inputs are on the left and outputs on the right. Two separated ports on one side create two connection points for multiple network branches."
+        },
+        {
+          "channel": "Fully connected layer height",
+          "evidence": "paper",
+          "fields": [
+            "data.channels",
+            "data.heightByChannels"
+          ],
+          "mapping": "One-dimensional fully connected layers use height for neuron count. The component maps neuron count separately to height."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "External links join layers in the network. Data flow runs left to right. Each standalone glyph retains connectable end contours.",
+          "role": "Architecture links and layer order"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Numbers along edges give exact spatial resolution and channel count. The legend explains colors, textures and aggregate block composition.",
+          "role": "Numeric labels and legend"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Dashed boxes in Fig. 1 are reserved for input and output examples.",
+          "role": "Dashed boxes at both ends and example images"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "Drawing extent, stroke thickness, texture phase and notch details describe the figure's appearance. The authors' weights, training samples and unpublished operations remain unknown.",
+          "role": "Visual calibration and layout"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Net2Vis – A Visual Grammar for Automatically Generating Publication-Tailored CNN Architecture Visualizations",
+          "page": 1,
+          "figure": 1
+        },
+        {
+          "paper": "Net2Vis – A Visual Grammar for Automatically Generating Publication-Tailored CNN Architecture Visualizations",
+          "page": 6,
+          "figure": null
+        },
+        {
+          "paper": "Net2Vis – A Visual Grammar for Automatically Generating Publication-Tailored CNN Architecture Visualizations",
+          "page": 7,
+          "figure": 4
+        },
+        {
+          "paper": "Net2Vis – A Visual Grammar for Automatically Generating Publication-Tailored CNN Architecture Visualizations",
+          "page": 7,
+          "figure": 5
+        },
+        {
+          "paper": "Net2Vis – A Visual Grammar for Automatically Generating Publication-Tailored CNN Architecture Visualizations",
+          "page": 8,
+          "figure": null
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "net2vis",
+        "options": {},
+        "example": {
+          "channels": 64,
+          "spatialResolution": 256
+        },
+        "encoding": "Use the fixed Basic green. Set horizontal span W=referenceWidth+(channels−64)×widthScale. Around each of the three fixed center positions set full port height to height+(spatialResolution−256)×heightScale. Trace from the top left to the top and bottom of the first right-hand segment, through the notch to the top and bottom of the second right-hand segment, then back to the bottom left and close. Place the notch between the two right-hand segments at vertical offset gap×bias and subtract width×depth from the right plane's x coordinate to move inward. Use a uniform fill and round-joined stroke on white. Omit surrounding annotations and network links. Viewport and constants measured from the paper {\"kind\": \"Basic\", \"referenceChannels\": 64, \"referenceWidth\": 9.612106323242188, \"widthScale\": 0.0238, \"heightScale\": 0.11832, \"frame\": [15.600000000000009, 76.0], \"x\": 2.933584594726568, \"fill\": \"#71a436\", \"stroke\": \"#8bc34a\", \"strokeWidth\": 4.86789608001709, \"input\": [{\"center\": 40.902931213378906, \"height\": 32.45451354980469, \"resolution\": 256, \"referenceResolution\": 256}], \"output\": [{\"center\": 19.132347106933594, \"height\": 32.45201110839844, \"resolution\": 256, \"referenceResolution\": 256}, {\"center\": 57.128944396972656, \"height\": 32.45140075683594, \"resolution\": 256, \"referenceResolution\": 256}], \"notch\": {\"depth\": 0.14585936098574623, \"bias\": 0.5731362998431437}}\nScope. The first green Basic block from the left in the U-Net in Fig. 1. The authors label width as 64 feature channels. The single left port and both right ports are 256×256, with height indicating spatial size. Fix the block's connection positions and two-port notch. Vary only channel count and the resolution shared by all three ports in scoring. Calibrate mapping slopes from adjacent layers of the same type in the figure. External links and text belong to the network diagram.",
+        "input": "{ \"channels\": number; \"spatialResolution\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { channels:number; spatialResolution:number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"One input and two outputs share the same spatial resolution. Fix type to Basic. Bounds keep the mark inside the original crop.\",\"fields\":{\"channels\":{\"max\":88,\"min\":32,\"type\":\"integer\"},\"spatialResolution\":{\"max\":259,\"min\":96,\"type\":\"integer\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Provide both fields.\",\"null\":\"Reject.\",\"zero\":\"Dimensions must be positive.\"}},\"fields\":{\"channels\":{\"meaning\":\"Feature channel count in a Basic layer\",\"unit\":\"Count\"},\"spatialResolution\":{\"meaning\":\"Side length of the square feature map shared by all three ports\",\"unit\":\"Sample cells\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "channels": {
+            "type": "integer",
+            "min": 32,
+            "max": 88
+          },
+          "spatialResolution": {
+            "type": "integer",
+            "min": 96,
+            "max": 259
+          }
+        },
+        "constraints": "One input and two outputs share the same spatial resolution. Fix type to Basic. Bounds keep the mark inside the original crop.",
+        "states": {
+          "zero": "Dimensions must be positive.",
+          "empty": "Reject.",
+          "null": "Reject.",
+          "missing": "Provide both fields."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "447d2ed8ce5c-p001-c377a28b24:1",
+        "referenceSource": {
+          "id": "447d2ed8ce5c-p001-c377a28b24:1",
+          "paper": "Net2Vis – A Visual Grammar for Automatically Generating Publication-Tailored CNN Architecture Visualizations",
+          "page": 1,
+          "figure": 1,
+          "panel": "U-Net variant · layer/block 1 from the left"
+        },
+        "referenceRectangle": [
+          119,
+          15,
+          158,
+          205
+        ],
+        "bundle": "bundles/c25862adec5dafa2f1cc8cb18a63ed3bde3c5d906561d74d7eb9eeef2997c69c.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "net2vis",
+          "style": {
+            "data": {
+              "kind": "Basic",
+              "referenceChannels": 64,
+              "referenceWidth": 9.612106323242188,
+              "widthScale": 0.0238,
+              "heightScale": 0.11832,
+              "frame": [
+                15.600000000000009,
+                76.0
+              ],
+              "x": 2.933584594726568,
+              "fill": "#71a436",
+              "stroke": "#8bc34a",
+              "strokeWidth": 4.86789608001709,
+              "input": [
+                {
+                  "center": 40.902931213378906,
+                  "height": 32.45451354980469,
+                  "resolution": 256,
+                  "referenceResolution": 256
+                }
+              ],
+              "output": [
+                {
+                  "center": 19.132347106933594,
+                  "height": 32.45201110839844,
+                  "resolution": 256,
+                  "referenceResolution": 256
+                },
+                {
+                  "center": 57.128944396972656,
+                  "height": 32.45140075683594,
+                  "resolution": 256,
+                  "referenceResolution": 256
+                }
+              ],
+              "notch": {
+                "depth": 0.14585936098574623,
+                "bias": 0.5731362998431437
+              }
+            },
+            "autoExtent": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "34c6a09bb9f65376ee1987df2cdd2da76ba0663ccaf1e64d2d9edf832f34df14",
+        "imageSHA256": "08555ac56b15686e20a5062d50c9bfebff25a403431a1c881699e86e6acc75b9"
+      }
+    }
+  }
+}

@@ -17,7 +17,7 @@ watch(() => props.data, data => {
 </script>
 
 <template>
-  <svg v-if="model" :viewBox="'0 0 ' + model.frame.join(' ')" role="img" aria-label="协作阅读状态"
+  <svg v-if="model" :viewBox="'0 0 ' + model.frame.join(' ')" role="img" aria-label="Collaborative reading status"
        class="document-read-status" :data-input-kind="model.inputKind"
        :data-owner-orientation-known="model.orientationKnown">
     <defs>

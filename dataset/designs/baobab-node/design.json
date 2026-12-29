@@ -1,0 +1,196 @@
+{
+  "designId": "baobab-node",
+  "description": {
+    "label": "BaobabView · Decision tree nodes",
+    "checkedComponent": "BaobabGlyph.vue",
+    "verifiedInstances": 23,
+    "semantics": {
+      "summary": "A decision tree node card summarizes classes with a segmented bar and optionally includes a streamgraph for a candidate split variable.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One node in an interactively constructed decision tree."
+      },
+      "fields": {
+        "distribution.attribute": {
+          "evidence": "paper",
+          "meaning": "Candidate split variable for the streamgraph.",
+          "unit": null
+        },
+        "distribution.baseline": {
+          "evidence": "observed",
+          "meaning": "Initial boundary used to fit the streamgraph.",
+          "unit": "Relative display position"
+        },
+        "distribution.counts": {
+          "evidence": "observed",
+          "meaning": "Relative thickness by class and position extracted from visible contours, without absolute count units.",
+          "unit": "Relative display thickness"
+        },
+        "distribution.splits": {
+          "evidence": "observed",
+          "meaning": "Visible interactive split position and adjacent class bars.",
+          "unit": null
+        },
+        "sourceEvidence.originalClassRecords": {
+          "evidence": "unknown",
+          "meaning": "Original training instances, node sample size, actual variable distributions, and split conditions.",
+          "unit": null
+        },
+        "title": {
+          "evidence": "observed",
+          "meaning": "Node title or split variable readable inside the original box.",
+          "unit": null
+        },
+        "weights": {
+          "evidence": "observed",
+          "meaning": "Class shares read from relative segment lengths in the published bar.",
+          "unit": "Relative proportion"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Segment colors and lengths",
+          "evidence": "paper",
+          "fields": [
+            "weights"
+          ],
+          "mapping": "Colors identify classes. Segment lengths are proportional to class counts."
+        },
+        {
+          "channel": "Streamgraph color and thickness",
+          "evidence": "paper",
+          "fields": [
+            "distribution.attribute",
+            "distribution.counts",
+            "distribution.baseline"
+          ],
+          "mapping": "Differently colored stacked streams show class distributions for the candidate variable. Band thickness shows local relative amounts."
+        },
+        {
+          "channel": "Visible split line and side distributions",
+          "evidence": "paper",
+          "fields": [
+            "distribution.splits"
+          ],
+          "mapping": "The split position helps compare class composition on either side."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Ancestor and child relationships and other candidates appear in the larger tree or auxiliary views. Card size and borders serve layout.",
+          "role": "Tree edges, alternative rankings, and geometric frame"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "BaobabView: Interactive construction and analysis of decision trees",
+          "page": 8,
+          "figure": 11,
+          "pdfSha256": "8070aad398c5c1c869a9240a2866632d3be65992d5439ed7782be0f06540659d"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "baobab-node",
+        "options": {},
+        "example": {
+          "distribution": null,
+          "weights": [
+            0.13978,
+            0.15054,
+            0.13978,
+            0.11828,
+            0.16129,
+            0.15054,
+            0.13978
+          ]
+        },
+        "encoding": "Draw the class bar at the top of a decision tree node awaiting a split. Seven slots in fixed colors represent its classes in order. Multiply the fixed bar length by each segment’s share of the total input weight to obtain its length. Skip zero segments and preserve the relative proportions of the rest. When all weights are zero, retain the card background. Exclude the associated candidate attribute streams, split histogram, and connecting flows in Figure 11 from this class share task.\nScope. The identifiable seven-class share bar at the top of Figure 11. Public weights are visual estimates from the color segments in the original box. They do not represent the authors’ training data. Associated candidate attribute streams, split histogram, and lower tree edges remain in the context of the full source image.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"card\":[15,12,124,45],\"bar\":[27,39,99,9]}. The public example uses viewBox 0 0 145 60. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"distribution\": null; \"weights\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { weights: number[]; distribution: { attribute: string; frame: [number,number,number,number]; baseline: number[]; order: number[]; counts: number[][]; splits: { x: number; value: number; bars: {kind: number; side: -1|1; y: number; height: number; extent: number; gap: number}[] }[] } | null }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Seven fixed categories in a fixed order, with nonnegative weights. Draw only the upper segmented category bar and keep distribution null.\",\"fields\":{\"distribution\":{\"type\":\"enum\",\"values\":[null]},\"weights\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":7,\"minItems\":7,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Only distribution may be null.\",\"zero\":\"Zero counts give zero layer thickness. Omit the segmented bar if total weight is zero.\"}},\"fields\":{\"distribution\":{\"meaning\":\"Candidate attribute diagnostics are stored separately. Evaluate only the category share bar.\",\"unit\":\"Normalized display height and original variable display coordinates\"},\"weights\":{\"meaning\":\"Seven relative class weights for the node in published order\",\"unit\":\"0–1 display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "distribution": {
+            "type": "enum",
+            "values": [
+              null
+            ]
+          },
+          "weights": {
+            "type": "array",
+            "minItems": 7,
+            "maxItems": 7,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "constraints": "Seven fixed categories in a fixed order, with nonnegative weights. Draw only the upper segmented category bar and keep distribution null.",
+        "states": {
+          "zero": "Zero counts give zero layer thickness. Omit the segmented bar if total weight is zero.",
+          "null": "Only distribution may be null.",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "8070aad398c5-p008-f89d2e3d97:1",
+        "referenceSource": {
+          "id": "8070aad398c5-p008-f89d2e3d97:1",
+          "paper": "BaobabView: Interactive construction and analysis of decision trees",
+          "page": 8,
+          "figure": 11
+        },
+        "referenceRectangle": [
+          318,
+          19,
+          370,
+          72
+        ],
+        "bundle": "bundles/f08203f59d77b0ed94a2fbaa202b1f89d8c72ebae15096ad1a525d8b1454a78e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "baobab-node",
+          "style": {
+            "data": {
+              "mode": "node",
+              "title": "",
+              "card": [
+                15,
+                12,
+                124,
+                45
+              ],
+              "bar": [
+                27,
+                39,
+                99,
+                9
+              ],
+              "reference": [
+                858,
+                15,
+                145,
+                60
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "5944bd22f43f205de7f65eba8aa29d6bb853b779aa151396890008b9b1f61758",
+        "imageSHA256": "373f90580105d9cd8a419cdd86e0a27f90769da069c7e223543292f9bfad3f53"
+      }
+    }
+  }
+}

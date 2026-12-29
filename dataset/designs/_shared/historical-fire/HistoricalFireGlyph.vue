@@ -24,7 +24,7 @@ const viewBox = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" aria-label="历史火灾 glyph">
+  <svg :viewBox="viewBox" role="img" aria-label="Historical fire glyph">
     <g :transform="`translate(${data.center.join(' ')})`">
       <template v-if="data.mode==='wind' && wind">
         <circle :r="data.radius" fill="none" stroke="#63735a" stroke-width="2.3" />

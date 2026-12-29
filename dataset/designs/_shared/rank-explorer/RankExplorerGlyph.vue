@@ -4,7 +4,7 @@ const groups=computed(()=>[-1,1].map((sign,i)=>{const bars=result.value.g?.bars.
 </script>
 <template>
  <p v-if="result.error" role="status">{{result.error}}</p>
- <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="RankExplorer 排名变化 glyph" overflow="visible">
+ <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="RankExplorer rank change glyph" overflow="visible">
   <rect v-for="(s,i) in result.g!.segments" :key="'s'+i" v-bind="s" :data-rank-segment="i"/>
   <rect v-if="result.g!.outline" v-bind="result.g!.outline" fill="none" stroke="black" :stroke-width="data.mode==='flow'?data.strokeWidth:0"/>
   <rect v-if="result.g!.baseline" v-bind="result.g!.baseline"/>

@@ -23,7 +23,7 @@ const extent = computed(() => Math.max(28, ...props.radii.filter(Number.isFinite
 </script>
 
 <template>
-  <svg :viewBox="`-${extent} -${extent} ${2 * extent} ${2 * extent}`" role="img" aria-label="颗粒接触力玫瑰 glyph">
+  <svg :viewBox="`-${extent} -${extent} ${2 * extent} ${2 * extent}`" role="img" aria-label="Particle contact force rose glyph">
     <path :d="petals" fill="#111" data-granular-rose="petals" />
   </svg>
 </template>

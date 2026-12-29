@@ -1,0 +1,244 @@
+{
+  "designId": "enviropulse-wave",
+  "description": {
+    "label": "EnviroPulse · Sentiment waveform",
+    "checkedComponent": "EnviroPulseGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "A waveform signals stress or calm, with independently editable arousal and phase.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Expected emotional response to the current environment viewed through the phone camera."
+      },
+      "fields": {
+        "arousal": {
+          "evidence": "implementation",
+          "meaning": "Normalized arousal input for the animation geometry.",
+          "unit": null
+        },
+        "originalScores": {
+          "evidence": "unknown",
+          "meaning": "Image or video analysis scores underlying the source figure and the original color mapping.",
+          "unit": null
+        },
+        "originalWaveTiming": {
+          "evidence": "unknown",
+          "meaning": "The authors' original phase, timing and waveform function.",
+          "unit": null
+        },
+        "phase": {
+          "evidence": "implementation",
+          "meaning": "Temporal phase of the new waveform.",
+          "unit": null
+        },
+        "valence": {
+          "evidence": "paper",
+          "meaning": "Overall emotional valence expected from the current scene. New inputs are normalized from −1 to 1.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Color",
+          "evidence": "paper",
+          "fields": [
+            "valence"
+          ],
+          "mapping": "Negative, neutral and positive valence tend toward red, white and green, respectively."
+        },
+        {
+          "channel": "Outline, amplitude and period",
+          "evidence": "paper",
+          "fields": [
+            "valence"
+          ],
+          "mapping": "In the original example, sharp, tall, rapid waves signify stress with negative valence. Smooth, low, slow waves signify calm with positive valence."
+        },
+        {
+          "channel": "Amplitude and phase",
+          "evidence": "implementation",
+          "fields": [
+            "arousal",
+            "phase"
+          ],
+          "mapping": "The current component scales amplitude by arousal and sets temporal phase independently. These are implementation choices distinct from observations in the paper."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The live background on the original phone provides scene context.",
+          "role": "Background imagery"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "EnviroPulse: Providing Feedback about the Expected Affective Valence of the Environment",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "7c058a6de7fa8134e8cf67a9a4ec2fdeed3385535fdad5f94466c19404e7905d"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "enviropulse-wave",
+        "options": {},
+        "example": {
+          "valenceClass": "positive"
+        },
+        "encoding": "Draw the published black disk and white horizontal baseline with line width 0.6 times strokeWidth. Clip the curve to the black disk. Sample 481 evenly spaced points along the diameter at x=cx−radius+2×radius×p. Set t=p×(cycleBase−cycleGain×valence)+phase and b=clamp(−1.5×valence,0,1). Compute y=cy−radius×arousal×amplitudeScale×((1−b)sin(2πt)+b×tri(t+.25)), where tri(u)=1−4×abs(frac(u)−.5). Use round(255×(1−sqrt(abs(valence)))) for nondominant color channels. Use white for zero, green for positive, and red for negative. Use round waveform joins. Fixed parameters {\"amplitudeScale\":1,\"cycleGain\":0.45,\"strokeWidth\":8.5}. Estimated display quantities from the paper {\"negative\":{\"arousal\":0.3650885291290797,\"center\":[95.51110682066233,94.51253888749284],\"cycleBase\":1.5203011700269649,\"frame\":[194,194],\"opacity\":0.9803921568627451,\"phase\":0.33065122536072794,\"radius\":88.07203630813815,\"time\":0,\"valence\":-0.6358408843482449},\"neutral\":{\"arousal\":0.5012523786753077,\"center\":[97.48835181619009,95.86176370976867],\"cycleBase\":1.296017548153636,\"frame\":[195,197],\"opacity\":1,\"phase\":0.5304813877492495,\"radius\":89.69310159859515,\"time\":0,\"valence\":0},\"positive\":{\"arousal\":0.4355933275838658,\"center\":[100.51173002433235,94.49186385014204],\"cycleBase\":1.2047496896359364,\"frame\":[197,195],\"opacity\":0.9137254901960784,\"phase\":0.9624052980777587,\"radius\":89.06141501285789,\"time\":0,\"valence\":0.34382231404958685}}. Fit the circle in the canvas with a margin of strokeWidth+2 pixels.\nScope. The Affective Waves section and three states at the upper right of Figure 5. The paper links environmental valence to waveform, amplitude, rhythm, and red–white–green color. Scoring covers only the state mapping in the three published stills. Continuous animation speed and original affect ratings are unknown.",
+        "input": "{ \"valenceClass\": \"positive\" | \"neutral\" | \"negative\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {valenceClass:'positive'|'neutral'|'negative'}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Only three published stills are supported. No separate arousal or animation time field.\",\"fields\":{\"valenceClass\":{\"type\":\"enum\",\"values\":[\"positive\",\"neutral\",\"negative\"]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Use the neutral enum for neutrality.\"}},\"fields\":{\"valenceClass\":{\"meaning\":\"Expected environmental valence category\",\"unit\":\"Category\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "valenceClass": {
+            "type": "enum",
+            "values": [
+              "positive",
+              "neutral",
+              "negative"
+            ]
+          }
+        },
+        "constraints": "Only three published stills are supported. No separate arousal or animation time field.",
+        "states": {
+          "zero": "Use the neutral enum for neutrality.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "7c058a6de7fa-p006-1533648af0:4",
+        "referenceSource": {
+          "id": "7c058a6de7fa-p006-1533648af0:4",
+          "paper": "EnviroPulse: Providing Feedback about the Expected Affective Valence of the Environment",
+          "page": 6,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          742.54,
+          53.544,
+          897.01,
+          206.61
+        ],
+        "bundle": "bundles/d33f426fae71f874a7869d06ba4edd6e7b8453143780427677a9fb8136037bcb.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "enviropulse-wave",
+          "style": {
+            "data": {
+              "kind": "wave",
+              "frame": [
+                197,
+                195
+              ],
+              "center": [
+                100.51173002433235,
+                94.49186385014204
+              ],
+              "radius": 89.06141501285789,
+              "factors": [
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5
+              ],
+              "playing": false,
+              "seed": 17,
+              "strokeWidth": 8.5,
+              "trackWidth": 400,
+              "trackHeight": 9,
+              "fontSize": 14,
+              "amplitudeScale": 1,
+              "cycleBase": 1.2047496896359364,
+              "cycleGain": 0.45,
+              "shapePhase": 0,
+              "contourCount": 40,
+              "contourStrength": 1,
+              "contourRadius": 0.84,
+              "pulseRate": 1,
+              "opacity": 0.9137254901960784,
+              "reference": [
+                1740,
+                0,
+                197,
+                195
+              ],
+              "atlasSize": [
+                2900,
+                690
+              ]
+            },
+            "profiles": {
+              "positive": {
+                "frame": [
+                  197,
+                  195
+                ],
+                "center": [
+                  100.51173002433235,
+                  94.49186385014204
+                ],
+                "radius": 89.06141501285789,
+                "valence": 0.34382231404958685,
+                "arousal": 0.4355933275838658,
+                "phase": 0.9624052980777587,
+                "time": 0,
+                "cycleBase": 1.2047496896359364,
+                "opacity": 0.9137254901960784
+              },
+              "neutral": {
+                "frame": [
+                  195,
+                  197
+                ],
+                "center": [
+                  97.48835181619009,
+                  95.86176370976867
+                ],
+                "radius": 89.69310159859515,
+                "valence": 0,
+                "arousal": 0.5012523786753077,
+                "phase": 0.5304813877492495,
+                "time": 0,
+                "cycleBase": 1.296017548153636,
+                "opacity": 1
+              },
+              "negative": {
+                "frame": [
+                  194,
+                  194
+                ],
+                "center": [
+                  95.51110682066233,
+                  94.51253888749284
+                ],
+                "radius": 88.07203630813815,
+                "valence": -0.6358408843482449,
+                "arousal": 0.3650885291290797,
+                "phase": 0.33065122536072794,
+                "time": 0,
+                "cycleBase": 1.5203011700269649,
+                "opacity": 0.9803921568627451
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "aa6c2d92cde7265d02af3a244f05a01ca4dc471cfb379529a6e28a9848789774",
+        "imageSHA256": "c403100d5046a9ce4dcf56832831f09474216e7d13a8389556e9b73b14ec1b60"
+      }
+    }
+  }
+}

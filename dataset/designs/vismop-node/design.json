@@ -1,0 +1,468 @@
+{
+  "designId": "vismop-node",
+  "description": {
+    "label": "visMOP · Entity regulation",
+    "checkedComponent": "VisMopNodeGlyph.vue",
+    "verifiedInstances": 11,
+    "semantics": {
+      "summary": "Partitioned fills overlay molecular regulation data on nodes in a detailed Reactome pathway view.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A metabolite, protein-related node or molecular complex in a Reactome layout."
+      },
+      "fields": {
+        "doubleOutline": {
+          "evidence": "observed",
+          "meaning": "Second structural border retained from the reference figure.",
+          "unit": null
+        },
+        "label[]": {
+          "evidence": "observed",
+          "meaning": "Node name read from the source image, with multiple lines allowed.",
+          "unit": null
+        },
+        "sourceEvidence.doubleOutlineMeaning": {
+          "evidence": "unknown",
+          "meaning": "Specific Reactome type denoted by a double outline, which is undefined within this window.",
+          "unit": null
+        },
+        "sourceEvidence.originalMeasurements": {
+          "evidence": "unknown",
+          "meaning": "Actual values for each omics layer, molecular measurement units and original regulation values of individual complex members.",
+          "unit": null
+        },
+        "values[]": {
+          "evidence": "observed",
+          "meaning": "Regulation color scale parameters inferred from each fill region in the node. A null value indicates no measurement in that region.",
+          "unit": "Color scale proxy from −1 to 1"
+        },
+        "variant": {
+          "evidence": "observed",
+          "meaning": "Category slot for the visible node outline, supporting metabolites, protein nodes and complexes.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Ellipses, rounded rectangles and polygons with clipped corners",
+          "evidence": "observed",
+          "fields": [
+            "variant"
+          ],
+          "mapping": "In this figure, these denote metabolites, protein-related nodes and complexes, respectively."
+        },
+        {
+          "channel": "Equal-width color regions within a node",
+          "evidence": "paper",
+          "fields": [
+            "variant",
+            "values[]"
+          ],
+          "mapping": "A metabolite has one fill region. A single protein has two equal regions for transcriptomics and proteomics. A complex has three equal regions for transcriptomics, proteomics and metabolomics, each showing mean regulation across members in that layer. Blue to red indicates negative to positive regulation. Gray indicates missing data."
+        },
+        {
+          "channel": "Node text",
+          "evidence": "observed",
+          "fields": [
+            "label[]"
+          ],
+          "mapping": "Label the node with its legible name."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "External edges belong to the Reactome layout. The authors also provide a detailed view of a complex on click. The single-node component redraws only the current node.",
+          "role": "External relationship edges and detail view on click"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "visMOP - A Visual Analytics Approach for Multi-omics Pathways",
+          "page": 8,
+          "figure": 8,
+          "pdfSha256": "86da901dba231303287537fa9778d6326570fc3a6d411611bdcd9cd2b92003ea"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "vismop-node",
+        "options": {
+          "nodes": {
+            "metabolite": {
+              "variant": "metabolite",
+              "frame": [
+                76,
+                50
+              ],
+              "body": [
+                5.5,
+                5.5,
+                67,
+                40
+              ],
+              "corner": [
+                5.0,
+                5.0
+              ],
+              "doubleOutline": false,
+              "label": [
+                "LCFAs"
+              ],
+              "fontSize": 13.5
+            },
+            "protein": {
+              "variant": "protein",
+              "frame": [
+                61,
+                41
+              ],
+              "body": [
+                6.5,
+                4.5,
+                54,
+                30
+              ],
+              "corner": [
+                5.0,
+                5.0
+              ],
+              "doubleOutline": false,
+              "label": [
+                "Apoe"
+              ],
+              "fontSize": 13.5
+            },
+            "complex": {
+              "variant": "complex",
+              "frame": [
+                92,
+                41
+              ],
+              "body": [
+                7.5,
+                7.5,
+                81,
+                30
+              ],
+              "corner": [
+                6.5,
+                7.5
+              ],
+              "doubleOutline": false,
+              "label": [
+                "CR atREs"
+              ],
+              "fontSize": 13.5
+            }
+          },
+          "paletteRGB": [
+            [
+              5,
+              48,
+              97
+            ],
+            [
+              33,
+              102,
+              172
+            ],
+            [
+              67,
+              147,
+              195
+            ],
+            [
+              146,
+              197,
+              222
+            ],
+            [
+              209,
+              229,
+              240
+            ],
+            [
+              247,
+              247,
+              247
+            ],
+            [
+              253,
+              219,
+              199
+            ],
+            [
+              244,
+              165,
+              130
+            ],
+            [
+              214,
+              96,
+              77
+            ],
+            [
+              178,
+              24,
+              43
+            ],
+            [
+              103,
+              0,
+              31
+            ]
+          ]
+        },
+        "example": {
+          "node": {
+            "kind": "metabolite",
+            "values": [
+              null
+            ]
+          }
+        },
+        "encoding": "The detailed pathway in Fig. 8, p. 8 and §4.4. A metabolite has one color block, a protein two blocks for transcriptomics and proteomics, and a complex three blocks for transcriptomics, proteomics and metabolomics. Use category means for complexes.\nLimit templates to the three representatives in Fig. 8. Select the shape, original layout and label by kind. Color equal-width strips in each group by values and clip them to the node. Use light gray for null. Draw an ellipse for a metabolite, a rounded rectangle for a protein and a chamfered polygon for a complex. Draw only the node, omitting network links and neighbors. Map normalized values to color along the cubic B-spline defined by options.paletteRGB.",
+        "input": "{ \"node\": { \"kind\": \"metabolite\"; \"values\": Array<number | null> } | { \"kind\": \"protein\"; \"values\": Array<number | null> } | { \"kind\": \"complex\"; \"values\": Array<number | null> } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { node: { kind: \"metabolite\"; values: [number | null] } | { kind: \"protein\"; values: [number | null, number | null] } | { kind: \"complex\"; values: [number | null, number | null, number | null] } }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix the illustrated omics order and use 0 as neutral. The actual range and measurements are unknown. Example colors estimate visible ones.\",\"fields\":{\"node\":{\"type\":\"union\",\"variants\":[{\"fields\":{\"kind\":{\"type\":\"enum\",\"values\":[\"metabolite\"]},\"values\":{\"items\":{\"max\":1,\"min\":-1,\"nullable\":true,\"type\":\"number\"},\"maxItems\":1,\"minItems\":1,\"type\":\"array\"}},\"type\":\"object\"},{\"fields\":{\"kind\":{\"type\":\"enum\",\"values\":[\"protein\"]},\"values\":{\"items\":{\"max\":1,\"min\":-1,\"nullable\":true,\"type\":\"number\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"}},\"type\":\"object\"},{\"fields\":{\"kind\":{\"type\":\"enum\",\"values\":[\"complex\"]},\"values\":{\"items\":{\"max\":1,\"min\":-1,\"nullable\":true,\"type\":\"number\"},\"maxItems\":3,\"minItems\":3,\"type\":\"array\"}},\"type\":\"object\"}]}},\"states\":{\"empty\":\"Only distribution mode allows an empty measurement list for a slot.\",\"missing\":\"Every declared field must be present.\",\"null\":\"Only mean values or node color patches may be unknown.\",\"zero\":\"Zero regulation is neutral. Display empty measurements according to mode.\"}},\"fields\":{\"node\":{\"meaning\":\"Use 1 slot for a metabolite, 2 for a protein and 3 for a complex. Order the color regions by transcriptomic, proteomic and metabolic regulation. A metabolite uses only its metabolic regulation value.\",\"unit\":\"Entity type and normalized display values\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "node": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "object",
+                "fields": {
+                  "kind": {
+                    "type": "enum",
+                    "values": [
+                      "metabolite"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "number",
+                      "min": -1,
+                      "max": 1,
+                      "nullable": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "kind": {
+                    "type": "enum",
+                    "values": [
+                      "protein"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number",
+                      "min": -1,
+                      "max": 1,
+                      "nullable": true
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "kind": {
+                    "type": "enum",
+                    "values": [
+                      "complex"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number",
+                      "min": -1,
+                      "max": 1,
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Fix the illustrated omics order and use 0 as neutral. The actual range and measurements are unknown. Example colors estimate visible ones.",
+        "states": {
+          "zero": "Zero regulation is neutral. Display empty measurements according to mode.",
+          "null": "Only mean values or node color patches may be unknown.",
+          "missing": "Every declared field must be present.",
+          "empty": "Only distribution mode allows an empty measurement list for a slot."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "86da901dba23-p008-ff36643a4c:1",
+        "referenceSource": {
+          "id": "86da901dba23-p008-ff36643a4c:1",
+          "paper": "visMOP - A Visual Analytics Approach for Multi-omics Pathways",
+          "page": 8,
+          "figure": 8
+        },
+        "referenceRectangle": [
+          122,
+          19,
+          157,
+          42
+        ],
+        "bundle": "bundles/d8e0725ee867002fec462a72f5dfd16ce7e0062f276277bcbedb034baa617c68.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "vismop-node",
+          "style": {},
+          "options": {
+            "nodes": {
+              "metabolite": {
+                "variant": "metabolite",
+                "frame": [
+                  76,
+                  50
+                ],
+                "body": [
+                  5.5,
+                  5.5,
+                  67,
+                  40
+                ],
+                "corner": [
+                  5.0,
+                  5.0
+                ],
+                "doubleOutline": false,
+                "label": [
+                  "LCFAs"
+                ],
+                "fontSize": 13.5
+              },
+              "protein": {
+                "variant": "protein",
+                "frame": [
+                  61,
+                  41
+                ],
+                "body": [
+                  6.5,
+                  4.5,
+                  54,
+                  30
+                ],
+                "corner": [
+                  5.0,
+                  5.0
+                ],
+                "doubleOutline": false,
+                "label": [
+                  "Apoe"
+                ],
+                "fontSize": 13.5
+              },
+              "complex": {
+                "variant": "complex",
+                "frame": [
+                  92,
+                  41
+                ],
+                "body": [
+                  7.5,
+                  7.5,
+                  81,
+                  30
+                ],
+                "corner": [
+                  6.5,
+                  7.5
+                ],
+                "doubleOutline": false,
+                "label": [
+                  "CR atREs"
+                ],
+                "fontSize": 13.5
+              }
+            },
+            "paletteRGB": [
+              [
+                5,
+                48,
+                97
+              ],
+              [
+                33,
+                102,
+                172
+              ],
+              [
+                67,
+                147,
+                195
+              ],
+              [
+                146,
+                197,
+                222
+              ],
+              [
+                209,
+                229,
+                240
+              ],
+              [
+                247,
+                247,
+                247
+              ],
+              [
+                253,
+                219,
+                199
+              ],
+              [
+                244,
+                165,
+                130
+              ],
+              [
+                214,
+                96,
+                77
+              ],
+              [
+                178,
+                24,
+                43
+              ],
+              [
+                103,
+                0,
+                31
+              ]
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "4d2649162431f18bab79c5d5531a1b729fab95dd30e284a53972a3ab27439995",
+        "imageSHA256": "c9d8c925f8be2a78fa9031da20f5195341168daa8bcca4b2c287ff14ce288c50"
+      }
+    }
+  }
+}

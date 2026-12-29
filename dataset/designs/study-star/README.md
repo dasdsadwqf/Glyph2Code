@@ -1,10 +1,10 @@
 # study-star
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/study-star/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/study-star/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `study-star` · **Catalog anchor** `e10904341608-p002-88d8c457b0:5`
 
@@ -12,7 +12,7 @@ Out of the Plane: Flower versus Star Glyphs to Support High-Dimensional Explorat
 
 **Drawing source**  [FlowerStarGlyph.vue](../_shared/flower-star/FlowerStarGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -25,7 +25,7 @@ Out of the Plane: Flower versus Star Glyphs to Support High-Dimensional Explorat
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

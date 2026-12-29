@@ -1,0 +1,189 @@
+{
+  "designId": "symmetric-superellipse",
+  "description": {
+    "label": "2D tensor · Superellipse",
+    "checkedComponent": "SymmetricTensorGlyph.vue",
+    "verifiedInstances": 21,
+    "semantics": {
+      "summary": "Scale a superellipse by the absolute spectrum. The shape exponent gives indefinite tensors a concave shape with four tips.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A unit-norm two-dimensional symmetric tensor drawn in the common eigenbasis using the specified surface construction."
+      },
+      "fields": {
+        "exponent": {
+          "evidence": "inferred",
+          "meaning": "Exponent used to render the signed parametric power. Historical values are calibrated by the area enclosed by the source outline divided by its bounding box area. Circular cases with equal eigenvalues use 1.",
+          "unit": "Dimensionless"
+        },
+        "lambda1": {
+          "evidence": "paper",
+          "meaning": "Larger eigenvalue λ₁ in a unit Frobenius norm example. Historical inputs are registered to the paper's parameter grid.",
+          "unit": "Normalized spectral value"
+        },
+        "lambda2": {
+          "evidence": "paper",
+          "meaning": "Smaller eigenvalue λ₂ in the same unit-norm example, with sign retained.",
+          "unit": "Normalized spectral value"
+        },
+        "shape": {
+          "evidence": "implementation",
+          "meaning": "Select a method for drawing two-dimensional symmetric tensors from the original comparison.",
+          "unit": null
+        },
+        "symmetric.angle": {
+          "evidence": "inferred",
+          "meaning": "Polar angle of a sample on the unit circle in the paper's eigenvalue plane. Archived positions follow the parameter grid for λ₁=cos θ and λ₂=sin θ.",
+          "unit": "Degrees"
+        },
+        "symmetric.column": {
+          "evidence": "observed",
+          "meaning": "Sample position from left to right in one row of the original parameter grid.",
+          "unit": "Column index starting at 1"
+        },
+        "symmetric.row": {
+          "evidence": "observed",
+          "meaning": "Original parameter grid row index for positive semidefinite, indefinite and negative semidefinite cases.",
+          "unit": "Row index starting at 1"
+        },
+        "symmetric.sourceBounds": {
+          "evidence": "observed",
+          "meaning": "Pixel width and height of distinguishable color regions or outlines in the original frame for display calibration.",
+          "unit": "Display pixels"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Principal axis scale",
+          "evidence": "paper",
+          "fields": [
+            "lambda1",
+            "lambda2"
+          ],
+          "mapping": "Absolute eigenvalues determine horizontal and vertical scales. A zero eigenvalue along one axis gives a line segment."
+        },
+        {
+          "channel": "Superellipse curvature and convexity",
+          "evidence": "paper",
+          "fields": [
+            "lambda1",
+            "lambda2",
+            "exponent"
+          ],
+          "mapping": "The paper uses convex outlines for same-sign spectra and four-point concave shapes for opposite signs. The component generates signed-power curves using exponents calibrated to the image."
+        },
+        {
+          "channel": "Color and sign",
+          "evidence": "paper",
+          "fields": [
+            "lambda1",
+            "lambda2"
+          ],
+          "mapping": "The paper colors by the sign of the quadratic form h(p)=pᵀDp. Orange is positive and blue negative."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Different panels in the paper compare the same 21 constructed tensors. Corresponding grid cells repeat the same spectrum. Physical diffusion units are unknown.",
+          "role": "Shared spectrum samples"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "The SVG cross indicates the common fixed two-dimensional eigenbasis and scale. The grid's spectral angle determines sampling.",
+          "role": "Display axes"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The published page supplies design semantics and graphics. The common grid permits spectrum recovery. Exact per-window powers are unavailable.",
+          "role": "Authors' exact curve parameters"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Superquadric Glyphs for Symmetric Second-Order Tensors",
+          "page": 3,
+          "figure": "1(a)"
+        },
+        {
+          "paper": "Superquadric Glyphs for Symmetric Second-Order Tensors",
+          "page": 4,
+          "figure": 3
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "symmetric-superellipse",
+        "options": {},
+        "example": {
+          "lambda1": 0.707106781,
+          "lambda2": 0.707106781,
+          "exponent": 1.0
+        },
+        "encoding": "Show the two signed eigenvalues of a two-dimensional symmetric tensor using a superellipse.\nλ₁ is the horizontal eigenvalue. Use semiaxes 91|λ₁| and 91|λ₂|. Apply a sign-preserving power to cos θ and sin θ separately, then multiply by the corresponding semiaxis. If one eigenvalue is zero, collapse the shape to a segment along the other axis.\nλ₂ is the vertical eigenvalue. Together with λ₁ it determines the geometry of a superellipse, following the same sign-based style rules.\nThe exponent controls the roundness of the arcs. An exponent of 1 gives an ordinary ellipse. Larger values pull the curve toward the axis tips. The rendering function clamps the minimum exponent to 0.01. The contract domain lies above this limit.\nUse a centered viewport −100 −95 200 190 with fixed dark gray reference axes. Use a drawing height of 190 and 720 points to form the solid shape. Use warm tones for positive values, blue for negative values and gray for two zeros. For opposite signs, overlay a positive-color cone on a blue base, with its spread determined by the square root of the absolute eigenvalue ratio. Clip it to the solid shape. Reference axes and clipping are fixed.\nScope. Row 1, column 1 of Fig. 3 in the paper shows a superellipse controlled by axis lengths and exponent. Recover the signed eigenvalues from the authors' grid.\nAdditional rendering rules. Fill positive and negative regions with #ffa98b and #537dff, respectively. For a single-color fill, prefer blue if either value is negative and neutral gray #b7b7b7 if both are zero. Color contours by branch, using #f3987b for positive and #537dff for negative, both at width 2.4. Use #414141 for degenerate axis segments at width 2.75 and for reference axes at width 1.8.",
+        "input": "{ \"lambda1\": number; \"lambda2\": number; \"exponent\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { lambda1: number; lambda2: number; exponent: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix horizontal and vertical eigenaxes. Offline sampling permits independent finite values in [−1,1], including equal axes and degeneracies. The paper illustrates example spectra in this display domain. Sample exponents only in the verified illustrated range.\",\"fields\":{\"exponent\":{\"max\":3.327,\"min\":0.144,\"type\":\"number\"},\"lambda1\":{\"max\":1,\"min\":-1,\"type\":\"number\"},\"lambda2\":{\"max\":1,\"min\":-1,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Shrink zero values per variant rules. Two zeros collapse the mark, retaining reference axes or a zero-length line.\"}},\"fields\":{\"exponent\":{\"meaning\":\"Shape exponent of the sign-preserving power curve from the illustrated variant\",\"unit\":\"Dimensionless\"},\"lambda1\":{\"meaning\":\"Signed horizontal eigenvalue\",\"unit\":\"Normalized spectral value\"},\"lambda2\":{\"meaning\":\"Signed vertical eigenvalue\",\"unit\":\"Normalized spectral value\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "lambda1": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          },
+          "lambda2": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          },
+          "exponent": {
+            "type": "number",
+            "min": 0.144,
+            "max": 3.327
+          }
+        },
+        "constraints": "Fix horizontal and vertical eigenaxes. Offline sampling permits independent finite values in [−1,1], including equal axes and degeneracies. The paper illustrates example spectra in this display domain. Sample exponents only in the verified illustrated range.",
+        "states": {
+          "zero": "Shrink zero values per variant rules. Two zeros collapse the mark, retaining reference axes or a zero-length line.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e1a9ebb01b47-p004-90128ee32b:1",
+        "referenceSource": {
+          "id": "e1a9ebb01b47-p004-90128ee32b:1",
+          "paper": "Superquadric Glyphs for Symmetric Second-Order Tensors",
+          "page": 4,
+          "figure": 3,
+          "panel": "row 1, column 1"
+        },
+        "referenceRectangle": [
+          23,
+          14,
+          87,
+          79
+        ],
+        "bundle": "bundles/6d33bc58562acf5c25ac699314d442dcc0f3d3badec904575bb7e56646c4c44d.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "symmetric-superellipse",
+          "style": {
+            "shape": "superellipse"
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "6773ad7bfa42b8f76d71a5a349ab1bf302203357b2f26363bbbdf7d9d7c6c89a",
+        "imageSHA256": "6c0841d79e0b9dbf3bae3c293550f55119ffacdad16297ed2a98111783aa6652"
+      }
+    }
+  }
+}

@@ -44,7 +44,7 @@ const pointer = computed(() => {
 
 <template>
   <svg :width="frame.width" :height="frame.height" :viewBox="`0 0 ${frame.width} ${frame.height}`"
-    role="img" :aria-label="`SmartAdP 方案 ${design}，覆盖量、速度和成本`">
+    role="img" :aria-label="`SmartAdP Plan ${design}, Coverage, speed and cost`">
     <template v-if="design === 'C'">
       <rect x="7.46" y="42.2" width="187.4" height="31.23" fill="#e8e7e6" stroke="#c3c4c6" stroke-width="1.36" />
       <rect data-channel="reach" :x="glyph.reachStart" y="42.2" :width="glyph.reachEnd - glyph.reachStart" height="31.23" fill="#5aa9d9" />

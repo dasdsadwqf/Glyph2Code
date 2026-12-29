@@ -1,0 +1,904 @@
+{
+  "designId": "moment-tailing",
+  "description": {
+    "label": "Moment summary · Tail weight",
+    "checkedComponent": "MomentSummaryGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "A distribution and overlaid marks show fifth-order tail asymmetry.",
+      "entity": {
+        "evidence": "paper",
+        "text": "The statistical distribution of a set of univariate observations."
+      },
+      "fields": {
+        "bins[].density": {
+          "evidence": "observed",
+          "meaning": "Relative histogram height derived from displayed bar width or rebinning.",
+          "unit": "Relative density"
+        },
+        "bins[].high": {
+          "evidence": "observed",
+          "meaning": "Upper endpoint of a normalized density bin.",
+          "unit": "0–1 display position"
+        },
+        "bins[].low": {
+          "evidence": "observed",
+          "meaning": "Lower endpoint of a normalized density bin read from the illustrated range.",
+          "unit": "0–1 display position"
+        },
+        "colorMode": {
+          "evidence": "implementation",
+          "meaning": "Select the overview or detail density palette.",
+          "unit": null
+        },
+        "densityMax": {
+          "evidence": "implementation",
+          "meaning": "Normalization reference for converting bin density to half-width.",
+          "unit": "Relative density"
+        },
+        "domain": {
+          "evidence": "implementation",
+          "meaning": "Shared input domain for mapping values to vertical positions.",
+          "unit": null
+        },
+        "halfWidth": {
+          "evidence": "implementation",
+          "meaning": "Maximum layout half-width of bins.",
+          "unit": "Working frame pixels"
+        },
+        "momentUnit": {
+          "evidence": "implementation",
+          "meaning": "Scale converting higher moments to vertical display offsets.",
+          "unit": null
+        },
+        "range": {
+          "evidence": "implementation",
+          "meaning": "Vertical output pixel range.",
+          "unit": "Working frame pixels"
+        },
+        "sourceEvidence.originalSamplesAndScale": {
+          "evidence": "unknown",
+          "meaning": "Raw samples, sample units, actual statistics and the authors' full calibration.",
+          "unit": null
+        },
+        "statistics.high": {
+          "evidence": "observed",
+          "meaning": "Visible upper limit on the vertical axis.",
+          "unit": "0–1 display position"
+        },
+        "statistics.low": {
+          "evidence": "observed",
+          "meaning": "Visible lower limit on the vertical axis.",
+          "unit": "0–1 display position"
+        },
+        "statistics.mean": {
+          "evidence": "observed",
+          "meaning": "The source cross locates the mean on the shared vertical axis. Its fixed value was measured from the strokes.",
+          "unit": "0–1 display position"
+        },
+        "statistics.median": {
+          "evidence": "observed",
+          "meaning": "Paired source brackets locate the median on the shared vertical axis.",
+          "unit": "0–1 display position"
+        },
+        "statistics.q1": {
+          "evidence": "observed",
+          "meaning": "Displayed vertical position of the lower quartile marker.",
+          "unit": "0–1 display position"
+        },
+        "statistics.q3": {
+          "evidence": "observed",
+          "meaning": "Displayed vertical position of the upper quartile marker.",
+          "unit": "0–1 display position"
+        },
+        "statistics.tailing": {
+          "evidence": "observed",
+          "meaning": "Negative, near-zero or positive display category of fifth-order tail asymmetry. New inputs may be computed from actual samples.",
+          "unit": "Display codes −1, 0, 1"
+        },
+        "tailGain": {
+          "evidence": "implementation",
+          "meaning": "Gain controlling relative triangle size.",
+          "unit": null
+        },
+        "tailSharpness": {
+          "evidence": "implementation",
+          "meaning": "Tip shape control for the fifth-order measure.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Vertical bins, symmetric width and distribution color",
+          "evidence": "paper",
+          "fields": [
+            "bins[].low",
+            "bins[].high",
+            "bins[].density",
+            "colorMode",
+            "domain",
+            "range",
+            "halfWidth",
+            "densityMax"
+          ],
+          "mapping": "Each bin's value interval sets its vertical extent. Density controls width on both sides and color. Fixed inputs retain display quantities."
+        },
+        {
+          "channel": "Cross position and paired bracket height",
+          "evidence": "paper",
+          "fields": [
+            "statistics.mean",
+            "statistics.median",
+            "domain",
+            "range"
+          ],
+          "mapping": "The cross indicates mean and dark gray brackets median. Compare heights on the same vertical axis."
+        },
+        {
+          "channel": "Endpoint line span and two pairs of quartile brackets",
+          "evidence": "paper",
+          "fields": [
+            "statistics.low",
+            "statistics.high",
+            "statistics.q1",
+            "statistics.q3",
+            "domain",
+            "range"
+          ],
+          "mapping": "Line endpoints show the visible range. Two bracket pairs mark lower and upper quartiles respectively."
+        },
+        {
+          "channel": "Triangle position, tip direction and size",
+          "evidence": "paper",
+          "fields": [
+            "statistics.tailing",
+            "statistics.mean",
+            "momentUnit",
+            "tailGain",
+            "tailSharpness"
+          ],
+          "mapping": "The standardized fifth central moment shows tail asymmetry far from the mean. Position matches the sign and the tip points toward the asymmetry."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "For layout and explanation. Display gain for higher moments is independent of the original statistics.",
+          "role": "External design headings, scale parameters and stroke widths"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualizing Summary Statistics and Uncertainty",
+          "page": 4,
+          "figure": 5,
+          "pdfSha256": "32e928484015188659dc99412c5b8ac74e79829776ba740416073949af87d3c7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "moment-tailing",
+        "options": {},
+        "example": {
+          "bins": [
+            {
+              "low": 0.03600000000000003,
+              "high": 0.04156000000000015,
+              "density": 0.0
+            },
+            {
+              "low": 0.04156000000000015,
+              "high": 0.04712000000000016,
+              "density": 0.2222222222222222
+            },
+            {
+              "low": 0.04712000000000016,
+              "high": 0.05268000000000006,
+              "density": 0.0
+            },
+            {
+              "low": 0.05268000000000006,
+              "high": 0.05823999999999996,
+              "density": 0.0
+            },
+            {
+              "low": 0.05823999999999996,
+              "high": 0.06380000000000019,
+              "density": 0.0
+            },
+            {
+              "low": 0.06380000000000019,
+              "high": 0.06936000000000009,
+              "density": 0.0
+            },
+            {
+              "low": 0.06936000000000009,
+              "high": 0.0749200000000001,
+              "density": 0.0
+            },
+            {
+              "low": 0.0749200000000001,
+              "high": 0.08048,
+              "density": 0.0
+            },
+            {
+              "low": 0.08048,
+              "high": 0.08604000000000012,
+              "density": 0.0
+            },
+            {
+              "low": 0.08604000000000012,
+              "high": 0.09160000000000013,
+              "density": 0.0
+            },
+            {
+              "low": 0.09160000000000013,
+              "high": 0.09716000000000014,
+              "density": 0.0
+            },
+            {
+              "low": 0.09716000000000014,
+              "high": 0.10272000000000003,
+              "density": 0.0
+            },
+            {
+              "low": 0.10272000000000003,
+              "high": 0.10828000000000004,
+              "density": 0.0
+            },
+            {
+              "low": 0.10828000000000004,
+              "high": 0.11384000000000016,
+              "density": 0.0
+            },
+            {
+              "low": 0.11384000000000016,
+              "high": 0.11940000000000006,
+              "density": 0.0
+            },
+            {
+              "low": 0.11940000000000006,
+              "high": 0.12496000000000007,
+              "density": 0.0
+            },
+            {
+              "low": 0.12496000000000007,
+              "high": 0.13052000000000008,
+              "density": 0.0
+            },
+            {
+              "low": 0.13052000000000008,
+              "high": 0.1360800000000002,
+              "density": 0.0
+            },
+            {
+              "low": 0.1360800000000002,
+              "high": 0.1416400000000001,
+              "density": 0.0
+            },
+            {
+              "low": 0.1416400000000001,
+              "high": 0.1472,
+              "density": 0.0
+            },
+            {
+              "low": 0.1472,
+              "high": 0.15276000000000012,
+              "density": 0.0
+            },
+            {
+              "low": 0.15276000000000012,
+              "high": 0.15832000000000013,
+              "density": 0.0
+            },
+            {
+              "low": 0.15832000000000013,
+              "high": 0.16388000000000014,
+              "density": 0.0
+            },
+            {
+              "low": 0.16388000000000014,
+              "high": 0.16944000000000004,
+              "density": 0.0
+            },
+            {
+              "low": 0.16944000000000004,
+              "high": 0.17500000000000016,
+              "density": 0.0
+            },
+            {
+              "low": 0.17500000000000016,
+              "high": 0.18056000000000005,
+              "density": 0.0
+            },
+            {
+              "low": 0.18056000000000005,
+              "high": 0.18612000000000006,
+              "density": 0.0
+            },
+            {
+              "low": 0.18612000000000006,
+              "high": 0.19168000000000007,
+              "density": 0.0
+            },
+            {
+              "low": 0.19168000000000007,
+              "high": 0.19723999999999997,
+              "density": 0.0
+            },
+            {
+              "low": 0.19723999999999997,
+              "high": 0.2028000000000001,
+              "density": 0.0
+            },
+            {
+              "low": 0.2028000000000001,
+              "high": 0.2083600000000001,
+              "density": 0.0
+            },
+            {
+              "low": 0.2083600000000001,
+              "high": 0.2139200000000001,
+              "density": 0.0
+            },
+            {
+              "low": 0.2139200000000001,
+              "high": 0.21948,
+              "density": 0.0
+            },
+            {
+              "low": 0.21948,
+              "high": 0.22504000000000013,
+              "density": 0.0
+            },
+            {
+              "low": 0.22504000000000013,
+              "high": 0.23060000000000014,
+              "density": 0.0
+            },
+            {
+              "low": 0.23060000000000014,
+              "high": 0.23616000000000004,
+              "density": 0.2777777777777778
+            },
+            {
+              "low": 0.23616000000000004,
+              "high": 0.24172000000000005,
+              "density": 0.0
+            },
+            {
+              "low": 0.24172000000000005,
+              "high": 0.24728000000000006,
+              "density": 0.0
+            },
+            {
+              "low": 0.24728000000000006,
+              "high": 0.2528400000000002,
+              "density": 0.1111111111111111
+            },
+            {
+              "low": 0.2528400000000002,
+              "high": 0.2584000000000001,
+              "density": 0.2222222222222222
+            },
+            {
+              "low": 0.2584000000000001,
+              "high": 0.2639600000000001,
+              "density": 0.3333333333333333
+            },
+            {
+              "low": 0.2639600000000001,
+              "high": 0.2695200000000001,
+              "density": 0.3888888888888889
+            },
+            {
+              "low": 0.2695200000000001,
+              "high": 0.2750800000000001,
+              "density": 0.4444444444444444
+            },
+            {
+              "low": 0.2750800000000001,
+              "high": 0.2806400000000001,
+              "density": 0.5277777777777778
+            },
+            {
+              "low": 0.2806400000000001,
+              "high": 0.2862,
+              "density": 0.5555555555555556
+            },
+            {
+              "low": 0.2862,
+              "high": 0.29176000000000013,
+              "density": 0.6111111111111112
+            },
+            {
+              "low": 0.29176000000000013,
+              "high": 0.29732000000000003,
+              "density": 0.6111111111111112
+            },
+            {
+              "low": 0.29732000000000003,
+              "high": 0.30288000000000015,
+              "density": 0.7222222222222222
+            },
+            {
+              "low": 0.30288000000000015,
+              "high": 0.30844000000000005,
+              "density": 0.7222222222222222
+            },
+            {
+              "low": 0.30844000000000005,
+              "high": 0.31399999999999995,
+              "density": 0.7777777777777778
+            },
+            {
+              "low": 0.31399999999999995,
+              "high": 0.31956000000000007,
+              "density": 0.7222222222222222
+            },
+            {
+              "low": 0.31956000000000007,
+              "high": 0.3251200000000001,
+              "density": 0.7222222222222222
+            },
+            {
+              "low": 0.3251200000000001,
+              "high": 0.3306800000000001,
+              "density": 0.8333333333333334
+            },
+            {
+              "low": 0.3306800000000001,
+              "high": 0.33624,
+              "density": 0.8888888888888888
+            },
+            {
+              "low": 0.33624,
+              "high": 0.3418000000000001,
+              "density": 0.8888888888888888
+            },
+            {
+              "low": 0.3418000000000001,
+              "high": 0.3473600000000001,
+              "density": 0.8888888888888888
+            },
+            {
+              "low": 0.3473600000000001,
+              "high": 0.3529200000000001,
+              "density": 0.8888888888888888
+            },
+            {
+              "low": 0.3529200000000001,
+              "high": 0.35848,
+              "density": 0.8888888888888888
+            },
+            {
+              "low": 0.35848,
+              "high": 0.36404000000000003,
+              "density": 0.8888888888888888
+            },
+            {
+              "low": 0.36404000000000003,
+              "high": 0.36960000000000015,
+              "density": 0.8888888888888888
+            },
+            {
+              "low": 0.36960000000000015,
+              "high": 0.37516000000000005,
+              "density": 0.0
+            },
+            {
+              "low": 0.37516000000000005,
+              "high": 0.38072000000000006,
+              "density": 0.8055555555555556
+            },
+            {
+              "low": 0.38072000000000006,
+              "high": 0.38628000000000007,
+              "density": 0.8888888888888888
+            },
+            {
+              "low": 0.38628000000000007,
+              "high": 0.3918400000000001,
+              "density": 0.8888888888888888
+            },
+            {
+              "low": 0.3918400000000001,
+              "high": 0.3974000000000001,
+              "density": 0.8888888888888888
+            },
+            {
+              "low": 0.3974000000000001,
+              "high": 0.40296,
+              "density": 0.8888888888888888
+            },
+            {
+              "low": 0.40296,
+              "high": 0.4085200000000001,
+              "density": 0.8333333333333334
+            },
+            {
+              "low": 0.4085200000000001,
+              "high": 0.41408,
+              "density": 0.8333333333333334
+            },
+            {
+              "low": 0.41408,
+              "high": 0.4196400000000001,
+              "density": 0.7777777777777778
+            },
+            {
+              "low": 0.4196400000000001,
+              "high": 0.4252,
+              "density": 0.7777777777777778
+            },
+            {
+              "low": 0.4252,
+              "high": 0.43076000000000014,
+              "density": 0.7777777777777778
+            },
+            {
+              "low": 0.43076000000000014,
+              "high": 0.43632000000000004,
+              "density": 0.7222222222222222
+            },
+            {
+              "low": 0.43632000000000004,
+              "high": 0.44188000000000016,
+              "density": 0.6666666666666666
+            },
+            {
+              "low": 0.44188000000000016,
+              "high": 0.44744000000000006,
+              "density": 0.6666666666666666
+            },
+            {
+              "low": 0.44744000000000006,
+              "high": 0.45299999999999996,
+              "density": 0.6111111111111112
+            },
+            {
+              "low": 0.45299999999999996,
+              "high": 0.4585600000000001,
+              "density": 0.6111111111111112
+            },
+            {
+              "low": 0.4585600000000001,
+              "high": 0.4641200000000001,
+              "density": 0.5555555555555556
+            },
+            {
+              "low": 0.4641200000000001,
+              "high": 0.4696800000000001,
+              "density": 0.5
+            },
+            {
+              "low": 0.4696800000000001,
+              "high": 0.47524,
+              "density": 0.4444444444444444
+            },
+            {
+              "low": 0.47524,
+              "high": 0.4808000000000001,
+              "density": 0.3888888888888889
+            },
+            {
+              "low": 0.4808000000000001,
+              "high": 0.4863600000000001,
+              "density": 0.2222222222222222
+            },
+            {
+              "low": 0.4863600000000001,
+              "high": 0.49192,
+              "density": 0.0
+            },
+            {
+              "low": 0.49192,
+              "high": 0.49748000000000003,
+              "density": 0.0
+            },
+            {
+              "low": 0.49748000000000003,
+              "high": 0.5030400000000002,
+              "density": 0.0
+            },
+            {
+              "low": 0.5030400000000002,
+              "high": 0.5086,
+              "density": 0.0
+            },
+            {
+              "low": 0.5086,
+              "high": 0.5141600000000001,
+              "density": 0.0
+            },
+            {
+              "low": 0.5141600000000001,
+              "high": 0.51972,
+              "density": 0.0
+            },
+            {
+              "low": 0.51972,
+              "high": 0.5252800000000001,
+              "density": 0.0
+            },
+            {
+              "low": 0.5252800000000001,
+              "high": 0.53084,
+              "density": 0.0
+            },
+            {
+              "low": 0.53084,
+              "high": 0.5364000000000001,
+              "density": 0.0
+            },
+            {
+              "low": 0.5364000000000001,
+              "high": 0.54196,
+              "density": 0.0
+            },
+            {
+              "low": 0.54196,
+              "high": 0.54752,
+              "density": 0.0
+            },
+            {
+              "low": 0.54752,
+              "high": 0.55308,
+              "density": 0.0
+            },
+            {
+              "low": 0.55308,
+              "high": 0.55864,
+              "density": 0.0
+            },
+            {
+              "low": 0.55864,
+              "high": 0.5642,
+              "density": 0.0
+            },
+            {
+              "low": 0.5642,
+              "high": 0.56976,
+              "density": 0.0
+            },
+            {
+              "low": 0.56976,
+              "high": 0.57532,
+              "density": 0.0
+            },
+            {
+              "low": 0.57532,
+              "high": 0.5808800000000001,
+              "density": 0.0
+            },
+            {
+              "low": 0.5808800000000001,
+              "high": 0.5864400000000001,
+              "density": 0.0
+            },
+            {
+              "low": 0.5864400000000001,
+              "high": 0.5920000000000001,
+              "density": 0.0
+            }
+          ],
+          "statistics": {
+            "low": 0.03600000000000003,
+            "q1": 0.33499999999999996,
+            "median": 0.37339999999999995,
+            "q3": 0.41100000000000003,
+            "high": 0.5920000000000001,
+            "mean": 0.37339999999999995,
+            "sigma": null,
+            "skew": null,
+            "kurtosis": null,
+            "tailing": -1
+          }
+        },
+        "encoding": "Show a univariate distribution and its standardized fifth central moment.\nMap low and high onto the same vertical axis. Density sets the half-width of each symmetric rectangle to halfWidth×min(1,density/densityMax) and its color on a fixed scale.\nMark the mean with a cross and the median with paired brackets. Use the low and high endpoints for the vertical line and shorter brackets for the two quartiles. Place the triangle at mean+tailing×momentUnit. Sign controls direction and absolute value controls width and height. Greater tail sharpness increases height relative to width.\nLayer density, endpoint lines, brackets, cross and the variant's moment marker on one axis. Use the anchor's fixed geometry, color scale, layer visibility switches and cropping.\nPublic readings are relative display estimates. Sample only the visible vertical domain for scoring. Retain endpoint lines, brackets and applicable moment marks.\nPublic outlines and triangle magnitudes are estimates from print. The actual fifth central moment is unknown. The paper specifies direction, placement on the side of the mean indicated by the sign and sharpness varying with magnitude. The current distance gain is a public display convention.\nScope. Leftmost negative tailing summary in Fig. 5(c) on PDF page 4. Section 3.3.4 on page 5 identifies tailing as the standardized fifth central moment. The triangle points in the direction of asymmetry and lies on the side indicated by the sign. Size and sharpness vary with magnitude. Public outlines and triangle magnitudes are estimates from print. The actual fifth central moment is unknown. The paper specifies direction, placement on the side of the mean indicated by the sign and sharpness varying with magnitude. The current distance gain is a public display convention.\nAdditional rendering rules. Map domain linearly to range on the vertical axis. Scale horizontal density displacement by densityMax with maximum half-width halfWidth. Draw statistical marks at fixed sizes using the show switches and crop according to cropToFrame. Fixed calibration {\"frame\":[47,288],\"center\":24.0,\"domain\":[0,1],\"range\":[301,-199],\"halfWidth\":18,\"densityMax\":1,\"show\":{\"histogram\":true,\"axis\":true,\"box\":true,\"mean\":true,\"median\":true,\"sigma\":false,\"skew\":false,\"kurtosis\":false,\"tailing\":true},\"markSize\":7,\"strokeWidth\":1.2,\"meanStrokeWidth\":1.4,\"meanXOffset\":0,\"momentUnit\":0.122,\"maxMomentWidth\":30,\"maxMomentHeight\":40,\"skewGain\":2,\"tailGain\":1.25,\"tailSharpness\":1,\"kurtGain\":4,\"kurtOffset\":1,\"colorMode\":\"overview\",\"cropToFrame\":true,\"boxWidthRatio\":0.75,\"meanSizeRatio\":0.88,\"histogramStroke\":0.45}. Clamp normalized density t to [0,1]. Set q=√t and round each channel of 255×(0.90−0.15q,1−0.08q,0.98−0.20q) to an integer.",
+        "input": "{ \"bins\": Array<{ \"low\": number; \"high\": number; \"density\": number }>; \"statistics\": { \"low\": number | null; \"q1\": number | null; \"median\": number; \"q3\": number | null; \"high\": number | null; \"mean\": number; \"sigma\": null; \"skew\": null; \"kurtosis\": null; \"tailing\": number | null } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { bins: { low: number; high: number; density: number }[]; statistics: Moments }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Each density bin has a lower bound below its upper bound. In supplied order, each upper bound must not exceed the next lower bound, allowing the renderer's 1e-9 rounding tolerance. The five-number summary must be nondecreasing after ignoring missing entries. Supply mean and median explicitly.\",\"fields\":{\"bins\":{\"items\":{\"fields\":{\"density\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"high\":{\"max\":0.598,\"min\":0.03,\"type\":\"number\"},\"low\":{\"max\":0.598,\"min\":0.03,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":100,\"minItems\":0,\"nonOverlapping\":{\"end\":\"high\",\"start\":\"low\",\"tolerance\":1e-09},\"type\":\"array\"},\"statistics\":{\"fields\":{\"high\":{\"max\":0.598,\"min\":0.03,\"nullable\":true,\"type\":\"number\"},\"kurtosis\":{\"type\":\"enum\",\"values\":[null]},\"low\":{\"max\":0.598,\"min\":0.03,\"nullable\":true,\"type\":\"number\"},\"mean\":{\"max\":0.45,\"min\":0.175,\"type\":\"number\"},\"median\":{\"max\":0.598,\"min\":0.03,\"type\":\"number\"},\"q1\":{\"max\":0.598,\"min\":0.03,\"nullable\":true,\"type\":\"number\"},\"q3\":{\"max\":0.598,\"min\":0.03,\"nullable\":true,\"type\":\"number\"},\"sigma\":{\"type\":\"enum\",\"values\":[null]},\"skew\":{\"type\":\"enum\",\"values\":[null]},\"tailing\":{\"max\":1.05,\"min\":-1.05,\"nullable\":true,\"type\":\"number\"}},\"orderedKeys\":[\"low\",\"q1\",\"median\",\"q3\",\"high\"],\"type\":\"object\"}},\"states\":{\"empty\":\"If bins is empty, the background histogram may be omitted. Still draw the statistical marks.\",\"missing\":\"Reject\",\"null\":\"Mean, median and density reject null. Other fields permit null only for valid unknown states of the variant.\",\"zero\":\"Zero density gives zero width. A zero standardized moment omits its triangle or cap.\"}},\"fields\":{\"bins\":{\"meaning\":\"Nonoverlapping density bins in increasing order. The caller supplies statistics and bins for the illustrated variant.\",\"unit\":\"Separately normalized display quantities\"},\"statistics\":{\"meaning\":\"Mean, median, partial five-number summary and standardized fifth central moment. Unused moment fields are fixed to null.\",\"unit\":\"Location statistics use normalized display values. Standardized moments are dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "bins": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "fields": {
+                "low": {
+                  "type": "number",
+                  "min": 0.03,
+                  "max": 0.598
+                },
+                "high": {
+                  "type": "number",
+                  "min": 0.03,
+                  "max": 0.598
+                },
+                "density": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                }
+              }
+            },
+            "nonOverlapping": {
+              "start": "low",
+              "end": "high",
+              "tolerance": 1e-09
+            }
+          },
+          "statistics": {
+            "type": "object",
+            "fields": {
+              "low": {
+                "type": "number",
+                "min": 0.03,
+                "max": 0.598,
+                "nullable": true
+              },
+              "q1": {
+                "type": "number",
+                "min": 0.03,
+                "max": 0.598,
+                "nullable": true
+              },
+              "median": {
+                "type": "number",
+                "min": 0.03,
+                "max": 0.598
+              },
+              "q3": {
+                "type": "number",
+                "min": 0.03,
+                "max": 0.598,
+                "nullable": true
+              },
+              "high": {
+                "type": "number",
+                "min": 0.03,
+                "max": 0.598,
+                "nullable": true
+              },
+              "mean": {
+                "type": "number",
+                "min": 0.175,
+                "max": 0.45
+              },
+              "sigma": {
+                "type": "enum",
+                "values": [
+                  null
+                ]
+              },
+              "skew": {
+                "type": "enum",
+                "values": [
+                  null
+                ]
+              },
+              "kurtosis": {
+                "type": "enum",
+                "values": [
+                  null
+                ]
+              },
+              "tailing": {
+                "type": "number",
+                "min": -1.05,
+                "max": 1.05,
+                "nullable": true
+              }
+            },
+            "orderedKeys": [
+              "low",
+              "q1",
+              "median",
+              "q3",
+              "high"
+            ]
+          }
+        },
+        "constraints": "Each density bin has a lower bound below its upper bound. In supplied order, each upper bound must not exceed the next lower bound, allowing the renderer's 1e-9 rounding tolerance. The five-number summary must be nondecreasing after ignoring missing entries. Supply mean and median explicitly.",
+        "states": {
+          "zero": "Zero density gives zero width. A zero standardized moment omits its triangle or cap.",
+          "null": "Mean, median and density reject null. Other fields permit null only for valid unknown states of the variant.",
+          "missing": "Reject",
+          "empty": "If bins is empty, the background histogram may be omitted. Still draw the statistical marks."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "32e928484015-p004-f2f047574f:7",
+        "referenceSource": {
+          "id": "32e928484015-p004-f2f047574f:7",
+          "paper": "Visualizing Summary Statistics and Uncertainty",
+          "page": 4,
+          "figure": 5,
+          "panel": "c"
+        },
+        "referenceRectangle": [
+          394,
+          147,
+          423,
+          336
+        ],
+        "bundle": "bundles/923cab7000e604f3ba637977195bd46b5655502b433268ecdc417d2f4a1dd00e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "moment-tailing",
+          "style": {
+            "data": {
+              "frame": [
+                47,
+                288
+              ],
+              "center": 24.0,
+              "domain": [
+                0,
+                1
+              ],
+              "range": [
+                301,
+                -199
+              ],
+              "halfWidth": 18,
+              "densityMax": 1,
+              "show": {
+                "histogram": true,
+                "axis": true,
+                "box": true,
+                "mean": true,
+                "median": true,
+                "sigma": false,
+                "skew": false,
+                "kurtosis": false,
+                "tailing": true
+              },
+              "markSize": 7,
+              "strokeWidth": 1.2,
+              "meanStrokeWidth": 1.4,
+              "meanXOffset": 0,
+              "momentUnit": 0.122,
+              "maxMomentWidth": 30,
+              "maxMomentHeight": 40,
+              "skewGain": 2,
+              "tailGain": 1.25,
+              "tailSharpness": 1,
+              "kurtGain": 4,
+              "kurtOffset": 1,
+              "colorMode": "overview",
+              "cropToFrame": true,
+              "boxWidthRatio": 0.75,
+              "meanSizeRatio": 0.88,
+              "kind": "tailing",
+              "reference": [
+                1016,
+                4,
+                47,
+                288
+              ],
+              "atlasSize": [
+                1177,
+                477
+              ],
+              "histogramStroke": 0.45
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "dd00eced511faf100250d0f2f8f886e919e483991f66697b29f9b2915104e35f",
+        "imageSHA256": "55069a51d41ab24919dd2ba0250f29b33ebd71ec74cf2b02fd3e5b28cd2d692c"
+      }
+    }
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "designId": "protego-aggregate",
+  "description": {
+    "label": "ProtEGOnist · Aggregated network",
+    "checkedComponent": "ProtegoGlyph.vue",
+    "verifiedInstances": 6,
+    "semantics": {
+      "summary": "Concentric circle area and background color summarize one ego network.",
+      "entity": {
+        "evidence": "paper",
+        "text": "An aggregate ego network with the ego at the center and two rings indicating one-hop and two-hop neighbors."
+      },
+      "fields": {
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Select aggregate mode without displaying individual neighbors.",
+          "unit": null
+        },
+        "nestedRatio": {
+          "evidence": "observed",
+          "meaning": "Relative radius of the inner of the two reference circles.",
+          "unit": "Relative radius"
+        },
+        "propertyColor": {
+          "evidence": "observed",
+          "meaning": "Printed area fill. The authors allow a network attribute to control color. The specific attribute and value in this frozen instance are unknown.",
+          "unit": "sRGB"
+        },
+        "referenceRadius": {
+          "evidence": "implementation",
+          "meaning": "Reference circle radius. Multiply it by the square root of relative area to obtain the radius.",
+          "unit": "Source pixels"
+        },
+        "relativeSize": {
+          "evidence": "observed",
+          "meaning": "Relative area inferred from the original outer circle. It cannot establish the absolute neighbor count.",
+          "unit": "Relative area"
+        },
+        "sourceEvidence.originalGraph": {
+          "evidence": "unknown",
+          "meaning": "Original neighbor count, members, edges and the meaning and raw value of the background attribute.",
+          "unit": null
+        },
+        "title": {
+          "evidence": "observed",
+          "meaning": "Ego node name retained as curved text when present in the figure.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Outer disk area",
+          "evidence": "paper",
+          "fields": [
+            "relativeSize",
+            "referenceRadius"
+          ],
+          "mapping": "Area represents the number of neighbors in the ego network. The frozen window retains relative area only."
+        },
+        {
+          "channel": "Region background color",
+          "evidence": "paper",
+          "fields": [
+            "propertyColor"
+          ],
+          "mapping": "The fill can encode an ego-network metadata field. There is no direct evidence identifying the original attribute behind the orange scale."
+        },
+        {
+          "channel": "Visible curved text",
+          "evidence": "observed",
+          "fields": [
+            "title"
+          ],
+          "mapping": "Retain the corresponding ego name when legible in the source."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The center dot and inner circle explain the aggregate structure. External similarity edges provide context across glyphs.",
+          "role": "Black center dot, inner reference circle and similarity edges between glyphs"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "ProtEGOnist: Visual Analysis of Interactions in Small World Networks Using Ego-graphs",
+          "page": 4,
+          "figure": 2,
+          "pdfSha256": "cfd88a92cfce8de54793c68f84051381509ad5e7f339a2c4f798defdfd316ee9"
+        },
+        {
+          "paper": "ProtEGOnist: Visual Analysis of Interactions in Small World Networks Using Ego-graphs",
+          "page": 8,
+          "figure": 8,
+          "pdfSha256": "cfd88a92cfce8de54793c68f84051381509ad5e7f339a2c4f798defdfd316ee9"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "protego-aggregate",
+        "options": {
+          "layout": {
+            "mode": "aggregate",
+            "frame": [
+              327,
+              333
+            ],
+            "center": [
+              163.11870574951172,
+              163.29238128662104
+            ],
+            "referenceRadius": 153.85122574333326,
+            "levels": [],
+            "egoRadius": 0.06565091067855318,
+            "egoColor": "#000000",
+            "nestedRatio": 0.6316565786472735,
+            "border": "#030101",
+            "borderWidth": 2.85,
+            "nodes": [],
+            "bands": [],
+            "propertyColor": "#da8235"
+          },
+          "frame": [
+            0,
+            0,
+            327,
+            333
+          ],
+          "degreePalette": [
+            [
+              246,
+              233,
+              234
+            ],
+            [
+              134,
+              0,
+              40
+            ]
+          ]
+        },
+        "example": {
+          "relativeSize": 0.95469913,
+          "propertyColor": "#da8235"
+        },
+        "encoding": "Original paper, p. 4, lower part of Fig. 2(a) and §3.1. The area of the outer circle encodes relative ego-network size. Two concentric rings and a central black dot represent the two neighbor levels and the ego. The disk background can encode a specified attribute.\nThe outer radius is referenceRadius×sqrt(relativeSize). Scale the inner circle and central dot by the same factor. Use propertyColor for the background. Evaluate only the unlabeled aggregate style in Fig. 2(a). The paper assigns no specific attribute value to the orange disk in this illustration.",
+        "input": "{ \"relativeSize\": number; \"propertyColor\": \"#da8234\" | \"#da8235\" | \"#e87710\" | \"#ff8811\" | \"#ff962d\" | \"#ffc285\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { relativeSize: number; propertyColor: string }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix degree coloring, relative area convention and layout from the source. Record display values when raw observations are unavailable. Detail slots are fixed in number and may be empty.\",\"fields\":{\"propertyColor\":{\"type\":\"enum\",\"values\":[\"#da8234\",\"#da8235\",\"#e87710\",\"#ff8811\",\"#ff962d\",\"#ffc285\"]},\"relativeSize\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Reject.\",\"null\":\"Detailed neighbor slots may be null. Other fields are required.\",\"zero\":\"Zero degree uses the lightest color. Relative aggregate area may be zero.\"}},\"fields\":{\"propertyColor\":{\"meaning\":\"Attribute background color selected upstream for the main disc.\",\"unit\":\"Hex color\"},\"relativeSize\":{\"meaning\":\"Normalized relative area controlling outer circle size.\",\"unit\":\"Dimensionless fraction\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "relativeSize": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "propertyColor": {
+            "type": "enum",
+            "values": [
+              "#da8234",
+              "#da8235",
+              "#e87710",
+              "#ff8811",
+              "#ff962d",
+              "#ffc285"
+            ]
+          }
+        },
+        "constraints": "Fix degree coloring, relative area convention and layout from the source. Record display values when raw observations are unavailable. Detail slots are fixed in number and may be empty.",
+        "states": {
+          "zero": "Zero degree uses the lightest color. Relative aggregate area may be zero.",
+          "null": "Detailed neighbor slots may be null. Other fields are required.",
+          "missing": "Reject.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "cfd88a92cfce-p004-53afe8a1d0:2",
+        "referenceSource": {
+          "id": "cfd88a92cfce-p004-53afe8a1d0:2",
+          "paper": "ProtEGOnist: Visual Analysis of Interactions in Small World Networks Using Ego-graphs",
+          "page": 4,
+          "figure": 2,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          24,
+          226,
+          133,
+          337
+        ],
+        "bundle": "bundles/8c652d48c8651ee4f00e86558fe6df68fd841a0fa686f569260453e29d5d99e7.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "protego-aggregate",
+          "style": {},
+          "options": {
+            "layout": {
+              "mode": "aggregate",
+              "frame": [
+                327,
+                333
+              ],
+              "center": [
+                163.11870574951172,
+                163.29238128662104
+              ],
+              "referenceRadius": 153.85122574333326,
+              "levels": [],
+              "egoRadius": 0.06565091067855318,
+              "egoColor": "#000000",
+              "nestedRatio": 0.6316565786472735,
+              "border": "#030101",
+              "borderWidth": 2.85,
+              "nodes": [],
+              "bands": [],
+              "propertyColor": "#da8235"
+            },
+            "frame": [
+              0,
+              0,
+              327,
+              333
+            ],
+            "degreePalette": [
+              [
+                246,
+                233,
+                234
+              ],
+              [
+                134,
+                0,
+                40
+              ]
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "9b225ddfe100f332b47963f9b6c99414ab4c34360a5f47e403baa8a2a0e93105",
+        "imageSHA256": "0836ce5db3d5718f3e762789533d111d2ff362384e3aa08cd1b887d55a285b6c"
+      }
+    }
+  }
+}

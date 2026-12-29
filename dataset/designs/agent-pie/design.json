@@ -1,0 +1,141 @@
+{
+  "designId": "agent-pie",
+  "description": {
+    "label": "Solution tree status and duration",
+    "checkedComponent": "AgentPieGlyph.vue",
+    "verifiedInstances": 101,
+    "semantics": {
+      "summary": "A pie shows the proportions of functional and erroneous nodes in a solution tree. An outer blue arc shows execution time.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A summary of the solution tree for one LLM solution attempt."
+      },
+      "fields": {
+        "bugFraction": {
+          "evidence": "paper",
+          "meaning": "Fraction of all solution tree nodes containing errors.",
+          "unit": "Proportion"
+        },
+        "timeFraction": {
+          "evidence": "observed",
+          "meaning": "Fraction of the full ring occupied by the blue execution-time arc. Original seconds and normalization domain were not recovered.",
+          "unit": "Proportion"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Angle and fill",
+          "evidence": "paper",
+          "fields": [
+            "bugFraction"
+          ],
+          "mapping": "The red sector angle shows the error fraction. Green shows the remaining functional nodes."
+        },
+        {
+          "channel": "Outer arc length",
+          "evidence": "paper",
+          "fields": [
+            "timeFraction"
+          ],
+          "mapping": "Longer execution gives greater blue coverage on the outer ring. The component receives this fraction."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Fixed shape.",
+          "role": "Central white hole"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The parent view groups rows by model and orders each row by duration. Minimum, maximum, and mean at the right are separate aggregate graphics.",
+          "role": "Rows, columns, and right-hand statistics"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Illuminating LLM Coding Agents: Visual Analytics for Deeper Understanding and Enhancement",
+          "page": 4,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "agent-pie",
+        "options": {},
+        "example": {
+          "bugCount": 18,
+          "timeFraction": 0.10486
+        },
+        "encoding": "Summarize one LLM solution attempt in a circular glyph. Fill 360° × bugCount/30 of the inner disk red clockwise from the top, with the rest green. Draw a blue arc spanning 360° × timeFraction on the outer ring clockwise from the top, with the rest gray. Use center (50,50), outer radius 50, inner disk radius 40, and a central white dot of radius 10. Use gray #ccc, blue #1d90ff, green #33cd32, red #ff6348, and white #fff. Set viewBox to -2 -2 104 104.\nScope. The root of the first solution tree on the left of Figure 4. Red and green on the inner disk represent erroneous and valid nodes among 30 execution nodes, respectively. The blue fraction of the outer ring encodes generation time for the entire tree. The paper gives no denominator for time normalization. Supply a relative display fraction.",
+        "input": "{ \"timeFraction\": number; \"bugCount\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {bugCount: number; timeFraction: number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Each tree has 30 execution nodes. Exclude the aggregate root from the denominator. The range of bugCount is 0–30.\",\"fields\":{\"bugCount\":{\"max\":30,\"min\":0,\"type\":\"integer\"},\"timeFraction\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"With zero errors the inner disk is entirely green. With zero time share the outer ring is entirely gray.\"}},\"fields\":{\"bugCount\":{\"meaning\":\"Number of execution nodes classified as erroneous\",\"unit\":\"Nodes\"},\"timeFraction\":{\"meaning\":\"Displayed fraction of elapsed time, with no original time unit\",\"unit\":\"0–1\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "timeFraction": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "bugCount": {
+            "type": "integer",
+            "min": 0,
+            "max": 30
+          }
+        },
+        "constraints": "Each tree has 30 execution nodes. Exclude the aggregate root from the denominator. The range of bugCount is 0–30.",
+        "states": {
+          "zero": "With zero errors the inner disk is entirely green. With zero time share the outer ring is entirely gray.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "b52a6b44cc1b-p004-88fa4a273f:1",
+        "referenceSource": {
+          "id": "b52a6b44cc1b-p004-88fa4a273f:1",
+          "paper": "Illuminating LLM Coding Agents: Visual Analytics for Deeper Understanding and Enhancement",
+          "page": 4,
+          "figure": 4,
+          "panel": "row 1, solution tree 1"
+        },
+        "referenceRectangle": [
+          344.7,
+          46,
+          382.7,
+          86
+        ],
+        "bundle": "bundles/63ae128b35be794b69666cfc9424fd041b737b9c3d638131a5356ccab1500cc7.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "agent-pie",
+          "style": {
+            "row": 1,
+            "column": 1,
+            "buggyNodes": 18,
+            "totalNodes": 30,
+            "bugFraction": 0.60069,
+            "timeFraction": 0.10486,
+            "example": false,
+            "center": [
+              240.37,
+              160.86
+            ],
+            "radius": 60.87,
+            "radialAgreement": 0.00139
+          },
+          "options": {}
+        },
+        "localAssets": [],
+        "contractSHA256": "93f204a7022ffa4ca630ff2ca4b919b86a818fe386e01d4355c7db22dcd35c97",
+        "imageSHA256": "c796c0d8d64c610ddd5ae9099dfd33884ddb2e7fe417a582edb01dce0a4f56e6"
+      }
+    }
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "designId": "obtracker-frame",
+  "description": {
+    "label": "OBTracker · Off-ball movement keyframes",
+    "checkedComponent": "ObTrackerFrameGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Compares two off-ball runs side by side at the same sampling instant. A sector shows pass reception probability, the outer bar shows expected points from a shot after reception and the inner bar shows their product.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A set of keyframes at similar times in two off-ball runs shown side by side."
+      },
+      "fields": {
+        "data.marks": {
+          "evidence": "observed",
+          "meaning": "Geometry of disks, sector angles, cards, bar heights, pale bands and leaders measured from the source figure.",
+          "unit": null
+        },
+        "data.nativeToFrame": {
+          "evidence": "observed",
+          "meaning": "Coordinate transform from the original embedded image to the fixed 4× PDF window.",
+          "unit": "Pixels at fourfold PDF zoom"
+        },
+        "data.originalProcesses": {
+          "evidence": "unknown",
+          "meaning": "Actual players, runs and original metrics corresponding to the source keyframes.",
+          "unit": null
+        },
+        "data.processes[].passingProbability": {
+          "evidence": "paper",
+          "meaning": "Probability that the off-ball player receives a pass from the ball handler at this instant.",
+          "unit": "Probability in 0–1"
+        },
+        "data.processes[].shootingExpectation": {
+          "evidence": "paper",
+          "meaning": "Expected points from a shot given that the player successfully receives the pass.",
+          "unit": "Expected points"
+        },
+        "data.shootingMaximum": {
+          "evidence": "implementation",
+          "meaning": "Positive upper limit shared by bar heights in new records. The source code uses the same limit for the conditional expectation and product bars.",
+          "unit": "Expected points"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Angle of the solid-colored sector",
+          "evidence": "paper",
+          "fields": [
+            "data.processes[].passingProbability"
+          ],
+          "mapping": "The colored sector's area represents reception probability. White shows the remainder."
+        },
+        {
+          "channel": "Outer bar height",
+          "evidence": "paper",
+          "fields": [
+            "data.processes[].shootingExpectation",
+            "data.shootingMaximum"
+          ],
+          "mapping": "The outer bar shows conditional expected points from a shot. New inputs share a vertical scale."
+        },
+        {
+          "channel": "Inner bar height",
+          "evidence": "paper",
+          "fields": [
+            "data.processes[].passingProbability",
+            "data.processes[].shootingExpectation"
+          ],
+          "mapping": "In Eq. (1), expected points equal reception probability times the conditional expected points from a shot after reception."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Blue and orange distinguish the upper and lower runs, which appear as the left and right bars in the card, respectively.",
+          "role": "Grouping by color and position"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Pale bands provide context across keyframes. In the paper their widths track the corresponding probability or conditional expected points from a shot over time. The fixed window shows only part of each band.",
+          "role": "Time bands"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Cards support bar comparisons and dashed lines mark keyframes. The original right-hand window includes a fragment of the diagram's gray callout.",
+          "role": "Cards, leaders and dashed lines"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "OBTracker: Visual Analytics of Off-ball Movements in Basketball",
+          "page": 4,
+          "figure": null
+        },
+        {
+          "paper": "OBTracker: Visual Analytics of Off-ball Movements in Basketball",
+          "page": 7,
+          "figure": 7,
+          "panel": "B"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "obtracker-frame",
+        "options": {},
+        "example": {
+          "top": {
+            "passing": 0.35111111111111104,
+            "shooting": 0.8061111111111106
+          },
+          "bottom": {
+            "passing": 0.8847222222222222,
+            "shooting": 0.5544444444444442
+          }
+        },
+        "encoding": "In the first column of the published figure the blue play is above the orange play. Each has a disk and a nested bar pair. Fill each entire disk with its template color, then draw a white sector clockwise from start to start+360×(1−passing), leaving a colored sector for passing probability. The source coordinate system has y increasing downward. In the central white rounded card place the upper play's blue bar on the left and the lower play's orange bar on the right. Set outer bar height to 180×shooting with white fill and a colored border. On the same scale set inner bar height to 180×passing×shooting. Extend each upward from its fixed baseline. Keep the given canvas translation fixed without scaling to the inputs. Within marks keep at, radii, colors, stroke widths, corner radii and x coordinates fixed except for the dynamic white sector end and each bar's at.y and height. Omit flow bands, links, explanations and neighboring time points. Canvas and positions {\"data\": {\"inputKind\": \"display-proxy\", \"sourceKey\": \"dbd37dd56788-p007-927e756a08:1\", \"frame\": [230, 764], \"nativeToFrame\": [1, 0, 0, 1, -870, -72], \"marks\": [{\"kind\": \"circle\", \"role\": \"passing-outline\", \"at\": [986.45, 137.55], \"radius\": 53.3, \"fill\": \"#b9c8fe\"}, {\"kind\": \"sector\", \"role\": \"passing-probability-complement\", \"at\": [986.45, 137.55], \"radius\": 47.0, \"start\": -88.7, \"end\": 144.9, \"fill\": \"#ffffff\"}, {\"kind\": \"circle\", \"role\": \"passing-outline\", \"at\": [986.45, 770.15], \"radius\": 53.2, \"fill\": \"#fed49c\"}, {\"kind\": \"sector\", \"role\": \"passing-probability-complement\", \"at\": [986.45, 770.15], \"radius\": 47.0, \"start\": -90, \"end\": -48.5, \"fill\": \"#ffffff\"}, {\"kind\": \"rect\", \"role\": \"comparison-card\", \"at\": [881.5, 366.15], \"width\": 206.70000000000005, \"height\": 205.05000000000007, \"fill\": \"#ffffff\", \"corner\": 25.6}, {\"kind\": \"rect\", \"role\": \"shooting-expectation\", \"at\": [933.4, 421.45000000000005], \"width\": 39.10000000000002, \"height\": 145.0999999999999, \"fill\": \"#ffffff\", \"stroke\": \"#b9c8fe\", \"strokeWidth\": 5.8}, {\"kind\": \"rect\", \"role\": \"scoring-expectation\", \"at\": [936.3, 512.8], \"width\": 33.30000000000007, \"height\": 56.60000000000002, \"fill\": \"#b9c8fe\"}, {\"kind\": \"rect\", \"role\": \"shooting-expectation\", \"at\": [995.5, 466.75], \"width\": 39.0, \"height\": 99.79999999999995, \"fill\": \"#ffffff\", \"stroke\": \"#fed49c\", \"strokeWidth\": 5.8}, {\"kind\": \"rect\", \"role\": \"scoring-expectation\", \"at\": [998.4, 483.7], \"width\": 33.20000000000016, \"height\": 85.69999999999999, \"fill\": \"#fed49c\"}, {\"kind\": \"rect\", \"role\": \"comparison-card-outline\", \"at\": [881.5, 366.15], \"width\": 206.70000000000005, \"height\": 205.05000000000007, \"stroke\": \"#cccccc\", \"strokeWidth\": 6.75, \"corner\": 25.6}], \"originalProcesses\": null}, \"profiles\": {\"top\": {\"sectorIndex\": 1, \"outerIndex\": 5, \"innerIndex\": 6, \"outerBase\": 566.55, \"innerBase\": 569.4, \"maxHeight\": 180}, \"bottom\": {\"sectorIndex\": 3, \"outerIndex\": 7, \"innerIndex\": 8, \"outerBase\": 566.55, \"innerBase\": 569.4, \"maxHeight\": 180}}}\nScope. First-column keyframe evaluation marks in Fig. 7B on page 7. Inputs are passing probabilities and shooting expectations on a common scale for two movement sequences. The sectors encode passing probability, outlined bars shooting expectation and filled inner bars their product, expected scoring. Include only the isolated two sectors and rounded two-bar card. Exclude temporal flow bands, dashed guides, annotations, court and adjacent keyframes. Original players, times, exact probabilities, shooting expectations and original units are unknown. Public values are fitted to sector angles and normalized outer bar heights.",
+        "input": "{ \"top\": { \"passing\": number; \"shooting\": number }; \"bottom\": { \"passing\": number; \"shooting\": number } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { top:{passing:number;shooting:number};bottom:{passing:number;shooting:number} }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Two off-ball runs compared at the same instant. Both use the same upper display limit for expected points from a shot.\",\"fields\":{\"bottom\":{\"fields\":{\"passing\":{\"max\":0.95,\"min\":0.12,\"type\":\"number\"},\"shooting\":{\"max\":0.87,\"min\":0.18,\"type\":\"number\"}},\"type\":\"object\"},\"top\":{\"fields\":{\"passing\":{\"max\":0.95,\"min\":0.12,\"type\":\"number\"},\"shooting\":{\"max\":0.87,\"min\":0.18,\"type\":\"number\"}},\"type\":\"object\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Excluded from the test domain.\"}},\"fields\":{\"bottom\":{\"meaning\":\"passing is reception probability. shooting is expected shot value normalized by a common positive upper bound.\",\"unit\":\"Dimensionless\"},\"top\":{\"meaning\":\"passing is reception probability. shooting is expected shot value normalized by a common positive upper bound.\",\"unit\":\"Dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "top": {
+            "type": "object",
+            "fields": {
+              "passing": {
+                "type": "number",
+                "min": 0.12,
+                "max": 0.95
+              },
+              "shooting": {
+                "type": "number",
+                "min": 0.18,
+                "max": 0.87
+              }
+            }
+          },
+          "bottom": {
+            "type": "object",
+            "fields": {
+              "passing": {
+                "type": "number",
+                "min": 0.12,
+                "max": 0.95
+              },
+              "shooting": {
+                "type": "number",
+                "min": 0.18,
+                "max": 0.87
+              }
+            }
+          }
+        },
+        "constraints": "Two off-ball runs compared at the same instant. Both use the same upper display limit for expected points from a shot.",
+        "states": {
+          "zero": "Excluded from the test domain.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "dbd37dd56788-p007-927e756a08:1",
+        "referenceSource": {
+          "id": "dbd37dd56788-p007-927e756a08:1",
+          "paper": "OBTracker: Visual Analytics of Off-ball Movements in Basketball",
+          "page": 7,
+          "figure": 7,
+          "panel": "B"
+        },
+        "referenceRectangle": [
+          299,
+          42,
+          337,
+          270
+        ],
+        "bundle": "bundles/1dca0d3df7dca36def32078c634b9726d6ef411d22457927d1e08b90e2790762.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "obtracker-frame",
+          "style": {
+            "data": {
+              "inputKind": "display-proxy",
+              "sourceKey": "dbd37dd56788-p007-927e756a08:1",
+              "frame": [
+                230,
+                764
+              ],
+              "nativeToFrame": [
+                1,
+                0,
+                0,
+                1,
+                -870,
+                -72
+              ],
+              "marks": [
+                {
+                  "kind": "circle",
+                  "role": "passing-outline",
+                  "at": [
+                    986.45,
+                    137.55
+                  ],
+                  "radius": 53.3,
+                  "fill": "#b9c8fe"
+                },
+                {
+                  "kind": "sector",
+                  "role": "passing-probability-complement",
+                  "at": [
+                    986.45,
+                    137.55
+                  ],
+                  "radius": 47.0,
+                  "start": -88.7,
+                  "end": 144.9,
+                  "fill": "#ffffff"
+                },
+                {
+                  "kind": "circle",
+                  "role": "passing-outline",
+                  "at": [
+                    986.45,
+                    770.15
+                  ],
+                  "radius": 53.2,
+                  "fill": "#fed49c"
+                },
+                {
+                  "kind": "sector",
+                  "role": "passing-probability-complement",
+                  "at": [
+                    986.45,
+                    770.15
+                  ],
+                  "radius": 47.0,
+                  "start": -90,
+                  "end": -48.5,
+                  "fill": "#ffffff"
+                },
+                {
+                  "kind": "rect",
+                  "role": "comparison-card",
+                  "at": [
+                    881.5,
+                    366.15
+                  ],
+                  "width": 206.70000000000005,
+                  "height": 205.05000000000007,
+                  "fill": "#ffffff",
+                  "corner": 25.6
+                },
+                {
+                  "kind": "rect",
+                  "role": "shooting-expectation",
+                  "at": [
+                    933.4,
+                    421.45000000000005
+                  ],
+                  "width": 39.10000000000002,
+                  "height": 145.0999999999999,
+                  "fill": "#ffffff",
+                  "stroke": "#b9c8fe",
+                  "strokeWidth": 5.8
+                },
+                {
+                  "kind": "rect",
+                  "role": "scoring-expectation",
+                  "at": [
+                    936.3,
+                    512.8
+                  ],
+                  "width": 33.30000000000007,
+                  "height": 56.60000000000002,
+                  "fill": "#b9c8fe"
+                },
+                {
+                  "kind": "rect",
+                  "role": "shooting-expectation",
+                  "at": [
+                    995.5,
+                    466.75
+                  ],
+                  "width": 39.0,
+                  "height": 99.79999999999995,
+                  "fill": "#ffffff",
+                  "stroke": "#fed49c",
+                  "strokeWidth": 5.8
+                },
+                {
+                  "kind": "rect",
+                  "role": "scoring-expectation",
+                  "at": [
+                    998.4,
+                    483.7
+                  ],
+                  "width": 33.20000000000016,
+                  "height": 85.69999999999999,
+                  "fill": "#fed49c"
+                },
+                {
+                  "kind": "rect",
+                  "role": "comparison-card-outline",
+                  "at": [
+                    881.5,
+                    366.15
+                  ],
+                  "width": 206.70000000000005,
+                  "height": 205.05000000000007,
+                  "stroke": "#cccccc",
+                  "strokeWidth": 6.75,
+                  "corner": 25.6
+                }
+              ],
+              "originalProcesses": null
+            },
+            "profiles": {
+              "top": {
+                "sectorIndex": 1,
+                "outerIndex": 5,
+                "innerIndex": 6,
+                "outerBase": 566.55,
+                "innerBase": 569.4,
+                "maxHeight": 180
+              },
+              "bottom": {
+                "sectorIndex": 3,
+                "outerIndex": 7,
+                "innerIndex": 8,
+                "outerBase": 566.55,
+                "innerBase": 569.4,
+                "maxHeight": 180
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "b61180ca5fd055689d100276179233d013805cae19638cb3725485f71b72f599",
+        "imageSHA256": "943e285f9bfd8055c411892ce4da103ec3c8448d17a1f136abc190b1747bef9f"
+      }
+    }
+  }
+}

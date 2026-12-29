@@ -1,10 +1,10 @@
 # finger-linear
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/finger-linear/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/finger-linear/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `finger-linear` · **Catalog anchor** `50d1d9d2c766-p007-459e6868f5:2`
 
@@ -12,9 +12,9 @@ Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitati
 
 **Drawing source**  [FingerLinearGlyph.vue](FingerLinearGlyph.vue)
 
-**Public record**  Open the full example field in [contract.json](public-example/contract.json). The record is too long to display here.
+**Public record**  See `variants.default.contract.example` in the [design record](design.json).
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

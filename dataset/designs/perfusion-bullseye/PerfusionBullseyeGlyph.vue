@@ -21,7 +21,7 @@ const horizontalTransform = computed(() => {
 
 <template>
   <svg :viewBox="`0 0 ${data.frame[0]} ${data.frame[1]}`" role="img"
-    aria-label="静息和负荷心肌灌注牛眼图" :data-input-kind="data.inputKind">
+    aria-label="Bull’s-eye plot of myocardial perfusion at rest and under stress" :data-input-kind="data.inputKind">
     <defs v-if="edgeKernel">
       <filter :id="edgeFilterId" color-interpolation-filters="sRGB">
         <feConvolveMatrix order="3" :kernelMatrix="edgeKernel" edgeMode="none" />

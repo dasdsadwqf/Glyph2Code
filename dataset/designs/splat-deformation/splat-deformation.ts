@@ -37,7 +37,7 @@ const cross=(a:Vec3,b:Vec3):Vec3=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*
 
 function gram(rows:readonly (readonly number[])[]) {
   const values=rows.map(a=>rows.map(b=>dot(a,b)));
-  if (!values.flat().every(Number.isFinite)) throw new Error('Cauchy–Green 张量超出可表示范围。');
+  if (!values.flat().every(Number.isFinite)) throw new Error('Cauchy–Green tensor out of range.');
   return values;
 }
 
@@ -56,7 +56,7 @@ function readDisplay(d:Display) {
       !Number.isFinite(a.width)||a.width<0||!hex(a.ink))||
     d.labels.some(l=>!tuple(l.at,2)||!Number.isFinite(l.size)||l.size<=0||typeof l.text!=='string'||!hex(l.ink))||
     d.plane&&(!hex(d.plane.fill)||d.plane.vertices.length<3||!d.plane.vertices.every(p=>tuple(p,2)))) {
-    throw new Error('出版图的圆面或轴显示参数无效。');
+    throw new Error('Invalid source disc or axis settings.');
   }
   return d;
 }
@@ -64,19 +64,19 @@ function readDisplay(d:Display) {
 function recordDisplay(input:Extract<SplatDeformationInput,{inputKind:'record'}>) {
   const {stage,record,options}=input;
   const {pixelsPerUnit,camera}=options;
-  if (!Number.isFinite(pixelsPerUnit)||pixelsPerUnit<=0||!tuple(camera,3)) throw new Error('需要有限相机和正的画面比例。');
+  if (!Number.isFinite(pixelsPerUnit)||pixelsPerUnit<=0||!tuple(camera,3)) throw new Error('Provide finite camera parameters and a positive image scale.');
   const empty={ frame:[140,140] as Point, center:[70,70] as Point, body:null,
     axes:[] as readonly Axis[], labels:[] as readonly Label[], plane:undefined,science:null,state:'unknown' as const };
   if (record===null) return empty;
   const {gradient,tangentBasis}=record;
   if (gradient!==null && (!Array.isArray(gradient)||gradient.length!==3||!gradient.every(v=>tuple(v,3)))) {
-    throw new Error('变形梯度应为有限 3×3 矩阵。');
+    throw new Error('Deformation gradient must be a finite 3×3 matrix.');
   }
   if (tangentBasis!==null) {
     const [a,b]=tangentBasis;
     if (tangentBasis.length!==2||!tuple(a,3)||!tuple(b,3)||
       Math.abs(Math.hypot(...a)-1)>near||Math.abs(Math.hypot(...b)-1)>near||Math.abs(dot(a,b))>near) {
-      throw new Error('切平面需要两个正交单位向量。');
+      throw new Error('Tangent plane requires two orthogonal unit vectors.');
     }
   }
   if (stage!=='reference'&&gradient===null||stage==='tangential'&&tangentBasis===null) return empty;
@@ -85,7 +85,7 @@ function recordDisplay(input:Extract<SplatDeformationInput,{inputKind:'record'}>
   const cauchyGreen=gram(cols);
   const tangent=tangentBasis===null?null:gram(tangentBasis.map(v=>multiply(f,v)));
   const normal=tangentBasis===null?null:Math.hypot(...multiply(f,cross(...tangentBasis)))**2;
-  if (normal!==null&&!Number.isFinite(normal)) throw new Error('法向变形超出可表示范围。');
+  if (normal!==null&&!Number.isFinite(normal)) throw new Error('Normal deformation exceeds the representable range.');
   const eigenvalues=spectrum(stage==='tangential'?tangent!:cauchyGreen);
   const axesWorld=stage==='reference'?identity:stage==='advected' ?
     eigenvalues.map(e=>multiply(f,e.vector as unknown as Vec3)):
@@ -128,12 +128,12 @@ function recordDisplay(input:Extract<SplatDeformationInput,{inputKind:'record'}>
 }
 
 export function splatDeformationGeometry(input:SplatDeformationInput) {
-  if (!['reference','advected','tangential'].includes(input.stage)) throw new Error('未知的形变阶段。');
+  if (!['reference','advected','tangential'].includes(input.stage)) throw new Error('Unknown deformation stage.');
   if (input.inputKind==='record') return recordDisplay(input);
-  if (input.record!==null||!input.sourceKey) throw new Error('出版示意保持原流动记录为空。');
+  if (input.record!==null||!input.sourceKey) throw new Error('Leave original flow records empty for the published illustration.');
   const display=readDisplay(input.display);
   if(display.publication){
-    if(input.stage!=='reference') throw new Error('原刊参考球只适用于未变形阶段。');
+    if(input.stage!=='reference') throw new Error('Published reference sphere requires the undeformed stage.');
     validateSplatReferencePublication(display.publication,display.frame);
   }
   return {...display,science:null,state:'ready' as const};

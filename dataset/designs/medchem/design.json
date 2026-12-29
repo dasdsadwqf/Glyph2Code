@@ -1,0 +1,210 @@
+{
+  "designId": "medchem",
+  "description": {
+    "label": "MedChemLens · Compound design",
+    "checkedComponent": "MedChemGlyph.vue",
+    "verifiedInstances": 6,
+    "semantics": {
+      "summary": "An outer ring records synthesis route length. Three variants compare ways of encoding a paper's compound count.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A medicinal chemistry paper and its study of key compounds."
+      },
+      "fields": {
+        "filledSegments": {
+          "evidence": "observed",
+          "meaning": "Visible count of colored outer ring segments in print.",
+          "unit": "Segments"
+        },
+        "mode": {
+          "evidence": "paper",
+          "meaning": "Use core color, outer ring size or core size for quantity.",
+          "unit": null
+        },
+        "originalRouteAndCount": {
+          "evidence": "unknown",
+          "meaning": "Original synthesis route lengths, compound counts and conversion parameters for each example.",
+          "unit": null
+        },
+        "record.compoundCount": {
+          "evidence": "paper",
+          "meaning": "Number of compounds proposed in the paper.",
+          "unit": "Count"
+        },
+        "record.routeLength": {
+          "evidence": "paper",
+          "meaning": "Synthesis route length for the core compound reported in the paper.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Colored outer arc length",
+          "evidence": "paper",
+          "fields": [
+            "record.routeLength"
+          ],
+          "mapping": "All variants encode synthesis route length by the colored arc length on the outer circumference."
+        },
+        {
+          "channel": "Core color or size",
+          "evidence": "paper",
+          "fields": [
+            "record.compoundCount",
+            "mode"
+          ],
+          "mapping": "A uses sequential color intensity for count, B uses ring size and final design C uses core size."
+        },
+        {
+          "channel": "Default segmentation",
+          "evidence": "observed",
+          "fields": [
+            "filledSegments"
+          ],
+          "mapping": "Colored outer segments can be counted in the source crop. Thresholds and original route lengths were not recovered."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The actual system uses spacing between marks for structural similarity between two papers' core compounds. The single glyph omits this pairwise relationship and hover details.",
+          "role": "Spacing between marks and interaction"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "MedChemLens: An Interactive Visual Tool to Support Direction Selection in Interdisciplinary Experimental Research of Medicinal Chemistry",
+          "page": 5,
+          "figure": 3,
+          "pdfSha256": "adf9f1706e1d6a82cd27fc6339618abe3e07a29f0da50ccad5c2a499c64afdfc"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "medchem",
+        "options": {
+          "frame": [
+            92,
+            95
+          ],
+          "center": [
+            45.558664644487465,
+            48.015268281156686
+          ],
+          "verticalRatio": 1.014690194088631,
+          "ringRadius": 39.82423562751053,
+          "coreRadius": 25.020824507968506,
+          "ringWidth": 5.7520007295938775,
+          "gapAngle": 6.433903755865945,
+          "startAngle": -90,
+          "ringColor": "#ea8778",
+          "emptyColor": "#d3d3d3"
+        },
+        "example": {
+          "segments": 3,
+          "coreColor": "#ea8778"
+        },
+        "encoding": "Arrange four outer ring segments clockwise from the top. Use segments to specify how many consecutive segments to fill from the start with coral close to the published color and use fixed gray for the rest. Fill the fixed-radius inner disk with the supplied coreColor. Retain the fixed spacing and slight elliptical adjustment from Fig. 3(A).\nScope. The design in Fig. 3(A) encodes route length by the colored length of the outer ring and compound count by center color intensity. The public input uses the three filled segments and center color verifiable in print. Compare the number of colored outer segments and the displayed center color. Actual counts, bin thresholds and the color scale range are unknown.",
+        "input": "{ \"segments\": number; \"coreColor\": \"#fce4df\" | \"#f3aaa0\" | \"#ea8778\" | \"#db6655\" | \"#bd493a\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {segments:number;coreColor:string}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix geometry from Fig. 3(A). Use 0–4 outer intervals and the specified sequential center palette.\",\"fields\":{\"coreColor\":{\"type\":\"enum\",\"values\":[\"#fce4df\",\"#f3aaa0\",\"#ea8778\",\"#db6655\",\"#bd493a\"]},\"segments\":{\"max\":4,\"min\":0,\"type\":\"integer\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"With 0 outer segments all four positions are gray\"}},\"fields\":{\"coreColor\":{\"meaning\":\"Center disc color level\",\"unit\":\"Hexadecimal RGB\"},\"segments\":{\"meaning\":\"Filled intervals encoding relative route length in the source figure\",\"unit\":\"Segments\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "segments": {
+            "type": "integer",
+            "min": 0,
+            "max": 4
+          },
+          "coreColor": {
+            "type": "enum",
+            "values": [
+              "#fce4df",
+              "#f3aaa0",
+              "#ea8778",
+              "#db6655",
+              "#bd493a"
+            ]
+          }
+        },
+        "constraints": "Fix geometry from Fig. 3(A). Use 0–4 outer intervals and the specified sequential center palette.",
+        "states": {
+          "zero": "With 0 outer segments all four positions are gray",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "adf9f1706e1d-p005-88d1d45737:1",
+        "referenceSource": {
+          "id": "adf9f1706e1d-p005-88d1d45737:1",
+          "paper": "MedChemLens: An Interactive Visual Tool to Support Direction Selection in Interdisciplinary Experimental Research of Medicinal Chemistry",
+          "page": 5,
+          "figure": 3,
+          "panel": "3(A)"
+        },
+        "referenceRectangle": [
+          39.114,
+          18.124,
+          93.015,
+          73.968
+        ],
+        "bundle": "bundles/d24845033b848c76949a2292190a31720c93f87e5e0ac0fc5cf66b61551335bf.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "medchem",
+          "style": {
+            "inputKind": "display-proxy",
+            "mode": "color",
+            "frame": [
+              92,
+              95
+            ],
+            "center": [
+              45.558664644487465,
+              48.015268281156686
+            ],
+            "verticalRatio": 1.014690194088631,
+            "ringRadius": 39.82423562751053,
+            "coreRadius": 25.020824507968506,
+            "ringWidth": 5.7520007295938775,
+            "gapAngle": 6.433903755865945,
+            "startAngle": -90,
+            "filledSegments": 3,
+            "coreColor": "#ea8778",
+            "ringColor": "#ea8778",
+            "emptyColor": "#d3d3d3",
+            "record": null,
+            "options": null,
+            "unknownCount": false
+          },
+          "options": {
+            "frame": [
+              92,
+              95
+            ],
+            "center": [
+              45.558664644487465,
+              48.015268281156686
+            ],
+            "verticalRatio": 1.014690194088631,
+            "ringRadius": 39.82423562751053,
+            "coreRadius": 25.020824507968506,
+            "ringWidth": 5.7520007295938775,
+            "gapAngle": 6.433903755865945,
+            "startAngle": -90,
+            "ringColor": "#ea8778",
+            "emptyColor": "#d3d3d3"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "3f0064779d0efc02455a2d9994fbafb98e472389e1b57ea4fba546aa75bcccd7",
+        "imageSHA256": "68b6a99940df9f3044a3adca77b84b5a68b1e90a75a447e910427a9f5cfb664c"
+      }
+    }
+  }
+}

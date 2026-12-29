@@ -1,6 +1,6 @@
 # airlens-stage
 
-[Design index](../) · [Source annotations (JSON)](../../glyphs/airlens-stage/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/airlens-stage/sources.json) · [Design record](design.json) · Catalog only · No scored task
 
 ![Component preview](public-example/example.png)
 
@@ -8,7 +8,7 @@
 
 **Component**  [AirLensStageGlyph.vue](AirLensStageGlyph.vue)
 
-**Example**  [input.json](public-example/input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+**Example**  [The input field](design.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
 **Instance**  `35e05ee6dae7-p006-f674dd2610:1` · [Instance metadata](../../glyphs/airlens-stage/)
 

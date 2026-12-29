@@ -14,7 +14,7 @@ const attention = computed(() => props.data.mode === 'attention-color' || props.
 </script>
 
 <template>
-  <svg :viewBox="attention ? '-26 -26 52 52' : '0 0 41 41'" role="img" aria-label="多准则决策 glyph">
+  <svg :viewBox="attention ? '-26 -26 52 52' : '0 0 41 41'" role="img" aria-label="Multicriteria decision glyph">
     <g v-if="data.mode==='attention-color'">
       <circle r="19.65" :fill="data.solidRing ? '#fff' : '#c3d69b'" stroke="#00b0f0" :stroke-width="data.solidRing ? 2.08 : .7" />
       <circle v-if="!data.solidRing" r="20.35" fill="none" stroke="#00b0f0" stroke-width=".72" />

@@ -34,7 +34,7 @@ const caps = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="超额峰度统计摘要">
+  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="Excess kurtosis summary">
     <MomentSummaryGlyph :data="base" width="100%" height="100%" />
     <path
       v-for="cap in caps"

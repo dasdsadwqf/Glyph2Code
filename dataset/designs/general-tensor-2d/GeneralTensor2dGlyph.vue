@@ -7,7 +7,7 @@ const geometry = computed(() => generalTensor2d(props.values.gamma,props.values.
 </script>
 
 <template>
-  <svg viewBox="-1.1 -1.1 2.2 2.2" role="img" aria-label="一般二维张量 glyph" :data-tensor-regime="geometry.regime">
+  <svg viewBox="-1.1 -1.1 2.2 2.2" role="img" aria-label="General two-dimensional tensor glyph" :data-tensor-regime="geometry.regime">
     <template v-if="geometry.patches.length">
       <path v-for="(patch,index) in geometry.patches" :key="index"
         :d="tensorPath(patch.points)" :fill="patch.fill" data-general-tensor-patch />

@@ -41,22 +41,22 @@ export function passingSectorPath(mark: Sector) {
 
 function validate(value: Scalar, maximum: number, label: string) {
   if (value !== null && (!finite(value) || value < 0 || value > maximum)) {
-    throw new Error(`${label}须为范围内的有限非负数。`);
+    throw new Error(`${label} must be finite, nonnegative and in range.`);
   }
 }
 
 function recordScene(input: Extract<ObTrackerInput, {inputKind:'record'}>) {
   const {shootingMaximum: max, processes} = input;
   if (!finite(max) || max <= 0 || !Array.isArray(processes) || processes.length !== 2) {
-    throw new Error('需要两条跑动过程，以及有限正数的期望值显示上限。');
+    throw new Error('Provide two runs and a finite positive upper display limit for the expected value.');
   }
   const marks: ObTrackerMark[] = [{kind:'rect',role:'comparison-card',at:[18,78],width:64,height:68,corner:8,
     fill:'#ffffff',stroke:'#cccccc',strokeWidth:2}];
   const scoring: [Scalar, Scalar] = [null, null];
   for (const [i, metrics] of processes.entries()) {
     const {passingProbability:p, shootingExpectation:s} = metrics;
-    validate(p, 1, '传球概率');
-    validate(s, max, '射篮期望');
+    validate(p, 1, 'Pass probability');
+    validate(s, max, 'Expected shot value');
     const fill = color[i]!;
     const at: Point = [50, i === 0 ? 27 : 197];
     if (p !== null) {
@@ -83,7 +83,7 @@ export function obTrackerFrameScene(input: ObTrackerInput) {
   if (input.frame.length !== 2 || input.frame.some(n => !finite(n) || n <= 0) || input.nativeToFrame.length !== 6 ||
       !input.nativeToFrame.every(finite) || input.nativeToFrame[0] <= 0 || input.nativeToFrame[3] <= 0 ||
       input.marks.some(m => [m.fill, m.stroke].some(s => s !== undefined && !isColor(s)))) {
-    throw new Error('原图视窗和图形颜色无效。');
+    throw new Error('Invalid source viewport or mark color.');
   }
   return {frame:input.frame, transform:`matrix(${input.nativeToFrame.join(' ')})`, marks:input.marks,
     scoring:[null,null] as [Scalar, Scalar]};

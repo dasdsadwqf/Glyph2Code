@@ -16,7 +16,7 @@ const logoClip = 'project-status-' + useId().replaceAll(':', '');
 
 <template>
   <svg v-if="g" xmlns="http://www.w3.org/2000/svg" :viewBox="'0 0 '+g.frame.join(' ')" overflow="hidden"
-    role="img" :aria-label="g.projectName ? 'NFTracer 项目状态：'+g.projectName : 'NFTracer 项目状态'"
+    role="img" :aria-label="g.projectName ? 'NFTracer project status ·'+g.projectName : 'NFTracer project status'"
     :data-input-kind="g.inputKind" :data-project-role-total="g.total ?? 'unknown'">
     <rect width="100%" height="100%" fill="white" />
     <path v-for="arc in g.arcs" :key="arc.id" :d="arc.d" :fill="arc.color" :data-project-metric="arc.id"

@@ -1,0 +1,283 @@
+{
+  "designId": "affective-history",
+  "description": {
+    "label": "Affective state · Detailed history",
+    "checkedComponent": "AffectiveHistoryGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "Three sets of concentric cells show a short history of multidimensional affect over six time points.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One person’s affective state at several recent times."
+      },
+      "fields": {
+        "channels[].name": {
+          "evidence": "paper",
+          "meaning": "Affective dimensions of valence, arousal, and dominance.",
+          "unit": null
+        },
+        "channels[].values": {
+          "evidence": "observed",
+          "meaning": "Discrete affect level at each time, recovered by default from the number of filled cells.",
+          "unit": "Level"
+        },
+        "levels": {
+          "evidence": "paper",
+          "meaning": "Discrete ring level at each time.",
+          "unit": "Level"
+        },
+        "originalRecordings": {
+          "evidence": "unknown",
+          "meaning": "Original participant records, sampling times, and longer sequences.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Main sectors and color bands",
+          "evidence": "paper",
+          "fields": [
+            "channels[].name"
+          ],
+          "mapping": "Each main sector represents one affective dimension."
+        },
+        {
+          "channel": "Angular position of subsectors",
+          "evidence": "paper",
+          "fields": [
+            "channels[].values"
+          ],
+          "mapping": "Order clockwise from newest. Adding a reading shifts older ones back and drops the oldest displayed reading."
+        },
+        {
+          "channel": "Number of colored ring cells",
+          "evidence": "paper",
+          "fields": [
+            "channels[].values",
+            "levels"
+          ],
+          "mapping": "Fill cells from the inside out up to the level at that time."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Outer sector headings and the inner grid separate times and levels.",
+          "role": "Reference grid"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Glyph-Based Visualization of Affective States",
+          "page": 3,
+          "figure": 5,
+          "pdfSha256": "775ea7330c3f7e06ed3829ceb2be031f3f1644566340ec7329e29d45aa333a01"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "affective-history",
+        "options": {},
+        "example": {
+          "valence": [
+            4,
+            1,
+            1,
+            5,
+            9,
+            7
+          ],
+          "arousal": [
+            7,
+            1,
+            1,
+            1,
+            7,
+            7
+          ],
+          "dominance": [
+            3,
+            5,
+            5,
+            5,
+            5,
+            5
+          ]
+        },
+        "encoding": "Use one precise affective state glyph to show six historical readings each for valence, arousal, and dominance.\nThe 1st 120° sector, in blue, shows valence. Start at the first cell of the sector and proceed clockwise from newest to oldest. For level n, fill n radial cells from the inside out.\nThe 2nd 120° sector, in red, shows arousal. Start at the first cell of the sector and proceed clockwise from newest to oldest. For level n, fill n radial cells from the inside out.\nThe 3rd 120° sector, in yellow, shows dominance. Start at the first cell of the sector and proceed clockwise from newest to oldest. For level n, fill n radial cells from the inside out.\nArrange blue, red, and yellow clockwise from 12 o’clock. Use a light tint of each channel for inactive cells. Thin white grid lines separate nine rings and six time slices per channel. Outer color bands identify channels along the arcs. The shared time arrow lies outside the component. Changing one level affects only the lit rings in its channel and time slice. All rings from the innermost through that level are active.\nScope. Retain the six time slices and nine levels for each of the three affective dimensions in Figure 5. The first input reading is the newest. The public example is based on discrete lit rings in the source figure. The time interval unit is unknown. Zero is outside the published 1–9 scale.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[198.753876,198.139648],\"radius\":192.148947,\"innerRadius\":16,\"gridRadius\":160,\"levels\":9,\"gridWidth\":3,\"inactiveOpacity\":0.270935,\"labelFontSize\":32.5,\"channels\":[{\"name\":\"valence\",\"label\":\"VALENCE\",\"color\":\"#5ebcfe\",\"inactiveColor\":\"#d6edff\",\"rimColor\":\"#71c2fc\",\"labelWidth\":124},{\"name\":\"arousal\",\"label\":\"AROUSAL\",\"color\":\"#fe5c5d\",\"inactiveColor\":\"#ffd6d6\",\"rimColor\":\"#f97171\",\"labelWidth\":139},{\"name\":\"dominance\",\"label\":\"DOMINANCE\",\"color\":\"#fee659\",\"inactiveColor\":\"#fff6cd\",\"rimColor\":\"#fee974\",\"labelWidth\":165}]}. The public example uses viewBox 0 0 393 395. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"valence\": Array<number>; \"arousal\": Array<number>; \"dominance\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { valence: number[]; arousal: number[]; dominance: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"The three arrays must each contain exactly six integers from 1 to 9. Input order determines time. The time interval unit is unknown.\",\"fields\":{\"arousal\":{\"items\":{\"max\":9,\"min\":1,\"type\":\"integer\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"dominance\":{\"items\":{\"max\":9,\"min\":1,\"type\":\"integer\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"},\"valence\":{\"items\":{\"max\":9,\"min\":1,\"type\":\"integer\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Level 0 is outside the domain.\"}},\"fields\":{\"arousal\":{\"meaning\":\"Six arousal readings, newest first\",\"unit\":\"Discrete level\"},\"dominance\":{\"meaning\":\"Six dominance readings, newest first\",\"unit\":\"Discrete level\"},\"valence\":{\"meaning\":\"Six valence readings, newest first\",\"unit\":\"Discrete level\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "valence": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 6,
+            "items": {
+              "type": "integer",
+              "min": 1,
+              "max": 9
+            }
+          },
+          "arousal": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 6,
+            "items": {
+              "type": "integer",
+              "min": 1,
+              "max": 9
+            }
+          },
+          "dominance": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 6,
+            "items": {
+              "type": "integer",
+              "min": 1,
+              "max": 9
+            }
+          }
+        },
+        "constraints": "The three arrays must each contain exactly six integers from 1 to 9. Input order determines time. The time interval unit is unknown.",
+        "states": {
+          "zero": "Level 0 is outside the domain.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "775ea7330c3f-p003-dabac2031c:1",
+        "referenceSource": {
+          "id": "775ea7330c3f-p003-dabac2031c:1",
+          "paper": "Glyph-Based Visualization of Affective States",
+          "page": 3,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          12.46,
+          16.758,
+          130.83,
+          135.774
+        ],
+        "bundle": "bundles/5c351ba9390d7ff59806dcdb778e8ad66b1d020ef8aec285152e7e84be1a1eee.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "affective-history",
+          "style": {
+            "frame": [
+              393,
+              395
+            ],
+            "center": [
+              198.75387573242188,
+              198.1396484375
+            ],
+            "radius": 192.1489471435547,
+            "innerRadius": 16,
+            "gridRadius": 160,
+            "levels": 9,
+            "gridWidth": 3,
+            "inactiveOpacity": 0.2709353501008341,
+            "labelFontSize": 32.5,
+            "channels": [
+              {
+                "name": "valence",
+                "label": "VALENCE",
+                "color": "#5ebcfe",
+                "values": [
+                  4,
+                  1,
+                  1,
+                  5,
+                  9,
+                  7
+                ],
+                "inactiveColor": "#d6edff",
+                "rimColor": "#71c2fc",
+                "labelWidth": 124
+              },
+              {
+                "name": "arousal",
+                "label": "AROUSAL",
+                "color": "#fe5c5d",
+                "values": [
+                  7,
+                  1,
+                  1,
+                  1,
+                  7,
+                  7
+                ],
+                "inactiveColor": "#ffd6d6",
+                "rimColor": "#f97171",
+                "labelWidth": 139
+              },
+              {
+                "name": "dominance",
+                "label": "DOMINANCE",
+                "color": "#fee659",
+                "values": [
+                  3,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "inactiveColor": "#fff6cd",
+                "rimColor": "#fee974",
+                "labelWidth": 165
+              }
+            ],
+            "reference": [
+              0,
+              0,
+              393,
+              395
+            ],
+            "atlasSize": [
+              2000,
+              400
+            ],
+            "sourceEvidence": {
+              "scene": "775ea7330c3f-p003-dabac2031c",
+              "instance": 1,
+              "xref": 30,
+              "origin": [
+                -1,
+                1
+              ],
+              "frame": [
+                393,
+                395
+              ],
+              "reviewBBox": [
+                12.46,
+                16.758,
+                130.83,
+                135.774
+              ],
+              "reviewAsset": "58a9b1f25ae242e18ea7eee78d3655b31ea151c76d0f31376b6da89d47de7225",
+              "visualReview": "assistant_checked_display",
+              "originOfParameters": "Discrete levels read from native Figure5 annular cells; values 1–9, six time samples per dimension, newest first clockwise. Geometry/color are image-derived display estimates.",
+              "semanticDefinition": "Glyph-Based Visualization of Affective States, section3.3 and Figure5: three 1–9 dimensions, newer state enters first clockwise segment and history shifts one segment.",
+              "excludedContext": "Time arrow beneath the five examples is shared context and excluded."
+            }
+          },
+          "options": {}
+        },
+        "localAssets": [],
+        "contractSHA256": "215c43ec3822d78863d834d20eec6f35b9d7ce7fd00d85c72349553ca58478a5",
+        "imageSHA256": "cd303197e40799d6383379c07fd1a35fd46934cc584da86371eab4a27a56ce26"
+      }
+    }
+  }
+}

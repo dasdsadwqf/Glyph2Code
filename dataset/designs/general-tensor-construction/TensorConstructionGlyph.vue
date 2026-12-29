@@ -22,7 +22,7 @@ const colors = ['#dc322f','#268bd2'];
 
 <template>
   <svg :viewBox="`${-bound} ${-bound} ${2*bound} ${2*bound}`"
-    role="img" aria-label="二维张量轮廓构造 glyph">
+    role="img" aria-label="Two-dimensional tensor outline construction glyph">
     <g v-if="values.mode !== 'ellipse'" fill="none" stroke-width=".012" stroke-dasharray=".05 .04" opacity=".35">
       <path v-for="(points,index) in reference" :key="index" :d="tensorPath(points,false)"
         :stroke="colors[index%2]" data-construction-reference />

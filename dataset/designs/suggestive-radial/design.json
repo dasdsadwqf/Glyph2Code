@@ -1,0 +1,285 @@
+{
+  "designId": "suggestive-radial",
+  "description": {
+    "label": "Structural suggestions · Radial alternative",
+    "checkedComponent": "SuggestiveGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "Compare three structure matching alternatives, a filled star, radial bars and radial bars omitting empty axes.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A candidate structure matched to a specified example structure."
+      },
+      "fields": {
+        "axes[].angle": {
+          "evidence": "observed",
+          "meaning": "Canvas angle of an axis or bar.",
+          "unit": "°"
+        },
+        "axes[].label": {
+          "evidence": "paper",
+          "meaning": "Numbers of the eight original nodes in the specified example.",
+          "unit": null
+        },
+        "axes[].value": {
+          "evidence": "observed",
+          "meaning": "Display quantity for correspondence read from the printed figure.",
+          "unit": "Relative display value"
+        },
+        "combinedSize": {
+          "evidence": "implementation",
+          "meaning": "Normalized display value representing candidate structure size within the current color domain.",
+          "unit": "Relative display value"
+        },
+        "sourceEvidence.originalMatching": {
+          "evidence": "unknown",
+          "meaning": "Corresponding node identities, computed matching values, actual structure size and color calibration.",
+          "unit": null
+        },
+        "type": {
+          "evidence": "implementation",
+          "meaning": "Filled star or radial bar layout.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Star boundary or spoke length and choice of empty axes",
+          "evidence": "paper",
+          "fields": [
+            "type",
+            "axes[].label",
+            "axes[].angle",
+            "axes[].value"
+          ],
+          "mapping": "Each axis represents a node of the specified example. The star outline or radial bars show node correspondence. The third design removes axes with no match."
+        },
+        {
+          "channel": "Center disk or bar color",
+          "evidence": "paper",
+          "fields": [
+            "combinedSize",
+            "type"
+          ],
+          "mapping": "The star uses center disk color and the two radial bar alternatives use bar color for candidate structure size."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Numbers index the example nodes. The outer circle provides a common layout extent for comparison.",
+          "role": "Axis-end numbers and outer circle"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Structure-Based Suggestive Exploration: A New Approach for Effective Exploration of Large Networks",
+          "page": 5,
+          "figure": 4,
+          "pdfSha256": "8aa55e1e420293d5db83c4afded1eec5783bf18db267f2b0e840c03c1514569e"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "suggestive-radial",
+        "options": {},
+        "example": {
+          "lengths": [
+            0.71449,
+            0.42868,
+            0.5716,
+            0.85741,
+            0.57161,
+            0.71451,
+            0.4287,
+            0.5716
+          ],
+          "totalTone": 1
+        },
+        "encoding": "Use a fixed white viewport 0 0 72.83333333333333 69.66666666666667 with center [35.757, 34.6937] and maximum radial length 31.75. For eight numbers clockwise from the top, multiply each length fraction by the maximum radius to position a vertex. Close the vertices in order into a yellow #fbb040 polygon. Overlay a central disk of radius .4287 times the maximum radius. Set t=.25+.75×totalTone and use round(255+(k−255)×t) for each component k of (85,136,198). On top draw eight dark gray #231f20 guides from the center to the maximum radius, width .49 and dash pattern 1.9 2. Use horizontally centered dark gray serif numerals of size 6 with baseline at caption[1]+1.9. The following fixed axis parameters use degrees for angles and absolute viewport coordinates for caption.\n[{\"angle\": 0, \"label\": \"1\", \"caption\": [38.8735, 1.8558]}, {\"angle\": 45, \"label\": \"2\", \"caption\": [60.7422, 11.6021]}, {\"angle\": 90, \"label\": \"3\", \"caption\": [70.5413, 33.6154]}, {\"angle\": 135, \"label\": \"4\", \"caption\": [60.837, 56.0729]}, {\"angle\": 180, \"label\": \"5\", \"caption\": [38.1514, 65.3752]}, {\"angle\": 225, \"label\": \"6\", \"caption\": [10.9289, 56.073]}, {\"angle\": 270, \"label\": \"7\", \"caption\": [2.0324, 33.9725]}, {\"angle\": 315, \"label\": \"8\", \"caption\": [10.1306, 11.6022]}]\nScope. Only the complete radial line chart on the left of Fig. 4(a). Fix the eight example node positions. Their cluster sizes control vertices on the connecting line, and total structure size controls the blue intensity of the inner disk. Public inputs are dimensionless display levels measured from the original vector figure. Original node counts and color scale function are unknown. Panels (b) and (c) are other designs.",
+        "input": "{ \"lengths\": [number, number, number, number, number, number, number, number]; \"totalTone\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { lengths: [number,number,number,number,number,number,number,number]; totalTone: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Eight radii and one color intensity lie in [0,1]. Retain the source node layout and display coordinates.\",\"fields\":{\"lengths\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"totalTone\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"All fields are required.\",\"null\":\"Not accepted.\",\"zero\":\"Zero retracts to the center. Zero intensity selects the lightest palette color.\"}},\"fields\":{\"lengths\":{\"meaning\":\"Relative cluster sizes for node IDs 1–8.\",\"unit\":\"Dimensionless\"},\"totalTone\":{\"meaning\":\"Node count of the entire suggested structure mapped to central circle blue intensity.\",\"unit\":\"Dimensionless display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "lengths": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            ]
+          },
+          "totalTone": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Eight radii and one color intensity lie in [0,1]. Retain the source node layout and display coordinates.",
+        "states": {
+          "zero": "Zero retracts to the center. Zero intensity selects the lightest palette color.",
+          "empty": "Reject empty records.",
+          "null": "Not accepted.",
+          "missing": "All fields are required."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "8aa55e1e4202-p005-249c003e82:1",
+        "referenceSource": {
+          "id": "8aa55e1e4202-p005-249c003e82:1",
+          "paper": "Structure-Based Suggestive Exploration: A New Approach for Effective Exploration of Large Networks",
+          "page": 5,
+          "figure": 4,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          15,
+          17,
+          197,
+          191
+        ],
+        "bundle": "bundles/0d3ba62f52afab0480c475eb61d157a73931ccff24b8763cbe4f640f70c83ac5.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "suggestive-radial",
+          "style": {
+            "data": {
+              "mode": "radial",
+              "reference": [
+                18,
+                18,
+                437,
+                418
+              ],
+              "center": [
+                35.757,
+                34.6937
+              ],
+              "radius": 31.75,
+              "panel": "alternatives",
+              "atlasSize": [
+                1407,
+                454
+              ],
+              "pdfScale": 6,
+              "anchorAxes": [
+                {
+                  "angle": 0,
+                  "label": "1",
+                  "caption": [
+                    38.8735,
+                    1.8558
+                  ]
+                },
+                {
+                  "angle": 45,
+                  "label": "2",
+                  "caption": [
+                    60.7422,
+                    11.6021
+                  ]
+                },
+                {
+                  "angle": 90,
+                  "label": "3",
+                  "caption": [
+                    70.5413,
+                    33.6154
+                  ]
+                },
+                {
+                  "angle": 135,
+                  "label": "4",
+                  "caption": [
+                    60.837,
+                    56.0729
+                  ]
+                },
+                {
+                  "angle": 180,
+                  "label": "5",
+                  "caption": [
+                    38.1514,
+                    65.3752
+                  ]
+                },
+                {
+                  "angle": 225,
+                  "label": "6",
+                  "caption": [
+                    10.9289,
+                    56.073
+                  ]
+                },
+                {
+                  "angle": 270,
+                  "label": "7",
+                  "caption": [
+                    2.0324,
+                    33.9725
+                  ]
+                },
+                {
+                  "angle": 315,
+                  "label": "8",
+                  "caption": [
+                    10.1306,
+                    11.6022
+                  ]
+                }
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "13cd9baaa6e653f9d44e3b88bcf99a0afe1a8ef272a93c9be5687c39b40284a8",
+        "imageSHA256": "a7030f2ab87b260c312ef3fe45a927544749fbdf2ea21cb215ba88e71017f0cf"
+      }
+    }
+  }
+}

@@ -17,7 +17,7 @@ const viewBox = computed(() => (fitted.value ?? props.data.view).join(' '));
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" aria-label="Duffy 运动 glyph">
+  <svg :viewBox="viewBox" role="img" aria-label="Duffy motion glyph">
     <g ref="group" :transform="'scale('+data.scale+')'" data-display-scale>
       <path data-beat :d="beatBand(layers[0],12,data.beat)" fill="#d0d1d1" />
       <path data-vsl-fill v-if="layers[2]>base" :d="bandPath([0,0],layers[2],base,[210,510])" :fill="data.vslColor" />

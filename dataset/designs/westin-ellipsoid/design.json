@@ -1,0 +1,146 @@
+{
+  "designId": "westin-ellipsoid",
+  "description": {
+    "label": "Westin · Tensor ellipsoid",
+    "checkedComponent": "AlignmentEllipsoidGlyph.vue",
+    "verifiedInstances": 60,
+    "semantics": {
+      "summary": "Recover three normalized eigenvalues from Westin linearity and planarity and display tensor shape as a two-dimensional projected ellipse.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A normalized spectrum example for the modified alignment tensor D. Figure 3 in the paper distributes these examples across Westin parameter space."
+      },
+      "fields": {
+        "linear": {
+          "evidence": "paper",
+          "meaning": "Westin linear anisotropy c_l equals the difference between the largest and second-largest eigenvalues. Values approaching 1 indicate uniaxial alignment along the principal direction.",
+          "unit": "0–1"
+        },
+        "planar": {
+          "evidence": "paper",
+          "meaning": "Westin planar anisotropy c_p equals twice the difference between the second-largest and smallest eigenvalues. Values approaching 1 indicate biaxial alignment.",
+          "unit": "0–1"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Principal axis proportions",
+          "evidence": "paper",
+          "fields": [
+            "linear",
+            "planar"
+          ],
+          "mapping": "Using c_s=1−c_l−c_p and Equation (5), compute λ₃=c_s/3, λ₂=λ₃+c_p/2 and λ₁=λ₂+c_l. The component uses λ₂ as the horizontal semiaxis and λ₁ as the vertical semiaxis, multiplying both by a common display scale."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The grid locates the parameter samples in Figure 3. Each ellipsoid illustration uses a canonical orientation.",
+          "role": "Frame and grid position"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "A red gradient approximates surface shading in the paper. Edge color variation is a display approximation. The third principal axis has no independent projected length in two dimensions.",
+          "role": "Red color and surface shading"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Figure 3 is an illustrative parameter grid and gives no sample coordinates, tensor components or eigenvectors for the original field.",
+          "role": "Tensors in the original field"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "A Topologically-Informed Hyperstreamline Seeding Method for Alignment Tensor Fields",
+          "page": 2,
+          "figure": null
+        },
+        {
+          "paper": "A Topologically-Informed Hyperstreamline Seeding Method for Alignment Tensor Fields",
+          "page": 3,
+          "figure": null
+        },
+        {
+          "paper": "A Topologically-Informed Hyperstreamline Seeding Method for Alignment Tensor Fields",
+          "page": 4,
+          "figure": 3
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "westin-ellipsoid",
+        "options": {},
+        "example": {
+          "linear": 0,
+          "planar": 1
+        },
+        "encoding": "From the coefficients cₗ=linear and cₚ=planar in Fig. 3, recover cₛ=1−cₗ−cₚ and the ordered eigenvalues λ₃=cₛ/3, λ₂=λ₃+cₚ/2 and λ₁=λ₂+cₗ. Center the ellipse at (0,0) with a fixed vertical major axis, horizontal semiaxis 45λ₂ and vertical semiaxis 45λ₁. Use a fixed white viewport -50 -50 100 100. To approximate the original lighting, center a radial gradient inside the ellipse at 38% horizontally and 31% vertically in its bounding box, with radius 74%. Use #ff0800 at 0.38 and rgb(255−round(145×λ₃/λ₁),0,0) at 1. Omit the original grid backing and parameter coordinates.\nScope. The top example in Fig. 3 represents the biaxially aligned endpoint of the modified tensor D, with displayed planarity cₚ=1. Equations (4) and (5) give the spectrum conversion. Evaluate the fixed-orientation two-dimensional projection. Red surface lighting is a display approximation.",
+        "input": "{ \"linear\": number; \"planar\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { linear: number; planar: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Nonnegative spectral coefficients with linearity≤0.94 and linearity+planarity≤1. Include isotropy, biaxial alignment endpoints and narrow ellipses near pure uniaxiality. The minor semiaxis has a positive lower bound.\",\"fields\":{\"linear\":{\"max\":0.94,\"min\":0,\"type\":\"number\"},\"planar\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"An empty record supplies no ellipsoid.\",\"missing\":\"Do not substitute zero for missing entries.\",\"null\":\"Both coefficients must be known.\",\"zero\":\"Zero linearity and planarity give a projected sphere. Exclude the purely uniaxial endpoint that collapses to a line.\"},\"sumUpperBounds\":[{\"fields\":[\"linear\",\"planar\"],\"max\":1}]},\"fields\":{\"linear\":{\"meaning\":\"Westin linearity.\",\"unit\":\"Dimensionless fraction\"},\"planar\":{\"meaning\":\"Westin planarity.\",\"unit\":\"Dimensionless fraction\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "linear": {
+            "type": "number",
+            "min": 0,
+            "max": 0.94
+          },
+          "planar": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Nonnegative spectral coefficients with linearity≤0.94 and linearity+planarity≤1. Include isotropy, biaxial alignment endpoints and narrow ellipses near pure uniaxiality. The minor semiaxis has a positive lower bound.",
+        "states": {
+          "zero": "Zero linearity and planarity give a projected sphere. Exclude the purely uniaxial endpoint that collapses to a line.",
+          "null": "Both coefficients must be known.",
+          "missing": "Do not substitute zero for missing entries.",
+          "empty": "An empty record supplies no ellipsoid."
+        },
+        "sumUpperBounds": [
+          {
+            "fields": [
+              "linear",
+              "planar"
+            ],
+            "max": 1
+          }
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "9ae785ea6148-p004-9557cdaffc:1",
+        "referenceSource": {
+          "id": "9ae785ea6148-p004-9557cdaffc:1",
+          "paper": "A Topologically-Informed Hyperstreamline Seeding Method for Alignment Tensor Fields",
+          "page": 4,
+          "figure": 3,
+          "panel": "parameter grid row 1, column 6"
+        },
+        "referenceRectangle": [
+          338,
+          57,
+          371,
+          90
+        ],
+        "bundle": "bundles/50c83365729f158c5e452b38af0e6bbda98bc66315a99f3ce1c6dccfcad89ec5.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "westin-ellipsoid",
+          "style": {},
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "84b69dc31ef73fee233c3fa3a0cf1bcc4ea20f7f5012f83088844e8e6dd71490",
+        "imageSHA256": "1f37d02999a5ce8c268da61e9a26b3bd41eee42c85e17ecbddbaf433ea4b5193"
+      }
+    }
+  }
+}

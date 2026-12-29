@@ -7,12 +7,12 @@ const loadGeometry = computed(() => props.load && workflowLoadGeometry(props.loa
 </script>
 
 <template>
-  <svg v-if="plan && planGeometry" :viewBox="`0 0 ${plan.frame.join(' ')}`" role="img" aria-label="FlowForge 子任务规划">
+  <svg v-if="plan && planGeometry" :viewBox="`0 0 ${plan.frame.join(' ')}`" role="img" aria-label="FlowForge subtask plan">
     <rect width="100%" height="100%" fill="white" />
     <path v-for="arc in planGeometry.arcs" :key="`${arc.step}-${arc.lane}`" :data-workflow-step="arc.step"
           :data-workflow-lane="arc.lane" :d="arc.path" :fill="plan.color" />
   </svg>
-  <svg v-else-if="load && loadGeometry" :viewBox="`0 0 ${load.frame.join(' ')}`" role="img" aria-label="FlowForge 代理调用">
+  <svg v-else-if="load && loadGeometry" :viewBox="`0 0 ${load.frame.join(' ')}`" role="img" aria-label="FlowForge agent calls">
     <rect width="100%" height="100%" fill="white" />
     <rect v-for="(bar,i) in loadGeometry.bars" :key="i" :data-workflow-call="i" v-bind="bar" :fill="loadGeometry.fill"
           :stroke="loadGeometry.stroke" :stroke-width="loadGeometry.strokeWidth" />

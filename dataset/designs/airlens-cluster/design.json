@@ -1,0 +1,541 @@
+{
+  "designId": "airlens-cluster",
+  "description": {
+    "label": "AirLens · Air quality clusters",
+    "checkedComponent": "AirLensGlyph.vue",
+    "verifiedInstances": 8,
+    "semantics": {
+      "summary": "A radar shape, outer ring, and optional three-metric bar display describe one pollution pattern.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A group of similar pollution states derived from spatiotemporal air quality observations across cities."
+      },
+      "fields": {
+        "clusterSize": {
+          "evidence": "observed",
+          "meaning": "Relative display size of the cluster, read by default from the highlighted ring width.",
+          "unit": "0–1 display value"
+        },
+        "maxClusterSize": {
+          "evidence": "implementation",
+          "meaning": "Maximum cluster size used for the same comparative calibration.",
+          "unit": "Same as clusterSize"
+        },
+        "meanAQI": {
+          "evidence": "observed",
+          "meaning": "Cluster mean AQI determining radar fill and highlight ring color. Frozen values are estimated from the shared legend.",
+          "unit": "0–500 index proxy"
+        },
+        "metrics": {
+          "evidence": "paper",
+          "meaning": "Concentration, continuity, and joint entropy, represented by three normalized bars.",
+          "unit": "0–1 display value"
+        },
+        "pollutants[].abnormal": {
+          "evidence": "paper",
+          "meaning": "A black outer arc border indicates anomalous kurtosis or skewness in the distribution.",
+          "unit": null
+        },
+        "pollutants[].label": {
+          "evidence": "paper",
+          "meaning": "Six pollutants in fixed angular order.",
+          "unit": null
+        },
+        "pollutants[].max": {
+          "evidence": "observed",
+          "meaning": "Maximum IAQI estimated from the visible tick color and shared legend.",
+          "unit": "0–500 index proxy"
+        },
+        "pollutants[].maxRadius": {
+          "evidence": "observed",
+          "meaning": "Radial display position of each maximum tick, read independently from the printed figure for fixed inputs.",
+          "unit": "0–1 display value"
+        },
+        "pollutants[].mean": {
+          "evidence": "observed",
+          "meaning": "Radial position of mean IAQI estimated from the figure.",
+          "unit": "0–1 display value"
+        },
+        "pollutants[].sd": {
+          "evidence": "observed",
+          "meaning": "Standard deviation represented by outer arc color. Frozen inputs estimate the displayed shade.",
+          "unit": "0–1 display value"
+        },
+        "showLabels": {
+          "evidence": "observed",
+          "meaning": "Whether to draw the six pollutant names.",
+          "unit": null
+        },
+        "showMetrics": {
+          "evidence": "observed",
+          "meaning": "Reconstruct this region only when the source includes the three lower bars.",
+          "unit": null
+        },
+        "sourceEvidence.originalClusterWeightsAndScores": {
+          "evidence": "unknown",
+          "meaning": "Original cluster members, sample count, and exact values of the three spatiotemporal metrics.",
+          "unit": null
+        },
+        "sourceEvidence.originalIAQIAndDomains": {
+          "evidence": "unknown",
+          "meaning": "Actual means, maxima, standard deviations, radial domains by axis, and original meteorological observations.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Radial contour on six axes and interior fill",
+          "evidence": "paper",
+          "fields": [
+            "pollutants[].label",
+            "pollutants[].mean",
+            "meanAQI"
+          ],
+          "mapping": "Radius on each axis encodes mean IAQI for that pollutant. Cluster mean AQI determines the overall fill color."
+        },
+        {
+          "channel": "Maximum tick on each axis",
+          "evidence": "paper",
+          "fields": [
+            "pollutants[].max",
+            "pollutants[].maxRadius"
+          ],
+          "mapping": "Tick position and color encode maximum IAQI. The frozen figure’s positions and index proxies from the shared palette were recovered independently."
+        },
+        {
+          "channel": "Outer ring width, color scale, and black borders",
+          "evidence": "paper",
+          "fields": [
+            "clusterSize",
+            "maxClusterSize",
+            "meanAQI",
+            "pollutants[].sd",
+            "pollutants[].abnormal"
+          ],
+          "mapping": "Highlight width reflects cluster size relative to the largest cluster. Six outer arcs use color for standard deviation and black borders for anomalous distributions."
+        },
+        {
+          "channel": "Height and outline style of the three lower bars",
+          "evidence": "paper",
+          "fields": [
+            "metrics",
+            "showMetrics"
+          ],
+          "mapping": "Show concentration, continuity, and joint entropy in order. Solid and two dashed styles distinguish metrics. Heights show relative values."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "External details and notes on kurtosis and skewness provide context. The radar grid and center only guide positioning.",
+          "role": "Coordinate grid, gray ring base, panel leaders, and interactive mini-histograms"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "AirLens: Multi-Level Visual Exploration of Air Quality Evolution in Urban Agglomerations",
+          "page": 5,
+          "figure": 3,
+          "pdfSha256": "35e05ee6dae73750c344b888a86bb6a1c6e84286ce183376fbafe172704916f9"
+        },
+        {
+          "paper": "AirLens: Multi-Level Visual Exploration of Air Quality Evolution in Urban Agglomerations",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "35e05ee6dae73750c344b888a86bb6a1c6e84286ce183376fbafe172704916f9"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "airlens-cluster",
+        "options": {},
+        "example": {
+          "clusterSizeFraction": 0.44277469540768527,
+          "clusterPalettePosition": 148.875,
+          "pollutants": [
+            {
+              "meanAndPeakRadius": [
+                0.4208955471366553,
+                0.5757588516732274
+              ],
+              "peakPalettePosition": 260.0,
+              "deviationBand": 1,
+              "abnormal": true
+            },
+            {
+              "meanAndPeakRadius": [
+                0.3784810520232755,
+                0.7079731712628066
+              ],
+              "peakPalettePosition": 320.0,
+              "deviationBand": 1,
+              "abnormal": false
+            },
+            {
+              "meanAndPeakRadius": [
+                0.2608639472125934,
+                0.395001025554573
+              ],
+              "peakPalettePosition": 136.0,
+              "deviationBand": 1,
+              "abnormal": false
+            },
+            {
+              "meanAndPeakRadius": [
+                0.28522229208024197,
+                0.4181835748755373
+              ],
+              "peakPalettePosition": 136.0,
+              "deviationBand": 1,
+              "abnormal": true
+            },
+            {
+              "meanAndPeakRadius": [
+                0.2514378845341825,
+                0.5011279748499649
+              ],
+              "peakPalettePosition": 160.5,
+              "deviationBand": 0,
+              "abnormal": false
+            },
+            {
+              "meanAndPeakRadius": [
+                0.21306868259175413,
+                0.4320749035835147
+              ],
+              "peakPalettePosition": 136.0,
+              "deviationBand": 1,
+              "abnormal": false
+            }
+          ],
+          "metrics": [
+            0.55,
+            0.8333333333333334,
+            0.9916666666666667
+          ]
+        },
+        "encoding": "Draw the complete six-axis cluster in Figure 2(B), p. 4 of AirLens, representing a group of typical pollution patterns. Center it with uniform scaling in a white 114×154 SVG. Use radar center (57.45,60.25), radius 41.25, and disk fill #f7f7f7. Draw five equally spaced gray circles in #d9d9d9 with stroke width .95. Draw six white axes of width 1.1 every 60° clockwise from 12 o’clock. Multiply both radial inputs for axis i by 41.25. Join the six mean points in a smooth closed contour. For the segment from i to i+1, use control points pᵢ+(pᵢ₊₁−pᵢ₋₁)/6 and pᵢ₊₁−(pᵢ₊₂−pᵢ)/6. Fill the mean region with the color at clusterPalettePosition and opacity .69. At each peak draw a segment perpendicular to its axis, length 2×.09×41.25 and stroke width 3.1, using that axis’s peakPalettePosition color. Use the following palette intervals. Map 0–50 to #75c8ac → #56b684 → #399758, 50–100 to #fedd83 → #fec965 → #febb5b, 100–150 to #fda23e → #ed7f2d → #d15f1c, 150–200 to #fb785c → #f04f42 → #d13035, 200–300 to #8d8bc1 → #7559a8 → #57248f, and 300–500 to #ad252b → #7a202b → #6f0e1a. Within the selected interval use equally spaced stops and linear interpolation per RGB channel. At shared boundaries use the preceding interval’s last color. Draw a gray outer ring from 41.25 to 52.95 in #ededed. The colored size ring starts at 42.28, has thickness 10.67×clusterSizeFraction, and uses the mean region’s color at full opacity. Overlay a 24° standard deviation arc at each axis, spanning radii 41.25–52.95. For deviationBand 0 through 5 use #9ecae1, #6baed6, #4292c6, #2171b5, #08519c, and #08306b, respectively. When abnormal is true, outline the arc in #383838 with width 2.15. Three gray bars represent concentration, continuity, and joint entropy from left to right. Their left edges are at x=20.5, 45.5, and 70.5. Use bottom y=150.5, width 19, height 30×metrics[i], fill #ccc, and stroke #333 of width 1.45. Use solid, 3/3 dotted, and 8/4 long-dashed outlines, respectively. Retain all encoding marks. Omit paper leaders, text, neighboring clusters, and table baselines spanning clusters.",
+        "input": "{ \"clusterSizeFraction\": number; \"clusterPalettePosition\": number; \"pollutants\": [{ \"meanAndPeakRadius\": [number, number]; \"peakPalettePosition\": number; \"deviationBand\": number; \"abnormal\": false | true }, { \"meanAndPeakRadius\": [number, number]; \"peakPalettePosition\": number; \"deviationBand\": number; \"abnormal\": false | true }, { \"meanAndPeakRadius\": [number, number]; \"peakPalettePosition\": number; \"deviationBand\": number; \"abnormal\": false | true }, { \"meanAndPeakRadius\": [number, number]; \"peakPalettePosition\": number; \"deviationBand\": number; \"abnormal\": false | true }, { \"meanAndPeakRadius\": [number, number]; \"peakPalettePosition\": number; \"deviationBand\": number; \"abnormal\": false | true }, { \"meanAndPeakRadius\": [number, number]; \"peakPalettePosition\": number; \"deviationBand\": number; \"abnormal\": false | true }]; \"metrics\": [number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { clusterSizeFraction: number; clusterPalettePosition: number; pollutants: [Axis, Axis, Axis, Axis, Axis, Axis]; metrics: [number, number, number] }\ntype Axis = { meanAndPeakRadius: [number, number]; peakPalettePosition: number; deviationBand: number; abnormal: boolean }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"The six axes are PM2.5, PM10, SO₂, NO₂, CO and O₃, in that order. Each mean radius must be at most the corresponding peak radius. Radii and color positions are already in display coordinates. The three indicator heights can vary independently.\",\"fields\":{\"clusterPalettePosition\":{\"max\":500,\"min\":0,\"type\":\"number\"},\"clusterSizeFraction\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"metrics\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"pollutants\":{\"items\":[{\"fields\":{\"abnormal\":{\"type\":\"enum\",\"values\":[false,true]},\"deviationBand\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"meanAndPeakRadius\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"orderedSpan\":{\"min\":0},\"type\":\"tuple\"},\"peakPalettePosition\":{\"max\":500,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"abnormal\":{\"type\":\"enum\",\"values\":[false,true]},\"deviationBand\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"meanAndPeakRadius\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"orderedSpan\":{\"min\":0},\"type\":\"tuple\"},\"peakPalettePosition\":{\"max\":500,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"abnormal\":{\"type\":\"enum\",\"values\":[false,true]},\"deviationBand\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"meanAndPeakRadius\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"orderedSpan\":{\"min\":0},\"type\":\"tuple\"},\"peakPalettePosition\":{\"max\":500,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"abnormal\":{\"type\":\"enum\",\"values\":[false,true]},\"deviationBand\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"meanAndPeakRadius\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"orderedSpan\":{\"min\":0},\"type\":\"tuple\"},\"peakPalettePosition\":{\"max\":500,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"abnormal\":{\"type\":\"enum\",\"values\":[false,true]},\"deviationBand\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"meanAndPeakRadius\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"orderedSpan\":{\"min\":0},\"type\":\"tuple\"},\"peakPalettePosition\":{\"max\":500,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"abnormal\":{\"type\":\"enum\",\"values\":[false,true]},\"deviationBand\":{\"max\":5,\"min\":0,\"type\":\"integer\"},\"meanAndPeakRadius\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"orderedSpan\":{\"min\":0},\"type\":\"tuple\"},\"peakPalettePosition\":{\"max\":500,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"At zero cluster size omit the highlight ring. A zero indicator has zero bar height. A zero radius places the value at the center.\"}},\"fields\":{\"clusterPalettePosition\":{\"meaning\":\"Color position derived from cluster mean AQI, determining the fill of the radar area and highlight ring. Raw observations are unknown.\",\"unit\":\"Color scale coordinate\"},\"clusterSizeFraction\":{\"meaning\":\"Displayed cluster size relative to the largest cluster in that clustering result. Controls highlight ring thickness.\",\"unit\":\"Proportion\"},\"metrics\":{\"meaning\":\"Normalized bar heights for concentration, continuity and joint entropy. The original spatial and temporal bins and raw metric values are unknown.\",\"unit\":\"Display ratio\"},\"pollutants\":{\"meaning\":\"Mean and peak radii, peak color positions, standard deviation color levels and skewness/kurtosis outlier outlines for the six pollutants.\",\"unit\":\"Display ratios, color coordinates, integer color levels and Boolean flags\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "clusterSizeFraction": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "clusterPalettePosition": {
+            "type": "number",
+            "min": 0,
+            "max": 500
+          },
+          "pollutants": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "meanAndPeakRadius": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    ],
+                    "orderedSpan": {
+                      "min": 0
+                    }
+                  },
+                  "peakPalettePosition": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 500
+                  },
+                  "deviationBand": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 5
+                  },
+                  "abnormal": {
+                    "type": "enum",
+                    "values": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "meanAndPeakRadius": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    ],
+                    "orderedSpan": {
+                      "min": 0
+                    }
+                  },
+                  "peakPalettePosition": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 500
+                  },
+                  "deviationBand": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 5
+                  },
+                  "abnormal": {
+                    "type": "enum",
+                    "values": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "meanAndPeakRadius": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    ],
+                    "orderedSpan": {
+                      "min": 0
+                    }
+                  },
+                  "peakPalettePosition": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 500
+                  },
+                  "deviationBand": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 5
+                  },
+                  "abnormal": {
+                    "type": "enum",
+                    "values": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "meanAndPeakRadius": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    ],
+                    "orderedSpan": {
+                      "min": 0
+                    }
+                  },
+                  "peakPalettePosition": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 500
+                  },
+                  "deviationBand": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 5
+                  },
+                  "abnormal": {
+                    "type": "enum",
+                    "values": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "meanAndPeakRadius": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    ],
+                    "orderedSpan": {
+                      "min": 0
+                    }
+                  },
+                  "peakPalettePosition": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 500
+                  },
+                  "deviationBand": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 5
+                  },
+                  "abnormal": {
+                    "type": "enum",
+                    "values": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "meanAndPeakRadius": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    ],
+                    "orderedSpan": {
+                      "min": 0
+                    }
+                  },
+                  "peakPalettePosition": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 500
+                  },
+                  "deviationBand": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 5
+                  },
+                  "abnormal": {
+                    "type": "enum",
+                    "values": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "metrics": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            ]
+          }
+        },
+        "constraints": "The six axes are PM2.5, PM10, SO₂, NO₂, CO and O₃, in that order. Each mean radius must be at most the corresponding peak radius. Radii and color positions are already in display coordinates. The three indicator heights can vary independently.",
+        "states": {
+          "zero": "At zero cluster size omit the highlight ring. A zero indicator has zero bar height. A zero radius places the value at the center.",
+          "missing": "Reject.",
+          "null": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "35e05ee6dae7-p005-29b7302695:1",
+        "referenceSource": {
+          "id": "35e05ee6dae7-p004-f02-k5-c3",
+          "paper": "AirLens: Multi-Level Visual Exploration of Air Quality Evolution in Urban Agglomerations",
+          "page": 4,
+          "figure": 2,
+          "panel": "B, K=5, C3"
+        },
+        "referenceRectangle": [
+          858,
+          301,
+          972,
+          455
+        ],
+        "bundle": "bundles/eb97f698b54cf00ac6fd016b20c42c965694b1a11f08eb79c200d6cfb4e0a9fc.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "airlens-cluster",
+          "style": {},
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "c3f54e0e2d3a869eb304d86c5ec4a4ba8e4611f97c477c34b46d5215adceb587",
+        "imageSHA256": "56b7bd045c83c72d2ff61b112731a92fddea8e931cd3db619a24f19771ea8395"
+      }
+    }
+  }
+}

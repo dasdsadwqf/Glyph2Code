@@ -74,7 +74,7 @@ def fetch(url, target, expected=None):
 
 def install(name, spec, args):
     path = ROOT / spec["path"]
-    if path.is_dir() and tree_hash(path) == spec["tree"]:
+    if path.is_dir() and tree_hash(path) in (spec["tree"], spec.get("englishTree")):
         print(f"{name}: verified {spec['count']} files")
         return
     if args.verify:
@@ -97,7 +97,14 @@ def install(name, spec, args):
                 raise SystemExit(f"Archive checksum mismatch for {file}")
             unpack(archive, stage, spec["path"])
         candidate = stage/spec["path"]
-        if tree_hash(candidate) != spec["tree"]:
+        if name == "inputs" and not args.generate:
+            for task, mapping in spec.get("valueAliases", {}).items():
+                target = candidate / (task + ".json")
+                body = target.read_bytes()
+                for old, new in mapping.items():
+                    body = body.replace(json.dumps(old, ensure_ascii=False).encode(), json.dumps(new).encode())
+                target.write_bytes(body)
+        if tree_hash(candidate) != spec.get("englishTree", spec["tree"]):
             raise SystemExit(f"Extracted data mismatch for {name}")
         candidate.rename(path)
         print(f"{name}: installed and verified {spec['count']} files")

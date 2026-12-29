@@ -1,0 +1,244 @@
+{
+  "designId": "ordered-star",
+  "description": {
+    "label": "Axis-ordered star glyph",
+    "checkedComponent": "OrderedStarGlyph.vue",
+    "verifiedInstances": 750,
+    "semantics": {
+      "summary": "A star represents a multidimensional record. Each dimension's value sets the radius along its axis. Reordering the axes can change the outline.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A multidimensional observation, a document word-frequency record or a sample data point from the paper's ordering experiment."
+      },
+      "fields": {
+        "axisAngles[]": {
+          "evidence": "implementation",
+          "meaning": "Optional axis directions, possibly measured from the source figure in reproductions.",
+          "unit": "Degrees"
+        },
+        "axisOrder[]": {
+          "evidence": "implementation",
+          "meaning": "Input dimension index for each drawing slot.",
+          "unit": null
+        },
+        "dataClass": {
+          "evidence": "implementation",
+          "meaning": "Drawing color. The ordering paper assigns colors by class. Other versions may use independent display colors.",
+          "unit": null
+        },
+        "labels[]": {
+          "evidence": "implementation",
+          "meaning": "Dimension names or numbers in the source. When omitted, unknown original names are left unspecified.",
+          "unit": null
+        },
+        "radius": {
+          "evidence": "implementation",
+          "meaning": "Common nominal radius for drawing.",
+          "unit": "SVG user units"
+        },
+        "valueDomains[]": {
+          "evidence": "implementation",
+          "meaning": "Optional minimum and maximum of each dimension, in the same units as its input.",
+          "unit": null
+        },
+        "values[]": {
+          "evidence": "implementation",
+          "meaning": "Input values in dimension order. The public word-frequency version uses actual counts. The version estimated from the display uses dimensionless relative radii.",
+          "unit": null
+        },
+        "visibleAxes[]": {
+          "evidence": "implementation",
+          "meaning": "Indices of dimensions to draw after filtering.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "length",
+          "evidence": "implementation",
+          "fields": [
+            "values[]",
+            "valueDomains[]",
+            "radius"
+          ],
+          "mapping": "When ranges are provided, normalize by (value−minimum)/(maximum−minimum), then multiply by the common nominal radius. Display proxies use relative radii directly."
+        },
+        {
+          "channel": "direction",
+          "evidence": "paper",
+          "fields": [
+            "axisOrder[]",
+            "axisAngles[]",
+            "visibleAxes[]"
+          ],
+          "mapping": "Arrange dimensions in the specified order. Reordering changes the outline for the same data. Spacing variants allow changes in direction, and dimension-filtering variants show only selected axes."
+        },
+        {
+          "channel": "color",
+          "evidence": "paper",
+          "fields": [
+            "dataClass"
+          ],
+          "mapping": "The Shape-Driven paper distinguishes classes by outline or fill color. Display colors in other papers are interpreted using the evidence for each instance."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Figure group titles, explanatory axis-end labels, external red grouping circles or green optimization arrows.",
+          "role": "annotation"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Gray axes and reference points help read relative radii. The original box may also contain fragments of neighboring axes.",
+          "role": "guide"
+        },
+        {
+          "evidence": "observed",
+          "role": "Reference axis styling",
+          "meaning": "The dashed black axes in Fig. 14 have a stroke opacity of 0.5 as part of the reference styling. Two axes overlap at the top."
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Shape-Driven Coordinate Ordering for Star Glyph Sets via Reinforcement Learning",
+          "page": 2,
+          "figure": 1
+        },
+        {
+          "paper": "Shape-Driven Coordinate Ordering for Star Glyph Sets via Reinforcement Learning",
+          "page": 3,
+          "figure": 2
+        },
+        {
+          "paper": "Shape-Driven Coordinate Ordering for Star Glyph Sets via Reinforcement Learning",
+          "page": 7,
+          "figure": 9
+        },
+        {
+          "paper": "Shape-Driven Coordinate Ordering for Star Glyph Sets via Reinforcement Learning",
+          "page": 7,
+          "figure": 10
+        },
+        {
+          "paper": "Shape-Driven Coordinate Ordering for Star Glyph Sets via Reinforcement Learning",
+          "page": 9,
+          "figure": 13
+        },
+        {
+          "paper": "Shape-Driven Coordinate Ordering for Star Glyph Sets via Reinforcement Learning",
+          "page": 10,
+          "figure": 14
+        },
+        {
+          "paper": "Shape-Driven Coordinate Ordering for Star Glyph Sets via Reinforcement Learning",
+          "page": 11,
+          "figure": 17
+        },
+        {
+          "paper": "Quality Metrics for Information Visualization",
+          "page": 17,
+          "figure": 16
+        },
+        {
+          "paper": "Interactive hierarchical dimension ordering, spacing and filtering for exploration of high dimensional datasets",
+          "page": 8,
+          "figure": 3
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ordered-star",
+        "options": {},
+        "example": {
+          "values": [
+            0.9779532163457728,
+            0.46035091012900775,
+            0.9115205175733883,
+            0.19462366939964681,
+            0.7194430365001245,
+            0.40286766653245754
+          ]
+        },
+        "encoding": "Show a multidimensional record with six ordered radial axes and a closed outline, reproducing the target mark in Fig. 16 of Quality Metrics for Information Visualization.\nAt the fixed angle for axis i set vertex radius to 110 × values[i]. Connect the six points in array order and close the outline. Join the center to each vertex with a gray line.\nUse a fixed 275 × 291 layout with center (141,139) and six axes at −91.01698°, −30.27702°, 31.52684°, 89.72051°, 152.8402° and 206.4474° in screen coordinates, with zero pointing right. Use outline #111111, gray spokes #a5a5a5 and orange center #eb7c37. Exclude axis labels and explanatory arrows from this test frame.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"markerRadius\":10.28,\"markerColor\":\"#eb7c37\",\"strokeWidth\":1.9746,\"axisStrokeWidth\":1}. The public example uses viewBox 0 0 275 291. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"values\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Six finite values bind directly to positions in frozen axis order. Test inputs are normalized. No actual domains or units are supplied.\",\"fields\":{\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject empty records and arrays.\",\"missing\":\"Reject omitted fields. Do not inherit record values from the frozen layout.\",\"null\":\"Reject without substituting zero or example values.\",\"zero\":\"A 0 vertex lies at the center and its gray spoke has zero length.\"}},\"fields\":{\"values\":{\"meaning\":\"Six normalized dimension values in fixed slots D1 through D6.\",\"unit\":\"Relative radius fraction (0–1)\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 6,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "constraints": "Six finite values bind directly to positions in frozen axis order. Test inputs are normalized. No actual domains or units are supplied.",
+        "states": {
+          "zero": "A 0 vertex lies at the center and its gray spoke has zero length.",
+          "null": "Reject without substituting zero or example values.",
+          "missing": "Reject omitted fields. Do not inherit record values from the frozen layout.",
+          "empty": "Reject empty records and arrays."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "84cafdc7cb3b-p017-1745f0cb68:1",
+        "referenceSource": {
+          "id": "84cafdc7cb3b-p017-1745f0cb68:1",
+          "paper": "Quality Metrics for Information Visualization",
+          "page": 17,
+          "figure": 16
+        },
+        "referenceRectangle": [
+          28,
+          120,
+          142,
+          241
+        ],
+        "bundle": "bundles/d94dce9bf09bcfeaa32d26764049d6e22a218a72c61d83128921eb5d39f75987.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ordered-star",
+          "style": {
+            "dataClass": "#111111",
+            "size": [
+              275,
+              291
+            ],
+            "center": [
+              141.0,
+              139.0
+            ],
+            "radius": 110,
+            "strokeWidth": 1.9746,
+            "renderStyle": "quality-metrics",
+            "axisAngles": [
+              -91.01698,
+              -30.27702,
+              31.52684,
+              89.72051,
+              152.8402,
+              206.4474
+            ],
+            "markerRadius": 10.28,
+            "markerColor": "#eb7c37",
+            "axisStrokeWidth": 1,
+            "showContour": true
+          },
+          "options": {}
+        },
+        "localAssets": [],
+        "contractSHA256": "5c4188055234a5dfab116eedc9df6b76b59ed24579bd33af32b58637d6c45014",
+        "imageSHA256": "e5aec97b51fcded335a160123f855f61121c000fe2b7f001ad170973dfe15901"
+      }
+    }
+  }
+}

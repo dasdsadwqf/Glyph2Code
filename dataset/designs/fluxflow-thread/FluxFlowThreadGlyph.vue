@@ -15,7 +15,7 @@ const result = computed(() => {
 <template>
   <p v-if="!result.scene" role="status">{{ result.error }}</p>
   <svg v-else :viewBox="`0 0 ${result.scene.frame.join(' ')}`" overflow="hidden" role="img"
-    aria-label="FluxFlow 转发线程 glyph" :data-input-kind="data.inputKind" xmlns="http://www.w3.org/2000/svg">
+    aria-label="FluxFlow repost thread glyph" :data-input-kind="data.inputKind" xmlns="http://www.w3.org/2000/svg">
     <rect v-if="result.scene.timeline && !result.scene.compoundPaint?.timelineJoin"
       v-bind="result.scene.timeline" data-fluxflow-role="timeline-context" />
     <g v-if="result.scene.compoundPaint" :data-fluxflow-paint="result.scene.compoundPaint.timelineJoin ? 'linear-cutout' : 'compound-outline'">

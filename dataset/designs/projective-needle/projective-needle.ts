@@ -172,7 +172,7 @@ export function projectiveNeedleDefaultLayout(variant: ProjectiveNeedleVariant):
         gaugeTipHeight: 16, progressTipHeight: 16, arrowMaxLength: 122, arrowShaftWidth: 4, arrowHeadWidth: 15,
         arrowHeadLength: 19, dotRadius: 9, maxOvershootLength: 50, overshootWidth: 20,
       }
-    default: throw new Error('无效的穿刺引导样式类型')
+    default: throw new Error('Invalid needle guidance style type')
   }
 }
 
@@ -217,13 +217,13 @@ function require(condition: unknown, message: string): asserts condition {
 }
 
 function validateLayout(layout: ProjectiveNeedleLayout) {
-  require(layout && variants.includes(layout.variant) && isPoint(layout.frame, isSize) && isPoint(layout.origin), '无效的穿刺引导画布')
+  require(layout && variants.includes(layout.variant) && isPoint(layout.frame, isSize) && isPoint(layout.origin), 'Invalid needle guidance canvas')
   switch (layout.variant) {
     case 'circle':
       require([layout.depthRadius, layout.angularRadius, layout.maxOvershootRadius].every(isSize)
         && layout.angularRadius > layout.depthRadius && layout.maxOvershootRadius <= layout.depthRadius
         && isOptionalSize(layout.overshootHoleRadius) && layout.overshootHoleRadius < layout.maxOvershootRadius
-        && isBearing(layout.maxApertureDegrees) && layout.maxApertureDegrees > 0, '无效的圆形引导范围')
+        && isBearing(layout.maxApertureDegrees) && layout.maxApertureDegrees > 0, 'Invalid circular guide range')
       break
     case 'crosshairs': {
       const radii = layout.guideRadii
@@ -233,7 +233,7 @@ function validateLayout(layout: ProjectiveNeedleLayout) {
         && layout.markerArmRadius >= layout.markerRadius && isOptionalSize(layout.tickHalfLength)
         && (layout.tickWidth === undefined || isSize(layout.tickWidth))
         && isOptionalSize(layout.centerReferenceArm) && isOptionalSize(layout.centerReferenceWidth)
-        && radii[2] / layout.tickSpacing <= 128, '无效的准星引导范围')
+        && radii[2] / layout.tickSpacing <= 128, 'Invalid crosshair guide range')
       break
     }
     case 'arrow': {
@@ -246,7 +246,7 @@ function validateLayout(layout: ProjectiveNeedleLayout) {
         && isOptionalSize(layout.progressTipHeight)
         && [layout.gaugeTipHeight, layout.arrowMaxLength, layout.arrowShaftWidth, layout.arrowHeadWidth,
           layout.arrowHeadLength, layout.dotRadius, layout.maxOvershootLength, layout.overshootWidth].every(isSize)
-        && layout.arrowHeadWidth >= layout.arrowShaftWidth && layout.arrowHeadLength <= layout.arrowMaxLength, '无效的箭头引导范围')
+        && layout.arrowHeadWidth >= layout.arrowShaftWidth && layout.arrowHeadLength <= layout.arrowMaxLength, 'Invalid arrow guide range')
       break
     }
   }
@@ -254,28 +254,28 @@ function validateLayout(layout: ProjectiveNeedleLayout) {
 
 function validateStyle(style: ProjectiveNeedleStyle) {
   require(style && [style.background, style.guideColor, style.markerColor, style.overshootColor].every(isColor)
-    && [style.guideWidth, style.angularWidth, style.markerWidth, style.depthOutlineWidth].every(isOptionalSize), '无效的穿刺引导画笔样式')
+    && [style.guideWidth, style.angularWidth, style.markerWidth, style.depthOutlineWidth].every(isOptionalSize), 'Invalid needle guidance stroke style')
 }
 
 function validateOptions(options: ProjectiveNeedleOptions, variant: ProjectiveNeedleVariant) {
   require(options && options.variant === variant && ['linear', 'logarithmic'].includes(options.scale)
     && [options.b, options.t, options.angleMaxDegrees, options.overshootRangeMm].every(value => isNumber(value) && value > 0)
-    && options.angleMaxDegrees <= 180, '无效的穿刺引导标定')
-  require(options.colors && ['continuous', 'discrete'].includes(options.colors.mode), '无效的误差颜色策略')
+    && options.angleMaxDegrees <= 180, 'Invalid needle guidance calibration')
+  require(options.colors && ['continuous', 'discrete'].includes(options.colors.mode), 'Invalid error color policy')
   for (const anchors of [options.colors.angular, options.colors.depth]) {
     require(Array.isArray(anchors) && anchors.length > 0
       && Array.from(anchors).every((a, i) => a && isNumber(a.error) && a.error >= 0 && isColor(a.color)
-        && (!i || a.error > anchors[i - 1].error)), '误差颜色锚点须为严格递增的非负数与十六进制颜色')
+        && (!i || a.error > anchors[i - 1].error)), 'Error color anchors must pair strictly increasing nonnegative values with hex colors')
   }
 }
 
 function validateRecord(record: ProjectiveNeedleRecord) {
-  require(record && isId(record.id), '无效的穿刺引导记录 ID')
+  require(record && isId(record.id), 'Invalid needle guidance record ID')
   const { angularErrorDegrees, correctionBearingDegrees, usedDepthMm, targetDepthMm } = record
-  require(angularErrorDegrees === null || (isNumber(angularErrorDegrees) && angularErrorDegrees >= 0 && angularErrorDegrees <= 180), '角误差须在 0–180° 内或设为 null')
-  require(correctionBearingDegrees === null || isBearing(correctionBearingDegrees), '修正方位须在 [0°, 360°) 内或设为 null')
-  require(usedDepthMm === null || (isNumber(usedDepthMm) && usedDepthMm >= 0), '已插入深度须为非负数或设为 null')
-  require(targetDepthMm === null || (isNumber(targetDepthMm) && targetDepthMm > 0), '目标深度须为正数或设为 null')
+  require(angularErrorDegrees === null || (isNumber(angularErrorDegrees) && angularErrorDegrees >= 0 && angularErrorDegrees <= 180), 'Angular error must be in 0–180° or null')
+  require(correctionBearingDegrees === null || isBearing(correctionBearingDegrees), 'Corrected bearing must lie in [0°, 360°) or be null')
+  require(usedDepthMm === null || (isNumber(usedDepthMm) && usedDepthMm >= 0), 'Insertion depth must be nonnegative or null')
+  require(targetDepthMm === null || (isNumber(targetDepthMm) && targetDepthMm > 0), 'Target depth must be positive or null')
 }
 
 function validateDisplay(display: ProjectiveNeedleDisplay, layout: ProjectiveNeedleLayout) {
@@ -286,27 +286,27 @@ function validateDisplay(display: ProjectiveNeedleDisplay, layout: ProjectiveNee
     && (display.depthFactor ? isColor(display.depthColor) : display.depthColor === null)
     && (display.depthState === 'overshoot'
       ? display.overshootExtent > 0 && isColor(display.overshootColor)
-      : display.overshootExtent === 0 && display.overshootColor === null), '无效的穿刺引导源图显示估计')
+      : display.overshootExtent === 0 && display.overshootColor === null), 'Invalid needle guidance source display estimate')
   if (display.movedMarkerArms !== undefined) {
     const arms=display.movedMarkerArms
     require(layout.variant==='crosshairs' && display.angularState==='deviated' &&
       Array.isArray(arms) && arms.length===4 &&
       arms.every(arm=>Array.isArray(arm) && arm.length===2 &&
-        isSize(arm[0]) && isSize(arm[1]) && arm[0]<arm[1]), '无效的源图准星短臂')
+        isSize(arm[0]) && isSize(arm[1]) && arm[0]<arm[1]), 'Invalid source crosshair short arm')
   }
   switch (layout.variant) {
     case 'circle':
       require(isBearing(display.apertureDegrees) && (display.apertureDegrees === 0) === (display.angularState === 'aligned')
         && display.markerCenter === null && display.arrowLength === null
         && (!display.overshootExtent || (layout.overshootHoleRadius < display.overshootExtent
-          && display.overshootExtent <= layout.depthRadius)), '无效的源图圆形控制量')
+          && display.overshootExtent <= layout.depthRadius)), 'Invalid source circle control')
       break
     case 'crosshairs':
-      require(isPoint(display.markerCenter) && display.apertureDegrees === null && display.arrowLength === null, '无效的源图准星控制量')
+      require(isPoint(display.markerCenter) && display.apertureDegrees === null && display.arrowLength === null, 'Invalid source crosshair control')
       break
     case 'arrow':
       require((display.angularState === 'aligned' ? display.arrowLength === null : isSize(display.arrowLength))
-        && display.markerCenter === null && display.apertureDegrees === null, '无效的源图箭头控制量')
+        && display.markerCenter === null && display.apertureDegrees === null, 'Invalid source arrow control')
       break
   }
 }
@@ -317,7 +317,7 @@ function mapFactor(value: number | null, domain: number, options: ProjectiveNeed
   if (value === 0) return 0
   const x = value / domain
   const scaled = options.scale === 'linear' ? x : logarithmicFactor(x, value, domain, options.b, options.t)
-  require(isNumber(scaled) && scaled > 0, '标定后指标超出可表示精度')
+  require(isNumber(scaled) && scaled > 0, 'Calibrated metric exceeds available precision')
   return Math.min(1, scaled)
 }
 
@@ -396,7 +396,7 @@ const rect = (x: number, y: number, width: number, height: number, fill: string,
 const layer = (name: LayerName, ...marks: Mark[]): Layer => ({ layer: name, marks })
 
 function svgSize(size: number) {
-  require(isSize(size), '指标尺寸超出 SVG 可表示范围')
+  require(isSize(size), 'Metric dimensions exceed SVG range')
   return size
 }
 
@@ -423,7 +423,7 @@ function circleLayers(layout: CircleLayout, style: ProjectiveNeedleStyle, values
   const overshoot = display?.overshootExtent ?? layout.maxOvershootRadius * (values.overshootFactor ?? 0)
   const overshootHole = display ? layout.overshootHoleRadius : layout.overshootHoleRadius * (values.overshootFactor ?? 0)
   visual.apertureDegrees = angularKnown ? gap : null
-  if (gap) require(sweep < 360 && isSize(angularRadius * gap * Math.PI / 180), '角度开口超出 SVG 可表示精度')
+  if (gap) require(sweep < 360 && isSize(angularRadius * gap * Math.PI / 180), 'Angular opening exceeds SVG precision')
   if (factor) svgSize(depthRadius - inner)
   return [
     layer('depth-fill', ...(factor && values.depthColor ? [arcBand(origin, depthRadius, inner, sweep, bearing, values.depthColor, 'none', 0)] : [])),
@@ -548,20 +548,20 @@ function arrowLayers(layout: ArrowLayout, style: ProjectiveNeedleStyle, values: 
 
 function validateViewport(viewport: SourceViewport) {
   require(viewport?.clipToFrame === true && isPoint(viewport.frame, isSize)
-    && Array.isArray(viewport.transform) && viewport.transform.length === 4, '无效的穿刺引导源图视口')
+    && Array.isArray(viewport.transform) && viewport.transform.length === 4, 'Invalid needle guidance source viewport')
   const [sx, sy, tx, ty] = viewport.transform
-  require(isSize(sx) && isSize(sy) && isCoordinate(tx) && isCoordinate(ty), '无效的穿刺引导源图变换')
+  require(isSize(sx) && isSize(sy) && isCoordinate(tx) && isCoordinate(ty), 'Invalid needle guidance source transform')
 }
 
 export function projectiveNeedleGeometry(data: ProjectiveNeedleData): ProjectiveNeedleGeometry {
-  require(data && ['record', 'display-proxy'].includes(data.inputKind), '无效的穿刺引导输入')
+  require(data && ['record', 'display-proxy'].includes(data.inputKind), 'Invalid needle guidance input')
   const { inputKind, record, options, display, layout, style, sourceViewport } = data
   validateLayout(layout)
   validateStyle(style)
   const source = inputKind === 'display-proxy'
   let values: Encoding
   if (source) {
-    require(record === null && options === null && display !== null && sourceViewport !== null, '源图估计须独立于物理记录与标定')
+    require(record === null && options === null && display !== null && sourceViewport !== null, 'Keep source image estimates separate from physical records and calibration')
     validateDisplay(display, layout)
     validateViewport(sourceViewport)
     values = {
@@ -570,7 +570,7 @@ export function projectiveNeedleGeometry(data: ProjectiveNeedleData): Projective
       depthColor: display.depthColor, overshootColor: display.overshootColor,
     }
   } else {
-    require(options !== null && display === null && sourceViewport === null, '物理记录须提供标定，且不含源图估计与视口')
+    require(options !== null && display === null && sourceViewport === null, 'Physical records require calibration and must exclude source image estimates and viewports')
     validateOptions(options, layout.variant)
     values = encodeRecord(record, options, style)
   }

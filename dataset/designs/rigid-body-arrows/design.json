@@ -1,0 +1,208 @@
+{
+  "designId": "rigid-body-arrows",
+  "description": {
+    "label": "Rigid bodies · Vector arrows",
+    "checkedComponent": "RigidBodyArrowGlyph.vue",
+    "verifiedInstances": 4,
+    "semantics": {
+      "summary": "Four arrow styles depict vectors acting at spatial positions.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A vector with a point of application, direction and magnitude. Fig. 6 illustrates rendering parameters with four head shapes."
+      },
+      "fields": {
+        "options.camera": {
+          "evidence": "implementation",
+          "meaning": "Project the three-dimensional vector onto the image using the specified camera, scale and center.",
+          "unit": null
+        },
+        "options.headLengthFraction": {
+          "evidence": "implementation",
+          "meaning": "Relative arrowhead length affecting appearance.",
+          "unit": "Proportion"
+        },
+        "options.headWidthFraction": {
+          "evidence": "implementation",
+          "meaning": "Relative arrowhead width affecting appearance.",
+          "unit": "Proportion"
+        },
+        "options.shaftDiameterFraction": {
+          "evidence": "implementation",
+          "meaning": "Relative shaft diameter for styles defined by shaft diameter.",
+          "unit": "Proportion"
+        },
+        "options.variant": {
+          "evidence": "paper",
+          "meaning": "Arrowhead shape. Flat and cross shapes suit planar displays. Cones and pyramids can be shown in space.",
+          "unit": null
+        },
+        "record.origin": {
+          "evidence": "paper",
+          "meaning": "Point of application of the three-dimensional vector.",
+          "unit": null
+        },
+        "record.vector": {
+          "evidence": "paper",
+          "meaning": "Three-dimensional components of the vector to draw. The caller specifies whether it represents force, velocity or acceleration.",
+          "unit": null
+        },
+        "source.originalPhysicalRecord": {
+          "evidence": "unknown",
+          "meaning": "Original vectors, points of application, units, camera, scale and physical quantity names for the four illustrative arrows.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Position",
+          "evidence": "paper",
+          "fields": [
+            "record.origin",
+            "options.camera"
+          ],
+          "mapping": "The projected tail lies at the point of application."
+        },
+        {
+          "channel": "Direction and length",
+          "evidence": "paper",
+          "fields": [
+            "record.vector",
+            "options.camera"
+          ],
+          "mapping": "The vector determines direction and length. The image shows its projection."
+        },
+        {
+          "channel": "Shape",
+          "evidence": "paper",
+          "fields": [
+            "options.variant"
+          ],
+          "mapping": "Optional head shapes help distinguish different vector attributes shown together. The illustration assigns no specific quantity names."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "These elements explain adjustable styles without supplying experimental physical quantities.",
+          "role": "Dimension leaders, panel numbers and head proportions"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Interactive 3D visualization of rigid body systems",
+          "page": 4,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "rigid-body-arrows",
+        "options": {},
+        "example": {
+          "tail": [
+            190.10400390625,
+            339.0479736328125
+          ],
+          "tip": [
+            190.10400390625,
+            25.9840087890625
+          ]
+        },
+        "encoding": "Use a fixed white 380×365 viewport. Compute the unit direction from tail to tip and move 125.224 back from the tip to locate the center of the arrowhead base. Move 62.612 to either side along the perpendicular to construct a closed flat triangular head. Draw the shaft from the tail to the center of the head base. Use black lines of width 3.132 throughout, with no fill.\nScope. The flat arrow in Fig. 6(a). The direction and length from the two-dimensional tail to the tip represent a projected vector. Head length, head width and stroke width are fixed observations from the printed figure. The original physical vector, camera and true scale are unknown. Dimension lines and panel numbers are explanatory annotations.",
+        "input": "{ \"tail\": [number, number]; \"tip\": [number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { tail:[number,number]; tip:[number,number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Finite coordinates in a fixed view plane, x right and y down. Require a vertical gap of at least 132.\",\"fields\":{\"tail\":{\"items\":[{\"max\":255,\"min\":125,\"type\":\"number\"},{\"max\":347,\"min\":292,\"type\":\"number\"}],\"type\":\"tuple\"},\"tip\":{\"items\":[{\"max\":265,\"min\":115,\"type\":\"number\"},{\"max\":160,\"min\":24,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero length has no projected direction and lies outside the domain.\"}},\"fields\":{\"tail\":{\"meaning\":\"Projected vector origin\",\"unit\":\"Display units\"},\"tip\":{\"meaning\":\"Projected vector endpoint\",\"unit\":\"Display units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "tail": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 125,
+                "max": 255
+              },
+              {
+                "type": "number",
+                "min": 292,
+                "max": 347
+              }
+            ]
+          },
+          "tip": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 115,
+                "max": 265
+              },
+              {
+                "type": "number",
+                "min": 24,
+                "max": 160
+              }
+            ]
+          }
+        },
+        "constraints": "Finite coordinates in a fixed view plane, x right and y down. Require a vertical gap of at least 132.",
+        "states": {
+          "zero": "Zero length has no projected direction and lies outside the domain.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "b142ecb8e0c5-p004-e95a9953f2:1",
+        "referenceSource": {
+          "id": "b142ecb8e0c5-p004-e95a9953f2:1",
+          "paper": "Interactive 3D visualization of rigid body systems",
+          "page": 4,
+          "figure": 6,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          15,
+          56,
+          97,
+          256
+        ],
+        "bundle": "bundles/10aaef46dbddac74ae83424d383765af674141a5481282e262b31fbca09dd3f2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "rigid-body-arrows",
+          "style": {
+            "data": {
+              "inputKind": "display-proxy",
+              "frame": [
+                380,
+                365
+              ],
+              "shape": {
+                "kind": "flat-head",
+                "headLength": 125.2239990234375,
+                "headWidth": 125.2239990234375
+              },
+              "paint": {
+                "stroke": "#000000",
+                "strokeWidth": 3.131999969482422
+              }
+            },
+            "fitViewport": false
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "431839f69cf806e070e7a341076a9d4b024e8c1fb37621513895787e279a2cde",
+        "imageSHA256": "d8d34db4194576ab7f708a04fbe412b8d7799c80c125465f3ea42740e597b101"
+      }
+    }
+  }
+}

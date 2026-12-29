@@ -26,7 +26,7 @@ function point(angle: number, radius: number) {
 </script>
 
 <template>
-  <svg viewBox="0 0 100 100" role="img" aria-label="多标签概率 glyph">
+  <svg viewBox="0 0 100 100" role="img" aria-label="Multilabel probability glyph">
     <polygon v-for="(axis, index) in axes" :key="'fill'+index" :points="axis.path" :fill="axis.color"
       data-channel="label-sector" />
     <polygon v-for="level in mode === 'segment' ? [1, 2, 3, 4] : []" :key="level"

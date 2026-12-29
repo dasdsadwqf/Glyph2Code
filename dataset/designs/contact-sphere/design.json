@@ -1,0 +1,201 @@
+{
+  "designId": "contact-sphere",
+  "description": {
+    "label": "Industrial contact · Spheres",
+    "checkedComponent": "ContactCueGlyph.vue",
+    "verifiedInstances": 11,
+    "semantics": {
+      "summary": "Use size and hue for proximity or contact force, with volume-preserving flattening to indicate exertion in hybrid mode.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A visual cue near a point of approach or contact between two virtual assembly objects."
+      },
+      "fields": {
+        "baseRadius": {
+          "evidence": "implementation",
+          "meaning": "Reference sphere radius for size scaling.",
+          "unit": "Pixels"
+        },
+        "force": {
+          "evidence": "observed",
+          "meaning": "Flattening strength applied only after contact in hybrid mode. Fixed windows use shape estimates.",
+          "unit": "0–1 relative display value"
+        },
+        "kind": {
+          "evidence": "implementation",
+          "meaning": "Sphere and ellipsoidal deformation mode.",
+          "unit": null
+        },
+        "level": {
+          "evidence": "observed",
+          "meaning": "Normalized value for color and relative size. Proximity and hybrid modes use proximity, while effort alone uses contact force. Fixed windows use visual estimates.",
+          "unit": "0–1 relative display value"
+        },
+        "mode": {
+          "evidence": "paper",
+          "meaning": "Compare proximity, contact force, and hybrid proximity/effort designs.",
+          "unit": null
+        },
+        "normalAngle": {
+          "evidence": "observed",
+          "meaning": "Projected orientation of the contact normal.",
+          "unit": "Degrees"
+        },
+        "normalTilt": {
+          "evidence": "observed",
+          "meaning": "Tilt of the normal relative to the camera for projecting the flattened shape.",
+          "unit": "Degrees"
+        },
+        "sourceEvidence.originalPhysicalInputs": {
+          "evidence": "unknown",
+          "meaning": "Minimum local distance, force magnitude and units, original simulator state, and actual camera.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Blue-to-red scale and sphere size",
+          "evidence": "paper",
+          "fields": [
+            "mode",
+            "level",
+            "baseRadius"
+          ],
+          "mapping": "In proximity mode decreasing distance changes a small blue sphere to a large red one. Increasing force in effort mode has the same effect. Printed equation 2 reverses the direction shown in Figure 4 and described in the text. The component follows the figure and description."
+        },
+        {
+          "channel": "Direction and magnitude of volume-preserving flattening of the red sphere",
+          "evidence": "paper",
+          "fields": [
+            "mode",
+            "level",
+            "force",
+            "normalAngle",
+            "normalTilt"
+          ],
+          "mapping": "Active only on contact in hybrid mode. Compress one axis along the contact normal and expand the other two equally to preserve model volume. The projected outline does not measure three-dimensional volume."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Shadows and highlights improve visibility. External arrows and gradient strips explain the illustration. These elements encode no additional sphere data.",
+          "role": "Gloss, sphere shadow, external force arrows, and gradient scale"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Using Visual Cues of Contact to Improve Interactive Manipulation of Virtual Objects in Industrial Assembly/Maintenance Simulations",
+          "page": 4,
+          "figure": 4,
+          "pdfSha256": "67e8352988e2378b5116e69a7e44471505f350dd0b497053c876a5d5b47606ee"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "contact-sphere",
+        "options": {},
+        "example": {
+          "mode": "proximity",
+          "level": 0,
+          "force": 0,
+          "normalAngle": 90,
+          "normalTilt": 14.797779,
+          "baseRadius": 30
+        },
+        "encoding": "Use contact sphere size and color to represent proximity or effort level. In hybrid mode also show flattening along the normal upon contact.\nEnable deformation only in hybrid mode with contact. Ordinary proximity and effort modes directly use the corresponding level supplied by the caller.\nSet radius to baseRadius×(.45+.55×level) and interpolate color between three fixed purple, cyan, and red stops.\nWith deformation enabled set h=1+10×force and use three-dimensional principal axis scales [1/h²,h,h].\nRotate the projected ellipse by normalAngle−90°.\nCompute the second axis radius using the projected combination of cos²(tilt)/h⁴ and sin²(tilt)×h².\nScale all ellipse lengths.\nUse composite frame center (80,70) and initial size 160×140, expanding to the deformed bounds. Keep the sphere highlight, gradient, and cast shadow fixed in style. Use contact endpoint level=1 for force and normal projection in hybrid mode. Rotating the normal before contact generally leaves the circular outline unchanged.\nScope. The two distinct mechanisms for proximity, effort, and hybrid spheres in Figure 4. Proximity and effort modes look identical at equal levels, though levels can describe different physical quantities. Force deformation applies only after contact. Original data are unknown.",
+        "input": "{ \"mode\": \"proximity\" | \"effort\" | \"hybrid\"; \"level\": number; \"force\": number; \"normalAngle\": number; \"normalTilt\": number; \"baseRadius\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { mode:'proximity'|'effort'|'hybrid'; level:number; force:number; normalAngle:number; normalTilt:number; baseRadius:number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"In normal mode, level controls both color and size. The deformation parameters force, normal angle and tilt are interpretable only in hybrid mode with level=1 and force>0. Probes use small force values for legibility in the synthetic layout.\",\"fields\":{\"baseRadius\":{\"max\":35,\"min\":14,\"type\":\"number\"},\"force\":{\"max\":0.15,\"min\":0,\"type\":\"number\"},\"level\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"mode\":{\"type\":\"enum\",\"values\":[\"proximity\",\"effort\",\"hybrid\"]},\"normalAngle\":{\"max\":360,\"min\":0,\"type\":\"number\"},\"normalTilt\":{\"max\":90,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"An empty record is invalid.\",\"missing\":\"Reject omitted required inputs.\",\"null\":\"Do not substitute null for a known value.\",\"zero\":\"level=0 gives the smallest sphere at the purple end of the scale. force=0 gives no flattening. 0° is a valid normal direction.\"}},\"fields\":{\"baseRadius\":{\"meaning\":\"Undeformed sphere radius at full scale.\",\"unit\":\"SVG drawing units\"},\"force\":{\"meaning\":\"Force level controlling deformation after contact in hybrid mode.\",\"unit\":\"Normalized value in 0–1\"},\"level\":{\"meaning\":\"Current proximity or force level supplied by the caller.\",\"unit\":\"Normalized value in 0–1\"},\"mode\":{\"meaning\":\"Proximity, force or hybrid mode.\",\"unit\":\"Category\"},\"normalAngle\":{\"meaning\":\"Reference angle of the contact normal in the screen plane.\",\"unit\":\"Degrees\"},\"normalTilt\":{\"meaning\":\"Tilt of the contact normal relative to the current projection.\",\"unit\":\"Degrees\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "mode": {
+            "type": "enum",
+            "values": [
+              "proximity",
+              "effort",
+              "hybrid"
+            ]
+          },
+          "level": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "force": {
+            "type": "number",
+            "min": 0,
+            "max": 0.15
+          },
+          "normalAngle": {
+            "type": "number",
+            "min": 0,
+            "max": 360
+          },
+          "normalTilt": {
+            "type": "number",
+            "min": 0,
+            "max": 90
+          },
+          "baseRadius": {
+            "type": "number",
+            "min": 14,
+            "max": 35
+          }
+        },
+        "constraints": "In normal mode, level controls both color and size. The deformation parameters force, normal angle and tilt are interpretable only in hybrid mode with level=1 and force>0. Probes use small force values for legibility in the synthetic layout.",
+        "states": {
+          "zero": "level=0 gives the smallest sphere at the purple end of the scale. force=0 gives no flattening. 0° is a valid normal direction.",
+          "null": "Do not substitute null for a known value.",
+          "missing": "Reject omitted required inputs.",
+          "empty": "An empty record is invalid."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "67e8352988e2-p004-50b8d11464:1",
+        "referenceSource": {
+          "id": "67e8352988e2-p004-50b8d11464:1",
+          "paper": "Using Visual Cues of Contact to Improve Interactive Manipulation of Virtual Objects in Industrial Assembly/Maintenance Simulations",
+          "page": 4,
+          "figure": 4,
+          "panel": "proximity"
+        },
+        "referenceRectangle": [
+          31,
+          239,
+          99,
+          306
+        ],
+        "bundle": "bundles/50c83365729f158c5e452b38af0e6bbda98bc66315a99f3ce1c6dccfcad89ec5.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "contact-sphere",
+          "style": {
+            "data": {
+              "kind": "sphere",
+              "frame": [
+                224,
+                224
+              ],
+              "center": [
+                112,
+                112
+              ],
+              "shadow": true
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "2b4e063f59e9e8078ab371a612968764641591f22c5b8176dbb298b58290c9a0",
+        "imageSHA256": "7957c9c92c85878cabc1aae8ca25a0405047919db7f4cd090058b0608d225af3"
+      }
+    }
+  }
+}

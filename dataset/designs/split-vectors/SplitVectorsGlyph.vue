@@ -17,9 +17,9 @@ const transform = computed(() => {
 });
 const label = computed(() => {
   const g = result.value.geometry;
-  if (!g?.terms) return g?.state === 'zero' ? 'SplitVectors · 量值为零' : 'SplitVectors · 量值未知';
+  if (!g?.terms) return g?.state === 'zero' ? 'SplitVectors · Zero magnitude' : 'SplitVectors · Unknown magnitude';
   const [coefficient, exponent] = g.terms;
-  const direction = g.vectorAngle === null ? '方向未知' : `显示方向 ${g.vectorAngle.toFixed(2)}°`;
+  const direction = g.vectorAngle === null ? 'Unknown direction' : `Display direction ${g.vectorAngle.toFixed(2)}°`;
   return `SplitVectors · ${coefficient} × 10^${exponent} · ${direction}`;
 });
 

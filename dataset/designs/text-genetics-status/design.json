@@ -1,0 +1,196 @@
+{
+  "designId": "text-genetics-status",
+  "description": {
+    "label": "TextGenetics · Document status",
+    "checkedComponent": "TextGeneticsGlyph.vue",
+    "verifiedInstances": 4,
+    "semantics": {
+      "summary": "A slender document bar shows key passages and search term positions. Gray levels or yellow indicate search state.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One document summary within a search and selection context."
+      },
+      "fields": {
+        "data.binCount": {
+          "evidence": "paper",
+          "meaning": "Number of slots after discretizing text position.",
+          "unit": null
+        },
+        "data.essentials": {
+          "evidence": "observed",
+          "meaning": "Key passage positions in the document. Fixed windows store normalized bin centers.",
+          "unit": null
+        },
+        "data.hits": {
+          "evidence": "observed",
+          "meaning": "Search hit positions. Fixed windows store normalized bin centers.",
+          "unit": null
+        },
+        "data.status": {
+          "evidence": "paper",
+          "meaning": "No match, match outside the current selection, match within the current selection or document selected.",
+          "unit": null
+        },
+        "originalTextAndPositions": {
+          "evidence": "unknown",
+          "meaning": "Source document ID, original keywords and exact character offsets.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Background lightness and selection yellow",
+          "evidence": "paper",
+          "fields": [
+            "data.status"
+          ],
+          "mapping": "Light gray through black distinguish search states. Yellow highlights selected documents."
+        },
+        {
+          "channel": "Slot position and marker color",
+          "evidence": "paper",
+          "fields": [
+            "data.binCount",
+            "data.hits",
+            "data.essentials"
+          ],
+          "mapping": "Locate bins horizontally along the document bar. Green shows search matches and red key passages."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The four cells in Fig. 2 compare the appearance of both marker types and interface states on the same bar. No corresponding original text is available for the legend slots.",
+          "role": "Reuse of legend slots"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualizing a Thinker's Life",
+          "page": 5,
+          "figure": 2,
+          "pdfSha256": "ad48e1cd166fa7b83de372838e9f35fdc2e07bc616bfb6ecbd6cd663c388cad9"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "text-genetics-status",
+        "options": {},
+        "example": {
+          "hits": [
+            0.785714
+          ],
+          "essentials": [
+            0.071429,
+            0.214286,
+            0.5,
+            0.642857,
+            0.928571
+          ],
+          "status": "match"
+        },
+        "encoding": "Blend colors toward white according to state. For none, outside, match and selected use opacities .1, .4, 1 and 1, respectively. The base background is black except for selected, which uses #ffd150. Place red key points and green hits in their original bins. The red layer spans the full height and the green layer covers the lower half. State affects the background and intensity of both layers. Map position p to min(6,floor(7p)). Each slot is w/7 wide. Inset the block's left edge by .1 of the slot width and use .8 of that width for the block. Use black as the base, red #ff0000 and green #9acd32. Blend each channel with white at the given opacity, rounding to an integer. Fixed view {\"bar\":[0,0,168,34],\"binCount\":7,\"compatibleAllocations\":1,\"figure\":\"states\",\"frame\":[0,0,168,34],\"mode\":\"status\",\"reference\":[0,0,168,34],\"tickOffset\":0}.\nScope. Document states, red key points and green hits in Fig. 2. Use the normal-contrast example of the same design in Fig. 2(c) and retain the earlier reference in Fig. 2(a).\nThe following rendering rules take precedence over the summary. The background color encodes input data. Draw the data rectangle and update its fill as specified above. Do not omit it as a fixed canvas background. The public example uses viewBox 0 0 168 34. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"hits\": Array<number>; \"status\": \"none\" | \"outside\" | \"match\" | \"selected\"; \"essentials\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { hits: number[]; status: 'none'|'outside'|'match'|'selected'; essentials: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Seven fixed slots with positions normalized from the bar's left end. Assign the upper domain boundary to the last slot. Count repeated hits and let the binning policy determine separate marks.\",\"fields\":{\"essentials\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":7,\"minItems\":0,\"type\":\"array\"},\"hits\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":11,\"minItems\":0,\"type\":\"array\"},\"status\":{\"type\":\"enum\",\"values\":[\"none\",\"outside\",\"match\",\"selected\"]}},\"states\":{\"empty\":\"Empty hits or essentials omit the corresponding hit or segment marks.\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Position 0 belongs to the first bin. With no hits draw the no-hit base bar.\"}},\"fields\":{\"essentials\":{\"meaning\":\"Normalized positions of essential passages\",\"unit\":\"Document coordinates in 0–1\"},\"hits\":{\"meaning\":\"Hit positions normalized by document length\",\"unit\":\"Document coordinates in 0–1\"},\"status\":{\"meaning\":\"Document status for the current query\",\"unit\":\"Discrete state\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "hits": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 11,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "status": {
+            "type": "enum",
+            "values": [
+              "none",
+              "outside",
+              "match",
+              "selected"
+            ]
+          },
+          "essentials": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 7,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "constraints": "Seven fixed slots with positions normalized from the bar's left end. Assign the upper domain boundary to the last slot. Count repeated hits and let the binning policy determine separate marks.",
+        "states": {
+          "zero": "Position 0 belongs to the first bin. With no hits draw the no-hit base bar.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Empty hits or essentials omit the corresponding hit or segment marks."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "ad48e1cd166f-p005-16335332e5:1",
+        "referenceSource": {
+          "id": "ad48e1cd166f-p005-16335332e5:3",
+          "paper": "Visualizing a Thinker's Life",
+          "page": 5,
+          "figure": 2,
+          "panel": "c"
+        },
+        "referenceRectangle": [
+          286.748,
+          15.566,
+          387.541,
+          39.302
+        ],
+        "bundle": "bundles/247bedf5bc2463b98b6c031e046e8e7360298d00ab50b3c977c83e3a38033a3a.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "text-genetics-status",
+          "style": {
+            "data": {
+              "figure": "states",
+              "reference": [
+                0,
+                0,
+                168,
+                34
+              ],
+              "frame": [
+                0,
+                0,
+                168,
+                34
+              ],
+              "bar": [
+                0,
+                0,
+                168,
+                34
+              ],
+              "tickOffset": 0,
+              "mode": "status",
+              "binCount": 7,
+              "compatibleAllocations": 1
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ab8e3e3ffb56c28bfd5659e8dd3e7b2ce77588b251ca0e119fb08819c4600d9a",
+        "imageSHA256": "013561c4804f18b99779c575e1c5e10a166dad03142914bb54208b7953fd7773"
+      }
+    }
+  }
+}

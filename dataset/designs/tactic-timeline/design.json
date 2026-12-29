@@ -1,0 +1,383 @@
+{
+  "designId": "tactic-timeline",
+  "description": {
+    "label": "TacticFlow · Tactics timeline",
+    "checkedComponent": "TacticFlowGlyph.vue",
+    "verifiedInstances": 22,
+    "semantics": {
+      "summary": "A head, tactic matrix, tail and expandable spatial heatmap describe a racquet-sport tactic in chronological order.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One tactic node in a Sankey diagram summarizing a set of rallies."
+      },
+      "fields": {
+        "after": {
+          "evidence": "observed",
+          "meaning": "Post-tactic win rate proxy inferred from tail color.",
+          "unit": "0–1 display fraction"
+        },
+        "before": {
+          "evidence": "observed",
+          "meaning": "Where present, head color gives an estimate of pre-tactic win rate. The paper averages the win rates of preceding tactics that can lead to this one. Without a head the input is only a placeholder.",
+          "unit": "0–1 display fraction"
+        },
+        "context": {
+          "evidence": "observed",
+          "meaning": "Ratio of head height to body height, representing relative use of the tactic in the preceding context shown.",
+          "unit": "0–1 display fraction"
+        },
+        "continuing": {
+          "evidence": "observed",
+          "meaning": "Relative number of rallies continuing with subsequent tactics after this one.",
+          "unit": "0–1 display fraction"
+        },
+        "events[].attributes": {
+          "evidence": "observed",
+          "meaning": "Whether each of three rows of tactical attributes is specified. A blank leaves that attribute value unemphasized. The full original values are unavailable.",
+          "unit": "Binary"
+        },
+        "events[].frequency": {
+          "evidence": "observed",
+          "meaning": "Relative frequency of ball landings in each expanded court cell. Leave empty if unavailable in the source.",
+          "unit": "0–1 opacity"
+        },
+        "events[].player": {
+          "evidence": "paper",
+          "meaning": "Whether the focal player IP or opponent OP strikes in this column.",
+          "unit": null
+        },
+        "expanded": {
+          "evidence": "observed",
+          "meaning": "Whether court details are shown.",
+          "unit": "Boolean"
+        },
+        "rallyMass": {
+          "evidence": "observed",
+          "meaning": "Display factor relating body height to rally volume in the reconstruction.",
+          "unit": "Relative display height"
+        },
+        "sourceEvidence.originalRallies": {
+          "evidence": "unknown",
+          "meaning": "Original stroke sequences, exact rally counts, actual win rates, uncolored attribute values and original landing locations.",
+          "unit": null
+        },
+        "observedHeadColor": {
+          "meaning": "Directly observed context head color in the published display.",
+          "unit": "RGB",
+          "evidence": "observed"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Left head and body heights",
+          "evidence": "paper",
+          "fields": [
+            "context",
+            "rallyMass"
+          ],
+          "mapping": "Head height represents the number of rallies containing the tactic in the preceding context. Body size provides the overall volume reference."
+        },
+        {
+          "channel": "Head and tail hue and saturation",
+          "evidence": "paper",
+          "fields": [
+            "before",
+            "after"
+          ],
+          "mapping": "The head represents before use and the tail after use. Orange and cyan distinguish winning advantages for the focal player and opponent. Near-neutral colors indicate a smaller gap."
+        },
+        {
+          "channel": "Body columns, rows, fill and hue",
+          "evidence": "paper",
+          "fields": [
+            "events[].player",
+            "events[].attributes"
+          ],
+          "mapping": "Each column represents an event and each row an attribute. Solid fill marks attribute values emphasized by the tactic. Hue identifies the striking side."
+        },
+        {
+          "channel": "Degree of tail taper",
+          "evidence": "paper",
+          "fields": [
+            "continuing",
+            "rallyMass"
+          ],
+          "mapping": "Tail-end height shows rallies that continue to another tactic. The difference in height shows how many end here."
+        },
+        {
+          "channel": "Court cell position and opacity",
+          "evidence": "paper",
+          "fields": [
+            "events[].frequency",
+            "events[].player",
+            "expanded"
+          ],
+          "mapping": "In the expanded view, color cells by where the ball landed before this stroke. Color identifies the receiver, who strikes in this event. Opacity represents frequency."
+        },
+        {
+          "channel": "Visible head color",
+          "fields": [
+            "observedHeadColor"
+          ],
+          "mapping": "Retain the visible color under occlusion, filtering or a missing original palette. Recompute color when actual win rates are supplied.",
+          "evidence": "implementation"
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Selection highlights and court guides support interaction and positioning.",
+          "role": "Edge highlights and court frame"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "TacticFlow: Visual Analytics of Ever-Changing Tactics in Racket Sports",
+          "page": 1,
+          "figure": 1,
+          "pdfSha256": "f7e5f1a3bffeb08dc32532b0e4e5a8d9244bc7e7495d4a59beae9cc14aed922f"
+        },
+        {
+          "paper": "TacticFlow: Visual Analytics of Ever-Changing Tactics in Racket Sports",
+          "page": 5,
+          "figure": 6,
+          "pdfSha256": "f7e5f1a3bffeb08dc32532b0e4e5a8d9244bc7e7495d4a59beae9cc14aed922f"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tactic-timeline",
+        "options": {},
+        "example": {
+          "context": 1,
+          "before": 0.71141,
+          "after": 0.67416,
+          "continuing": 0,
+          "events": [
+            {
+              "player": "op",
+              "attributes": [
+                0,
+                0,
+                1
+              ],
+              "frequency": [
+                0.458,
+                0.634,
+                0.119,
+                0.213,
+                0.265,
+                0.26,
+                0.153,
+                0.069,
+                0.601,
+                0.022,
+                0.657,
+                0.237,
+                0.334,
+                0.0,
+                0.43,
+                0.231,
+                0.019,
+                0.0,
+                0.068,
+                0.018,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "player": "ip",
+              "attributes": [
+                0,
+                1,
+                0
+              ],
+              "frequency": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.001,
+                0.019,
+                0.029,
+                0.016,
+                0.266,
+                0.531,
+                0.593,
+                0.498,
+                0.331,
+                0.334,
+                0.576,
+                0.471,
+                0.106,
+                0.264,
+                0.175,
+                0.49,
+                0.101,
+                0.029,
+                0.316,
+                0.096
+              ]
+            }
+          ]
+        },
+        "encoding": "Fix two columns and a common reference height as in Fig. 1. Set head height to context×reference height and tail height to continuing×reference height. Color the head and tail by win rate using before and after, respectively. Interpolate from white toward orange above one half and toward blue below one half. Use solid fills for binary attributes in the three body rows. The striking player determines the solid color in each column and the corresponding court heatmap palette. Arrange 32 cells per column in a 4×8 grid in row-major order, left to right and top to bottom, with opacity equal to the corresponding frequency.\nScope. Fig. 1(B1) and §5.1.2. The head represents context, including rally count and pre-tactic win rate. The body is organized by stroke and attribute. The tail shows continuing rallies and win rate. The expanded court shows landing positions before the stroke.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"origin\":[51,10],\"cell\":[60.5,79.5],\"headWidth\":35,\"tailWidth\":70,\"strokeWidth\":1.6,\"inset\":[0.19,0.18],\"courtHeight\":175}. The public example uses viewBox 0 0 258 428. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"context\": number; \"before\": number; \"after\": number; \"continuing\": number; \"events\": Array<{ \"player\": \"ip\" | \"op\"; \"attributes\": Array<0 | 1>; \"frequency\": Array<number> }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { context: number; before: number; after: number; continuing: number; events: { player: \"ip\" | \"op\"; attributes: (0 | 1)[]; frequency: number[] }[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Two fixed events with three binary attributes and 32 landing positions per column. Use the same height scale for head and tail. Subsequent rallies cannot outnumber contextual rallies.\",\"fields\":{\"after\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"before\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"context\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"continuing\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"events\":{\"items\":{\"fields\":{\"attributes\":{\"items\":{\"type\":\"enum\",\"values\":[0,1]},\"maxItems\":3,\"minItems\":3,\"type\":\"array\"},\"frequency\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":32,\"minItems\":32,\"type\":\"array\"},\"player\":{\"type\":\"enum\",\"values\":[\"ip\",\"op\"]}},\"type\":\"object\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"}},\"orderedPairs\":[[\"continuing\",\"context\"]],\"states\":{\"empty\":\"Leave zero-frequency cells blank.\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero ratios are valid and give zero head height, the cyan endpoint, a tail narrowed to a line or an empty attribute, respectively.\"}},\"fields\":{\"after\":{\"meaning\":\"Win rate after the tactic\",\"unit\":\"Proportion\"},\"before\":{\"meaning\":\"Win rate before the tactic\",\"unit\":\"Proportion\"},\"context\":{\"meaning\":\"Fraction of prior contexts containing the tactic\",\"unit\":\"Proportion\"},\"continuing\":{\"meaning\":\"Fraction of rallies with a follow-up tactic\",\"unit\":\"Proportion\"},\"events\":{\"meaning\":\"Striking side, three binary attributes and court frequencies in time order\",\"unit\":\"Categories, flags and relative frequencies\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "context": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "before": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "after": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "continuing": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "events": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "fields": {
+                "player": {
+                  "type": "enum",
+                  "values": [
+                    "ip",
+                    "op"
+                  ]
+                },
+                "attributes": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      1
+                    ]
+                  }
+                },
+                "frequency": {
+                  "type": "array",
+                  "minItems": 32,
+                  "maxItems": 32,
+                  "items": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "constraints": "Two fixed events with three binary attributes and 32 landing positions per column. Use the same height scale for head and tail. Subsequent rallies cannot outnumber contextual rallies.",
+        "states": {
+          "zero": "Zero ratios are valid and give zero head height, the cyan endpoint, a tail narrowed to a line or an empty attribute, respectively.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Leave zero-frequency cells blank."
+        },
+        "orderedPairs": [
+          [
+            "continuing",
+            "context"
+          ]
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "f7e5f1a3bffe-p001-077760afa7:22",
+        "referenceSource": {
+          "id": "f7e5f1a3bffe-p001-077760afa7:22",
+          "paper": "TacticFlow: Visual Analytics of Ever-Changing Tactics in Racket Sports",
+          "page": 1,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          812.43,
+          101.02,
+          898.33,
+          243.4
+        ],
+        "bundle": "bundles/f914f65f44b3bf43bc69d0de9ecdb42d4df4615b3077d51a50e26349a4d592bb.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tactic-timeline",
+          "style": {
+            "data": {
+              "mode": "timeline",
+              "frame": [
+                258,
+                428
+              ],
+              "origin": [
+                51,
+                10
+              ],
+              "cell": [
+                60.5,
+                79.5
+              ],
+              "headWidth": 35,
+              "tailWidth": 70,
+              "strokeWidth": 1.6,
+              "inset": [
+                0.19,
+                0.18
+              ],
+              "courtHeight": 175,
+              "expanded": true,
+              "autoExtent": true,
+              "rallyMass": 1
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "9db8fde26a8e844691a1e871edc9f494e9ee4e4ff40d8ffa136fdcf3b643d657",
+        "imageSHA256": "db951d2d9d56ab69d9da07537049c53695584280d3f093d9ec8ce41475865f8d"
+      }
+    }
+  }
+}

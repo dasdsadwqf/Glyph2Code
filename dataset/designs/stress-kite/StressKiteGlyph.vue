@@ -22,7 +22,7 @@ const background = computed(() => {
 
 <template>
   <svg class="stress-kite" :viewBox="view.join(' ')" role="img"
-       :aria-label="walls ? '内外壁主应力比较' : '主应力箭头与风筝过渡'">
+       :aria-label="walls ? 'Inner and outer wall principal stress comparison' : 'Principal stress arrow-to-kite transition'">
     <rect v-bind="background" fill="white" />
     <g v-if="kite" :transform="kite.transform">
       <path :d="kite.outline" fill="#00007f" />

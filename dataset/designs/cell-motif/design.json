@@ -1,0 +1,314 @@
+{
+  "designId": "cell-motif",
+  "description": {
+    "label": "ImaCytE · Cellular microenvironment",
+    "checkedComponent": "CellMotifGlyph.vue",
+    "verifiedInstances": 27,
+    "semantics": {
+      "summary": "A ring-shaped microenvironment glyph shows the central cell phenotype, neighborhood composition, and optional aggregate variation.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A central cell’s microenvironment or an aggregate microenvironment motif for a shared central phenotype."
+      },
+      "fields": {
+        "centerColor": {
+          "evidence": "observed",
+          "meaning": "Displayed color of the central cell phenotype.",
+          "unit": "sRGB"
+        },
+        "occurrence": {
+          "evidence": "observed",
+          "meaning": "Relative display value derived from central disk area.",
+          "unit": "Relative display area"
+        },
+        "phenotypes[].color": {
+          "evidence": "observed",
+          "meaning": "Displayed colors of neighborhood phenotypes.",
+          "unit": "sRGB"
+        },
+        "phenotypes[].deviation": {
+          "evidence": "observed",
+          "meaning": "Visible angular cutout proxy representing frequency standard deviation.",
+          "unit": "Relative share"
+        },
+        "phenotypes[].mean": {
+          "evidence": "observed",
+          "meaning": "Displayed sector fraction, representing relative frequency in one microenvironment or mean relative frequency in a motif.",
+          "unit": "Relative proportion"
+        },
+        "significance.contrast": {
+          "evidence": "observed",
+          "meaning": "Grayscale proxy for the upper right significance indicator.",
+          "unit": "0–1 grayscale display fraction"
+        },
+        "sourceEvidence.originalStatistics": {
+          "evidence": "unknown",
+          "meaning": "Original neighboring cell observations, exact phenotype identities, original occurrence counts, standard deviations, and permutation test values.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Center and neighborhood colors",
+          "evidence": "paper",
+          "fields": [
+            "centerColor",
+            "phenotypes[].color"
+          ],
+          "mapping": "The central disk identifies the central cell phenotype. Sector colors distinguish neighboring phenotypes."
+        },
+        {
+          "channel": "Ring segment angles and cutouts",
+          "evidence": "paper",
+          "fields": [
+            "phenotypes[].mean",
+            "phenotypes[].deviation"
+          ],
+          "mapping": "Angular width gives relative frequency or mean relative frequency. A cutout represents its standard deviation. Larger gaps indicate greater variation."
+        },
+        {
+          "channel": "Central disk size and upper right triangle shade",
+          "evidence": "paper",
+          "fields": [
+            "occurrence",
+            "significance.contrast"
+          ],
+          "mapping": "In the aggregate version, central disk size shows relative motif frequency for the same central phenotype. Triangle shade indicates permutation test significance."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Borders and gaps separate layers. Arrows, heatmaps, and captions provide figure-level context.",
+          "role": "Sector outlines, backing, and explanatory arrows"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "ImaCytE: Visual Exploration of Cellular Micro-Environments for Imaging Mass Cytometry Data",
+          "page": 7,
+          "figure": 9,
+          "pdfSha256": "6c2217e04b80c38ce4124a76c2cc2281b9245ffcfbe8bbd9759a0fd1a1806146"
+        },
+        {
+          "paper": "ImaCytE: Visual Exploration of Cellular Micro-Environments for Imaging Mass Cytometry Data",
+          "page": 8,
+          "figure": 10,
+          "pdfSha256": "6c2217e04b80c38ce4124a76c2cc2281b9245ffcfbe8bbd9759a0fd1a1806146"
+        },
+        {
+          "paper": "ImaCytE: Visual Exploration of Cellular Micro-Environments for Imaging Mass Cytometry Data",
+          "page": 10,
+          "figure": 13,
+          "pdfSha256": "6c2217e04b80c38ce4124a76c2cc2281b9245ffcfbe8bbd9759a0fd1a1806146"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "cell-motif",
+        "options": {},
+        "example": {
+          "occurrence": 2.140316,
+          "phenotypes": [
+            {
+              "name": "Phenotype 1",
+              "mean": 0.353472,
+              "deviation": 0.206944,
+              "cutoutInset": 7.25,
+              "color": "#1977b4"
+            },
+            {
+              "name": "Phenotype 2",
+              "mean": 0.646528,
+              "deviation": 0.214583,
+              "cutoutInset": 4.75,
+              "color": "#269f48"
+            }
+          ],
+          "significance": {
+            "contrast": 0.6,
+            "size": 89,
+            "corner": [
+              359,
+              9
+            ]
+          }
+        },
+        "encoding": "Use a ring-shaped microenvironment glyph to show the central cell phenotype, neighborhood composition, and optional aggregate variation.\nSet the central radius to 50√occurrence so disk area is proportional to the supplied relative occurrence.\nAllocate annular sector angles by each mean / Σmean. Each variation cutout spans approximately 360°×deviation/Σmean. Locate its start using cutoutInset and clip the cutout to its own sector.\nSet each triangle color channel to round(255×(1−contrast)). Keep geometry fixed. Only brightness changes with contrast.\nUse the white 372×375 background of Figure 10(d), a fixed red central disk, blue and green neighborhoods on the ring, and a fixed grayscale emphasis triangle at the upper right. Keep phenotype names and category colors fixed. When changing a relative mean weight alone, recompute all sector angles. Start each cutout at the specified inset angle and prevent its endpoint from crossing the sector boundary.\nScope. The two neighborhood phenotypes and upper right significance mark from Figure 10(d). Use display proxies transcribed from the paper. Actual cell counts, statistical significance, and units are unknown.",
+        "input": "{ \"occurrence\": number; \"phenotypes\": [{ \"name\": \"Phenotype 1\"; \"mean\": number; \"deviation\": number; \"cutoutInset\": number; \"color\": \"#1977b4\" }, { \"name\": \"Phenotype 2\"; \"mean\": number; \"deviation\": number; \"cutoutInset\": number; \"color\": \"#269f48\" }]; \"significance\": { \"contrast\": number; \"size\": 89; \"corner\": [359, 9] } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { occurrence: number; phenotypes: {name:string;mean:number;deviation:number;cutoutInset:number;color:string}[]; significance: {contrast:number;size:number;corner:[number,number]} }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix the two neighborhood phenotypes and one aggregate significance marker. The mean entries are nonnegative relative weights normalized jointly within the component. They do not represent raw cell counts. The significance marker does not give the original p-value.\",\"fields\":{\"occurrence\":{\"max\":3.5,\"min\":0,\"type\":\"number\"},\"phenotypes\":{\"items\":[{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#1977b4\"]},\"cutoutInset\":{\"max\":12,\"min\":0,\"type\":\"number\"},\"deviation\":{\"max\":0.5,\"min\":0,\"type\":\"number\"},\"mean\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"name\":{\"type\":\"enum\",\"values\":[\"Phenotype 1\"]}},\"type\":\"object\"},{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#269f48\"]},\"cutoutInset\":{\"max\":12,\"min\":0,\"type\":\"number\"},\"deviation\":{\"max\":0.5,\"min\":0,\"type\":\"number\"},\"mean\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"name\":{\"type\":\"enum\",\"values\":[\"Phenotype 2\"]}},\"type\":\"object\"}],\"type\":\"tuple\"},\"significance\":{\"fields\":{\"contrast\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"corner\":{\"items\":[{\"type\":\"enum\",\"values\":[359]},{\"type\":\"enum\",\"values\":[9]}],\"type\":\"tuple\"},\"size\":{\"type\":\"enum\",\"values\":[89]}},\"type\":\"object\"}},\"states\":{\"empty\":\"Reject empty category arrays.\",\"missing\":\"Supply both complete phenotypes and their anchor significance data.\",\"null\":\"Never substitute zero for unknown values.\",\"zero\":\"Zero central occurrence removes the disk. All-zero means remove ring sectors. At zero deviation there is no cutout. Zero contrast is white.\"}},\"fields\":{\"occurrence\":{\"meaning\":\"Relative displayed motif occurrence for the central phenotype.\",\"unit\":\"Relative area share\"},\"phenotypes\":{\"meaning\":\"Two ordered neighboring phenotypes with fixed colors, nonnegative mean frequency weights, frequency differences and notch start offsets.\",\"unit\":\"Relative shares, display angles and sRGB\"},\"significance\":{\"meaning\":\"Grayscale proxy and fixed position for the significance triangle.\",\"unit\":\"Contrast in [0,1] and display length\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "occurrence": {
+            "type": "number",
+            "min": 0,
+            "max": 3.5
+          },
+          "phenotypes": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "name": {
+                    "type": "enum",
+                    "values": [
+                      "Phenotype 1"
+                    ]
+                  },
+                  "mean": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "deviation": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.5
+                  },
+                  "cutoutInset": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 12
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#1977b4"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "name": {
+                    "type": "enum",
+                    "values": [
+                      "Phenotype 2"
+                    ]
+                  },
+                  "mean": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "deviation": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.5
+                  },
+                  "cutoutInset": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 12
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#269f48"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "significance": {
+            "type": "object",
+            "fields": {
+              "contrast": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              "size": {
+                "type": "enum",
+                "values": [
+                  89
+                ]
+              },
+              "corner": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      359
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      9
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "constraints": "Fix the two neighborhood phenotypes and one aggregate significance marker. The mean entries are nonnegative relative weights normalized jointly within the component. They do not represent raw cell counts. The significance marker does not give the original p-value.",
+        "states": {
+          "zero": "Zero central occurrence removes the disk. All-zero means remove ring sectors. At zero deviation there is no cutout. Zero contrast is white.",
+          "null": "Never substitute zero for unknown values.",
+          "missing": "Supply both complete phenotypes and their anchor significance data.",
+          "empty": "Reject empty category arrays."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "6c2217e04b80-p008-57c9e240ba:5",
+        "referenceSource": {
+          "id": "6c2217e04b80-p008-57c9e240ba:5",
+          "paper": "ImaCytE: Visual Exploration of Cellular Micro-Environments for Imaging Mass Cytometry Data",
+          "page": 8,
+          "figure": 10,
+          "panel": "d"
+        },
+        "referenceRectangle": [
+          513,
+          27,
+          637,
+          152
+        ],
+        "bundle": "bundles/528d150e857720f8605a9539edd415e86e4365d3770981fee2879923a2b25932.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "cell-motif",
+          "style": {
+            "data": {
+              "frame": [
+                372,
+                375
+              ],
+              "center": [
+                183.471,
+                184.149
+              ],
+              "radius": 177.768,
+              "innerRadius": 102.649,
+              "outline": 20.868,
+              "start": 1.25,
+              "gap": 2.5,
+              "occurrenceScale": 50,
+              "centerColor": "#d72626",
+              "background": "#ffffff",
+              "holeColor": "#ffffff",
+              "backdropRadius": 0
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "70e9a86b64d199df2a628de111b7bcc5824e9afadcd74966187c9e3c11ee89d1",
+        "imageSHA256": "6f21e4d611876937707cda63fc6328086a594580596ad2d52efe8e7cc83b56a3"
+      }
+    }
+  }
+}

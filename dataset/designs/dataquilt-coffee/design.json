@@ -1,0 +1,185 @@
+{
+  "designId": "dataquilt-coffee",
+  "description": {
+    "label": "DataQuilt · Coffee cup",
+    "checkedComponent": "DataQuiltCoffeeGlyph.vue",
+    "verifiedInstances": 13,
+    "semantics": {
+      "summary": "Cup face category, diameter, and handle direction encode personal coffee consumption records.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One cup of coffee from a week’s consumption log."
+      },
+      "fields": {
+        "category": {
+          "evidence": "observed",
+          "meaning": "Cup face category identifiable in the figure. The paper uses different images to distinguish drink types.",
+          "unit": null
+        },
+        "diameterScale": {
+          "evidence": "implementation",
+          "meaning": "Common diameter scale.",
+          "unit": "Display coordinates"
+        },
+        "handleDegrees": {
+          "evidence": "observed",
+          "meaning": "Direction read from the visible handle, available for encoding drinking time.",
+          "unit": "Degrees"
+        },
+        "relativeDiameter": {
+          "evidence": "observed",
+          "meaning": "Relative diameter estimated from the cup face circle.",
+          "unit": "Relative display size"
+        },
+        "sourceEvidence.originalCoffeeLog": {
+          "evidence": "unknown",
+          "meaning": "Absolute drinking time, beverage volume, unpublished category names, and original mapping functions.",
+          "unit": null
+        },
+        "weekday": {
+          "evidence": "observed",
+          "meaning": "Weekday column recorded as an index. The individual cup component retains this provenance field.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Different cup face textures",
+          "evidence": "paper",
+          "fields": [
+            "category"
+          ],
+          "mapping": "Shared photographic textures distinguish types of coffee."
+        },
+        {
+          "channel": "Cup face size and handle orientation",
+          "evidence": "paper",
+          "fields": [
+            "relativeDiameter",
+            "diameterScale",
+            "handleDegrees"
+          ],
+          "mapping": "Face size represents amount consumed and handle direction represents drinking time. Frozen inputs retain verifiable diameters and orientations."
+        },
+        {
+          "channel": "Weekday column position in the full figure",
+          "evidence": "paper",
+          "fields": [
+            "weekday"
+          ],
+          "mapping": "The paper uses horizontal position to indicate weekday. The frame layout positions each standalone cup."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Face texture identifies type. Decorative texture details and the chart title encode no additional numeric fields.",
+          "role": "Cup face pattern details and weekday headings"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizations",
+          "page": 1,
+          "figure": 1,
+          "pdfSha256": "bac1fe61d71417a70724c57bdc4f87b8285d322117eceaf42aa9132c0ed638d1"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "dataquilt-coffee",
+        "options": {},
+        "example": {
+          "category": "leaf",
+          "relativeDiameter": 0.96353,
+          "handleDegrees": 8.0
+        },
+        "encoding": "Use one coffee cup to show type, relative amount consumed, and the displayed direction for drinking time.\nSelect a shared surface texture for each type with its handle color and baseline photo orientation.\nMultiply the relative size by the common diameter to obtain the cup face diameter. Scale the handle with the radius.\nRotate the handle and face texture modulo one full turn.\nThe weekday belongs to the external chart. Single-cup inputs are category, size, and handle angle only.\nUse a local JPEG and dynamic circular mask for the cup face. Draw the handle in SVG and fit its rotation within the frame.\nScope. One coffee cup in the right panel of Figure 1. The face identifies coffee type. Size and handle rotation represent amount consumed and drinking time, respectively.\nThe following rendering rules take precedence over the summary. Use photos on the reference side only. Approximate the coffee texture with local SVG in the submission. For each category use the following handle base color, highlight, relative width, and texture reference angle. Use leaf latte art #6cc6b4/#b9f2df/0.38/8°, foam milk froth #11191d/#53606a/0.40/44°, heart latte art #79cab7/#c2f1e0/0.38/10°, black coffee #171d20/#617077/0.32/354°, and residue foam at the bottom #2d1b18/#7f5945/0.42/26°. Retain the original frame and extend the bounds for the cup face and rotated handle. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[14.75,13.87],\"frame\":[34.8,28.0],\"diameterScale\":28.52,\"handleReach\":1.334}.",
+        "input": "{ \"category\": \"leaf\" | \"foam\" | \"heart\" | \"black\" | \"residue\"; \"relativeDiameter\": number; \"handleDegrees\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: QuiltCoffeeData\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use normalized diameter and a handle angle spanning one revolution. Retain the weekday as source metadata.\",\"fields\":{\"category\":{\"type\":\"enum\",\"values\":[\"leaf\",\"foam\",\"heart\",\"black\",\"residue\"]},\"handleDegrees\":{\"max\":360,\"min\":0,\"type\":\"number\"},\"relativeDiameter\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"All four fields are required.\",\"null\":\"All field values must be known.\",\"zero\":\"Zero relative diameter hides the cup. Zero angle is a valid direction.\"}},\"fields\":{\"category\":{\"meaning\":\"Coffee cup category visible in the figure.\",\"unit\":\"Category\"},\"handleDegrees\":{\"meaning\":\"Editable handle direction used as a display proxy for drinking time.\",\"unit\":\"Degrees\"},\"relativeDiameter\":{\"meaning\":\"Cup diameter as a fraction of the common maximum diameter.\",\"unit\":\"0–1 ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "category": {
+            "type": "enum",
+            "values": [
+              "leaf",
+              "foam",
+              "heart",
+              "black",
+              "residue"
+            ]
+          },
+          "relativeDiameter": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "handleDegrees": {
+            "type": "number",
+            "min": 0,
+            "max": 360
+          }
+        },
+        "states": {
+          "zero": "Zero relative diameter hides the cup. Zero angle is a valid direction.",
+          "null": "All field values must be known.",
+          "missing": "All four fields are required.",
+          "empty": "Reject empty records."
+        },
+        "constraints": "Use normalized diameter and a handle angle spanning one revolution. Retain the weekday as source metadata."
+      },
+      "reference": {
+        "frozenAnchor": "bac1fe61d714-p001-9eb0307711:9",
+        "referenceSource": {
+          "id": "bac1fe61d714-p001-9eb0307711:9",
+          "paper": "DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizations",
+          "page": 1,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          864,
+          66,
+          951,
+          136
+        ],
+        "bundle": "bundles/b080d00196c520b42ffd712812e02b2d7f5af7de65f1f949123a5912df4ae553.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": true,
+        "payload": {
+          "design": "dataquilt-coffee",
+          "style": {
+            "data": {
+              "frame": [
+                34.8,
+                28.0
+              ],
+              "center": [
+                14.75,
+                13.87
+              ],
+              "diameterScale": 28.52,
+              "handleReach": 1.334,
+              "weekday": 1
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [
+          "dataquilt-coffee/leaf.jpg",
+          "dataquilt-coffee/foam.jpg",
+          "dataquilt-coffee/black.jpg",
+          "dataquilt-coffee/residue.jpg",
+          "dataquilt-coffee/heart.jpg"
+        ],
+        "contractSHA256": "f31967e6eecefba33ae2a85c54ef87d9dce2d974d17476c0eb233c8221a8226e",
+        "imageSHA256": "6ada172410b8441a40790c452d978a25bd69063de6e5d9082b28078da31f33af"
+      }
+    }
+  }
+}

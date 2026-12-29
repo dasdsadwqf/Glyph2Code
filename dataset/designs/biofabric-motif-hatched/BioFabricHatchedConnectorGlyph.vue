@@ -75,7 +75,7 @@ const drawing = computed(() => {
 </script>
 
 <template>
-  <svg v-if="drawing" :viewBox="`-1 -1 ${drawing.frameWidth} 36`" role="img" aria-label="BioFabric 交替连接斜纹">
+  <svg v-if="drawing" :viewBox="`-1 -1 ${drawing.frameWidth} 36`" role="img" aria-label="BioFabric alternating link hatching">
     <g v-for="(layer,index) in [drawing.top, drawing.bottom]" :key="index" :data-hatch-panel="index">
       <path :d="layer.shell" :fill="fill" />
       <path :d="layer.inner" fill="white" />

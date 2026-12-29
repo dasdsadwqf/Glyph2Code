@@ -1,0 +1,212 @@
+{
+  "designId": "historical-fire-aggregate",
+  "description": {
+    "label": "Historical fires · Regional aggregates",
+    "checkedComponent": "HistoricalFireGlyph.vue",
+    "verifiedInstances": 10,
+    "semantics": {
+      "summary": "Summarize fire count, year range and presence of large events within a map region.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A group of historical fires in a map aggregation region."
+      },
+      "fields": {
+        "center": {
+          "evidence": "observed",
+          "meaning": "Position relative to the upper-left corner of the fixed working frame for layout reproduction.",
+          "unit": "Image pixels"
+        },
+        "count": {
+          "evidence": "observed",
+          "meaning": "Total fire count printed at upper left on the disk.",
+          "unit": "Count"
+        },
+        "endYear": {
+          "evidence": "observed",
+          "meaning": "Last year of fires in the region, read from the figure.",
+          "unit": "Calendar year"
+        },
+        "hasLargeFire": {
+          "evidence": "paper",
+          "meaning": "Flag indicating at least one event burned more than 100 acres.",
+          "unit": null
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Select regional fire aggregation mode.",
+          "unit": null
+        },
+        "radius": {
+          "evidence": "observed",
+          "meaning": "Style radius shared by the disk and marks.",
+          "unit": "Image pixels"
+        },
+        "sourceEvidence.originalColorScale": {
+          "evidence": "unknown",
+          "meaning": "Exact transfer function of the original aggregation interface's count color scale.",
+          "unit": null
+        },
+        "sourceEvidence.originalFireRecords": {
+          "evidence": "unknown",
+          "meaning": "Original fire dates, perimeters, geographic coordinates, areas and full aggregation rules for the group.",
+          "unit": null
+        },
+        "startYear": {
+          "evidence": "observed",
+          "meaning": "First year of fires in the region, read from the figure.",
+          "unit": "Calendar year"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Upper-left count label",
+          "evidence": "paper",
+          "fields": [
+            "count"
+          ],
+          "mapping": "Printed number indicating total fires in the aggregated region."
+        },
+        {
+          "channel": "Upper-left color scale",
+          "evidence": "implementation",
+          "fields": [
+            "count"
+          ],
+          "mapping": "Fit a piecewise pale yellow to red count scale to visible examples. Saturate above the example range."
+        },
+        {
+          "channel": "Year text at the bottom",
+          "evidence": "paper",
+          "fields": [
+            "startYear",
+            "endYear"
+          ],
+          "mapping": "Show the range from first to last fire year in the region."
+        },
+        {
+          "channel": "Upper-right flame marker",
+          "evidence": "paper",
+          "fields": [
+            "hasLargeFire"
+          ],
+          "mapping": "Show a flame when at least one fire in the region exceeded 100 acres."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "A fixed purple base supports the year text. Map outlines, labels and magnification arrows are source context.",
+          "role": "Purple base, background map and regional boundaries"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "An Interactive System for Exploring Historical Fire Data",
+          "page": 3,
+          "figure": 2,
+          "pdfSha256": "c182e476bb7e261e41c31ccf5798196809b318330787ef35449d5bee77ea9fd1"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "historical-fire-aggregate",
+        "options": {},
+        "example": {
+          "count": 207,
+          "startYear": 2010,
+          "endYear": 2017,
+          "hasLargeFire": true
+        },
+        "encoding": "Use a partitioned disk to summarize fire count, first and last years, and presence of large fires in a region.\nShow the count as text at upper left and map it from pale yellow to dark red with the existing piecewise linear scale, which saturates at 207.\nCombine with endYear for the year range at the bottom.\nCombine with startYear for the year range at the bottom.\nIf true, draw an off-white flame and baseline at upper right and change that region's background. Otherwise use gray.\nThe two upper regions each occupy a quarter disk. The lower half is the purple year region. Fix outer radius, center and font. Gray and the flame indicate whether the published 100-acre threshold was exceeded, independently of total count. Sampled color stops (count, RGB)  [[0,[243,248,164]],[8,[232,236,145]],[35,[229,211,88]],[207,[173,62,89]]]. Fixed layout in display units {\"center\":[48.0,49.05000000000001],\"radius\":39.0,\"reference\":[50,364,98,100]}.\nScope. Fig. 2(e), §§4.3 and 5.1. The upper left shows the fire count and corresponding color. A flame at upper right indicates at least one fire larger than 100 acres. The lower half shows the first and last years.",
+        "input": "{ \"count\": number; \"startYear\": number; \"endYear\": number; \"hasLargeFire\": true | false } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { count: number; startYear: number; endYear: number; hasLargeFire: boolean }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"At least one fire. First and last years fall in the published 2010–2017 period, with the last no earlier than the first.\",\"fields\":{\"count\":{\"max\":250,\"min\":1,\"type\":\"integer\"},\"endYear\":{\"max\":2017,\"min\":2010,\"type\":\"integer\"},\"hasLargeFire\":{\"type\":\"enum\",\"values\":[true,false]},\"startYear\":{\"max\":2017,\"min\":2010,\"type\":\"integer\"}},\"orderedPairs\":[[\"startYear\",\"endYear\"]],\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero fires give no regional summary.\"}},\"fields\":{\"count\":{\"meaning\":\"Fire count in the aggregate region\",\"unit\":\"Count\"},\"endYear\":{\"meaning\":\"End year of the collected fires\",\"unit\":\"Calendar year\"},\"hasLargeFire\":{\"meaning\":\"Whether any fire exceeded 100 acres\",\"unit\":\"Boolean state\"},\"startYear\":{\"meaning\":\"Start year of the collected fires\",\"unit\":\"Calendar year\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "count": {
+            "type": "integer",
+            "min": 1,
+            "max": 250
+          },
+          "startYear": {
+            "type": "integer",
+            "min": 2010,
+            "max": 2017
+          },
+          "endYear": {
+            "type": "integer",
+            "min": 2010,
+            "max": 2017
+          },
+          "hasLargeFire": {
+            "type": "enum",
+            "values": [
+              true,
+              false
+            ]
+          }
+        },
+        "constraints": "At least one fire. First and last years fall in the published 2010–2017 period, with the last no earlier than the first.",
+        "states": {
+          "zero": "Zero fires give no regional summary.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        },
+        "orderedPairs": [
+          [
+            "startYear",
+            "endYear"
+          ]
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "c182e476bb7e-p003-74c3e4b0f5:1",
+        "referenceSource": {
+          "id": "c182e476bb7e-p003-74c3e4b0f5:1",
+          "paper": "An Interactive System for Exploring Historical Fire Data",
+          "page": 3,
+          "figure": 2,
+          "panel": "A"
+        },
+        "referenceRectangle": [
+          157,
+          276,
+          184,
+          304
+        ],
+        "bundle": "bundles/dcac54647f6f174a1e70c62966565a5c7af2ea6ff70de8c956c7190c03f171cc.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "historical-fire-aggregate",
+          "style": {
+            "data": {
+              "mode": "aggregate",
+              "reference": [
+                50,
+                364,
+                98,
+                100
+              ],
+              "center": [
+                48,
+                49.05000000000001
+              ],
+              "radius": 39
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "f871958fca47c2d0264700a83228b67cbafdd98f39c0535cbd81e0a38061c05b",
+        "imageSHA256": "35be7328fbeddd88014cf05a3b84e11c4d87b93393570cd716db076b16081b7b"
+      }
+    }
+  }
+}

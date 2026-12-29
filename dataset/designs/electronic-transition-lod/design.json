@@ -1,0 +1,501 @@
+{
+  "designId": "electronic-transition-lod",
+  "description": {
+    "label": "Electronic transitions · Hierarchical aggregation",
+    "checkedComponent": "ElectronicTransitionLodGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "Three levels summarize an electronic transition cluster. The first shows the dominant subgroup on each side, the second adds charge fractions and transfers, and the third adds subgroup standard deviations.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A cluster of electronic transitions. Rows of each member's normalized charge transfer matrix correspond to hole subgroups and columns to particle subgroups. Figure 3(a) shows the same example at all three levels."
+      },
+      "fields": {
+        "data.display.bars[].box": {
+          "evidence": "observed",
+          "meaning": "Measured bounding boxes of visible rectangular slots.",
+          "unit": "Layout pixels"
+        },
+        "data.display.bars[].gray": {
+          "evidence": "observed",
+          "meaning": "Measured gray level of the slot body in the published figure.",
+          "unit": "Gray level, 0–255"
+        },
+        "data.display.bars[].groupId": {
+          "evidence": "observed",
+          "meaning": "Relative slot ID based on gray level. Formal molecular subgroup names are unknown.",
+          "unit": null
+        },
+        "data.display.bars[].side": {
+          "evidence": "paper",
+          "meaning": "Side of the visible slot. The top row represents particles and the bottom row holes.",
+          "unit": null
+        },
+        "data.display.frame": {
+          "evidence": "observed",
+          "meaning": "Display width and height of the fixed source window.",
+          "unit": "Layout pixels"
+        },
+        "data.display.guides[]": {
+          "evidence": "observed",
+          "meaning": "Observed curves and line widths at visible transfer band edges. Original transfer fractions remain unknown.",
+          "unit": "Layout pixels"
+        },
+        "data.display.whiskers[]": {
+          "evidence": "observed",
+          "meaning": "Measured segments of the whiskers and end caps outside each bar. Original standard deviations remain unknown.",
+          "unit": "Layout pixels"
+        },
+        "data.inputKind": {
+          "evidence": "implementation",
+          "meaning": "record computes actual measures for the input cluster. display-proxy reads geometry from the source window.",
+          "unit": null
+        },
+        "data.layout.frame": {
+          "evidence": "implementation",
+          "meaning": "Display width and height of a new record.",
+          "unit": "Layout pixels"
+        },
+        "data.level": {
+          "evidence": "paper",
+          "meaning": "Level 1, 2 or 3 determines which dominant subgroups, means and whiskers to show.",
+          "unit": null
+        },
+        "data.record.groups[].gray": {
+          "evidence": "paper",
+          "meaning": "Gray level identifying a subgroup, consistent across the top and bottom for a given subgroup.",
+          "unit": "Gray level, 0–255"
+        },
+        "data.record.groups[].id": {
+          "evidence": "paper",
+          "meaning": "Ordered molecular subgroup identifiers for new records. A/B/C in source windows identify display slots only.",
+          "unit": null
+        },
+        "data.record.transferMatrices[]": {
+          "evidence": "paper",
+          "meaning": "Charge transfer matrix for each cluster member. Entries are nonnegative and sum to 1 across the matrix. Row sums correspond to holes and column sums to particles. Source window matrices are left empty.",
+          "unit": "Normalized charge share"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Dominant subgroups in the two slots at the first level",
+          "evidence": "paper",
+          "fields": [
+            "data.level",
+            "data.record.transferMatrices[]",
+            "data.record.groups[].id",
+            "data.record.groups[].gray"
+          ],
+          "mapping": "Select the subgroup with the highest mean charge fraction separately for holes and particles. Show their gray levels in vertically stacked slots of equal width."
+        },
+        {
+          "channel": "Slot widths and transfer bands from the second level onward",
+          "evidence": "paper",
+          "fields": [
+            "data.level",
+            "data.record.transferMatrices[]"
+          ],
+          "mapping": "Top slot widths reflect mean particle subgroup fractions across the cluster. Bottom widths reflect mean hole subgroup fractions. Bands connect bottom to top, with width indicating mean transfer fraction between subgroups."
+        },
+        {
+          "channel": "Whiskers on both sides at the third level",
+          "evidence": "paper",
+          "fields": [
+            "data.level",
+            "data.record.transferMatrices[]"
+          ],
+          "mapping": "Row and column sums give subgroup charge fractions for each member. Population standard deviations show within-cluster dispersion. Equation 6 uses divisor k for k members."
+        },
+        {
+          "channel": "Slot fill",
+          "evidence": "paper",
+          "fields": [
+            "data.record.groups[].gray",
+            "data.display.bars[].gray"
+          ],
+          "mapping": "Gray level identifies the subgroup. Slot width indicates its charge fraction."
+        },
+        {
+          "channel": "Display geometry in the source window",
+          "evidence": "observed",
+          "fields": [
+            "data.display.bars[].side",
+            "data.display.bars[].groupId",
+            "data.display.bars[].box",
+            "data.display.guides[]",
+            "data.display.whiskers[]"
+          ],
+          "mapping": "Draw the slots, connection boundaries and whiskers visible in the fixed window at their measured positions."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Level annotations below the panels. The fixed comparison windows focus on individual slot glyphs.",
+          "role": "Level 1, Level 2 and Level 3 labels in Figure 3(a)"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "A separate view shows the locality measure ML computed from the trace of the charge transfer matrix. Figure 3(a) shows grayscale subgroups and transfer bands.",
+          "role": "Colored ML disk in Figure 3(b)"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The larger exploration layout uses a tree to relate electronic transition clusters.",
+          "role": "Tree nodes and branches"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Level of Detail Exploration of Electronic Transition Ensembles using Hierarchical Clustering",
+          "page": 3,
+          "figure": 3
+        },
+        {
+          "paper": "Level of Detail Exploration of Electronic Transition Ensembles using Hierarchical Clustering",
+          "page": 5,
+          "figure": 3
+        },
+        {
+          "paper": "Level of Detail Exploration of Electronic Transition Ensembles using Hierarchical Clustering",
+          "page": 6,
+          "figure": 3
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "electronic-transition-lod",
+        "propsType": "{ record: { \"transferMatrices\": null; \"dominantParticle\": \"A\" | \"B\" | \"C\"; \"dominantHole\": \"A\" | \"B\" | \"C\" } | { \"transferMatrices\": Array<[[number, number, number], [number, number, number], [number, number, number]]> }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "transferMatrices": null,
+            "dominantParticle": "B",
+            "dominantHole": "A"
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "In source mode specify the upper and lower dominant groups. In computation mode supply 2–5 nonnegative 3×3 matrices, each summing to 1, with fixed group order A/B/C.",
+          "fields": {
+            "record": {
+              "type": "union",
+              "variants": [
+                {
+                  "fields": {
+                    "dominantHole": {
+                      "type": "enum",
+                      "values": [
+                        "A",
+                        "B",
+                        "C"
+                      ]
+                    },
+                    "dominantParticle": {
+                      "type": "enum",
+                      "values": [
+                        "A",
+                        "B",
+                        "C"
+                      ]
+                    },
+                    "transferMatrices": {
+                      "type": "enum",
+                      "values": [
+                        null
+                      ]
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "fields": {
+                    "transferMatrices": {
+                      "items": {
+                        "items": [
+                          {
+                            "items": [
+                              {
+                                "max": 1,
+                                "min": 0,
+                                "type": "number"
+                              },
+                              {
+                                "max": 1,
+                                "min": 0,
+                                "type": "number"
+                              },
+                              {
+                                "max": 1,
+                                "min": 0,
+                                "type": "number"
+                              }
+                            ],
+                            "type": "tuple"
+                          },
+                          {
+                            "items": [
+                              {
+                                "max": 1,
+                                "min": 0,
+                                "type": "number"
+                              },
+                              {
+                                "max": 1,
+                                "min": 0,
+                                "type": "number"
+                              },
+                              {
+                                "max": 1,
+                                "min": 0,
+                                "type": "number"
+                              }
+                            ],
+                            "type": "tuple"
+                          },
+                          {
+                            "items": [
+                              {
+                                "max": 1,
+                                "min": 0,
+                                "type": "number"
+                              },
+                              {
+                                "max": 1,
+                                "min": 0,
+                                "type": "number"
+                              },
+                              {
+                                "max": 1,
+                                "min": 0,
+                                "type": "number"
+                              }
+                            ],
+                            "type": "tuple"
+                          }
+                        ],
+                        "type": "tuple"
+                      },
+                      "maxItems": 5,
+                      "minItems": 2,
+                      "nullable": false,
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "referenceGuard": "electronic-transition-lod",
+          "states": {
+            "empty": "Computation mode rejects empty clusters.",
+            "missing": "Provide the fields required by the selected input mode.",
+            "null": "The public figure lacks matrices and supplies only the visible upper and lower winners.",
+            "zero": "0 denotes no transfer. Each matrix still sums to 1."
+          }
+        },
+        "fields": {
+          "record.dominantHole": {
+            "meaning": "Display ID of the dominant lower hole subgroup",
+            "unit": null
+          },
+          "record.dominantParticle": {
+            "meaning": "Display ID of the dominant upper particle subgroup",
+            "unit": null
+          },
+          "record.transferMatrices": {
+            "meaning": "Charge transfer matrix per member, with hole subgroups in rows and particle subgroups in columns",
+            "unit": "Normalized charge share"
+          }
+        },
+        "encoding": "Use a white 53×56 background and two fixed solid borderless rectangles specified by [x,y,width,height]. The upper particle slot is [4.593456, 6.273028, 42.760133, 17.606813] and lower hole slot [4.688721, 29.484968, 42.612444, 17.592225]. Fixed nominal colors are A RGB(0,0,0), B RGB(149,149,149), and C RGB(210,210,210). Keep slot widths, positions, and heights fixed. Only fill changes with the dominant group. In direct observation mode color by the supplied subgroups. In computed mode calculate particle shares by column and hole shares by row for each member. Average each subgroup’s shares arithmetically across members for each side. Independently select the subgroup with the largest mean share on each side. Break ties in A, B, C order as a deterministic evaluation convention.\nScope. Evaluate only the two slots at the left of level 1 in Figure 3(a). Sections 5.3, 6.1, and 6.2 support averaging charge over cluster members, selecting the subgroup with the highest mean on each side, and using subgroup colors with particle above and hole below. The figure directly shows B above and A below. A/B/C alias the three colors in neighboring panels. The original transition matrix, molecular subgroup names, means, and standard deviations are unavailable. Levels 2 and 3 and the ML disk lie outside this box."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "object",
+                "fields": {
+                  "transferMatrices": {
+                    "type": "enum",
+                    "values": [
+                      null
+                    ]
+                  },
+                  "dominantParticle": {
+                    "type": "enum",
+                    "values": [
+                      "A",
+                      "B",
+                      "C"
+                    ]
+                  },
+                  "dominantHole": {
+                    "type": "enum",
+                    "values": [
+                      "A",
+                      "B",
+                      "C"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "transferMatrices": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "tuple",
+                      "items": [
+                        {
+                          "type": "tuple",
+                          "items": [
+                            {
+                              "type": "number",
+                              "min": 0,
+                              "max": 1
+                            },
+                            {
+                              "type": "number",
+                              "min": 0,
+                              "max": 1
+                            },
+                            {
+                              "type": "number",
+                              "min": 0,
+                              "max": 1
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tuple",
+                          "items": [
+                            {
+                              "type": "number",
+                              "min": 0,
+                              "max": 1
+                            },
+                            {
+                              "type": "number",
+                              "min": 0,
+                              "max": 1
+                            },
+                            {
+                              "type": "number",
+                              "min": 0,
+                              "max": 1
+                            }
+                          ]
+                        },
+                        {
+                          "type": "tuple",
+                          "items": [
+                            {
+                              "type": "number",
+                              "min": 0,
+                              "max": 1
+                            },
+                            {
+                              "type": "number",
+                              "min": 0,
+                              "max": 1
+                            },
+                            {
+                              "type": "number",
+                              "min": 0,
+                              "max": 1
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "nullable": false
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "referenceGuard": "electronic-transition-lod",
+        "constraints": "In source mode specify the upper and lower dominant groups. In computation mode supply 2–5 nonnegative 3×3 matrices, each summing to 1, with fixed group order A/B/C.",
+        "states": {
+          "zero": "0 denotes no transfer. Each matrix still sums to 1.",
+          "null": "The public figure lacks matrices and supplies only the visible upper and lower winners.",
+          "missing": "Provide the fields required by the selected input mode.",
+          "empty": "Computation mode rejects empty clusters."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "fa407634edd6-p006-250d5ffe4f:1",
+        "referenceSource": {
+          "id": "fa407634edd6-p006-250d5ffe4f:1",
+          "paper": "Level of Detail Exploration of Electronic Transition Ensembles using Hierarchical Clustering",
+          "page": 6,
+          "figure": 3,
+          "panel": "figure 3(a) · Level 1"
+        },
+        "referenceRectangle": [
+          49,
+          47,
+          82,
+          82
+        ],
+        "bundle": "bundles/36dd483b83b364650d2f794f0d478dcd75c01be47dfc68cf4edb364140c5cbcc.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "electronic-transition-lod",
+          "style": {
+            "frame": [
+              53,
+              56
+            ],
+            "palette": {
+              "A": 0,
+              "B": 149,
+              "C": 210
+            },
+            "boxes": {
+              "particle": [
+                4.593456000167251,
+                6.273027722383034,
+                42.76013315165439,
+                17.60681279419613
+              ],
+              "hole": [
+                4.688720656477827,
+                29.4849681938489,
+                42.612443968327135,
+                17.592224781304008
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "d1e667bbe981e91d842786452dbe23a59eca22d383cc05f7cace9ec47dc04d0e",
+        "imageSHA256": "e6faa2a96f076cb9396741b8ccdce7b2130c9fd2ecc6931266700a7d7afa9ef1",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

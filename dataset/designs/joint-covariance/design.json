@@ -1,0 +1,168 @@
+{
+  "designId": "joint-covariance",
+  "description": {
+    "label": "Joint moments · Covariance",
+    "checkedComponent": "JointMomentGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "A deformed disk shows the joint covariance pattern of two related variables.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Covariance of two variables from the same paired observations."
+      },
+      "fields": {
+        "center": {
+          "evidence": "observed",
+          "meaning": "Center of the source ellipse in screen projection.",
+          "unit": "Working frame pixels"
+        },
+        "covariance": {
+          "evidence": "implementation",
+          "meaning": "Three symmetric matrix components cxx, cxy and cyy. Fixed inputs are proxies inferred from the displayed ellipse. Actual samples can be processed separately.",
+          "unit": null
+        },
+        "scale": {
+          "evidence": "implementation",
+          "meaning": "Additional layout length scale.",
+          "unit": null
+        },
+        "sourceEvidence.originalPairedSamplesAndCovariance": {
+          "evidence": "unknown",
+          "meaning": "Source paired observations, actual covariance, units of both axes and projection transform.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Disk deformation, radius and orientation",
+          "evidence": "paper",
+          "fields": [
+            "center",
+            "covariance",
+            "scale"
+          ],
+          "mapping": "Transform the unit disk by the covariance matrix. After normalization by the square root of the largest eigenvalue, the semimajor axis equals that root and the semiminor axis the smaller eigenvalue divided by it."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Reference lines and the cloud depict other statistics. Pale color renders the shape.",
+          "role": "Pale fill, covariance label, density cloud and red and blue guides"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualizing Summary Statistics and Uncertainty",
+          "page": 5,
+          "figure": 7,
+          "pdfSha256": "32e928484015188659dc99412c5b8ac74e79829776ba740416073949af87d3c7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "joint-covariance",
+        "options": {},
+        "example": {
+          "covariance": [
+            19585.273997399916,
+            14858.3267141596,
+            14596.399325792925
+          ],
+          "scale": 1
+        },
+        "encoding": "Construct a symmetric disk glyph from the covariance of a bivariate distribution.\nApply the covariance matrix to the unit circle, then scale using the square root of the largest eigenvalue. The semimajor axis equals this square root and the semiminor axis equals the second eigenvalue divided by it.\nMultiply all mapped geometric lengths by the same scale.\nFix the ellipse center and display style. Axis lengths vary with the covariance matrix eigenvalues.\nTargeted examples vary the two diagonal entries, off-diagonal correlation term and uniform scale separately. The five adjacent marks in the paper are independent.\nThe public screen-space matrix was fitted to the visible projection of the published ellipse. The original covariance matrix and projection are unknown. Synthetic matrices test a local two-dimensional view of the paper's unit-circle transform without reconstructing the original three-dimensional coordinates.\nScope. Tilted ellipse in Fig. 7 on PDF page 5. Section 4.2 on page 6 multiplies the unit disk by the covariance matrix, then by the square root of the largest eigenvalue divided by that eigenvalue. The red and blue guides, lettering, bar and point density marks and four arrows remain contextual. The public screen-space matrix was fitted to the visible projection of the published ellipse. The original covariance matrix and projection are unknown. Synthetic matrices test a local two-dimensional view of the paper's unit-circle transform without reconstructing the original three-dimensional coordinates.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[200,200],\"width\":12,\"fill\":\"#e5dcd5\",\"stroke\":\"#72516d\",\"strokeWidth\":1.4,\"fillOpacity\":0.6,\"strokeOpacity\":1}. The public example uses viewBox 0 0 400 400. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"covariance\": [number, number, number]; \"scale\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: JointMomentData<covariance>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Represent covariance with xx, xy and yy. Require nonnegative diagonals and a scaled minimum eigenvalue of at least −1e-12, matching the reference. Retain full-rank, rank-one and all-zero inputs. Limit scale to 1 and diagonal entries to 19586 to keep the full stroke visible.\",\"fields\":{\"covariance\":{\"items\":[{\"max\":19586,\"min\":0,\"type\":\"number\"},{\"max\":19586,\"min\":-19586,\"type\":\"number\"},{\"max\":19586,\"min\":0,\"type\":\"number\"}],\"positiveSemidefinite2\":true,\"type\":\"tuple\"},\"scale\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty tuples and records.\",\"missing\":\"All listed fields are mandatory.\",\"null\":\"Neither covariance nor display scale may be null.\",\"zero\":\"A zero matrix collapses to the center and a rank-one matrix to a line. Zero scale also collapses the mark.\"}},\"fields\":{\"covariance\":{\"meaning\":\"Components xx, xy and yy of a symmetric covariance matrix.\",\"unit\":\"Relative display covariance units in this validation\"},\"scale\":{\"meaning\":\"Display scale for the entire mark.\",\"unit\":\"Multiplier\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "covariance": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 19586
+              },
+              {
+                "type": "number",
+                "min": -19586,
+                "max": 19586
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 19586
+              }
+            ],
+            "positiveSemidefinite2": true
+          },
+          "scale": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "states": {
+          "zero": "A zero matrix collapses to the center and a rank-one matrix to a line. Zero scale also collapses the mark.",
+          "null": "Neither covariance nor display scale may be null.",
+          "missing": "All listed fields are mandatory.",
+          "empty": "Reject empty tuples and records."
+        },
+        "constraints": "Represent covariance with xx, xy and yy. Require nonnegative diagonals and a scaled minimum eigenvalue of at least −1e-12, matching the reference. Retain full-rank, rank-one and all-zero inputs. Limit scale to 1 and diagonal entries to 19586 to keep the full stroke visible."
+      },
+      "reference": {
+        "frozenAnchor": "32e928484015-p005-184cd1bf22:1",
+        "referenceSource": {
+          "id": "32e928484015-p005-184cd1bf22:1",
+          "paper": "Visualizing Summary Statistics and Uncertainty",
+          "page": 5,
+          "figure": 7
+        },
+        "referenceRectangle": [
+          227,
+          78,
+          414,
+          245
+        ],
+        "bundle": "bundles/2ca7d86b7b04bb23e8ca92401bd502900a838f7ab1af0fc48de6fb6a819bfcc9.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "joint-covariance",
+          "style": {
+            "data": {
+              "kind": "covariance",
+              "width": 12,
+              "fill": "#e5dcd5",
+              "stroke": "#72516d",
+              "strokeWidth": 1.4,
+              "fillOpacity": 0.6,
+              "strokeOpacity": 1,
+              "baseSkew": 0,
+              "frame": [
+                400,
+                400
+              ],
+              "center": [
+                200,
+                200
+              ],
+              "vector": null
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "612ecb85a0142589991b92dfcea9b97872d771fa4ff79573a5e7025f5a2adbe2",
+        "imageSHA256": "9a8df49af8add0250d5eab70a9a598b4682699855630e179eaa208ca8f241169"
+      }
+    }
+  }
+}

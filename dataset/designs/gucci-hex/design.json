@@ -1,0 +1,165 @@
+{
+  "designId": "gucci-hex",
+  "description": {
+    "label": "GUCCI · Six-plane means",
+    "checkedComponent": "GucciPlaneGlyph.vue",
+    "verifiedInstances": 82,
+    "semantics": {
+      "summary": "Each hexagon summarizes one static blood flow feature for a cohort. Purple intensity in six triangles shows cohort means at six measurement planes.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One plane-based feature for a cohort. Fig. 8 shows 41 features each for older healthy volunteers (Old HV) and the bicuspid aortic valve (BAV) cohort."
+      },
+      "fields": {
+        "values[0]": {
+          "evidence": "inferred",
+          "meaning": "Cohort mean at the measurement plane above the aortic valve. The current input is inferred from the figure's purple scale. 0 marks the start of the display scale.",
+          "unit": "Normalized display ratio"
+        },
+        "values[1]": {
+          "evidence": "inferred",
+          "meaning": "Cohort mean at the mid-ascending aorta plane. The current input is inferred from the figure's purple scale. 0 marks the start of the display scale.",
+          "unit": "Normalized display ratio"
+        },
+        "values[2]": {
+          "evidence": "inferred",
+          "meaning": "Cohort mean at the plane before the brachiocephalic artery. The current input is inferred from the figure's purple scale. 0 marks the start of the display scale.",
+          "unit": "Normalized display ratio"
+        },
+        "values[3]": {
+          "evidence": "inferred",
+          "meaning": "Cohort mean at the plane between the left common carotid and left subclavian arteries. The current input is inferred from the figure's purple scale. 0 marks the start of the display scale.",
+          "unit": "Normalized display ratio"
+        },
+        "values[4]": {
+          "evidence": "inferred",
+          "meaning": "Cohort mean at the plane distal to the left subclavian artery. The current input is inferred from the figure's purple scale. 0 marks the start of the display scale.",
+          "unit": "Normalized display ratio"
+        },
+        "values[5]": {
+          "evidence": "inferred",
+          "meaning": "Cohort mean at the mid-descending aorta plane. The current input is inferred from the figure's purple scale. 0 marks the start of the display scale.",
+          "unit": "Normalized display ratio"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Triangle fill and plane position",
+          "evidence": "paper",
+          "fields": [
+            "values[0]",
+            "values[1]",
+            "values[2]",
+            "values[3]",
+            "values[4]",
+            "values[5]"
+          ],
+          "mapping": "Each triangle represents a measurement plane identified by its outer edge color. Arrange the six planes clockwise from the upper-right triangle. Purple intensity encodes the cohort mean of this feature at each plane."
+        },
+        {
+          "channel": "Fixed purple palette",
+          "evidence": "implementation",
+          "fields": [
+            "values[0]",
+            "values[1]",
+            "values[2]",
+            "values[3]",
+            "values[4]",
+            "values[5]"
+          ],
+          "mapping": "Piecewise interpolation maps 0–1 display values to purples estimated from the original crop. Absolute units, cross-feature ranges and original calibration are unknown."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Distinguish anatomical measurement planes. Fill encodes the cohort mean of the selected feature.",
+          "role": "Six outer edge colors for planes"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Cohort headings and the global color scale provide layout context. Selecting a feature reveals its detailed record-level distribution in parallel coordinates.",
+          "role": "Cohort headings, purple scale and parallel coordinates at right"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "<i>GUCCI</i> - Guided Cardiac Cohort Investigation of Blood Flow Data",
+          "page": 7,
+          "figure": 8
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "gucci-hex",
+        "options": {},
+        "example": {
+          "values": [
+            0.162,
+            0.043,
+            0.0,
+            0.097,
+            0.079,
+            0.046
+          ]
+        },
+        "encoding": "Summarize cohort means of one static blood flow feature at six aortic measurement planes.\nFor each input, interpolate linearly between nine purple RGB stops and fill the corresponding triangular face from light to dark.\nArrange six equal-angle triangles clockwise from 12 o'clock. Use dark gray outlines and color the outer edges by plane category.\nScope. Only the six static plane means for the Old HV cohort in the first column of Fig. 8. The fixed outer edge color identifies each measurement plane. The purple scale and 0–1 inputs are display calibrations. The physical quantity and original normalization denominator are unknown.\nAdditional rendering rules. Use the same evenly spaced purple scale on all faces, from light to dark with increasing normalized intensity. Interpolate each channel linearly between adjacent stops, round to the nearest integer and clamp out-of-range values to the nearest endpoint. Fixed calibration {\"colors\":[\"#fcfbfd\",\"#efedf5\",\"#dadaeb\",\"#bcbddc\",\"#9e9ac8\",\"#807dba\",\"#6a51a3\",\"#54278f\",\"#3f007d\"]}\nThe following rendering rules take precedence over the summary. Center at the origin with circumradius 46. Stroke each triangle in #292629 at width 2, then stroke the outer edges at width 2.4 using #ded8ad #e5c453 #e78d42 #ba5d32 #bd2379 #683826 in slot order. The public example uses viewBox -50 -50 100 100. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"values\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Exactly six values in [0,1] on one measurement scale.\",\"fields\":{\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject missing required fields.\",\"null\":\"Reject\",\"zero\":\"Zero gives the palest purple.\"}},\"fields\":{\"values\":{\"meaning\":\"Cohort means for six planes in source code plane order\",\"unit\":\"Normalized display quantity\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 6,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "constraints": "Exactly six values in [0,1] on one measurement scale.",
+        "states": {
+          "zero": "Zero gives the palest purple.",
+          "null": "Reject",
+          "missing": "Reject missing required fields.",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "b58d4498e8ab-p007-e6b2992778:1",
+        "referenceSource": {
+          "id": "b58d4498e8ab-p007-e6b2992778:1",
+          "paper": "<i>GUCCI</i> - Guided Cardiac Cohort Investigation of Blood Flow Data",
+          "page": 7,
+          "figure": 8,
+          "panel": "Old HV · row 1, column 1"
+        },
+        "referenceRectangle": [
+          28,
+          61,
+          54,
+          89
+        ],
+        "bundle": "bundles/e18e5b7d4b60d5048adcf1538127a6ae9d05af4ea5d6f3a07294951b66307d15.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "gucci-hex",
+          "style": {},
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "06b3db4b2d67e742e88dc2f967eaffadcc9519dd5232caaa5190bfd8a5029db4",
+        "imageSHA256": "6f1b68c7aa8ef6305af2e1520f4567df9995c2f30d69da7ac754e7c007de8ad7"
+      }
+    }
+  }
+}

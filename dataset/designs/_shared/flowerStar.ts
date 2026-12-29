@@ -8,7 +8,7 @@ export interface FlowerStarData {
 export const flowerPetalPath='M1.48 0C.4 0-.42 .7-1 1C-1.67 1-1.67-1-1-1C-.42-.7.4 0 1.48 0Z';
 /** Additive unit-drop primitive: tip at0, round cap ending at1. Existing study path/defaults above are unchanged. */
 export function flowerDropUnitPath(profile:{waist:number;shoulder:number;capCenter:number;halfWidth:number}){
- const{waist,shoulder,capCenter,halfWidth}=profile;if([waist,shoulder,capCenter,halfWidth].some(v=>typeof v!=='number'||!Number.isFinite(v))||waist<0||waist>capCenter||shoulder<0||shoulder>capCenter||capCenter<=0||capCenter>=1||halfWidth<=0)throw Error('无效的共用泪滴形状参数');const cap=capCenter+(1-capCenter)*4/3;return`M0 0C${waist} 0 ${shoulder} ${halfWidth} ${capCenter} ${halfWidth}C${cap} ${halfWidth} ${cap} ${-halfWidth} ${capCenter} ${-halfWidth}C${shoulder} ${-halfWidth} ${waist} 0 0 0Z`;
+ const{waist,shoulder,capCenter,halfWidth}=profile;if([waist,shoulder,capCenter,halfWidth].some(v=>typeof v!=='number'||!Number.isFinite(v))||waist<0||waist>capCenter||shoulder<0||shoulder>capCenter||capCenter<=0||capCenter>=1||halfWidth<=0)throw Error('Invalid shared teardrop shape parameters');const cap=capCenter+(1-capCenter)*4/3;return`M0 0C${waist} 0 ${shoulder} ${halfWidth} ${capCenter} ${halfWidth}C${cap} ${halfWidth} ${cap} ${-halfWidth} ${capCenter} ${-halfWidth}C${shoulder} ${-halfWidth} ${waist} 0 0 0Z`;
 }
 export function flowerStarAxes(data:FlowerStarData) {
  return data.values.map((v,i)=>{

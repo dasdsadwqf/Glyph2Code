@@ -1,18 +1,18 @@
 # orderability-value
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/orderability-value/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/orderability-value/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `orderability-value` · **Catalog anchor** `6370e205fcda-p003-c02e165fc5:1`
 
-How Ordered Is It? On the Perceptual Orderability of Visual Channels, p. 3, Fig. 2, panel a，第 1 列
+How Ordered Is It? On the Perceptual Orderability of Visual Channels, p. 3, Fig. 2, panel a, column 1
 
 **Drawing source**  [OrderabilityGlyph.vue](../_shared/orderability/OrderabilityGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -20,7 +20,7 @@ How Ordered Is It? On the Perceptual Orderability of Visual Channels, p. 3, Fig.
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

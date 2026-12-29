@@ -20,7 +20,7 @@ const observed=computed(()=>{
   try {
     return { geometry:particleTargetObservationGeometry(props.observation,props.observationOverrides), error:null };
   } catch (error) {
-    return { geometry:null, error:error instanceof Error?error.message:'可见粒径环带输入无效' };
+    return { geometry:null, error:error instanceof Error?error.message:'Invalid particle size ring input' };
   }
 });
 </script>
@@ -28,7 +28,7 @@ const observed=computed(()=>{
 <template>
   <p v-if="observed?.error" role="alert">{{ observed.error }}</p>
   <svg v-else-if="observed?.geometry" :viewBox="`0 0 ${observed.geometry.frame.join(' ')}`" role="img"
-    aria-label="可见粒径环带 glyph" data-particle-target-observation
+    aria-label="Visible particle size ring glyph" data-particle-target-observation
     :data-particle-unknown-sizes="observed.geometry.unknownSizes.join(',')">
     <defs>
       <clipPath :id="`${filterId}-native-edge`">
@@ -49,7 +49,7 @@ const observed=computed(()=>{
       </g>
     </g>
   </svg>
-  <svg v-else viewBox="0 0 48 48" role="img" aria-label="粒径计数同心环 glyph">
+  <svg v-else viewBox="0 0 48 48" role="img" aria-label="Concentric particle size count glyph">
     <defs>
       <filter :id="filterId" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
         <feGaussianBlur :stdDeviation="blur ?? 1" />

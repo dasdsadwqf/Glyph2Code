@@ -1,0 +1,273 @@
+{
+  "designId": "thread-states-numeric",
+  "description": {
+    "label": "ThreadStates · Value distribution",
+    "checkedComponent": "ThreadStatesGlyph.vue",
+    "verifiedInstances": 66,
+    "semantics": {
+      "summary": "Total width represents the number of records in a state. Sorted internal steps describe a numeric feature distribution within the state.",
+      "entity": {
+        "evidence": "paper",
+        "text": "The intersection of a state column and numeric feature row in a Glyph Matrix. In Fig. 10(d) this is the distribution of days to recurrence in one patient group."
+      },
+      "fields": {
+        "values.amount": {
+          "evidence": "observed",
+          "meaning": "Horizontal width reserved for the entire outline, representing state record volume. Archived inputs use published baseline length, except Fig. 10(d), which uses outline width.",
+          "unit": "PDF points"
+        },
+        "values.baseline": {
+          "evidence": "implementation",
+          "meaning": "Baseline mode. state uses the state color, neutral a gray line and none hides the baseline.",
+          "unit": null
+        },
+        "values.color": {
+          "evidence": "observed",
+          "meaning": "State color. The adopted matrix colors the baseline by state. The iteration in Fig. 5(c) colors the foreground fill.",
+          "unit": null
+        },
+        "values.descending": {
+          "evidence": "implementation",
+          "meaning": "Component option sorting valid heights in descending order. Ascending is the default.",
+          "unit": null
+        },
+        "values.feature": {
+          "evidence": "observed",
+          "meaning": "Feature row label or example name.",
+          "unit": null
+        },
+        "values.figure": {
+          "evidence": "implementation",
+          "meaning": "Current panel index input field, retained as source metadata.",
+          "unit": null
+        },
+        "values.state": {
+          "evidence": "observed",
+          "meaning": "Associated state column, patient group or local example order.",
+          "unit": null
+        },
+        "values.values[]": {
+          "evidence": "observed",
+          "meaning": "Nonnegative height of each segment. The printed proxy uses distance from the upper envelope to the baseline. Physical dimensions vary by metric in the paper.",
+          "unit": "PDF points"
+        },
+        "values.weights[]": {
+          "evidence": "observed",
+          "meaning": "Relative mass paired by index with height. The inventory uses each segment's horizontal share of the observed outline.",
+          "unit": "0–1"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Total outline width",
+          "evidence": "paper",
+          "fields": [
+            "values.amount"
+          ],
+          "mapping": "In the state matrix, width represents the number of records assigned to that state. Display proxies reproduce relative widths in publication coordinates."
+        },
+        {
+          "channel": "Stepped outline sorted by value",
+          "evidence": "paper",
+          "fields": [
+            "values.values[]",
+            "values.weights[]",
+            "values.amount",
+            "values.descending"
+          ],
+          "mapping": "Height maps to the numeric feature. Horizontal extent of equal-height or adjacent segments gives occurrence share. Sort by height and normalize weights to the total width."
+        },
+        {
+          "channel": "State identification color",
+          "evidence": "paper",
+          "fields": [
+            "values.state",
+            "values.color",
+            "values.baseline"
+          ],
+          "mapping": "State color identifies the state. Fig. 5(c) uses colored fill. Later matrices move color to the baseline to facilitate comparison of gray profiles."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The horizontal outline represents value order and cumulative share. The separate area chart in Fig. 3(c) shows time distribution.",
+          "role": "Sorting and distribution"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Row names, column headings, clinical range text and labels pointing to sample distributions are contextual.",
+          "role": "Panel text and boxed annotations"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "ThreadStates: State-based Visual Analysis of Disease Progression",
+          "page": 4,
+          "figure": 3
+        },
+        {
+          "paper": "ThreadStates: State-based Visual Analysis of Disease Progression",
+          "page": 4,
+          "figure": 4
+        },
+        {
+          "paper": "ThreadStates: State-based Visual Analysis of Disease Progression",
+          "page": 4,
+          "figure": 5
+        },
+        {
+          "paper": "ThreadStates: State-based Visual Analysis of Disease Progression",
+          "page": 7,
+          "figure": 9
+        },
+        {
+          "paper": "ThreadStates: State-based Visual Analysis of Disease Progression",
+          "page": 8,
+          "figure": 10
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "thread-states-numeric",
+        "options": {},
+        "example": {
+          "amount": 76.70667,
+          "values": [
+            0.0,
+            0.13612,
+            0.37418,
+            0.47609,
+            0.5103,
+            0.578,
+            0.61221,
+            0.64643,
+            0.74834,
+            0.78256,
+            0.85026,
+            0.88448,
+            0.91795,
+            0.95216,
+            0.98638,
+            1.15673,
+            1.19021,
+            1.29212,
+            1.63282,
+            3.40102,
+            4.21706
+          ],
+          "weights": [
+            0.03138706,
+            0.03339826,
+            0.10019558,
+            0.03340783,
+            0.03339866,
+            0.03339826,
+            0.03339866,
+            0.13360341,
+            0.06679692,
+            0.06680649,
+            0.06679692,
+            0.06680649,
+            0.03339866,
+            0.03339826,
+            0.03339866,
+            0.03339826,
+            0.03340823,
+            0.03339866,
+            0.03339826,
+            0.03339826,
+            0.03340823
+          ]
+        },
+        "encoding": "Numeric feature distribution in Fig. 5(c). amount is the total width obtained by scaling the state's record count by a fixed factor. Sort values in nondecreasing order with their matching weights, preserving input order for ties. Give each entry width amount×weight/total weight and top y=−value. Connect adjacent heights with vertical steps and return both ends to the common bottom edge. Use a fixed blue fill and stroke. The medium gray baseline sits about .6 units below the bottom edge. These values are relative display estimates from the printed outline. Original observations, record counts and units are unavailable.\nThe following rendering rules take precedence over the summary. Set W=max(80,amount) and H=max(24,maximum height from any mark's top to the baseline). Use viewBox ((amount−W)/2−2,−H−2,W+4,H+6), data blue #3077a9 and baseline #7f8084 of width 0.74388.",
+        "input": "{ \"amount\": number; \"values\": Array<number>; \"weights\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { amount:number; values:number[]; weights:number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply 21 display values and 21 corresponding weights. Order the pairs by nondecreasing numeric value. Omit the distribution if all weights are zero.\",\"fields\":{\"amount\":{\"max\":100,\"min\":0,\"type\":\"number\"},\"values\":{\"items\":{\"max\":12,\"min\":0,\"type\":\"number\"},\"maxItems\":21,\"minItems\":21,\"type\":\"array\"},\"weights\":{\"items\":{\"max\":3,\"min\":0,\"type\":\"number\"},\"maxItems\":21,\"minItems\":21,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject empty or incomplete records.\",\"missing\":\"Reject omitted required fields.\",\"null\":\"Reject\",\"zero\":\"Zero values lie on the shared baseline. Skip zero weights. Zero total width gives only a collapsed boundary.\"}},\"fields\":{\"amount\":{\"meaning\":\"Displayed width from state record count multiplied by a common scale.\",\"unit\":\"SVG display units\"},\"values\":{\"meaning\":\"Continuous display heights of 21 numeric feature values sorted as (value,weight) pairs.\",\"unit\":\"SVG display height\"},\"weights\":{\"meaning\":\"Nonnegative record weights for each display height, divided by total weight.\",\"unit\":\"Nonnegative relative weights\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "amount": {
+            "type": "number",
+            "min": 0,
+            "max": 100
+          },
+          "values": {
+            "type": "array",
+            "minItems": 21,
+            "maxItems": 21,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 12
+            }
+          },
+          "weights": {
+            "type": "array",
+            "minItems": 21,
+            "maxItems": 21,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 3
+            }
+          }
+        },
+        "constraints": "Supply 21 display values and 21 corresponding weights. Order the pairs by nondecreasing numeric value. Omit the distribution if all weights are zero.",
+        "states": {
+          "zero": "Zero values lie on the shared baseline. Skip zero weights. Zero total width gives only a collapsed boundary.",
+          "null": "Reject",
+          "missing": "Reject omitted required fields.",
+          "empty": "Reject empty or incomplete records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f9666f92ad09-p004-2133f6ddd5:19",
+        "referenceSource": {
+          "id": "f9666f92ad09-p004-2133f6ddd5:19",
+          "paper": "ThreadStates: State-based Visual Analysis of Disease Progression",
+          "page": 4,
+          "figure": 5,
+          "panel": "c, design iteration matrix, Feature 1 × A"
+        },
+        "referenceRectangle": [
+          283,
+          185,
+          482,
+          216
+        ],
+        "bundle": "bundles/75053065570f8f704de21002592bc6797644eb67ca9f97575ed05263f5ae49cc.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "thread-states-numeric",
+          "style": {
+            "values": {
+              "mode": "numeric",
+              "feature": "Feature 1",
+              "state": "A",
+              "figure": 5,
+              "ordinalPitch": 3.16,
+              "color": "#3077a9",
+              "baseline": "neutral",
+              "descending": false,
+              "sourceGuides": {
+                "offset": 0.600082,
+                "width": 0.74388,
+                "rightInset": 0
+              }
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "3287701b0a8bbd23dabe5197053153a78d2b13bd4e6d2ab6b49f94d6377de3da",
+        "imageSHA256": "3052c7d75b524958b4af0d0961be03f33df7b41584b5734f784daee53574f561"
+      }
+    }
+  }
+}

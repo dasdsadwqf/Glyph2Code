@@ -73,23 +73,23 @@ function observed(d:Display) {
   require(!spiral||(number(spiral.constant)&&positive(spiral.pitch)&&number(spiral.start)&&
     number(spiral.end)&&spiral.end>spiral.start&&spiral.end-spiral.start<=tau*10&&
     spiral.constant+spiral.pitch*spiral.start>=0&&spiral.constant+spiral.pitch*spiral.end<=limit&&
-    positive(spiral.width)&&color(spiral.color)),'原螺旋位置无效。');
+    positive(spiral.width)&&color(spiral.color)),'Invalid original spiral position.');
   require(array(bars)&&bars.length<=800&&bars.every(b=>b&&id(b.id)&&number(b.angle)&&number(b.low)&&
     positive(b.high)&&b.low>=0&&b.high>b.low&&positive(b.width)&&color(b.color))&&
     array(arcs)&&arcs.length<=28&&arcs.every(a=>a&&['topic','duration','interactions'].includes(a.role)&&
       id(a.id)&&number(a.start)&&positive(a.sweep)&&a.sweep<=360&&positive(a.inner)&&positive(a.outer)&&
-      a.outer>a.inner&&color(a.color)),'原条高、角域或色彩无效。');
+      a.outer>a.inner&&color(a.color)),'Invalid original bar height, angular domain or color.');
   require(array(radar)&&radar.length<=12&&radar.every(p=>p&&id(p.id)&&number(p.angle)&&number(p.radius)&&p.radius>=0)&&
     number(axisRadius)&&axisRadius>=0&&(!innerDisc||(number(innerDisc.radius)&&innerDisc.radius>=0&&color(innerDisc.color)))&&
     color(radarFill)&&color(radarAxisColor)&&
-    (variant==='timeline'?spiral&&arcs.length===0:!spiral&&bars.length===0),'原雷达、互动圆或绘法无效。');
+    (variant==='timeline'?spiral&&arcs.length===0:!spiral&&bars.length===0),'Invalid source radar, interaction circle or rendering.');
   return {spiral,bars,arcs,radar,radarPolygon:radarPolygon(d.center,radar),axisRadius,innerDisc,radarFill,radarAxisColor};
 }
 
 function topicArcs(topics:readonly TopicCount[]|null,r:number) {
   if(topics===null)return [];
   require(array(topics)&&topics.length<=24&&topics.every(t=>t&&id(t.id)&&nullable(t.weight)&&color(t.color))&&
-    new Set(topics.map(t=>t.id)).size===topics.length,'主题记录无效。');
+    new Set(topics.map(t=>t.id)).size===topics.length,'Invalid topic record.');
   const sum=topics.reduce((n,v)=>n+(v.weight??0),0);
   if(r===0||!Number.isFinite(sum)||sum<=0||topics.some(t=>t.weight===null))return [];
   let angle=-90;
@@ -104,23 +104,23 @@ const blank={spiral:null as Spiral|null,bars:[] as Bar[],arcs:[] as Arc[],radar:
   radarPolygon:[] as Point[],axisRadius:0,innerDisc:null as Disc|null,radarFill:'#ffc276',radarAxisColor:'#6d655b'};
 
 function metricShare(value:number|null,max:number) {
-  require(nullable(value)&&(value===null||value<=max),'发言、时长或互动数值超出标定范围。');
+  require(nullable(value)&&(value===null||value<=max),'Speech, duration or interaction outside calibrated range.');
   return value===null?null:value/max;
 }
 
 export function groupTrackGeometry(input:GroupTrackData) {
-  require(input?.inputKind==='record'||input?.inputKind==='display-proxy','输入来源无效。');
+  require(input?.inputKind==='record'||input?.inputKind==='display-proxy','Invalid input source.');
   const opt=input.inputKind==='record'?input.options:input.display;
-  require(opt&&point(opt.frame)&&opt.frame.every(positive)&&point(opt.center),'画框范围无效。');
+  require(opt&&point(opt.frame)&&opt.frame.every(positive)&&point(opt.center),'Invalid frame bounds.');
   const frame={frame:opt.frame,center:opt.center,inputKind:input.inputKind};
   if(input.inputKind==='display-proxy'){
-    require(input.record===null&&variantOf(input.display.variant),'原窗不含未公开的发言日志。');
+    require(input.record===null&&variantOf(input.display.variant),'Source window excludes unpublished speech logs.');
     return {...frame,variant:input.display.variant,...observed(input.display),unknown:[] as string[]};
   }
   const {record:r,options:o}=input;
   require(r&&variantOf(r.variant)&&positive(o.radius)&&metric(o.secondsPerTurn)&&o.secondsPerTurn>0&&
     metric(o.speechReference)&&o.speechReference>0&&metric(o.interactionReference)&&o.interactionReference>0&&
-    metric(o.durationReference)&&o.durationReference>0,'记录或显示标定无效。');
+    metric(o.durationReference)&&o.durationReference>0,'Invalid record or display calibration.');
   const {radius,speechReference,interactionReference,durationReference}=o;
   const base={...frame,...blank,variant:r.variant,unknown:[] as string[]};
   if(r.variant==='timeline'){
@@ -130,7 +130,7 @@ export function groupTrackGeometry(input:GroupTrackData) {
     require(array(r.intervals)&&r.intervals.length<=400&&r.intervals.every((bin,i)=>bin&&metric(bin.seconds)&&
       bin.seconds<=r.durationSeconds!&&(i===0||bin.seconds>r.intervals[i-1]!.seconds)&&array(bin.speech)&&
       bin.speech.length<=12&&bin.speech.every(s=>s&&id(s.id)&&nullable(s.amount)&&color(s.color))&&
-      new Set(bin.speech.map(s=>s.id)).size===bin.speech.length),'时间箱和成员发言数值无效。');
+      new Set(bin.speech.map(s=>s.id)).size===bin.speech.length),'Invalid time bin or speaker value.');
     if(turns===0)return base;
     const pitch=radius*.29/tau,constant=radius*.22-pitch*start;
     const end=start+turns*10*tau;
@@ -169,7 +169,7 @@ export function groupTrackGeometry(input:GroupTrackData) {
     inner:radius*.91,outer:radius,color:'#ffd722'});
   const {speakers}=r;
   require(speakers===null||array(speakers)&&speakers.length>=3&&speakers.length<=12&&
-    speakers.every(s=>s&&id(s.id)&&nullable(s.count))&&new Set(speakers.map(s=>s.id)).size===speakers.length,'成员雷达输入无效。');
+    speakers.every(s=>s&&id(s.id)&&nullable(s.count))&&new Set(speakers.map(s=>s.id)).size===speakers.length,'Invalid member radar input.');
   const radar=(speakers??[]).flatMap((s,i,all)=>{
     const ratio=metricShare(s.count,speechReference);
     return ratio===null?[]:[{id:s.id,angle:90+i*360/all.length,radius:radius*.48*ratio}];

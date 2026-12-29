@@ -1,0 +1,193 @@
+{
+  "designId": "general-tensor-spd",
+  "description": {
+    "label": "Positive definite samples of general 3D tensors",
+    "checkedComponent": "GeneralTensor3dGlyph.vue",
+    "verifiedInstances": 23,
+    "semantics": {
+      "summary": "A rational surface, degenerate plane or segment shows the relative spectrum and principal directions of a symmetric tensor.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Eigenvalues and eigenvector directions of a three-dimensional second-order symmetric tensor, including reduced-rank examples on the spectral grid boundary."
+      },
+      "fields": {
+        "eigenvalues": {
+          "evidence": "observed",
+          "meaning": "Three dimensionless relative eigenvalues, fitted to visible complex-plane marks in Fig. 1 and inferred from the spectral grid in Fig. 10.",
+          "unit": "Relative value"
+        },
+        "pitch": {
+          "evidence": "observed",
+          "meaning": "Pitch for the reproduction.",
+          "unit": "Degrees"
+        },
+        "roll": {
+          "evidence": "observed",
+          "meaning": "Roll for the reproduction.",
+          "unit": "Degrees"
+        },
+        "sharpness": {
+          "evidence": "implementation",
+          "meaning": "Controls transition sharpness of rational curves. Current values are rendering parameters.",
+          "unit": "Dimensionless"
+        },
+        "sourceEvidence.originalTensorCamera": {
+          "evidence": "unknown",
+          "meaning": "Unpublished original matrix, absolute scale, original camera and complete original eigenvectors.",
+          "unit": null
+        },
+        "yaw": {
+          "evidence": "observed",
+          "meaning": "Yaw from principal axes to screen in the reproduction.",
+          "unit": "Degrees"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Surface shape and relative extent of each principal axis",
+          "evidence": "implementation",
+          "fields": [
+            "eigenvalues",
+            "sharpness"
+          ],
+          "mapping": "Normalize the spectral vector by its L2 norm, then construct rational surfaces in each octant using the nonnegative spectrum and sharpness. Zero eigenvalues produce a plane or line segment."
+        },
+        {
+          "channel": "Orientation and eigenline normal to the degenerate plane",
+          "evidence": "implementation",
+          "fields": [
+            "eigenvalues",
+            "yaw",
+            "pitch",
+            "roll"
+          ],
+          "mapping": "The paper orients surfaces and eigenlines by eigendirection. The component projects using Euler angles, adds a normal eigenline for rank two and shows the principal eigenvector segment for rank one."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The component renders the surface with fixed red shading. The separate complex-plane marks in Fig. 1 and row and column grid in Fig. 10 are explanatory context.",
+          "role": "Red shading and spectral grid position"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Glyphs for General Second-Order 2D and 3D Tensors",
+          "page": 1,
+          "figure": 1,
+          "pdfSha256": "4b53d729ee4144254f92bb5baee100c46485f2eb664b9d008c50d61f33db80b6"
+        },
+        {
+          "paper": "Glyphs for General Second-Order 2D and 3D Tensors",
+          "page": 8,
+          "figure": 10,
+          "pdfSha256": "4b53d729ee4144254f92bb5baee100c46485f2eb664b9d008c50d61f33db80b6"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "general-tensor-spd",
+        "options": {},
+        "example": {
+          "eigenvalues": [
+            1.0,
+            0.9,
+            0.4
+          ],
+          "yaw": 62.12661,
+          "pitch": -13.12038,
+          "roll": 53.10657,
+          "sharpness": 3
+        },
+        "encoding": "Show the relative spectrum and principal directions of a symmetric tensor using a rational surface, a degenerate plane or a line segment.\nDivide the eigenvalues by their Euclidean norm to obtain the three semiaxes. Draw a rational surface for three positive axes, a planar outline with edge rods for two and a line segment for one.\nStarting in body coordinates, apply yaw, pitch and roll in that order. For projection, yaw rotates about the vertical axis first.\nThe second rotation, pitch, mixes the vertical and depth coordinates in camera space.\nFinally, roll rotates the projected horizontal and vertical coordinates.\nAdjust corner sharpness on the full three-axis surface. This has no effect on a degenerate line or plane.\nCenter the glyph at the SVG origin. Use the default camera, red facets and gray edge rods from Fig. 1(b) of the paper. Fit the viewport dynamically to the given geometry.\nScope. The second positive-spectrum example in Fig. 1. Check relative real eigenvalues against the three points on the spectrum.\nAdditional rendering rules. Rotate the camera in a right-handed system about the fixed Y, X and Z axes in sequence, using degrees. Project with horizontal pointing right and vertical up. Larger view depths are in front. For three valid axes use a triangular mesh with 14 subdivisions per octant. For each cyclic permutation a,b,c, connect axes a and b with a rational quadratic arc and sweep toward c. Both arcs use weights (1,1/√2,1) and control points (1,0), (h,h), (0,1). For the first arc h=0.75+2(min(a,b)/max(a,b)−0.5)³. For the second set m=(a+b)/2 and h=0.5+0.5(2mc/(m²+c²))^sharpness, limiting the exponent to 0.01 through 16. Intersect each direction with the surface, then scale along the three axes. Average the three permutations with weights |(c−a)(c−b)ab|, using equal weights if all vanish. Scale coordinates by 44 and use a centered square viewport with side length at least 68 and sufficient to cover 2.14 times the largest projected half-extent. Use light direction (0.18,0.40,0.90), brightness s=49+144×the nonnegative normal–light dot product, and face color RGB(61+0.73s,14+0.20s,14+0.17s). Degenerate edge rods use #89756f at width 0.35. Single-axis line width is 0.55.",
+        "input": "{ \"eigenvalues\": [number, number, number]; \"yaw\": number; \"pitch\": number; \"roll\": number; \"sharpness\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { eigenvalues: [number,number,number]; yaw: number; pitch: number; roll: number; sharpness: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"The nonnegative spectrum may include zeros. A common nonzero scale preserves shape. Supply explicit angles and positive sharpness within the reference range.\",\"fields\":{\"eigenvalues\":{\"items\":[{\"max\":1.5,\"min\":0,\"type\":\"number\"},{\"max\":1.5,\"min\":0,\"type\":\"number\"},{\"max\":1.5,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"pitch\":{\"max\":90,\"min\":-90,\"type\":\"number\"},\"roll\":{\"max\":180,\"min\":-180,\"type\":\"number\"},\"sharpness\":{\"max\":6,\"min\":0.2,\"type\":\"number\"},\"yaw\":{\"max\":180,\"min\":-180,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty spectra.\",\"missing\":\"All five fields are required.\",\"null\":\"Missing spectra cannot stand for zero spectra.\",\"zero\":\"Zero eigenvalues reduce the effective axes. An all-zero spectrum has no body. Zero angle means no rotation.\"}},\"fields\":{\"eigenvalues\":{\"meaning\":\"Relative spectrum of a nonnegative symmetric 3D tensor.\",\"unit\":\"Dimensionless relative eigenvalues\"},\"pitch\":{\"meaning\":\"Camera elevation.\",\"unit\":\"Degrees\"},\"roll\":{\"meaning\":\"In-plane camera rotation.\",\"unit\":\"Degrees\"},\"sharpness\":{\"meaning\":\"Drawing parameter for vertex sharpness on the rational surface.\",\"unit\":\"Dimensionless exponent\"},\"yaw\":{\"meaning\":\"Camera azimuth.\",\"unit\":\"Degrees\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "eigenvalues": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1.5
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1.5
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1.5
+              }
+            ]
+          },
+          "yaw": {
+            "type": "number",
+            "min": -180,
+            "max": 180
+          },
+          "pitch": {
+            "type": "number",
+            "min": -90,
+            "max": 90
+          },
+          "roll": {
+            "type": "number",
+            "min": -180,
+            "max": 180
+          },
+          "sharpness": {
+            "type": "number",
+            "min": 0.2,
+            "max": 6
+          }
+        },
+        "constraints": "The nonnegative spectrum may include zeros. A common nonzero scale preserves shape. Supply explicit angles and positive sharpness within the reference range.",
+        "states": {
+          "zero": "Zero eigenvalues reduce the effective axes. An all-zero spectrum has no body. Zero angle means no rotation.",
+          "null": "Missing spectra cannot stand for zero spectra.",
+          "missing": "All five fields are required.",
+          "empty": "Reject empty spectra."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "4b53d729ee41-p001-e6efd3b527:2",
+        "referenceSource": {
+          "id": "4b53d729ee41-p001-e6efd3b527:2",
+          "paper": "Glyphs for General Second-Order 2D and 3D Tensors",
+          "page": 1,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          283,
+          39,
+          424,
+          140
+        ],
+        "bundle": "bundles/cc43d91a3dba4167182d567ca3a283f4d8c949287a1d95fbeb52fb88ac1fbf51.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "general-tensor-spd",
+          "style": {
+            "values": {}
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "4a03c98a976332833de1d6fd0d0688af462946e3a17cfb73409f728a31a16740",
+        "imageSHA256": "af1ecca60c15e728666b4985680f7f7676271a4aa9c65882742e713783eb3727"
+      }
+    }
+  }
+}

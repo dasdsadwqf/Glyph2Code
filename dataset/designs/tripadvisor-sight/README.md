@@ -1,10 +1,10 @@
 # tripadvisor-sight
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/tripadvisor-sight/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/tripadvisor-sight/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `tripadvisor-sight` · **Catalog anchor** `8fe581446ea6-p005-7b923ca41d:1`
 
@@ -12,9 +12,9 @@ TripAdvisor^{N-D}: A Tourism-Inspired High-Dimensional Space Exploration Framewo
 
 **Drawing source**  [TripAdvisorGlyph.vue](TripAdvisorGlyph.vue)
 
-**Public record**  Open the full example field in [contract.json](public-example/contract.json). The record is too long to display here.
+**Public record**  See `variants.default.contract.example` in the [design record](design.json).
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

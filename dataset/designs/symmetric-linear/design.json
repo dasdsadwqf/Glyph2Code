@@ -1,0 +1,168 @@
+{
+  "designId": "symmetric-linear",
+  "description": {
+    "label": "2D tensor · Linear ellipse",
+    "checkedComponent": "SymmetricTensorGlyph.vue",
+    "verifiedInstances": 21,
+    "semantics": {
+      "summary": "Absolute eigenvalues determine ellipse axis lengths. Sign colors distinguish identically shaped tensors with different signs.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A unit-norm two-dimensional symmetric tensor drawn in the common eigenbasis using the specified surface construction."
+      },
+      "fields": {
+        "lambda1": {
+          "evidence": "paper",
+          "meaning": "Larger eigenvalue λ₁ in a unit Frobenius norm example. Historical inputs are registered to the paper's parameter grid.",
+          "unit": "Normalized spectral value"
+        },
+        "lambda2": {
+          "evidence": "paper",
+          "meaning": "Smaller eigenvalue λ₂ in the same unit-norm example, with sign retained.",
+          "unit": "Normalized spectral value"
+        },
+        "shape": {
+          "evidence": "implementation",
+          "meaning": "Select a method for drawing two-dimensional symmetric tensors from the original comparison.",
+          "unit": null
+        },
+        "symmetric.angle": {
+          "evidence": "inferred",
+          "meaning": "Polar angle of a sample on the unit circle in the paper's eigenvalue plane. Archived positions follow the parameter grid for λ₁=cos θ and λ₂=sin θ.",
+          "unit": "Degrees"
+        },
+        "symmetric.column": {
+          "evidence": "observed",
+          "meaning": "Sample position from left to right in one row of the original parameter grid.",
+          "unit": "Column index starting at 1"
+        },
+        "symmetric.row": {
+          "evidence": "observed",
+          "meaning": "Original parameter grid row index for positive semidefinite, indefinite and negative semidefinite cases.",
+          "unit": "Row index starting at 1"
+        },
+        "symmetric.sourceBounds": {
+          "evidence": "observed",
+          "meaning": "Pixel width and height of distinguishable color regions or outlines in the original frame for display calibration.",
+          "unit": "Display pixels"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Principal axis radii",
+          "evidence": "paper",
+          "fields": [
+            "lambda1",
+            "lambda2"
+          ],
+          "mapping": "Scale along the eigendirections by |λ₁| and |λ₂|. A single zero eigenvalue gives a degenerate line segment."
+        },
+        {
+          "channel": "Color and sign",
+          "evidence": "paper",
+          "fields": [
+            "lambda1",
+            "lambda2"
+          ],
+          "mapping": "The paper colors by the sign of the quadratic form h(p)=pᵀDp. Orange is positive and blue negative."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Different panels in the paper compare the same 21 constructed tensors. Corresponding grid cells repeat the same spectrum. Physical diffusion units are unknown.",
+          "role": "Shared spectrum samples"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "The SVG cross indicates the common fixed two-dimensional eigenbasis and scale. The grid's spectral angle determines sampling.",
+          "role": "Display axes"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "At λ₁=−λ₂ the shape is circular. Sign colors still distinguish directions. This is a limitation in the paper's comparison.",
+          "role": "Apparent rotational symmetry"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Superquadric Glyphs for Symmetric Second-Order Tensors",
+          "page": 3,
+          "figure": "1(a)"
+        },
+        {
+          "paper": "Superquadric Glyphs for Symmetric Second-Order Tensors",
+          "page": 3,
+          "figure": 1
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "symmetric-linear",
+        "options": {},
+        "example": {
+          "lambda1": 0.707106781,
+          "lambda2": 0.707106781
+        },
+        "encoding": "Show the two signed eigenvalues of a two-dimensional symmetric tensor using a linear ellipse.\nλ₁ is the horizontal eigenvalue. Set each horizontal and vertical semiaxis to 88 times the absolute value of the corresponding eigenvalue. If one is zero, collapse the shape to a segment on the other axis.\nλ₂ is the vertical eigenvalue. Together with λ₁ it determines the geometry of a linear ellipse, following the same sign-based style rules.\nUse a centered viewport −100 −95 200 190 with fixed dark gray reference axes. Use a drawing height of 190 and 720 points to form the solid shape. Use warm tones for positive values, blue for negative values and gray for two zeros. For opposite signs, overlay a positive-color cone on a blue base, with its spread determined by the square root of the absolute eigenvalue ratio. Clip it to the solid shape. Reference axes and clipping are fixed.\nScope. Row 1, column 1 of Fig. 1 in the paper shows a linear ellipse with horizontal and vertical semiaxes. Recover the signed eigenvalues from the authors' grid.\nAdditional rendering rules. Fill positive and negative regions with #ffa98b and #537dff, respectively. For a single-color fill, prefer blue if either value is negative and neutral gray #b7b7b7 if both are zero. Color contours by branch, using #f3987b for positive and #537dff for negative, both at width 2.4. Use #414141 for degenerate axis segments at width 2.75 and for reference axes at width 1.8.",
+        "input": "{ \"lambda1\": number; \"lambda2\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { lambda1: number; lambda2: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix horizontal and vertical eigenaxes. Offline sampling permits independent finite values in [−1,1], including equal axes and degeneracies. The paper illustrates example spectra in this display domain.\",\"fields\":{\"lambda1\":{\"max\":1,\"min\":-1,\"type\":\"number\"},\"lambda2\":{\"max\":1,\"min\":-1,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Shrink zero values per variant rules. Two zeros collapse the mark, retaining reference axes or a zero-length line.\"}},\"fields\":{\"lambda1\":{\"meaning\":\"Signed horizontal eigenvalue\",\"unit\":\"Normalized spectral value\"},\"lambda2\":{\"meaning\":\"Signed vertical eigenvalue\",\"unit\":\"Normalized spectral value\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "lambda1": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          },
+          "lambda2": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          }
+        },
+        "constraints": "Fix horizontal and vertical eigenaxes. Offline sampling permits independent finite values in [−1,1], including equal axes and degeneracies. The paper illustrates example spectra in this display domain.",
+        "states": {
+          "zero": "Shrink zero values per variant rules. Two zeros collapse the mark, retaining reference axes or a zero-length line.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e1a9ebb01b47-p003-41abb884bf:1",
+        "referenceSource": {
+          "id": "e1a9ebb01b47-p003-41abb884bf:1",
+          "paper": "Superquadric Glyphs for Symmetric Second-Order Tensors",
+          "page": 3,
+          "figure": 1,
+          "panel": "b, row 1, column 1"
+        },
+        "referenceRectangle": [
+          22,
+          267,
+          78,
+          323
+        ],
+        "bundle": "bundles/6d33bc58562acf5c25ac699314d442dcc0f3d3badec904575bb7e56646c4c44d.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "symmetric-linear",
+          "style": {
+            "shape": "linear"
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "3f26bd52380e202459c05f4aa195564ade7eaa9d428cf071f92f75cb9c49ce98",
+        "imageSHA256": "875f2cc0c97381a248469453cf49df6f8020dbf0ef0776a41a102adfe8c7a07f"
+      }
+    }
+  }
+}

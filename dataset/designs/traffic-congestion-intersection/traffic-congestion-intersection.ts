@@ -59,29 +59,29 @@ function contextOf(context:Display['context']={}) {
   require(array(lines)&&lines.length<=48&&lines.every(l=>l&&array(l.points)&&
     l.points.length>=2&&l.points.length<=100&&l.points.every(point)&&color(l.color)&&positive(l.width))&&
     array(labels)&&labels.length<=24&&labels.every(l=>l&&key(l.text)&&point(l.position)&&color(l.color)&&positive(l.size)),
-    '原窗地图或标签无效。');
+    'Invalid source map or labels.');
   return {lines,labels};
 }
 
 function validateRoads(roads:readonly Road[]) {
   require(array(roads)&&roads.length>=2&&roads.length<=12&&roads.every(r=>r&&key(r.id)&&
     finite(r.bearingDegrees)&&nullable(r.inboundVolume,nonnegative)&&nullable(r.inboundSpeedKmh,nonnegative)&&
-    array(r.outflows)&&r.outflows.length<roads.length),'路口方向或进流数据无效。');
+    array(r.outflows)&&r.outflows.length<roads.length),'Invalid intersection direction or inflow data.');
   const ids=new Set(roads.map(r=>r.id));
   require(ids.size===roads.length&&new Set(roads.map(r=>heading(r.bearingDegrees))).size===roads.length,
-    '道路方向和标识必须唯一。');
+    'Road directions and IDs must be unique.');
   for(const road of roads){
     const targets=new Set(road.outflows.map(f=>f?.to));
-    require(targets.size===road.outflows.length&&!targets.has(road.id),'出流去向必须唯一，且不支持掉头。');
+    require(targets.size===road.outflows.length&&!targets.has(road.id),'Outflow destinations must be unique. No U-turns.');
     require(road.outflows.every(f=>f&&ids.has(f.to)&&nullable(f.volumeShare,fraction)&&
-      nullable(f.speedKmh,nonnegative)&&nullable(f.normalizedEntropy,fraction)),'出流量、速度或归一熵无效。');
+      nullable(f.speedKmh,nonnegative)&&nullable(f.normalizedEntropy,fraction)),'Invalid outflow, speed or normalized entropy.');
   }
 }
 
 export function trafficIntersectionGeometry(input:TrafficIntersectionData) {
-  require(input?.inputKind==='record'||input?.inputKind==='display-proxy','输入来源无效。');
+  require(input?.inputKind==='record'||input?.inputKind==='display-proxy','Invalid input source.');
   const o=input.inputKind==='record'?input.options:input.display;
-  require(o&&point(o.frame)&&o.frame.every(positive)&&point(o.center),'路口画框无效。');
+  require(o&&point(o.frame)&&o.frame.every(positive)&&point(o.center),'Invalid intersection frame.');
   const common={inputKind:input.inputKind,frame:o.frame,center:o.center,unknown:[] as string[]};
   if(input.inputKind==='display-proxy'){
     const {background,guide,sectors,context}=input.display;
@@ -90,11 +90,11 @@ export function trafficIntersectionGeometry(input:TrafficIntersectionData) {
       ['inflow','outflow','entropy','scaffold'].includes(s.role)&&key(s.roadId)&&s.value===null&&
       finite(s.start)&&positive(s.sweep)&&s.sweep<180&&positive(s.inner)&&positive(s.outer)&&s.outer>s.inner&&
       (color(s.fill)||s.fill==='none')&&(!s.stroke||color(s.stroke)&&positive(s.strokeWidth))),
-    '归档的极坐标区间无效。');
+    'Invalid archived polar interval.');
     return {...common,background,guide,sectors,context:contextOf(context)};
   }
   const {center,radius,maxInboundVolume}=input.options;
-  require(positive(radius)&&nonnegative(maxInboundVolume)&&maxInboundVolume>0,'半径和进流标度必须大于零。');
+  require(positive(radius)&&nonnegative(maxInboundVolume)&&maxInboundVolume>0,'Radius and inflow scale must be positive.');
   const roads=input.record?.roads;
   validateRoads(roads);
   const byId=new Map(roads.map(r=>[r.id,r]));
@@ -115,7 +115,7 @@ export function trafficIntersectionGeometry(input:TrafficIntersectionData) {
     sectors.push({roadId:id,role:'scaffold',start,sweep:wedge,inner:radius*.56,outer:radius*1.23,
       fill:'none',stroke:'#d1d5d2',strokeWidth:Math.max(1,radius*.01),value:null});
     if(inboundVolume!==null&&inboundSpeedKmh!==null){
-      require(inboundVolume<=maxInboundVolume,'进流超出调用方标注的标度上限。');
+      require(inboundVolume<=maxInboundVolume,'Inflow exceeds the caller-specified scale limit.');
       add(id,'inflow',start,wedge,radius,radius*(1+.20*inboundVolume/maxInboundVolume),
         trafficSpeedColor(inboundSpeedKmh),inboundVolume);
     }

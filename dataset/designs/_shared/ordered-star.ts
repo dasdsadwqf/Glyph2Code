@@ -122,13 +122,13 @@ function readSourceAxes(axes: readonly OrderedStarSourceAxis[] | undefined): rea
   if (!Array.isArray(axes) || Array.from(axes).some(axis => !axis || !finiteTuple(axis.from, 2)
       || !finiteTuple(axis.to, 2) || !validColor(axis.color) || !Number.isFinite(axis.strokeWidth)
       || axis.strokeWidth <= 0 || !validDash(axis.dash))) {
-    throw Error('原图轴线须提供有效端点、描边颜色及线宽，虚线须提供两个正数。');
+    throw Error('Supply valid axis endpoints, stroke color and width. Dashed lines require two positive values.');
   }
   return axes;
 }
 
 function contextLayer(paint: OrderedStarSourceContext): Extract<SourceLayer, {kind: 'context'}> {
-  const invalid = () => Error('原图上下文须提供有效图元和绘制属性。');
+  const invalid = () => Error('Source context requires valid marks and drawing attributes.');
   const validOpacity = (opacity: number | undefined) =>
     opacity === undefined || (Number.isFinite(opacity) && opacity >= 0 && opacity <= 1);
   if (!paint || !paint.shape || (paint.fill === undefined && paint.stroke === undefined)
@@ -170,7 +170,7 @@ function contextLayer(paint: OrderedStarSourceContext): Extract<SourceLayer, {ki
 
 function sourcePaintLayers(d: OrderedStarData, axes: readonly OrderedStarSourceAxis[], showContour: boolean) {
   if (d.sourceContext !== undefined && !Array.isArray(d.sourceContext)) {
-    throw Error('原图上下文须为图元列表。');
+    throw Error('Source context must be a list of primitives.');
   }
   const contour: SourceLayer = {kind: 'contour', seqno: d.sourceContourSeqno};
   const layers: SourceLayer[] = axes.map((axis, index) => ({kind: 'axis', index, seqno: axis.seqno, axis}));
@@ -178,7 +178,7 @@ function sourcePaintLayers(d: OrderedStarData, axes: readonly OrderedStarSourceA
   if (layers.some(layer => layer.kind === 'context' || layer.seqno !== undefined)) {
     const orders = layers.map(layer => layer.seqno);
     if (orders.some(order => !Number.isSafeInteger(order) || order! < 0) || new Set(orders).size !== orders.length) {
-      throw Error('原图轴线、上下文和数据轮廓须有各自唯一的绘制顺序。');
+      throw Error('Assign distinct drawing orders to axes, context and data outlines.');
     }
     layers.sort((a, b) => a.seqno! - b.seqno!);
   }
@@ -191,24 +191,24 @@ export function orderedStarGeometry(d: OrderedStarData) {
   const scaled = dosfa || sourceOutline;
   const sourceAxes = sourceOutline ? readSourceAxes(d.sourceAxes) : undefined;
   let normalized=d.values;
-  if(scaled&&d.values.some(v=>typeof v!=='number'||!Number.isFinite(v)))throw Error('逐维数据须为有限数值。');
+  if(scaled&&d.values.some(v=>typeof v!=='number'||!Number.isFinite(v)))throw Error('Values must be finite in each dimension.');
   if(scaled&&d.valueDomains){
-    if(d.valueDomains.length!==n||d.valueDomains.some(v=>v.length!==2||!Number.isFinite(v[0])||!Number.isFinite(v[1])||v[1]<=v[0]))throw Error('每个词频维度需要有效的最小/最大范围。');
+    if(d.valueDomains.length!==n||d.valueDomains.some(v=>v.length!==2||!Number.isFinite(v[0])||!Number.isFinite(v[1])||v[1]<=v[0]))throw Error('Each term frequency dimension needs valid minimum and maximum values.');
     normalized=d.values.map((v,i)=>(v-d.valueDomains![i]![0])/(d.valueDomains![i]![1]-d.valueDomains![i]![0]));
   }
   if(scaled){
-    if(!n||normalized.some(v=>typeof v!=='number'||!Number.isFinite(v)||v<0||v>1))throw Error(dosfa&&d.valueDomains?'词频须位于各字段提供的范围内，空值不能作零处理。':'请输入有效的0–1逐维相对数值，空数据不能作零处理。');
-    if(![...d.center,...d.size,d.radius,d.strokeWidth,d.axisStrokeWidth??d.strokeWidth,d.rotation??0,d.verticalRatio??1].every(v=>typeof v==='number'&&Number.isFinite(v))||(d.verticalRatio??1)<=0||d.radius<=0||d.size.some(v=>v<=0)||d.strokeWidth<0||(d.axisStrokeWidth??d.strokeWidth)<0)throw Error('星形尺度、中心及线宽无效。');
-    if(d.axisOrder&&(d.axisOrder.length!==n||new Set(d.axisOrder).size!==n||d.axisOrder.some(v=>!Number.isInteger(v)||v<0||v>=n)))throw Error('轴顺序必须包含每个维度一次。');
-    if(d.axisAngles&&(d.axisAngles.length!==n||d.axisAngles.some(v=>!Number.isFinite(v))))throw Error('布局需为每个轴指定有效角度。');
-    if(d.visibleAxes&&(new Set(d.visibleAxes).size!==d.visibleAxes.length||d.visibleAxes.some(v=>!Number.isInteger(v)||v<0||v>=n)))throw Error('可见维度须为有效、无重复的维度编号。');
+    if(!n||normalized.some(v=>typeof v!=='number'||!Number.isFinite(v)||v<0||v>1))throw Error(dosfa&&d.valueDomains?'Term frequencies must fall within each field’s range. Null cannot count as zero.':'Enter relative values in 0–1 for each dimension. Missing data cannot count as zero.');
+    if(![...d.center,...d.size,d.radius,d.strokeWidth,d.axisStrokeWidth??d.strokeWidth,d.rotation??0,d.verticalRatio??1].every(v=>typeof v==='number'&&Number.isFinite(v))||(d.verticalRatio??1)<=0||d.radius<=0||d.size.some(v=>v<=0)||d.strokeWidth<0||(d.axisStrokeWidth??d.strokeWidth)<0)throw Error('Invalid star scale, center or stroke width.');
+    if(d.axisOrder&&(d.axisOrder.length!==n||new Set(d.axisOrder).size!==n||d.axisOrder.some(v=>!Number.isInteger(v)||v<0||v>=n)))throw Error('Axis order must include each dimension once.');
+    if(d.axisAngles&&(d.axisAngles.length!==n||d.axisAngles.some(v=>!Number.isFinite(v))))throw Error('Specify a valid angle per axis.');
+    if(d.visibleAxes&&(new Set(d.visibleAxes).size!==d.visibleAxes.length||d.visibleAxes.some(v=>!Number.isInteger(v)||v<0||v>=n)))throw Error('Visible dimensions require valid unique IDs.');
   }
   if(quality){
-    if(n!==6||d.values.some(v=>!Number.isFinite(v)))throw new Error('请输入六个有限数值；本图为六轴。');
-    if(!Number.isFinite(d.radius)||d.radius<=0||d.center.some(v=>!Number.isFinite(v)))throw new Error('星形半径和中心无效。');
-    if(d.axisAngles&&(d.axisAngles.length!==n||d.axisAngles.some(v=>!Number.isFinite(v))))throw new Error('每个维度需要一个有效轴角度。');
-    if(d.axisOrder&&(d.axisOrder.length!==n||new Set(d.axisOrder).size!==n||d.axisOrder.some(v=>!Number.isInteger(v)||v<0||v>=n)))throw new Error('轴顺序必须是各维度的无重复排列。');
-    if(d.labels&&d.labels.length!==n)throw new Error('标签数量应与维度一致。');
+    if(n!==6||d.values.some(v=>!Number.isFinite(v)))throw new Error('Enter six finite values for the six axes.');
+    if(!Number.isFinite(d.radius)||d.radius<=0||d.center.some(v=>!Number.isFinite(v)))throw new Error('Invalid star radius or center.');
+    if(d.axisAngles&&(d.axisAngles.length!==n||d.axisAngles.some(v=>!Number.isFinite(v))))throw new Error('Each dimension needs a valid axis angle.');
+    if(d.axisOrder&&(d.axisOrder.length!==n||new Set(d.axisOrder).size!==n||d.axisOrder.some(v=>!Number.isInteger(v)||v<0||v>=n)))throw new Error('Axis order must be a permutation of the dimensions without duplicates.');
+    if(d.labels&&d.labels.length!==n)throw new Error('Label count must match dimension count.');
   }
   let axes=d.values.map((_,i)=>{
     const index=quality||scaled?(d.axisOrder?.[i]??i):i,source=scaled?normalized:d.values,value=Number.isFinite(source[index])?Math.max(0,Math.min(1,source[index]!)):0;

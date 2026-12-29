@@ -19,7 +19,7 @@ const arcs = computed(() => {
 </script>
 
 <template>
-  <svg class="semantic-glyph" viewBox="-49 -46 98 191" role="img" aria-label="Tender 方向差">
+  <svg class="semantic-glyph" viewBox="-49 -46 98 191" role="img" aria-label="Tender orientation difference">
     <defs>
       <linearGradient :id="gradient" gradientUnits="userSpaceOnUse" x1="0" y1="49" x2="0" y2="143">
         <stop offset="0" stop-color="#18866b" />

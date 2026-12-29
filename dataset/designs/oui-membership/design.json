@@ -1,0 +1,282 @@
+{
+  "designId": "oui-membership",
+  "description": {
+    "label": "Oui · Algorithm combination",
+    "checkedComponent": "OuiMembershipGlyph.vue",
+    "verifiedInstances": 8,
+    "semantics": {
+      "summary": "A row of dots in fixed positions represents a set of outlier detection algorithms.",
+      "entity": {
+        "evidence": "paper",
+        "text": "An algorithm or combination of algorithms in one row of an outlier detection matrix."
+      },
+      "fields": {
+        "algorithmIds": {
+          "evidence": "paper",
+          "meaning": "Ordered identifiers assigning a fixed column to each algorithm.",
+          "unit": null
+        },
+        "originalOutlierMetrics": {
+          "evidence": "unknown",
+          "meaning": "Actual algorithm names, data points, outlier scores, thresholds and counts.",
+          "unit": null
+        },
+        "record.members": {
+          "evidence": "paper",
+          "meaning": "Set of algorithms covered by this row.",
+          "unit": null
+        },
+        "sourceEvidence.sourceExclusivity": {
+          "evidence": "paper",
+          "meaning": "The original system distinguishes ordinary intersections from strictly exclusive intersections. Current component instances cover only confirmed display rules.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Dot column position",
+          "evidence": "paper",
+          "fields": [
+            "algorithmIds"
+          ],
+          "mapping": "Columns follow algorithm order."
+        },
+        {
+          "channel": "Two dot sizes",
+          "evidence": "paper",
+          "fields": [
+            "record.members"
+          ],
+          "mapping": "In Fig. 2, members of a combination appear as larger filled circles and nonmembers as small filled circles."
+        },
+        {
+          "channel": "Exclusive mode in the original system",
+          "evidence": "paper",
+          "fields": [
+            "sourceEvidence.sourceExclusivity"
+          ],
+          "mapping": "In the paper's exclusive mode, white centers with black outlines can indicate that other algorithms are outside the set. Any exclusive membership semantics unconfirmed in the current example remain unknown."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Row highlights, interaction arrows and some annotation borders in the source do not encode algorithm membership.",
+          "role": "Matrix highlights and illustrative boxes"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Oui! Outlier Interpretation on Multi-dimensional Data via Visual Analytics",
+          "page": 5,
+          "figure": 2,
+          "pdfSha256": "bcbb86ca1aca45924496d2ebb133dc263fbe636ce7fb51abf1a1321fbfd93339"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "oui-membership",
+        "propsType": "{ record: { \"id\": \"demo\"; \"members\": Array<\"A\" | \"B\" | \"C\"> | null } | null; context: { algorithmIds: Array<\"A\" | \"B\" | \"C\"> }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "id": "demo",
+            "members": [
+              "A",
+              "B"
+            ]
+          },
+          "context": {
+            "algorithmIds": [
+              "B",
+              "C",
+              "A"
+            ]
+          }
+        },
+        "domain": {
+          "constraints": "The algorithm domain and member set each exclude duplicates. The latter is a subset of the former. Test the inclusion patterns of A, B and C in the paper.",
+          "fields": {
+            "record": {
+              "fields": {
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "demo"
+                  ]
+                },
+                "members": {
+                  "items": {
+                    "type": "enum",
+                    "values": [
+                      "A",
+                      "B",
+                      "C"
+                    ]
+                  },
+                  "maxItems": 3,
+                  "minItems": 0,
+                  "nullable": true,
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              },
+              "nullable": true,
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {
+                "algorithmIds": {
+                  "items": {
+                    "type": "enum",
+                    "values": [
+                      "A",
+                      "B",
+                      "C"
+                    ]
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              }
+            }
+          },
+          "states": {
+            "empty": "An empty set means known absence of members. The algorithm domain is nonempty.",
+            "missing": "Supply algorithm order and combination record keys.",
+            "null": "Retain unknown status when the record or member set is null.",
+            "zero": "Use a small dot per column for known absence of members."
+          }
+        },
+        "fields": {
+          "context.algorithmIds": {
+            "meaning": "Three ordered algorithms under comparison.",
+            "unit": "Ordered algorithm labels"
+          },
+          "record": {
+            "meaning": "Combination record and its algorithm members.",
+            "unit": "Membership set"
+          }
+        },
+        "encoding": "Use large disks and small dots in a fixed order to show membership in a combination of algorithms.\nMap inputs in order to columns at a fixed step.\nDraw a large solid disk for a member and a small dot for a nonmember. Do not infer column membership when unknown.\nSpace the three columns equally. External algorithm labels, hollow dots in exclusive mode and neighboring marks belong to the surrounding scene or a separate mode.\nThe following rendering rules take precedence over the summary. Use a 256×256 display window. Use design coordinates on the root SVG with xMidYMid meet for uniform centered scaling. Set viewBox to −5.711792 −5.711792 31.984131 11.423584. Follow context.algorithmIds order. Start centers at (0,0) and move right by 10.280273 per column. Use large disk radius 4.283447, small dot radius 0.856689, fill and stroke #545454 and stroke width 0.856689. For null record or members retain an empty SVG without dots or question marks. Draw three small dots for a known empty array."
+      },
+      "domain": {
+        "fields": {
+          "algorithmIds": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          },
+          "record": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "demo"
+                ]
+              },
+              "members": {
+                "type": "array",
+                "items": {
+                  "type": "enum",
+                  "values": [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 3,
+                "nullable": true,
+                "uniqueItems": true
+              }
+            },
+            "nullable": true
+          }
+        },
+        "states": {
+          "zero": "Use a small dot per column for known absence of members.",
+          "null": "Retain unknown status when the record or member set is null.",
+          "missing": "Supply algorithm order and combination record keys.",
+          "empty": "An empty set means known absence of members. The algorithm domain is nonempty."
+        },
+        "constraints": "The algorithm domain and member set each exclude duplicates. The latter is a subset of the former. Test the inclusion patterns of A, B and C in the paper."
+      },
+      "reference": {
+        "frozenAnchor": "bcbb86ca1aca-p005-579f4b224a:1",
+        "referenceSource": {
+          "id": "bcbb86ca1aca-p005-579f4b224a:1",
+          "paper": "Oui! Outlier Interpretation on Multi-dimensional Data via Visual Analytics",
+          "page": 5,
+          "figure": 2,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          92,
+          43,
+          170,
+          71
+        ],
+        "bundle": "bundles/06d3ae013ad02919e2d4bc1ec90fc485d4da80af89a1dc9d48d5c244b8735af5.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "oui-membership",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "layout": {
+                "origin": [
+                  0,
+                  0
+                ],
+                "step": [
+                  10.2802734375,
+                  0
+                ]
+              },
+              "style": {
+                "memberRadius": 4.283447265625,
+                "nonMemberRadius": 0.856689453125,
+                "memberFill": "#545454",
+                "nonMemberFill": "#545454",
+                "strokeColor": "#545454",
+                "strokeWidth": 0.8566893935203552,
+                "background": "#ffffff",
+                "padding": 1
+              },
+              "sourceViewport": null
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ae1f74f79148b7f1f164c8d85c384062598f1981e30d85fe90495e7f6247c5b6",
+        "imageSHA256": "17561a39fce636f907db78eefbea53dca56f13d76706b58ddcfeb2b2f979b849",
+        "recordKeys": [
+          "algorithmIds",
+          "record"
+        ]
+      }
+    }
+  }
+}

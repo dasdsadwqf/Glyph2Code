@@ -25,7 +25,7 @@ const viewport = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="viewport.join(' ')" role="img" aria-label="会议议程 glyph">
+  <svg :viewBox="viewport.join(' ')" role="img" aria-label="Meeting agenda glyph">
     <rect :x="viewport[0]" :y="viewport[1]" :width="viewport[2]" :height="viewport[3]" :fill="data.background" />
     <g :transform="`translate(${data.anchor.join(' ')})`">
       <g v-for="(bar,i) in bars" :key="i" :transform="`translate(${bar.x} 0)`" data-agenda-topic="">

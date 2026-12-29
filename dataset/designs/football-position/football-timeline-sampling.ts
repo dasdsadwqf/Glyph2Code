@@ -46,7 +46,7 @@ export function sampledFootballTimelinePaths(frame: Pair, sampling: FootballTime
       !/^#[\da-f]{6}$/i.test(style.color) || !unit(style.opacity) || !unit(style.intervalOpacity) ||
       style.tickFractions.length>64 || !style.tickFractions.every(unit) ||
       !style.intervals.every(v=>pair(v)&&v.every(unit)&&range(v))) {
-    throw new Error('来源时间线的采样位置、图元或归一化区间无效');
+    throw new Error('Invalid source timeline sample position, mark or normalized interval');
   }
   const [timeStart,timeEnd]=marks.nativeTimeEndpoints;
   const [top,bottom]=marks.playingBarBandY;
@@ -69,7 +69,7 @@ export function sampledFootballTimelinePaths(frame: Pair, sampling: FootballTime
   const x0=Math.floor(originX)-1,y0=Math.floor(originY)-1;
   const columns=Math.ceil(originX+(width-1)*sx)+2-x0;
   const rows=Math.ceil(originY+(height-1)*sy)+2-y0;
-  if (columns*rows>1_048_576) throw new Error('来源时间线采样范围过大');
+  if (columns*rows>1_048_576) throw new Error('Source timeline sampling range too large');
   const native=new Uint8Array(columns*rows*3);
   const paint=[1,3,5].map(i=>Number.parseInt(style.color.slice(i,i+2),16));
   for(let y=0;y<rows;y++) {

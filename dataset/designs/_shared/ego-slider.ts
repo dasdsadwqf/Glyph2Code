@@ -1,5 +1,5 @@
 export const densityColors = ['#fafafc', '#dadaeb', '#bcbddc', '#9d9ac8', '#7b7bb2', '#6a52a2', '#57368f', '#422877'] as const;
-export const alterNames = ['新增', '变弱', '不变', '增强'] as const;
+export const alterNames = ['Added', 'Weakened', 'Unchanged', 'Strengthened'] as const;
 export const alterColors = ['#a2cd40', '#80b1d3', '#c9c9ca', '#f47f72'] as const;
 export const egoCore = 10;
 export const egoSquare = 40;

@@ -1,0 +1,626 @@
+{
+  "designId": "cope-cooccurrence",
+  "description": {
+    "label": "COPE · Co-occurrence time series",
+    "checkedComponent": "CopeGlyph.vue",
+    "verifiedInstances": 53,
+    "semantics": {
+      "summary": "COPE uses a vertical time sequence of colored horizontal bars, a gray disk, and an orange arc to show how attributes at one location change and how they co-occur with those at the target location.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One co-occurrence pattern between a location and the target under selected event conditions and temporal relationships. The list may also include the target itself."
+      },
+      "fields": {
+        "data.barHeight": {
+          "evidence": "implementation",
+          "meaning": "Displayed height of time bars.",
+          "unit": "Source raster pixels"
+        },
+        "data.bars[].length": {
+          "evidence": "inferred",
+          "meaning": "Original displayed bar length normalized by the fitted scale. A 0 in an empty slot is a rendering placeholder.",
+          "unit": "0–1 display ratio"
+        },
+        "data.bars[].range": {
+          "evidence": "observed",
+          "meaning": "Low, medium, or high color category read from the original bar. Leave empty if unreadable.",
+          "unit": null
+        },
+        "data.bars[].row": {
+          "evidence": "observed",
+          "meaning": "Original vertical time order and measured row positions. Actual row times are unknown.",
+          "unit": "Source raster pixels"
+        },
+        "data.center": {
+          "evidence": "observed",
+          "meaning": "Circle center in the historical measurement path.",
+          "unit": "Source raster pixels"
+        },
+        "data.darkness": {
+          "evidence": "inferred",
+          "meaning": "Darkness estimated from the original disk color, with 0 white and 1 black.",
+          "unit": "0–1 display grayscale"
+        },
+        "data.display.barHeight": {
+          "evidence": "implementation",
+          "meaning": "Displayed height of time bars.",
+          "unit": "Source raster pixels"
+        },
+        "data.display.bars[].censored": {
+          "evidence": "observed",
+          "meaning": "Flags a row whose actual displayed endpoint extends beyond the original viewport.",
+          "unit": null
+        },
+        "data.display.bars[].range": {
+          "evidence": "observed",
+          "meaning": "Discernible original bar color category, empty if unreadable.",
+          "unit": null
+        },
+        "data.display.bars[].row": {
+          "evidence": "observed",
+          "meaning": "Visible row position aligned to the fixed source raster.",
+          "unit": "Source raster pixels"
+        },
+        "data.display.bars[].visiblePrefixWidth": {
+          "evidence": "observed",
+          "meaning": "Discernible left-hand length of a row clipped on the right.",
+          "unit": "Source raster pixels"
+        },
+        "data.display.bars[].width": {
+          "evidence": "observed",
+          "meaning": "Observable full display width. Leave empty if occluded or extending beyond the right edge.",
+          "unit": "Source raster pixels"
+        },
+        "data.display.center": {
+          "evidence": "observed",
+          "meaning": "Position of the gray disk in the source raster.",
+          "unit": "Source raster pixels"
+        },
+        "data.display.clipToFrame": {
+          "evidence": "implementation",
+          "meaning": "Specify fixed-window clipping for the source display proxy.",
+          "unit": null
+        },
+        "data.display.darkness": {
+          "evidence": "inferred",
+          "meaning": "Darkness estimated from the visible gray disk, with 0 white and 1 black.",
+          "unit": "0–1 display grayscale"
+        },
+        "data.display.frame": {
+          "evidence": "implementation",
+          "meaning": "Fixed reference frame for display proxies.",
+          "unit": "Reference window pixels"
+        },
+        "data.display.radius": {
+          "evidence": "observed",
+          "meaning": "Measurable gray disk radius, nullable if unknown.",
+          "unit": "Source raster pixels"
+        },
+        "data.display.ringFraction": {
+          "evidence": "inferred",
+          "meaning": "Fraction of circumference estimated from a discernible arc in the source raster. Leave empty if unmeasurable.",
+          "unit": "0–1 circumference fraction"
+        },
+        "data.display.ringWidth": {
+          "evidence": "observed",
+          "meaning": "Measurable stroke width of the original ring segment.",
+          "unit": "Source raster pixels"
+        },
+        "data.display.stemStart": {
+          "evidence": "observed",
+          "meaning": "Vertical stem start estimated from the source raster.",
+          "unit": "Source raster pixels"
+        },
+        "data.display.stemWidth": {
+          "evidence": "implementation",
+          "meaning": "Displayed stem stroke width.",
+          "unit": "Source raster pixels"
+        },
+        "data.display.transform": {
+          "evidence": "implementation",
+          "meaning": "Scale and translation from source raster coordinates to the fixed reference window.",
+          "unit": null
+        },
+        "data.frame": {
+          "evidence": "implementation",
+          "meaning": "Preview bounds for the historical measurement path.",
+          "unit": "Source raster pixels"
+        },
+        "data.inputKind": {
+          "evidence": "implementation",
+          "meaning": "Distinguish new raw records from display proxies retaining occlusion and cropping.",
+          "unit": null
+        },
+        "data.lengthScale": {
+          "evidence": "implementation",
+          "meaning": "Original fitted scale converting legacy normalized bar lengths back to display widths.",
+          "unit": "Source raster pixels"
+        },
+        "data.options.circleScale": {
+          "evidence": "implementation",
+          "meaning": "Caller’s choice of radius or area for target-relative strength. The original transfer function was not recovered.",
+          "unit": null
+        },
+        "data.options.distanceDomain": {
+          "evidence": "implementation",
+          "meaning": "Numeric domain mapping supplied distance to grayscale.",
+          "unit": null
+        },
+        "data.options.thresholds": {
+          "evidence": "implementation",
+          "meaning": "Low and high thresholds in the same attribute units.",
+          "unit": null
+        },
+        "data.options.valueDomain": {
+          "evidence": "implementation",
+          "meaning": "Domain mapping a record’s attribute value to displayed bar length.",
+          "unit": null
+        },
+        "data.presentation.layout": {
+          "evidence": "implementation",
+          "meaning": "Time spacing, maximum gray disk radius, bar length, padding, and other rendering dimensions for new records.",
+          "unit": "Preview pixels"
+        },
+        "data.presentation.style": {
+          "evidence": "implementation",
+          "meaning": "Colors of the background, vertical stem, and orange ring.",
+          "unit": null
+        },
+        "data.radiusScale": {
+          "evidence": "implementation",
+          "meaning": "Scale converting legacy relative radii back to display radii.",
+          "unit": "Source raster pixels"
+        },
+        "data.record.distance": {
+          "evidence": "implementation",
+          "meaning": "Caller-supplied distance to the target in the same units as the specified distance domain.",
+          "unit": null
+        },
+        "data.record.id": {
+          "evidence": "implementation",
+          "meaning": "Location record ID available for new data. This ID was not recovered for the original scene.",
+          "unit": null
+        },
+        "data.record.label": {
+          "evidence": "implementation",
+          "meaning": "Optional location name in new data. Legible source text is retained only as provenance.",
+          "unit": null
+        },
+        "data.record.relativeToLocation": {
+          "evidence": "implementation",
+          "meaning": "Caller-supplied co-occurrence strength relative to the local event set.",
+          "unit": "0–1 strength"
+        },
+        "data.record.relativeToTarget": {
+          "evidence": "implementation",
+          "meaning": "Caller-supplied co-occurrence strength relative to the target event set.",
+          "unit": "0–1 strength"
+        },
+        "data.record.series[].time": {
+          "evidence": "implementation",
+          "meaning": "Unique time-step identifiers rendered in input order. The source window’s actual date sequence was not recovered.",
+          "unit": null
+        },
+        "data.record.series[].value": {
+          "evidence": "implementation",
+          "meaning": "Raw attribute value for the time step. Units depend on the attribute. Handle null separately.",
+          "unit": null
+        },
+        "data.relativeRadius": {
+          "evidence": "inferred",
+          "meaning": "Observed display radius normalized by the original fitted frame scale.",
+          "unit": "0–1 display ratio"
+        },
+        "data.ringFraction": {
+          "evidence": "inferred",
+          "meaning": "Circumference fraction estimated from original orange pixels for clockwise arc sweep.",
+          "unit": "0–1 circumference fraction"
+        },
+        "data.ringWidth": {
+          "evidence": "observed",
+          "meaning": "Displayed ring segment stroke width.",
+          "unit": "Source raster pixels"
+        },
+        "data.stemStart": {
+          "evidence": "observed",
+          "meaning": "Historical stem origin.",
+          "unit": "Source raster pixels"
+        },
+        "data.stemWidth": {
+          "evidence": "implementation",
+          "meaning": "Displayed stem stroke width.",
+          "unit": "Source raster pixels"
+        },
+        "record.dailyAqi[].value": {
+          "evidence": "implementation",
+          "unit": "AQI, dimensionless",
+          "meaning": "Editable current and previous daily AQI. Compute ratios for consecutive days. Keep an empty slot if data are missing, days are nonconsecutive, or the preceding value is zero."
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Top-to-bottom row position",
+          "evidence": "paper",
+          "fields": [
+            "data.bars[].row",
+            "data.display.bars[].row",
+            "data.record.series[].time"
+          ],
+          "mapping": "The paper’s vertical axis represents time, one row per step. Arrange new records in sequence."
+        },
+        {
+          "channel": "Horizontal length",
+          "evidence": "paper",
+          "fields": [
+            "data.bars[].length",
+            "data.lengthScale",
+            "data.display.bars[].width",
+            "data.display.bars[].visiblePrefixWidth",
+            "data.record.series[].value",
+            "data.options.valueDomain"
+          ],
+          "mapping": "Bar length encodes the time step’s attribute value. Historical inputs retain only measurable lengths, including the discernible left portions of cropped bars."
+        },
+        {
+          "channel": "Discrete time bar color",
+          "evidence": "paper",
+          "fields": [
+            "data.bars[].range",
+            "data.display.bars[].range",
+            "data.record.series[].value",
+            "data.options.thresholds"
+          ],
+          "mapping": "Blue, pale yellow, and red indicate low, medium, and high ranges. Classify new values as at or below the low threshold, above low through high inclusive, or above high."
+        },
+        {
+          "channel": "Disk size",
+          "evidence": "paper",
+          "fields": [
+            "data.relativeRadius",
+            "data.radiusScale",
+            "data.display.radius",
+            "data.record.relativeToTarget",
+            "data.options.circleScale"
+          ],
+          "mapping": "Figure 7 maps co-occurrence strength relative to the target location to disk size. New records may use radius or area."
+        },
+        {
+          "channel": "Gray disk lightness",
+          "evidence": "paper",
+          "fields": [
+            "data.darkness",
+            "data.display.darkness",
+            "data.record.distance",
+            "data.options.distanceDomain"
+          ],
+          "mapping": "Darker disks indicate closer proximity to the target. The exact original distance-to-grayscale calibration is unknown."
+        },
+        {
+          "channel": "Clockwise sweep of the orange ring",
+          "evidence": "paper",
+          "fields": [
+            "data.ringFraction",
+            "data.display.ringFraction",
+            "data.record.relativeToLocation"
+          ],
+          "mapping": "The legend describes strength relative to the corresponding location. The denominator notation in the text makes this interpretation ambiguous. Source measurements retain the sweep. New records explicitly supply local relative strength."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "The vertical stem connects time rows to the lower disk. Orange ring width serves layout.",
+          "role": "Vertical stem and ring stroke width"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "These contextual elements can obscure, clip, or intrude into an individual location glyph.",
+          "role": "Red comparison frame, yellow annotations, projection viewport, and neighboring columns"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Original source values, row times, event counts, and calibration were not recovered. Location names remain legible in some windows.",
+          "role": "Original location data by row"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "COPE: Interactive Exploration of Co-Occurrence Patterns in Spatial Time Series",
+          "page": 4,
+          "figure": null
+        },
+        {
+          "paper": "COPE: Interactive Exploration of Co-Occurrence Patterns in Spatial Time Series",
+          "page": 7,
+          "figure": 7
+        },
+        {
+          "paper": "COPE: Interactive Exploration of Co-Occurrence Patterns in Spatial Time Series",
+          "page": 8,
+          "figure": 8,
+          "panel": "a"
+        },
+        {
+          "paper": "COPE: Interactive Exploration of Co-Occurrence Patterns in Spatial Time Series",
+          "page": 9,
+          "figure": 9
+        },
+        {
+          "paper": "COPE: Interactive Exploration of Co-Occurrence Patterns in Spatial Time Series",
+          "page": 10,
+          "figure": 10
+        },
+        {
+          "paper": "COPE: Interactive Exploration of Co-Occurrence Patterns in Spatial Time Series",
+          "page": 11,
+          "figure": 12
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "cope-cooccurrence",
+        "propsType": "{ record: { \"id\": \"example\"; \"series\": Array<{ \"time\": \"T1\" | \"T2\" | \"T3\" | \"T4\"; \"value\": number | null }> | null; \"relativeToTarget\": number | null; \"relativeToLocation\": number | null; \"distance\": number | null }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "id": "example",
+            "series": [
+              {
+                "time": "T1",
+                "value": 66
+              },
+              {
+                "time": "T2",
+                "value": 17
+              },
+              {
+                "time": "T3",
+                "value": 42
+              },
+              {
+                "time": "T4",
+                "value": 91
+              }
+            ],
+            "relativeToTarget": 0.29,
+            "relativeToLocation": 0.62,
+            "distance": 54
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Time labels must be unique and ordered T1, T2, T3, T4. Time points may be omitted. Supply the intensities relative to the target and to the location separately. The paper describes the denominators in different ways. This task tests only the visual channels. Thresholds, display ranges and the four-slot limit come from the frozen evaluation configuration.",
+          "fields": {
+            "record": {
+              "fields": {
+                "distance": {
+                  "max": 100,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                },
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "example"
+                  ]
+                },
+                "relativeToLocation": {
+                  "max": 1,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                },
+                "relativeToTarget": {
+                  "max": 1,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                },
+                "series": {
+                  "items": {
+                    "fields": {
+                      "time": {
+                        "type": "enum",
+                        "values": [
+                          "T1",
+                          "T2",
+                          "T3",
+                          "T4"
+                        ]
+                      },
+                      "value": {
+                        "max": 100,
+                        "min": 0,
+                        "nullable": true,
+                        "type": "number"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "maxItems": 4,
+                  "minItems": 0,
+                  "nullable": true,
+                  "orderedKeys": [
+                    "time"
+                  ],
+                  "sampleWithoutReplacement": true,
+                  "type": "array",
+                  "uniqueBy": [
+                    "time"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "An empty time array means a known absence of time-series data, distinct from an unknown series.",
+            "missing": "A record must specify the series and three statistics.",
+            "null": "null denotes an unknown value, which may include the whole time series or a single time step.",
+            "zero": "Zero at the lower threshold gives zero length. Zero distance gives the darkest shade. Zero co-occurrence intensity collapses the corresponding geometry."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Ordered time series, two co-occurrence intensities and distance for one location.",
+            "unit": "Illustrative counts, 0–1 fractions and relative distance"
+          }
+        },
+        "encoding": "Plot a time series of co-occurrences for a target location, distinguishing strength relative to the target, strength relative to the location itself, and spatial distance.\nArrange time bars in the supplied order. Bar length increases with normalized value and thresholds determine color. Circle radius increases with relative strength for the target. Greater distance gives a lighter color. The orange ring sweep increases with local relative strength.\nPlace time bars from top to bottom to the right of a vertical stem and show the summary in a disk and ring below. Use a common layout for all visual parameters. Do not parse time labels. Preserve the caller’s bar order. Swapping unique time labels leaves the display unchanged if bar positions and values are fixed.\nAdditional rendering rules. Bin raw values as low ≤25 in #8dadd0, medium (25,70] in #ffffd6, and high >70 in #e57b76. Use common viewBox units for position and length. Fixed calibration {\"options\":{\"valueDomain\":[0,100],\"thresholds\":[25,70],\"distanceDomain\":[0,100],\"circleScale\":\"radius\"},\"presentation\":{\"layout\":{\"stemX\":65,\"barStartY\":12,\"barStep\":14,\"barHeight\":7,\"stemWidth\":3,\"radiusMax\":23,\"ringWidth\":5,\"barMaxLength\":61,\"bottomGap\":8,\"padding\":4},\"style\":{\"background\":\"#ffffff\",\"stemColor\":\"#cfcfcf\",\"ringColor\":\"#ef8961\"}}} The host output size is 256 pixels. Fit a dynamic SVG viewBox tightly to the content. Local units are independent of screen pixels. Center row i at 12+14i starting with i=0. Set the rectangle’s left edge at x=65. Use disk center x=65, y=12+14×max(row count−1,0)+3.5+8+23+5. Run the stem from y=8.5 to the disk center. Use radius 23×relativeToTarget and grayscale round(255×distance/100). Place a ring of width 5 immediately outside the disk, sweeping relativeToLocation turns clockwise from the top. Skip marks for null values but reserve their bar rows. Use the bounding union of the stem including its width, visible bars, disk, and any ring actually present, bounding partial rings as full circles. Add 4 units on each side and center with uniform scaling. The host provides a white canvas. The component draws no full-frame background."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "example"
+                ]
+              },
+              "series": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "time": {
+                      "type": "enum",
+                      "values": [
+                        "T1",
+                        "T2",
+                        "T3",
+                        "T4"
+                      ]
+                    },
+                    "value": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 100,
+                      "nullable": true
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 4,
+                "nullable": true,
+                "uniqueBy": [
+                  "time"
+                ],
+                "sampleWithoutReplacement": true,
+                "orderedKeys": [
+                  "time"
+                ]
+              },
+              "relativeToTarget": {
+                "type": "number",
+                "min": 0,
+                "max": 1,
+                "nullable": true
+              },
+              "relativeToLocation": {
+                "type": "number",
+                "min": 0,
+                "max": 1,
+                "nullable": true
+              },
+              "distance": {
+                "type": "number",
+                "min": 0,
+                "max": 100,
+                "nullable": true
+              }
+            }
+          }
+        },
+        "states": {
+          "zero": "Zero at the lower threshold gives zero length. Zero distance gives the darkest shade. Zero co-occurrence intensity collapses the corresponding geometry.",
+          "null": "null denotes an unknown value, which may include the whole time series or a single time step.",
+          "missing": "A record must specify the series and three statistics.",
+          "empty": "An empty time array means a known absence of time-series data, distinct from an unknown series."
+        },
+        "constraints": "Time labels must be unique and ordered T1, T2, T3, T4. Time points may be omitted. Supply the intensities relative to the target and to the location separately. The paper describes the denominators in different ways. This task tests only the visual channels. Thresholds, display ranges and the four-slot limit come from the frozen evaluation configuration."
+      },
+      "reference": {
+        "frozenAnchor": "bdd2f24e40ee-p007-ea61220928:1",
+        "referenceSource": {
+          "id": "bdd2f24e40ee-p007-ea61220928:1",
+          "paper": "COPE: Interactive Exploration of Co-Occurrence Patterns in Spatial Time Series",
+          "page": 7,
+          "figure": 7,
+          "panel": "encoding example"
+        },
+        "referenceRectangle": [
+          21,
+          24,
+          82,
+          179
+        ],
+        "bundle": "bundles/f08203f59d77b0ed94a2fbaa202b1f89d8c72ebae15096ad1a525d8b1454a78e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "cope-cooccurrence",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "options": {
+                "valueDomain": [
+                  0,
+                  100
+                ],
+                "thresholds": [
+                  25,
+                  70
+                ],
+                "distanceDomain": [
+                  0,
+                  100
+                ],
+                "circleScale": "radius"
+              },
+              "display": null,
+              "presentation": {
+                "layout": {
+                  "stemX": 65,
+                  "barStartY": 12,
+                  "barStep": 14,
+                  "barHeight": 7,
+                  "stemWidth": 3,
+                  "radiusMax": 23,
+                  "ringWidth": 5,
+                  "barMaxLength": 61,
+                  "bottomGap": 8,
+                  "padding": 4
+                },
+                "style": {
+                  "background": "#ffffff",
+                  "stemColor": "#cfcfcf",
+                  "ringColor": "#ef8961"
+                }
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "bca193dae542277cd8caaf3048948df92e004d4a8fc136cc96e5910849aaf336",
+        "imageSHA256": "3a71a433fb462b632da3a6ec34d680774a3391f7de86a2d2ed93fe8e66c80db7",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

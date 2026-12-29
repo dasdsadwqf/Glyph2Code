@@ -1,18 +1,18 @@
 # paired-occurrence-ribbons
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/paired-occurrence-ribbons/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/paired-occurrence-ribbons/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `paired-occurrence-ribbons` · **Catalog anchor** `b5933bfb0f02-p006-d514c54b0c:1`
 
-Visualizing Co-occurrence of Events in Populations of Viral Genome Sequences, p. 6, Fig. 3, panel 独立说明图
+Visualizing Co-occurrence of Events in Populations of Viral Genome Sequences, p. 6, Fig. 3, panel standalone illustration
 
 **Drawing source**  [PairedOccurrenceGlyph.vue](PairedOccurrenceGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -42,7 +42,7 @@ Visualizing Co-occurrence of Events in Populations of Viral Genome Sequences, p.
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

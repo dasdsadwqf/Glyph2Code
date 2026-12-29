@@ -44,7 +44,7 @@ const classValue = (value: unknown): value is ProbabilityClass => value === 'pos
 export function classProbabilityGeometry(data: ClassProbabilityData) {
   const style = data?.style;
   if (!style || !bounded(style.radius,.25,128) || !bounded(style.lineWidth,.1,style.radius*2)) {
-    throw new Error('圆半径和线宽须有效，线宽不能超过圆的直径。');
+    throw new Error('Provide valid circle radius and stroke width no greater than the diameter.');
   }
   const { radius, lineWidth } = style;
   if (data.inputKind === 'display-proxy') {
@@ -53,7 +53,7 @@ export function classProbabilityGeometry(data: ClassProbabilityData) {
         !vector(d.center) || !bounded(d.span) ||
         d.center[0]-radius<0 || d.center[0]+radius>d.frame[0] ||
         d.center[1]-Math.max(radius,d.span/2)<0 || d.center[1]+Math.max(radius,d.span/2)>d.frame[1]) {
-      throw new Error('已观察标记须完整位于固定窗口内。');
+      throw new Error('Observed marks must fit completely inside the fixed window.');
     }
     return {
       state: 'published-display' as const, probability: null, predictedClass: d.predictedClass,
@@ -61,12 +61,12 @@ export function classProbabilityGeometry(data: ClassProbabilityData) {
       viewBox: [0,0,...d.frame] as [number,number,number,number], ...palette[d.predictedClass],
     };
   }
-  if (data.inputKind !== 'record') throw new Error('请选择已观察标记或新预测。');
+  if (data.inputKind !== 'record') throw new Error('Choose observed marks or new predictions.');
   const r = data.record;
   const s = r?.scale;
   if (!r || !classValue(r.predictedClass) || (r.probability !== null && !bounded(r.probability,.5,1)) ||
       !s || !bounded(s.spanAtCertain) || !bounded(s.spanAtUncertain) || s.spanAtUncertain<=s.spanAtCertain) {
-    throw new Error('新预测需明确正负类、[0.50,1.00] 内的分类概率或未知，以及递增的长度尺度。');
+    throw new Error('New predictions need a positive or negative class, probability in [0.50,1.00] or unknown, and increasing length scale.');
   }
   const span = r.probability === null ? null :
     s.spanAtCertain + (s.spanAtUncertain-s.spanAtCertain) * 2 * (1-r.probability);

@@ -1,0 +1,275 @@
+{
+  "designId": "survey-profile",
+  "description": {
+    "label": "Data glyph review · Linear and radial profiles",
+    "checkedComponent": "SurveyProfileGlyph.vue",
+    "verifiedInstances": 11,
+    "semantics": {
+      "summary": "Retain the linear and circular position encoding examples compared in the survey table.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One multidimensional profile illustration in a data glyph survey comparison table."
+      },
+      "fields": {
+        "domains[]": {
+          "evidence": "implementation",
+          "meaning": "The current fixed figure uses display domain [0,1]. Actual user data require an increasing range per dimension.",
+          "unit": null
+        },
+        "extent": {
+          "evidence": "observed",
+          "meaning": "Horizontal and vertical drawing ranges for the linear profile.",
+          "unit": "Image pixels"
+        },
+        "mode": {
+          "evidence": "paper",
+          "meaning": "Linear or circular profile.",
+          "unit": null
+        },
+        "radius": {
+          "evidence": "observed",
+          "meaning": "Outer radial display scale.",
+          "unit": "Image pixels"
+        },
+        "showSpokes": {
+          "evidence": "observed",
+          "meaning": "Restore radial guides only where identifiable in the reference.",
+          "unit": null
+        },
+        "sourceEvidence.originalFeatures": {
+          "evidence": "unknown",
+          "meaning": "Dimension names, actual values, units and physical ranges in the original survey figure.",
+          "unit": null
+        },
+        "values[]": {
+          "evidence": "observed",
+          "meaning": "Six normalized components visible in the figure.",
+          "unit": "0–1 display position"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Vertical coordinates of the linear profile",
+          "evidence": "paper",
+          "fields": [
+            "mode",
+            "values[]",
+            "domains[]",
+            "extent"
+          ],
+          "mapping": "Dimensions are ordered horizontally. Vertical position shows each dimension's relative value."
+        },
+        {
+          "channel": "Vertex radii of the radial profile",
+          "evidence": "paper",
+          "fields": [
+            "mode",
+            "values[]",
+            "domains[]",
+            "radius"
+          ],
+          "mapping": "Arrange dimensions in order at equal angular intervals. Normalized values become relative vertex radii."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The table rule marks conflicting findings in the survey. It is independent of the glyph's six position channels.",
+          "role": "Orange table rule, comparison symbols, reference numbers and visible guides"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "A Systematic Review of Experimental Studies on Data Glyphs",
+          "page": 9,
+          "figure": "Table 8",
+          "pdfSha256": "de5ff804f6619ca6071a58e686d380bf95c137aa092ad341ae2f17379d87ec80"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "survey-profile",
+        "options": {
+          "domains": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "example": {
+          "values": [
+            0.6423305841680643,
+            0.9657319393421431,
+            0.5324957503929129,
+            0.7372940531246484,
+            0.05271883506598116,
+            0.3210723128476294
+          ]
+        },
+        "encoding": "Use a six-point polyline to show the multidimensional position encoding of the linear profile in Table 8 of the survey.\nNormalize each value to a component v. Set vertex y to originY − v × extentY and connect the six points at evenly spaced x-coordinates in order.\nUse a fixed 62 × 82 canvas with profile origin near (7.504,70.500). Vertex x-coordinates are originX + 4.237 + i × 30.929/5 and the vertical scale is about 62.013. Use #525252 for both axes and the profile, with widths 1.1 and 1.25, respectively. Each of six values changes the corresponding vertex. The reference axes of the linear version remain fixed.\nScope. The linear Profile in Table 8 of the survey. The six vertical vertex positions are editable display values. Original axis values and physical units are unavailable. The orange line at the top of the table lies outside the profile.",
+        "input": "{ \"values\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Six finite values use fixed domains [0,1]. The adapter fixes linear mode. Radial mode and axis guides are layout settings. The component rejects out-of-domain values.\",\"fields\":{\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject empty records and arrays.\",\"missing\":\"Reject omitted fields. Do not inherit record values from the frozen layout.\",\"null\":\"Reject without substituting zero or example values.\",\"zero\":\"The point lies on the common horizontal baseline.\"}},\"fields\":{\"values\":{\"meaning\":\"Six normalized dimension values in layout order.\",\"unit\":\"Dimensionless display position (0–1)\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 6,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "constraints": "Six finite values use fixed domains [0,1]. The adapter fixes linear mode. Radial mode and axis guides are layout settings. The component rejects out-of-domain values.",
+        "states": {
+          "zero": "The point lies on the common horizontal baseline.",
+          "null": "Reject without substituting zero or example values.",
+          "missing": "Reject omitted fields. Do not inherit record values from the frozen layout.",
+          "empty": "Reject empty records and arrays."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "de5ff804f661-p009-cc37d1cf96:1",
+        "referenceSource": {
+          "id": "de5ff804f661-p009-cc37d1cf96:1",
+          "paper": "A Systematic Review of Experimental Studies on Data Glyphs",
+          "page": 9,
+          "figure": "Table 8"
+        },
+        "referenceRectangle": [
+          35.358,
+          56.481,
+          66.234,
+          99.193
+        ],
+        "bundle": "bundles/5c351ba9390d7ff59806dcdb778e8ad66b1d020ef8aec285152e7e84be1a1eee.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "survey-profile",
+          "style": {
+            "mode": "linear",
+            "frame": [
+              62,
+              82
+            ],
+            "values": [
+              0.6423305841680643,
+              0.9657319393421431,
+              0.5324957503929129,
+              0.7372940531246484,
+              0.05271883506598116,
+              0.3210723128476294
+            ],
+            "domains": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "color": "#525252",
+            "strokeWidth": 1.25,
+            "axisWidth": 1.1,
+            "origin": [
+              7.504167248482946,
+              70.50030701441334
+            ],
+            "extent": [
+              46.995635149849,
+              62.01325029742212
+            ],
+            "center": [
+              31.0,
+              41.0
+            ],
+            "radius": 20,
+            "verticalRatio": 1,
+            "startAngle": 0,
+            "rotation": 0,
+            "showSpokes": false,
+            "dataXInset": 4.237006771906162,
+            "dataXSpan": 30.9294139476919
+          },
+          "options": {
+            "domains": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "94b1eccc4f23bb2bcf322b73775e2c7a98b1207e165fe9dea317cb1cf3df4ad0",
+        "imageSHA256": "d72be51360f021d3a2a725e91abdc2df3e614bb3619110c2a172500e03e09fe9"
+      }
+    }
+  }
+}

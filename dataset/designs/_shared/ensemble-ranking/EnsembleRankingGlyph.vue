@@ -19,7 +19,7 @@ const scoreX = computed(() => {
 </script>
 
 <template>
-  <svg role="img" aria-label="EnsembleLens 排序行" :viewBox="viewBox">
+  <svg role="img" aria-label="EnsembleLens ranking row" :viewBox="viewBox">
     <rect v-for="(bar,i) in bars" :key="i" v-bind="bar" data-ensemble-attribute />
     <template v-if="data.mode === 'table'">
       <line v-for="edge in data.columnEdges" :key="edge" :x1="edge" :x2="edge" y1="0" :y2="data.frame[1]"

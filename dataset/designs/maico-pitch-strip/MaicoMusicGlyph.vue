@@ -31,7 +31,7 @@ const intervals = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" aria-label="MAICO 音高时序 glyph">
+  <svg :viewBox="viewBox" role="img" aria-label="MAICO pitch series glyph">
     <rect width="100" height="100" fill="white" />
     <template v-if="data.mode==='pitch-strip'">
       <rect v-for="([pitch,start,end],i) in data.bands" :key="i" :x="100*start"

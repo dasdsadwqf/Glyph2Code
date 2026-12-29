@@ -1,0 +1,428 @@
+{
+  "designId": "rigid-body-angular",
+  "description": {
+    "label": "Rigid bodies · Angular spirals and sectors",
+    "checkedComponent": "RigidBodyAngularGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "A deformed conical spiral illustrates physical quantities associated with rigid-body rotation.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One angular quantity of a rigid body along a specified rotation axis, or a construction diagram for this encoding."
+      },
+      "fields": {
+        "display.shape": {
+          "evidence": "observed",
+          "meaning": "Cone wireframe measurements in a printed side or top view.",
+          "unit": null
+        },
+        "options.maxAbsValue": {
+          "evidence": "implementation",
+          "meaning": "Explicit scale reference in new inputs.",
+          "unit": null
+        },
+        "originalAngularDynamics": {
+          "evidence": "unknown",
+          "meaning": "Original rotation axis, value, units, camera and scaling of angle and cone height.",
+          "unit": null
+        },
+        "record.axis": {
+          "evidence": "paper",
+          "meaning": "Rotation axis vector to which the glyph aligns.",
+          "unit": null
+        },
+        "record.origin": {
+          "evidence": "paper",
+          "meaning": "Position of the glyph on the rigid body.",
+          "unit": null
+        },
+        "record.quantity": {
+          "evidence": "paper",
+          "meaning": "Angular velocity, angular acceleration or torque can be supplied.",
+          "unit": null
+        },
+        "record.signedValue": {
+          "evidence": "paper",
+          "meaning": "Signed value of the selected quantity along this axis.",
+          "unit": null
+        },
+        "record.units": {
+          "evidence": "implementation",
+          "meaning": "Explicit measurement unit supplied with new inputs.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Cone direction",
+          "evidence": "paper",
+          "fields": [
+            "record.origin",
+            "record.axis"
+          ],
+          "mapping": "The cone aligns with the selected rotation axis."
+        },
+        {
+          "channel": "Spiral twist and cone height",
+          "evidence": "paper",
+          "fields": [
+            "record.quantity",
+            "record.signedValue",
+            "record.units",
+            "options.maxAbsValue"
+          ],
+          "mapping": "The paper uses twist and cone height for magnitude. New inputs use an explicit reference scale. Sign determines twist direction."
+        },
+        {
+          "channel": "Printed side and top views",
+          "evidence": "observed",
+          "fields": [
+            "display.shape"
+          ],
+          "mapping": "Original geometry reproduces only the construction diagram. The shapes in the two windows are observed independently."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Labels such as radius and height annotate schematic geometry. No original physical values can be verified.",
+          "role": "Dimension lines"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Interactive 3D visualization of rigid body systems",
+          "page": 4,
+          "figure": 7,
+          "pdfSha256": "b142ecb8e0c5bf04f4a6607ec1f2b6c58916d16e72ec7f90cd45fe34dc0d9c99"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "rigid-body-angular",
+        "propsType": "{ record: { \"origin\": [0, 0, 0]; \"axis\": [0, 0, 1] | [1, 0, 1] | null; \"signedValue\": number | null; \"quantity\": \"angular-velocity\"; \"units\": \"rad/s\" }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "signedValue": 4.6,
+            "quantity": "angular-velocity",
+            "units": "rad/s"
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Test only the vertical axis [0,0,1] and tilted axis [1,0,1]. Normalize the axis direction. Angular velocity is bounded by ±6 rad/s.",
+          "fields": {
+            "record": {
+              "fields": {
+                "axis": {
+                  "nullable": true,
+                  "type": "union",
+                  "variants": [
+                    {
+                      "items": [
+                        {
+                          "type": "enum",
+                          "values": [
+                            0
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            0
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            1
+                          ]
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    {
+                      "items": [
+                        {
+                          "type": "enum",
+                          "values": [
+                            1
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            0
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            1
+                          ]
+                        }
+                      ],
+                      "type": "tuple"
+                    }
+                  ]
+                },
+                "origin": {
+                  "items": [
+                    {
+                      "type": "enum",
+                      "values": [
+                        0
+                      ]
+                    },
+                    {
+                      "type": "enum",
+                      "values": [
+                        0
+                      ]
+                    },
+                    {
+                      "type": "enum",
+                      "values": [
+                        0
+                      ]
+                    }
+                  ],
+                  "type": "tuple"
+                },
+                "quantity": {
+                  "type": "enum",
+                  "values": [
+                    "angular-velocity"
+                  ]
+                },
+                "signedValue": {
+                  "max": 6,
+                  "min": -6,
+                  "nullable": true,
+                  "type": "number"
+                },
+                "units": {
+                  "type": "enum",
+                  "values": [
+                    "rad/s"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Reject an empty record.",
+            "missing": "Specify all five fields.",
+            "null": "An unknown axis or reading leaves the main plot blank and emits a status.",
+            "zero": "Zero angular velocity gives an empty spiral and known zero state."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Signed angular velocity at an application point with a fixed range and selectable axis direction.",
+            "unit": "rad/s"
+          }
+        },
+        "encoding": "Reproduce the conical spiral encoding in Fig. 7(b). Each glyph represents angular velocity about a specified axis. Normalize axis a. If |a_z|≥.9, use u=normalize((0,1,0)×a), otherwise use u=normalize((0,0,1)×a). Set v=a×u. The six arms start at phases 0°, 60°, 120°, 180°, 240° and 300°. The magnitude ratio r=|signedValue|/6 determines the cone height 6r and maximum twist 130°×r. The sign determines handedness. Each arm runs from the apex to a fixed base circle of radius 1.7. Radial growth is linear with progress along the height. Twist decreases from the full angle at the apex to zero at the base. Use the fixed orthographic projection screen(x,y,z)=(174+38x,249−38(cos(−80°)y−sin(−80°)z)). Use a white 348×300 canvas with the base centered at (174,249). Stroke the base circle at 2.3 px and the six arms at 1.8 px, all in #181818 with round joins.\nThe original radius / height labels, scales and extension lines are explanatory. The angular velocity and rotation direction of the standalone example illustrate the same design. The exact physical inputs in the paper are unknown.\nThe following rendering rules take precedence over the summary. If the axis or signed quantity is missing, leave the frame empty with no spiral or substitute symbol. The public example uses viewBox 0 0 348 300. Apply any specified data-dependent frame expansion."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "origin": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  }
+                ]
+              },
+              "axis": {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          1
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "enum",
+                        "values": [
+                          1
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          1
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "nullable": true
+              },
+              "signedValue": {
+                "type": "number",
+                "min": -6,
+                "max": 6,
+                "nullable": true
+              },
+              "quantity": {
+                "type": "enum",
+                "values": [
+                  "angular-velocity"
+                ]
+              },
+              "units": {
+                "type": "enum",
+                "values": [
+                  "rad/s"
+                ]
+              }
+            }
+          }
+        },
+        "constraints": "Test only the vertical axis [0,0,1] and tilted axis [1,0,1]. Normalize the axis direction. Angular velocity is bounded by ±6 rad/s.",
+        "states": {
+          "zero": "Zero angular velocity gives an empty spiral and known zero state.",
+          "null": "An unknown axis or reading leaves the main plot blank and emits a status.",
+          "missing": "Specify all five fields.",
+          "empty": "Reject an empty record."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "b142ecb8e0c5-p004-9e80ae3c87:2",
+        "referenceSource": {
+          "id": "b142ecb8e0c5-p004-9e80ae3c87:2",
+          "paper": "Interactive 3D visualization of rigid body systems",
+          "page": 4,
+          "figure": 7,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          224,
+          16,
+          425,
+          272
+        ],
+        "bundle": "bundles/d39aa3c57a5933cc7e1eee7bfa6e8e8cf4dbd7a885ba803487645f42038d744b.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "rigid-body-angular",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "options": {
+                "camera": {
+                  "frame": [
+                    348,
+                    300
+                  ],
+                  "center": [
+                    174,
+                    249
+                  ],
+                  "scale": 38,
+                  "anglesDeg": [
+                    0,
+                    -80,
+                    0
+                  ]
+                },
+                "maxAbsValue": 6,
+                "paint": {
+                  "stroke": "#181818",
+                  "wireWidth": 1.8,
+                  "outlineWidth": 2.3
+                },
+                "style": {
+                  "kind": "conical-spiral",
+                  "radius": 1.7,
+                  "maxTwistDeg": 130,
+                  "maxHeight": 6,
+                  "arms": 6,
+                  "showRim": true
+                }
+              }
+            },
+            "fitViewport": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "79937dd0df83691a6d6369b8d1ba43b7a11bbe02493107aee024ad8d7e7f4d2d",
+        "imageSHA256": "0ac77284696d2580ef42bf6bca4839bac089a9dbed35c60a8020d80a004a6fe7",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

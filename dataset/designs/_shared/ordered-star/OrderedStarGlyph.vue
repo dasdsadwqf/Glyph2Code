@@ -9,7 +9,7 @@ function sourceOpacity(axis: OrderedStarSourceAxis) {
   const opacity = 'strokeOpacity' in axis ? axis.strokeOpacity : undefined;
   if (opacity === undefined) return undefined;
   if (typeof opacity !== 'number' || !Number.isFinite(opacity) || opacity < 0 || opacity > 1) {
-    throw Error('原图轴线描边不透明度须介于 0 和 1。');
+    throw Error('Source axis opacity must lie between 0 and 1.');
   }
   return opacity;
 }
@@ -53,7 +53,7 @@ function contextPaintAttrs(paint: OrderedStarSourceContext) {
 
 <template>
   <p v-if="result.error" role="status">{{ result.error }}</p>
-  <svg v-else :viewBox="result.geometry!.viewBox" role="img" aria-label="坐标排序星形 glyph"
+  <svg v-else :viewBox="result.geometry!.viewBox" role="img" aria-label="Coordinate ordering star glyph"
     :overflow="sourceOutline ? 'hidden' : undefined"
     :shape-rendering="sourceOutline ? (shapeRendering ?? 'geometricPrecision') : dosfa ? (shapeRendering ?? 'crispEdges') : undefined">
     <polygon v-if="renderStyle === 'filled-study'" :points="points" fill="#b7d1ed" />

@@ -1,0 +1,275 @@
+{
+  "designId": "fiber-tensor",
+  "description": {
+    "label": "Fiber orientation and stress tensor",
+    "checkedComponent": "FiberTensorGlyph.vue",
+    "verifiedInstances": 48,
+    "semantics": {
+      "summary": "A superquadric depicts a fiber orientation tensor. Stress examples overlay regions of viable and failing fiber directions and color the body by the failure class of the current orientation.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One synthetic fiber orientation tensor in Figure 5 or one combination of fiber orientation and stress conditions in Figure 4."
+      },
+      "fields": {
+        "data.camera": {
+          "evidence": "inferred",
+          "meaning": "Projection angle used to rotate the generated surface. Legacy values were fitted to the rendered image.",
+          "unit": "Degrees"
+        },
+        "data.center": {
+          "evidence": "observed",
+          "meaning": "Center of the superquadric body in the current crop.",
+          "unit": "Display coordinate units"
+        },
+        "data.frame": {
+          "evidence": "implementation",
+          "meaning": "Local viewport dimensions.",
+          "unit": "Display coordinate units"
+        },
+        "data.gamma": {
+          "evidence": "inferred",
+          "meaning": "Fitted exponent for surface sharpness in Figure 5.",
+          "unit": "Dimensionless"
+        },
+        "data.kind": {
+          "evidence": "implementation",
+          "meaning": "orientation demonstrates fiber orientation tensor shapes. stress compares fiber orientation with given stress conditions.",
+          "unit": null
+        },
+        "data.length": {
+          "evidence": "inferred",
+          "meaning": "Projected longitudinal parameter of the fiber body in Figure 4. The original matrix is unknown.",
+          "unit": "Display coordinate units"
+        },
+        "data.linear": {
+          "evidence": "inferred",
+          "meaning": "Dimensionless linear anisotropy weight. Stored Figure 5 inputs were interpolated from triangular grid positions.",
+          "unit": "Proportion"
+        },
+        "data.planar": {
+          "evidence": "inferred",
+          "meaning": "Dimensionless planar anisotropy weight. The spherical weight is the remainder after subtracting linear and planar weights from 1.",
+          "unit": "Proportion"
+        },
+        "data.scale": {
+          "evidence": "inferred",
+          "meaning": "Local scale of the Figure 5 surface used to match its coverage of the source window.",
+          "unit": "Display coordinate units"
+        },
+        "data.shade": {
+          "evidence": "paper",
+          "meaning": "Figure 4 classifies the body by whether the current orientation fails and whether any viable orientation exists. Figure 5 uses a fixed reference red.",
+          "unit": null
+        },
+        "data.shapeExponent": {
+          "evidence": "inferred",
+          "meaning": "Shape exponent fitted to the screen silhouette of the fiber body in Figure 4.",
+          "unit": "Dimensionless"
+        },
+        "data.stress.apex": {
+          "evidence": "inferred",
+          "meaning": "Display apex of the directional boundary cone.",
+          "unit": "Display coordinate units"
+        },
+        "data.stress.bottom": {
+          "evidence": "inferred",
+          "meaning": "Projected rim of the red cone side for failing directions on the page, described by a center, two radii and tilt. The original stress tensor is unknown.",
+          "unit": null
+        },
+        "data.stress.opening": {
+          "evidence": "implementation",
+          "meaning": "Factor scaling both displayed rims together. The component redraws rims from geometric inputs.",
+          "unit": "Proportion"
+        },
+        "data.stress.top": {
+          "evidence": "inferred",
+          "meaning": "Projected rim of the green cone side for viable directions on the page, described by a center, two radii and tilt. The original stress tensor is unknown.",
+          "unit": null
+        },
+        "data.width": {
+          "evidence": "inferred",
+          "meaning": "Projected transverse parameter of the fiber body in Figure 4. The original matrix is unknown.",
+          "unit": "Display coordinate units"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Superquadric shape",
+          "evidence": "paper",
+          "fields": [
+            "data.linear",
+            "data.planar"
+          ],
+          "mapping": "Figure 5 interpolates among linear, planar and spherical spectra with trace 1. The authors blend maximum and minimum radii using the three weights and apply an affine mapping from eigenvalues to radii, yielding rod, disk and sphere endpoints."
+        },
+        {
+          "channel": "Body shape and orientation in the stress comparison",
+          "evidence": "implementation",
+          "fields": [
+            "data.length",
+            "data.width",
+            "data.shapeExponent",
+            "data.camera"
+          ],
+          "mapping": "The superquadric body represents the current fiber orientation. This legacy implementation redraws it from projected length, width, shape exponent and angle."
+        },
+        {
+          "channel": "Green and red cone sides",
+          "evidence": "paper",
+          "fields": [
+            "data.stress.top",
+            "data.stress.bottom",
+            "data.stress.apex"
+          ],
+          "mapping": "The paper derives a boundary from the set of stress-dependent failure directions and joins it to the origin to form a cone. Green marks viable fiber orientations and red failing directions. Legacy geometry describes only the visible cone sides."
+        },
+        {
+          "channel": "Body color",
+          "evidence": "paper",
+          "fields": [
+            "data.shade"
+          ],
+          "mapping": "In Figure 4, yellow means the current orientation is viable, orange means it fails but another viable orientation exists, and red means no orientation can avoid failure under these stress conditions."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "All bodies in Figure 5 use similar reds. The shape grid omits the failure classification from Figure 4.",
+          "role": "Reference color in Figure 5"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "Used for layout and shading in the rendered artwork.",
+          "role": "Viewport, shading, antialiasing and local scale"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Figure 4 arranges four schemes for controlling variables. Figure 5 arranges a triangular grid of interpolated orientations.",
+          "role": "Panel rows, columns and orientation combination annotations"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Feature-Based Tensor Field Visualization for Fiber Reinforced Polymers",
+          "page": 3,
+          "figure": null
+        },
+        {
+          "paper": "Feature-Based Tensor Field Visualization for Fiber Reinforced Polymers",
+          "page": 5,
+          "figure": null
+        },
+        {
+          "paper": "Feature-Based Tensor Field Visualization for Fiber Reinforced Polymers",
+          "page": 6,
+          "figure": 4
+        },
+        {
+          "paper": "Feature-Based Tensor Field Visualization for Fiber Reinforced Polymers",
+          "page": 6,
+          "figure": 5
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "fiber-tensor",
+        "options": {},
+        "example": {
+          "linear": 0.0,
+          "planar": 0.0,
+          "gamma": 1.561152
+        },
+        "encoding": "Draw only the red superquadric for the fiber orientation tensor in Figure 5. Stress regions and failure categories belong to a separate Figure 4 task.\nTogether with planar and the residual, linear determines the unit-trace spectrum and affine radius range. Higher linearity generally produces a more rod-like shape.\nInclude planar in the three-component spectral interpolation. When planar exceeds linear, use the alternative polar axis ordering.\nNormalize the new radius spectrum to obtain updated linearity and planarity. In ascending coefficient order compute the two superquadric exponents as max(.03,(1−coefficient)^gamma).\nProject the continuously shaded red superquadric with the same camera in a fixed 160×160 viewport centered at (80,80). Fit all valid projections.\nScope. Limit the task to the linear, planar, and spherical tensor orientation branches of Figure 5. Use gamma for display sharpness and reference lighting and camera settings. Exclude the paper’s tensor spectrum and Figure 4 failure colors.\nAdditional rendering rules. Let l and p denote linear and planar, with s=1−l−p. Use spectrum e=(l+p/2+s/3,p/2+s/3,s/3). The upper and lower radius bounds are l+0.75p+0.60s and 0.10l+0.05p, respectively. Interpolate from lower to upper by eᵢ/e₁, then multiply by scale. Divide radius differences (x−y) and 2(y−z) by the radius sum to obtain the new coefficients. If l<p, first permute superquadric unit points to (y,z,x). Scale by axis, then project orthographically to the center. Use right-handed camera rotations about fixed Y, X, and Z axes in order, with angles in degrees. Use light direction (−0.28,0.58,0.76) and dark and bright RGB endpoints (112,23,25) and (246,48,40). Fixed calibration {\"center\":[80,80],\"frame\":[160,160],\"scale\":43.64894,\"camera\":[-51.35165,-30.522095,-69.598023]}",
+        "input": "{ \"linear\": number; \"planar\": number; \"gamma\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { linear: number; planar: number; gamma: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Require linear+planar≤1 and positive gamma near the existing default calibration. Cover only orientation in Fig. 5. The stress regions, failure classes and cone openings of Fig. 4 have a separate entry point.\",\"fields\":{\"gamma\":{\"max\":2.8,\"min\":0.3,\"type\":\"number\"},\"linear\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"planar\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Cannot generate an empty record.\",\"missing\":\"Three entries are required.\",\"null\":\"An unknown spectrum has no default shape.\",\"zero\":\"Zero in both anisotropy measures gives a sphere. gamma excludes zero.\"},\"sumUpperBounds\":[{\"fields\":[\"linear\",\"planar\"],\"max\":1}]},\"fields\":{\"gamma\":{\"meaning\":\"Sharpness mapping relative axis ratios to superquadric exponents.\",\"unit\":\"Dimensionless display parameter\"},\"linear\":{\"meaning\":\"Linearity of the unit-trace fiber orientation tensor.\",\"unit\":\"Dimensionless fraction\"},\"planar\":{\"meaning\":\"Planarity of the unit-trace fiber orientation tensor.\",\"unit\":\"Dimensionless fraction\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "linear": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "planar": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "gamma": {
+            "type": "number",
+            "min": 0.3,
+            "max": 2.8
+          }
+        },
+        "constraints": "Require linear+planar≤1 and positive gamma near the existing default calibration. Cover only orientation in Fig. 5. The stress regions, failure classes and cone openings of Fig. 4 have a separate entry point.",
+        "states": {
+          "zero": "Zero in both anisotropy measures gives a sphere. gamma excludes zero.",
+          "null": "An unknown spectrum has no default shape.",
+          "missing": "Three entries are required.",
+          "empty": "Cannot generate an empty record."
+        },
+        "sumUpperBounds": [
+          {
+            "fields": [
+              "linear",
+              "planar"
+            ],
+            "max": 1
+          }
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "c0b8eb5baa13-p006-8f281a4c15:1",
+        "referenceSource": {
+          "id": "c0b8eb5baa13-p006-8f281a4c15:1",
+          "paper": "Feature-Based Tensor Field Visualization for Fiber Reinforced Polymers",
+          "page": 6,
+          "figure": 5,
+          "panel": "fiber orientation triangular grid"
+        },
+        "referenceRectangle": [
+          296,
+          16,
+          330,
+          50
+        ],
+        "bundle": "bundles/b98d142630382fa5a20b8d6ed86c994f240e8071fc72fcb2fb969144e50bf59e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "fiber-tensor",
+          "style": {
+            "data": {
+              "kind": "orientation",
+              "center": [
+                80,
+                80
+              ],
+              "frame": [
+                160,
+                160
+              ],
+              "scale": 43.64894,
+              "shade": "reference",
+              "camera": [
+                -51.35165,
+                -30.522095,
+                -69.598023
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "02f28402aea275d2245604af6a77c277d5540738ae2f9db11c1670b6fb3649cb",
+        "imageSHA256": "fbb594e6f74b5bcea1126a65f23c0378701a614417e57f6e6afff2bb4e73491a"
+      }
+    }
+  }
+}

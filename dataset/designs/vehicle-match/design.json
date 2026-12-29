@@ -1,0 +1,301 @@
+{
+  "designId": "vehicle-match",
+  "description": {
+    "label": "VEHICLE · MatchTree changes",
+    "checkedComponent": "VehicleMatchGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "A MatchTree node disk shows the current match count. Outer ring segments show gains and losses between filter states.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One category in the MatchTree hierarchy and its number of matching events."
+      },
+      "fields": {
+        "display.arcs[].role": {
+          "evidence": "observed",
+          "meaning": "Role of a visible arc in the original figure as retained, gained or lost matches.",
+          "unit": null
+        },
+        "display.arcs[].sweep": {
+          "evidence": "observed",
+          "meaning": "Sweep angle of a visible arc in the original figure.",
+          "unit": "Degrees"
+        },
+        "display.diskFill": {
+          "evidence": "observed",
+          "meaning": "Visible fill color of the original disk.",
+          "unit": null
+        },
+        "display.dot": {
+          "evidence": "observed",
+          "meaning": "Display properties of the red overflow dot at the top of the original figure. A null value indicates that the marker is not visible in this window.",
+          "unit": null
+        },
+        "display.trackRole": {
+          "evidence": "observed",
+          "meaning": "The underlying ring in the original figure shows the regular track or the loss color.",
+          "unit": null
+        },
+        "layout.fillColors": {
+          "evidence": "implementation",
+          "meaning": "Low and high RGB endpoints for the center disk in the editable example.",
+          "unit": null
+        },
+        "record.current": {
+          "evidence": "paper",
+          "meaning": "Match count for this category under the current filter.",
+          "unit": "Matches"
+        },
+        "record.maximum": {
+          "evidence": "paper",
+          "meaning": "Upper bound of the current scale. The paper uses the largest current match count among all nodes.",
+          "unit": "Matches"
+        },
+        "record.previous": {
+          "evidence": "paper",
+          "meaning": "Match count for this category under the previous filter.",
+          "unit": "Matches"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Disk fill and outer arc length",
+          "evidence": "paper",
+          "fields": [
+            "record.current",
+            "record.maximum"
+          ],
+          "mapping": "Match counts share a scale with the maximum count across all nodes. The count determines both the disk's position on the color scale and the active arc length."
+        },
+        {
+          "channel": "Disk fill in the editable example",
+          "evidence": "implementation",
+          "fields": [
+            "record.current",
+            "record.maximum",
+            "layout.fillColors"
+          ],
+          "mapping": "Linearly interpolate between the two RGB endpoints using the current count divided by the upper bound."
+        },
+        {
+          "channel": "Length and color of change arcs",
+          "evidence": "implementation",
+          "fields": [
+            "record.current",
+            "record.previous",
+            "record.maximum"
+          ],
+          "mapping": "In the editable example, the smaller of the previous and current counts defines the dark gray base segment. Net gains appear in dark green and net losses in light red. Each arc spans 360° times its count divided by the upper bound."
+        },
+        {
+          "channel": "Red dot above the disk",
+          "evidence": "paper",
+          "fields": [
+            "record.current",
+            "record.previous",
+            "record.maximum"
+          ],
+          "mapping": "A red dot appears when the loss arc from the previous state would exceed the current scale. In editable inputs, the marker appears when the previous count exceeds the current upper bound."
+        },
+        {
+          "channel": "Disk, outer ring and red dot in the source window",
+          "evidence": "observed",
+          "fields": [
+            "display.diskFill",
+            "display.arcs[].role",
+            "display.arcs[].sweep",
+            "display.trackRole",
+            "display.dot"
+          ],
+          "mapping": "Redraw the disk, arcs and red dot from visible geometry in the original PDF. The original data values and numerical color transfer function remain unknown."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Panel numbers and encoding explanations provide publication context. Both fixed source windows and the complete figure context are retained.",
+          "role": "Panel notes and leader lines in Figure 7"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "These define the node geometry. In the current component, fill color and arc length encode match count.",
+          "role": "Node disk radius and ring width"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "VEHICLE: Validation and Exploration of the Hierarchical Integration of Conflict Event Data",
+          "page": 8,
+          "figure": 7
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "vehicle-match",
+        "propsType": "{ record: { \"current\": number | null; \"previous\": number | null; \"maximum\": number | null }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "current": 73,
+            "previous": null,
+            "maximum": 76
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "When supplied, the shared maximum bounds the current count. The previous count may exceed it, triggering an explicit overflow mark.",
+          "fields": {
+            "record": {
+              "fields": {
+                "current": {
+                  "max": 180,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "integer"
+                },
+                "maximum": {
+                  "max": 180,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "integer"
+                },
+                "previous": {
+                  "max": 180,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "integer"
+                }
+              },
+              "relativeCaps": [
+                {
+                  "maxFrom": [
+                    "maximum"
+                  ],
+                  "paths": [
+                    [
+                      "current"
+                    ]
+                  ]
+                }
+              ],
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Reject empty records.",
+            "missing": "Provide all three count keys.",
+            "null": "Use explicit null for unknown numbers.",
+            "zero": "Zero matches indicate a known absence of current matches."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Conflict event matches for a MatchTree category node after filtering (current), after the previous filter (previous) and the largest current count across nodes (maximum).",
+            "unit": "Match count"
+          }
+        },
+        "encoding": "Show the number of conflict events matching a MatchTree category node in VEHICLE and the change since the previous filter.\nDisk color depends on the current match count divided by the current maximum match count across nodes. On a common scale, use dark gray arcs for unchanged counts, green for net gains and red for net losses. Clip the loss arc to the current scale maximum. Add a red dot at the top if the previous count exceeds that maximum.\nDraw the disk, base arc and change segments concentrically. When no current match count is available, retain only the gray disk and base ring.\nAdditional rendering rules. As the current share goes from 0 to 1, change the disk from #effdff to #18aece. Interpolate each channel linearly between adjacent stops, round to integers and clamp out-of-range values to the nearest endpoint. Use #eeeeee for unknown proportions, #c8c8c8 for the track and #3c3c3c, #069506 and #f17b7b for unchanged, increased and decreased counts, respectively.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"layout\":{\"frame\":[178,178],\"fillColors\":[\"#effdff\",\"#18aece\"]}}. The public example uses viewBox 0 0 178 178. Apply any specified data-dependent frame expansion."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "current": {
+                "type": "integer",
+                "min": 0,
+                "max": 180,
+                "nullable": true
+              },
+              "previous": {
+                "type": "integer",
+                "min": 0,
+                "max": 180,
+                "nullable": true
+              },
+              "maximum": {
+                "type": "integer",
+                "min": 0,
+                "max": 180,
+                "nullable": true
+              }
+            },
+            "relativeCaps": [
+              {
+                "paths": [
+                  [
+                    "current"
+                  ]
+                ],
+                "maxFrom": [
+                  "maximum"
+                ]
+              }
+            ]
+          }
+        },
+        "states": {
+          "zero": "Zero matches indicate a known absence of current matches.",
+          "null": "Use explicit null for unknown numbers.",
+          "missing": "Provide all three count keys.",
+          "empty": "Reject empty records."
+        },
+        "constraints": "When supplied, the shared maximum bounds the current count. The previous count may exceed it, triggering an explicit overflow mark."
+      },
+      "reference": {
+        "frozenAnchor": "a5c1e823f96c-p008-4a9c8ffb5b:2",
+        "referenceSource": {
+          "id": "a5c1e823f96c-p008-4a9c8ffb5b:2",
+          "paper": "VEHICLE: Validation and Exploration of the Hierarchical Integration of Conflict Event Data",
+          "page": 8,
+          "figure": 7,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          204,
+          39,
+          312,
+          146
+        ],
+        "bundle": "bundles/0ac93207cd3c56f925a01472402de55647bb949275994e26579d442f7508993b.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "vehicle-match",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "layout": {
+                "frame": [
+                  178,
+                  178
+                ],
+                "fillColors": [
+                  "#effdff",
+                  "#18aece"
+                ]
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "07f21dc269e18176443537bfb56e0a41b8e8cf3b1b61878af0abbe0f4da46773",
+        "imageSHA256": "2831fdc167289f87bf33ee9a0aed2ec4103421a35bf2377ce4e1d71db1dd65a2",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

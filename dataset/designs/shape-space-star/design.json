@@ -1,0 +1,289 @@
+{
+  "designId": "shape-space-star",
+  "description": {
+    "label": "Temporal shape space · Star",
+    "checkedComponent": "ShapeSpaceGlyph.vue",
+    "verifiedInstances": 11,
+    "semantics": {
+      "summary": "A star shows the ordered time-series shape of an N-Gram.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A contiguous N-Gram obtained by sliding along a time series."
+      },
+      "fields": {
+        "center": {
+          "evidence": "observed",
+          "meaning": "Star center estimated from the source.",
+          "unit": "Image pixels"
+        },
+        "clockwise": {
+          "evidence": "observed",
+          "meaning": "Sampling order of displayed vertices around the circumference.",
+          "unit": null
+        },
+        "colorRange": {
+          "evidence": "observed",
+          "meaning": "Two RGB endpoints fitted to the figure.",
+          "unit": "RGB"
+        },
+        "domain": {
+          "evidence": "implementation",
+          "meaning": "Lower and upper bounds for scaling editable values to a shared shape range.",
+          "unit": null
+        },
+        "mode": {
+          "evidence": "paper",
+          "meaning": "An equal-angle star or a profile of equal-width bars.",
+          "unit": null
+        },
+        "radius": {
+          "evidence": "observed",
+          "meaning": "Horizontal and vertical radial dimensions fitted to the original.",
+          "unit": "Image pixels"
+        },
+        "sourceEvidence.originalSeries": {
+          "evidence": "unknown",
+          "meaning": "Original time series, units, timestamps, actual sampling window length and record number.",
+          "unit": null
+        },
+        "startAngle": {
+          "evidence": "observed",
+          "meaning": "Display angle of the first sample.",
+          "unit": "Degrees"
+        },
+        "timePosition": {
+          "evidence": "observed",
+          "meaning": "Color ramp position estimated from the source foreground color. It cannot be converted to actual time or cardiac cycle phase.",
+          "unit": "Color ramp position 0–1"
+        },
+        "values[]": {
+          "evidence": "observed",
+          "meaning": "Ordered samples of the N-Gram. Fixed instances use both source shapes to jointly reconstruct 8 normalized display samples.",
+          "unit": "0–1 display value"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Equal angular positions and radial distances from center",
+          "evidence": "paper",
+          "fields": [
+            "values[]",
+            "domain",
+            "center",
+            "radius",
+            "startAngle",
+            "clockwise"
+          ],
+          "mapping": "Place vertices at equal angles in sample order. Normalized amplitude sets radial length. Close the vertices into a polygon."
+        },
+        {
+          "channel": "Fill of the entire shape",
+          "evidence": "paper",
+          "fields": [
+            "timePosition",
+            "colorRange"
+          ],
+          "mapping": "The paper allows color to encode position in the full time series or relative position in each cycle. The component interpolates between fitted color endpoints."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "These elements belong to the shape-space view containing the glyph. They are separate from the shape that encodes data within an individual window.",
+          "role": "External PCA axes, borders and projection position"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual Exploration of Time-Series Data with Shape Space Projections",
+          "page": 4,
+          "figure": 2,
+          "pdfSha256": "6139fc9925f1249a01bedbfe06ad8fea6f4536d423d17395c7de1b4206862c33"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "shape-space-star",
+        "options": {
+          "colorRange": [
+            [
+              44.69157468035224,
+              238.3973587084018,
+              85.62307536800921
+            ],
+            [
+              0.8268937334987214,
+              190.7888620217744,
+              150.5018527169967
+            ]
+          ]
+        },
+        "example": {
+          "values": [
+            0.28164446010693167,
+            0.1977620235123854,
+            0.20775923597982676,
+            0.5820361515070328,
+            0.7589864906309767,
+            0.8798088255797812,
+            0.8863552321803004,
+            0.8564021540394502
+          ],
+          "timePosition": 0.0
+        },
+        "encoding": "Draw the eight ordered relative amplitudes of a time-series window as a closed radial polygon. Use color for the window's relative position in time.\nPlace point i at angle -45°×i, counterclockwise from 3 o'clock. Multiply the corresponding direction vector by normalized amplitude and scale along the fixed horizontal and vertical semiaxes. Connect points in their original order and close the path.\nFill the entire polygon with the color obtained by linearly interpolating each RGB channel between the fixed palette endpoints and rounding to integers.\nUse a nominal white 45×24 canvas with center (24.790507,9.187358) and horizontal and vertical semiaxes 29.227258 and 14.185794. Expand the viewport to include any overflow. RGB endpoints are (44.691575,238.397359,85.623075) and (0.826894,190.788862,150.501853).\nScope. Only the eight-point display reconstruction of one solid star in Fig. 2 and the relative time color allowed by §3.2. Normalized amplitudes and color range are estimated display proxies. The authors' exact palette, original window length, timestamps and ECG readings are unknown.",
+        "input": "{ \"values\": Array<number>; \"timePosition\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: number[]; timePosition: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Eight ordered finite values in the frozen record. Time color is visible only for a polygon of nonzero area.\",\"fields\":{\"timePosition\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":8,\"minItems\":8,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject an empty sequence or an empty record.\",\"missing\":\"Do not omit fields.\",\"null\":\"Reject empty fields and null samples.\",\"zero\":\"Zero amplitude centers the point. All zeros leave white. Time position zero uses the first palette color.\"}},\"fields\":{\"timePosition\":{\"meaning\":\"Relative window position in the time series or cycle\",\"unit\":\"Proportion\"},\"values\":{\"meaning\":\"Eight sample amplitudes in time order\",\"unit\":\"Normalized amplitude\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 8,
+            "maxItems": 8,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "timePosition": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Eight ordered finite values in the frozen record. Time color is visible only for a polygon of nonzero area.",
+        "states": {
+          "zero": "Zero amplitude centers the point. All zeros leave white. Time position zero uses the first palette color.",
+          "null": "Reject empty fields and null samples.",
+          "missing": "Do not omit fields.",
+          "empty": "Reject an empty sequence or an empty record."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "6139fc9925f1-p004-46df667102:1",
+        "referenceSource": {
+          "id": "6139fc9925f1-p004-46df667102:1",
+          "paper": "Visual Exploration of Time-Series Data with Shape Space Projections",
+          "page": 4,
+          "figure": 2
+        },
+        "referenceRectangle": [
+          140,
+          31,
+          174,
+          49
+        ],
+        "bundle": "bundles/5c351ba9390d7ff59806dcdb778e8ad66b1d020ef8aec285152e7e84be1a1eee.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "shape-space-star",
+          "style": {
+            "frame": [
+              45,
+              24
+            ],
+            "values": [
+              0.28164446010693167,
+              0.1977620235123854,
+              0.20775923597982676,
+              0.5820361515070328,
+              0.7589864906309767,
+              0.8798088255797812,
+              0.8863552321803004,
+              0.8564021540394502
+            ],
+            "domain": [
+              0,
+              1
+            ],
+            "timePosition": 0.0,
+            "colorRange": [
+              [
+                44.69157468035224,
+                238.3973587084018,
+                85.62307536800921
+              ],
+              [
+                0.8268937334987214,
+                190.7888620217744,
+                150.5018527169967
+              ]
+            ],
+            "mode": "star",
+            "center": [
+              24.790506919349063,
+              9.187358058221744
+            ],
+            "radius": [
+              29.227257941702874,
+              14.185794183921029
+            ],
+            "startAngle": 0,
+            "clockwise": false,
+            "reference": [
+              0,
+              0,
+              45,
+              24
+            ],
+            "atlasSize": [
+              300,
+              140
+            ],
+            "sourceEvidence": {
+              "scene": "6139fc9925f1-p004-46df667102",
+              "instance": 1,
+              "xref": 32,
+              "origin": [
+                167,
+                8
+              ],
+              "frame": [
+                45,
+                24
+              ],
+              "reviewBBox": [
+                140,
+                31,
+                174,
+                49
+              ],
+              "reviewAsset": "a45f495d0114aee1534e45c62ffb9db523b430f92d59a76b3a9d81906b5d90b2",
+              "visualReview": "assistant_checked_display",
+              "displayPair": 1,
+              "pairedCase": "6139fc9925f1-p004-46df667102:12",
+              "originOfParameters": "Joint eight-sample display reconstruction from corresponding visible star/profile shapes; normalized values, not original ECG observations. Camera/extent and relative color-ramp position measured from native pixels.",
+              "semanticDefinition": "Section3.2/Figure2: equally spaced angular radii for star, equal-width bar heights for profile; color may encode position in the time series/cycle.",
+              "sampleCountStatus": "Eight is a compact inferred display reconstruction supported by paired fits and the stated default window, not a confirmation of the original Figure2 N. Renderer accepts other valid lengths.",
+              "recordIdentityStatus": "Pairs inferred from corresponding plot positions and nearly equal dominant color; original record IDs and timestamps are unavailable.",
+              "contextExcluded": "External black PCA plot border/axes visible in some crops are not part of the glyph."
+            }
+          },
+          "options": {
+            "colorRange": [
+              [
+                44.69157468035224,
+                238.3973587084018,
+                85.62307536800921
+              ],
+              [
+                0.8268937334987214,
+                190.7888620217744,
+                150.5018527169967
+              ]
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "3bcc63161790cd22fb985cff17af3b7c8972d9b95122084e804a4d6c22a70f58",
+        "imageSHA256": "aa0cc9ad0d10dcd948482df6bd38bdabe7ea7557abec4ad6a43375054c4e9ff1"
+      }
+    }
+  }
+}

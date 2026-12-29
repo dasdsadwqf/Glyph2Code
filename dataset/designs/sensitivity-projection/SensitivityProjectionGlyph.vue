@@ -10,7 +10,7 @@ const points=(vertices:readonly (readonly number[])[])=>vertices.map(p=>p.join('
 </script>
 
 <template>
-  <svg :viewBox="viewport.join(' ')" role="img" aria-label="敏感度投影 glyph" xmlns="http://www.w3.org/2000/svg"
+  <svg :viewBox="viewport.join(' ')" role="img" aria-label="Sensitivity projection glyph" xmlns="http://www.w3.org/2000/svg"
     overflow="hidden" :data-input-kind="data.inputKind" :data-sensitivity-state="g.state" :data-sensitivity-variant="data.variant">
     <polygon v-if="g.vertices.length>=3" :points="points(g.vertices)" :fill="g.fill" :stroke="g.outline"
       :stroke-width="data.variant==='star'?g.outlineWidth:0" data-sensitivity-role="face" />

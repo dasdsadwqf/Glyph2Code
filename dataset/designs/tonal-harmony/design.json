@@ -1,0 +1,680 @@
+{
+  "designId": "tonal-harmony",
+  "description": {
+    "label": "Tonal Harmony · Chord analysis",
+    "checkedComponent": "TonalHarmonyGlyph.vue",
+    "verifiedInstances": 14,
+    "semantics": {
+      "summary": "Chord names, polygons and two layers of key color represent a chord event in a piece.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One annotated chord occurrence in a musical work."
+      },
+      "fields": {
+        "options.palette": {
+          "evidence": "implementation",
+          "meaning": "Reconstruction palette expressing relationships to the reference key around the circle of fifths.",
+          "unit": "sRGB"
+        },
+        "options.referenceKey": {
+          "evidence": "paper",
+          "meaning": "Common reference key for the entire piece.",
+          "unit": "Twelve pitch classes"
+        },
+        "record.chordKey": {
+          "evidence": "observed",
+          "meaning": "Key associated with the foreground chord.",
+          "unit": "Twelve pitch classes"
+        },
+        "record.contextKey": {
+          "evidence": "observed",
+          "meaning": "Context key indicated by the outer background. indeterminate means explicitly undetermined in the source. null indicates a missing value.",
+          "unit": null
+        },
+        "record.harmonicClass": {
+          "evidence": "observed",
+          "meaning": "Harmonic interpretation, such as modal borrowing or secondary dominant.",
+          "unit": null
+        },
+        "record.quality": {
+          "evidence": "observed",
+          "meaning": "Chord quality corresponding to the printed name.",
+          "unit": null
+        },
+        "record.root": {
+          "evidence": "observed",
+          "meaning": "Root corresponding to the printed chord name.",
+          "unit": "Twelve pitch classes"
+        },
+        "sourceEvidence.originalMusic": {
+          "evidence": "unknown",
+          "meaning": "Original audio, MIDI, complete parts and full analysis process used by the original authors.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Central chord mark",
+          "evidence": "paper",
+          "fields": [
+            "record.root",
+            "record.quality"
+          ],
+          "mapping": "Root and quality together generate labels such as E♭m7 and G7."
+        },
+        {
+          "channel": "Central polygon",
+          "evidence": "paper",
+          "fields": [
+            "record.harmonicClass"
+          ],
+          "mapping": "Secondary dominants use diamonds and modal borrowing uses pentagons. The legend uses a black circle for diminished chords and a square for tritone substitution."
+        },
+        {
+          "channel": "Foreground and background colors",
+          "evidence": "paper",
+          "fields": [
+            "record.chordKey",
+            "record.contextKey",
+            "options.referenceKey",
+            "options.palette"
+          ],
+          "mapping": "The outer color represents context key and the inner shape color indicates the chord's key. Arrange circle-of-fifths colors relative to a common reference key. Use gray for explicitly undetermined context."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Size and typography aid reading. Chord placement, order and phrasing belong to score context.",
+          "role": "Scale, border and glyph positions"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualization of Tonal Harmony for Jazz Lead Sheets",
+          "page": 4,
+          "figure": 5,
+          "pdfSha256": "1c6d929cac4d2f8e626cece96847e322a8639c7b7617f0fa11e74b22a4764cb2"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tonal-harmony",
+        "propsType": "{ record: { \"present\": true; \"root\": number; \"quality\": \"minor7\" | \"dominant7\"; \"harmonicClass\": \"modal-interchange\"; \"chordKey\": number | null; \"contextKey\": number | \"indeterminate\" | null } | { \"present\": true; \"root\": number; \"quality\": \"dominant7\"; \"harmonicClass\": \"secondary-dominant\"; \"chordKey\": number | null; \"contextKey\": number | \"indeterminate\" | null } | { \"present\": true; \"root\": number; \"quality\": \"diminished\"; \"harmonicClass\": \"diminished\"; \"chordKey\": \"indeterminate\"; \"contextKey\": number | \"indeterminate\" | null } | { \"present\": false; \"root\": null; \"quality\": null; \"harmonicClass\": null; \"chordKey\": null; \"contextKey\": null } | null; context: {  }; options: { \"referenceKey\": number; \"palette\": Array<string>; \"indeterminate\": string; \"spelling\": string; \"accidentalStyle\": string } }",
+        "fixedOptions": {
+          "referenceKey": 10,
+          "palette": [
+            "#fd6261",
+            "#fd9562",
+            "#fcc060",
+            "#fcde61",
+            "#fbfb61",
+            "#cdfc61",
+            "#61fc6a",
+            "#60fdf0",
+            "#61a0fc",
+            "#9c94fd",
+            "#d594fc",
+            "#f888da"
+          ],
+          "indeterminate": "#7f7f7f",
+          "spelling": "flat",
+          "accidentalStyle": "music"
+        },
+        "example": {
+          "record": {
+            "present": true,
+            "root": 3,
+            "quality": "minor7",
+            "harmonicClass": "modal-interchange",
+            "chordKey": 1,
+            "contextKey": 10
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Keep three quality/function combinations documented by printed examples. Use pitch classes 0–11. Supply root, function and two tonal centers from the analysis. Draw this analysis without inferring function from root.",
+          "fields": {
+            "record": {
+              "nullable": true,
+              "type": "union",
+              "variants": [
+                {
+                  "fields": {
+                    "chordKey": {
+                      "max": 11,
+                      "min": 0,
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "contextKey": {
+                      "nullable": true,
+                      "type": "union",
+                      "variants": [
+                        {
+                          "max": 11,
+                          "min": 0,
+                          "type": "integer"
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            "indeterminate"
+                          ]
+                        }
+                      ]
+                    },
+                    "harmonicClass": {
+                      "type": "enum",
+                      "values": [
+                        "modal-interchange"
+                      ]
+                    },
+                    "present": {
+                      "type": "enum",
+                      "values": [
+                        true
+                      ]
+                    },
+                    "quality": {
+                      "type": "enum",
+                      "values": [
+                        "minor7",
+                        "dominant7"
+                      ]
+                    },
+                    "root": {
+                      "max": 11,
+                      "min": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "fields": {
+                    "chordKey": {
+                      "max": 11,
+                      "min": 0,
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "contextKey": {
+                      "nullable": true,
+                      "type": "union",
+                      "variants": [
+                        {
+                          "max": 11,
+                          "min": 0,
+                          "type": "integer"
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            "indeterminate"
+                          ]
+                        }
+                      ]
+                    },
+                    "harmonicClass": {
+                      "type": "enum",
+                      "values": [
+                        "secondary-dominant"
+                      ]
+                    },
+                    "present": {
+                      "type": "enum",
+                      "values": [
+                        true
+                      ]
+                    },
+                    "quality": {
+                      "type": "enum",
+                      "values": [
+                        "dominant7"
+                      ]
+                    },
+                    "root": {
+                      "max": 11,
+                      "min": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "fields": {
+                    "chordKey": {
+                      "type": "enum",
+                      "values": [
+                        "indeterminate"
+                      ]
+                    },
+                    "contextKey": {
+                      "nullable": true,
+                      "type": "union",
+                      "variants": [
+                        {
+                          "max": 11,
+                          "min": 0,
+                          "type": "integer"
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            "indeterminate"
+                          ]
+                        }
+                      ]
+                    },
+                    "harmonicClass": {
+                      "type": "enum",
+                      "values": [
+                        "diminished"
+                      ]
+                    },
+                    "present": {
+                      "type": "enum",
+                      "values": [
+                        true
+                      ]
+                    },
+                    "quality": {
+                      "type": "enum",
+                      "values": [
+                        "diminished"
+                      ]
+                    },
+                    "root": {
+                      "max": 11,
+                      "min": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "fields": {
+                    "chordKey": {
+                      "type": "enum",
+                      "values": [
+                        null
+                      ]
+                    },
+                    "contextKey": {
+                      "type": "enum",
+                      "values": [
+                        null
+                      ]
+                    },
+                    "harmonicClass": {
+                      "type": "enum",
+                      "values": [
+                        null
+                      ]
+                    },
+                    "present": {
+                      "type": "enum",
+                      "values": [
+                        false
+                      ]
+                    },
+                    "quality": {
+                      "type": "enum",
+                      "values": [
+                        null
+                      ]
+                    },
+                    "root": {
+                      "type": "enum",
+                      "values": [
+                        null
+                      ]
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "For present=false set all encoding fields to null and show a blank.",
+            "missing": "Nonempty objects require six fields.",
+            "null": "The entire record is unknown. Show a question mark in place of a missing local or contextual key.",
+            "zero": "0 stands for C."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Original chord name, analyzed function, local key and contextual key",
+            "unit": "Chromatic pitch classes and categories"
+          }
+        },
+        "encoding": "Use an 82×84 canvas, center (39.153887,41.766328), radius 31.510477, vertical scale 1.024888 and rotation −0.074506°. Draw a pentagon starting at −126° for modal borrowing, a diamond starting at −90° for a secondary dominant and a black circle for a diminished chord. Use a white stroke of width 1.8. Label the chord with the root in flat notation followed by m7, 7 or o. Use Times New Roman Regular at .58 times the radius, offset horizontally by −.0317355 times the radius from center, with baseline .16 times the radius below center. Use white lettering on the black circle and black elsewhere. For numeric key k, index the given palette with ((k−10)×7) mod 12. The local key controls shape fill and the context key controls the background. Use #7f7f7f for an explicitly undetermined context. For an unknown context, use white and show a question mark above the mark. For an unknown local key, draw an unfilled shape with a centered question mark. An entirely unknown record shows two question marks. An explicit absence of a chord is plain white.\nScope. The first row of Oleo in Fig. 5. The pentagon marks the E-flat minor seventh chord as a modal borrowing. Pale purple fill indicates local key D♭ while retaining the red background of the B♭ context. Fig. 3(a) defines the circle of fifths and Fig. 3(b) defines shapes for temporary departures from the key. Tests cover only the observed combinations of chord quality with modal borrowing, secondary dominants and diminished chords. Do not infer harmonic identity anew.\nThe following rendering rules take precedence over the summary. The full context color is part of the key encoding. Draw it first as a borderless rectangle filling the design viewport and update it with contextKey. It is distinct from a generic canvas background. For unknown context or no chord, white may remain transparent. Keep the question mark rules unchanged."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "object",
+                "fields": {
+                  "present": {
+                    "type": "enum",
+                    "values": [
+                      true
+                    ]
+                  },
+                  "root": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 11
+                  },
+                  "quality": {
+                    "type": "enum",
+                    "values": [
+                      "minor7",
+                      "dominant7"
+                    ]
+                  },
+                  "harmonicClass": {
+                    "type": "enum",
+                    "values": [
+                      "modal-interchange"
+                    ]
+                  },
+                  "chordKey": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 11,
+                    "nullable": true
+                  },
+                  "contextKey": {
+                    "type": "union",
+                    "variants": [
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 11
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          "indeterminate"
+                        ]
+                      }
+                    ],
+                    "nullable": true
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "present": {
+                    "type": "enum",
+                    "values": [
+                      true
+                    ]
+                  },
+                  "root": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 11
+                  },
+                  "quality": {
+                    "type": "enum",
+                    "values": [
+                      "dominant7"
+                    ]
+                  },
+                  "harmonicClass": {
+                    "type": "enum",
+                    "values": [
+                      "secondary-dominant"
+                    ]
+                  },
+                  "chordKey": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 11,
+                    "nullable": true
+                  },
+                  "contextKey": {
+                    "type": "union",
+                    "variants": [
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 11
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          "indeterminate"
+                        ]
+                      }
+                    ],
+                    "nullable": true
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "present": {
+                    "type": "enum",
+                    "values": [
+                      true
+                    ]
+                  },
+                  "root": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 11
+                  },
+                  "quality": {
+                    "type": "enum",
+                    "values": [
+                      "diminished"
+                    ]
+                  },
+                  "harmonicClass": {
+                    "type": "enum",
+                    "values": [
+                      "diminished"
+                    ]
+                  },
+                  "chordKey": {
+                    "type": "enum",
+                    "values": [
+                      "indeterminate"
+                    ]
+                  },
+                  "contextKey": {
+                    "type": "union",
+                    "variants": [
+                      {
+                        "type": "integer",
+                        "min": 0,
+                        "max": 11
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          "indeterminate"
+                        ]
+                      }
+                    ],
+                    "nullable": true
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "present": {
+                    "type": "enum",
+                    "values": [
+                      false
+                    ]
+                  },
+                  "root": {
+                    "type": "enum",
+                    "values": [
+                      null
+                    ]
+                  },
+                  "quality": {
+                    "type": "enum",
+                    "values": [
+                      null
+                    ]
+                  },
+                  "harmonicClass": {
+                    "type": "enum",
+                    "values": [
+                      null
+                    ]
+                  },
+                  "chordKey": {
+                    "type": "enum",
+                    "values": [
+                      null
+                    ]
+                  },
+                  "contextKey": {
+                    "type": "enum",
+                    "values": [
+                      null
+                    ]
+                  }
+                }
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "constraints": "Keep three quality/function combinations documented by printed examples. Use pitch classes 0–11. Supply root, function and two tonal centers from the analysis. Draw this analysis without inferring function from root.",
+        "states": {
+          "zero": "0 stands for C.",
+          "null": "The entire record is unknown. Show a question mark in place of a missing local or contextual key.",
+          "missing": "Nonempty objects require six fields.",
+          "empty": "For present=false set all encoding fields to null and show a blank."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "1c6d929cac4d-p004-58bfbe319c:1",
+        "referenceSource": {
+          "id": "1c6d929cac4d-p004-58bfbe319c:1",
+          "paper": "Visualization of Tonal Harmony for Jazz Lead Sheets",
+          "page": 4,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          357,
+          25,
+          400,
+          69
+        ],
+        "bundle": "bundles/f0d2532c784343997e2a9de0f2722cbb2529f388799ceb03fc553140d2eb721b.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tonal-harmony",
+          "style": {
+            "inputKind": "harmony-data",
+            "frame": [
+              82,
+              84
+            ],
+            "center": [
+              39.153886984230745,
+              41.76632791295573
+            ],
+            "radius": 31.51047661161371,
+            "aspect": 1.0248883566139806,
+            "rotation": -0.07450606460292906,
+            "fontRatio": 0.58,
+            "fontBaseline": 0.16,
+            "fontWeight": 400,
+            "borderWidth": 1.8,
+            "border": "#ffffff",
+            "label": "E♭m7",
+            "shape": "pentagon",
+            "foreground": "#9c94fd",
+            "background": "#fd6261",
+            "record": {
+              "present": true,
+              "root": 3,
+              "quality": "minor7",
+              "harmonicClass": "modal-interchange",
+              "chordKey": 1,
+              "contextKey": 10
+            },
+            "options": {
+              "referenceKey": 10,
+              "palette": [
+                "#fd6261",
+                "#fd9562",
+                "#fcc060",
+                "#fcde61",
+                "#fbfb61",
+                "#cdfc61",
+                "#61fc6a",
+                "#60fdf0",
+                "#61a0fc",
+                "#9c94fd",
+                "#d594fc",
+                "#f888da"
+              ],
+              "indeterminate": "#7f7f7f",
+              "spelling": "flat",
+              "accidentalStyle": "music"
+            },
+            "empty": false,
+            "labelOffset": [
+              -0.03173547681698453,
+              0
+            ]
+          },
+          "options": {
+            "referenceKey": 10,
+            "palette": [
+              "#fd6261",
+              "#fd9562",
+              "#fcc060",
+              "#fcde61",
+              "#fbfb61",
+              "#cdfc61",
+              "#61fc6a",
+              "#60fdf0",
+              "#61a0fc",
+              "#9c94fd",
+              "#d594fc",
+              "#f888da"
+            ],
+            "indeterminate": "#7f7f7f",
+            "spelling": "flat",
+            "accidentalStyle": "music"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "e099c7804523666386f44b87cec1bbf94af549cc6b761ac618db0f80cd83fa0b",
+        "imageSHA256": "2f18a93843a1b391e9c56c7d5b1e568c1d3c9352187a3855840a20355dae5f65",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

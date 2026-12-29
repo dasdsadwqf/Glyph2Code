@@ -1,6 +1,6 @@
 # liveretro-segment
 
-[Design index](../) · [Source annotations (JSON)](../../glyphs/liveretro-segment/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/liveretro-segment/sources.json) · [Design record](design.json) · Catalog only · No scored task
 
 ![Component preview](public-example/example.png)
 
@@ -8,7 +8,7 @@
 
 **Component**  [LiveRetroSegmentGlyph.vue](LiveRetroSegmentGlyph.vue)
 
-**Example**  [input.json](public-example/input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+**Example**  [The input field](design.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
 **Instance**  `7a6e2613fd71-p006-05dc088318:1` · [Instance metadata](../../glyphs/liveretro-segment/)
 

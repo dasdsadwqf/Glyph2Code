@@ -1,0 +1,239 @@
+{
+  "designId": "ego-slider-pie",
+  "description": {
+    "label": "egoSlider · Circular snapshots",
+    "checkedComponent": "EgoSliderGlyph.vue",
+    "verifiedInstances": 54,
+    "semantics": {
+      "summary": "Each annual egoSlider snapshot uses central shades of purple for density, two radii for direct and indirect neighbors, and four colors in the inner ring for changes in ties.",
+      "entity": {
+        "evidence": "paper",
+        "text": "The structure and attributes of a researcher's ego network at one time step. The design figure in the paper also includes a schematic example with no identified researcher."
+      },
+      "fields": {
+        "values.alters[]": {
+          "evidence": "inferred",
+          "meaning": "Estimated source angles for new, weakened, unchanged and strengthened ties, in that order. The component can also normalize any nonnegative relative weights to 360°.",
+          "unit": "Degrees (legacy inputs)"
+        },
+        "values.densityShade": {
+          "evidence": "inferred",
+          "meaning": "Digitized index of the central shade of purple. Darker shades indicate greater density. Legacy runtime inputs use eight levels. The schematic has a separate nine-color palette.",
+          "unit": "Display color scale index"
+        },
+        "values.ego": {
+          "evidence": "observed",
+          "meaning": "Researcher name associated with the row or panel title in the figure. The schematic in Figure 4a has no identity.",
+          "unit": null
+        },
+        "values.firstExtent": {
+          "evidence": "inferred",
+          "meaning": "Increase in radius from the core to the outer edge of the first-degree ring, recovered from source circle sizes. The original neighbor count was not recovered.",
+          "unit": "Multiples of the core radius"
+        },
+        "values.mode": {
+          "evidence": "implementation",
+          "meaning": "Selects the ring snapshot layout. This design uses pie.",
+          "unit": null
+        },
+        "values.schematic": {
+          "evidence": "implementation",
+          "meaning": "Selects the palette, white sector borders and alternate preview frame for the schematic in Figure 4a.",
+          "unit": null
+        },
+        "values.secondExtent": {
+          "evidence": "inferred",
+          "meaning": "Increase in radius from the core to the second-degree outline, recovered from source circle sizes. The original indirect neighbor count was not recovered.",
+          "unit": "Multiples of the core radius"
+        },
+        "values.year": {
+          "evidence": "observed",
+          "meaning": "Year in the timeline column. The schematic in Figure 4a has no year.",
+          "unit": "Years"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Shade of purple in the central disk",
+          "evidence": "paper",
+          "fields": [
+            "values.densityShade"
+          ],
+          "mapping": "A darker center indicates denser connections among neighbors."
+        },
+        {
+          "channel": "Radial width of the colored first-degree ring",
+          "evidence": "paper",
+          "fields": [
+            "values.firstExtent"
+          ],
+          "mapping": "The more first-degree neighbors, the farther the colored ring extends from the core."
+        },
+        {
+          "channel": "Radius of the second-degree outline",
+          "evidence": "paper",
+          "fields": [
+            "values.secondExtent"
+          ],
+          "mapping": "The paper encodes the number of second-degree neighbors by radial width measured from the edge of the core. The component draws an outer circle with a fixed stroke width."
+        },
+        {
+          "channel": "Sector angles and category colors in the first-degree ring",
+          "evidence": "paper",
+          "fields": [
+            "values.alters[]"
+          ],
+          "mapping": "Angular proportions show the category distribution of first-degree neighbors. Green indicates no direct tie in the preceding time step, blue a weaker tie, light gray unchanged strength and red a stronger tie."
+        },
+        {
+          "channel": "Timeline rows, columns and text",
+          "evidence": "observed",
+          "fields": [
+            "values.ego",
+            "values.year"
+          ],
+          "mapping": "The authors label rows or panels by name and arrange time from left to right. The standalone glyph retains provenance in its inputs."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Connecting bands separately encode shared first-degree neighbors and changes in tie strength. The individual trajectories below, background curves and caption provide context in the source view.",
+          "role": "Links between adjacent snapshots and trajectories below"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "The component uses a fixed core radius. White borders distinguish sectors in the schematic.",
+          "role": "Preview frame and central disk size"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Source crop inputs lack original neighbor lists, exact category counts, density values and the authors' numerical calibration of counts to radii.",
+          "role": "Original collaboration network"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 1,
+          "figure": 1
+        },
+        {
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 4,
+          "figure": null
+        },
+        {
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 5,
+          "figure": 4,
+          "panel": "a"
+        },
+        {
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 7,
+          "figure": 8
+        },
+        {
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 8,
+          "figure": 9
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ego-slider-pie",
+        "options": {},
+        "example": {
+          "densityShade": 2,
+          "firstExtent": 1.50357,
+          "secondExtent": 1.12712,
+          "alters": [
+            35.35222222222222,
+            11.178333333333333,
+            25.05408333333333,
+            28.415361111111107
+          ]
+        },
+        "encoding": "Use a ring snapshot to summarize ego network density, first- and second-degree contact counts, and first-degree category composition at one time.\nFill the central disk from the nine catalog shades of purple, light to dark.\nUse first-degree colored ring outer radius 10 × (1 + firstExtent) and inner radius 10.\nUse thin outer circle radius 10 × (1 + secondExtent), drawing it for positive increments.\nSet sector angles by each nonzero weight’s share of the total. Proceed clockwise toward the right from −90° in green, blue, gray, red order. For one category draw a full colored ring.\nCenter the glyph at the origin with core radius 10. The published example uses white separators in the first-degree colored ring and a fixed-width dark gray outline for the second-degree circle. Expand the SVG for both radii.\nBoth firstExtent and secondExtent are radial display proxies on separate scales. The thin concentric circle may fall within the colored band.\nPublic sector angles, both ring radii, and core color are visual estimates. Exclude the original dimension arrows, labels, and links from scoring.\nScope. The default ring snapshot in Figure 4(a). Page 4 specifies central color for density, first-degree sector shares for four-category composition, and the two radial extents for first- and second-degree counts, respectively. Public sector angles, both ring radii, and core color are visual estimates. Exclude the original dimension arrows, labels, and links from scoring.\nAdditional rendering rules. Use central density colors from index 0 in order #f9f9fb #e5e6ef #cacee1 #aeb2d2 #9998bd #7c7eb0 #6a5d9c #645597 #432f69. Use #98c456 #74a2be #c9caca #e37871 for the four neighbor categories in array order.\nThe following rendering rules take precedence over the summary. Center the origin in a square viewBox with half-side max(12,first-degree outer radius+1,second-degree outer radius+1).",
+        "input": "{ \"densityShade\": number; \"firstExtent\": number; \"secondExtent\": number; \"alters\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { densityShade:number; firstExtent:number; secondExtent:number; alters:number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use the fixed nine-level density palette from Fig. 4. Normalize four arbitrary nonnegative weights within the mark. Name and year are fixed blank metadata in the single-window layout.\",\"fields\":{\"alters\":{\"items\":{\"max\":100,\"min\":0,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"densityShade\":{\"max\":8,\"min\":0,\"type\":\"integer\"},\"firstExtent\":{\"max\":4,\"min\":0,\"type\":\"number\"},\"secondExtent\":{\"max\":4,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records. Use the specified array lengths. Represent empty visuals with valid zeros.\",\"missing\":\"Reject omission of any required display input.\",\"null\":\"This display contract rejects null. See the source fields for missing original data.\",\"zero\":\"Zero contact amounts give no corresponding band thickness or extra ring. Density level 0 gives the lightest shade.\"}},\"fields\":{\"alters\":{\"meaning\":\"First-degree contacts in fixed order of new, weakened, unchanged and strengthened.\",\"unit\":\"Nonnegative relative weights\"},\"densityShade\":{\"meaning\":\"Discrete display level of network density among contacts.\",\"unit\":\"Purple levels 0–8\"},\"firstExtent\":{\"meaning\":\"Linear display scale for first-degree contact count.\",\"unit\":\"Dimensionless relative scale\"},\"secondExtent\":{\"meaning\":\"Linear display scale for second-degree contact count.\",\"unit\":\"Dimensionless relative scale\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "densityShade": {
+            "type": "integer",
+            "min": 0,
+            "max": 8
+          },
+          "firstExtent": {
+            "type": "number",
+            "min": 0,
+            "max": 4
+          },
+          "secondExtent": {
+            "type": "number",
+            "min": 0,
+            "max": 4
+          },
+          "alters": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 100
+            }
+          }
+        },
+        "constraints": "Use the fixed nine-level density palette from Fig. 4. Normalize four arbitrary nonnegative weights within the mark. Name and year are fixed blank metadata in the single-window layout.",
+        "states": {
+          "zero": "Zero contact amounts give no corresponding band thickness or extra ring. Density level 0 gives the lightest shade.",
+          "null": "This display contract rejects null. See the source fields for missing original data.",
+          "missing": "Reject omission of any required display input.",
+          "empty": "Reject empty records. Use the specified array lengths. Represent empty visuals with valid zeros."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f7833d0f256d-p005-a10fc0c40c:1",
+        "referenceSource": {
+          "id": "f7833d0f256d-p005-a10fc0c40c:1",
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 5,
+          "figure": 4,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          18,
+          48,
+          135,
+          169
+        ],
+        "bundle": "bundles/2f36a538d32d4ed60fe065fadda4e5760b8a638a822f444c1c0133b4486537e4.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ego-slider-pie",
+          "style": {
+            "values": {
+              "mode": "pie",
+              "ego": "",
+              "year": 0,
+              "schematic": true
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "36356ed0155d32b3054f244e9a319a56ef90e6c86375e71b1fa70f6a13e84e3c",
+        "imageSHA256": "cbff5e4138ae473631e8724f6cf5472d678e07f1cbd4aee54d14d680cb1446a7"
+      }
+    }
+  }
+}

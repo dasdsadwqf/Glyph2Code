@@ -1,0 +1,212 @@
+{
+  "designId": "merge-consistency-deviation",
+  "description": {
+    "label": "Merge trees · Consistency deviation",
+    "checkedComponent": "MergeConsistencyGlyph.vue",
+    "verifiedInstances": 35,
+    "semantics": {
+      "summary": "Concentric translucent disks show variation in consistency at a structural average tree node. Original inputs retain displayed radii by layer.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A vertex in the structural average 1-center merge tree and its distribution of absolute vertex consistency deviations across ensemble members."
+      },
+      "fields": {
+        "values.core": {
+          "evidence": "observed",
+          "meaning": "Calibrated radius of the solid center disk. In the paper a wider dark core indicates greater within-ensemble deviation.",
+          "unit": "Relative display radius"
+        },
+        "values.delta": {
+          "evidence": "paper",
+          "meaning": "Locality parameter δ for the paper's Gaussian-weighted cosine similarity. Fig. 19 labels settings by column. The component retains this metadata and draws disks using calibrated radii.",
+          "unit": null
+        },
+        "values.frame": {
+          "evidence": "implementation",
+          "meaning": "Normalized framing radius used to determine the visible canvas.",
+          "unit": "Relative radius"
+        },
+        "values.layerOpacity": {
+          "evidence": "implementation",
+          "meaning": "Reproduced opacity per layer, 1/9 in historical Fig. 9 and 1/6 in Fig. 19, determined by the number of disk layers in the record.",
+          "unit": "Opacity fraction"
+        },
+        "values.mode": {
+          "evidence": "implementation",
+          "meaning": "Select a display for the node consistency distribution.",
+          "unit": null
+        },
+        "values.tone": {
+          "evidence": "observed",
+          "meaning": "Single hue chosen in the source, gray or blue in historical crops.",
+          "unit": null
+        },
+        "values.values[]": {
+          "evidence": "observed",
+          "meaning": "For each member the paper encodes the absolute difference between member consistency and the vertex mean as disk radius. The array contains radii calibrated from print. Original consistencies, exact deviations and member order were not recovered.",
+          "unit": "Relative display radius"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Concentric layer radii",
+          "evidence": "paper",
+          "fields": [
+            "values.values[]"
+          ],
+          "mapping": "Each radius represents the absolute deviation of member consistency from the vertex mean. Smaller disks indicate greater consistency with the structural average."
+        },
+        {
+          "channel": "Dark center radius",
+          "evidence": "paper",
+          "fields": [
+            "values.core"
+          ],
+          "mapping": "The paper uses a wider dark core for greater within-ensemble deviations."
+        },
+        {
+          "channel": "Single hue and cumulative lightness",
+          "evidence": "implementation",
+          "fields": [
+            "values.tone",
+            "values.layerOpacity"
+          ],
+          "mapping": "Overlay layers of one hue to show variation. Recorded hue and per-layer opacity reproduce the display."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Part of the external merge tree. Radial layers within a node glyph do not encode branches, spatial coordinates or other vertices.",
+          "role": "Tree branches, vertex positions and layout"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Retain source radii for editable display. Original consistency scores, matched vertex identities, global maximum deviation and original scale are not specified individually in these crops.",
+          "role": "Display calibration"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "A Structural Average of Labeled Merge Trees for Uncertainty Visualization",
+          "page": 7,
+          "figure": 9
+        },
+        {
+          "paper": "A Structural Average of Labeled Merge Trees for Uncertainty Visualization",
+          "page": 13,
+          "figure": 19
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "merge-consistency-deviation",
+        "options": {},
+        "example": {
+          "values": [
+            0.05327600000000002,
+            0.124312,
+            0.14207100000000003,
+            0.15983,
+            0.16870900000000003,
+            0.17758900000000002,
+            0.186468,
+            0.195348,
+            0.461731
+          ]
+        },
+        "encoding": "The middle column of Fig. 9 shows a 1-center node. Larger radius increments indicate greater deviations of a member's consistency from the node mean. Start with an opaque gray disk of radius .230866 at the center. For each of nine members draw a concentric disk of the same color with radius .230866 plus its display increment. All layers use #323232. Set each member layer's opacity to 1/9 so overlaps darken. Order encodes neither category nor identity. A zero increment covers exactly the fixed core. Actual member consistency values, mean and conversion scale are unknown. Public increments equal observed radii in the paper minus the estimated core radius. Tree edges and other nodes are external context.\nThe following rendering rules take precedence over the summary. Center at the origin without an additional outline. The public example uses viewBox -0.822222 -0.822222 1.644444 1.644444. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"values\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Nine nonnegative display radius increments. Fix core radius at .230866. Draw repeated increments on top of one another. Array order does not identify members.\",\"fields\":{\"values\":{\"items\":{\"max\":0.5713018048780488,\"min\":0,\"type\":\"number\"},\"maxItems\":9,\"minItems\":9,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject empty arrays or records.\",\"missing\":\"Reject missing values field.\",\"null\":\"Reject null values and empty elements.\",\"zero\":\"The layer radius equals the core radius. All zeros show only the unexpanded core outline.\"}},\"fields\":{\"values\":{\"meaning\":\"Display radius increments from absolute deviations of nine members from the mean. At zero use the core radius.\",\"unit\":\"Normalized radius\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 9,
+            "maxItems": 9,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 0.5713018048780488
+            }
+          }
+        },
+        "constraints": "Nine nonnegative display radius increments. Fix core radius at .230866. Draw repeated increments on top of one another. Array order does not identify members.",
+        "states": {
+          "zero": "The layer radius equals the core radius. All zeros show only the unexpanded core outline.",
+          "null": "Reject null values and empty elements.",
+          "missing": "Reject missing values field.",
+          "empty": "Reject empty arrays or records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "bda1f706a44e-p007-e928c525d6:8",
+        "referenceSource": {
+          "id": "bda1f706a44e-p007-e928c525d6:8",
+          "paper": "A Structural Average of Labeled Merge Trees for Uncertainty Visualization",
+          "page": 7,
+          "figure": 9,
+          "panel": "middle column"
+        },
+        "referenceRectangle": [
+          276,
+          23,
+          312,
+          60
+        ],
+        "bundle": "bundles/69ecdd122c0a30f537f519f54b5164cc2110486978088f8741444b44bd1867a7.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "merge-consistency-deviation",
+          "style": {
+            "mode": "deviation",
+            "figure": 9,
+            "values": [
+              0.284142,
+              0.355178,
+              0.372937,
+              0.390696,
+              0.399575,
+              0.408455,
+              0.417334,
+              0.426214,
+              0.692597
+            ],
+            "frame": 0.822222,
+            "sourceGeometry": {
+              "center": [
+                263.325,
+                55.852
+              ],
+              "radii": [
+                13.0,
+                16.0,
+                20.0,
+                21.0,
+                22.0,
+                22.5,
+                23.0,
+                23.5,
+                24.0,
+                39.0
+              ],
+              "medianColorError": 0.385
+            },
+            "tone": "gray",
+            "core": 0.230866,
+            "layerOpacity": 0.1111111111111111
+          },
+          "options": {}
+        },
+        "localAssets": [],
+        "contractSHA256": "5eaf58cb794c3f770ed9949db06b4187a948232cec020ce97555527aa286f7c8",
+        "imageSHA256": "0f6d875a530464c64046a88d347991c2bf468b773902ee2526523bad8c240a28"
+      }
+    }
+  }
+}

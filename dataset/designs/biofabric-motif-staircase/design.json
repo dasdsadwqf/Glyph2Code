@@ -1,0 +1,261 @@
+{
+  "designId": "biofabric-motif-staircase",
+  "description": {
+    "label": "BioFabric motifs · Stairs",
+    "checkedComponent": "BioFabricMotifGlyph.vue",
+    "verifiedInstances": 14,
+    "semantics": {
+      "summary": "Summarize stair-step BioFabric links as ascending, descending, or combined motifs.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Edges sharing a central node in a staircase arrangement, or an altered illustration for comparison."
+      },
+      "fields": {
+        "blocks[].orientation": {
+          "evidence": "observed",
+          "meaning": "Generate an ascending, descending, or flat section.",
+          "unit": null
+        },
+        "blocks[].origin": {
+          "evidence": "observed",
+          "meaning": "Position of the section in the source box.",
+          "unit": "Display coordinates"
+        },
+        "blocks[].rise": {
+          "evidence": "observed",
+          "meaning": "Vertical units used to compute section height.",
+          "unit": "Display structure units"
+        },
+        "blocks[].scale": {
+          "evidence": "implementation",
+          "meaning": "Scales converting horizontal and vertical structural units into display dimensions.",
+          "unit": "Display coordinates"
+        },
+        "blocks[].treads": {
+          "evidence": "observed",
+          "meaning": "Horizontal units used to compute section width.",
+          "unit": "Display structure units"
+        },
+        "overlay.columns": {
+          "evidence": "observed",
+          "meaning": "Column numbers and upper and lower endpoints of visible edge columns in the source.",
+          "unit": null
+        },
+        "overlay.rows": {
+          "evidence": "observed",
+          "meaning": "Node row positions for drawing the original connections.",
+          "unit": "Display coordinates"
+        },
+        "sourceEvidence.originalGraph": {
+          "evidence": "unknown",
+          "meaning": "Node identities beyond the original figure, the full actual network edge set, and undisplayed edge attributes.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Triangle slope, plateaus, and composite outline",
+          "evidence": "paper",
+          "fields": [
+            "blocks[].orientation",
+            "blocks[].treads",
+            "blocks[].rise",
+            "blocks[].origin",
+            "blocks[].scale"
+          ],
+          "mapping": "Classify edges by whether neighboring nodes lie above or below the shared central node. The two slopes can combine into a bow tie. Changes in step height alter the outline."
+        },
+        {
+          "channel": "Edge columns and endpoints overlaid on shapes",
+          "evidence": "paper",
+          "fields": [
+            "overlay.rows",
+            "overlay.columns"
+          ],
+          "mapping": "The final design draws connections over the simplified shape to aid edge counting. Outline-only examples retain their geometric representation."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Color identifies the motif family and does not encode edge strength. The full graph and other connection motifs are contextual.",
+          "role": "Base color, rounded corners, and panel structure"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation",
+          "page": 1,
+          "figure": 1,
+          "pdfSha256": "6c6cebf05c997a58e57327c697061ef4424bc5974ec8b593c70c7db9e69bc89b"
+        },
+        {
+          "paper": "Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation",
+          "page": 3,
+          "figure": 4,
+          "pdfSha256": "6c6cebf05c997a58e57327c697061ef4424bc5974ec8b593c70c7db9e69bc89b"
+        },
+        {
+          "paper": "Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation",
+          "page": 4,
+          "figure": 8,
+          "pdfSha256": "6c6cebf05c997a58e57327c697061ef4424bc5974ec8b593c70c7db9e69bc89b"
+        },
+        {
+          "paper": "Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation",
+          "page": 4,
+          "figure": 6,
+          "pdfSha256": "6c6cebf05c997a58e57327c697061ef4424bc5974ec8b593c70c7db9e69bc89b"
+        },
+        {
+          "paper": "Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation",
+          "page": 4,
+          "figure": 5,
+          "pdfSha256": "6c6cebf05c997a58e57327c697061ef4424bc5974ec8b593c70c7db9e69bc89b"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "biofabric-motif-staircase",
+        "options": {},
+        "example": {
+          "frame": [
+            0,
+            0,
+            176,
+            534
+          ],
+          "headY": 175.58006448231222,
+          "columnStep": 10.961538461538462,
+          "squareSize": 4.384615384615385,
+          "edges": [
+            {
+              "x": 77.03846153846166,
+              "leafY": 190.81672040192686
+            },
+            {
+              "x": 88.0,
+              "leafY": 206.0533763215415
+            },
+            {
+              "x": 98.96153846153845,
+              "leafY": 358.4199355176878
+            }
+          ]
+        },
+        "encoding": "Reproduce one selected BioFabric staircase mark from the Karate Club example on the left of Figure 14, p. 9 of the authors’ final manuscript. Show one node and its stair-step fan-out along BioFabric edge columns. Inputs are prepositioned incident edges and the head row. No motif search over the graph is required. The frame fixes the canvas bounds. For each edge draw a black line of width 1 at x from headY to leafY. Center a solid black square of side squareSize at each endpoint. Group edges with leafY less than headY as upward and those with leafY greater than headY as downward. Skip empty groups. Set s=−1 for upward and s=1 for downward. Sort each group’s leaf rows with comparator (a,b) => s*(b-a), i.e. ascending for upward and descending for downward. Let h=squareSize/2 and r=min(5,columnStep/2). If both groups are nonempty, set t=(columnStep+r)/2, otherwise t=r/4. For each group let L and R be the minimum and maximum occupied column coordinates. Set W=R−L+squareSize+t and H=|first leaf row−headY|+squareSize. Anchor the upper group at (R+h+t,headY+h) and the lower group at (L−h−t,headY−h). From the anchor move horizontally by s×W, vertically by s×H, then back horizontally by −s×(h+r/2). For each subsequent leaf row draw a diagonal segment with horizontal displacement −s×columnStep, adding −s×h/2 for the first segment only. Vertical displacement equals the new leaf row minus the preceding leaf row. Close the path. Use #e37940 for both fill and stroke, stroke width r, and round joins and caps. Draw the orange band first and overlay the black lines and squares. Use a white canvas. Gray row lines, other motifs, the figure number, and legend are contextual.",
+        "input": "{ \"frame\": [0, 0, 176, 534]; \"columnStep\": number; \"squareSize\": number; \"headY\": number; \"edges\": Array<{ \"x\": number; \"leafY\": number }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { frame: [number, number, number, number]; headY: number; columnStep: number; squareSize: number; edges: { x: number; leafY: number }[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Separate adjacent edge columns by at least one pitch. Skipped columns are allowed. Leaves occupy distinct rows an integer number of row spacings from the head. Use row spacing 15.23665591961568, column pitch 10.961538461538462 and endpoint side length 4.384615384615385 in SVG display units.\",\"fields\":{\"columnStep\":{\"max\":10.961538461638462,\"min\":10.961538461438462,\"type\":\"number\"},\"edges\":{\"increasingKey\":\"x\",\"items\":{\"fields\":{\"leafY\":{\"max\":526,\"min\":8,\"type\":\"number\"},\"x\":{\"max\":154,\"min\":22,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":12,\"minItems\":3,\"type\":\"array\"},\"frame\":{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[176]},{\"type\":\"enum\",\"values\":[534]}],\"type\":\"tuple\"},\"headY\":{\"max\":526,\"min\":8,\"type\":\"number\"},\"squareSize\":{\"max\":4.384615384715385,\"min\":4.384615384515385,\"type\":\"number\"}},\"referenceGuard\":\"biofabric-motif-staircase\",\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"The frame origin is zero.\"}},\"fields\":{\"columnStep\":{\"meaning\":\"Original edge column pitch\",\"unit\":\"SVG display units\"},\"edges\":{\"meaning\":\"Edges in ascending order of column coordinate x with the leaf row leafY for each edge\",\"unit\":\"SVG display units\"},\"frame\":{\"meaning\":\"Fixed viewport position and dimensions\",\"unit\":\"SVG display units\"},\"headY\":{\"meaning\":\"Row of the shared head node\",\"unit\":\"SVG display units\"},\"squareSize\":{\"meaning\":\"Side length of endpoint marks\",\"unit\":\"SVG display units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "frame": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "enum",
+                "values": [
+                  0
+                ]
+              },
+              {
+                "type": "enum",
+                "values": [
+                  0
+                ]
+              },
+              {
+                "type": "enum",
+                "values": [
+                  176
+                ]
+              },
+              {
+                "type": "enum",
+                "values": [
+                  534
+                ]
+              }
+            ]
+          },
+          "columnStep": {
+            "type": "number",
+            "min": 10.961538461438462,
+            "max": 10.961538461638462
+          },
+          "squareSize": {
+            "type": "number",
+            "min": 4.384615384515385,
+            "max": 4.384615384715385
+          },
+          "headY": {
+            "type": "number",
+            "min": 8,
+            "max": 526
+          },
+          "edges": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 12,
+            "increasingKey": "x",
+            "items": {
+              "type": "object",
+              "fields": {
+                "x": {
+                  "type": "number",
+                  "min": 22,
+                  "max": 154
+                },
+                "leafY": {
+                  "type": "number",
+                  "min": 8,
+                  "max": 526
+                }
+              }
+            }
+          }
+        },
+        "referenceGuard": "biofabric-motif-staircase",
+        "constraints": "Separate adjacent edge columns by at least one pitch. Skipped columns are allowed. Leaves occupy distinct rows an integer number of row spacings from the head. Use row spacing 15.23665591961568, column pitch 10.961538461538462 and endpoint side length 4.384615384615385 in SVG display units.",
+        "states": {
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject.",
+          "zero": "The frame origin is zero."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "6c6cebf05c99-p001-21a8659677:6",
+        "referenceSource": {
+          "id": "592664da96b2-p009-f14-left-karate-head-5",
+          "paper": "Motif Simplification for BioFabric Network Visualizations: Improving Pattern Recognition and Interpretation",
+          "page": 9,
+          "figure": 14,
+          "panel": "left"
+        },
+        "referenceRectangle": [
+          3111,
+          1172,
+          3253,
+          1952
+        ],
+        "bundle": "bundles/33c1302102c0047729811e452bc935b803016e3d07ce8307f9d12f7de321ab31.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "biofabric-motif-staircase",
+          "style": {},
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "8f7cd9332080024008c199673e39708ea0f663e02f8d3c5e97fc162c58988888",
+        "imageSHA256": "68e2243e1e9eb93dc828bf08e9460aad719ff6388eaf7d2579fc1c211e4e20b3"
+      }
+    }
+  }
+}

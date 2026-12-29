@@ -1,0 +1,164 @@
+{
+  "designId": "equipment-point",
+  "description": {
+    "label": "Device monitoring · Training sessions",
+    "checkedComponent": "EquipmentPointGlyph.vue",
+    "verifiedInstances": 25,
+    "semantics": {
+      "summary": "Point size and color in the equipment training scatterplot show the duration and recency of a historical reference period.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A vector time series for one historical period of multivariate equipment data."
+      },
+      "fields": {
+        "points[].duration": {
+          "evidence": "observed",
+          "meaning": "Duration proxy inferred from the displayed radius.",
+          "unit": "Relative radius"
+        },
+        "points[].position": {
+          "evidence": "observed",
+          "meaning": "Relative projected position read from the training scatterplot.",
+          "unit": "Display coordinates in 0–1"
+        },
+        "points[].recentness": {
+          "evidence": "observed",
+          "meaning": "Recency proxy inferred from the displayed blue color scale.",
+          "unit": "Fraction along the color scale, 0–1"
+        },
+        "points[].selected": {
+          "evidence": "observed",
+          "meaning": "Whether the point has a highlighted selection outline.",
+          "unit": null
+        },
+        "sourceEvidence.originalTimeSeries": {
+          "evidence": "unknown",
+          "meaning": "Original multivariate time series, duration, absolute time and distance matrix used for MDS.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Point positions and distances in two dimensions",
+          "evidence": "paper",
+          "fields": [
+            "points[].position"
+          ],
+          "mapping": "The paper uses multidimensional scaling to show relative time series similarity. The implementation accepts existing positions without recomputing MDS."
+        },
+        {
+          "channel": "Point size and depth of blue",
+          "evidence": "paper",
+          "fields": [
+            "points[].duration",
+            "points[].recentness"
+          ],
+          "mapping": "Larger points indicate longer periods and darker blue indicates more recent periods."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The selection outline shows interaction state. The list, save and training controls lie outside the glyph.",
+          "role": "Selection outline and training controls"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "A Visual Analytics Approach for Equipment Condition Monitoring in Smart Factories of Process Industry",
+          "page": 8,
+          "figure": 6,
+          "pdfSha256": "57d0f596e732951604b8ebfb94e52ea145fe1ebf9691877c87ea89f5d098a29e"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "equipment-point",
+        "options": {},
+        "example": {
+          "duration": 0.916667,
+          "recentness": 0.424783
+        },
+        "encoding": "Keep the center fixed. Set radius r=10.5×duration. Let t=4×recentness and interpolate linearly across five RGB stops, rounding each channel to an integer. From light to dark use [[247, 249, 252], [192, 203, 221], [132, 154, 184], [73, 103, 146], [17, 50, 104]]. Use default stroke #7c8fa7, width .78, and opacity .48. Canvas size is 29×29.\nScope. The training set time window glyph in Figure 6. Circle size varies with time span and blue intensity with recency. MDS position and selection outline belong to the parent scatterplot and interaction state. Use a fixed center for the standalone mark.",
+        "input": "{ \"duration\": number; \"recentness\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {duration:number;recentness:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Score one complete point only. Fix its center and ordinary outline. Values share a display scale. Do not infer absolute durations or dates.\",\"fields\":{\"duration\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"recentness\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Duration 0 hides the circle. Recency 0 gives the lightest blue.\"}},\"fields\":{\"duration\":{\"meaning\":\"Display proxy for interval length\",\"unit\":\"Normalized value\"},\"recentness\":{\"meaning\":\"Display proxy for chronological order\",\"unit\":\"Normalized value\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "duration": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "recentness": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "states": {
+          "zero": "Duration 0 hides the circle. Recency 0 gives the lightest blue.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        },
+        "constraints": "Score one complete point only. Fix its center and ordinary outline. Values share a display scale. Do not infer absolute durations or dates."
+      },
+      "reference": {
+        "frozenAnchor": "57d0f596e732-p008-cf6e3375f5:1",
+        "referenceSource": {
+          "id": "57d0f596e732-p008-cf6e3375f5:1",
+          "paper": "A Visual Analytics Approach for Equipment Condition Monitoring in Smart Factories of Process Industry",
+          "page": 8,
+          "figure": 6
+        },
+        "referenceRectangle": [
+          29.65,
+          50.73,
+          42.74,
+          63.85
+        ],
+        "bundle": "bundles/a0bd56b25693eca28affa6de998d9e524d572a17c5f38a3a7d40f883ea2feca1.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "equipment-point",
+          "style": {
+            "position": [
+              0.062614,
+              0.076193
+            ],
+            "data": {
+              "plot": [
+                8,
+                39,
+                547,
+                461
+              ],
+              "reference": [
+                28,
+                61,
+                29,
+                29
+              ],
+              "radiusUnit": 10.5,
+              "atlasSize": [
+                845,
+                508
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "6c7772be70a1eb287c6b119edb4fa149adc29e32d5f31e849edda2270c6e33fe",
+        "imageSHA256": "841ad98cb7ac86fe258656545c449ea6e2cb0f10cbd8a6676f717417a3be41ca"
+      }
+    }
+  }
+}

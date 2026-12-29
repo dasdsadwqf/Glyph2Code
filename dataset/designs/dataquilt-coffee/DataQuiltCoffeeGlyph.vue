@@ -29,7 +29,7 @@ const frame = computed(() => {
 
 <template>
   <svg class="dataquilt-coffee-glyph" :viewBox="frame.join(' ')" role="img"
-    :aria-label="`${face.name}，相对杯径 ${data.relativeDiameter}，杯柄方向 ${cup.handleDegrees} 度`">
+    :aria-label="`${face.name}, Relative cup diameter ${data.relativeDiameter}, Handle direction ${cup.handleDegrees} degrees`">
     <defs>
       <clipPath :id="clip"><circle data-quilt-cup-rim :r="cup.radius" /></clipPath>
       <linearGradient :id="gloss" x1="0%" x2="0%" y1="0%" y2="100%">

@@ -1,0 +1,525 @@
+{
+  "designId": "octopus-rating",
+  "description": {
+    "label": "Octopus map · Six-axis ratings",
+    "checkedComponent": "OctopusRatingGlyph.vue",
+    "verifiedInstances": 20,
+    "semantics": {
+      "summary": "A six-armed star summarizes participants' subjective ratings of six aspects of octopus imagery in maps.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Mean ratings for one map condition, all conditions combined or a group defined by sentiment in free-text responses."
+      },
+      "fields": {
+        "coloring": {
+          "evidence": "paper",
+          "meaning": "Color by rating or by text sentiment group.",
+          "unit": null
+        },
+        "labels[].text": {
+          "evidence": "observed",
+          "meaning": "Original labels or abbreviations for the six rating items.",
+          "unit": null
+        },
+        "sentiment": {
+          "evidence": "paper",
+          "meaning": "Negative, neutral or positive group coded from participants' free-text responses. This field is a placeholder when coloring by rating.",
+          "unit": null
+        },
+        "sourceEvidence.originalParticipantRatings": {
+          "evidence": "unknown",
+          "meaning": "Individual ratings, original free-text responses and each participant's group membership.",
+          "unit": null
+        },
+        "unit": {
+          "evidence": "observed",
+          "meaning": "Relative distance between adjacent rating ticks in the figure.",
+          "unit": "Display coordinate units per rating point"
+        },
+        "values": {
+          "evidence": "observed",
+          "meaning": "Mean ratings for Centrality, Grabby, Intentionality, Reach, Tentacularity and Threat, read from the lengths of the arms in the vector figure.",
+          "unit": "1–7 Likert rating"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Radial arm lengths and tick marks",
+          "evidence": "paper",
+          "fields": [
+            "values",
+            "unit",
+            "labels[].text"
+          ],
+          "mapping": "Six items extend at fixed angles. Each arm's length represents the item's mean rating. The component draws hollow ticks at integer positions within each arm."
+        },
+        {
+          "channel": "Rating color scale for arms and center",
+          "evidence": "paper",
+          "fields": [
+            "values",
+            "coloring"
+          ],
+          "mapping": "In Fig. 11, arm color also encodes each item's mean rating. The center color represents the average of the six item means."
+        },
+        {
+          "channel": "Sentiment group hue and rating opacity",
+          "evidence": "observed",
+          "fields": [
+            "values",
+            "coloring",
+            "sentiment"
+          ],
+          "mapping": "In Fig. 12, negative, neutral and positive groups each have their own hue. Opacity still varies with the item rating. The component's opacity curve is estimated from visible layers."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The grid gives a 1–7 reading scale, and arm angles identify fixed items. Neither gridlines nor center area encode group sample size.",
+          "role": "Grid, orientation and condition titles"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "The Many Tendrils of the Octopus Map",
+          "page": 14,
+          "figure": 11,
+          "pdfSha256": "9d64cf5c4dd489730d5313e524e11fe7e457ead3579467d2656ea13a24b478c6"
+        },
+        {
+          "paper": "The Many Tendrils of the Octopus Map",
+          "page": 14,
+          "figure": 12,
+          "pdfSha256": "9d64cf5c4dd489730d5313e524e11fe7e457ead3579467d2656ea13a24b478c6"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "octopus-rating",
+        "options": {
+          "scoreRamp": [
+            [
+              1,
+              [
+                255,
+                255,
+                204
+              ]
+            ],
+            [
+              3.5,
+              [
+                255,
+                255,
+                195
+              ]
+            ],
+            [
+              3.75,
+              [
+                255,
+                248,
+                180
+              ]
+            ],
+            [
+              4.0,
+              [
+                255,
+                242,
+                169
+              ]
+            ],
+            [
+              4.25,
+              [
+                255,
+                235,
+                158
+              ]
+            ],
+            [
+              4.5,
+              [
+                254,
+                229,
+                147
+              ]
+            ],
+            [
+              4.75,
+              [
+                254,
+                218,
+                135
+              ]
+            ],
+            [
+              5.0,
+              [
+                255,
+                201,
+                124
+              ]
+            ],
+            [
+              5.25,
+              [
+                255,
+                183,
+                113
+              ]
+            ],
+            [
+              5.5,
+              [
+                254,
+                166,
+                103
+              ]
+            ],
+            [
+              5.75,
+              [
+                253,
+                147,
+                92
+              ]
+            ],
+            [
+              6.0,
+              [
+                247,
+                129,
+                81
+              ]
+            ],
+            [
+              6.25,
+              [
+                240,
+                111,
+                70
+              ]
+            ],
+            [
+              6.5,
+              [
+                231,
+                107,
+                69
+              ]
+            ],
+            [
+              7,
+              [
+                215,
+                48,
+                39
+              ]
+            ]
+          ]
+        },
+        "example": {
+          "values": [
+            5.617323687751025,
+            4.933876530365488,
+            5.6956687100928685,
+            5.437701528966419,
+            5.3203728832770905,
+            4.082203098547661
+          ]
+        },
+        "encoding": "Set each arm radius to its score times the fixed unit. Place radial dots at integer ticks no greater than that score. In rating color mode use the color of the six-axis mean at the center.\nIn sentiment mode use negative #d55e00, neutral #999999 and positive #009e73. This field has no visual effect in rating mode.\nInterpolate each channel of the score scale linearly between these anchors and round. 1 #ffffcc, 3.5 #ffffc3, 3.75 #fff8b4, 4 #fff2a9, 4.25 #ffeb9e, 4.5 #fee593, 4.75 #feda87, 5 #ffc97c, 5.25 #ffb771, 5.5 #fea667, 5.75 #fd935c, 6 #f78151, 6.25 #f06f46, 6.5 #e76b45, 7 #d73027. The low and high endpoints are display extrapolations for this task. Higher scores produce longer arms. Apply the same scale to the six-axis mean for the center.\nUse canvas 527×346, center (289.78000,174.51600), radius per point 23.202356 and center disk radius of one point. Use Arial 20.636px for axis labels. Express offsets from the center in units of radius per point. Centrality (2.67310,-6.20929), Grabby (7.21968,0.31885), Intentionality (2.36093,6.84788), Reach (-5.53777,6.84788), Tentacularity (-12.21710,0.31885), Threat (-5.53777,-6.20929). Use integer tick dot radius 3.668, black line width 0.733 and gray grid width 1.104 at 1, 4 and 7.\nScope. Overall mean octopus rating glyph on the left of Fig. 11 on page 14. The caption specifies that each arm’s length and hue both encode the mean rating for that axis. Center color corresponds to the six-axis average. The anchor uses the rating scale. Values were read from published vectors. Original participant responses are unknown.",
+        "input": "{ \"values\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {values:[number,number,number,number,number,number]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Exactly six scores from 1 to 7. Use only the rating scale colors in Fig. 11.\",\"fields\":{\"values\":{\"items\":{\"max\":7,\"min\":1,\"type\":\"number\"},\"maxItems\":6,\"minItems\":6,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Score 0 is outside 1–7.\"}},\"fields\":{\"values\":{\"meaning\":\"Mean scores on six axes clockwise from Centrality, then Grabby, Intentionality, Reach, Tentacularity and Threat\",\"unit\":\"Rating scale points\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 6,
+            "items": {
+              "type": "number",
+              "min": 1,
+              "max": 7
+            }
+          }
+        },
+        "constraints": "Exactly six scores from 1 to 7. Use only the rating scale colors in Fig. 11.",
+        "states": {
+          "zero": "Score 0 is outside 1–7.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "9d64cf5c4dd4-p014-569bcc0467:1",
+        "referenceSource": {
+          "id": "9d64cf5c4dd4-p014-569bcc0467:1",
+          "paper": "The Many Tendrils of the Octopus Map",
+          "page": 14,
+          "figure": 11
+        },
+        "referenceRectangle": [
+          14,
+          81,
+          343,
+          297
+        ],
+        "bundle": "bundles/5c351ba9390d7ff59806dcdb778e8ad66b1d020ef8aec285152e7e84be1a1eee.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "octopus-rating",
+          "style": {
+            "frame": [
+              527,
+              346
+            ],
+            "center": [
+              289.78,
+              174.51599999999996
+            ],
+            "unit": 23.202356317081918,
+            "values": [
+              5.617323687751025,
+              4.933876530365488,
+              5.6956687100928685,
+              5.437701528966419,
+              5.3203728832770905,
+              4.082203098547661
+            ],
+            "coloring": "score",
+            "sentiment": "neutral",
+            "labels": [
+              {
+                "text": "Centrality",
+                "at": [
+                  2.6731038124453135,
+                  -6.209289100414648
+                ],
+                "size": 20.636001586914062
+              },
+              {
+                "text": "Grabby",
+                "at": [
+                  7.219676992163091,
+                  0.3188522507823776
+                ],
+                "size": 20.636001586914062
+              },
+              {
+                "text": "Intentionality",
+                "at": [
+                  2.3609275404033365,
+                  6.8478827307614365
+                ],
+                "size": 20.636001586914062
+              },
+              {
+                "text": "Reach",
+                "at": [
+                  -5.537766369919477,
+                  6.8478827307614365
+                ],
+                "size": 20.636001586914062
+              },
+              {
+                "text": "Tentacularity",
+                "at": [
+                  -12.217104333557048,
+                  0.3188522507823776
+                ],
+                "size": 20.636001586914062
+              },
+              {
+                "text": "Threat",
+                "at": [
+                  -5.537766369919477,
+                  -6.209287785135385
+                ],
+                "size": 20.636001586914062
+              }
+            ],
+            "tickSize": 23.731401443481445,
+            "dotRadius": 3.6680526733398438,
+            "gridWidth": 1.1040260791778564,
+            "dotWidth": 0.7325779795646667,
+            "reference": [
+              0,
+              0,
+              527,
+              346
+            ],
+            "atlasSize": [
+              1600,
+              1200
+            ],
+            "sourceEvidence": {
+              "scene": "9d64cf5c4dd4-p014-569bcc0467",
+              "instance": 1,
+              "reviewBBox": [
+                14,
+                81,
+                343,
+                297
+              ],
+              "reviewAsset": "d8f99a299623a90a866f8d4a36c231a0608247f6030a07be3f8831094e6b9ab7",
+              "scale": 4,
+              "origin": [
+                219,
+                440
+              ],
+              "clipPDF": [
+                54.8,
+                110.0,
+                186.4,
+                196.4
+              ],
+              "visualReview": "assistant_checked_display",
+              "originOfParameters": "Displayed mean Likert ratings recovered from PDF vector radial lengths divided by seven-level grid spacing. These are display estimates, not raw participant records.",
+              "sourceMethod": "Actual PDF clipped-composite rendering at4 pixels/point; metric labels and size from text layer.",
+              "semanticDefinition": "Figure11: six average ratings redundantly control arm length and color, center color uses mean of six ratings. Figure12: category hue; vector opacity also varies approximately as .1+.9*rating/7.",
+              "contextExcluded": "Map thumbnails, condition labels, titles and caption outside reviewed glyph boxes are excluded.",
+              "opacityRecovery": "PDF transparency groups were checked, not only per-path fill_opacity; inherited group alpha is otherwise missed."
+            }
+          },
+          "options": {
+            "scoreRamp": [
+              [
+                1,
+                [
+                  255,
+                  255,
+                  204
+                ]
+              ],
+              [
+                3.5,
+                [
+                  255,
+                  255,
+                  195
+                ]
+              ],
+              [
+                3.75,
+                [
+                  255,
+                  248,
+                  180
+                ]
+              ],
+              [
+                4.0,
+                [
+                  255,
+                  242,
+                  169
+                ]
+              ],
+              [
+                4.25,
+                [
+                  255,
+                  235,
+                  158
+                ]
+              ],
+              [
+                4.5,
+                [
+                  254,
+                  229,
+                  147
+                ]
+              ],
+              [
+                4.75,
+                [
+                  254,
+                  218,
+                  135
+                ]
+              ],
+              [
+                5.0,
+                [
+                  255,
+                  201,
+                  124
+                ]
+              ],
+              [
+                5.25,
+                [
+                  255,
+                  183,
+                  113
+                ]
+              ],
+              [
+                5.5,
+                [
+                  254,
+                  166,
+                  103
+                ]
+              ],
+              [
+                5.75,
+                [
+                  253,
+                  147,
+                  92
+                ]
+              ],
+              [
+                6.0,
+                [
+                  247,
+                  129,
+                  81
+                ]
+              ],
+              [
+                6.25,
+                [
+                  240,
+                  111,
+                  70
+                ]
+              ],
+              [
+                6.5,
+                [
+                  231,
+                  107,
+                  69
+                ]
+              ],
+              [
+                7,
+                [
+                  215,
+                  48,
+                  39
+                ]
+              ]
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "d675e4ceb8f128a9fdd8d89e091f72333016744c9863c50a61bbebec62d2f492",
+        "imageSHA256": "b61330bd9742de11d212311d6c05748bdfaf3438e685fa68015051d3c48a87cb"
+      }
+    }
+  }
+}

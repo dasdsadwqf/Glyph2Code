@@ -1,0 +1,219 @@
+{
+  "designId": "rank-explorer-flow",
+  "description": {
+    "label": "RankExplorer · Inflow and outflow",
+    "checkedComponent": "RankExplorerGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "Stacked colored segments show where members of a ranking tier came from or went between adjacent time points.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A ranking tier's inflow or outflow distribution in one time interval."
+      },
+      "fields": {
+        "beta": {
+          "evidence": "paper",
+          "meaning": "Nonnegative multiplier controlling the contribution of distance across tiers. See each example's source for the study legend's β.",
+          "unit": null
+        },
+        "currentLayer": {
+          "evidence": "implementation",
+          "meaning": "Current tier number supplied by the caller when using formula-based scaling.",
+          "unit": "Tier index"
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Rendering mode for the stacked inflow or outflow bar.",
+          "unit": null
+        },
+        "scaling": {
+          "evidence": "implementation",
+          "meaning": "Choose direct display weights or rescale by actual tier distance.",
+          "unit": null
+        },
+        "segments[].category": {
+          "evidence": "observed",
+          "meaning": "Category color indices retained in the source's top-to-bottom order.",
+          "unit": null
+        },
+        "segments[].layer": {
+          "evidence": "implementation",
+          "meaning": "The caller supplies each segment's actual tier number in the paper's scaling mode.",
+          "unit": "Tier index"
+        },
+        "segments[].weight": {
+          "evidence": "observed",
+          "meaning": "Display weights of colored segments estimated from visible boundaries in the fixed figure.",
+          "unit": "Relative weight"
+        },
+        "sourceEvidence.originalRanksAndWeights": {
+          "evidence": "unknown",
+          "meaning": "Item ranks, exact tier numbers for each segment and total weight before scaling.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Stack order, color and segment height",
+          "evidence": "paper",
+          "fields": [
+            "segments[].category",
+            "segments[].weight"
+          ],
+          "mapping": "Stack in tier order. White denotes first appearance and dark green may denote reappearance. In the enlarged view dark red and dark green indicate higher and lower tiers, respectively. Segment height shows relative share."
+        },
+        {
+          "channel": "Segment height adjusted by tier distance",
+          "evidence": "implementation",
+          "fields": [
+            "scaling",
+            "beta",
+            "currentLayer",
+            "segments[].layer",
+            "segments[].weight"
+          ],
+          "mapping": "When actual tier numbers are available, the paper's formula mode reweights by distance and β. Define the current tier multiplier as 1 to follow the authors' description for β equal to 0."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The colored bar is the unit in the fixed frame. Other layers provide explanatory context.",
+          "role": "Color bar border, trend bands, legend annotations and comparison titles"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "RankExplorer: Visualization of Ranking Changes in Large Time Series Data",
+          "page": 5,
+          "figure": 5,
+          "pdfSha256": "adfb7e6e9b1f3830dceac0b0efe88024de560667ef3fe6ea9686ebea9563cde8"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "rank-explorer-flow",
+        "options": {},
+        "example": {
+          "segments": [
+            {
+              "category": 0,
+              "weight": 3.717498779296875
+            },
+            {
+              "category": 1,
+              "weight": 2.7330322265625
+            },
+            {
+              "category": 2,
+              "weight": 4.764404296875
+            },
+            {
+              "category": 3,
+              "weight": 36.610870361328125
+            },
+            {
+              "category": 4,
+              "weight": 6.335479736328125
+            },
+            {
+              "category": 5,
+              "weight": 3.67608642578125
+            },
+            {
+              "category": 6,
+              "weight": 1.9478759765625
+            },
+            {
+              "category": 7,
+              "weight": 1.771026611328125
+            }
+          ]
+        },
+        "encoding": "Set each segment's height to its weight divided by the sum of all segment weights, multiplied by the fixed bar height. Draw the segments in order along the vertical bar. Skip zero weights. Use the original category colors from Fig. 5. Leave the bar empty if all valid display weights are zero.\nScope. The β=1 proportion bar in Fig. 5. Color by tier of origin or by categories such as new and returning entries. Segment heights represent category shares.\nFixed style in display units. Frame dimensions [96,257]. Color strip position and size  [x,y,width,height] [5.7081298828125,5.7591552734375,84.8162841796875,246.22509765625]. Outline the entire strip in black at width 2.6. Categories 0–7 use [\"#7c0000\",\"#ffffff\",\"#b3d6d3\",\"#c0e9b6\",\"#ffa29b\",\"#c278b6\",\"#ffd4b6\",\"#007c00\"].",
+        "input": "{ \"segments\": Array<{ \"category\": number; \"weight\": number }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { segments: { category: number; weight: number }[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Draw up to eight categories in supplied order using fixed color indices 0–7. Normalize weights within this bar only.\",\"fields\":{\"segments\":{\"items\":{\"fields\":{\"category\":{\"max\":7,\"min\":0,\"type\":\"integer\"},\"weight\":{\"max\":65,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":8,\"minItems\":0,\"type\":\"array\"}},\"states\":{\"empty\":\"An empty segment list gives a blank window.\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero weight gives zero area. All zeros omit both frame and segments.\"}},\"fields\":{\"segments\":{\"meaning\":\"Ordered source categories and relative display weights\",\"unit\":\"Categories and relative weights\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "segments": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "fields": {
+                "category": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 7
+                },
+                "weight": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 65
+                }
+              }
+            }
+          }
+        },
+        "constraints": "Draw up to eight categories in supplied order using fixed color indices 0–7. Normalize weights within this bar only.",
+        "states": {
+          "zero": "Zero weight gives zero area. All zeros omit both frame and segments.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "An empty segment list gives a blank window."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "adfb7e6e9b1f-p005-21f42c4bee:1",
+        "referenceSource": {
+          "id": "adfb7e6e9b1f-p005-21f42c4bee:1",
+          "paper": "RankExplorer: Visualization of Ranking Changes in Large Time Series Data",
+          "page": 5,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          60,
+          32,
+          120,
+          193
+        ],
+        "bundle": "bundles/d114dbd923a46d0c24ac4d917528c138905126a58d4fd4f4e3288ea7f4e92b21.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "rank-explorer-flow",
+          "style": {
+            "data": {
+              "mode": "flow",
+              "box": [
+                5.7081298828125,
+                5.7591552734375,
+                84.8162841796875,
+                246.22509765625
+              ],
+              "beta": 1,
+              "currentLayer": 3,
+              "scaling": "displayed",
+              "strokeWidth": 2.6,
+              "frame": [
+                96,
+                257
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "877fcaefd15470499d2fe8c13ef244efdc9c4277d3b4f4f3be3c94813428381f",
+        "imageSHA256": "5cde3814d255bb6ada26042338e397c375a8e00cf2bb0b6533bf1e1a94ae9918"
+      }
+    }
+  }
+}

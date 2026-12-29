@@ -1,0 +1,818 @@
+{
+  "designId": "top0-critical-point",
+  "description": {
+    "label": "TOP0 · Critical point classification",
+    "checkedComponent": "Top0CriticalPointGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "Project the eigenaxes at a critical point of a three-dimensional vector field. Arrow directions indicate attraction or repulsion. A closed planar outline indicates a complex conjugate pair of eigenvalues.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A point of zero velocity in a three-dimensional vector field classified by its local Jacobian."
+      },
+      "fields": {
+        "options.camera": {
+          "evidence": "implementation",
+          "meaning": "Independent three-dimensional projection view.",
+          "unit": "Degrees"
+        },
+        "options.center": {
+          "evidence": "implementation",
+          "meaning": "Projected critical point position supplied by the caller.",
+          "unit": "Display units"
+        },
+        "options.lengthMode": {
+          "evidence": "paper",
+          "meaning": "Choose fixed axis lengths or relative scaling by the absolute real part of each eigenvalue.",
+          "unit": null
+        },
+        "originalAxisLengthScale": {
+          "evidence": "unknown",
+          "meaning": "Actual axis length mode and scale used by the authors for this example.",
+          "unit": null
+        },
+        "originalCamera": {
+          "evidence": "unknown",
+          "meaning": "Camera and projection in the authors' three-dimensional scene.",
+          "unit": null
+        },
+        "originalCentralArrowheadOutline": {
+          "evidence": "unknown",
+          "meaning": "Two overlapping central arrows in a low-resolution scan whose full outlines cannot be separated.",
+          "unit": null
+        },
+        "originalEigenvalues": {
+          "evidence": "unknown",
+          "meaning": "Eigenvalues at the original point, including real and imaginary parts of the complex pair.",
+          "unit": null
+        },
+        "originalEigenvectors": {
+          "evidence": "unknown",
+          "meaning": "Unknown original three-dimensional eigenvectors.",
+          "unit": null
+        },
+        "originalJacobian": {
+          "evidence": "unknown",
+          "meaning": "Jacobian of the three-dimensional vector field estimated at the original critical point.",
+          "unit": null
+        },
+        "originalPointCoordinate": {
+          "evidence": "unknown",
+          "meaning": "Physical three-dimensional coordinates of the actual critical point in the source frame.",
+          "unit": null
+        },
+        "record.axes[].direction": {
+          "evidence": "paper",
+          "meaning": "Three-dimensional axis corresponding to a real eigenvector.",
+          "unit": null
+        },
+        "record.axes[].eigenvalue": {
+          "evidence": "paper",
+          "meaning": "Eigenvalue of a real eigenaxis. Sign distinguishes local attraction from repulsion.",
+          "unit": null
+        },
+        "record.axis": {
+          "evidence": "paper",
+          "meaning": "Independent real eigendirection and eigenvalue when a complex conjugate pair is present.",
+          "unit": null
+        },
+        "record.plane.basis": {
+          "evidence": "paper",
+          "meaning": "Two three-dimensional directions in the invariant plane of the conjugate pair.",
+          "unit": null
+        },
+        "record.plane.imaginaryMagnitude": {
+          "evidence": "paper",
+          "meaning": "Positive magnitude of the conjugate pair's imaginary part, described as rotation strength in the paper. The current wireframe has no separate channel for this magnitude.",
+          "unit": null
+        },
+        "record.plane.realPart": {
+          "evidence": "paper",
+          "meaning": "Real part of the conjugate pair, distinguishing attraction from repulsion in the plane.",
+          "unit": null
+        },
+        "display.publication": {
+          "evidence": "observed",
+          "meaning": "Scanned projection stroke geometry, three vertices of each arrowhead and schematic conjugate plane border. Draw first on a one-bit pixel grid, then resample according to PDF placement.",
+          "unit": "Display pixels"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Intersection origin and axis orientation",
+          "evidence": "paper",
+          "fields": [
+            "options.center",
+            "options.camera",
+            "record.axes[].direction",
+            "record.axis"
+          ],
+          "mapping": "Project eigendirections using the caller's view. The axes intersect at the critical point center."
+        },
+        {
+          "channel": "Arrowhead direction and axis color",
+          "evidence": "paper",
+          "fields": [
+            "record.axes[].eigenvalue",
+            "record.axis",
+            "record.plane.realPart"
+          ],
+          "mapping": "Positive real parts give outward arrows and negative real parts inward arrows. The color record variant uses different colors for known signs."
+        },
+        {
+          "channel": "Closed outline of the invariant plane for the conjugate pair",
+          "evidence": "paper",
+          "fields": [
+            "record.plane.basis"
+          ],
+          "mapping": "Join the projected endpoints of two directions in the conjugate plane on both sides of the critical point."
+        },
+        {
+          "channel": "Axis length",
+          "evidence": "paper",
+          "fields": [
+            "options.lengthMode",
+            "record.axes[].eigenvalue",
+            "record.plane.realPart"
+          ],
+          "mapping": "Optionally map the magnitude of the eigenvalue's real part. Viewpoint also affects length."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The source comparison retains the surrounding scene.",
+          "role": "Nearby CFD scene ground plane and separate critical points"
+        },
+        {
+          "evidence": "implementation",
+          "role": "Published scan raster",
+          "meaning": "Stroke antialiasing and image placement in the fixed source frame. The original geometric widths cannot be used to infer the eigenvalues."
+        }
+      ],
+      "sources": [
+        {
+          "paper": "A tool for visualizing the topology of three-dimensional vector fields",
+          "page": 3,
+          "figure": 3
+        },
+        {
+          "paper": "A tool for visualizing the topology of three-dimensional vector fields",
+          "page": 4,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "top0-critical-point",
+        "options": {
+          "frame": [
+            175,
+            140
+          ],
+          "center": [
+            89,
+            67
+          ],
+          "axes": [
+            {
+              "endpoints": [
+                [
+                  4.220034431800069,
+                  67.47129237243783
+                ],
+                [
+                  172.15448584650056,
+                  66.42175106416983
+                ]
+              ],
+              "width": 3.6729918588398354,
+              "sign": "repelling",
+              "arrows": [
+                {
+                  "tip": [
+                    1.7077057235829107,
+                    67.27566349676563
+                  ],
+                  "halfWidth": 11.852428850816025,
+                  "baseCenter": [
+                    23.20986506962044,
+                    66.83076359685124
+                  ]
+                },
+                {
+                  "tip": [
+                    174.61823828670376,
+                    66.02973924778884
+                  ],
+                  "halfWidth": 12.530129856562715,
+                  "baseCenter": [
+                    153.65350953029798,
+                    66.6643273572247
+                  ]
+                }
+              ]
+            },
+            {
+              "endpoints": [
+                [
+                  88.79372371149663,
+                  4.885112719938798
+                ],
+                [
+                  89.83116998268748,
+                  128.60102738377313
+                ]
+              ],
+              "width": 3.515855040114336,
+              "sign": "repelling",
+              "arrows": [
+                {
+                  "tip": [
+                    88.0281380684482,
+                    1.6705473738559367
+                  ],
+                  "halfWidth": 12.311148211111862,
+                  "baseCenter": [
+                    88.09043921653938,
+                    23.205314868958773
+                  ]
+                },
+                {
+                  "tip": [
+                    89.40812876205437,
+                    130.37384666766567
+                  ],
+                  "halfWidth": 11.861812747730573,
+                  "baseCenter": [
+                    89.10344123848431,
+                    109.66079840053233
+                  ]
+                }
+              ]
+            },
+            {
+              "endpoints": [
+                [
+                  56.3122557010882,
+                  96.72594806500105
+                ],
+                [
+                  121.07570483295451,
+                  35.352969405463156
+                ]
+              ],
+              "width": 3.481367802829358,
+              "sign": "repelling",
+              "arrows": [
+                {
+                  "tip": [
+                    54.31686067922346,
+                    98.53193585444154
+                  ],
+                  "halfWidth": 12.47430338659757,
+                  "baseCenter": [
+                    69.43438085093426,
+                    84.4513903456274
+                  ]
+                },
+                {
+                  "tip": [
+                    122.65378933174773,
+                    33.43577675244563
+                  ],
+                  "halfWidth": 13.056338628534798,
+                  "baseCenter": [
+                    107.89520747429293,
+                    48.06438950922458
+                  ]
+                }
+              ]
+            }
+          ],
+          "profile": {
+            "nativeSize": [
+              2912,
+              3750
+            ],
+            "pageImageBounds": [
+              2,
+              2,
+              2477,
+              3188
+            ],
+            "fixedCrop": [
+              1320,
+              736,
+              1495,
+              876
+            ],
+            "shapes": [
+              {
+                "role": "axis",
+                "index": 0,
+                "params": [
+                  4.220034431800069,
+                  67.47129237243783,
+                  172.15448584650056,
+                  66.42175106416983,
+                  3.6729918588398354
+                ]
+              },
+              {
+                "role": "head",
+                "axis": 0,
+                "index": 0,
+                "params": [
+                  1.7077057235829107,
+                  67.27566349676563,
+                  23.326396894348644,
+                  78.68261956954521,
+                  23.093333244892236,
+                  54.97890762415728
+                ]
+              },
+              {
+                "role": "head",
+                "axis": 0,
+                "index": 1,
+                "params": [
+                  174.61823828670376,
+                  66.02973924778884,
+                  153.7553966642694,
+                  54.13461174855045,
+                  153.5516223963266,
+                  79.19404296589897
+                ]
+              },
+              {
+                "role": "axis",
+                "index": 1,
+                "params": [
+                  88.79372371149663,
+                  4.885112719938798,
+                  89.83116998268748,
+                  128.60102738377313,
+                  3.515855040114336
+                ]
+              },
+              {
+                "role": "head",
+                "axis": 1,
+                "index": 0,
+                "params": [
+                  88.0281380684482,
+                  1.6705473738559367,
+                  75.78226225011116,
+                  23.47577750787297,
+                  100.39861618296761,
+                  22.934852230044573
+                ]
+              },
+              {
+                "role": "head",
+                "axis": 1,
+                "index": 1,
+                "params": [
+                  89.40812876205437,
+                  130.37384666766567,
+                  100.96440773477639,
+                  109.51911058856408,
+                  77.24247474219223,
+                  109.80248621250058
+                ]
+              },
+              {
+                "role": "axis",
+                "index": 2,
+                "params": [
+                  56.3122557010882,
+                  96.72594806500105,
+                  121.07570483295451,
+                  35.352969405463156,
+                  3.481367802829358
+                ]
+              },
+              {
+                "role": "head",
+                "axis": 2,
+                "index": 0,
+                "params": [
+                  54.31686067922346,
+                  98.53193585444154,
+                  77.75314150912253,
+                  93.74689819042311,
+                  61.115620192745986,
+                  75.15588250083168
+                ]
+              },
+              {
+                "role": "head",
+                "axis": 2,
+                "index": 1,
+                "params": [
+                  122.65378933174773,
+                  33.43577675244563,
+                  99.20356080158322,
+                  38.32153281830768,
+                  116.58685414700263,
+                  57.80724620014149
+                ]
+              }
+            ]
+          }
+        },
+        "example": {
+          "realSigns": [
+            "repelling",
+            "repelling",
+            "repelling"
+          ],
+          "lengthScales": [
+            1,
+            1,
+            1
+          ],
+          "angleOffsets": [
+            0,
+            0,
+            0
+          ]
+        },
+        "encoding": "Use a white 175×140 background and black #000000. Take each axis, arrowheads at both ends and line width from the fixed printed geometry in options.profile.shapes. First scale each axis endpoint relative to center (89,67) by its corresponding lengthScales entry. Translate the original arrowhead at each end by the same displacement as the endpoint, retaining its pixel dimensions. Then rotate the axis endpoints and triangle vertices about the center by the corresponding angleOffsets entry. Both arrows on a repelling axis point away from the intersection. On an attracting axis, swap tip and baseCenter for each triangle so the arrows point toward the intersection. Preserve the orientation and width of each printed triangle's base when reversing it by exchanging tip and base center. Draw axis strokes as solid parallelograms at the supplied widths. Generate one-bit ink on the original grid in options.profile and use bilinear sampling from four neighboring pixels to render at the specified size. Draw only three real axes and double-ended arrows.\nScope. The left Node Glyph in Fig. 3, limited to the projected design for three real eigendirections. The sign of the real part determines whether paired arrows point inward or outward. Each projected axis follows an eigendirection. The paper allows length to vary with the real part of the eigenvalue. This contract uses screen angle offsets and dimensionless axis length factors for the three directions in the illustration. Original vectors, matrix, camera and length scale are unknown. Preserve the black-and-white print style. Exclude complex eigenplanes and the system's color interface.",
+        "input": "{ \"realSigns\": [\"repelling\" | \"attracting\", \"repelling\" | \"attracting\", \"repelling\" | \"attracting\"]; \"lengthScales\": [number, number, number]; \"angleOffsets\": [number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {realSigns:[\"repelling\"|\"attracting\",\"repelling\"|\"attracting\",\"repelling\"|\"attracting\"];lengthScales:[number,number,number];angleOffsets:[number,number,number]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Lengths, signs and offsets vary independently across three axes. Limit relative angles to ±10° to preserve legibility and frame bounds. Include only three real eigenvalues with nonzero signs.\",\"fields\":{\"angleOffsets\":{\"items\":[{\"max\":10,\"min\":-10,\"type\":\"number\"},{\"max\":10,\"min\":-10,\"type\":\"number\"},{\"max\":10,\"min\":-10,\"type\":\"number\"}],\"type\":\"tuple\"},\"lengthScales\":{\"items\":[{\"max\":1,\"min\":0.5,\"type\":\"number\"},{\"max\":1,\"min\":0.5,\"type\":\"number\"},{\"max\":1,\"min\":0.5,\"type\":\"number\"}],\"type\":\"tuple\"},\"realSigns\":{\"items\":[{\"type\":\"enum\",\"values\":[\"repelling\",\"attracting\"]},{\"type\":\"enum\",\"values\":[\"repelling\",\"attracting\"]},{\"type\":\"enum\",\"values\":[\"repelling\",\"attracting\"]}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero offset retains source direction. Lengths must be nonzero. Exclude zero real parts.\"}},\"fields\":{\"angleOffsets\":{\"meaning\":\"Axis rotations relative to the horizontal, near-vertical and diagonal reference directions.\",\"unit\":\"Screen degrees, positive clockwise\"},\"lengthScales\":{\"meaning\":\"Projected axis length ratio relative to the Fig. 3 layout.\",\"unit\":\"Dimensionless\"},\"realSigns\":{\"meaning\":\"Behavior on three axes determined by eigenvalue signs. Positive repels and negative attracts.\",\"unit\":\"Category\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "realSigns": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "enum",
+                "values": [
+                  "repelling",
+                  "attracting"
+                ]
+              },
+              {
+                "type": "enum",
+                "values": [
+                  "repelling",
+                  "attracting"
+                ]
+              },
+              {
+                "type": "enum",
+                "values": [
+                  "repelling",
+                  "attracting"
+                ]
+              }
+            ]
+          },
+          "lengthScales": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0.5,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0.5,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0.5,
+                "max": 1
+              }
+            ]
+          },
+          "angleOffsets": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -10,
+                "max": 10
+              },
+              {
+                "type": "number",
+                "min": -10,
+                "max": 10
+              },
+              {
+                "type": "number",
+                "min": -10,
+                "max": 10
+              }
+            ]
+          }
+        },
+        "constraints": "Lengths, signs and offsets vary independently across three axes. Limit relative angles to ±10° to preserve legibility and frame bounds. Include only three real eigenvalues with nonzero signs.",
+        "states": {
+          "zero": "Zero offset retains source direction. Lengths must be nonzero. Exclude zero real parts.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "1d0799915819-p003-96dce5ea78:1",
+        "referenceSource": {
+          "id": "1d0799915819-p003-96dce5ea78:1",
+          "paper": "A tool for visualizing the topology of three-dimensional vector fields",
+          "page": 3,
+          "figure": 3
+        },
+        "referenceRectangle": [
+          16,
+          49,
+          125,
+          136
+        ],
+        "bundle": "bundles/02019034097c5926bad94c4dafbcf9397bfe2e0e4a230c36c44553f900a4a72f.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "top0-critical-point",
+          "style": {
+            "data": {
+              "inputKind": "source",
+              "classification": "node",
+              "frame": [
+                175,
+                140
+              ],
+              "center": [
+                89,
+                67
+              ],
+              "axes": [
+                {
+                  "endpoints": [
+                    [
+                      4.220034431800069,
+                      67.47129237243783
+                    ],
+                    [
+                      172.15448584650056,
+                      66.42175106416983
+                    ]
+                  ],
+                  "width": 3.6729918588398354,
+                  "sign": "repelling",
+                  "arrows": [
+                    {
+                      "tip": [
+                        1.7077057235829107,
+                        67.27566349676563
+                      ],
+                      "halfWidth": 11.852428850816025,
+                      "baseCenter": [
+                        23.20986506962044,
+                        66.83076359685124
+                      ]
+                    },
+                    {
+                      "tip": [
+                        174.61823828670376,
+                        66.02973924778884
+                      ],
+                      "halfWidth": 12.530129856562715,
+                      "baseCenter": [
+                        153.65350953029798,
+                        66.6643273572247
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "endpoints": [
+                    [
+                      88.79372371149663,
+                      4.885112719938798
+                    ],
+                    [
+                      89.83116998268748,
+                      128.60102738377313
+                    ]
+                  ],
+                  "width": 3.515855040114336,
+                  "sign": "repelling",
+                  "arrows": [
+                    {
+                      "tip": [
+                        88.0281380684482,
+                        1.6705473738559367
+                      ],
+                      "halfWidth": 12.311148211111862,
+                      "baseCenter": [
+                        88.09043921653938,
+                        23.205314868958773
+                      ]
+                    },
+                    {
+                      "tip": [
+                        89.40812876205437,
+                        130.37384666766567
+                      ],
+                      "halfWidth": 11.861812747730573,
+                      "baseCenter": [
+                        89.10344123848431,
+                        109.66079840053233
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "endpoints": [
+                    [
+                      56.3122557010882,
+                      96.72594806500105
+                    ],
+                    [
+                      121.07570483295451,
+                      35.352969405463156
+                    ]
+                  ],
+                  "width": 3.481367802829358,
+                  "sign": "repelling",
+                  "arrows": [
+                    {
+                      "tip": [
+                        54.31686067922346,
+                        98.53193585444154
+                      ],
+                      "halfWidth": 12.47430338659757,
+                      "baseCenter": [
+                        69.43438085093426,
+                        84.4513903456274
+                      ]
+                    },
+                    {
+                      "tip": [
+                        122.65378933174773,
+                        33.43577675244563
+                      ],
+                      "halfWidth": 13.056338628534798,
+                      "baseCenter": [
+                        107.89520747429293,
+                        48.06438950922458
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "plane": null,
+              "profile": {
+                "nativeSize": [
+                  2912,
+                  3750
+                ],
+                "pageImageBounds": [
+                  2,
+                  2,
+                  2477,
+                  3188
+                ],
+                "fixedCrop": [
+                  1320,
+                  736,
+                  1495,
+                  876
+                ],
+                "shapes": [
+                  {
+                    "role": "axis",
+                    "index": 0,
+                    "params": [
+                      4.220034431800069,
+                      67.47129237243783,
+                      172.15448584650056,
+                      66.42175106416983,
+                      3.6729918588398354
+                    ]
+                  },
+                  {
+                    "role": "head",
+                    "axis": 0,
+                    "index": 0,
+                    "params": [
+                      1.7077057235829107,
+                      67.27566349676563,
+                      23.326396894348644,
+                      78.68261956954521,
+                      23.093333244892236,
+                      54.97890762415728
+                    ]
+                  },
+                  {
+                    "role": "head",
+                    "axis": 0,
+                    "index": 1,
+                    "params": [
+                      174.61823828670376,
+                      66.02973924778884,
+                      153.7553966642694,
+                      54.13461174855045,
+                      153.5516223963266,
+                      79.19404296589897
+                    ]
+                  },
+                  {
+                    "role": "axis",
+                    "index": 1,
+                    "params": [
+                      88.79372371149663,
+                      4.885112719938798,
+                      89.83116998268748,
+                      128.60102738377313,
+                      3.515855040114336
+                    ]
+                  },
+                  {
+                    "role": "head",
+                    "axis": 1,
+                    "index": 0,
+                    "params": [
+                      88.0281380684482,
+                      1.6705473738559367,
+                      75.78226225011116,
+                      23.47577750787297,
+                      100.39861618296761,
+                      22.934852230044573
+                    ]
+                  },
+                  {
+                    "role": "head",
+                    "axis": 1,
+                    "index": 1,
+                    "params": [
+                      89.40812876205437,
+                      130.37384666766567,
+                      100.96440773477639,
+                      109.51911058856408,
+                      77.24247474219223,
+                      109.80248621250058
+                    ]
+                  },
+                  {
+                    "role": "axis",
+                    "index": 2,
+                    "params": [
+                      56.3122557010882,
+                      96.72594806500105,
+                      121.07570483295451,
+                      35.352969405463156,
+                      3.481367802829358
+                    ]
+                  },
+                  {
+                    "role": "head",
+                    "axis": 2,
+                    "index": 0,
+                    "params": [
+                      54.31686067922346,
+                      98.53193585444154,
+                      77.75314150912253,
+                      93.74689819042311,
+                      61.115620192745986,
+                      75.15588250083168
+                    ]
+                  },
+                  {
+                    "role": "head",
+                    "axis": 2,
+                    "index": 1,
+                    "params": [
+                      122.65378933174773,
+                      33.43577675244563,
+                      99.20356080158322,
+                      38.32153281830768,
+                      116.58685414700263,
+                      57.80724620014149
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "686937e1d07bbc8a149b4512eb8378d40c343e26d491079b6a3fd8f4e5e70ca1",
+        "imageSHA256": "445df77c16d25e9c0a4907fb7b0175ea18e5d4bfc1388a70fc5a7c6a3a3b0fa8"
+      }
+    }
+  }
+}

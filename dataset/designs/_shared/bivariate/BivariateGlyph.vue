@@ -20,7 +20,7 @@ const baseline = computed(() => props.variant === 'd2' ? 90 : 50);
 </script>
 
 <template>
-  <svg viewBox="0 0 100 100" aria-label="双变量 glyph" role="img">
+  <svg viewBox="0 0 100 100" aria-label="Bivariate glyph" role="img">
     <template v-if="variant === 'c1'">
       <rect x="17" y="20" width="29" height="60" :fill="teal[second]" stroke="#7f7f7f" stroke-width="5"
         data-channel="d2" />

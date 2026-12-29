@@ -74,60 +74,60 @@ const mapPair = <T, U>(items: Pair<T>, map: (item: T, i: 0 | 1) => U): Pair<U> =
   [map(items[0], 0), map(items[1], 1)]
 
 function validatePresentation(data: BombaData) {
-  if (!plainObject(data) || !tuple(data.frame, 2, positive)) throw new Error('画布宽高须为有限正数。')
+  if (!plainObject(data) || !tuple(data.frame, 2, positive)) throw new Error('Canvas dimensions must be finite and positive.')
   const { layout, style } = data
   if (!plainObject(layout) ||
       !tuple(layout.metrics, 2, slot => plainObject(slot) && box(slot.frame) && box(slot.area)) ||
       !tuple(layout.outcomes, 2, anchor => plainObject(anchor) && finite(anchor.x) && finite(anchor.y) && positive(anchor.size)) ||
       !box(layout.duration) || (layout.selection !== null && !box(layout.selection))) {
-    throw new Error('布局须含两组指标与赛果位置，以及有效的时长和选择区域。')
+    throw new Error('Layout requires positions for both metric sets and outcomes, with valid duration and selection regions.')
   }
   if (!plainObject(style) ||
       !colorKeys.every(key => typeof style[key] === 'string' && /^#[0-9a-f]{6}$/i.test(style[key])) ||
       !widthKeys.every(key => finite(style[key]) && style[key] >= 0) || !positive(style.stateSize)) {
-    throw new Error('样式须使用六位十六进制颜色、有限非负线宽和正数状态标记大小。')
+    throw new Error('Use six-digit hex colors, a finite nonnegative stroke width and a positive status marker size.')
   }
 }
 
 function recordDisplay(record: BombaRecord, options: BombaOptions): BombaDisplay {
   if (!plainObject(record) || !id(record.id) || typeof record.selected !== 'boolean') {
-    throw new Error('比赛记录须含有效编号和布尔选择状态。')
+    throw new Error('Match records need valid IDs and Boolean selection states.')
   }
-  if (!count(record.durationStates)) throw new Error('时长须为非负安全整数的记录状态数或空值。')
+  if (!count(record.durationStates)) throw new Error('Duration requires a nonnegative safe integer state count or null.')
   if (!tuple(record.teams, 2, team => plainObject(team) && id(team.id)) || record.teams[0].id === record.teams[1].id) {
-    throw new Error('比赛记录须含两个编号不同的队伍。')
+    throw new Error('A match record must contain two teams with distinct IDs.')
   }
   for (const team of record.teams) {
     if (!plainObject(team.metrics) || !Object.entries(team.metrics).every(([key, value]) => metricKey(key) && count(value))) {
-      throw new Error('队伍指标须使用已支持的指标键和非负安全整数计数或空值。')
+      throw new Error('Team metrics require supported keys and nonnegative safe integer counts or null.')
     }
   }
   if (!plainObject(options) || !metricKey(options.metric) || !positive(options.metricMax) || !positive(options.durationMax)) {
-    throw new Error('归一化尺度须使用有效指标和有限正数上限。')
+    throw new Error('Normalization needs a valid metric and finite positive limit.')
   }
 
   const { outcome, teams } = record
   let outcomes: BombaDisplay['outcomes'] = [null, null]
   if (outcome !== null) {
-    if (!plainObject(outcome)) throw new Error('比赛赛果须为胜负、平局或空值。')
+    if (!plainObject(outcome)) throw new Error('Match outcomes must be a win, loss, draw or null.')
     if (outcome.kind === 'tie') {
       outcomes = ['tie', 'tie']
     } else if (outcome.kind === 'win' && teams.some(team => team.id === outcome.winnerId)) {
       outcomes = mapPair(teams, team => team.id === outcome.winnerId ? 'win' : 'lose')
     } else {
-      throw new Error('胜方必须是本场比赛的某支队伍。')
+      throw new Error('Winner must be one of the two competing teams.')
     }
   }
 
   function normalize(value: number | null, max: number, label: string) {
     if (value === null) return null
-    if (value > max) throw new Error(`${label}超过归一化上限 ${max}。`)
+    if (value > max) throw new Error(`${label} exceeds the normalization limit ${max}.`)
     return value / max
   }
 
   return {
-    metricFractions: mapPair(teams, team => normalize(team.metrics[options.metric] ?? null, options.metricMax, '指标值')),
-    durationFraction: normalize(record.durationStates, options.durationMax, '时长'),
+    metricFractions: mapPair(teams, team => normalize(team.metrics[options.metric] ?? null, options.metricMax, 'Metric value')),
+    durationFraction: normalize(record.durationStates, options.durationMax, 'Duration'),
     outcomes,
     selected: record.selected,
   }
@@ -136,22 +136,22 @@ function recordDisplay(record: BombaRecord, options: BombaOptions): BombaDisplay
 function displayValues(data: BombaData): BombaDisplay {
   if (data.inputKind === 'record') {
     if (!data.record || !data.options || data.display !== null) {
-      throw new Error('原始记录输入须含比赛记录和尺度，代理值须为空。')
+      throw new Error('Raw input requires match records and scale with empty proxies.')
     }
     return recordDisplay(data.record, data.options)
   }
   if (data.inputKind !== 'display-proxy' || data.record !== null || data.options !== null || !plainObject(data.display)) {
-    throw new Error('展示代理输入须含代理值，原始记录和尺度须为空。')
+    throw new Error('Supply display proxies and leave raw records and scale empty.')
   }
   const { display } = data
   if (!tuple(display.metricFractions, 2, fraction) || !fraction(display.durationFraction) || typeof display.selected !== 'boolean') {
-    throw new Error('展示代理须使用 0 到 1 的比例或空值，以及布尔选择状态。')
+    throw new Error('Display proxies require ratios from 0 to 1 or null and a Boolean selection state.')
   }
-  if (!tuple(display.outcomes, 2, outcomeKind)) throw new Error('展示代理赛果无效。')
+  if (!tuple(display.outcomes, 2, outcomeKind)) throw new Error('Invalid proxy match outcome.')
   const [first, second] = display.outcomes
   if (first !== null && second !== null) {
     const complementary = { win: 'lose', lose: 'win', tie: 'tie' }
-    if (complementary[first] !== second) throw new Error('展示代理的两队赛果相互矛盾。')
+    if (complementary[first] !== second) throw new Error('Conflicting team outcomes in display proxies.')
   }
   return display
 }
@@ -263,7 +263,7 @@ export function bombaGeometry(data: BombaData) {
   const selection = display.selected && layout.selection ? rect(layout.selection) : null
   if (selection) include(selection, style.selectionWidth)
   const bounds: Box = [left, top, right - left, bottom - top]
-  if (!bounds.every(finite)) throw new Error('布局和线宽超出可表示的画布范围。')
+  if (!bounds.every(finite)) throw new Error('Layout and stroke width exceed canvas range.')
 
   return { viewBox: bounds.join(' '), background: rect(bounds), metrics, outcomes, duration, selection }
 }

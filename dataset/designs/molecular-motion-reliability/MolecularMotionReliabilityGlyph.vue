@@ -19,7 +19,7 @@ watch(()=>props.data,data=>{
 
 <template>
   <svg v-if="model" :viewBox="'0 0 '+model.frame.join(' ')" style="overflow:hidden" role="img"
-       aria-label="分子群组运动可靠性" :data-input-kind="model.inputKind" data-molecular-motion
+       aria-label="Molecular group motion reliability" :data-input-kind="model.inputKind" data-molecular-motion
        :data-fit-class="model.fitClass??'unknown'" :data-energy-class="model.energyClass??'unknown'">
     <defs v-for="(arrow,i) in model.arrows" :key="'def'+i">
       <clipPath :id="uid+'-shape-'+i"><polygon :points="xy(arrow.points)" /></clipPath>
@@ -47,6 +47,6 @@ watch(()=>props.data,data=>{
         stroke-linejoin="round" data-molecular-motion-role="arrow-edge" />
     </g>
   </svg>
-  <p v-if="model?.fitAmbiguous" role="status">论文的 70% 分档有歧义。</p>
+  <p v-if="model?.fitAmbiguous" role="status">The paper leaves the 70% bin boundary ambiguous.</p>
   <p v-if="error" role="alert">{{ error }}</p>
 </template>

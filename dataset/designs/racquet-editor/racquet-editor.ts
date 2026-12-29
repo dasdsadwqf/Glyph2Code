@@ -41,13 +41,13 @@ export function racquetEditorGeometry(input:RacquetEditorInput) {
   const {frame,center,radius,ringWidth,gap,barWidth,barHeight,barGap,shapeSize,shapeWidth,colors}=layout;
   if (!pair(frame)||!pair(center)||![...frame,radius,ringWidth,gap,barWidth,barHeight,barGap,shapeSize,shapeWidth].every(positive)||
       ringWidth>=2*radius || gap>=radius || [colors.track,colors.active,colors.bar,colors.shape].some(
-        color=>typeof color!=='string'||!/^#[0-9a-f]{6}$/i.test(color))) throw new RangeError('击球预览尺寸、圆环或配色不合法。');
+        color=>typeof color!=='string'||!/^#[0-9a-f]{6}$/i.test(color))) throw new RangeError('Invalid stroke preview size, ring or palette.');
   const record=input.inputKind==='record' ? input.record : input.observed;
-  if (!record||!['record','display-proxy'].includes(input.inputKind)) throw new RangeError('需要击球预览输入。');
+  if (!record||!['record','display-proxy'].includes(input.inputKind)) throw new RangeError('Provide stroke preview input.');
   const {strikeTechnique,ballPosition,strikePosition}=record;
   if (strikeTechnique!==null&&!techniques.includes(strikeTechnique)||
       ballPosition!==null&&!Object.hasOwn(ballCounts,ballPosition)||
-      strikePosition!==null&&!Object.hasOwn(positions,strikePosition)) throw new RangeError('击球技术或位置类别不合法。');
+      strikePosition!==null&&!Object.hasOwn(positions,strikePosition)) throw new RangeError('Invalid stroke technique or position category.');
   const quadrant=strikePosition===null ? null : positions[strikePosition];
   const ring={center,radius,width:ringWidth,gaps:[gap,gap] as Pair,track:colors.track,active:colors.active,
               start:quadrant??0,sweep:quadrant===null ? 0 : 90};

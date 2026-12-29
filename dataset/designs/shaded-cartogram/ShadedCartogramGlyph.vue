@@ -8,7 +8,7 @@ const channels = computed(() => cartogramChannels(props.data.starbucksArea, prop
 
 <template>
   <svg class="shaded-cartogram" :viewBox="`0 0 ${data.frame.join(' ')}`"
-    role="img" :aria-label="data.state || '州级着色符号'">
+    role="img" :aria-label="data.state || 'State-level colored symbol'">
     <rect width="100%" height="100%" fill="white" />
     <circle :cx="data.center[0]" :cy="data.center[1]" :r="channels.radius"
       :fill="channels.fill" stroke="#b1bbae" stroke-width=".85" />

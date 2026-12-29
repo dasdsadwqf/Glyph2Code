@@ -1,10 +1,10 @@
 # semiconlens-radar
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/semiconlens-radar/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/semiconlens-radar/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `semiconlens-radar` · **Catalog anchor** `bf2ff82bfc5a-p007-f9b435aa29:3`
 
@@ -12,7 +12,7 @@ SemiConLens: Visual Analytics for 2D Semiconductor Discovery, p. 7, Fig. 4, pane
 
 **Drawing source**  [SemiConLensAlternativeGlyph.vue](../_shared/semi-con-lens-alternative/SemiConLensAlternativeGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -39,7 +39,7 @@ SemiConLens: Visual Analytics for 2D Semiconductor Discovery, p. 7, Fig. 4, pane
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

@@ -99,7 +99,7 @@ const MAX_SVG_LENGTH = 33_554_428
 const MIN_SVG_SIZE = 2 ** -20
 
 function requireValue(condition: unknown, field: string): asserts condition {
-  if (!condition) throw new TypeError('FPSSeer glyph 输入无效 · ' + field)
+  if (!condition) throw new TypeError('Invalid FPSSeer glyph input ·' + field)
 }
 
 function count(value: number) {

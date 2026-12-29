@@ -1,0 +1,198 @@
+{
+  "designId": "correlation-uncertainty",
+  "description": {
+    "label": "Temporal correlation and uncertainty",
+    "checkedComponent": "CorrelationGlyph.vue",
+    "verifiedInstances": 163,
+    "semantics": {
+      "summary": "Three concentric squares summarize correlation and uncertainty over time window and lag combinations. Middle fill shows median correlation. Outer, middle, and inner side lengths show minimum, median, and maximum uncertainty, respectively.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One grid bin combining several time windows and lags after semantic zoom. The glyph aggregates existing statistics from input squares."
+      },
+      "fields": {
+        "correlation": {
+          "evidence": "paper",
+          "meaning": "Median of correlation summaries across input squares in the bin. The current Figure 4 input is a signed normalized display proxy inferred from color.",
+          "unit": "Dimensionless"
+        },
+        "uncertainty[0]": {
+          "evidence": "paper",
+          "meaning": "Minimum uncertainty among input squares, estimated from the largest outer side length in the source.",
+          "unit": null
+        },
+        "uncertainty[1]": {
+          "evidence": "paper",
+          "meaning": "Median uncertainty among input squares, estimated from the middle square’s side length.",
+          "unit": null
+        },
+        "uncertainty[2]": {
+          "evidence": "paper",
+          "meaning": "Maximum uncertainty among input squares, estimated from the smallest inner side length.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Diverging fill of middle square",
+          "evidence": "paper",
+          "fields": [
+            "correlation"
+          ],
+          "mapping": "White is near zero, blue denotes negative correlation, and pink to red denotes positive correlation. Intensity shows magnitude. The paper sets the scale range by the largest absolute correlation."
+        },
+        {
+          "channel": "Outer, middle, and inner side lengths",
+          "evidence": "paper",
+          "fields": [
+            "uncertainty[0]",
+            "uncertainty[1]",
+            "uncertainty[2]"
+          ],
+          "mapping": "From outside inward these represent minimum, median, and maximum uncertainty. Greater uncertainty shortens the side. The paper allows standard deviation or interquartile range of the correlation distribution as uncertainty."
+        },
+        {
+          "channel": "Current display calibration",
+          "evidence": "implementation",
+          "fields": [
+            "correlation",
+            "uncertainty[0]",
+            "uncertainty[1]",
+            "uncertainty[2]"
+          ],
+          "mapping": "Use a normalized diverging palette. Side length is (1−u)×100, with three inputs constrained from minimum to maximum. Here u is a normalized display proxy."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Axes and background locate the bin. Color and the three squares are the cell’s own marks.",
+          "role": "Time and lag axes and gray grid"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Explain the four visual channels. Individual window semantics come from the semantic zoom grid below.",
+          "role": "Annotation arrows at the top of Figure 4"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual Analytics for Correlation-Based Comparison of Time Series Ensembles",
+          "page": 5,
+          "figure": 3
+        },
+        {
+          "paper": "Visual Analytics for Correlation-Based Comparison of Time Series Ensembles",
+          "page": 5,
+          "figure": 4
+        },
+        {
+          "paper": "Visual Analytics for Correlation-Based Comparison of Time Series Ensembles",
+          "page": 6,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "correlation-uncertainty",
+        "options": {},
+        "example": {
+          "correlation": 0.19803,
+          "uncertainty": [
+            0.1,
+            0.18,
+            0.18
+          ]
+        },
+        "encoding": "Draw three concentric rectangles on gray #808080. Use center (24.5,25) and dimensions (height,width)=(51,50)×(1−uncertainty). Fill the median rectangle and outline the minimum and maximum rectangles in #2c2c2c at width 1.65. Interpolate colors linearly at absolute correlations 0,.30,.65,1. Use [[255,255,255],[127,188,255],[0,159,255],[0,41,67]] for negative and [[255,255,255],[255,128,169],[255,0,124],[70,0,35]] for positive correlations.\nScope. One matrix cell from Figure 4. Median correlation controls the central square’s color. Minimum, median, and maximum uncertainties determine the side lengths of the outer outline, central fill, and inner outline, respectively. Higher uncertainty means shorter sides. Display values are read from visible colors and side lengths.\nThe following rendering rules take precedence over the summary. The fixed full-frame background is for the source display only. Leave the root canvas transparent in the submission. Omit only the full background and retain local backplates, fills, outlines, and white marks. The public example uses viewBox 0 0 50 51. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"correlation\": number; \"uncertainty\": [number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { correlation: number; uncertainty: [number, number, number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply uncertainties in minimum, median, maximum order. The ranges enforce this ordering. The correlation axis spans [-1,1].\",\"fields\":{\"correlation\":{\"max\":1,\"min\":-1,\"type\":\"number\"},\"uncertainty\":{\"items\":[{\"max\":0.12,\"min\":0,\"type\":\"number\"},{\"max\":0.18,\"min\":0.12,\"type\":\"number\"},{\"max\":0.55,\"min\":0.18,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero correlation gives a white fill. Zero uncertainty gives a full-width, full-height outline.\"}},\"fields\":{\"correlation\":{\"meaning\":\"Signed display value of correlation\",\"unit\":\"Normalized quantity\"},\"uncertainty\":{\"meaning\":\"Displayed minimum, median and maximum uncertainty\",\"unit\":\"Normalized quantity\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "correlation": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          },
+          "uncertainty": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 0.12
+              },
+              {
+                "type": "number",
+                "min": 0.12,
+                "max": 0.18
+              },
+              {
+                "type": "number",
+                "min": 0.18,
+                "max": 0.55
+              }
+            ]
+          }
+        },
+        "constraints": "Supply uncertainties in minimum, median, maximum order. The ranges enforce this ordering. The correlation axis spans [-1,1].",
+        "states": {
+          "zero": "Zero correlation gives a white fill. Zero uncertainty gives a full-width, full-height outline.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "54e295e6dfb6-p006-3d11af7e30:1",
+        "referenceSource": {
+          "id": "54e295e6dfb6-p006-3d11af7e30:1",
+          "paper": "Visual Analytics for Correlation-Based Comparison of Time Series Ensembles",
+          "page": 6,
+          "figure": 4,
+          "panel": "lower grid row 1, column 1"
+        },
+        "referenceRectangle": [
+          42,
+          141,
+          62,
+          161
+        ],
+        "bundle": "bundles/61b479a08022b1abb033dbdd6ac95d7bd5c8fc706176efe70eea93e6c87ce532.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "correlation-uncertainty",
+          "style": {
+            "presentation": {
+              "frame": [
+                50,
+                51
+              ],
+              "center": [
+                24.5,
+                25
+              ],
+              "extent": [
+                50,
+                51
+              ],
+              "strokeWidth": 1.65,
+              "stroke": "#2c2c2c"
+            }
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "8e81f17fb203071de5fc839c57fcc9f55185cc691561d9b6a4593031160bf34b",
+        "imageSHA256": "ac86da207e7c554306bacdae373be51442db37369d2fc7e490cb29f1a6100d96"
+      }
+    }
+  }
+}

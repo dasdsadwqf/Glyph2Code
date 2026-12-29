@@ -32,7 +32,7 @@ const arms = computed(() => encoding.planes.map((plane, i) => {
 </script>
 
 <template>
-  <svg v-if="series" viewBox="-116 -116 232 232" role="img" aria-label="GUCCI 六臂小提琴 glyph">
+  <svg v-if="series" viewBox="-116 -116 232 232" role="img" aria-label="GUCCI six-arm violin glyph">
     <defs>
       <linearGradient v-for="arm in arms" :id="arm.gradient" :key="arm.gradient" gradientUnits="userSpaceOnUse"
         x1="25" x2="110" y1="0" y2="0">
@@ -45,7 +45,7 @@ const arms = computed(() => encoding.planes.map((plane, i) => {
       <polygon :points="arm.points" fill="none" :stroke="arm.color" stroke-width="1.15" />
     </g>
   </svg>
-  <svg v-else viewBox="-50 -50 100 100" role="img" aria-label="GUCCI 六平面 glyph">
+  <svg v-else viewBox="-50 -50 100 100" role="img" aria-label="GUCCI six-plane glyph">
     <g v-for="(triangle,i) in triangles" :key="triangle.name">
       <title>{{ triangle.name }}</title>
       <polygon :points="`0,0 ${triangle.start.x},${triangle.start.y} ${triangle.end.x},${triangle.end.y}`"

@@ -1,0 +1,273 @@
+{
+  "designId": "charticulator-bookshelf",
+  "description": {
+    "label": "Charticulator · Bookshelf",
+    "checkedComponent": "BookshelfGlyph.vue",
+    "verifiedInstances": 51,
+    "semantics": {
+      "summary": "The bookshelf chart arranges book spines along a shared spiral. Local width, height, dark area height, color, and star encode page count, Goodreads rating, author age at publication, book category, and bestseller status, respectively.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Each spine in the main view represents a book selected by The New York Times from 2013 to 2017. A separate spine at left demonstrates component assembly."
+      },
+      "fields": {
+        "data.category": {
+          "evidence": "observed",
+          "meaning": "Fiction or nonfiction, confirmed by the Figure 3 legend and each vector fill.",
+          "unit": null
+        },
+        "data.fraction": {
+          "evidence": "inferred",
+          "meaning": "Height of the dark inner band measured along the normal, divided by total displayed depth. The original designer relates band height to age. The component takes the display fraction.",
+          "unit": "0–1 display ratio"
+        },
+        "data.frame": {
+          "evidence": "implementation",
+          "meaning": "Original review box width and height. Rendering may reserve extra space for the full outline.",
+          "unit": "PDF points"
+        },
+        "data.heading[]": {
+          "evidence": "inferred",
+          "meaning": "Polynomial coefficients for the depth direction angle along each spine, changing orientation with the shared curve.",
+          "unit": "Radians"
+        },
+        "data.outline": {
+          "evidence": "observed",
+          "meaning": "Stroke width of the spine’s black outline.",
+          "unit": "PDF points"
+        },
+        "data.star.along": {
+          "evidence": "inferred",
+          "meaning": "Normalized parameter of the star center along the starting edge.",
+          "unit": "0–1 parameter"
+        },
+        "data.star.bearing": {
+          "evidence": "inferred",
+          "meaning": "Orientation of the star tip relative to the screen x-axis.",
+          "unit": "Radians"
+        },
+        "data.star.depth": {
+          "evidence": "inferred",
+          "meaning": "Normalized depth position of the star center along the spine.",
+          "unit": "0–1 parameter"
+        },
+        "data.star.innerRatio": {
+          "evidence": "inferred",
+          "meaning": "Ratio of inner to outer star radius.",
+          "unit": "0–1 display ratio"
+        },
+        "data.star.radius": {
+          "evidence": "observed",
+          "meaning": "Radius to the star’s outer tips.",
+          "unit": "PDF points"
+        },
+        "data.thickness": {
+          "evidence": "inferred",
+          "meaning": "Display depth normal to the curve, measured from the PDF spine outline. This corresponds to the local spine height encoding Goodreads rating in the original design.",
+          "unit": "PDF points"
+        },
+        "data.x[]": {
+          "evidence": "inferred",
+          "meaning": "Polynomial coefficients for x along the spine’s starting edge. Original local width and position along the shared curve jointly determine its contour.",
+          "unit": "PDF points"
+        },
+        "data.y[]": {
+          "evidence": "inferred",
+          "meaning": "Polynomial coefficients for y along the starting edge, using the same spine parameter as x.",
+          "unit": "PDF points"
+        },
+        "showStar": {
+          "evidence": "implementation",
+          "meaning": "Whether to draw a star. The gallery defaults to its presence in the original and allows independent toggling.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Book spine fill",
+          "evidence": "paper",
+          "fields": [
+            "data.category"
+          ],
+          "mapping": "Green denotes fiction and orange nonfiction."
+        },
+        {
+          "channel": "Local spine width before deformation",
+          "evidence": "paper",
+          "fields": [
+            "data.x[]",
+            "data.y[]",
+            "data.heading[]"
+          ],
+          "mapping": "Local spine width encodes page count. The gallery receives curved coordinate parameters. The full spiral arrangement is outside this unit’s input."
+        },
+        {
+          "channel": "Local spine height before deformation",
+          "evidence": "paper",
+          "fields": [
+            "data.thickness"
+          ],
+          "mapping": "Local spine height encodes Goodreads rating. The gallery expresses this displayed thickness as depth normal to the curve."
+        },
+        {
+          "channel": "Local height of the dark band inside the spine",
+          "evidence": "paper",
+          "fields": [
+            "data.thickness",
+            "data.fraction"
+          ],
+          "mapping": "Dark area height shows author age at publication. The authors’ gallery states that zero dark height indicates unknown age. Historical values are fractions of spine depth occupied by the band."
+        },
+        {
+          "channel": "Presence of a black star on the spine",
+          "evidence": "paper",
+          "fields": [
+            "showStar"
+          ],
+          "mapping": "Books marked with a black star in the main figure are listed as bestsellers in the authors’ materials."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The title and legend apply to the entire bookshelf. Leaders at left explain component assembly. Each window binds only its own spine.",
+          "role": "Title, legend, demonstration leaders, and adjacent books"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "A horizontal scaffold and custom curve coordinates position all books in a common view. Single-window polynomials describe only local display geometry.",
+          "role": "Shared spiral"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "These are local styling choices. Star presence alone encodes status.",
+          "role": "Star orientation, size, and stroke"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The original PDF lacks book-level names, IDs, page counts, ratings, and ages. The public dataset inspiring the work has yet to be matched independently to individual Figure 3 windows and the data version used by Charticulator at the time.",
+          "role": "Original book records"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Charticulator: Interactive Construction of Bespoke Chart Layouts",
+          "page": 4,
+          "figure": 3
+        },
+        {
+          "paper": "Charticulator: Interactive Construction of Bespoke Chart Layouts",
+          "page": 4,
+          "figure": 3
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "charticulator-bookshelf",
+        "options": {},
+        "example": {
+          "category": "fiction",
+          "span": 1,
+          "depth": 16.349210476505274,
+          "ageDepth": 11.499701979522108,
+          "bestseller": false
+        },
+        "encoding": "Sample 49 equally spaced values of the inner curve parameter t over [(1−span)/2,(1+span)/2]. Use the reference window’s linear coefficients for each point’s position and normal angle. Extend by depth along the normal to obtain the opposite edge of the book face and by ageDepth to obtain the inner age layer. Use fill #a0d99b for fiction and #fcad6a otherwise, with a black outline. Overlay 10% black for the age layer. For bestseller add a black five-pointed star at the center of the book face, pointing upward with outer radius 1.4 and inner radius ratio .382. Reference window coefficients are [15.9651249941912, -1.5249828208576566] for x, [2.695720965638282, -2.4053208665414285] for y, and [2.531451320989433, 0.08937570981400128] for normal angle in radians. Use a minimum frame of [16.263999999999896, 12.339999999999975] and outline width 0.18875093758106232. Expand the bounds automatically to fit the mark.\nScope. The circular bookshelf on the right of Figure 3. Local book width encodes page count, height across the spine encodes Goodreads rating, and the gray inner layer’s height encodes the author’s age at publication. Fill distinguishes fiction from nonfiction, and the star denotes a bestseller. Publication record IDs and original values are unknown. Inputs are display quantities preserving a common curvilinear coordinate system.",
+        "input": "{ \"category\": \"fiction\" | \"nonfiction\"; \"span\": number; \"depth\": number; \"ageDepth\": number; \"bestseller\": false | true } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {category:\"fiction\"|\"nonfiction\";span:number;depth:number;ageDepth:number;bestseller:boolean}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"All dimensions have already been transformed by external scales. The span is a fraction of the example book width. Both depth and ageDepth are display depths.\",\"fields\":{\"ageDepth\":{\"max\":12,\"min\":0,\"type\":\"number\"},\"bestseller\":{\"type\":\"enum\",\"values\":[false,true]},\"category\":{\"type\":\"enum\",\"values\":[\"fiction\",\"nonfiction\"]},\"depth\":{\"max\":18,\"min\":12,\"type\":\"number\"},\"span\":{\"max\":1.2,\"min\":0.65,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Omit the inner age layer at ageDepth=0.\"}},\"fields\":{\"ageDepth\":{\"meaning\":\"Inner depth mapped from author age\",\"unit\":\"Display units\"},\"bestseller\":{\"meaning\":\"Bestseller flag\",\"unit\":\"Boolean\"},\"category\":{\"meaning\":\"Genre\",\"unit\":\"Category\"},\"depth\":{\"meaning\":\"Total book depth mapped from rating\",\"unit\":\"Display units\"},\"span\":{\"meaning\":\"Width mapped from page count relative to the reference example\",\"unit\":\"Ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "category": {
+            "type": "enum",
+            "values": [
+              "fiction",
+              "nonfiction"
+            ]
+          },
+          "span": {
+            "type": "number",
+            "min": 0.65,
+            "max": 1.2
+          },
+          "depth": {
+            "type": "number",
+            "min": 12,
+            "max": 18
+          },
+          "ageDepth": {
+            "type": "number",
+            "min": 0,
+            "max": 12
+          },
+          "bestseller": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          }
+        },
+        "constraints": "All dimensions have already been transformed by external scales. The span is a fraction of the example book width. Both depth and ageDepth are display depths.",
+        "states": {
+          "zero": "Omit the inner age layer at ageDepth=0.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "c12805f9caf9-p004-6b2fbc506f:1",
+        "referenceSource": {
+          "id": "c12805f9caf9-p004-6b2fbc506f:1",
+          "paper": "Charticulator: Interactive Construction of Bespoke Chart Layouts",
+          "page": 4,
+          "figure": 3,
+          "panel": "right Chart-level"
+        },
+        "referenceRectangle": [
+          378.15000000000003,
+          263.97,
+          418.81,
+          294.82
+        ],
+        "bundle": "bundles/f65ff692e3d3184d873a66651f1bd947d3cbc6d2a2445aeeef71ba8e8ef2b413.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "charticulator-bookshelf",
+          "style": {
+            "data": {
+              "x": [
+                15.9651249941912,
+                -1.5249828208576566
+              ],
+              "y": [
+                2.695720965638282,
+                -2.4053208665414285
+              ],
+              "heading": [
+                2.531451320989433,
+                0.08937570981400128
+              ],
+              "outline": 0.18875093758106232,
+              "frame": [
+                16.263999999999896,
+                12.339999999999975
+              ]
+            }
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "1c6eea65565210f99bd4e747b304c176f055c8944199b65fd36f89857f50fff5",
+        "imageSHA256": "dd2cd8ed439048a6dd91e8ed8d7206e84de6136ef80b26540fe1511370abd906"
+      }
+    }
+  }
+}

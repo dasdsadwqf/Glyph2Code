@@ -11,10 +11,10 @@ function makeSnapshot(data: ClassifierData) {
   const { style } = data
   function snapshotRow(label: ClassifierLabel, predictedFill: string, annotatedFill: string) {
     const { predicted, annotated, correct, state, marker, counts } = geometry.rows[label]
-    const rowTitle = label === 'positive' ? '正类' : '负类'
+    const rowTitle = label === 'positive' ? 'Positive class' : 'Negative class'
     return {
       label, state, marker,
-      title: counts ? `${rowTitle}，预测 ${counts.predicted}，人工标注 ${counts.annotated}，正确 ${counts.correct}` : null,
+      title: counts ? `${rowTitle}, Prediction ${counts.predicted}, Human annotation ${counts.annotated}, Correct ${counts.correct}` : null,
       layers: [
         { field: 'predicted', rect: predicted, fill: predictedFill },
         { field: 'annotated', rect: annotated, fill: annotatedFill },
@@ -51,7 +51,7 @@ const result = computed<{ snapshot: ReturnType<typeof makeSnapshot> | null; erro
     v-if="result.snapshot"
     :viewBox="result.snapshot.viewBox"
     role="img"
-    aria-label="分类器标注摘要 glyph"
+    aria-label="Classifier annotation summary glyph"
     :data-input-kind="result.snapshot.inputKind"
     v-bind="$attrs"
   >

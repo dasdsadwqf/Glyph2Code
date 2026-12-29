@@ -1,0 +1,192 @@
+{
+  "designId": "speech-arrow",
+  "description": {
+    "label": "SpeechCompass · Direction arrow",
+    "checkedComponent": "SpeechCompassGlyph.vue",
+    "verifiedInstances": 9,
+    "semantics": {
+      "summary": "The orientation and color of an arrow beside captions indicate the direction of incoming speech.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Estimated direction of origin for a speech segment in mobile captions."
+      },
+      "fields": {
+        "angle": {
+          "evidence": "observed",
+          "meaning": "Local angle in the printed image, with right as zero and counterclockwise positive. The default is measured from visible strokes.",
+          "unit": "Degrees"
+        },
+        "confidence": {
+          "evidence": "implementation",
+          "meaning": "The shared interface includes this value. Only the edge semicircle mode uses it for radius. The frozen value 1 is a placeholder in this mode.",
+          "unit": null
+        },
+        "headLengthRatio": {
+          "evidence": "implementation",
+          "meaning": "Relative arrowhead length.",
+          "unit": "0–1"
+        },
+        "headWidthRatio": {
+          "evidence": "implementation",
+          "meaning": "Relative arrowhead half-width.",
+          "unit": "0–1"
+        },
+        "kind": {
+          "evidence": "implementation",
+          "meaning": "Select the speech direction arrow.",
+          "unit": null
+        },
+        "length": {
+          "evidence": "observed",
+          "meaning": "Total arrow length beside captions, read from the image.",
+          "unit": "Image pixels"
+        },
+        "opacity": {
+          "evidence": "implementation",
+          "meaning": "Stroke visibility for matching the display.",
+          "unit": "0–1"
+        },
+        "paletteOffset": {
+          "evidence": "implementation",
+          "meaning": "Rotation correction before mapping direction to the screenshot-calibrated palette.",
+          "unit": "Degrees"
+        },
+        "sourceEvidence.audioAndTiming": {
+          "evidence": "unknown",
+          "meaning": "Original audio and recording time of each segment.",
+          "unit": null
+        },
+        "sourceEvidence.originalAzimuthAndHeading": {
+          "evidence": "unknown",
+          "meaning": "Actual sound source bearing, device orientation and recording calibration.",
+          "unit": null
+        },
+        "sourceEvidence.originalKDEAndColorMap": {
+          "evidence": "unknown",
+          "meaning": "Original kernel density peaks, precise directional palette and actual mask boundaries.",
+          "unit": null
+        },
+        "suppressed": {
+          "evidence": "paper",
+          "meaning": "Right, up, left and down directions masked by the user.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Arrow orientation and stroke color",
+          "evidence": "implementation",
+          "fields": [
+            "angle",
+            "paletteOffset"
+          ],
+          "mapping": "Vector orientation indicates the relative incoming direction. The project calibrates the directional palette from screenshots. The paper's angle examples for colored captions and this figure's displayed palette require separate verification."
+        },
+        {
+          "channel": "Arrow visibility",
+          "evidence": "implementation",
+          "fields": [
+            "angle",
+            "suppressed"
+          ],
+          "mapping": "Controlled by direction and user masks. The project uses four mutually exclusive 90-degree intervals. The original application's exact boundaries are unknown."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "The gray ring and context provide directional references. Size and opacity in this mode are independent of speech confidence.",
+          "role": "Gray outline ring, background, caption text, screen border and arrow guides"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "SpeechCompass: Enhancing Mobile Captioning with Diarization and Directional Guidance via Multi-Microphone Localization",
+          "page": 8,
+          "figure": 7,
+          "pdfSha256": "eeafe97c3404427972032757693c1e2908ed7a44e5c71c1916053aeaf5687a19"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "speech-arrow",
+        "options": {},
+        "example": {
+          "angle": 89.5439790395089
+        },
+        "encoding": "Screen right is 0°. Positive angles turn counterclockwise toward the top. Use the fixed calibrated direction palette from Fig. 7. Point the arrowhead toward the incoming sound and extend the tail in the opposite direction.\nScope. The Speaker diarization in transcription section of SpeechCompass and Fig. 7(A). The arrow points toward the sound source and its color varies with direction. Score only the arrow. Other indicators along the upper edge and the transcript are context.\nAdditional rendering rules. Each entry is [direction in degrees,R,G,B]. Wrap angles at 360°, connecting the last stop to the first stop of the next turn. Interpolate each channel linearly by angular distance and round to an integer. Fixed calibration {\"stops\":[[10,178.5,204.5,206.5],[90,201.75,209.5,150.125],[180,204.375,141.625,141.875],[270,171.0,147.333,185.0]]}.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[20.361182,27.578712],\"headLengthRatio\":0.464881,\"headWidthRatio\":0.501357,\"stroke\":2.018302}. The public example uses viewBox 0 0 39 44. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"angle\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { angle: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Normalize bearing to one turn. Fix other display parameters to the source frame.\",\"fields\":{\"angle\":{\"max\":360,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"An empty record is invalid.\",\"missing\":\"Reject missing required display fields.\",\"null\":\"Reject null. See source notes for original unknowns.\",\"zero\":\"0° points to screen right.\"}},\"fields\":{\"angle\":{\"meaning\":\"Displayed sound source bearing relative to the interface's forward direction.\",\"unit\":\"Degrees\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "angle": {
+            "type": "number",
+            "min": 0,
+            "max": 360
+          }
+        },
+        "constraints": "Normalize bearing to one turn. Fix other display parameters to the source frame.",
+        "states": {
+          "zero": "0° points to screen right.",
+          "null": "Reject null. See source notes for original unknowns.",
+          "missing": "Reject missing required display fields.",
+          "empty": "An empty record is invalid."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "eeafe97c3404-p008-e96773408d:1",
+        "referenceSource": {
+          "id": "eeafe97c3404-p008-e96773408d:1",
+          "paper": "SpeechCompass: Enhancing Mobile Captioning with Diarization and Directional Guidance via Multi-Microphone Localization",
+          "page": 8,
+          "figure": 7,
+          "panel": "A"
+        },
+        "referenceRectangle": [
+          34,
+          130,
+          48,
+          146
+        ],
+        "bundle": "bundles/b46e43aa78d09695b4c246fcd16ed8d79b75589360b9c1a5cacb24bceda69899.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "speech-arrow",
+          "style": {
+            "data": {
+              "kind": "arrow",
+              "frame": [
+                39,
+                44
+              ],
+              "center": [
+                20.361181603825756,
+                27.578712235748892
+              ],
+              "background": true,
+              "headLengthRatio": 0.4648810260822134,
+              "headWidthRatio": 0.501357446951865,
+              "confidence": 1,
+              "length": 22.459019443207428,
+              "paletteOffset": 0,
+              "stroke": 2.0183024629363007,
+              "opacity": 1,
+              "suppressed": []
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "80f4064181451b5fd3e09d38f39b0c5e2fb8b9c5d256a01fcab86a23d453accb",
+        "imageSHA256": "c239682b969b31228ad2e0229044c94f9a39b0f7d003ac2186ee1386c18c20fb"
+      }
+    }
+  }
+}

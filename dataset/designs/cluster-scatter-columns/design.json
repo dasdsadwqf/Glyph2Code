@@ -1,0 +1,198 @@
+{
+  "designId": "cluster-scatter-columns",
+  "description": {
+    "label": "Scatterplot clusters · Mean and standard deviation bars",
+    "checkedComponent": "ClusterScatterGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Black line position and column range show the within-cluster mean and standard deviation for each variable.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Multivariate statistical summary of one scatterplot cluster."
+      },
+      "fields": {
+        "colors": {
+          "evidence": "observed",
+          "meaning": "Visible column colors in the source window.",
+          "unit": "RGB"
+        },
+        "deviations": {
+          "evidence": "observed",
+          "meaning": "Relative half-height corresponding to each variable’s standard deviation.",
+          "unit": "Display ratio"
+        },
+        "means": {
+          "evidence": "observed",
+          "meaning": "Normalized display coordinates of variable means.",
+          "unit": "Display ratio"
+        },
+        "originalCluster": {
+          "evidence": "unknown",
+          "meaning": "Whether the alternatives shown derive from the same original cluster or record.",
+          "unit": null
+        },
+        "originalNormalization": {
+          "evidence": "unknown",
+          "meaning": "Exact calibration from original statistics to plot coordinates.",
+          "unit": null
+        },
+        "originalRows": {
+          "evidence": "unknown",
+          "meaning": "Original scatterplot observations, cluster counts, and actual statistics.",
+          "unit": null
+        },
+        "originalVariableIds": {
+          "evidence": "unknown",
+          "meaning": "Original variable and physical units represented by each illustrated slot.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Axis position, black line height, and colored column span",
+          "evidence": "paper",
+          "fields": [
+            "means",
+            "deviations",
+            "colors"
+          ],
+          "mapping": "Each column represents a variable. Black line height gives the mean and column half-height gives standard deviation within a fixed normalized display domain."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Panel numbers and statistical table scores are contextual. Variable order and normalized scales aid interpretation.",
+          "role": "Chart title and axis positions"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Cluster-Based Visual Abstraction for Multivariate Scatterplots",
+          "page": 7,
+          "figure": 6,
+          "pdfSha256": "ed7d039a1adf4e79e134c86644655db1d60f47fd69822d7d8c6288756f8a598d"
+        },
+        {
+          "paper": "Cluster-Based Visual Abstraction for Multivariate Scatterplots",
+          "page": 12,
+          "figure": "table 2",
+          "pdfSha256": "ed7d039a1adf4e79e134c86644655db1d60f47fd69822d7d8c6288756f8a598d"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "cluster-scatter-columns",
+        "options": {},
+        "example": {
+          "means": [
+            0.5477,
+            0.6222,
+            0.6081,
+            0.5413,
+            0.6254,
+            0.6436,
+            0.5659,
+            0.6906
+          ],
+          "deviations": [
+            0.3097,
+            0.1736,
+            0.2236,
+            0.118,
+            0.1397,
+            0.3018,
+            0.344,
+            0.191
+          ]
+        },
+        "encoding": "Summarize one cluster in a multivariate scatterplot using bars for means and standard deviations.\nThe mean determines the location of a contour vertex or black horizontal line. The ith mean and ith standard deviation together locate the center of the shaded band.\nThe normalized band bounds are clamp(mean ± standard deviation, 0, 1).\nSpace bars equally along baseline y=71. Compute heights as 65×normalized value. Extend the light gray base to the lower bound and the variable-colored band from the lower to the upper bound. Mark the mean with a black horizontal line. Exclude the external legend, variable annotations, and selection indicators from this reference layout.\nFix the canvas at 106×73, bar pitch at 12.5, and bar width at 11.5. Include a black mean line and a zero baseline. Keep the palette order fixed. Use the eight fixed bar colors #3276a9, #f47c34, #fab17c, #479d47, #90cc8e, #ca3435, #f59192, #9fbcdd.\nScope. The eight-variable bar display in Figure 6(a). The black line shows the cluster mean and the colored band around it has half-height equal to the variable’s standard deviation. Gray fills the space from the zero baseline to the lower bound.",
+        "input": "{ \"means\": Array<number>; \"deviations\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { means: number[]; deviations: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply paired arrays of exactly 8 finite values each in [0,1]. Pair means with standard deviations in a fixed variable order. Clip bounds outside the display range.\",\"equalLengths\":[[\"means\",\"deviations\"]],\"fields\":{\"deviations\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":8,\"minItems\":8,\"type\":\"array\"},\"means\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":8,\"minItems\":8,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Mean 0 lies at the axis origin. Standard deviation 0 collapses the band.\"}},\"fields\":{\"deviations\":{\"meaning\":\"Standard deviations on a common display scale in the same order as the means\",\"unit\":\"Normalized proportion\"},\"means\":{\"meaning\":\"Within-cluster means mapped to the common display domain\",\"unit\":\"Normalized proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "means": {
+            "type": "array",
+            "minItems": 8,
+            "maxItems": 8,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "deviations": {
+            "type": "array",
+            "minItems": 8,
+            "maxItems": 8,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "constraints": "Supply paired arrays of exactly 8 finite values each in [0,1]. Pair means with standard deviations in a fixed variable order. Clip bounds outside the display range.",
+        "states": {
+          "zero": "Mean 0 lies at the axis origin. Standard deviation 0 collapses the band.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        },
+        "equalLengths": [
+          [
+            "means",
+            "deviations"
+          ]
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "ed7d039a1adf-p007-9bc6b6c06f:1",
+        "referenceSource": {
+          "id": "ed7d039a1adf-p007-9bc6b6c06f:1",
+          "paper": "Cluster-Based Visual Abstraction for Multivariate Scatterplots",
+          "page": 7,
+          "figure": 6,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          64,
+          56,
+          235,
+          165
+        ],
+        "bundle": "bundles/f3a9b76dd36dd6867f79a2cfbc628afd998b23ecb211b872ac74e0818b23fcea.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "cluster-scatter-columns",
+          "style": {
+            "values": {
+              "mode": "columns",
+              "colors": [
+                "#3276a9",
+                "#f47c34",
+                "#fab17c",
+                "#479d47",
+                "#90cc8e",
+                "#ca3435",
+                "#f59192",
+                "#9fbcdd"
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "021f830e008fc4cf10f1c518b1eca85fb1624952d0d9f65cfff2565f9ee15540",
+        "imageSHA256": "cb16b68eb64da2e958bd53a5ca91c20d6ac8980e960078b40dd1a060f0787214"
+      }
+    }
+  }
+}

@@ -25,14 +25,14 @@ export function molecularPublicationSvg(source: SVGSVGElement, profile: Molecula
   const svg = source.cloneNode(true) as SVGSVGElement;
   const [width, height] = profile.frame;
   if (source.getAttribute('data-input-kind') !== 'display-proxy' || source.getAttribute('viewBox') !== `0 0 ${width} ${height}`) {
-    throw Error('原刊投影不适用于当前数据。');
+    throw Error('Published projection incompatible with current data.');
   }
   const edge = svg.querySelector<SVGPolylineElement>(role('arrow-edge'));
   const stripes = Array.from(svg.querySelectorAll(role('reliability-stripe')));
   const defs = svg.querySelector('defs');
   if (profile.ribbonPolygons) {
     const ribbon = svg.querySelector(role('ribbon'));
-    if (!ribbon) throw Error('原刊轨迹带缺失。');
+    if (!ribbon) throw Error('Missing source trajectory band.');
     const polygons = profile.ribbonPolygons.map(({ points, fill }) => {
       const polygon = document.createElementNS(SVG_NS, 'polygon');
       polygon.setAttribute('points', pointList(points));
@@ -43,7 +43,7 @@ export function molecularPublicationSvg(source: SVGSVGElement, profile: Molecula
   }
   if (profile.fitBarStrokes) {
     const bars = Array.from(svg.querySelectorAll(role('fit-bar')));
-    if (bars.length !== profile.fitBarStrokes.length) throw Error('原刊拟合误差线数量变化。');
+    if (bars.length !== profile.fitBarStrokes.length) throw Error('Published residual line count changed.');
     for (const [index, stroke] of profile.fitBarStrokes.entries()) {
       const bar = bars[index]!;
       bar.setAttribute('points', pointList(stroke.points));
@@ -51,7 +51,7 @@ export function molecularPublicationSvg(source: SVGSVGElement, profile: Molecula
       bar.setAttribute('stroke-width', String(stroke.width));
     }
   }
-  if (!edge || !defs || stripes.length !== profile.fit.stripePlanes.length) throw Error('原刊轮廓与条纹层数量变化。');
+  if (!edge || !defs || stripes.length !== profile.fit.stripePlanes.length) throw Error('Source outline and stripe layer counts changed.');
   for (const surface of Array.from(svg.querySelectorAll(`defs clipPath polygon, ${role('arrow-body')}`))) {
     surface.setAttribute('points', pointList(profile.fit.points));
   }
@@ -138,7 +138,7 @@ function materialPixels(source: Uint8ClampedArray, width: number, height: number
 /** CPU reference for the two nearest-edge five-tap passes in source-frame sRGB. */
 export function gaussianPixels(source: Uint8ClampedArray, width: number, height: number, sigma: number) {
   if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width <= 0 || height <= 0
-    || width * height * 4 !== source.length || !Number.isFinite(sigma) || sigma <= 0) throw Error('原刊像素配置无效。');
+    || width * height * 4 !== source.length || !Number.isFinite(sigma) || sigma <= 0) throw Error('Invalid source pixel settings.');
   const offsets = [-2, -1, 0, 1, 2];
   const k = offsets.map(delta => Math.exp(-0.5 * (delta / sigma) ** 2));
   const norm = k.reduce((a, b) => a + b, 0);
@@ -178,7 +178,7 @@ export async function molecularPublicationImage(source: SVGSVGElement, profile: 
     const canvas = document.createElement('canvas');
     [canvas.width, canvas.height] = profile.frame;
     const context = canvas.getContext('2d', { alpha: false });
-    if (!context) throw Error('浏览器无法初始化分子图画布。');
+    if (!context) throw Error('Browser could not initialize the molecular diagram canvas.');
     context.fillStyle = '#fff';
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.drawImage(image, 0, 0);

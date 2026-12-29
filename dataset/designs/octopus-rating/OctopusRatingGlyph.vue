@@ -3,7 +3,7 @@ import {computed} from 'vue';import {octopusRatingGeometry,type OctopusRatingDat
 const props=defineProps<{data:OctopusRatingData}>();const model=computed(()=>{try{return octopusRatingGeometry(props.data)}catch{return null}});
 </script>
 <template>
- <svg v-if="model" :viewBox="model.viewBox.join(' ')" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="章鱼地图评分 glyph">
+ <svg v-if="model" :viewBox="model.viewBox.join(' ')" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Octopus Map rating glyph">
   <rect :x="model.viewBox[0]" :y="model.viewBox[1]" :width="model.viewBox[2]" :height="model.viewBox[3]" fill="white"/>
   <g fill="none" stroke="#ebebeb" :stroke-width="data.gridWidth">
    <line v-for="(s,i) in model.spokes" :key="'s'+i" :x1="data.center[0]" :y1="data.center[1]" :x2="s.x" :y2="s.y"/>
@@ -17,5 +17,5 @@ const props=defineProps<{data:OctopusRatingData}>();const model=computed(()=>{tr
   <text v-for="(l,i) in model.labels" :key="'label'+i" :x="l.x" :y="l.y" :font-size="l.fontSize" font-family="Arial,Helvetica,sans-serif" fill="#4d4d4d" data-rating-label>{{l.text}}</text>
   <text v-for="t in model.ticks" :key="t.value" :x="t.x" :y="t.y" :font-size="data.tickSize" font-family="Arial,Helvetica,sans-serif" fill="black" text-anchor="middle">{{t.value}}</text>
  </svg>
- <p v-else role="status">请检查六轴评分和布局数据。</p>
+ <p v-else role="status">Check six-axis ratings and layout data.</p>
 </template>

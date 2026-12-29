@@ -8,7 +8,7 @@ const tone=(amount:number)=>{const rgb=result.value.g?.rgb??[0,0,0];return'rgb('
 </script>
 <template>
   <p v-if="result.error" role="status">{{result.error}}</p>
-  <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="工业接触 glyph">
+  <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="Industrial contact glyph">
     <defs v-if="data.kind==='sphere'">
       <radialGradient :id="`${id}-body`" cx=".47" cy=".47" r=".55"><stop offset="0" :stop-color="tone(.20)"/><stop offset=".72" :stop-color="tone(.08)"/><stop offset=".89" :stop-color="tone(-.02)"/><stop offset="1" :stop-color="tone(-.34)"/></radialGradient>
       <linearGradient :id="`${id}-gloss`" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="white" stop-opacity=".97"/><stop offset=".5" stop-color="white" stop-opacity=".55"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>

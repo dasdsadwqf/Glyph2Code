@@ -48,27 +48,27 @@ export function juiceBox(data: QuiltJuiceBoxData) {
 }
 
 export const gasDesigns = {
-  hydrogen: { name: '氢气', symbol: 'H₂', fill: '#caaacb', tilt: -4 },
-  carbonDioxide: { name: '二氧化碳', symbol: 'CO₂', fill: '#fff1aa', tilt: 1 },
-  nitrogen: { name: '氮气', symbol: 'N₂', fill: '#9ccb73', tilt: -1 },
-  oxygen: { name: '氧气', symbol: 'O₂', fill: '#afdfeb', tilt: -4 },
+  hydrogen: { name: 'Hydrogen', symbol: 'H₂', fill: '#caaacb', tilt: -4 },
+  carbonDioxide: { name: 'Carbon dioxide', symbol: 'CO₂', fill: '#fff1aa', tilt: 1 },
+  nitrogen: { name: 'Nitrogen', symbol: 'N₂', fill: '#9ccb73', tilt: -1 },
+  oxygen: { name: 'Oxygen', symbol: 'O₂', fill: '#afdfeb', tilt: -4 },
 } as const;
 
 export const fruitDesigns = {
   apple: {
-    name: '苹果', light: '#fd9439', dark: '#dc3021', leaf: true, artBounds: [9, 4, 82, 91],
+    name: 'Apple', light: '#fd9439', dark: '#dc3021', leaf: true, artBounds: [9, 4, 82, 91],
     silhouette: 'M51 32C82 12 96 41 88 66C82 84 70 99 53 91C41 100 26 93 16 79C2 60 7 22 33 26Q44 26 51 32Z',
   },
   orange: {
-    name: '橙子', light: '#ffd371', dark: '#ed961d', leaf: true, artBounds: [13, 4, 75, 91],
+    name: 'Orange', light: '#ffd371', dark: '#ed961d', leaf: true, artBounds: [13, 4, 75, 91],
     silhouette: 'M52 31C76 30 88 48 86 68C85 86 70 95 50 94C28 94 12 80 13 61C14 42 31 30 52 31Z',
   },
   pear: {
-    name: '梨', light: '#f4e475', dark: '#a4b837', leaf: true, artBounds: [17, 4, 62, 92],
+    name: 'Pear', light: '#f4e475', dark: '#a4b837', leaf: true, artBounds: [17, 4, 62, 92],
     silhouette: 'M48 28C64 27 64 50 77 67C87 85 67 96 50 96C24 96 12 81 21 65C34 44 32 30 48 28Z',
   },
   peach: {
-    name: '桃子', light: '#ffd46a', dark: '#e06a2f', leaf: false, artBounds: [6, 7, 91, 90],
+    name: 'Peach', light: '#ffd46a', dark: '#e06a2f', leaf: false, artBounds: [6, 7, 91, 90],
     silhouette: 'M48 10C72 2 88 14 94 36C103 53 89 80 75 90C54 101 32 94 15 78C-1 64 4 28 16 16C26 7 36 6 48 10Z',
   },
 } as const;
@@ -102,11 +102,11 @@ export function textureRing(data: QuiltTextureData) {
 }
 
 export const coffeeDesigns = {
-  leaf: { name: '叶形拉花', sourceDegrees: 8, handle: '#6cc6b4', highlight: '#b9f2df', handleWidth: .38 },
-  foam: { name: '白奶泡', sourceDegrees: 44, handle: '#11191d', highlight: '#53606a', handleWidth: .40 },
-  heart: { name: '心形拉花', sourceDegrees: 10, handle: '#79cab7', highlight: '#c2f1e0', handleWidth: .38 },
-  black: { name: '黑咖啡', sourceDegrees: 354, handle: '#171d20', highlight: '#617077', handleWidth: .32 },
-  residue: { name: '杯底泡沫', sourceDegrees: 26, handle: '#2d1b18', highlight: '#7f5945', handleWidth: .42 },
+  leaf: { name: 'Leaf latte art', sourceDegrees: 8, handle: '#6cc6b4', highlight: '#b9f2df', handleWidth: .38 },
+  foam: { name: 'White milk foam', sourceDegrees: 44, handle: '#11191d', highlight: '#53606a', handleWidth: .40 },
+  heart: { name: 'Heart latte art', sourceDegrees: 10, handle: '#79cab7', highlight: '#c2f1e0', handleWidth: .38 },
+  black: { name: 'Black coffee', sourceDegrees: 354, handle: '#171d20', highlight: '#617077', handleWidth: .32 },
+  residue: { name: 'Foam at cup base', sourceDegrees: 26, handle: '#2d1b18', highlight: '#7f5945', handleWidth: .42 },
 } as const;
 
 export interface QuiltCoffeeData {

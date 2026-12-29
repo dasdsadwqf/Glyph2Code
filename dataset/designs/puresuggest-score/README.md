@@ -1,10 +1,10 @@
 # puresuggest-score
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/puresuggest-score/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/puresuggest-score/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `puresuggest-score` · **Catalog anchor** `2c67dee468d6-p006-bfe43ef70c:1`
 
@@ -12,7 +12,7 @@ PUREsuggest: Citation-based Literature Search and Visual Exploration with Keywor
 
 **Drawing source**  [PureSuggestScoreGlyph.vue](PureSuggestScoreGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -46,7 +46,7 @@ PUREsuggest: Citation-based Literature Search and Visual Exploration with Keywor
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

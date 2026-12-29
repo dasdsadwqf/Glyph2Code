@@ -1,18 +1,18 @@
 # noodles
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/noodles/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/noodles/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `noodles` · **Reference source** `cad7aa6d8b6a-p006-51573d6747:5` · **Catalog anchor** `cad7aa6d8b6a-p006-51573d6747:1`
 
-Visualization and Visual Analysis of Ensemble Data: A Survey, p. 6, Fig. 7, panel a，最后一构造阶段
+Visualization and Visual Analysis of Ensemble Data: A Survey, p. 6, Fig. 7, panel a, final construction stage
 
 **Drawing source**  [projection-reference.js](projection-reference.js) · [NoodlesGlyph.vue](NoodlesGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -49,7 +49,7 @@ Visualization and Visual Analysis of Ensemble Data: A Survey, p. 6, Fig. 7, pane
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

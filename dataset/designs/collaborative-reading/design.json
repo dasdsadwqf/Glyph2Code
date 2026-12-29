@@ -1,0 +1,241 @@
+{
+  "designId": "collaborative-reading",
+  "description": {
+    "label": "Collaborative reading status",
+    "checkedComponent": "CollaborativeReadingGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Four triangles for one document show whether each collaborating analyst has read it.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Reading status of a document for four collaborating analysts."
+      },
+      "fields": {
+        "exactAnalystIdentities": {
+          "evidence": "unknown",
+          "meaning": "Actual names of the people assigned to the four slots of the base glyph.",
+          "unit": null
+        },
+        "originalReadRecord": {
+          "evidence": "unknown",
+          "meaning": "Panel (a) is the base symbol. It provides no document-level reading records.",
+          "unit": null
+        },
+        "readers.color": {
+          "evidence": "paper",
+          "meaning": "Color assigned to the analyst.",
+          "unit": null
+        },
+        "readers.read": {
+          "evidence": "paper",
+          "meaning": "Whether the analyst actually read the document. A null value means unknown.",
+          "unit": null
+        },
+        "readers.seat": {
+          "evidence": "paper",
+          "meaning": "Four orientations matching the search button positions in the shared workspace.",
+          "unit": null
+        },
+        "sourceActiveOwner": {
+          "evidence": "unknown",
+          "meaning": "Panel (a) does not identify an actual interface owner.",
+          "unit": null
+        },
+        "viewFrom": {
+          "evidence": "paper",
+          "meaning": "Rotate to the viewpoint of the analyst owning the current display object. Place that analyst’s side at the bottom.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Triangle color and position",
+          "evidence": "paper",
+          "fields": [
+            "readers.color",
+            "readers.seat"
+          ],
+          "mapping": "Each side’s triangle belongs to one analyst. Color identifies that person."
+        },
+        {
+          "channel": "Triangle opacity",
+          "evidence": "paper",
+          "fields": [
+            "readers.read"
+          ],
+          "mapping": "Read status gives full opacity. Unread status retains translucency."
+        },
+        {
+          "channel": "Pale fill and question mark for unknown status",
+          "evidence": "implementation",
+          "fields": [
+            "readers.read"
+          ],
+          "mapping": "Use a paler triangle and question mark for missing reading status."
+        },
+        {
+          "channel": "Overall rotation",
+          "evidence": "paper",
+          "fields": [
+            "viewFrom"
+          ],
+          "mapping": "Rotate all four slots together about the center to the object owner’s viewpoint. Reading status and color stay bound to each analyst."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Other embedding contexts explain reading and rotation. The current fixed review window covers only base symbol (a).",
+          "role": "Adjacent panels b–d and lettering"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Collaborative Brushing and Linking for Co-located Visual Analytics of Document Collections",
+          "page": 6,
+          "figure": 11
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "collaborative-reading",
+        "options": {},
+        "example": {
+          "read": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "viewFrom": "orange"
+        },
+        "encoding": "Each of four triangles starts at the center of the square and uses the two endpoints of the corresponding seat’s side as its other vertices. Index seats clockwise from top through right, bottom, and left. Rotate the four seats so the current owner’s triangle is at the bottom. Fix each person’s color. Show read status at full opacity and unread status at unreadOpacity. Draw the glyph alone without screen, legend labels, or outlines. Fixed seating and display parameters {\"layout\":{\"center\":[67.8566284,66.9562378],\"frame\":[137,135],\"side\":130.4053955,\"unreadOpacity\":0.5},\"readers\":[{\"color\":\"#09830f\",\"id\":\"green\",\"seat\":\"left\"},{\"color\":\"#ff7d00\",\"id\":\"orange\",\"seat\":\"bottom\"},{\"color\":\"#410d8e\",\"id\":\"purple\",\"seat\":\"right\"},{\"color\":\"#5781b0\",\"id\":\"blue\",\"seat\":\"top\"}]}.\nScope. Figure 11(a) defines colors and seats for four analysts. Figure 11(b–d) shows the same document reading mark in different interfaces. The public record uses the blue and orange read states specified in the caption, drawn in a standalone square on white. Exclude the interface backgrounds at the various embedding locations.",
+        "input": "{ \"read\": [false | true, false | true, false | true, false | true]; \"viewFrom\": \"green\" | \"orange\" | \"purple\" | \"blue\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {read:[boolean,boolean,boolean,boolean]; viewFrom:'green'|'orange'|'purple'|'blue'}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Provide reading states in green, orange, purple and blue order. Select one of the four analyst IDs as the viewpoint.\",\"fields\":{\"read\":{\"items\":[{\"type\":\"enum\",\"values\":[false,true]},{\"type\":\"enum\",\"values\":[false,true]},{\"type\":\"enum\",\"values\":[false,true]},{\"type\":\"enum\",\"values\":[false,true]}],\"type\":\"tuple\"},\"viewFrom\":{\"type\":\"enum\",\"values\":[\"green\",\"orange\",\"purple\",\"blue\"]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"False means unread.\"}},\"fields\":{\"read\":{\"meaning\":\"Whether each analyst has read the item\",\"unit\":\"Boolean\"},\"viewFrom\":{\"meaning\":\"Analyst associated with the active interface object\",\"unit\":\"Person ID\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "read": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "enum",
+                "values": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "type": "enum",
+                "values": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "type": "enum",
+                "values": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "type": "enum",
+                "values": [
+                  false,
+                  true
+                ]
+              }
+            ]
+          },
+          "viewFrom": {
+            "type": "enum",
+            "values": [
+              "green",
+              "orange",
+              "purple",
+              "blue"
+            ]
+          }
+        },
+        "constraints": "Provide reading states in green, orange, purple and blue order. Select one of the four analyst IDs as the viewpoint.",
+        "states": {
+          "zero": "False means unread.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "db75d9748b3a-p006-cbea6dacbe:1",
+        "referenceSource": {
+          "id": "db75d9748b3a-p006-cbea6dacbe:1",
+          "paper": "Collaborative Brushing and Linking for Co-located Visual Analytics of Document Collections",
+          "page": 6,
+          "figure": 11,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          17,
+          16,
+          102,
+          100
+        ],
+        "bundle": "bundles/e102ca67c396e24ab8b3a35054dc3a5533af51f13fcd1e7689986fdcbae265cc.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "collaborative-reading",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "layout": {
+                "frame": [
+                  137,
+                  135
+                ],
+                "center": [
+                  67.8566284,
+                  66.9562378
+                ],
+                "side": 130.4053955,
+                "unreadOpacity": 0.5
+              }
+            },
+            "readers": [
+              {
+                "id": "green",
+                "seat": "left",
+                "color": "#09830f"
+              },
+              {
+                "id": "orange",
+                "seat": "bottom",
+                "color": "#ff7d00"
+              },
+              {
+                "id": "purple",
+                "seat": "right",
+                "color": "#410d8e"
+              },
+              {
+                "id": "blue",
+                "seat": "top",
+                "color": "#5781b0"
+              }
+            ]
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "7d9cb2ca566f4376c02bfabc27c1bbfab308435bdc23c26fb20805fed2d8a51d",
+        "imageSHA256": "4be0ca6c7f1c52dd6dec08e0157bafb76c1ea45afdf59d56869aae3a2d483d6c"
+      }
+    }
+  }
+}

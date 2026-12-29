@@ -8,7 +8,7 @@ const geometry = computed(() => qvisGeometry(props.data));
 
 <template>
   <svg :viewBox="`0 0 ${data.frame[0]} ${data.frame[1]}`" role="img"
-    aria-label="QVis 聚类查询花瓣 glyph">
+    aria-label="QVis cluster query petal glyph">
     <rect width="100%" height="100%" fill="#fff" />
     <g v-for="({ x, y, centerRadius, petals, spokes }, cluster) in geometry" :key="cluster" :data-qvis-cluster="cluster">
       <line v-for="(spoke, lane) in spokes" :key="lane" :x1="x" :y1="y" :x2="spoke.x" :y2="spoke.y"

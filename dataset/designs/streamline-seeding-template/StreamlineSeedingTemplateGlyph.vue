@@ -14,7 +14,7 @@ const id='streamline-seed-'+useId().replace(/[^a-zA-Z0-9-]/g,'');
 <template>
   <svg xmlns="http://www.w3.org/2000/svg" :viewBox="viewport.join(' ')" overflow="hidden"
     :data-input-kind="data.inputKind" :data-seeding-class="geometry.classification"
-    role="img" aria-label="流线临界点播种图元">
+    role="img" aria-label="Streamline seeding mark at a critical point">
     <rect :x="viewport[0] || undefined" :y="viewport[1] || undefined"
        :width="fit ? viewport[2] : '100%'" :height="fit ? viewport[3] : '100%'" fill="white" />
     <defs>

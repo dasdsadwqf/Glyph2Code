@@ -1,10 +1,10 @@
 # hoopinsight-shot
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/hoopinsight-shot/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/hoopinsight-shot/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `hoopinsight-shot` · **Catalog anchor** `21d5e59ba400-p005-f96d65e90e:1`
 
@@ -12,7 +12,7 @@ HoopInSight: Analyzing and Comparing Basketball Shooting Performance Through Vis
 
 **Drawing source**  [HoopInsightShotGlyph.vue](HoopInsightShotGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -34,7 +34,7 @@ HoopInSight: Analyzing and Comparing Basketball Shooting Performance Through Vis
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

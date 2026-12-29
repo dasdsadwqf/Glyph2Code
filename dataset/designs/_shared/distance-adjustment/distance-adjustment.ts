@@ -18,7 +18,7 @@ export interface AdjustmentData {
   atlasSize?:readonly[number,number];
 }
 export function adjustmentGeometry(d:AdjustmentData){
-  if(![d.error,d.angle,d.maxLength,d.halfWidth,d.step,d.gap,d.strokeWidth,...d.frame,...d.center].every(Number.isFinite)||d.maxLength<=0||d.halfWidth<=0||d.step<=0||d.gap<0)throw new Error('请输入有效的误差和正数显示比例。');
+  if(![d.error,d.angle,d.maxLength,d.halfWidth,d.step,d.gap,d.strokeWidth,...d.frame,...d.center].every(Number.isFinite)||d.maxLength<=0||d.halfWidth<=0||d.step<=0||d.gap<0)throw new Error('Enter valid errors and a positive display scale.');
   const magnitude=Math.min(1,Math.abs(d.error)),count=magnitude===0?0:magnitude<1/3?1:magnitude<2/3?2:3;
   const sign=d.error<0?-1:1,length=magnitude*d.maxLength;
   const lines:string[]=[],polygons:string[]=[];

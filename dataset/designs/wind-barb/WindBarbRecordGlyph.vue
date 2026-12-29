@@ -56,7 +56,7 @@ const matrix = computed(() => {
     :viewBox="snapshot.viewBox"
     :overflow="snapshot.clipToFrame ? 'hidden' : 'visible'"
     role="img"
-    aria-label="气象风羽记录 glyph"
+    aria-label="Weather observation wind barb glyph"
     :data-input-kind="snapshot.inputKind"
     :data-state="snapshot.state"
     :data-record-id="snapshot.recordId ?? undefined"
@@ -121,7 +121,7 @@ const matrix = computed(() => {
       </g>
     </g>
   </svg>
-  <canvas v-if="print && snapshot" ref="print" role="img" aria-label="气象风羽记录 glyph"
+  <canvas v-if="print && snapshot" ref="print" role="img" aria-label="Weather observation wind barb glyph"
     :width="snapshot.bounds.width" :height="snapshot.bounds.height"
     :class="$attrs.class" :hidden="!showPrint" :style="{maxWidth:'100%',height:'auto'}"
     data-wind-barb-print :data-record-id="snapshot.recordId" :data-input-kind="snapshot.inputKind"

@@ -1,0 +1,243 @@
+{
+  "designId": "temporal-bar",
+  "description": {
+    "label": "Temporal glyph · Bars",
+    "checkedComponent": "TemporalGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Bar top heights show a time series in small multiples.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One time series."
+      },
+      "fields": {
+        "samples[].time": {
+          "evidence": "implementation",
+          "meaning": "Normalized time position in a shared display interval.",
+          "unit": "Proportion"
+        },
+        "samples[].value": {
+          "evidence": "observed",
+          "meaning": "Value at each time point. Example values are normalized display measurements from the figure.",
+          "unit": null
+        },
+        "source.originalSeries": {
+          "evidence": "unknown",
+          "meaning": "Original observation dates, units and value range.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Horizontal position",
+          "evidence": "paper",
+          "fields": [
+            "samples[].time"
+          ],
+          "mapping": "Later times lie farther right."
+        },
+        {
+          "channel": "Bar height",
+          "evidence": "paper",
+          "fields": [
+            "samples[].value"
+          ],
+          "mapping": "Higher values appear higher or yield longer bars."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Reading dividers and interaction indicators.",
+          "role": "Frame and highlight stroke"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Evaluation of alternative glyph designs for time series data in a small multiple setting",
+          "page": 3,
+          "figure": "table 1"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "temporal-bar",
+        "options": {
+          "min": -10,
+          "max": 30
+        },
+        "example": {
+          "samples": [
+            {
+              "time": 0.0208,
+              "value": 2.632
+            },
+            {
+              "time": 0.0625,
+              "value": 2.632
+            },
+            {
+              "time": 0.1042,
+              "value": 15.264
+            },
+            {
+              "time": 0.1458,
+              "value": 2.632
+            },
+            {
+              "time": 0.1875,
+              "value": 25.264
+            },
+            {
+              "time": 0.2292,
+              "value": 15.264
+            },
+            {
+              "time": 0.2708,
+              "value": 5.264
+            },
+            {
+              "time": 0.3125,
+              "value": -4.736
+            },
+            {
+              "time": 0.3542,
+              "value": -4.736
+            },
+            {
+              "time": 0.3958,
+              "value": -4.736
+            },
+            {
+              "time": 0.4375,
+              "value": -4.736
+            },
+            {
+              "time": 0.4792,
+              "value": 27.896
+            },
+            {
+              "time": 0.5208,
+              "value": 7.896
+            },
+            {
+              "time": 0.5625,
+              "value": 7.896
+            },
+            {
+              "time": 0.6042,
+              "value": 12.632
+            },
+            {
+              "time": 0.6458,
+              "value": 10.528
+            },
+            {
+              "time": 0.6875,
+              "value": 27.896
+            },
+            {
+              "time": 0.7292,
+              "value": 15.264
+            },
+            {
+              "time": 0.7708,
+              "value": 15.264
+            },
+            {
+              "time": 0.8125,
+              "value": 25.264
+            },
+            {
+              "time": 0.8542,
+              "value": 20.528
+            },
+            {
+              "time": 0.8958,
+              "value": 15.264
+            },
+            {
+              "time": 0.9375,
+              "value": 25.264
+            },
+            {
+              "time": 0.9792,
+              "value": 12.632
+            }
+          ]
+        },
+        "encoding": "One time series.\nSort by time in ascending order, then compute the normalized magnitude v=clamp((value+10)/40,0,1). Divide the horizontal range at midpoints between adjacent sample times, with 0 and 1 as outer boundaries. Draw a #1c1c1c bar in each interval with bottom y=96 and top y=96−92v.\nIn a 100×100 viewport place a white 98×98 panel at (1,1) with a gray #c8c8c8 outline. Divide the horizontal range at midpoints between adjacent sample times, with 0 and 1 as outer boundaries. Draw a #1c1c1c bar in each interval with bottom y=96 and top y=96−92v.\nKeep the baseline height and color fixed. Changing one value affects only that bar's height. Changing only its time adjusts the widths of its own and neighboring time intervals.\nScope. The Bar Chart row in Table 1. Time uses a shared horizontal axis. Height and area above a common baseline represent value. This is a design-space example. The 24 public time-series samples were estimated from the standalone native image in Table 1, using a fixed display range to infer the proportions. These estimates do not establish original simulation observations or units. Values and irregular times used for targeted tests are synthetic. The paper does not define individual missing samples. Targeted tests distinguish a numerical zero, the lower display bound and the time position.",
+        "input": "{ \"samples\": Array<{ \"time\": number; \"value\": number }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { samples: Array<{ time: number; value: number }> }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use a fixed display range −10 to 30. Clamp valid out-of-range values to the endpoints. Draw distinct times in ascending order. Normalized times need not be evenly spaced.\",\"fields\":{\"samples\":{\"items\":{\"fields\":{\"time\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"value\":{\"max\":38,\"min\":-18,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":24,\"minItems\":3,\"type\":\"array\",\"uniqueBy\":[\"time\"]}},\"states\":{\"empty\":\"Require at least three records. Exclude empty sequences from scoring.\",\"missing\":\"Each record requires a time and a value.\",\"null\":\"Reject null. The paper does not define missing observations.\",\"zero\":\"time=0 is the start. Map value=0 to .25 on the fixed domain first.\"}},\"fields\":{\"samples\":{\"meaning\":\"Three to twenty-four samples with required times and values. Times must be unique.\",\"unit\":\"time is a fraction. value uses the example's fixed range without physical units.\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "samples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "fields": {
+                "time": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                },
+                "value": {
+                  "type": "number",
+                  "min": -18,
+                  "max": 38
+                }
+              }
+            },
+            "minItems": 3,
+            "maxItems": 24,
+            "uniqueBy": [
+              "time"
+            ]
+          }
+        },
+        "constraints": "Use a fixed display range −10 to 30. Clamp valid out-of-range values to the endpoints. Draw distinct times in ascending order. Normalized times need not be evenly spaced.",
+        "states": {
+          "zero": "time=0 is the start. Map value=0 to .25 on the fixed domain first.",
+          "null": "Reject null. The paper does not define missing observations.",
+          "missing": "Each record requires a time and a value.",
+          "empty": "Require at least three records. Exclude empty sequences from scoring."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "fb7d2d132085-p003-015c67a2f5:3",
+        "referenceSource": {
+          "id": "fb7d2d132085-p003-015c67a2f5:3",
+          "paper": "Evaluation of alternative glyph designs for time series data in a small multiple setting",
+          "page": 3,
+          "figure": "table 1"
+        },
+        "referenceRectangle": [
+          24,
+          216,
+          95,
+          290
+        ],
+        "bundle": "bundles/d94dce9bf09bcfeaa32d26764049d6e22a218a72c61d83128921eb5d39f75987.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "temporal-bar",
+          "style": {
+            "variant": "bar"
+          },
+          "options": {
+            "min": -10,
+            "max": 30
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "b358949dd0fbc4c42ab61ed832d0b8a878d4d397a88875c72ad490e09b175a6a",
+        "imageSHA256": "814fbd3b0b1c99f6c9ac1e94dd9cc34bb91cb1ff07a1d8621d31c8df9cf09dfb"
+      }
+    }
+  }
+}

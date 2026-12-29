@@ -8,7 +8,7 @@ const lines=computed(() => props.data.mode==='lines' ? textureLines(props.data,p
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" overflow="hidden" role="img" aria-label="黑白纹理 glyph">
+  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" overflow="hidden" role="img" aria-label="Black and white texture glyph">
     <rect :width="data.frame[0]" :height="data.frame[1]" :fill="data.background" />
     <template v-if="data.mode==='points'">
       <circle v-for="([x,y],i) in points" :key="i" :cx="x" :cy="y" :r="Math.max(0,data.radius)"

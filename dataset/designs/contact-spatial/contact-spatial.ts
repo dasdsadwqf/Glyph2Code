@@ -8,7 +8,7 @@ const clamp=(n:number)=>Math.max(0,Math.min(1,n));
 function hsv(h:number,s:number,v:number){const c=v*s,x=c*(1-Math.abs((h/60)%2-1)),q=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return'rgb('+q.map(n=>Math.round((n+v-c)*255)).join(',')+')';}
 export function contactSpatialGeometry(d:ContactSpatialData){
  const size=d.baseSize;
- if(![...d.frame,...d.tail,d.bearing,d.level,d.opacity,d.saturation,...Object.values(size)].every(Number.isFinite)||d.frame.some(v=>v<=0)||[size.shaftLength,size.headLength,size.shaftRadius,size.headRadius].some(v=>v<=0)||size.endAspect<=0||size.endAspect>1)throw new Error('请输入有效的接触程度、方向、透明度和正数投影尺寸。');
+ if(![...d.frame,...d.tail,d.bearing,d.level,d.opacity,d.saturation,...Object.values(size)].every(Number.isFinite)||d.frame.some(v=>v<=0)||[size.shaftLength,size.headLength,size.shaftRadius,size.headRadius].some(v=>v<=0)||size.endAspect<=0||size.endAspect>1)throw new Error('Enter valid contact degree, direction, opacity and positive projection dimensions.');
  const level=clamp(d.level),hue=240*(1-level),saturation=clamp(d.saturation),color=hsv(hue,saturation,1),opacity=clamp(d.opacity);
  // The old force renderer is reused only for geometry. Its legacy green-red transfer function stays unchanged.
  const arrow:ForceArrow={frame:d.frame,tail:d.tail,bearing:d.bearing,shaftLength:size.shaftLength*level,headLength:size.headLength*level,shaftRadius:Math.max(.1,size.shaftRadius*level),headRadius:Math.max(.1,size.headRadius*level),endAspect:size.endAspect,forceLevel:0,saturation,light:[.7,.9,1]};

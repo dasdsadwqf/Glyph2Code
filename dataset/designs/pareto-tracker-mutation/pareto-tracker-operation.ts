@@ -72,16 +72,16 @@ const expectedRoles = {
 } as const;
 
 function bounded(value: number, min: number, max: number) {
-  if (!Number.isFinite(value) || value < min || value > max) throw Error('显示数值超出安全边界');
+  if (!Number.isFinite(value) || value < min || value > max) throw Error('Display value exceeds safe bounds');
 }
 
 function coordinate(point: Point) {
-  if (!Array.isArray(point) || point.length !== 2) throw Error('显示坐标无效');
+  if (!Array.isArray(point) || point.length !== 2) throw Error('Invalid display coordinates');
   point.forEach(value => bounded(value, -8192, 8192));
 }
 
 function color(value: string) {
-  if (typeof value !== 'string' || !/^#[0-9a-f]{6}$/i.test(value)) throw Error('颜色须为六位 RGB');
+  if (typeof value !== 'string' || !/^#[0-9a-f]{6}$/i.test(value)) throw Error('Colors must be six-digit RGB values');
 }
 
 function checkPaint(mark: Paint) {
@@ -91,7 +91,7 @@ function checkPaint(mark: Paint) {
 }
 
 function checkBox(mark: PaintBox) {
-  if (!Array.isArray(mark.box) || mark.box.length !== 4) throw Error('矩形坐标无效');
+  if (!Array.isArray(mark.box) || mark.box.length !== 4) throw Error('Invalid rectangle coordinates');
   coordinate([mark.box[0], mark.box[1]]);
   bounded(mark.box[2], 0, 8192);
   bounded(mark.box[3], 0, 8192);
@@ -106,11 +106,11 @@ function checkLine(line: Line) {
 }
 
 function validateDisplay(d: ParetoTrackerOperationDisplay) {
-  if (!d || (d.kind !== 'crossover' && d.kind !== 'mutation')) throw Error('操作类型无效');
+  if (!d || (d.kind !== 'crossover' && d.kind !== 'mutation')) throw Error('Invalid operation type');
   coordinate(d.frame);
   d.frame.forEach(value => bounded(value, 1, 8192));
   if (d.transform !== undefined) {
-    if (!Array.isArray(d.transform) || d.transform.length !== 4) throw Error('原窗坐标变换无效');
+    if (!Array.isArray(d.transform) || d.transform.length !== 4) throw Error('Invalid source window transform');
     const [sx, sy, tx, ty] = d.transform;
     bounded(sx, .01, 16);
     bounded(sy, .01, 16);
@@ -127,7 +127,7 @@ function validateDisplay(d: ParetoTrackerOperationDisplay) {
   if (d.link.gradientTo !== undefined) color(d.link.gradientTo);
   const roles = expectedRoles[d.kind];
   if (d.markers.length !== roles.length || d.markers.some((mark, index) => mark.role !== roles[index])) {
-    throw Error('节点角色与操作不一致');
+    throw Error('Node role conflicts with operation');
   }
   for (const mark of d.markers) {
     coordinate(mark.center);
@@ -148,14 +148,14 @@ function validateDisplay(d: ParetoTrackerOperationDisplay) {
     }
   }
   for (const label of [...d.ids, ...(d.labels ?? [])]) {
-    if (typeof label.text !== 'string' || label.text.length > 80) throw Error('标注文本无效');
+    if (typeof label.text !== 'string' || label.text.length > 80) throw Error('Invalid annotation text');
     coordinate(label.position);
     bounded(label.size, 1, 512);
     color(label.fill);
   }
   for (const leader of d.leaders ?? []) {
     checkLine(leader);
-    if (!Array.isArray(leader.tip) || leader.tip.length !== 3) throw Error('引线箭头无效');
+    if (!Array.isArray(leader.tip) || leader.tip.length !== 3) throw Error('Invalid leader arrow');
     leader.tip.forEach(coordinate);
   }
   return d;
@@ -163,7 +163,7 @@ function validateDisplay(d: ParetoTrackerOperationDisplay) {
 
 function vector(value: number[], dimension: number) {
   if (!Array.isArray(value) || value.length !== dimension || dimension < 1 || dimension > 128
-      || value.some(x => !Number.isFinite(x))) throw Error('向量维度或数值无效');
+      || value.some(x => !Number.isFinite(x))) throw Error('Invalid vector dimension or value');
   return value;
 }
 
@@ -187,16 +187,16 @@ function authorRadius(gd: number, domain: Point, cap: number, exponent: number) 
 }
 
 function checkAuthorDomain(domain: Point) {
-  if (!Array.isArray(domain) || domain.length !== 2) throw Error('作者绘制须提供完整的数值域');
+  if (!Array.isArray(domain) || domain.length !== 2) throw Error('The authors’ rendering requires a complete numeric domain');
   const [lo, hi] = domain;
   bounded(lo, 0, Number.MAX_VALUE);
   bounded(hi, lo, Number.MAX_VALUE);
 }
 
 function recordGeometry(record: ParetoTrackerOperationRecord, scale: ParetoTrackerOperationScale) {
-  if (record.kind !== 'crossover' && record.kind !== 'mutation') throw Error('操作类型无效');
+  if (record.kind !== 'crossover' && record.kind !== 'mutation') throw Error('Invalid operation type');
   if (record.kind === 'crossover' && (record.parents.length !== 2 || record.offspring.length !== 2)) {
-    throw Error('交叉操作须提供两名亲本和两名后代');
+    throw Error('Crossover requires two parents and two offspring');
   }
   const individuals = record.kind === 'crossover'
     ? [...record.parents, ...record.offspring] : [record.offspring, record.mutated];
@@ -204,7 +204,7 @@ function recordGeometry(record: ParetoTrackerOperationRecord, scale: ParetoTrack
   const author = scale.author;
   const cssToFrame = author?.cssToFrame ?? 1;
   if (author) {
-    if (author.kind !== record.kind) throw Error('作者量程须与操作类型一致');
+    if (author.kind !== record.kind) throw Error('The authors’ range must match the operation type');
     bounded(cssToFrame, .01, 16);
     checkAuthorDomain(author.qualityDomain);
     if (author.kind === 'crossover') checkAuthorDomain(author.haloDomain);
@@ -228,16 +228,16 @@ function recordGeometry(record: ParetoTrackerOperationRecord, scale: ParetoTrack
   let normalizedChanges: number[] | null = null;
   if (record.kind === 'mutation') {
     if (!Array.isArray(record.changeDomains) || record.changeDomains.length !== first.decision.length) {
-      throw Error('变异差值须提供每个维度的域');
+      throw Error('Mutation differences require domains for all dimensions');
     }
     normalizedChanges = changes!.map((value, index) => {
       const [lo, hi] = record.changeDomains[index]!;
       if (author) {
         const magnitude = decisions[0]![index] === 0 ? 0 : Math.abs(value);
-        if (lo !== 0 || !Number.isFinite(hi) || hi < 0 || magnitude > hi) throw Error('绝对变异值超出当代逐维域');
+        if (lo !== 0 || !Number.isFinite(hi) || hi < 0 || magnitude > hi) throw Error('Absolute variation exceeds this generation’s per-dimension domain');
         return hi === 0 ? 0 : Number((magnitude/hi).toFixed(6));
       }
-      if (!Number.isFinite(hi - lo) || hi <= lo || value < lo || value > hi) throw Error('变异值超出明确归一化域');
+      if (!Number.isFinite(hi - lo) || hi <= lo || value < lo || value > hi) throw Error('Variation outside normalization domain');
       return (value - lo) / (hi - lo);
     });
   }
@@ -305,5 +305,5 @@ function recordGeometry(record: ParetoTrackerOperationRecord, scale: ParetoTrack
 export function paretoTrackerOperationGeometry(data: ParetoTrackerOperationData) {
   if (data?.inputKind === 'display-proxy') return { ...validateDisplay(data.display), derived: null };
   if (data?.inputKind === 'record') return recordGeometry(data.record, data.scale);
-  throw Error('输入须标明真实记录或出版显示代理');
+  throw Error('Identify input as an actual record or a published display proxy');
 }

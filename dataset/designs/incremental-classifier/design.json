@@ -1,0 +1,391 @@
+{
+  "designId": "incremental-classifier",
+  "description": {
+    "label": "Classifier · Positive and negative labels",
+    "checkedComponent": "IncrementalClassifierGlyph.vue",
+    "verifiedInstances": 7,
+    "semantics": {
+      "summary": "Layered red and green bars compare proportions of predicted, manually labeled and correctly predicted labeled documents.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Summary of a binary classifier on a document collection."
+      },
+      "fields": {
+        "display.*.annotated": {
+          "evidence": "observed",
+          "meaning": "Displayed fraction of manual labels per class.",
+          "unit": "0–1 fraction"
+        },
+        "display.*.correct": {
+          "evidence": "observed",
+          "meaning": "Displayed fraction of manual labels matching predictions per class.",
+          "unit": "0–1 fraction"
+        },
+        "display.*.predicted": {
+          "evidence": "observed",
+          "meaning": "Displayed fraction of model predictions per class.",
+          "unit": "0–1 fraction"
+        },
+        "options.denominator": {
+          "evidence": "implementation",
+          "meaning": "New records explicitly use either the entire corpus or the corresponding predicted class as denominator.",
+          "unit": null
+        },
+        "originalDenominator": {
+          "evidence": "unknown",
+          "meaning": "Actual denominator used for proportions in the published figure.",
+          "unit": null
+        },
+        "originalDocuments": {
+          "evidence": "unknown",
+          "meaning": "Per-document annotations, predictions and counts in the original corpus.",
+          "unit": null
+        },
+        "record.documents[].annotation": {
+          "evidence": "paper",
+          "meaning": "Manual positive or negative label for each document.",
+          "unit": null
+        },
+        "record.documents[].prediction": {
+          "evidence": "paper",
+          "meaning": "Model prediction for each document.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Row position and hue",
+          "evidence": "paper",
+          "fields": [
+            "record.documents[].annotation",
+            "record.documents[].prediction"
+          ],
+          "mapping": "Green represents positive and red negative."
+        },
+        {
+          "channel": "Bar length, lightness and height",
+          "evidence": "paper",
+          "fields": [
+            "display.*.predicted",
+            "display.*.annotated",
+            "display.*.correct"
+          ],
+          "mapping": "Light lengths show predictions and dark lengths manual labels. Thicker dark bars show the fraction of correctly predicted labeled documents."
+        },
+        {
+          "channel": "Bar length proportions",
+          "evidence": "implementation",
+          "fields": [
+            "record.documents[].annotation",
+            "record.documents[].prediction",
+            "options.denominator"
+          ],
+          "mapping": "Count predictions, annotations and agreements, then convert using the caller's chosen denominator."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The annotation list interface and scatterplot in Fig. 2 and leaders in Fig. 3 are contextual.",
+          "role": "Adjacent views and callouts"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "An Interactive Visual Analytics System for Incremental Classification Based on Semi-supervised Topic Modeling",
+          "page": 4,
+          "figure": 2,
+          "pdfSha256": "0026603896fef4df4cc50f06571fa33596e678abd81886555c72385fad24bd56"
+        },
+        {
+          "paper": "An Interactive Visual Analytics System for Incremental Classification Based on Semi-supervised Topic Modeling",
+          "page": 5,
+          "figure": 3,
+          "pdfSha256": "0026603896fef4df4cc50f06571fa33596e678abd81886555c72385fad24bd56"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "incremental-classifier",
+        "propsType": "{ record: { \"id\": \"sports-example\"; \"documents\": Array<{ \"id\": \"a\" | \"b\" | \"c\" | \"d\" | \"e\"; \"annotation\": \"positive\" | \"negative\" | null; \"prediction\": \"positive\" | \"negative\" | null }> }; context: { parameters: { \"denominator\": \"collection\" } }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "id": "sports-example",
+            "documents": [
+              {
+                "id": "a",
+                "annotation": "positive",
+                "prediction": "positive"
+              },
+              {
+                "id": "b",
+                "annotation": "negative",
+                "prediction": "negative"
+              },
+              {
+                "id": "c",
+                "annotation": "negative",
+                "prediction": "positive"
+              },
+              {
+                "id": "d",
+                "annotation": null,
+                "prediction": "positive"
+              },
+              {
+                "id": "e",
+                "annotation": "positive",
+                "prediction": "negative"
+              }
+            ]
+          },
+          "context": {
+            "parameters": {
+              "denominator": "collection"
+            }
+          }
+        },
+        "domain": {
+          "constraints": "Document IDs must be unique. Classes are positive, negative or unknown. Printed widths do not uniquely determine the denominator.",
+          "fields": {
+            "record": {
+              "fields": {
+                "documents": {
+                  "items": {
+                    "fields": {
+                      "annotation": {
+                        "type": "enum",
+                        "values": [
+                          "positive",
+                          "negative",
+                          null
+                        ]
+                      },
+                      "id": {
+                        "type": "enum",
+                        "values": [
+                          "a",
+                          "b",
+                          "c",
+                          "d",
+                          "e"
+                        ]
+                      },
+                      "prediction": {
+                        "type": "enum",
+                        "values": [
+                          "positive",
+                          "negative",
+                          null
+                        ]
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "maxItems": 5,
+                  "minItems": 0,
+                  "sampleWithoutReplacement": true,
+                  "type": "array",
+                  "uniqueBy": [
+                    "id"
+                  ]
+                },
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "sports-example"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {
+                "parameters": {
+                  "fields": {
+                    "denominator": {
+                      "type": "enum",
+                      "values": [
+                        "collection"
+                      ]
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "states": {
+            "empty": "An empty document set gives an empty bar without implying a prediction error.",
+            "missing": "Explicitly supply document IDs, both labels and denominator choice.",
+            "null": "Use null independently for unknown human or predicted labels.",
+            "zero": "Known zero counts yield zero bar length."
+          }
+        },
+        "fields": {
+          "context.parameters": {
+            "meaning": "Reference count used as denominator.",
+            "unit": "Category"
+          },
+          "record": {
+            "meaning": "Documents with human labels and model predictions.",
+            "unit": "Documents and classes"
+          }
+        },
+        "encoding": "Summarize human and machine classifications of documents as prediction, annotation and agreement counts in positive and negative rows.\nCount annotations and predictions separately by class. Count a match in the correct subset. Use light colors for predictions, dark colors for annotations and a taller dark layer of the same class for matches.\nNormalize by the total document count. For an empty collection there is no denominator. Retain the original component's empty state.\nPut the positive class above the negative class. Retain the layout's three layer heights and colors.\nScope. Two-row positive and negative summary in Fig. 2(a). Using the full document count as the scoring denominator is an explicit display convention. Public inputs are synthetic documents that make both rows visible. Do not infer original classifications.\nAdditional rendering rules. When total count is zero, set all ratios to 0 and draw no quantitative color layers. Extend the positive row upward from its bottom edge and the negative row downward from its top edge. Use thinFraction and tallFraction for the relative heights of the thin and thick layers respectively. Fixed calibration {\"frame\":[221,33],\"layout\":{\"positive\":{\"box\":[2.8,0.4,216.0,14.0],\"thinFraction\":0.4571,\"tallFraction\":0.7143},\"negative\":{\"box\":[2.8,14.4,216.0,14.8],\"thinFraction\":0.5,\"tallFraction\":0.7568}},\"style\":{\"background\":\"#ffffff\",\"positivePredicted\":\"#a7d066\",\"positiveAnnotated\":\"#0c6a39\",\"negativePredicted\":\"#f9ac5f\",\"negativeAnnotated\":\"#a61e2a\",\"unknownColor\":\"#777777\",\"stateSize\":7}}\nThe display window is 256×256. Use viewBox 0 0 221 33 in design coordinates on the root SVG with xMidYMid meet. Scale uniformly once, center and leave margins transparent. In both rows overlay layers from the left edge of box toward the right without horizontal stacking. Draw predictions first (light, full row height), annotations second (dark, thinFraction) and agreement last (same dark color, tallFraction). Each width equals the width of box times the corresponding class count divided by documents.length. Count known prediction and annotation fields independently in each document. Count agreement only when both are known and match. An unknown field does not make a whole row unknown. Include documents with missing fields in the denominator. For an empty array, entirely unknown data or a zero layer count, draw no marks for the corresponding layer. The current collection interface produces no whole-row question marks, row frames, text or axes."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "sports-example"
+                ]
+              },
+              "documents": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "enum",
+                      "values": [
+                        "a",
+                        "b",
+                        "c",
+                        "d",
+                        "e"
+                      ]
+                    },
+                    "annotation": {
+                      "type": "enum",
+                      "values": [
+                        "positive",
+                        "negative",
+                        null
+                      ]
+                    },
+                    "prediction": {
+                      "type": "enum",
+                      "values": [
+                        "positive",
+                        "negative",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 5,
+                "uniqueBy": [
+                  "id"
+                ],
+                "sampleWithoutReplacement": true
+              }
+            }
+          },
+          "options": {
+            "type": "object",
+            "fields": {
+              "denominator": {
+                "type": "enum",
+                "values": [
+                  "collection"
+                ]
+              }
+            }
+          }
+        },
+        "states": {
+          "zero": "Known zero counts yield zero bar length.",
+          "null": "Use null independently for unknown human or predicted labels.",
+          "missing": "Explicitly supply document IDs, both labels and denominator choice.",
+          "empty": "An empty document set gives an empty bar without implying a prediction error."
+        },
+        "constraints": "Document IDs must be unique. Classes are positive, negative or unknown. Printed widths do not uniquely determine the denominator."
+      },
+      "reference": {
+        "frozenAnchor": "0026603896fe-p004-25dfefaab6:1",
+        "referenceSource": {
+          "id": "0026603896fe-p004-25dfefaab6:1",
+          "paper": "An Interactive Visual Analytics System for Incremental Classification Based on Semi-supervised Topic Modeling",
+          "page": 4,
+          "figure": 2,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          135,
+          51,
+          273,
+          72
+        ],
+        "bundle": "bundles/06d3ae013ad02919e2d4bc1ec90fc485d4da80af89a1dc9d48d5c244b8735af5.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "incremental-classifier",
+          "style": {
+            "data": {
+              "frame": [
+                221,
+                33
+              ],
+              "layout": {
+                "positive": {
+                  "box": [
+                    2.800000000000068,
+                    0.4000000000000341,
+                    216.0,
+                    14.0
+                  ],
+                  "thinFraction": 0.4571,
+                  "tallFraction": 0.7143
+                },
+                "negative": {
+                  "box": [
+                    2.800000000000068,
+                    14.400000000000034,
+                    216.0,
+                    14.8
+                  ],
+                  "thinFraction": 0.5,
+                  "tallFraction": 0.7568
+                }
+              },
+              "style": {
+                "background": "#ffffff",
+                "positivePredicted": "#a7d066",
+                "positiveAnnotated": "#0c6a39",
+                "negativePredicted": "#f9ac5f",
+                "negativeAnnotated": "#a61e2a",
+                "unknownColor": "#777777",
+                "stateSize": 7
+              },
+              "inputKind": "record",
+              "display": null
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "f66480df0a923ca9138638d53eb43e8a4e4c49b20f0ea5b215cd4a7a3f309a67",
+        "imageSHA256": "fe4e84597abcffa51acbfa25b7ff49022e3da5bdf513f575d0edd6db4f07ed3a",
+        "recordKeys": [
+          "record",
+          "options"
+        ]
+      }
+    }
+  }
+}

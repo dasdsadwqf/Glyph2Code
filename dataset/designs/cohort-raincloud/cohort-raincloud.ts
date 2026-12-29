@@ -72,7 +72,7 @@ function publicationGeometry(publication: CohortPublication, values: number[][],
   function curve(axis: PublicationAxis, samples: number[] | undefined) {
     if (!axis || ![axis.x0, axis.x1, axis.baselineY].every(finite) || axis.x1 <= axis.x0 ||
         !isPublicationSamples(samples)) {
-      throw Error('出版分布层须明确递增横域、基线和完整的等距显示高度。');
+      throw Error('Published distribution needs an increasing x domain, baseline and complete equally spaced heights.');
     }
     return area<number>().x((_, i) => axis.x0 + (axis.x1-axis.x0)*i/256)
       .y0(axis.baselineY).y1(sample => axis.baselineY-sample*height)
@@ -84,7 +84,7 @@ function publicationGeometry(publication: CohortPublication, values: number[][],
   if (!finite(height) || height <= 0 || !Array.isArray(axes) || axes.length !== 2 || !Array.isArray(rug) ||
       !Array.from(rug).every(rect => rectangle(rect) && [0, 1].includes(rect.cohort)) ||
       !rectangle(frame) || !finite(frame.strokeWidth) || frame.strokeWidth <= 0) {
-    throw Error('出版样本短线与边框须具有有效的独立几何。');
+    throw Error('Published ticks and borders require valid independent geometry.');
   }
   const profiles = axes.map((axis, index) => ({path: curve(axis, values[index])}));
   const overlapPath = curve(overlap, overlap?.densitySamples);
@@ -93,35 +93,35 @@ function publicationGeometry(publication: CohortPublication, values: number[][],
 
 export function cohortRaincloudFromRecord(base:CohortRaincloudData,record:CohortRaincloudRecord,options:CohortRaincloudOptions):CohortRaincloudData{const d={...base,inputKind:'record'as const,record:structuredClone(record),options:structuredClone(options)};cohortRaincloudGeometry(d);return d;}
 export function cohortRaincloudGeometry(d:CohortRaincloudData){
- if(!d||!['display-proxy','record'].includes(d.inputKind)||!pair(d.frame)||d.frame.some(v=>v<=0)||!Array.isArray(d.plot)||d.plot.length!==4||!d.plot.every(finite)||d.plot[2]<=0||d.plot[3]<=0||![d.rugHeight,d.strokeWidth,d.rugWidth].every(v=>finite(v)&&v>0)||!Array.isArray(d.colors)||d.colors.length!==2||!d.colors.every(rgb)||![d.overlapColor,d.borderColor,d.background].every(rgb))throw Error('雨云图画布、分布区域、线宽及明确RGB颜色无效');
- if(!finite(d.densityGap??0))throw Error('分布与短线框的间距须为有限数，可显式轻微重叠');
+ if(!d||!['display-proxy','record'].includes(d.inputKind)||!pair(d.frame)||d.frame.some(v=>v<=0)||!Array.isArray(d.plot)||d.plot.length!==4||!d.plot.every(finite)||d.plot[2]<=0||d.plot[3]<=0||![d.rugHeight,d.strokeWidth,d.rugWidth].every(v=>finite(v)&&v>0)||!Array.isArray(d.colors)||d.colors.length!==2||!d.colors.every(rgb)||![d.overlapColor,d.borderColor,d.background].every(rgb))throw Error('Invalid raincloud plot canvas, distribution region, stroke width or explicit RGB colors');
+ if(!finite(d.densityGap??0))throw Error('Distribution-to-tick gap must be finite. Slight explicit overlap is allowed');
  const[left,top,width,height]=d.plot,densityBase=top+height,baseline=densityBase+(d.densityGap??0),x=(t:number)=>left+width*t;let unitId=d.unitId;
  let source:{id:string;count:number|null;status:string;values:number[];rug:number[]}[]=[];
  if(d.inputKind==='record'){
   const r=d.record,o=d.options;
-  if(!r||!text(r.unitId)||!Array.isArray(r.cohorts)||r.cohorts.length!==2||r.cohorts.some(c=>!c||!text(c.id))||r.cohorts[0].id===r.cohorts[1].id||!o||!pair(o.domain)||o.domain[1]<=o.domain[0]||!finite(o.bandwidth)||o.bandwidth<=0||!finite(o.densityMax)||o.densityMax<=0)throw Error('须给出唯一的两个队列ID、数据域、正带宽和共同密度上限');
-  const range=o.domain[1]-o.domain[0];if(!Number.isFinite(range))throw Error('共同数据域超出数值精度');unitId=r.unitId;
+  if(!r||!text(r.unitId)||!Array.isArray(r.cohorts)||r.cohorts.length!==2||r.cohorts.some(c=>!c||!text(c.id))||r.cohorts[0].id===r.cohorts[1].id||!o||!pair(o.domain)||o.domain[1]<=o.domain[0]||!finite(o.bandwidth)||o.bandwidth<=0||!finite(o.densityMax)||o.densityMax<=0)throw Error('Provide two distinct cohort IDs, data domain, positive bandwidth and shared density limit');
+  const range=o.domain[1]-o.domain[0];if(!Number.isFinite(range))throw Error('Common domain exceeds numeric precision');unitId=r.unitId;
   source=r.cohorts.map(c=>{
    if(c.samples===null)return{id:c.id,count:null,status:'unknown',values:[],rug:[]};
-   if(!Array.isArray(c.samples)||!c.samples.every(v=>finite(v)&&v>=o.domain[0]&&v<=o.domain[1]))throw Error('样本须为域内有限数值；未知用null，已知无样本用[]');
+   if(!Array.isArray(c.samples)||!c.samples.every(v=>finite(v)&&v>=o.domain[0]&&v<=o.domain[1]))throw Error('Samples must be finite and in range. Use null for unknown and [] for a known absence of samples');
    if(!c.samples.length)return{id:c.id,count:0,status:'empty',values:[],rug:[]};
    const samples=[...c.samples].sort((a,b)=>a-b),values=Array.from({length:257},(_,i)=>{const at=o.domain[0]+range*i/256;return samples.reduce((sum,v)=>sum+Math.exp(-.5*((at-v)/o.bandwidth)**2),0)/(samples.length*o.bandwidth*Math.sqrt(2*Math.PI));});
-   if(values.some(v=>!finite(v)||v/o.densityMax>1+1e-10))throw Error('密度超出显式共同上限，请提高densityMax；不会截断或自行缩放');
+   if(values.some(v=>!finite(v)||v/o.densityMax>1+1e-10))throw Error('Density exceeds shared maximum. Increase densityMax. No clipping or rescaling');
    return{id:c.id,count:samples.length,status:'observed',values,rug:samples.map(v=>(v-o.domain[0])/range)};
   });
  }else{
-  if(!text(d.unitId)||!Array.isArray(d.distributions)||d.distributions.length!==2)throw Error('须提供两个独立显示分布');
+  if(!text(d.unitId)||!Array.isArray(d.distributions)||d.distributions.length!==2)throw Error('Provide two independent display distributions');
   source=d.distributions.map((c,j)=>{
-   if(!c||!Array.isArray(c.kernels)||!Array.isArray(c.rug)||!c.rug.every(v=>finite(v)&&v>=0&&v<=1))throw Error('显示短线须为0–1位置数组');
+   if(!c||!Array.isArray(c.kernels)||!Array.isArray(c.rug)||!c.rug.every(v=>finite(v)&&v>=0&&v<=1))throw Error('Ticks require an array of positions in 0–1');
    if(c.densitySamples!==undefined){
     if(!isPublicationSamples(c.densitySamples)){
-      throw Error('出版曲线须提供257个介于0与1之间的等距显示高度。');
+      throw Error('Source curve requires 257 equally spaced heights between 0 and 1.');
     }
     return{id:'display-'+(j+1),count:null,status:'publication-sampled',values:[...c.densitySamples],rug:[...c.rug]};
    }
-   for(const k of c.kernels)if(!k||![k.start,k.end,k.leftPower,k.rightPower,k.height].every(finite)||k.start<0||k.end>1||k.end<=k.start||k.leftPower<=0||k.rightPower<=0||k.height<0||k.height>1)throw Error('显示分布模型范围、形状和高度无效');
+   for(const k of c.kernels)if(!k||![k.start,k.end,k.leftPower,k.rightPower,k.height].every(finite)||k.start<0||k.end>1||k.end<=k.start||k.leftPower<=0||k.rightPower<=0||k.height<0||k.height>1)throw Error('Invalid displayed distribution range, shape or height');
    const values=Array.from({length:257},(_,i)=>{const t=i/256;return c.kernels.reduce((s,k)=>{if(t<=k.start||t>=k.end)return s;const u=(t-k.start)/(k.end-k.start),m=k.leftPower/(k.leftPower+k.rightPower);return s+k.height*Math.exp(k.leftPower*Math.log(u/m)+k.rightPower*Math.log((1-u)/(1-m)));},0);});
-   if(values.some(v=>!finite(v)||v>1+1e-10))throw Error('显示分布模型重叠后超过共同高度');
+   if(values.some(v=>!finite(v)||v>1+1e-10))throw Error('Overlapping distributions exceed shared height');
    return{id:'display-'+(j+1),count:null,status:'display-estimate',values,rug:[...c.rug]};
   });
  }

@@ -29,7 +29,7 @@ const matrix = computed(() => {
     :viewBox="geometry.viewBox"
     :overflow="geometry.clipToFrame ? 'hidden' : 'visible'"
     role="img"
-    aria-label="代数变换张量 glyph"
+    aria-label="Algebraic tensor transformation glyph"
     :data-input-kind="geometry.inputKind"
     :data-state="geometry.state"
     :data-record-id="geometry.recordId ?? undefined"

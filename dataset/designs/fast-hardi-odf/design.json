@@ -1,0 +1,603 @@
+{
+  "designId": "fast-hardi-odf",
+  "description": {
+    "label": "Fast HARDI · ODF pipeline",
+    "checkedComponent": "OdfDiagramGlyph.vue",
+    "verifiedInstances": 4,
+    "semantics": {
+      "summary": "A four-stage diagram reproduces the workflow from discrete directional samples to an ensemble of bootstrapped ODF models.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A schematic of the uncertainty workflow for orientation distribution functions in diffusion imaging."
+      },
+      "fields": {
+        "models[].lobes": {
+          "evidence": "observed",
+          "meaning": "Model lobe directions and sizes read from the schematic.",
+          "unit": null
+        },
+        "originalDwiSamples": {
+          "evidence": "unknown",
+          "meaning": "Original DWI gradient data, measurement scale, fitted coefficients and raw bootstrap sample values.",
+          "unit": null
+        },
+        "points": {
+          "evidence": "observed",
+          "meaning": "Display coordinates of discrete points in the source.",
+          "unit": null
+        },
+        "residuals": {
+          "evidence": "observed",
+          "meaning": "Display parameters of error segments between discrete data and the fit.",
+          "unit": null
+        },
+        "stage": {
+          "evidence": "paper",
+          "meaning": "Discrete observations, continuous fit, residuals or bootstrap ensemble.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Direction and distance",
+          "evidence": "paper",
+          "fields": [
+            "stage",
+            "points",
+            "models[].lobes"
+          ],
+          "mapping": "Discrete measurements appear along the observed directions, followed by continuous lobes representing the fit."
+        },
+        {
+          "channel": "Residuals and overlaid models",
+          "evidence": "paper",
+          "fields": [
+            "stage",
+            "residuals",
+            "models[].lobes"
+          ],
+          "mapping": "Red residuals show differences between discrete data and the fit. Bootstrapping produces an overlay of multiple independent ODFs."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Stage colors, axes and flow arrows explain the algorithm. The component uses supplied geometry.",
+          "role": "Stage colors and arrows"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Fast HARDI Uncertainty Quantification and Visualization with Spherical Sampling",
+          "page": 3,
+          "figure": 2,
+          "pdfSha256": "f1afce90abff1e940c5df34855581c02c10e30d2ba23d1f61c45a814e6036650"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "fast-hardi-odf",
+        "options": {},
+        "example": {
+          "models": [
+            {
+              "color": "#58595b",
+              "lobes": [
+                {
+                  "angle": 0.1795,
+                  "near": 1.4087,
+                  "far": 16.9378,
+                  "width": 8.23599
+                },
+                {
+                  "angle": 268.5337,
+                  "near": 1.044,
+                  "far": 14.3615,
+                  "width": 9.60419
+                },
+                {
+                  "angle": 179.4344,
+                  "near": 1.43791,
+                  "far": 16.96701,
+                  "width": 8.23599
+                },
+                {
+                  "angle": 90.8898,
+                  "near": 1.13595,
+                  "far": 14.45349,
+                  "width": 9.60419
+                }
+              ]
+            }
+          ],
+          "residuals": [
+            {
+              "angle": 269.8284,
+              "near": 14.52491,
+              "far": 17.19549
+            },
+            {
+              "angle": 89.748,
+              "near": 14.45592,
+              "far": 17.12649
+            },
+            {
+              "angle": 60.7293,
+              "near": 8.12751,
+              "far": 10.71345
+            },
+            {
+              "angle": 330.381,
+              "near": 7.05919,
+              "far": 8.93521
+            },
+            {
+              "angle": 238.8649,
+              "near": 8.44391,
+              "far": 10.57645
+            },
+            {
+              "angle": 32.645,
+              "near": 4.37568,
+              "far": 6.32011
+            },
+            {
+              "angle": 210.3545,
+              "near": 3.74679,
+              "far": 5.69249
+            },
+            {
+              "angle": 298.5102,
+              "near": 4.77859,
+              "far": 8.69918
+            },
+            {
+              "angle": 118.5383,
+              "near": 4.87504,
+              "far": 8.88823
+            },
+            {
+              "angle": 150.1112,
+              "near": 7.22891,
+              "far": 9.10455
+            },
+            {
+              "angle": 179.7579,
+              "near": 15.00176,
+              "far": 16.91322
+            },
+            {
+              "angle": 0.0797,
+              "near": 14.98016,
+              "far": 16.89185
+            }
+          ]
+        },
+        "encoding": "Fix the six axes, four fitted lobes, and twelve red lines from stage three of Figure 2(c). Input angles increase clockwise from zero at north. Place control points for the two cubic segments at .25 and .95 of the distance from near to far with lateral control width .63×width. Connect near and far points of the same angle with red lines. Exclude frame, title, and numbering from the source evidence.\nScope. The gray outline in Figure 2(c) is a continuous ODF fit. Red lines show differences between fitted and observed radial positions. Evaluate only the two-dimensional residual illustration.\nThe following rendering rules take precedence over the summary. Center at the origin with axis endpoint distance 15.1328. Use #030505, #58595b, and #ed2124 for axes, fitted contours, and residual lines, respectively, with widths .74, 1.1, and 1.85. The public example uses viewBox -18.2292 -18.7547 37.2 38. Apply any specified data-dependent frame expansion. Use preserveAspectRatio=\"none\" on the root SVG for independent horizontal and vertical scaling.",
+        "input": "{ \"models\": [{ \"color\": \"#58595b\"; \"lobes\": [{ \"angle\": number; \"near\": number; \"far\": number; \"width\": number }, { \"angle\": number; \"near\": number; \"far\": number; \"width\": number }, { \"angle\": number; \"near\": number; \"far\": number; \"width\": number }, { \"angle\": number; \"near\": number; \"far\": number; \"width\": number }] }]; \"residuals\": [{ \"angle\": number; \"near\": number; \"far\": number }, { \"angle\": number; \"near\": number; \"far\": number }, { \"angle\": number; \"near\": number; \"far\": number }, { \"angle\": number; \"near\": number; \"far\": number }, { \"angle\": number; \"near\": number; \"far\": number }, { \"angle\": number; \"near\": number; \"far\": number }, { \"angle\": number; \"near\": number; \"far\": number }, { \"angle\": number; \"near\": number; \"far\": number }, { \"angle\": number; \"near\": number; \"far\": number }, { \"angle\": number; \"near\": number; \"far\": number }, { \"angle\": number; \"near\": number; \"far\": number }, { \"angle\": number; \"near\": number; \"far\": number }] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { models: [{ color:\"#58595b\"; lobes: [OdfLobe, OdfLobe, OdfLobe, OdfLobe] }]; residuals: [OdfResidual, OdfResidual, OdfResidual, OdfResidual, OdfResidual, OdfResidual, OdfResidual, OdfResidual, OdfResidual, OdfResidual, OdfResidual, OdfResidual] }\ntype OdfLobe = {angle:number; near:number; far:number; width:number}; type OdfResidual = {angle:number; near:number; far:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix the four-lobe fit in Fig. 2(c) and 12 residual lines at their published positions. Local ranges maintain near<far and preserve source directions.\",\"fields\":{\"models\":{\"items\":[{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#58595b\"]},\"lobes\":{\"items\":[{\"fields\":{\"angle\":{\"max\":4.1795,\"min\":-3.8205,\"type\":\"number\"},\"far\":{\"max\":17.4878,\"min\":16.2878,\"type\":\"number\"},\"near\":{\"max\":1.9587,\"min\":0.8587,\"type\":\"number\"},\"width\":{\"max\":9.435989999999999,\"min\":7.035989999999999,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"angle\":{\"max\":272.5337,\"min\":264.5337,\"type\":\"number\"},\"far\":{\"max\":14.9115,\"min\":13.7115,\"type\":\"number\"},\"near\":{\"max\":1.594,\"min\":0.494,\"type\":\"number\"},\"width\":{\"max\":10.804189999999998,\"min\":8.40419,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"angle\":{\"max\":183.4344,\"min\":175.4344,\"type\":\"number\"},\"far\":{\"max\":17.51701,\"min\":16.31701,\"type\":\"number\"},\"near\":{\"max\":1.98791,\"min\":0.88791,\"type\":\"number\"},\"width\":{\"max\":9.435989999999999,\"min\":7.035989999999999,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"angle\":{\"max\":94.8898,\"min\":86.8898,\"type\":\"number\"},\"far\":{\"max\":15.003490000000001,\"min\":13.80349,\"type\":\"number\"},\"near\":{\"max\":1.68595,\"min\":0.58595,\"type\":\"number\"},\"width\":{\"max\":10.804189999999998,\"min\":8.40419,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"type\":\"object\"}],\"type\":\"tuple\"},\"residuals\":{\"items\":[{\"fields\":{\"angle\":{\"max\":272.0284,\"min\":267.6284,\"type\":\"number\"},\"far\":{\"max\":17.66549,\"min\":16.72549,\"type\":\"number\"},\"near\":{\"max\":14.99491,\"min\":14.05491,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"angle\":{\"max\":91.94800000000001,\"min\":87.548,\"type\":\"number\"},\"far\":{\"max\":17.59649,\"min\":16.65649,\"type\":\"number\"},\"near\":{\"max\":14.925920000000001,\"min\":13.98592,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"angle\":{\"max\":62.929300000000005,\"min\":58.5293,\"type\":\"number\"},\"far\":{\"max\":11.18345,\"min\":10.24345,\"type\":\"number\"},\"near\":{\"max\":8.59751,\"min\":7.657509999999999,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"angle\":{\"max\":332.58099999999996,\"min\":328.181,\"type\":\"number\"},\"far\":{\"max\":9.3854548,\"min\":8.4849652,\"type\":\"number\"},\"near\":{\"max\":7.5094348,\"min\":6.6089452,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"angle\":{\"max\":241.0649,\"min\":236.66490000000002,\"type\":\"number\"},\"far\":{\"max\":11.04645,\"min\":10.106449999999999,\"type\":\"number\"},\"near\":{\"max\":8.913910000000001,\"min\":7.973910000000001,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"angle\":{\"max\":34.845000000000006,\"min\":30.445000000000004,\"type\":\"number\"},\"far\":{\"max\":6.7867732,\"min\":5.8534467999999995,\"type\":\"number\"},\"near\":{\"max\":4.8423432,\"min\":3.9090168000000003,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"angle\":{\"max\":212.5545,\"min\":208.1545,\"type\":\"number\"},\"far\":{\"max\":6.159458000000001,\"min\":5.225522,\"type\":\"number\"},\"near\":{\"max\":4.213758,\"min\":3.279822,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"angle\":{\"max\":300.7102,\"min\":296.3102,\"type\":\"number\"},\"far\":{\"max\":9.16918,\"min\":8.22918,\"type\":\"number\"},\"near\":{\"max\":5.24859,\"min\":4.308590000000001,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"angle\":{\"max\":120.73830000000001,\"min\":116.3383,\"type\":\"number\"},\"far\":{\"max\":9.35823,\"min\":8.41823,\"type\":\"number\"},\"near\":{\"max\":5.34504,\"min\":4.4050400000000005,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"angle\":{\"max\":152.31119999999999,\"min\":147.9112,\"type\":\"number\"},\"far\":{\"max\":9.5547036,\"min\":8.6543964,\"type\":\"number\"},\"near\":{\"max\":7.6790636,\"min\":6.7787564,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"angle\":{\"max\":181.9579,\"min\":177.55790000000002,\"type\":\"number\"},\"far\":{\"max\":17.3719704,\"min\":16.4544696,\"type\":\"number\"},\"near\":{\"max\":15.4605104,\"min\":14.543009600000001,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"angle\":{\"max\":2.2797,\"min\":-2.1203000000000003,\"type\":\"number\"},\"far\":{\"max\":17.350655600000003,\"min\":16.4330444,\"type\":\"number\"},\"near\":{\"max\":15.4389656,\"min\":14.5213544,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Supply four lobes and twelve residuals.\",\"missing\":\"Specify the model and residual list.\",\"null\":\"Never treat unknown endpoints as zero.\",\"zero\":\"Residual lines in this figure have positive length.\"}},\"fields\":{\"models\":{\"meaning\":\"Fitted ODF model in the residual stage, with separate angle, inner and outer endpoints and width per lobe.\",\"unit\":\"Degrees and display lengths\"},\"residuals\":{\"meaning\":\"Radial residuals drawn between the fit and discrete points.\",\"unit\":\"Degrees and display lengths\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "models": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#58595b"
+                    ]
+                  },
+                  "lobes": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "object",
+                        "fields": {
+                          "angle": {
+                            "type": "number",
+                            "min": -3.8205,
+                            "max": 4.1795
+                          },
+                          "near": {
+                            "type": "number",
+                            "min": 0.8587,
+                            "max": 1.9587
+                          },
+                          "far": {
+                            "type": "number",
+                            "min": 16.2878,
+                            "max": 17.4878
+                          },
+                          "width": {
+                            "type": "number",
+                            "min": 7.035989999999999,
+                            "max": 9.435989999999999
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "fields": {
+                          "angle": {
+                            "type": "number",
+                            "min": 264.5337,
+                            "max": 272.5337
+                          },
+                          "near": {
+                            "type": "number",
+                            "min": 0.494,
+                            "max": 1.594
+                          },
+                          "far": {
+                            "type": "number",
+                            "min": 13.7115,
+                            "max": 14.9115
+                          },
+                          "width": {
+                            "type": "number",
+                            "min": 8.40419,
+                            "max": 10.804189999999998
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "fields": {
+                          "angle": {
+                            "type": "number",
+                            "min": 175.4344,
+                            "max": 183.4344
+                          },
+                          "near": {
+                            "type": "number",
+                            "min": 0.88791,
+                            "max": 1.98791
+                          },
+                          "far": {
+                            "type": "number",
+                            "min": 16.31701,
+                            "max": 17.51701
+                          },
+                          "width": {
+                            "type": "number",
+                            "min": 7.035989999999999,
+                            "max": 9.435989999999999
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "fields": {
+                          "angle": {
+                            "type": "number",
+                            "min": 86.8898,
+                            "max": 94.8898
+                          },
+                          "near": {
+                            "type": "number",
+                            "min": 0.58595,
+                            "max": 1.68595
+                          },
+                          "far": {
+                            "type": "number",
+                            "min": 13.80349,
+                            "max": 15.003490000000001
+                          },
+                          "width": {
+                            "type": "number",
+                            "min": 8.40419,
+                            "max": 10.804189999999998
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "residuals": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "angle": {
+                    "type": "number",
+                    "min": 267.6284,
+                    "max": 272.0284
+                  },
+                  "near": {
+                    "type": "number",
+                    "min": 14.05491,
+                    "max": 14.99491
+                  },
+                  "far": {
+                    "type": "number",
+                    "min": 16.72549,
+                    "max": 17.66549
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "angle": {
+                    "type": "number",
+                    "min": 87.548,
+                    "max": 91.94800000000001
+                  },
+                  "near": {
+                    "type": "number",
+                    "min": 13.98592,
+                    "max": 14.925920000000001
+                  },
+                  "far": {
+                    "type": "number",
+                    "min": 16.65649,
+                    "max": 17.59649
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "angle": {
+                    "type": "number",
+                    "min": 58.5293,
+                    "max": 62.929300000000005
+                  },
+                  "near": {
+                    "type": "number",
+                    "min": 7.657509999999999,
+                    "max": 8.59751
+                  },
+                  "far": {
+                    "type": "number",
+                    "min": 10.24345,
+                    "max": 11.18345
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "angle": {
+                    "type": "number",
+                    "min": 328.181,
+                    "max": 332.58099999999996
+                  },
+                  "near": {
+                    "type": "number",
+                    "min": 6.6089452,
+                    "max": 7.5094348
+                  },
+                  "far": {
+                    "type": "number",
+                    "min": 8.4849652,
+                    "max": 9.3854548
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "angle": {
+                    "type": "number",
+                    "min": 236.66490000000002,
+                    "max": 241.0649
+                  },
+                  "near": {
+                    "type": "number",
+                    "min": 7.973910000000001,
+                    "max": 8.913910000000001
+                  },
+                  "far": {
+                    "type": "number",
+                    "min": 10.106449999999999,
+                    "max": 11.04645
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "angle": {
+                    "type": "number",
+                    "min": 30.445000000000004,
+                    "max": 34.845000000000006
+                  },
+                  "near": {
+                    "type": "number",
+                    "min": 3.9090168000000003,
+                    "max": 4.8423432
+                  },
+                  "far": {
+                    "type": "number",
+                    "min": 5.8534467999999995,
+                    "max": 6.7867732
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "angle": {
+                    "type": "number",
+                    "min": 208.1545,
+                    "max": 212.5545
+                  },
+                  "near": {
+                    "type": "number",
+                    "min": 3.279822,
+                    "max": 4.213758
+                  },
+                  "far": {
+                    "type": "number",
+                    "min": 5.225522,
+                    "max": 6.159458000000001
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "angle": {
+                    "type": "number",
+                    "min": 296.3102,
+                    "max": 300.7102
+                  },
+                  "near": {
+                    "type": "number",
+                    "min": 4.308590000000001,
+                    "max": 5.24859
+                  },
+                  "far": {
+                    "type": "number",
+                    "min": 8.22918,
+                    "max": 9.16918
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "angle": {
+                    "type": "number",
+                    "min": 116.3383,
+                    "max": 120.73830000000001
+                  },
+                  "near": {
+                    "type": "number",
+                    "min": 4.4050400000000005,
+                    "max": 5.34504
+                  },
+                  "far": {
+                    "type": "number",
+                    "min": 8.41823,
+                    "max": 9.35823
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "angle": {
+                    "type": "number",
+                    "min": 147.9112,
+                    "max": 152.31119999999999
+                  },
+                  "near": {
+                    "type": "number",
+                    "min": 6.7787564,
+                    "max": 7.6790636
+                  },
+                  "far": {
+                    "type": "number",
+                    "min": 8.6543964,
+                    "max": 9.5547036
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "angle": {
+                    "type": "number",
+                    "min": 177.55790000000002,
+                    "max": 181.9579
+                  },
+                  "near": {
+                    "type": "number",
+                    "min": 14.543009600000001,
+                    "max": 15.4605104
+                  },
+                  "far": {
+                    "type": "number",
+                    "min": 16.4544696,
+                    "max": 17.3719704
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "angle": {
+                    "type": "number",
+                    "min": -2.1203000000000003,
+                    "max": 2.2797
+                  },
+                  "near": {
+                    "type": "number",
+                    "min": 14.5213544,
+                    "max": 15.4389656
+                  },
+                  "far": {
+                    "type": "number",
+                    "min": 16.4330444,
+                    "max": 17.350655600000003
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Fix the four-lobe fit in Fig. 2(c) and 12 residual lines at their published positions. Local ranges maintain near<far and preserve source directions.",
+        "states": {
+          "zero": "Residual lines in this figure have positive length.",
+          "null": "Never treat unknown endpoints as zero.",
+          "missing": "Specify the model and residual list.",
+          "empty": "Supply four lobes and twelve residuals."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f1afce90abff-p003-f71132b6f6:3",
+        "referenceSource": {
+          "id": "f1afce90abff-p003-f71132b6f6:3",
+          "paper": "Fast HARDI Uncertainty Quantification and Visualization with Spherical Sampling",
+          "page": 3,
+          "figure": 2,
+          "panel": "2(c)"
+        },
+        "referenceRectangle": [
+          334,
+          63,
+          427,
+          158
+        ],
+        "bundle": "bundles/10aaef46dbddac74ae83424d383765af674141a5481282e262b31fbca09dd3f2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "fast-hardi-odf",
+          "style": {
+            "data": {
+              "stage": 3,
+              "points": [],
+              "axesRadius": 15.1328,
+              "view": [
+                -18.2292,
+                -18.7547,
+                37.2,
+                38.0
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "22686a60e10a2a1d4149f73d8c916ea8722344b1968ac7c7e82836578aa02e04",
+        "imageSHA256": "44ce355324a6758ca302ab2c671bc0faeb35e3ff27beba781c89ea745ef8e964"
+      }
+    }
+  }
+}

@@ -7,7 +7,7 @@ const g = computed(() => hoopInsightGeometry(props.data));
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${g.frame.join(' ')}`" role="img" aria-label="HoopInSight 投篮比较 glyph"
+  <svg :viewBox="`0 0 ${g.frame.join(' ')}`" role="img" aria-label="HoopInSight shot comparison glyph"
     overflow="hidden" xmlns="http://www.w3.org/2000/svg" :data-hoopinsight-state="g.status"
     :data-hoopinsight-variant="data.variant" :data-input-kind="data.inputKind"
     :data-hoopinsight-efficiency-known="g.efficiencyKnown">

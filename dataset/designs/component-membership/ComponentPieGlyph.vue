@@ -33,7 +33,7 @@ const sectors = computed(() => {
 </script>
 
 <template>
-  <svg viewBox="0 0 100 100" role="img" aria-label="连通分量概率饼图 glyph">
+  <svg viewBox="0 0 100 100" role="img" aria-label="Connected component probability pie glyph">
     <template v-if="radius > 0">
       <template v-for="(slice, index) in sectors" :key="index">
         <circle v-if="slice.full" cx="50" cy="50" :r="radius" :fill="slice.color"

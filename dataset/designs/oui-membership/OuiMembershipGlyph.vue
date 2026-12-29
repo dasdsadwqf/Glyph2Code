@@ -27,7 +27,7 @@ const matrix = computed(() => {
     :viewBox="snapshot.viewBox"
     :overflow="snapshot.clipToFrame ? 'hidden' : 'visible'"
     role="img"
-    aria-label="Oui 算法组合 glyph"
+    aria-label="Oui algorithm combination glyph"
     :data-input-kind="snapshot.inputKind"
     :data-state="snapshot.state"
     :data-record-id="snapshot.recordId ?? undefined"

@@ -1,0 +1,902 @@
+{
+  "designId": "moment-kurtosis",
+  "description": {
+    "label": "Moment summary · Kurtosis",
+    "checkedComponent": "MomentSummaryGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "A distribution and overlaid marks show excess kurtosis.",
+      "entity": {
+        "evidence": "paper",
+        "text": "The statistical distribution of a set of univariate observations."
+      },
+      "fields": {
+        "bins[].density": {
+          "evidence": "observed",
+          "meaning": "Relative histogram height derived from displayed bar width or rebinning.",
+          "unit": "Relative density"
+        },
+        "bins[].high": {
+          "evidence": "observed",
+          "meaning": "Upper endpoint of a normalized density bin.",
+          "unit": "0–1 display position"
+        },
+        "bins[].low": {
+          "evidence": "observed",
+          "meaning": "Lower endpoint of a normalized density bin read from the illustrated range.",
+          "unit": "0–1 display position"
+        },
+        "colorMode": {
+          "evidence": "implementation",
+          "meaning": "Select the overview or detail density palette.",
+          "unit": null
+        },
+        "densityMax": {
+          "evidence": "implementation",
+          "meaning": "Normalization reference for converting bin density to half-width.",
+          "unit": "Relative density"
+        },
+        "domain": {
+          "evidence": "implementation",
+          "meaning": "Shared input domain for mapping values to vertical positions.",
+          "unit": null
+        },
+        "halfWidth": {
+          "evidence": "implementation",
+          "meaning": "Maximum layout half-width of bins.",
+          "unit": "Working frame pixels"
+        },
+        "kurtGain": {
+          "evidence": "implementation",
+          "meaning": "Gain mapping displayed kurtosis to cap width and height.",
+          "unit": null
+        },
+        "kurtOffset": {
+          "evidence": "implementation",
+          "meaning": "Position caps in standard deviation units.",
+          "unit": null
+        },
+        "range": {
+          "evidence": "implementation",
+          "meaning": "Vertical output pixel range.",
+          "unit": "Working frame pixels"
+        },
+        "sourceEvidence.originalSamplesAndScale": {
+          "evidence": "unknown",
+          "meaning": "Raw samples, sample units, actual statistics and the authors' full calibration.",
+          "unit": null
+        },
+        "statistics.high": {
+          "evidence": "observed",
+          "meaning": "Visible upper limit on the vertical axis.",
+          "unit": "0–1 display position"
+        },
+        "statistics.kurtosis": {
+          "evidence": "observed",
+          "meaning": "Negative, near-zero or positive display category of excess kurtosis. New inputs may be calculated from actual samples.",
+          "unit": "Display codes −1, 0, 1"
+        },
+        "statistics.low": {
+          "evidence": "observed",
+          "meaning": "Visible lower limit on the vertical axis.",
+          "unit": "0–1 display position"
+        },
+        "statistics.mean": {
+          "evidence": "observed",
+          "meaning": "The source cross locates the mean on the shared vertical axis. Its fixed value was measured from the strokes.",
+          "unit": "0–1 display position"
+        },
+        "statistics.median": {
+          "evidence": "observed",
+          "meaning": "Paired source brackets locate the median on the shared vertical axis.",
+          "unit": "0–1 display position"
+        },
+        "statistics.q1": {
+          "evidence": "observed",
+          "meaning": "Displayed vertical position of the lower quartile marker.",
+          "unit": "0–1 display position"
+        },
+        "statistics.q3": {
+          "evidence": "observed",
+          "meaning": "Displayed vertical position of the upper quartile marker.",
+          "unit": "0–1 display position"
+        },
+        "statistics.sigma": {
+          "evidence": "observed",
+          "meaning": "Estimated display standard deviation for locating kurtosis caps. The zero example omits it.",
+          "unit": "0–1 display position"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Vertical bins, symmetric width and distribution color",
+          "evidence": "paper",
+          "fields": [
+            "bins[].low",
+            "bins[].high",
+            "bins[].density",
+            "colorMode",
+            "domain",
+            "range",
+            "halfWidth",
+            "densityMax"
+          ],
+          "mapping": "Each bin's value interval sets its vertical extent. Density controls width on both sides and color. Fixed inputs retain display quantities."
+        },
+        {
+          "channel": "Cross position and paired bracket height",
+          "evidence": "paper",
+          "fields": [
+            "statistics.mean",
+            "statistics.median",
+            "domain",
+            "range"
+          ],
+          "mapping": "The cross indicates mean and dark gray brackets median. Compare heights on the same vertical axis."
+        },
+        {
+          "channel": "Endpoint line span and two pairs of quartile brackets",
+          "evidence": "paper",
+          "fields": [
+            "statistics.low",
+            "statistics.high",
+            "statistics.q1",
+            "statistics.q3",
+            "domain",
+            "range"
+          ],
+          "mapping": "Line endpoints show the visible range. Two bracket pairs mark lower and upper quartiles respectively."
+        },
+        {
+          "channel": "Paired flat or pointed caps",
+          "evidence": "paper",
+          "fields": [
+            "statistics.kurtosis",
+            "statistics.sigma",
+            "statistics.mean",
+            "kurtGain",
+            "kurtOffset"
+          ],
+          "mapping": "Use a Gaussian distribution as the zero reference. Draw flatter caps for negative excess kurtosis and pointed caps for positive values. Position caps relative to standard deviation on either side of the mean."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "For layout and explanation. Display gain for higher moments is independent of the original statistics.",
+          "role": "External design headings, scale parameters and stroke widths"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualizing Summary Statistics and Uncertainty",
+          "page": 4,
+          "figure": 5,
+          "pdfSha256": "32e928484015188659dc99412c5b8ac74e79829776ba740416073949af87d3c7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "moment-kurtosis",
+        "options": {},
+        "example": {
+          "bins": [
+            {
+              "low": 0.264,
+              "high": 0.26860000000000006,
+              "density": 0.0
+            },
+            {
+              "low": 0.26860000000000006,
+              "high": 0.2732,
+              "density": 0.0
+            },
+            {
+              "low": 0.2732,
+              "high": 0.27779999999999994,
+              "density": 0.0
+            },
+            {
+              "low": 0.27779999999999994,
+              "high": 0.2824000000000001,
+              "density": 0.0
+            },
+            {
+              "low": 0.2824000000000001,
+              "high": 0.28700000000000003,
+              "density": 0.0
+            },
+            {
+              "low": 0.28700000000000003,
+              "high": 0.29159999999999997,
+              "density": 0.0
+            },
+            {
+              "low": 0.29159999999999997,
+              "high": 0.2962,
+              "density": 0.0
+            },
+            {
+              "low": 0.2962,
+              "high": 0.30079999999999996,
+              "density": 0.0
+            },
+            {
+              "low": 0.30079999999999996,
+              "high": 0.3054000000000001,
+              "density": 0.0
+            },
+            {
+              "low": 0.3054000000000001,
+              "high": 0.31000000000000005,
+              "density": 0.0
+            },
+            {
+              "low": 0.31000000000000005,
+              "high": 0.3146,
+              "density": 0.0
+            },
+            {
+              "low": 0.3146,
+              "high": 0.31920000000000004,
+              "density": 0.0
+            },
+            {
+              "low": 0.31920000000000004,
+              "high": 0.3238,
+              "density": 0.0
+            },
+            {
+              "low": 0.3238,
+              "high": 0.32840000000000014,
+              "density": 0.0
+            },
+            {
+              "low": 0.32840000000000014,
+              "high": 0.33299999999999996,
+              "density": 0.0
+            },
+            {
+              "low": 0.33299999999999996,
+              "high": 0.3376,
+              "density": 0.0
+            },
+            {
+              "low": 0.3376,
+              "high": 0.34220000000000006,
+              "density": 0.0
+            },
+            {
+              "low": 0.34220000000000006,
+              "high": 0.3468,
+              "density": 0.0
+            },
+            {
+              "low": 0.3468,
+              "high": 0.35140000000000005,
+              "density": 0.0
+            },
+            {
+              "low": 0.35140000000000005,
+              "high": 0.356,
+              "density": 0.0
+            },
+            {
+              "low": 0.356,
+              "high": 0.36060000000000003,
+              "density": 0.0
+            },
+            {
+              "low": 0.36060000000000003,
+              "high": 0.3652000000000001,
+              "density": 0.0
+            },
+            {
+              "low": 0.3652000000000001,
+              "high": 0.3697999999999999,
+              "density": 0.0
+            },
+            {
+              "low": 0.3697999999999999,
+              "high": 0.37440000000000007,
+              "density": 0.0
+            },
+            {
+              "low": 0.37440000000000007,
+              "high": 0.379,
+              "density": 0.0
+            },
+            {
+              "low": 0.379,
+              "high": 0.38360000000000005,
+              "density": 0.0
+            },
+            {
+              "low": 0.38360000000000005,
+              "high": 0.3882000000000001,
+              "density": 0.0
+            },
+            {
+              "low": 0.3882000000000001,
+              "high": 0.3927999999999999,
+              "density": 0.0
+            },
+            {
+              "low": 0.3927999999999999,
+              "high": 0.3974000000000001,
+              "density": 0.272222222222221
+            },
+            {
+              "low": 0.3974000000000001,
+              "high": 0.402,
+              "density": 0.8833333333333321
+            },
+            {
+              "low": 0.402,
+              "high": 0.4066000000000001,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.4066000000000001,
+              "high": 0.4112,
+              "density": 0.9500000000000013
+            },
+            {
+              "low": 0.4112,
+              "high": 0.41579999999999995,
+              "density": 0.9166666666666666
+            },
+            {
+              "low": 0.41579999999999995,
+              "high": 0.4204000000000001,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.4204000000000001,
+              "high": 0.42500000000000004,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.42500000000000004,
+              "high": 0.4296,
+              "density": 0.8944444444444457
+            },
+            {
+              "low": 0.4296,
+              "high": 0.43420000000000003,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.43420000000000003,
+              "high": 0.43879999999999997,
+              "density": 0.9666666666666655
+            },
+            {
+              "low": 0.43879999999999997,
+              "high": 0.4434000000000001,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.4434000000000001,
+              "high": 0.44799999999999995,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.44799999999999995,
+              "high": 0.4526,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.4526,
+              "high": 0.45720000000000005,
+              "density": 0.8944444444444457
+            },
+            {
+              "low": 0.45720000000000005,
+              "high": 0.4618,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.4618,
+              "high": 0.46640000000000004,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.46640000000000004,
+              "high": 0.471,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.471,
+              "high": 0.4756,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.4756,
+              "high": 0.48020000000000007,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.48020000000000007,
+              "high": 0.4848,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.4848,
+              "high": 0.48939999999999995,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.48939999999999995,
+              "high": 0.494,
+              "density": 0.9166666666666666
+            },
+            {
+              "low": 0.494,
+              "high": 0.49860000000000004,
+              "density": 0.9666666666666655
+            },
+            {
+              "low": 0.49860000000000004,
+              "high": 0.5032000000000001,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.5032000000000001,
+              "high": 0.5078,
+              "density": 0.8944444444444457
+            },
+            {
+              "low": 0.5078,
+              "high": 0.5124,
+              "density": 0.8944444444444457
+            },
+            {
+              "low": 0.5124,
+              "high": 0.517,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.517,
+              "high": 0.5216000000000001,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.5216000000000001,
+              "high": 0.5262,
+              "density": 0.8944444444444457
+            },
+            {
+              "low": 0.5262,
+              "high": 0.5307999999999999,
+              "density": 0.8944444444444457
+            },
+            {
+              "low": 0.5307999999999999,
+              "high": 0.5354,
+              "density": 0.8944444444444457
+            },
+            {
+              "low": 0.5354,
+              "high": 0.54,
+              "density": 0.8944444444444457
+            },
+            {
+              "low": 0.54,
+              "high": 0.5446,
+              "density": 0.8944444444444457
+            },
+            {
+              "low": 0.5446,
+              "high": 0.5492,
+              "density": 0.8944444444444457
+            },
+            {
+              "low": 0.5492,
+              "high": 0.5538000000000001,
+              "density": 0.8944444444444457
+            },
+            {
+              "low": 0.5538000000000001,
+              "high": 0.5584,
+              "density": 0.9166666666666666
+            },
+            {
+              "low": 0.5584,
+              "high": 0.563,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.563,
+              "high": 0.5676000000000001,
+              "density": 0.8944444444444457
+            },
+            {
+              "low": 0.5676000000000001,
+              "high": 0.5722,
+              "density": 0.9388888888888877
+            },
+            {
+              "low": 0.5722,
+              "high": 0.5768,
+              "density": 0.8888888888888888
+            },
+            {
+              "low": 0.5768,
+              "high": 0.5813999999999999,
+              "density": 0.7833333333333345
+            },
+            {
+              "low": 0.5813999999999999,
+              "high": 0.5860000000000001,
+              "density": 0.9166666666666666
+            },
+            {
+              "low": 0.5860000000000001,
+              "high": 0.5906,
+              "density": 0.9500000000000013
+            },
+            {
+              "low": 0.5906,
+              "high": 0.5952000000000001,
+              "density": 0.7722222222222209
+            },
+            {
+              "low": 0.5952000000000001,
+              "high": 0.5998,
+              "density": 0.0
+            },
+            {
+              "low": 0.5998,
+              "high": 0.6044,
+              "density": 0.0
+            },
+            {
+              "low": 0.6044,
+              "high": 0.609,
+              "density": 0.0
+            },
+            {
+              "low": 0.609,
+              "high": 0.6136,
+              "density": 0.0
+            },
+            {
+              "low": 0.6136,
+              "high": 0.6182,
+              "density": 0.0
+            },
+            {
+              "low": 0.6182,
+              "high": 0.6228,
+              "density": 0.0
+            },
+            {
+              "low": 0.6228,
+              "high": 0.6274,
+              "density": 0.0
+            },
+            {
+              "low": 0.6274,
+              "high": 0.632,
+              "density": 0.0
+            },
+            {
+              "low": 0.632,
+              "high": 0.6366,
+              "density": 0.0
+            },
+            {
+              "low": 0.6366,
+              "high": 0.6412,
+              "density": 0.0
+            },
+            {
+              "low": 0.6412,
+              "high": 0.6457999999999999,
+              "density": 0.0
+            },
+            {
+              "low": 0.6457999999999999,
+              "high": 0.6504,
+              "density": 0.0
+            },
+            {
+              "low": 0.6504,
+              "high": 0.655,
+              "density": 0.0
+            },
+            {
+              "low": 0.655,
+              "high": 0.6596,
+              "density": 0.0
+            },
+            {
+              "low": 0.6596,
+              "high": 0.6642,
+              "density": 0.0
+            },
+            {
+              "low": 0.6642,
+              "high": 0.6688000000000001,
+              "density": 0.0
+            },
+            {
+              "low": 0.6688000000000001,
+              "high": 0.6734,
+              "density": 0.0
+            },
+            {
+              "low": 0.6734,
+              "high": 0.6779999999999999,
+              "density": 0.0
+            },
+            {
+              "low": 0.6779999999999999,
+              "high": 0.6826000000000001,
+              "density": 0.0
+            },
+            {
+              "low": 0.6826000000000001,
+              "high": 0.6872,
+              "density": 0.0
+            },
+            {
+              "low": 0.6872,
+              "high": 0.6918,
+              "density": 0.0
+            },
+            {
+              "low": 0.6918,
+              "high": 0.6963999999999999,
+              "density": 0.0
+            },
+            {
+              "low": 0.6963999999999999,
+              "high": 0.7010000000000001,
+              "density": 0.0
+            },
+            {
+              "low": 0.7010000000000001,
+              "high": 0.7056,
+              "density": 0.0
+            },
+            {
+              "low": 0.7056,
+              "high": 0.7101999999999999,
+              "density": 0.0
+            },
+            {
+              "low": 0.7101999999999999,
+              "high": 0.7148,
+              "density": 0.0
+            },
+            {
+              "low": 0.7148,
+              "high": 0.7194,
+              "density": 0.0
+            },
+            {
+              "low": 0.7194,
+              "high": 0.724,
+              "density": 0.0
+            }
+          ],
+          "statistics": {
+            "low": 0.264,
+            "q1": 0.45099999999999996,
+            "median": 0.49960000000000004,
+            "q3": 0.5469999999999999,
+            "high": 0.724,
+            "mean": 0.49960000000000004,
+            "skew": null,
+            "kurtosis": -1,
+            "tailing": null
+          }
+        },
+        "encoding": "Draw a vertical distribution summary in a fixed 47×240 viewport with centerline x=24.1 and value mapping y=367−500v. For each density bin draw a symmetric colored bar between its bounds, with half-width 18×relative density and darker green at higher densities. Draw a thin vertical axis from minimum to maximum, a reddish brown cross at the mean, dark gray left and right brackets at the median and shorter brackets at the quartiles. Show excess kurtosis with two dark purple caps. Fix the upper and lower cap baselines at y=87 and 147 respectively, as observed in the paper. For kurtosis k set cap width to 22|k|. For negative values draw flat closed purple arc caps about twice as wide as their calibrated height. For positive values use pointed outlines. Point the top cap downward and the bottom cap upward, with tip-to-baseline distance 0.7 times the width. Remove both caps for k=0 or null. The fixed coordinates reflect the example layout and do not imply a fixed statistical difference. Public kurtosis and other statistics are visual estimates. Original observations and scientific units are unknown.",
+        "input": "{ \"bins\": Array<{ \"low\": number; \"high\": number; \"density\": number }>; \"statistics\": { \"low\": number | null; \"q1\": number | null; \"median\": number; \"q3\": number | null; \"high\": number | null; \"mean\": number; \"skew\": null; \"kurtosis\": number | null; \"tailing\": null } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { bins: Array<{ low:number; high:number; density:number }>; statistics: { low:number|null; q1:number|null; median:number; q3:number|null; high:number|null; mean:number; skew:null; kurtosis:number|null; tailing:null } }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Density bins must be ordered and nonoverlapping with lower bounds below upper bounds. The five-number summary must be nondecreasing after omitting missing entries. Targeted tests use the visible source range. Supply mean and median. Cap positions are fixed. Do not supply a statistical standard deviation.\",\"fields\":{\"bins\":{\"items\":{\"fields\":{\"density\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"high\":{\"max\":0.724,\"min\":0.264,\"type\":\"number\"},\"low\":{\"max\":0.724,\"min\":0.264,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":100,\"minItems\":0,\"nonOverlapping\":{\"end\":\"high\",\"start\":\"low\",\"tolerance\":1e-09},\"type\":\"array\"},\"statistics\":{\"fields\":{\"high\":{\"max\":0.724,\"min\":0.264,\"nullable\":true,\"type\":\"number\"},\"kurtosis\":{\"max\":1.3,\"min\":-1.3,\"nullable\":true,\"type\":\"number\"},\"low\":{\"max\":0.724,\"min\":0.264,\"nullable\":true,\"type\":\"number\"},\"mean\":{\"max\":0.695,\"min\":0.29,\"type\":\"number\"},\"median\":{\"max\":0.724,\"min\":0.264,\"type\":\"number\"},\"q1\":{\"max\":0.724,\"min\":0.264,\"nullable\":true,\"type\":\"number\"},\"q3\":{\"max\":0.724,\"min\":0.264,\"nullable\":true,\"type\":\"number\"},\"skew\":{\"type\":\"enum\",\"values\":[null]},\"tailing\":{\"type\":\"enum\",\"values\":[null]}},\"orderedKeys\":[\"low\",\"q1\",\"median\",\"q3\",\"high\"],\"type\":\"object\"}},\"states\":{\"empty\":\"If bins is empty, the background histogram may be omitted. Still draw the statistical marks.\",\"missing\":\"Reject\",\"null\":\"Mean, median and density reject null. Other fields permit null only for valid unknown states of the variant.\",\"zero\":\"Kurtosis 0 or its default null omits the caps. Density 0 gives zero interval width.\"}},\"fields\":{\"bins\":{\"meaning\":\"Nonoverlapping density bins in increasing order. The caller supplies statistics and bins for the illustrated variant.\",\"unit\":\"Separately normalized display quantities\"},\"statistics\":{\"meaning\":\"Five-number summary, mean and relative excess kurtosis. Fix skew and tailing to null.\",\"unit\":\"Location statistics use normalized display values. Standardized moments are dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "bins": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "fields": {
+                "low": {
+                  "type": "number",
+                  "min": 0.264,
+                  "max": 0.724
+                },
+                "high": {
+                  "type": "number",
+                  "min": 0.264,
+                  "max": 0.724
+                },
+                "density": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                }
+              }
+            },
+            "nonOverlapping": {
+              "start": "low",
+              "end": "high",
+              "tolerance": 1e-09
+            }
+          },
+          "statistics": {
+            "type": "object",
+            "fields": {
+              "low": {
+                "type": "number",
+                "min": 0.264,
+                "max": 0.724,
+                "nullable": true
+              },
+              "q1": {
+                "type": "number",
+                "min": 0.264,
+                "max": 0.724,
+                "nullable": true
+              },
+              "median": {
+                "type": "number",
+                "min": 0.264,
+                "max": 0.724
+              },
+              "q3": {
+                "type": "number",
+                "min": 0.264,
+                "max": 0.724,
+                "nullable": true
+              },
+              "high": {
+                "type": "number",
+                "min": 0.264,
+                "max": 0.724,
+                "nullable": true
+              },
+              "mean": {
+                "type": "number",
+                "min": 0.29,
+                "max": 0.695
+              },
+              "skew": {
+                "type": "enum",
+                "values": [
+                  null
+                ]
+              },
+              "kurtosis": {
+                "type": "number",
+                "min": -1.3,
+                "max": 1.3,
+                "nullable": true
+              },
+              "tailing": {
+                "type": "enum",
+                "values": [
+                  null
+                ]
+              }
+            },
+            "orderedKeys": [
+              "low",
+              "q1",
+              "median",
+              "q3",
+              "high"
+            ]
+          }
+        },
+        "constraints": "Density bins must be ordered and nonoverlapping with lower bounds below upper bounds. The five-number summary must be nondecreasing after omitting missing entries. Targeted tests use the visible source range. Supply mean and median. Cap positions are fixed. Do not supply a statistical standard deviation.",
+        "states": {
+          "zero": "Kurtosis 0 or its default null omits the caps. Density 0 gives zero interval width.",
+          "null": "Mean, median and density reject null. Other fields permit null only for valid unknown states of the variant.",
+          "missing": "Reject",
+          "empty": "If bins is empty, the background histogram may be omitted. Still draw the statistical marks."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "32e928484015-p004-f2f047574f:4",
+        "referenceSource": {
+          "id": "32e928484015-p004-f2f047574f:4",
+          "paper": "Visualizing Summary Statistics and Uncertainty",
+          "page": 4,
+          "figure": 5,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          212,
+          140,
+          243,
+          260
+        ],
+        "bundle": "bundles/32555a5996160b38d36d398f7dc7238c25db17d040654094582e9faed3194a0d.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "moment-kurtosis",
+          "style": {
+            "data": {
+              "frame": [
+                47,
+                240
+              ],
+              "center": 24.100000000000023,
+              "domain": [
+                0,
+                1
+              ],
+              "range": [
+                367,
+                -133
+              ],
+              "halfWidth": 18,
+              "densityMax": 1,
+              "show": {
+                "histogram": true,
+                "axis": true,
+                "box": true,
+                "mean": true,
+                "median": true,
+                "sigma": false,
+                "skew": false,
+                "kurtosis": true,
+                "tailing": false
+              },
+              "markSize": 7,
+              "strokeWidth": 1.2,
+              "meanStrokeWidth": 1.4,
+              "meanXOffset": 0,
+              "momentUnit": 0.08,
+              "maxMomentWidth": 30,
+              "maxMomentHeight": 40,
+              "skewGain": 2,
+              "tailGain": 1.2,
+              "tailSharpness": 1,
+              "kurtGain": 4,
+              "kurtOffset": 1,
+              "colorMode": "overview",
+              "cropToFrame": true,
+              "boxWidthRatio": 0.75,
+              "meanSizeRatio": 0.88,
+              "kind": "kurtosis",
+              "reference": [
+                851,
+                4,
+                47,
+                240
+              ],
+              "atlasSize": [
+                1177,
+                477
+              ],
+              "histogramStroke": 0.45,
+              "capRows": [
+                87,
+                147
+              ],
+              "capWidthPerUnit": 22
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "e835bb28decfa372157b9f081cfad0c1d3f137cf9b64531cf212a1fa8727d21e",
+        "imageSHA256": "c1d5bbce91a473be1a2ef4ddf93c6fd006bd557fe9c4149bb36183cd57bcdd56"
+      }
+    }
+  }
+}

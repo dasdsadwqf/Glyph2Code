@@ -25,7 +25,7 @@ function validate(profile: TrajectoryChoiceUpPrintProfile) {
       right <= left || bottom <= top || softness <= 0 || shaft.leftRadius <= 0 || shaft.rightRadius <= 0 ||
       !(head.leftX < head.tip[0] && head.tip[0] < head.rightX && head.tip[1] < head.baseY && head.baseY < shaft.tailY) ||
       quantization.length !== 64 || !quantization.every(value => Number.isInteger(value) && value > 0 && value <= 255)) {
-    throw new RangeError('无效的上向轨迹绘制参数');
+    throw new RangeError('Invalid upward trajectory settings');
   }
 }
 

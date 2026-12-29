@@ -57,10 +57,10 @@ export function egoGeometry(data: ProtegoData) {
     const {firstHop, secondHop, edges} = countRecord;
     const total = 1 + firstHop + secondHop;
     if (![firstHop, secondHop, edges, total].every(value => Number.isSafeInteger(value) && value >= 0)) {
-      throw new Error('邻居数与边数须为非负整数，包含自我的节点总数必须有效。');
+      throw new Error('Neighbor and edge counts must be nonnegative integers. Check the total node count including the focal node.');
     }
     if (radiusPerNode === undefined || !Number.isFinite(radiusPerNode) || radiusPerNode <= 0) {
-      throw new Error('需要有效的每节点显示半径。');
+      throw new Error('Specify a valid display radius for each node.');
     }
     // Fig. 8 uses the expanded, count-dominated layout from the author's implementation.
     radius = total * radiusPerNode;

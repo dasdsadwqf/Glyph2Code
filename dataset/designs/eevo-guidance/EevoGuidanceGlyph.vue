@@ -3,7 +3,7 @@ import{computed}from'vue';import{eevoGuidanceGeometry,eevoArrowStyle,type EevoGu
 </script>
 <template>
  <p v-if="result.error" role="status">{{result.error}}</p>
- <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="EEVO 阈值建议单元">
+ <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="EEVO threshold recommendation cell">
   <title>{{result.g!.embeddingName}} · {{data.recommendation}}</title>
   <rect :x="data.box[0]" :y="data.box[1]" :width="data.box[2]" :height="data.box[3]" :fill="result.g!.background" data-eevo-identity/>
   <path v-if="result.g!.arrowPath" :d="result.g!.arrowPath" :fill="eevoArrowStyle.fill" :data-head-count="result.g!.heads.length" :data-direction="data.recommendation" data-eevo-arrow/>

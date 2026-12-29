@@ -24,7 +24,7 @@ const fruit = [[40, 23], [57, 29], [36, 43], [61, 49], [44, 62], [55, 69]];
 </script>
 
 <template>
-  <svg viewBox="0 0 100 105" role="img" aria-label="DataInk 花园树 glyph" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 100 105" role="img" aria-label="DataInk garden tree glyph" xmlns="http://www.w3.org/2000/svg">
     <path d="M47 81 Q48 91 48 101 M55 83 Q56 94 58 99"
       fill="none" stroke="#131413" stroke-width="4.5" stroke-linecap="round" />
     <path :d="shape.edge" fill="#fff" />

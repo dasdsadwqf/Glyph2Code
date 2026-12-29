@@ -1,0 +1,176 @@
+{
+  "designId": "nameclarifier-venn",
+  "description": {
+    "label": "NameClarifier · Two-circle evidence",
+    "checkedComponent": "NameClarifierGlyph.vue",
+    "verifiedInstances": 16,
+    "semantics": {
+      "summary": "Two disks with fixed overlap use color and saturation to show two author disambiguation cues and their combination.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One coauthor or venue evidence item linking the author under review to a confirmed group."
+      },
+      "fields": {
+        "color": {
+          "evidence": "observed",
+          "meaning": "Common category base color matching the source.",
+          "unit": "sRGB"
+        },
+        "evidence": {
+          "evidence": "paper",
+          "meaning": "Shared coauthors or related publication venues.",
+          "unit": null
+        },
+        "left": {
+          "evidence": "observed",
+          "meaning": "Effective left disk fill opacity, a proxy for color intensity in the current reproduction.",
+          "unit": "0–1 display fraction"
+        },
+        "right": {
+          "evidence": "observed",
+          "meaning": "Effective right disk fill opacity, a proxy for color intensity in the current reproduction.",
+          "unit": "0–1 display fraction"
+        },
+        "sourceEvidence.originalComparison": {
+          "evidence": "unknown",
+          "meaning": "Original authors, venues, confidence parameters before visual transformation and records used in computation.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Blue and orange hues",
+          "evidence": "paper",
+          "fields": [
+            "evidence",
+            "color"
+          ],
+          "mapping": "Blue indicates shared coauthors and orange publication venues."
+        },
+        {
+          "channel": "Left and right disk saturation and overlap blending",
+          "evidence": "paper",
+          "fields": [
+            "evidence",
+            "left",
+            "right"
+          ],
+          "mapping": "For blue, the left disk shows coauthorship frequency cf and the right name-group confidence quality gq. For orange, the left shows the author's propensity to publish at the venue ad and the right venue similarity vs. The overlap combines both cues."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Both disks have equal radius and fixed overlap. Area does not encode set size. The separate green indirect collaborator dot uses another design.",
+          "role": "Disk radii, spacing and external links"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "NameClarifier: A Visual Analytics System for Author Name Disambiguation",
+          "page": 6,
+          "figure": 4,
+          "pdfSha256": "6e8fb05832434f1c0ac34c98ec95ff789473fb51a5d19677d0ec26e6b491f29f"
+        },
+        {
+          "paper": "NameClarifier: A Visual Analytics System for Author Name Disambiguation",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "6e8fb05832434f1c0ac34c98ec95ff789473fb51a5d19677d0ec26e6b491f29f"
+        },
+        {
+          "paper": "NameClarifier: A Visual Analytics System for Author Name Disambiguation",
+          "page": 6,
+          "figure": 6,
+          "pdfSha256": "6e8fb05832434f1c0ac34c98ec95ff789473fb51a5d19677d0ec26e6b491f29f"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "nameclarifier-venn",
+        "options": {},
+        "example": {
+          "left": 1.0,
+          "right": 0.266663
+        },
+        "encoding": "Use two overlapping circles at fixed positions to juxtapose two pieces of evidence in an author matching task.\nUse the given category base color for the left disk and the left reading as its fill opacity.\nUse the same base color and the right reading as fill opacity for the right disk. Composite the disks naturally where they overlap.\nKeep the two equal-sized disks the same color and offset them by fixed amounts, retaining their overlap. Blue indicates coauthor evidence and orange venue evidence. Retain the source center spacing and stroke width. Blue in Fig. 4 indicates shared author evidence. Keep the published disks' relative positions and sizes. Use SVG opacity to represent saturation readings. Keep the orange venue variant separate.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"scale\":8,\"anchor\":[60.3774,58.321],\"color\":\"rgb(70 130 180)\",\"radius\":6.80661,\"separation\":5.834229,\"verticalOffset\":0,\"outline\":0.40053}. The public example uses viewBox 0 0 170 121. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"left\": number; \"right\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { left: number; right: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Left and right values independently span [0,1]. Coauthorship and venue palettes follow the source anchors. The reference uses blue for coauthorship. Calculate evidence upstream.\",\"fields\":{\"left\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"right\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Intensity 0 gives transparent fill. Keep both white reference outlines.\"}},\"fields\":{\"left\":{\"meaning\":\"Evidence strength for the left circle. The coauthorship view uses coauthorship frequency cf. The venue view uses the author's propensity ad to publish at that venue.\",\"unit\":\"0–1 display ratio\"},\"right\":{\"meaning\":\"Evidence strength for the right circle. The coauthorship view uses name group quality gq. The venue view uses venue similarity vs.\",\"unit\":\"0–1 display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "left": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "right": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Left and right values independently span [0,1]. Coauthorship and venue palettes follow the source anchors. The reference uses blue for coauthorship. Calculate evidence upstream.",
+        "states": {
+          "zero": "Intensity 0 gives transparent fill. Keep both white reference outlines.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "6e8fb0583243-p006-83ab05d0f1:1",
+        "referenceSource": {
+          "id": "6e8fb0583243-p006-83ab05d0f1:1",
+          "paper": "NameClarifier: A Visual Analytics System for Author Name Disambiguation",
+          "page": 6,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          286,
+          38,
+          339,
+          76
+        ],
+        "bundle": "bundles/ed9a14f6f32538baaebbbe9011703a6461e98e98104c24cdb7781337a58a842e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "nameclarifier-venn",
+          "style": {
+            "data": {
+              "panel": "venn-inset",
+              "scale": 8,
+              "anchor": [
+                60.3774,
+                58.321
+              ],
+              "mode": "venn",
+              "color": "rgb(70 130 180)",
+              "radius": 6.806610107421875,
+              "separation": 5.834228515625,
+              "verticalOffset": 0,
+              "outline": 0.40053001046180725,
+              "reference": [
+                24,
+                25,
+                170,
+                121
+              ],
+              "evidence": "coauthor"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "36750634b67933e40618561fcf7e42bf3d45900090dcd24abc0e9017a5dd16d9",
+        "imageSHA256": "93092c627fc5d778dde507e102d2193b5d18cce84639863939e421caf749d833"
+      }
+    }
+  }
+}

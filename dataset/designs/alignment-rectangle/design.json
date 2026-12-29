@@ -1,0 +1,260 @@
+{
+  "designId": "alignment-rectangle",
+  "description": {
+    "label": "Liquid crystal orientation rectangles",
+    "checkedComponent": "AlignmentRectangleGlyph.vue",
+    "verifiedInstances": 133,
+    "semantics": {
+      "summary": "Rectangle axes show local nematic liquid crystal orientation. Two examples in Figure 1 use surrounding axes and hyperstreamlines to show two types of orientational defects.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A rectangular glyph at one spatial sample of the local orientation tensor field of a nematic liquid crystal."
+      },
+      "fields": {
+        "bearing": {
+          "evidence": "observed",
+          "meaning": "Displayed major-axis orientation, measured clockwise from the right with a period of 180°.",
+          "unit": "Degrees"
+        },
+        "color": {
+          "evidence": "observed",
+          "meaning": "Top-face fill read from the archived image. Available evidence does not verify the original color transformation in Figure 1.",
+          "unit": "RGB"
+        },
+        "depth": {
+          "evidence": "inferred",
+          "meaning": "Estimated horizontal and vertical projection offsets for constructing shaded side faces.",
+          "unit": "Archived image pixels"
+        },
+        "length": {
+          "evidence": "inferred",
+          "meaning": "Projected top-face length along the major axis, estimated from the isolated visible color patch.",
+          "unit": "Archived image pixels"
+        },
+        "projection.sideColors": {
+          "evidence": "observed",
+          "meaning": "Four planar fill slots corresponding to projected edges. Two sides are visible in the source. Leave hidden sides empty.",
+          "unit": "RGB"
+        },
+        "record.director": {
+          "evidence": "implementation",
+          "meaning": "Unoriented vector for a new two-dimensional projection. Both ends are equivalent.",
+          "unit": null
+        },
+        "width": {
+          "evidence": "inferred",
+          "meaning": "Projected top-face width along the minor axis, estimated from the isolated visible color patch.",
+          "unit": "Archived image pixels"
+        },
+        "display.edges": {
+          "meaning": "Normals and offsets measured for each visible edge of the cropped top face.",
+          "unit": "Archived image pixels",
+          "evidence": "observed"
+        },
+        "alignmentObservedSideFaces.sideFaces[].edges": {
+          "meaning": "Bounding half-planes of the two side faces in the fixed original box.",
+          "unit": "Native screen pixels",
+          "evidence": "observed"
+        },
+        "alignmentObservedSideFaces.sideFaces[].color": {
+          "meaning": "Displayed colors of the two visible published side faces.",
+          "unit": "RGB",
+          "evidence": "observed"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Major-axis direction of the rectangular top face",
+          "evidence": "inferred",
+          "fields": [
+            "bearing"
+          ],
+          "mapping": "The major axis indicates the projected local orientation. Its ends are equivalent, with no arrow polarity."
+        },
+        {
+          "channel": "Scales of the two top-face axes",
+          "evidence": "implementation",
+          "fields": [
+            "length",
+            "width"
+          ],
+          "mapping": "Reconstruct top-face geometry from estimated archived length and width. The conversion from original tensor eigenvalues to projected pixels in Figure 1 was not recovered."
+        },
+        {
+          "channel": "Top-face fill",
+          "evidence": "implementation",
+          "fields": [
+            "color"
+          ],
+          "mapping": "Use the archived top-face color as fill. The original palette and corresponding tensor quantity are unknown."
+        },
+        {
+          "channel": "Projection of both side faces",
+          "evidence": "inferred",
+          "fields": [
+            "record.director",
+            "depth",
+            "projection.sideColors"
+          ],
+          "mapping": "Generate the top face along the main axis and translate its edges by a shared display offset to form the sides. The two visible side colors sampled from the source are stylistic."
+        },
+        {
+          "channel": "Cropped top-face shape",
+          "fields": [
+            "display.edges",
+            "color"
+          ],
+          "mapping": "Intersect the visible edge constraints in the fixed window and apply the measured fill. Unobserved boundaries remain unknown.",
+          "evidence": "implementation"
+        },
+        {
+          "fields": [
+            "alignmentObservedSideFaces.sideFaces[].edges"
+          ],
+          "channel": "Side projection boundaries",
+          "mapping": "Each visible side edge constrains the fill by its normal and offset. Rotation preview rotates all three faces about the same top-face pivot.",
+          "evidence": "observed"
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Display offsets and fixed brightness factors reproduce apparent side thickness. Actual depth and third-axis data are unknown.",
+          "role": "Dark side faces"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Hyperstreamlines show the tensor field over the local rectangular glyphs. Plus and minus signs label the defect types in the panels.",
+          "role": "Hyperstreamlines and defect types"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Per-point tensors, spatial grid coordinates, three-dimensional directions, physical calibration, and projection scale were not recovered from the source window.",
+          "role": "Original tensor"
+        },
+        {
+          "role": "Published side fills",
+          "meaning": "Distinguish the two faces by RGB values in visible source regions. The physical quantity behind color and the reported projected thickness are unknown.",
+          "evidence": "observed"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "A Topologically-Informed Hyperstreamline Seeding Method for Alignment Tensor Fields",
+          "page": 2,
+          "figure": 1
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "alignment-rectangle",
+        "options": {
+          "frame": [
+            56,
+            56
+          ],
+          "center": [
+            28,
+            28
+          ],
+          "depth": [
+            0,
+            2
+          ],
+          "longSideBrightness": 0.059,
+          "shortSideBrightness": 0.035
+        },
+        "example": {
+          "bearing": 45.0,
+          "length": 27.87,
+          "width": 13.73,
+          "color": "#00feea"
+        },
+        "encoding": "In the negative orientational defect example in Figure 1(b), a set of rectangles represents local liquid crystal orientations. The frozen original box contains neighboring color patches and overlaps a dark side face. Another existing annotation in the same panel, :99, isolates the same type of rectangle and is used instead for scoring. The long axis gives the axial direction in the image. Other data are editable display estimates. Measure bearing clockwise from due right with a period of 180°. Rotate (−length/2,−width/2), (+length/2,−width/2), (+length/2,+width/2), and (−length/2,+width/2) about the fixed center. Use color for the top face. For each edge whose end has a smaller x-coordinate than its start, extrude it downward by the fixed vector depth to form a visible side behind the top face. Multiply each RGB channel by longSideBrightness for long edges and shortSideBrightness for short edges, rounding to the nearest integer. Use a fixed white 56×56 frame, center (28,28), depth=(0,2), and long- and short-side brightness factors .059 and .035, respectively. Width, length, brightness, and depth are display quantities. The original field eigenvalues and color scale are unknown.",
+        "input": "{ \"bearing\": number; \"length\": number; \"width\": number; \"color\": \"#00feea\" | \"#000ffe\" | \"#00e9fe\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { bearing: number; length: number; width: number; color: string }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Unoriented axis from 0° to 180°. Major and minor dimensions range from 24 to 42 and 9 to 22 display units respectively. Use only the listed top-face colors. All valid geometry and shadows fit the fixed canvas.\",\"fields\":{\"bearing\":{\"max\":180,\"min\":0,\"type\":\"number\"},\"color\":{\"type\":\"enum\",\"values\":[\"#00feea\",\"#000ffe\",\"#00e9fe\"]},\"length\":{\"max\":42,\"min\":24,\"type\":\"number\"},\"width\":{\"max\":22,\"min\":9,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject an empty record.\",\"missing\":\"Missing fields prevent rendering the full top face.\",\"null\":\"The full top face requires explicit dimensions.\",\"zero\":\"Orientation 0 is horizontal. Angles 0° and 180° are equivalent. Both dimensions must be positive.\"}},\"fields\":{\"bearing\":{\"meaning\":\"Liquid crystal orientation projected onto the viewing plane, with interchangeable ends.\",\"unit\":\"Degrees\"},\"color\":{\"meaning\":\"Blue top-face fill color.\",\"unit\":\"sRGB\"},\"length\":{\"meaning\":\"Projected rectangle dimension along the major orientation axis.\",\"unit\":\"Display pixels\"},\"width\":{\"meaning\":\"Projected rectangle dimension along the minor axis.\",\"unit\":\"Display pixels\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "bearing": {
+            "type": "number",
+            "min": 0,
+            "max": 180
+          },
+          "length": {
+            "type": "number",
+            "min": 24,
+            "max": 42
+          },
+          "width": {
+            "type": "number",
+            "min": 9,
+            "max": 22
+          },
+          "color": {
+            "type": "enum",
+            "values": [
+              "#00feea",
+              "#000ffe",
+              "#00e9fe"
+            ]
+          }
+        },
+        "constraints": "Unoriented axis from 0° to 180°. Major and minor dimensions range from 24 to 42 and 9 to 22 display units respectively. Use only the listed top-face colors. All valid geometry and shadows fit the fixed canvas.",
+        "states": {
+          "zero": "Orientation 0 is horizontal. Angles 0° and 180° are equivalent. Both dimensions must be positive.",
+          "null": "The full top face requires explicit dimensions.",
+          "missing": "Missing fields prevent rendering the full top face.",
+          "empty": "Reject an empty record."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "9ae785ea6148-p002-a6f35e4979:11",
+        "referenceSource": {
+          "id": "9ae785ea6148-p002-a6f35e4979:99",
+          "paper": "A Topologically-Informed Hyperstreamline Seeding Method for Alignment Tensor Fields",
+          "page": 2,
+          "figure": 1,
+          "panel": "1(b), existing component 99"
+        },
+        "referenceRectangle": [
+          493,
+          172,
+          515,
+          195
+        ],
+        "bundle": "bundles/53525d20fb46e14d6ab929aaa0c56606f6ad1f1a49fb160f9716acea5ef09594.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "alignment-rectangle",
+          "style": {
+            "frame": [
+              56,
+              56
+            ],
+            "center": [
+              28,
+              28
+            ],
+            "depth": [
+              0,
+              2
+            ],
+            "longSideBrightness": 0.059,
+            "shortSideBrightness": 0.035
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "60f55fa97b7eead96884994d3c504ad982eab87305d27b3802ecf236160c48bc",
+        "imageSHA256": "3b382827f372505e59c47b406af635591236adc041dd0fc7ef7f1f3867d554fd"
+      }
+    }
+  }
+}

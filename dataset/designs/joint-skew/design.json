@@ -1,0 +1,171 @@
+{
+  "designId": "joint-skew",
+  "description": {
+    "label": "Joint moments · Skewness and variance",
+    "checkedComponent": "JointMomentGlyph.vue",
+    "verifiedInstances": 4,
+    "semantics": {
+      "summary": "A pointed gold arrow on a joint distribution shows the projection of one mixed third-order moment.",
+      "entity": {
+        "evidence": "paper",
+        "text": "An arrow for one column vector from two mixed third-order moment matrices of the same paired observations."
+      },
+      "fields": {
+        "baseSkew": {
+          "evidence": "implementation",
+          "meaning": "Dimensionless style parameter for the tilted projected base.",
+          "unit": null
+        },
+        "center": {
+          "evidence": "observed",
+          "meaning": "Displayed arrow base position near the edge of the original ellipse.",
+          "unit": "Working frame pixels"
+        },
+        "scale": {
+          "evidence": "implementation",
+          "meaning": "Project display scale or scaling by the paper's eigenvalue rule when the new matrix's real spectrum permits.",
+          "unit": null
+        },
+        "sourceEvidence.originalMatrixAndColumnIdentity": {
+          "evidence": "unknown",
+          "meaning": "Original paired records, mixed moment matrices, column index for each arrow and projection calibration.",
+          "unit": null
+        },
+        "vector": {
+          "evidence": "observed",
+          "meaning": "Two-dimensional displayed displacement from base center to tip.",
+          "unit": "Working frame pixels"
+        },
+        "width": {
+          "evidence": "observed",
+          "meaning": "Arrow base width in the working frame.",
+          "unit": "Working frame pixels"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Arrow direction and length",
+          "evidence": "paper",
+          "fields": [
+            "center",
+            "vector",
+            "scale"
+          ],
+          "mapping": "Four column vectors from two mixed third-order moment matrices determine the arrow directions. Place them at covariance eigenvector endpoints. Fixed inputs use displacements inferred from the figure."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The beveled base and color are styling. Three other arrows and the ellipse represent the same distribution and can be located via their shared source.",
+          "role": "Beveled base, gold color, neighboring arrows and covariance shape"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualizing Summary Statistics and Uncertainty",
+          "page": 5,
+          "figure": 7,
+          "pdfSha256": "32e928484015188659dc99412c5b8ac74e79829776ba740416073949af87d3c7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "joint-skew",
+        "options": {},
+        "example": {
+          "vector": [
+            -102.0,
+            -22.5
+          ],
+          "scale": 1
+        },
+        "encoding": "Draw one skewness–variance arrow for a bivariate distribution. Multiply the two-dimensional vector by the dimensionless display scale and extend it from the fixed base center to the tip. Draw the base perpendicular to the vector with width 11.7039. Apply an additional fixed projection offset coefficient of -0.566871 along the vector to the base edge. Match the published yellow arrow's fixed color and stroke. Draw no arrow for zero length.\nThe public displacement comes from the visible projection of one yellow arrow. The original matrix column identity, matrix values and normalization were not recovered. The fixed base shape is a display convention. The given two-dimensional displacement and display scale encode the arrow's quantitative value.\nScope. Upper-left yellow arrow in Fig. 7 on PDF page 5. Section 4.2 on page 6 depicts the two columns of each of two matrices of mixed third-order central moments as four arrows starting at the covariance eigenvector endpoints. The figure does not identify this arrow's column. The public displacement comes from the visible projection of one yellow arrow. The original matrix column identity, matrix values and normalization were not recovered. The fixed base shape is a display convention. The given two-dimensional displacement and display scale encode the arrow's quantitative value.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[150,150],\"fill\":\"#ffca20\",\"stroke\":\"#404135\",\"strokeWidth\":1.4,\"fillOpacity\":1,\"strokeOpacity\":1}. The public example uses viewBox 0 0 300 300. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"vector\": [number, number]; \"scale\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { vector:[number,number]; scale:number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply the selected column and known display scale. Callers must specify the scale explicitly for matrices that cannot be normalized by the paper's rule.\",\"fields\":{\"scale\":{\"max\":1.25,\"min\":0,\"type\":\"number\"},\"vector\":{\"items\":[{\"max\":110,\"min\":-110,\"type\":\"number\"},{\"max\":110,\"min\":-110,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject empty tuples.\",\"missing\":\"All four fields are required.\",\"null\":\"Reject null.\",\"zero\":\"A zero vector, scale or width removes the arrow. Zero skew gives a vertical arrow base.\"}},\"fields\":{\"scale\":{\"meaning\":\"Specified arrow length scale.\",\"unit\":\"Multiplier\"},\"vector\":{\"meaning\":\"Display-space displacement of the specified matrix column.\",\"unit\":\"Display units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "vector": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -110,
+                "max": 110
+              },
+              {
+                "type": "number",
+                "min": -110,
+                "max": 110
+              }
+            ]
+          },
+          "scale": {
+            "type": "number",
+            "min": 0,
+            "max": 1.25
+          }
+        },
+        "states": {
+          "zero": "A zero vector, scale or width removes the arrow. Zero skew gives a vertical arrow base.",
+          "null": "Reject null.",
+          "missing": "All four fields are required.",
+          "empty": "Reject empty tuples."
+        },
+        "constraints": "Supply the selected column and known display scale. Callers must specify the scale explicitly for matrices that cannot be normalized by the paper's rule."
+      },
+      "reference": {
+        "frozenAnchor": "32e928484015-p005-184cd1bf22:2",
+        "referenceSource": {
+          "id": "32e928484015-p005-184cd1bf22:2",
+          "paper": "Visualizing Summary Statistics and Uncertainty",
+          "page": 5,
+          "figure": 7
+        },
+        "referenceRectangle": [
+          180,
+          80,
+          254,
+          104
+        ],
+        "bundle": "bundles/38e5fde44d9db69d31ac11cc15118a487c4f1f24a59a1bbd466b6fac571d3764.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "joint-skew",
+          "style": {
+            "data": {
+              "kind": "skew",
+              "fill": "#ffca20",
+              "stroke": "#404135",
+              "strokeWidth": 1.4,
+              "fillOpacity": 1,
+              "strokeOpacity": 1,
+              "frame": [
+                300,
+                300
+              ],
+              "center": [
+                150,
+                150
+              ],
+              "covariance": null,
+              "width": 11.703924637839762,
+              "baseSkew": -0.5668711656441718
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "6966c91934e53c9db8fc93a74b27f181acd13abf06ebd61f1bdcd02e6529c8ff",
+        "imageSHA256": "78271d1171c7aa48e00124be4f93c5d10a605ac51dc5feb1903d0c28a05b1e44"
+      }
+    }
+  }
+}

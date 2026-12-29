@@ -5,7 +5,7 @@ const props=defineProps<{data:MusicThemeData;autoExtent?:boolean}>();
 const geometry=computed(()=>musicThemeGeometry(props.data,props.autoExtent));
 </script>
 <template>
- <svg :viewBox="geometry.viewport.join(' ')" role="img" aria-label="古典音乐主题 glyph">
+ <svg :viewBox="geometry.viewport.join(' ')" role="img" aria-label="Classical music theme glyph">
   <g :transform="geometry.transform" :fill="data.color">
    <ellipse v-if="data.form==='round'" :rx="geometry.head.rx" :ry="geometry.head.ry" :transform="`rotate(${geometry.head.rotation})`" data-music-head />
    <path v-else :d="geometry.head.path" data-music-head />

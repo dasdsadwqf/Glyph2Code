@@ -46,14 +46,14 @@ function visual(f:SourceFlame|null){
 }
 
 export function wildfireFlameGeometry(d:WildfireFlameInput){
- check(d&&(d.inputKind==='record'||d.inputKind==='display-proxy'),'请选择出版记录或新数据。');
+ check(d&&(d.inputKind==='record'||d.inputKind==='display-proxy'),'Choose a published record or new data.');
  const {record:r}=d;
  check(r&&year(r.startYear)&&year(r.endYear)&&r.endYear>=r.startYear&&
    (r.averageAnnualCount===null||finite(r.averageAnnualCount)&&r.averageAnnualCount>=0)&&typeof r.approximate==='boolean',
- '时期和年均次数无效。');
+ 'Invalid period or annual mean count.');
  const value=r.averageAnnualCount,state=value===null?'unknown':value===0?'zero':'ready';
  const frame=d.inputKind==='record'?d.options?.frame:d.display?.frame;
- check(point(frame)&&frame.every(v=>positive(v)&&v<=2048),'图元画框无效。');
+ check(point(frame)&&frame.every(v=>positive(v)&&v<=2048),'Invalid mark frame.');
  const base={frame,inputKind:d.inputKind,state,labelPeriod:`${r.startYear}–${r.endYear}`,
     labelCount:value===null?'—':(r.approximate?'≈':'')+value,averageAnnualCount:value,approximate:r.approximate};
  if(d.inputKind==='display-proxy'){
@@ -61,14 +61,14 @@ export function wildfireFlameGeometry(d:WildfireFlameInput){
    check(f&&box(f.outerBounds)&&box(f.innerBounds)&&[f.tip,f.leftTip,f.rightTip,f.innerTip].every(local)&&
     color(f.outerColor)&&(f.outerBottomColor===undefined||color(f.outerBottomColor))&&color(f.innerColor)&&color(background)&&
     Array.isArray(context)&&context.length<=5&&context.every(label)&&value!==null,
-   '原图几何或原版公示值无效。');
+   'Invalid source geometry or published value.');
    return {...base,width:f.outerBounds[2]-f.outerBounds[0],height:f.outerBounds[3]-f.outerBounds[1],flame:visual(f),
      background,context,labelsAt:null as Point|null};
  }
  const o=d.options;
  check(point(o.anchor)&&positive(o.referenceCount)&&positive(o.maxHeight)&&o.maxHeight<=2048&&
    positive(o.aspectRatio)&&o.aspectRatio<=1.5&&['linear-area','linear-height'].includes(o.scale)&&
-   o.color&&color(o.color.outer)&&color(o.color.inner)&&(value===null||value<=o.referenceCount),'尺寸或颜色标度无效。');
+   o.color&&color(o.color.outer)&&color(o.color.inner)&&(value===null||value<=o.referenceCount),'Invalid size or color scale.');
  const t=(value??0)/o.referenceCount, height=o.maxHeight*(o.scale==='linear-area'?Math.sqrt(t):t),width=height*o.aspectRatio;
  const [cx,b]=o.anchor,x=cx-width/2,y=b-height;
  const f:SourceFlame={outerBounds:[x,y,cx+width/2,b],innerBounds:[x+.28*width,y+.57*height,x+.75*width,b],

@@ -1,0 +1,152 @@
+{
+  "designId": "ego-slider-hatch",
+  "description": {
+    "label": "egoSlider · Short-line transitions",
+    "checkedComponent": "EgoSliderDesignGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "A row of short hatches uses tilt and band height to show changes in persistent ties.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Contacts maintaining a direct tie to the ego at both consecutive times."
+      },
+      "fields": {
+        "amount": {
+          "evidence": "observed",
+          "meaning": "Common band height for short hatches normalized to working width. Fixed inputs are measured from the figure.",
+          "unit": "SVG user units"
+        },
+        "marks": {
+          "evidence": "observed",
+          "meaning": "Number of hatches visible in the source window, controlling texture density.",
+          "unit": "Strokes"
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Choose the transition style between adjacent times.",
+          "unit": null
+        },
+        "sourceEvidence.originalTransition": {
+          "evidence": "unknown",
+          "meaning": "Original tie strengths in consecutive frames, contact IDs, actual counts, and original interface scales.",
+          "unit": null
+        },
+        "strength": {
+          "evidence": "observed",
+          "meaning": "Direction and relative magnitude of strength change measured from source color or hatch angle.",
+          "unit": "Degrees"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Shared band height of the hatch row",
+          "evidence": "observed",
+          "fields": [
+            "amount"
+          ],
+          "mapping": "Shows the relative number of first-degree contacts connected to the ego at both times."
+        },
+        {
+          "channel": "Tilt of each hatch",
+          "evidence": "observed",
+          "fields": [
+            "strength",
+            "marks"
+          ],
+          "mapping": "Hatch orientation indicates strengthening, no change, or weakening. Preserve the visible count without inferring actual contact numbers."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The original shows local networks at both ends for context. This component draws the transition alone.",
+          "role": "Outline reference line, adjacent snapshots, and explanatory text"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "f7833d0f256d4c55df1dfbf81c76fcfef4129a1731ad976fbb19df3d73ab4cb7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ego-slider-hatch",
+        "options": {},
+        "example": {
+          "amount": 8.48356,
+          "strength": 50.41376,
+          "marks": 16
+        },
+        "encoding": "Use evenly spaced short hatches to show persistent direct contacts and the direction of strength change between frames.\nSet the vertical endpoints of each hatch to y=±amount/2.\nOffset the endpoints in opposite x directions by amount×tan(strength)/2. Positive values tilt upward to the right.\nSpace the number of strokes specified by marks evenly across a horizontal band of width 100 at x=(index+0.5)×100/marks.\nUse fixed width .94 and color #c3c4c6 from y=+amount/2 to −amount/2. Base the viewport on maximum visible height.\nBand height and angle limits preserve the first and last hatches. Stroke count controls texture clarity.\nPublic rendering parameters were estimated from the strengthening row of this alternative. Stroke count controls the sampled texture and does not represent a contact count.\nScope. The strengthening row of Figure 5(b), Alternative 2, uses light gray strokes slanting upward to the right. Page 5 describes the gestaltline alternative, with orientation varying for strengthening, unchanged, and weakening ties, and discusses discernibility of band thickness. Stroke count is a drawing parameter with no published quantitative mapping. Public rendering parameters were estimated from the strengthening row of this alternative. Stroke count controls the sampled texture and does not represent a contact count.",
+        "input": "{ \"amount\": number; \"strength\": number; \"marks\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {amount:number; strength:number; marks:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fixed hatch width. The fields control shared vertical span, horizontal slant and visible stroke count. Probe counts are display settings and do not establish underlying contact counts.\",\"fields\":{\"amount\":{\"max\":12,\"min\":0,\"type\":\"number\"},\"marks\":{\"max\":36,\"min\":0,\"type\":\"integer\"},\"strength\":{\"max\":55,\"min\":-55,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records. Use the specified array lengths. Represent empty visuals with valid zeros.\",\"missing\":\"Reject omission of any required display input.\",\"null\":\"This display contract rejects null. See the source fields for missing original data.\",\"zero\":\"marks 0 hides the strokes, amount 0 makes endpoints coincide and strength 0 makes strokes vertical.\"}},\"fields\":{\"amount\":{\"meaning\":\"Total vertical span of the hatch column.\",\"unit\":\"SVG display units\"},\"marks\":{\"meaning\":\"Explicit visible stroke count.\",\"unit\":\"Strokes\"},\"strength\":{\"meaning\":\"Signed angle parameter determining each stroke direction.\",\"unit\":\"Degrees (display angle parameter)\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "amount": {
+            "type": "number",
+            "min": 0,
+            "max": 12
+          },
+          "strength": {
+            "type": "number",
+            "min": -55,
+            "max": 55
+          },
+          "marks": {
+            "type": "integer",
+            "min": 0,
+            "max": 36
+          }
+        },
+        "constraints": "Fixed hatch width. The fields control shared vertical span, horizontal slant and visible stroke count. Probe counts are display settings and do not establish underlying contact counts.",
+        "states": {
+          "zero": "marks 0 hides the strokes, amount 0 makes endpoints coincide and strength 0 makes strokes vertical.",
+          "null": "This display contract rejects null. See the source fields for missing original data.",
+          "missing": "Reject omission of any required display input.",
+          "empty": "Reject empty records. Use the specified array lengths. Represent empty visuals with valid zeros."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f7833d0f256d-p006-929b465899:7",
+        "referenceSource": {
+          "id": "f7833d0f256d-p006-929b465899:7",
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 6,
+          "figure": 5,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          230,
+          229,
+          382,
+          250
+        ],
+        "bundle": "bundles/791f25603833c8bd6ccca06e973c59f45866edc29760e8b8e5cdca84afdad2ad.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ego-slider-hatch",
+          "style": {
+            "values": {
+              "mode": "hatch",
+              "shares": []
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "f0aecb17287ad58d397ce22fb72f0510ac7ac648a9f995da0c8320a66252d26f",
+        "imageSHA256": "5cd8cd991329190c240dab8cda02f0ac2783319d51793bc9fe0cd1f194c177af"
+      }
+    }
+  }
+}

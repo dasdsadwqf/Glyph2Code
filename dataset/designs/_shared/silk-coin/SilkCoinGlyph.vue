@@ -3,7 +3,7 @@ import {computed,useId} from 'vue';import {silkCoinGeometry,type SilkCoinData} f
 const props=defineProps<{data:SilkCoinData}>();const uid=useId().replace(/[^a-zA-Z0-9_-]/g,'');const model=computed(()=>{try{return silkCoinGeometry(props.data)}catch{return null}});
 </script>
 <template>
- <svg v-if="model" :viewBox="model.viewBox.join(' ')" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SilkViser 交易 glyph">
+ <svg v-if="model" :viewBox="model.viewBox.join(' ')" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SilkViser transaction glyph">
   <rect :x="model.viewBox[0]" :y="model.viewBox[1]" :width="model.viewBox[2]" :height="model.viewBox[3]" fill="white"/>
   <template v-if="model.mode==='coin'">
    <path :d="model.leftPath" :fill="model.blue" data-tx-inputs/><path :d="model.rightPath" :fill="model.blue" data-tx-outputs/>
@@ -28,5 +28,5 @@ const props=defineProps<{data:SilkCoinData}>();const uid=useId().replace(/[^a-zA
    <circle :cx="data.center[0]" :cy="data.center[1]" :r="model.holeRadius" fill="white"/>
   </template>
  </svg>
- <p v-else role="status">请检查交易数据、四通道数值和布局。</p>
+ <p v-else role="status">Check transaction data, four channel values and layout.</p>
 </template>

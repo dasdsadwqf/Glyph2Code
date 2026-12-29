@@ -1,0 +1,269 @@
+{
+  "designId": "finger-treemap",
+  "description": {
+    "label": "Fingering · Branch treemap",
+    "checkedComponent": "FingerTreemapGlyph.vue",
+    "verifiedInstances": 326,
+    "semantics": {
+      "summary": "Each rectangular treemap summarizes one fluid finger at one time step. The outer area and branch areas represent topological critical point counts for the entire finger and individual branch skeletons, respectively. Split directions preserve the relative planar layout of branches.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A fluid finger at one time step in viscous or gravitational fingering. Each inner rectangle represents one skeletal branch."
+      },
+      "fields": {
+        "area": {
+          "evidence": "inferred",
+          "meaning": "Display area of the entire rectangle. Legacy values were measured in the source window.",
+          "unit": "Display area units"
+        },
+        "areaPerPoint": {
+          "evidence": "implementation",
+          "meaning": "Explicit conversion factor from critical point count to display area for new records.",
+          "unit": "Layout area units per critical point"
+        },
+        "aspect": {
+          "evidence": "inferred",
+          "meaning": "Ratio of width to height of the entire rectangle.",
+          "unit": "Dimensionless"
+        },
+        "branchCounts": {
+          "evidence": "implementation",
+          "meaning": "Skeletal critical point counts supplied for individual branches in new records.",
+          "unit": "Critical points"
+        },
+        "data.leafIds": {
+          "evidence": "observed",
+          "meaning": "Branch number legible in the diagram or local code generated for the display tree.",
+          "unit": null
+        },
+        "data.leafShades": {
+          "evidence": "observed",
+          "meaning": "Estimated display gray level of a leaf cell in the diagram. Background colors obscured by highlights remain null.",
+          "unit": "Dimensionless (0–1 gray level)"
+        },
+        "data.selected": {
+          "evidence": "observed",
+          "meaning": "Code of a highlighted branch in the diagram.",
+          "unit": null
+        },
+        "highlighted": {
+          "evidence": "observed",
+          "meaning": "Whether a reddish purple highlight is visible in the full window or source crop.",
+          "unit": null
+        },
+        "referenceExtent": {
+          "evidence": "implementation",
+          "meaning": "Reference side length controlling SVG viewport size.",
+          "unit": "Layout units"
+        },
+        "selectedLeaves": {
+          "evidence": "implementation",
+          "meaning": "Branch leaf indices to highlight during rendering.",
+          "unit": null
+        },
+        "tree": {
+          "evidence": "inferred",
+          "meaning": "Ordered tree of recursive splits along the x or y axis. Leaf indices correspond to branches. Legacy window structures are recovered from visible boundaries.",
+          "unit": null
+        },
+        "weights": {
+          "evidence": "inferred",
+          "meaning": "Relative area weights for branches in the same rectangle. Source window weights are estimated from visible shapes.",
+          "unit": "Dimensionless"
+        },
+        "wholeCount": {
+          "evidence": "implementation",
+          "meaning": "Separate skeletal critical point count for the entire finger supplied in new records.",
+          "unit": "Critical points"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Branch rectangle area",
+          "evidence": "paper",
+          "fields": [
+            "weights",
+            "branchCounts"
+          ],
+          "mapping": "The number of skeletal critical points indicates each branch's topological complexity. Rectangle areas are allocated by branch weight."
+        },
+        {
+          "channel": "Area of the entire rectangle",
+          "evidence": "paper",
+          "fields": [
+            "area",
+            "wholeCount"
+          ],
+          "mapping": "The critical point count of the entire finger skeleton sets overall size, giving more space to fingers with more complex topology."
+        },
+        {
+          "channel": "Partition direction and relative position",
+          "evidence": "implementation",
+          "fields": [
+            "tree",
+            "weights"
+          ],
+          "mapping": "The paper uses an ordered treemap to show relative branch layout. The implementation partitions a given horizontal or vertical split tree by weight."
+        },
+        {
+          "channel": "Area conversion for new records",
+          "evidence": "implementation",
+          "fields": [
+            "wholeCount",
+            "areaPerPoint"
+          ],
+          "mapping": "Multiply the separately supplied critical point count for the entire finger by the explicit area scale. Branches can share critical points, so the total is supplied independently."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The surrounding time rows and links in Figure 10 belong to the tracking view. Link color indicates splitting, merging or growth.",
+          "role": "Timeline and links"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Interaction highlights the selected finger, related fingers or branches to show correspondences across adjacent time steps.",
+          "role": "Reddish purple highlighting"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Grayscale in the crop is retained as a style estimate with no verifiable physical meaning. Viewport and scale ratios match the layout.",
+          "role": "Leaf cell grayscale and layout scale"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitational Fingers",
+          "page": 10,
+          "figure": 9
+        },
+        {
+          "paper": "Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitational Fingers",
+          "page": 11,
+          "figure": 10
+        },
+        {
+          "paper": "Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitational Fingers",
+          "page": 13,
+          "figure": 13
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "finger-treemap",
+        "options": {},
+        "example": {
+          "area": 2070.0,
+          "aspect": 0.62609,
+          "weights": [
+            0.3391304,
+            0.0811594,
+            0.1623188,
+            0.4173913
+          ],
+          "selectedLeaves": []
+        },
+        "encoding": "Use the areas of the enclosing rectangle and subrectangles to represent keypoint counts of a whole fluid finger and its branch skeletons under a fixed relative branch layout.\nSet total area from area, with width √(area×aspect) and height √(area/aspect).\nAs the ratio increases, increase width and reduce height at constant area.\nAt each internal node split the parent rectangle along the prescribed axis in proportion to subtree weights.\nApply pink fill and a separate pink outline to selected leaves.\nThe instance’s local layout supplies a directed binary slicing tree. Split according to each node’s x/y direction. Use the original four leaves’ neutral colors, outlines, and dividers. Expand the evaluation frame to 117 display units to fit the longest valid side and its stroke. Retain the original fixed framing for the source image.\nScope. Only the four-leaf slicing layout at time step 20 of Figure 10. Areas and proportions are display values. Actual skeleton counts are unknown.\nAdditional rendering rules. Use split order y(0,y(x(1,2),3)), with x assigning left to right and y top to bottom. Place the first subtree first and divide by the sums of leaf weights. Fixed calibration {\"referenceExtent\":117,\"cellFill\":\"#eeeeee\",\"lineWidth\":1.1}",
+        "input": "{ \"area\": number; \"aspect\": number; \"weights\": Array<number>; \"selectedLeaves\": Array<0 | 1 | 2 | 3> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { area: number; aspect: number; weights: number[]; selectedLeaves: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use the four-leaf tree at time step 20 in the paper. Match weights exactly to leaf indices. For positive total area with branches require at least one positive weight. Selected indices must be unique.\",\"fields\":{\"area\":{\"max\":4000,\"min\":0,\"type\":\"number\"},\"aspect\":{\"max\":2,\"min\":0.3,\"type\":\"number\"},\"selectedLeaves\":{\"items\":{\"type\":\"enum\",\"values\":[0,1,2,3]},\"maxItems\":4,\"minItems\":0,\"type\":\"array\",\"uniqueItems\":true},\"weights\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"}},\"referenceGuard\":\"finger-treemap\",\"states\":{\"empty\":\"The selection list may be empty.\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero-area subrectangles are invisible. Omit fill for zero-weight leaves.\"}},\"fields\":{\"area\":{\"meaning\":\"Normalized display area representing the critical point count for the entire finger\",\"unit\":\"Display area\"},\"aspect\":{\"meaning\":\"Overall frame aspect ratio\",\"unit\":\"Proportion\"},\"selectedLeaves\":{\"meaning\":\"Selected branch indices\",\"unit\":\"Index\"},\"weights\":{\"meaning\":\"Relative critical point counts indexed by the four fixed branch leaves\",\"unit\":\"Nonnegative relative weights\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "area": {
+            "type": "number",
+            "min": 0,
+            "max": 4000
+          },
+          "aspect": {
+            "type": "number",
+            "min": 0.3,
+            "max": 2
+          },
+          "weights": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "selectedLeaves": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 4,
+            "items": {
+              "type": "enum",
+              "values": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uniqueItems": true
+          }
+        },
+        "constraints": "Use the four-leaf tree at time step 20 in the paper. Match weights exactly to leaf indices. For positive total area with branches require at least one positive weight. Selected indices must be unique.",
+        "states": {
+          "zero": "Zero-area subrectangles are invisible. Omit fill for zero-weight leaves.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "The selection list may be empty."
+        },
+        "referenceGuard": "finger-treemap"
+      },
+      "reference": {
+        "frozenAnchor": "50d1d9d2c766-p011-457493ba11:15",
+        "referenceSource": {
+          "id": "50d1d9d2c766-p011-457493ba11:15",
+          "paper": "Geometry-Driven Detection, Tracking and Visual Analysis of Viscous and Gravitational Fingers",
+          "page": 11,
+          "figure": 10,
+          "panel": "time step 20"
+        },
+        "referenceRectangle": [
+          1084,
+          320,
+          1105,
+          351
+        ],
+        "bundle": "bundles/8d43c95487455b1573e43466fb0a2540ea63395a05f6b0901aeaef04039aaa51.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "finger-treemap",
+          "style": {
+            "tree": {
+              "axis": "y",
+              "first": 0,
+              "second": {
+                "axis": "y",
+                "first": {
+                  "axis": "x",
+                  "first": 1,
+                  "second": 2
+                },
+                "second": 3
+              }
+            },
+            "referenceExtent": 117,
+            "cellFill": "#eeeeee",
+            "lineWidth": 1.1
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "222a07efeedabefc7faf89301339a2169cb559f733a13878ff417c9018a74ead",
+        "imageSHA256": "473bfc5f02a405fa801d57ac9632d0df79ee4981ae2e65ebc9fb67d6ddd6cba2"
+      }
+    }
+  }
+}

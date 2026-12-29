@@ -1,0 +1,433 @@
+{
+  "designId": "maico-piano",
+  "description": {
+    "label": "MAICo · Piano roll",
+    "checkedComponent": "PianoRollGlyph.vue",
+    "verifiedInstances": 76,
+    "semantics": {
+      "summary": "Rectangles encode symbolic note pitch, onset and duration. In harmonic comparisons the background shows brightness relative to a reference pitch.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Piano roll of one symbolic music sample. Fig. 9 repeats samples for different reference pitches. Some fixed crops span overlapping layers."
+      },
+      "fields": {
+        "baseKey": {
+          "evidence": "paper",
+          "meaning": "Reference pitch class in twelve-tone equal temperament for harmonic brightness, with C=0. Fig. 9 uses published column positions and the authors' ordering rule.",
+          "unit": "Pitch class index 0–11"
+        },
+        "display.background": {
+          "evidence": "observed",
+          "meaning": "Blue background sampled from Figs. 3 and 5(a) to reproduce the displayed color directly.",
+          "unit": null
+        },
+        "display.noteHeight": {
+          "evidence": "observed",
+          "meaning": "Median note rectangle height in the two published examples.",
+          "unit": "SVG view units"
+        },
+        "display.pitchDomain": {
+          "evidence": "inferred",
+          "meaning": "Low and high pitch calibration endpoints derived from vertical note positions in the two examples.",
+          "unit": "MIDI semitone number"
+        },
+        "notes[][0]": {
+          "evidence": "paper",
+          "meaning": "MIDI note pitch from the authors' session for Fig. 9. In Figs. 3 and 5(a) vertical positions are quantized to integer proxies.",
+          "unit": "MIDI semitone number"
+        },
+        "notes[][1]": {
+          "evidence": "paper",
+          "meaning": "Note onset in quantized session steps for Fig. 9 or 0–100 normalized figure width for Figs. 3 and 5(a).",
+          "unit": null
+        },
+        "notes[][2]": {
+          "evidence": "paper",
+          "meaning": "Note end position. Subtract onset for duration. Fig. 9 uses session time steps. The two examples use estimated normalized width.",
+          "unit": null
+        },
+        "steps": {
+          "evidence": "paper",
+          "meaning": "Total sequence length. Fig. 9 uses the authors' 64 quantized time steps. The two standalone examples use 100 as a normalized display domain.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Vertical position",
+          "evidence": "paper",
+          "fields": [
+            "notes[][0]"
+          ],
+          "mapping": "Each rectangle represents a note. Higher pitch appears higher on the page."
+        },
+        {
+          "channel": "Horizontal position and length",
+          "evidence": "paper",
+          "fields": [
+            "notes[][1]",
+            "notes[][2]",
+            "steps"
+          ],
+          "mapping": "Onset sets the left edge and duration from onset to end sets width. Scale horizontally by sequence length."
+        },
+        {
+          "channel": "Background color",
+          "evidence": "paper",
+          "fields": [
+            "notes[][0]",
+            "baseKey"
+          ],
+          "mapping": "In Fig. 9 align the circle of fifths to the reference pitch. Count notes of other pitch classes on the bright and dark sides. Assign the opposite pitch class to the majority side. Higher ratios shift Viridis toward yellow and lower ratios toward dark purple."
+        },
+        {
+          "channel": "Published display calibration",
+          "evidence": "observed",
+          "fields": [
+            "display.background",
+            "display.pitchDomain",
+            "display.noteHeight"
+          ],
+          "mapping": "Proxy backgrounds, pitch calibration and rectangle thickness reproduce the two blue-background examples."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Choose black or white notes for contrast. Harmonic brightness reflects symbolic pitch relationships. This color channel encodes neither timbre nor loudness.",
+          "role": "Note ink color"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Columns in Fig. 9 indicate reference pitch. Overlap between piano rolls results from the full layout. Retain layer truncation, overlap and crop boundaries as source conditions.",
+          "role": "Columns and overlapping layers"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+          "page": 5,
+          "figure": 3
+        },
+        {
+          "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+          "page": 6,
+          "figure": null
+        },
+        {
+          "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+          "page": 7,
+          "figure": 5
+        },
+        {
+          "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+          "page": 10,
+          "figure": 9
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "maico-piano",
+        "options": {},
+        "example": {
+          "notes": [
+            [
+              58,
+              0,
+              6
+            ],
+            [
+              59,
+              0,
+              4
+            ],
+            [
+              57,
+              4,
+              5
+            ],
+            [
+              56,
+              5,
+              7
+            ],
+            [
+              58,
+              6,
+              8
+            ],
+            [
+              57,
+              7,
+              8
+            ],
+            [
+              58,
+              8,
+              12
+            ],
+            [
+              59,
+              8,
+              11
+            ],
+            [
+              59,
+              11,
+              14
+            ],
+            [
+              55,
+              12,
+              18
+            ],
+            [
+              61,
+              16,
+              21
+            ],
+            [
+              53,
+              18,
+              20
+            ],
+            [
+              57,
+              20,
+              24
+            ],
+            [
+              61,
+              21,
+              24
+            ],
+            [
+              55,
+              24,
+              26
+            ],
+            [
+              64,
+              25,
+              29
+            ],
+            [
+              53,
+              26,
+              27
+            ],
+            [
+              50,
+              27,
+              40
+            ],
+            [
+              63,
+              29,
+              31
+            ],
+            [
+              61,
+              31,
+              32
+            ],
+            [
+              61,
+              33,
+              36
+            ],
+            [
+              66,
+              36,
+              37
+            ],
+            [
+              57,
+              37,
+              39
+            ],
+            [
+              64,
+              39,
+              40
+            ],
+            [
+              62,
+              40,
+              44
+            ],
+            [
+              63,
+              40,
+              42
+            ],
+            [
+              59,
+              42,
+              47
+            ],
+            [
+              60,
+              44,
+              48
+            ],
+            [
+              63,
+              47,
+              48
+            ],
+            [
+              58,
+              48,
+              64
+            ],
+            [
+              64,
+              48,
+              49
+            ],
+            [
+              68,
+              49,
+              50
+            ],
+            [
+              68,
+              50,
+              51
+            ],
+            [
+              63,
+              52,
+              54
+            ],
+            [
+              68,
+              54,
+              55
+            ],
+            [
+              63,
+              55,
+              56
+            ],
+            [
+              66,
+              56,
+              57
+            ],
+            [
+              64,
+              57,
+              58
+            ],
+            [
+              68,
+              58,
+              59
+            ],
+            [
+              66,
+              60,
+              62
+            ],
+            [
+              66,
+              62,
+              63
+            ],
+            [
+              66,
+              63,
+              64
+            ]
+          ],
+          "baseKey": 6,
+          "steps": 64
+        },
+        "encoding": "Draw one standalone polyphonic sample from Fig. 9. Each rectangle's left edge and width encode quantized onset and duration. Higher MIDI numbers appear higher on the page. Use a 22×22 SVG frame with about 1.4 units of padding inside the note area. Automatically choose rounded scale steps for the sample length and pitch range. Rotate the circle of fifths to the current reference root. Exclude the root and count pitch classes on each side. Assign the tritone to the majority side or treat it as neutral in a tie. Map normalized dominance through fixed Viridis from dark purple to bright yellow. Choose light or dark notes for contrast against the background. The public input contains actual quantized notes from the authors' reproduction session. The anchor uses F♯. Exclude piano rolls with fixed blue backgrounds in other panels.\nScope. Fig. 5(a) on page 7 defines the rectangular encoding of onset, pitch and duration. Section III-E on page 6 and Analyzing Harmonics on page 8 define brightness on the circle of fifths around the root. Each panel of Fig. 9 shows the same independent sample for a particular root. All 42 anchor notes were recovered from the authors' reproduction experiment with the same version, using root F♯.\nThe following rendering rules take precedence over the summary. The Viridis background is the first data rectangle, encoding tonal relationships. Cover the entire viewport. If there are no notes, still draw the background according to the input's color rule and omit notes. The public example uses viewBox 0 0 22 22. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"notes\": Array<[number, number, number]>; \"steps\": number; \"baseKey\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: PianoRollGlyph(props)\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"One MIDI sample. Quantized onset precedes offset, which cannot exceed steps. Polyphonic overlap is valid. baseKey is the root used to calculate brightness.\",\"fields\":{\"baseKey\":{\"max\":11,\"min\":0,\"type\":\"integer\"},\"notes\":{\"items\":{\"items\":[{\"max\":127,\"min\":0,\"type\":\"integer\"},{\"max\":128,\"min\":0,\"type\":\"number\"},{\"max\":128,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"maxItems\":72,\"minItems\":0,\"type\":\"array\"},\"steps\":{\"max\":128,\"min\":1,\"type\":\"integer\"}},\"referenceGuard\":\"maico-piano\",\"states\":{\"empty\":\"For an empty note sequence, use the neutral point of the color scale for the background.\",\"missing\":\"Supply all declared fields.\",\"null\":\"Neither the fields nor note triples accept null.\",\"zero\":\"C has class index zero. Notes may start at zero. steps must be positive.\"}},\"fields\":{\"baseKey\":{\"meaning\":\"Circle-of-fifths reference pitch from 0=C to 11=B without transposing the melody.\",\"unit\":\"Class index with C=0\"},\"notes\":{\"meaning\":\"Pitch, start step and end step for each note.\",\"unit\":\"MIDI semitone numbers and time steps\"},\"steps\":{\"meaning\":\"Time step range of the entire sequence.\",\"unit\":\"Time steps\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "tuple",
+              "items": [
+                {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 127
+                },
+                {
+                  "type": "number",
+                  "min": 0,
+                  "max": 128
+                },
+                {
+                  "type": "number",
+                  "min": 0,
+                  "max": 128
+                }
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 72
+          },
+          "steps": {
+            "type": "integer",
+            "min": 1,
+            "max": 128
+          },
+          "baseKey": {
+            "type": "integer",
+            "min": 0,
+            "max": 11
+          }
+        },
+        "states": {
+          "zero": "C has class index zero. Notes may start at zero. steps must be positive.",
+          "null": "Neither the fields nor note triples accept null.",
+          "missing": "Supply all declared fields.",
+          "empty": "For an empty note sequence, use the neutral point of the color scale for the background."
+        },
+        "constraints": "One MIDI sample. Quantized onset precedes offset, which cannot exceed steps. Polyphonic overlap is valid. baseKey is the root used to calculate brightness.",
+        "referenceGuard": "maico-piano"
+      },
+      "reference": {
+        "frozenAnchor": "d29387e09875-p010-e219063501:1",
+        "referenceSource": {
+          "id": "d29387e09875-p010-e219063501:1",
+          "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+          "page": 10,
+          "figure": 9,
+          "panel": "F♯ reference pitch column"
+        },
+        "referenceRectangle": [
+          43,
+          234,
+          58,
+          249
+        ],
+        "bundle": "bundles/587245221090eefd83d72e3085da52096d90f426e188bfeadc1a74b99901e223.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "maico-piano",
+          "style": {},
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "79888deba6908ad2be5f0a5a7b25f36e70633a9b67e0e222c4c2250206b98aa2",
+        "imageSHA256": "a6f3a959b43d385a063829c43169fe89ccd44c78e276a685cf844ca4c022333e"
+      }
+    }
+  }
+}

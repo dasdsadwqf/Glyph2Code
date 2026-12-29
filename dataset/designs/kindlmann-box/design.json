@@ -1,0 +1,196 @@
+{
+  "designId": "kindlmann-box",
+  "description": {
+    "label": "Kindlmann · Tensor cuboid",
+    "checkedComponent": "KindlmannGlyph.vue",
+    "verifiedInstances": 21,
+    "semantics": {
+      "summary": "Box edge lengths show a normalized tensor spectrum and illustrate orientation ambiguity when a faceted base shape represents a symmetric tensor.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A three-dimensional symmetric tensor constructed on a triangular shape parameter grid."
+      },
+      "fields": {
+        "kindlmann.column": {
+          "evidence": "observed",
+          "meaning": "Column position from left to right within a row of the triangular parameter grid.",
+          "unit": "Column index starting at 1"
+        },
+        "kindlmann.isotropic": {
+          "evidence": "paper",
+          "meaning": "Sphericity cₛ, equal to 3 times the smallest eigenvalue divided by the sum of eigenvalues. For regular grid entries derive it as 1−cₗ−cₚ.",
+          "unit": "0–1 fraction"
+        },
+        "kindlmann.row": {
+          "evidence": "observed",
+          "meaning": "Row position from top to bottom in the triangular parameter grid.",
+          "unit": "Row index starting at 1"
+        },
+        "kindlmann.sourceBounds": {
+          "evidence": "observed",
+          "meaning": "Width and height of the discernible connected surface in the fixed source crop, used for visual checks.",
+          "unit": "Display pixels"
+        },
+        "linear": {
+          "evidence": "paper",
+          "meaning": "Westin linear anisotropy cₗ, the difference between the two largest eigenvalues divided by the sum of all eigenvalues.",
+          "unit": "0–1 fraction"
+        },
+        "planar": {
+          "evidence": "paper",
+          "meaning": "Westin planar anisotropy cₚ, equal to 2 times the difference between the smaller two eigenvalues divided by the sum of all eigenvalues.",
+          "unit": "0–1 fraction"
+        },
+        "shape": {
+          "evidence": "implementation",
+          "meaning": "Fixed to box.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Normalized spectrum and three axis lengths",
+          "evidence": "implementation",
+          "fields": [
+            "linear",
+            "planar",
+            "kindlmann.isotropic"
+          ],
+          "mapping": "Using the three shape coefficients in Eq. (2), reconstruct a spectrum summing to 1 with λ₃=cₛ/3, λ₂=λ₃+cₚ/2 and λ₁=λ₂+cₗ. Apply a numerical lower bound to nearly zero displayed axis lengths."
+        },
+        {
+          "channel": "Box edge lengths and face proportions",
+          "evidence": "paper",
+          "fields": [
+            "shape",
+            "linear",
+            "planar"
+          ],
+          "mapping": "Scale the base shape linearly along three normalized principal axes. Box faces and edges show their relative lengths."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The triangular grid corners represent purely linear, planar and spherical shapes. Grid coordinates support shape comparisons.",
+          "role": "Triangular parameter grid"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The examples use normalized spectra. Original diffusivities and absolute tensor norms are unknown.",
+          "role": "Original physical scale"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The authors note that equal eigenvalues have nonunique eigenvectors. Sharp displayed edges suggest stronger directional constraints than actually exist.",
+          "role": "Edge orientations"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "Help discern box face orientations.",
+          "role": "Grayscale shading"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Superquadric tensor glyphs",
+          "page": 2,
+          "figure": 2
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "kindlmann-box",
+        "options": {},
+        "example": {
+          "linear": 0.0,
+          "planar": 0.0
+        },
+        "encoding": "Use a box scaled along three axes to compare the linear, planar and isotropic shape components of a tensor spectrum.\nSet s=1−cₗ−cₚ, λ₃=s/3, λ₂=λ₃+cₚ/2 and λ₁=λ₂+cₗ. cₗ determines the difference between the first two principal axes. Scale each displayed axis by max(0.0173,λᵢ).\ncₚ/2 is the difference between the second and third principal axes. Scale all three using the same unit-trace spectrum.\nUse the fixed box with six planar faces and the SVG mode without an explicit camera. Draw visible faces using the component's default projection and shade them in grayscale under a common light direction. Set the frame radius to the greater of 22 and 1.15 times the maximum extent of visible faces.\nUse the complete three-dimensional object in the paper for alignment. Fit the fixed camera and grayscale lighting to the three edge vectors and visible face brightnesses of the equal-eigenvalue cube in Fig. 2. Fig. 3 shares the same setup. Use projection angles [34.4467704, 145.3907852, -45.7010975] degrees and the paper's unit-trace spectrum. Camera and grayscale are fitted to the printed figure.\nScope. Three-dimensional box in Fig. 2. The vertex is the isotropic corner of the unit-trace spectrum, explicitly labeled cₛ=1 by the authors.",
+        "input": "{ \"linear\": number; \"planar\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { linear: number; planar: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Both coefficients are finite, nonnegative and sum to at most 1. The remainder is the isotropic coefficient. Retain minimum thickness on near-zero axes.\",\"fields\":{\"linear\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"planar\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Require both shape coefficients.\",\"null\":\"Reject.\",\"zero\":\"Two zeros give an isotropic cube.\"},\"sumUpperBounds\":[{\"fields\":[\"linear\",\"planar\"],\"max\":1}]},\"fields\":{\"linear\":{\"meaning\":\"Linear anisotropy coefficient cₗ.\",\"unit\":\"Unit-trace proportion\"},\"planar\":{\"meaning\":\"Planar anisotropy coefficient cₚ.\",\"unit\":\"Unit-trace proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "linear": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "planar": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "sumUpperBounds": [
+          {
+            "fields": [
+              "linear",
+              "planar"
+            ],
+            "max": 1
+          }
+        ],
+        "constraints": "Both coefficients are finite, nonnegative and sum to at most 1. The remainder is the isotropic coefficient. Retain minimum thickness on near-zero axes.",
+        "states": {
+          "zero": "Two zeros give an isotropic cube.",
+          "null": "Reject.",
+          "missing": "Require both shape coefficients.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "c0e595e30638-p002-ee7cc2bce7:1",
+        "referenceSource": {
+          "id": "c0e595e30638-p002-ee7cc2bce7:1",
+          "paper": "Superquadric tensor glyphs",
+          "page": 2,
+          "figure": 2,
+          "panel": "row 1, column 1"
+        },
+        "referenceRectangle": [
+          224.89,
+          43.32,
+          298.11,
+          120.84
+        ],
+        "bundle": "bundles/b080d00196c520b42ffd712812e02b2d7f5af7de65f1f949123a5912df4ae553.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "kindlmann-box",
+          "style": {
+            "shape": "box",
+            "gamma": 0,
+            "alpha": 1,
+            "beta": 1,
+            "view": {
+              "camera": [
+                34.4467704,
+                145.3907852,
+                -45.7010975
+              ],
+              "light": [
+                87.904519,
+                101.758964,
+                194.151767
+              ],
+              "ambient": 16,
+              "diffuse": 236.171548
+            }
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "7da31331adee994e49ef1f0adb45fd41d418196dfdf85b2e9661f45c06bf9082",
+        "imageSHA256": "376af0bd2480e8ece1ea094827e8454bc014c338218f3254b69087c82aaca288"
+      }
+    }
+  }
+}

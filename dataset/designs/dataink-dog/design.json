@@ -1,0 +1,175 @@
+{
+  "designId": "dataink-dog",
+  "description": {
+    "label": "DataInk · Commuting dogs",
+    "checkedComponent": "DataInkDogGlyph.vue",
+    "verifiedInstances": 93,
+    "semantics": {
+      "summary": "Dogs observed on a commute share one head shape. Fill in the two head regions shows coat color. The strip below shows leash color.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One dog observation in a commute log. Figure 9 shows the group-level drawing interface. Figure 10 shows the board after grouping, path layout, and sorting."
+      },
+      "fields": {
+        "values.coat": {
+          "evidence": "paper",
+          "meaning": "Dog coat color category. Existing inputs match sampled head colors from the publication to visible legend categories.",
+          "unit": null
+        },
+        "values.leash": {
+          "evidence": "paper",
+          "meaning": "Leash color category. The leash color legend in Figure 10 binds this dimension to the strip fill below the head.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Fill of the two regions forming the head",
+          "evidence": "paper",
+          "fields": [
+            "values.coat"
+          ],
+          "mapping": "Use the same coat color category for the main head and side shape."
+        },
+        {
+          "channel": "Fill of the separate lower strip",
+          "evidence": "paper",
+          "fields": [
+            "values.leash"
+          ],
+          "mapping": "Strip fill distinguishes leash colors. This legend matches each color category to the lower strip."
+        },
+        {
+          "channel": "Reconstructed palette",
+          "evidence": "implementation",
+          "fields": [
+            "values.coat",
+            "values.leash"
+          ],
+          "mapping": "Map each category to a fixed component hex color. Visible RGB values differ between panels due to interface overlays and display methods. Record sampled colors separately from actual object attributes."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Fixed strokes retained for dog recognition.",
+          "role": "Eyes, nose, and outlines"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Figure 9 shows group-level distribution paths and ordering. The Figure 10 layout legend groups by the man/woman values of owner and sorts by color examples. These are group-level layout choices.",
+          "role": "Paths, grouping, and layout legend"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Another sketch in the Section 4 commute story uses a shape above the dog’s head for coat length. The lower strip in Figures 9/10 follows the visible leash legend.",
+          "role": "Coat length illustration"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "DataInk: Direct and Creative Data-Oriented Drawing",
+          "page": 5,
+          "figure": 4
+        },
+        {
+          "paper": "DataInk: Direct and Creative Data-Oriented Drawing",
+          "page": 6,
+          "figure": 6
+        },
+        {
+          "paper": "DataInk: Direct and Creative Data-Oriented Drawing",
+          "page": 7,
+          "figure": 9
+        },
+        {
+          "paper": "DataInk: Direct and Creative Data-Oriented Drawing",
+          "page": 7,
+          "figure": 10
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "dataink-dog",
+        "options": {},
+        "example": {
+          "coat": "tan",
+          "leash": "black"
+        },
+        "encoding": "Use a consistent dog head outline to record the coat and leash colors of one dog observed on a commute.\nGive the two head shapes the same fill from the fixed palette.\nUse the fixed palette for the detached short bar below the head.\nIn a 108×100 viewBox use consistent contours for the head, eyes, and nose, with fixed black strokes and white eyes. Coat colors are beige #f4e9e6, black #554741, tan #d79274, gold #f3ce63, gray #a29e9c, pale #eaccbf, rust #cf6c42, and white #fff. Leash colors are blue #49549a, green #5eb874, magenta #a86ca4, none #fff, red #e63036, yellow #efe581, and black #030303.\nScope. Each dog in Figure 10 represents one commute observation. The legend in Figure 8 explicitly separates coat color and leash color. Its white cell means no leash color and does not denote a white leash category. Owner category determines grouping in the parent visualization and does not control this glyph’s colors.",
+        "input": "{ \"coat\": \"beige\" | \"black\" | \"tan\" | \"gold\" | \"gray\" | \"pale\" | \"rust\" | \"white\"; \"leash\": \"black\" | \"blue\" | \"green\" | \"magenta\" | \"none\" | \"red\" | \"yellow\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {coat:\"beige\"|\"black\"|\"tan\"|\"gold\"|\"gray\"|\"pale\"|\"rust\"|\"white\";leash:\"black\"|\"blue\"|\"green\"|\"magenta\"|\"none\"|\"red\"|\"yellow\"}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Select discrete coat and leash colors independently. none denotes a blank in the legend.\",\"fields\":{\"coat\":{\"type\":\"enum\",\"values\":[\"beige\",\"black\",\"tan\",\"gold\",\"gray\",\"pale\",\"rust\",\"white\"]},\"leash\":{\"type\":\"enum\",\"values\":[\"black\",\"blue\",\"green\",\"magenta\",\"none\",\"red\",\"yellow\"]}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"No numeric zero state.\"}},\"fields\":{\"coat\":{\"meaning\":\"Dog coat color category\",\"unit\":\"Category\"},\"leash\":{\"meaning\":\"Leash color category\",\"unit\":\"Category\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "coat": {
+            "type": "enum",
+            "values": [
+              "beige",
+              "black",
+              "tan",
+              "gold",
+              "gray",
+              "pale",
+              "rust",
+              "white"
+            ]
+          },
+          "leash": {
+            "type": "enum",
+            "values": [
+              "black",
+              "blue",
+              "green",
+              "magenta",
+              "none",
+              "red",
+              "yellow"
+            ]
+          }
+        },
+        "constraints": "Select discrete coat and leash colors independently. none denotes a blank in the legend.",
+        "states": {
+          "zero": "No numeric zero state.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "c165ad1393ab-p007-b35f0bd971:1",
+        "referenceSource": {
+          "id": "c165ad1393ab-p007-b35f0bd971:1",
+          "paper": "DataInk: Direct and Creative Data-Oriented Drawing",
+          "page": 7,
+          "figure": 10,
+          "panel": "item crop :1, source anchor (469, 392)"
+        },
+        "referenceRectangle": [
+          196.808,
+          167.283,
+          222.9,
+          191.986
+        ],
+        "bundle": "bundles/9c0bd6570793bfca2cc1a08fbff34f9989e11c74136fe9f343ae7d2581a1b460.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "dataink-dog",
+          "style": {
+            "values": {}
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "92c2677dfd8e56eddd1b31be4d2907d9cb997c2ca0c341be00f4c916002fce3f",
+        "imageSHA256": "82410c39f9f7856f1b907a108ab13314f13aea54b048040235e31527a9b29276"
+      }
+    }
+  }
+}

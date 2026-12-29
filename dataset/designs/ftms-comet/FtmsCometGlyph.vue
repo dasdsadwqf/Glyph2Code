@@ -25,7 +25,7 @@ async function samplePublication(source:SVGSVGElement,width:number,height:number
     image.src=uri
     await image.decode()
     const context=high.getContext('2d',{alpha:false})
-    if (!context) throw new Error('FTMS 印刷图采样画布不可用')
+    if (!context) throw new Error('FTMS printed figure sampling canvas unavailable')
     context.fillStyle='white'
     context.fillRect(0,0,high.width,high.height)
     context.drawImage(image,0,0)
@@ -88,7 +88,7 @@ const cubicPath=(curves:readonly (readonly (readonly[number,number])[])[])=>{
   <template v-if="model.glyph">
   <svg ref="artwork" v-show="!sampled" :aria-hidden="sampled || undefined"
     :viewBox="`0 0 ${data.options.frame.join(' ')}`" overflow="hidden"
-    role="img" aria-label="FTMS 离子群彗形" data-ftms-comet :data-input-kind="data.inputKind"
+    role="img" aria-label="FTMS ion cloud comet" data-ftms-comet :data-input-kind="data.inputKind"
     :data-state="model.glyph.state" :data-ions-known="model.glyph.ionsKnown"
     :data-sections-known="model.glyph.sectionsKnown">
     <g v-if="model.glyph.construction" fill="none" :stroke="data.options.color"
@@ -121,7 +121,7 @@ const cubicPath=(curves:readonly (readonly (readonly[number,number])[])[])=>{
       :fill="data.options.color" :stroke="data.options.color" :stroke-width="data.options.strokeWidth" data-ftms-role="ion" />
   </svg>
   <canvas v-if="model.glyph.construction" v-show="sampled" ref="canvas"
-    role="img" aria-label="FTMS 离子群彗形" data-ftms-publication />
+    role="img" aria-label="FTMS ion cloud comet" data-ftms-publication />
   </template>
   <p v-else role="alert">{{model.error}}</p>
 </template>

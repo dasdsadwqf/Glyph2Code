@@ -1,0 +1,194 @@
+{
+  "designId": "spatial-frequency",
+  "description": {
+    "label": "Spatial frequency · Risk levels",
+    "checkedComponent": "SpatialFrequencyGlyph.vue",
+    "verifiedInstances": 11,
+    "semantics": {
+      "summary": "Cycles around the inner contour encode four risk levels from none to high.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One map location and its discrete risk level in a controlled perception experiment."
+      },
+      "fields": {
+        "amplitude": {
+          "evidence": "implementation",
+          "meaning": "Sinusoidal contour amplitude relative to the outer radius.",
+          "unit": "Radius ratio"
+        },
+        "centerOffset": {
+          "evidence": "observed",
+          "meaning": "Offset of the separate center point from the outer circle's center.",
+          "unit": "Radius ratio"
+        },
+        "centerRatio": {
+          "evidence": "observed",
+          "meaning": "Radius of the red location point where applicable.",
+          "unit": "Radius ratio"
+        },
+        "frequency": {
+          "evidence": "observed",
+          "meaning": "Number of radial cycles per revolution of the inner contour in the fixed image.",
+          "unit": "Cycles/360°"
+        },
+        "inputKind": {
+          "evidence": "implementation",
+          "meaning": "Indicates a frequency read from the image or an explicitly supplied new level.",
+          "unit": null
+        },
+        "meanRadius": {
+          "evidence": "implementation",
+          "meaning": "Mean contour radius relative to the outer radius.",
+          "unit": "Radius ratio"
+        },
+        "phase": {
+          "evidence": "observed",
+          "meaning": "Rotation phase of the texture about the center, read from the shape in fixed images.",
+          "unit": "Degrees"
+        },
+        "radius": {
+          "evidence": "implementation",
+          "meaning": "Outer circle reference scale.",
+          "unit": "Image pixels"
+        },
+        "record.riskLevel": {
+          "evidence": "paper",
+          "meaning": "Integer level for none, low, medium or high.",
+          "unit": "0, 1, 2, 3"
+        },
+        "sourceEvidence.originalContinuousRisk": {
+          "evidence": "unknown",
+          "meaning": "Underlying continuous risk, units and measured reference at the experimental site beyond the four stimulus levels.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Radial spatial frequency of the inner contour",
+          "evidence": "paper",
+          "fields": [
+            "frequency",
+            "record.riskLevel",
+            "phase",
+            "radius",
+            "meanRadius",
+            "amplitude"
+          ],
+          "mapping": "Risk levels 0, 1, 2 and 3 give 0, 3, 6 and 12 cycles per turn, respectively. Draw the geometry using a sine wave and display phase."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Retain the red location mark where applicable. Its size and offset are independent of risk.",
+          "role": "Separate red dot, yellow cross, experimental map dashes and boundaries"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Set Size Matters: Capacity-Limited Perception of Grouped Spatial-Frequency Glyphs",
+          "page": 4,
+          "figure": 2,
+          "pdfSha256": "32b273b956561777e12d173c1da3541df0c0ff9dd61333d398eb36cf34575bab"
+        },
+        {
+          "paper": "Set Size Matters: Capacity-Limited Perception of Grouped Spatial-Frequency Glyphs",
+          "page": 7,
+          "figure": 6,
+          "pdfSha256": "32b273b956561777e12d173c1da3541df0c0ff9dd61333d398eb36cf34575bab"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "spatial-frequency",
+        "options": {},
+        "example": {
+          "level": 0
+        },
+        "encoding": "Use a fixed 260×260 gray #808080 background with center (130,130). Draw a black disk of radius 125, then a filled white shape with a wavy boundary. Its radius is 100 + 20×sin(k·θ), where k is 0, 3, 6 or 12 according to level and θ is in radians. The corresponding screen angle is θ−90°+φ. The four examples use fixed φ values 0°, 30°, 0° and 15°, respectively. Overlay a disk of radius 75 in the same gray. Omit borders, text and center dots.\nScope. Four standalone grayscale Vizent markers from Fig. 2, p. 4. The ordinal levels None/Low/Medium/High correspond to 0, 3, 6 and 12 cycles per revolution. The number of ripples on the white boundary is the only data channel scored. Fix the background, outer and inner disks, amplitude and display orientations of the four examples. Risk is an application in later experiments. Actual continuous risk, map location and center marks from other figures are outside these four examples.\nThe following rendering rules take precedence over the summary. The full-frame background is for display in the original figure only. Leave the submitted root canvas transparent. Retain local fills, outlines and marks that convey state, including their white areas. The public example uses viewBox 0 0 260 260. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"level\": 0 | 1 | 2 | 3 } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { level: 0 | 1 | 2 | 3 }\nField definitions and legal input domain: {\"domain\":{\"fields\":{\"level\":{\"type\":\"enum\",\"values\":[0,1,2,3]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Valid, giving a circular white ring.\"}},\"fields\":{\"level\":{\"meaning\":\"Ordered legend levels in Fig. 2, none, low, medium and high.\",\"unit\":\"Ordinal level\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "level": {
+            "type": "enum",
+            "values": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "states": {
+          "zero": "Valid, giving a circular white ring.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "32b273b95656-p004-dcd37afe33:1",
+        "referenceSource": {
+          "id": "32b273b95656-p004-dcd37afe33:1",
+          "paper": "Set Size Matters: Capacity-Limited Perception of Grouped Spatial-Frequency Glyphs",
+          "page": 4,
+          "figure": 2
+        },
+        "referenceRectangle": [
+          143.256,
+          15.921,
+          244.212,
+          117.972
+        ],
+        "bundle": "bundles/5150420d524efaa9b02373c74037f40f7f332daf857ec92c374bd4638f169e73.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "spatial-frequency",
+          "style": {
+            "fixed": {
+              "inputKind": "record",
+              "frame": [
+                260,
+                260
+              ],
+              "center": [
+                130,
+                130
+              ],
+              "frequency": 0,
+              "radius": 125,
+              "meanRadius": 0.8,
+              "amplitude": 0.16,
+              "innerRatio": 0.6,
+              "centerRatio": 0,
+              "background": "#808080",
+              "outerColor": "#000000",
+              "waveColor": "#ffffff",
+              "innerColor": "#808080",
+              "centerColor": "#ff0000"
+            },
+            "orientationByLevel": [
+              0,
+              30,
+              0,
+              15
+            ],
+            "fitViewport": false
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "95d07e4423633c2a1b4dec40fc9214dababfb3b42d81561437c63c5cc3be4c4c",
+        "imageSHA256": "9ec4fe79e925f764bb74005121dad949d4cbdbfdec0fe241a166e8b0da12bc48"
+      }
+    }
+  }
+}

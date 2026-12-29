@@ -32,7 +32,7 @@ function spiral(radius: number, turns: number) {
 
 <template>
   <svg class="dataquilt-planet-glyph" :viewBox="showAxes ? '0 0 181 117' : '-7 -7 14 14'"
-    role="img" :aria-label="`${data.planet}，距太阳 ${data.distanceAu} AU，平均温度 ${data.meanTemperatureC} °C`">
+    role="img" :aria-label="`${data.planet}, Distance to Sun ${data.distanceAu} AU, Mean temperature ${data.meanTemperatureC} °C`">
     <g v-if="showAxes" data-quilt-planet-axes fill="#273136" font-size="2.5">
       <path d="M3.55 6.4V103H169" fill="none" stroke="#879196" stroke-width=".35" />
       <g v-for="tick in xTicks" :key="tick.value" :transform="`translate(${tick.x} 103)`">
@@ -43,8 +43,8 @@ function spiral(radius: number, turns: number) {
         <path d="M-1.2 0h1.2" stroke="#879196" stroke-width=".35" />
         <text x="3" dy=".8">{{ tick.value }}</text>
       </g>
-      <text x="169" y="112" text-anchor="end">距太阳的距离（AU）</text>
-      <text x="13" y="8">平均温度（°C）</text>
+      <text x="169" y="112" text-anchor="end">Distance from the Sun (AU)</text>
+      <text x="13" y="8">Mean temperature (°C)</text>
     </g>
     <g data-quilt-planet-position :transform="`translate(${mark.x} ${mark.y})`">
       <g data-quilt-planet-orb fill="none" stroke="#615f5a" stroke-width=".25" stroke-linecap="round">

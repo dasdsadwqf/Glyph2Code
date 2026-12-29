@@ -15,7 +15,7 @@ const g=computed(()=>result.value.geometry)
 
 <template>
   <svg v-if="g" :viewBox="`0 0 ${g.frame.join(' ')}`" xmlns="http://www.w3.org/2000/svg" overflow="hidden"
-    role="img" aria-label="PromotionLens 商品统计 glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey" :data-promotion-mode="g.mode">
+    role="img" aria-label="PromotionLens product statistics glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey" :data-promotion-mode="g.mode">
     <rect :width="g.frame[0]" :height="g.frame[1]" :fill="g.background" data-promotion-background="true" />
     <g :transform="`matrix(${g.transform.join(' ')})`">
       <g :transform="`translate(${g.center.join(' ')})`">

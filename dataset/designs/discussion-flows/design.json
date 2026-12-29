@@ -1,0 +1,287 @@
+{
+  "designId": "discussion-flows",
+  "description": {
+    "label": "Discussion Flows · Meeting agenda",
+    "checkedComponent": "DiscussionFlowsGlyph.vue",
+    "verifiedInstances": 33,
+    "semantics": {
+      "summary": "Adjacent stacked bars represent meeting topics and show participation by speaking time and role.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One meeting and its topics in discussion order."
+      },
+      "fields": {
+        "data.durationUnit": {
+          "evidence": "implementation",
+          "meaning": "Display scale mapping relative duration to height.",
+          "unit": "Display pixels/relative unit"
+        },
+        "data.panel": {
+          "evidence": "observed",
+          "meaning": "Source view, either weekly overview or time interval filtered to one participant.",
+          "unit": "Category"
+        },
+        "data.pitch": {
+          "evidence": "implementation",
+          "meaning": "Displayed gap between adjacent positions.",
+          "unit": "Display pixels"
+        },
+        "data.topics[].segments[].duration": {
+          "evidence": "inferred",
+          "meaning": "Time a speaker spent on this topic. Frozen windows use relative values measured from stacked bands.",
+          "unit": "Relative display value when frozen"
+        },
+        "data.topics[].segments[].role": {
+          "evidence": "paper",
+          "meaning": "Speaker role grouping in the current frozen view.",
+          "unit": "Category"
+        },
+        "data.topics[].slot": {
+          "evidence": "paper",
+          "meaning": "Left-to-right discussion order of topics.",
+          "unit": "Ordinal position"
+        },
+        "source.originalParticipantTimings": {
+          "evidence": "unknown",
+          "meaning": "Original speaker identities, absolute speaking times, agenda boundaries, and indistinguishable stacked segments of the same color.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Horizontal position",
+          "evidence": "paper",
+          "fields": [
+            "data.topics[].slot",
+            "data.pitch"
+          ],
+          "mapping": "Each column is one topic, ordered left to right by discussion sequence in the meeting."
+        },
+        {
+          "channel": "Stacked segment fill",
+          "evidence": "paper",
+          "fields": [
+            "data.topics[].segments[].role"
+          ],
+          "mapping": "In role mode color identifies the speaker’s role. Gray is reserved for muted or other segments in the source."
+        },
+        {
+          "channel": "Segment and column heights",
+          "evidence": "paper",
+          "fields": [
+            "data.topics[].segments[].duration",
+            "data.durationUnit"
+          ],
+          "mapping": "Segment height encodes a person’s speaking time on the topic. Column height sums participation time."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Place the meeting in a weekly calendar or time interval view. This layout lies outside the meeting glyph.",
+          "role": "Weekly calendar, hourly positions, and filter controls"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Discussion Flows: An Interactive Visualization for Analyzing Engagement in Multi-Party Meetings",
+          "page": 3,
+          "figure": 2
+        },
+        {
+          "paper": "Discussion Flows: An Interactive Visualization for Analyzing Engagement in Multi-Party Meetings",
+          "page": 3,
+          "figure": 3
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "discussion-flows",
+        "options": {},
+        "example": {
+          "topics": [
+            {
+              "slot": 0.0,
+              "segments": [
+                {
+                  "role": "grad",
+                  "duration": 0.132137
+                },
+                {
+                  "role": "professor",
+                  "duration": 0.030995
+                },
+                {
+                  "role": "grad",
+                  "duration": 0.057096
+                }
+              ]
+            },
+            {
+              "slot": 1.00639,
+              "segments": [
+                {
+                  "role": "grad",
+                  "duration": 0.460033
+                },
+                {
+                  "role": "professor",
+                  "duration": 0.411093
+                },
+                {
+                  "role": "grad",
+                  "duration": 0.128874
+                }
+              ]
+            },
+            {
+              "slot": 2.00479,
+              "segments": [
+                {
+                  "role": "professor",
+                  "duration": 0.026101
+                },
+                {
+                  "role": "grad",
+                  "duration": 0.008157
+                }
+              ]
+            }
+          ],
+          "durationUnit": 613,
+          "pitch": 62.6,
+          "barWidth": 42.0,
+          "panel": "week"
+        },
+        "encoding": "Compare speaking time contributed by different roles during a meeting ordered by topic.\nMultiply topic slot by pitch for horizontal position. Within each topic center the stack of segments in input order. Set segment height to duration × durationUnit and color by speaker role.\nSet the vertical scale for all segments.\nSet the linear scale for horizontal topic positions.\nUse the same segment width about each topic’s horizontal coordinate.\nThe offline component uses explicit topic records. Changing identifiers does not trigger filtering.\nCenter topic stacks on a common horizontal baseline. Compare total discussion time from left to right and identify roles by color. Expand the evaluation viewport to fit tall accumulated stacks. Center each stack on the existing topic baseline and retain panel category as metadata.\nScope. Three agenda bars for one meeting in Figure 2. The public example uses display estimates from the original. Preserve segment order within the meeting. Role controls color and relative speaking time controls height. Filtering and full-day layout from Figure 3 are retained separately.\nAdditional rendering rules. Use role colors professor #a55c8e, postdoc #2aa4d3, grad #3db9a8, phd #ffac47, undergrad #ee534e, unknown #dfff0d, and other #c0c0c0.\nThe following rendering rules take precedence over the summary. The fixed full-frame background is for the source display only. Leave the root canvas transparent in the submission. Omit only the full background and retain local backplates, fills, outlines, and white marks. Use (363,397.5) as the translation origin for bar centers. Take the union of base frame 0 0 993 767 and the actual bounds of nonzero segments. The public example uses viewBox 0 0 993 767. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"topics\": Array<{ \"slot\": number; \"segments\": Array<{ \"role\": \"professor\" | \"postdoc\" | \"phd\" | \"grad\" | \"undergrad\" | \"unknown\" | \"other\"; \"duration\": number }> }>; \"durationUnit\": number; \"pitch\": number; \"barWidth\": number; \"panel\": \"week\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<DiscussionFlowsData, 'topics' | 'durationUnit' | 'pitch' | 'barWidth' | 'panel'>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Topic slots increase strictly. Use role colors from Fig. 2 with panel fixed to week. durationUnit, pitch and barWidth scale the display. Actual minutes and day layout parameters are unknown.\",\"fields\":{\"barWidth\":{\"max\":50,\"min\":20,\"type\":\"number\"},\"durationUnit\":{\"max\":650,\"min\":300,\"type\":\"number\"},\"panel\":{\"type\":\"enum\",\"values\":[\"week\"]},\"pitch\":{\"max\":76,\"min\":30,\"type\":\"number\"},\"topics\":{\"increasingKey\":\"slot\",\"items\":{\"fields\":{\"segments\":{\"items\":{\"fields\":{\"duration\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"role\":{\"type\":\"enum\",\"values\":[\"professor\",\"postdoc\",\"phd\",\"grad\",\"undergrad\",\"unknown\",\"other\"]}},\"type\":\"object\"},\"maxItems\":12,\"minItems\":0,\"type\":\"array\"},\"slot\":{\"max\":6,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":8,\"minItems\":0,\"type\":\"array\"}},\"states\":{\"empty\":\"Only the window background remains for empty topics or no valid speaking segments.\",\"missing\":\"Apply component defaults to optional fields. Missing required fields invalidate the input.\",\"null\":\"Reject nulls unless explicitly allowed.\",\"zero\":\"Zero speaking duration gives zero height. Slot 0 lies at the anchor.\"}},\"fields\":{\"barWidth\":{\"meaning\":\"Common display width of all topic bars.\",\"unit\":\"SVG coordinate units\"},\"durationUnit\":{\"meaning\":\"Segment height per unit of normalized duration.\",\"unit\":\"SVG units per unit fraction\"},\"panel\":{\"meaning\":\"Known panel ID in the source figure.\",\"unit\":\"Metadata\",\"visual\":false},\"pitch\":{\"meaning\":\"Drawing distance between adjacent slots.\",\"unit\":\"SVG coordinate units\"},\"topics\":{\"meaning\":\"Topics in chronological order and ordered speaking segments within each topic.\",\"unit\":\"Display slots, duration proxies and roles\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "topics": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "fields": {
+                "slot": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 6
+                },
+                "segments": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 12,
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "role": {
+                        "type": "enum",
+                        "values": [
+                          "professor",
+                          "postdoc",
+                          "phd",
+                          "grad",
+                          "undergrad",
+                          "unknown",
+                          "other"
+                        ]
+                      },
+                      "duration": {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "increasingKey": "slot"
+          },
+          "durationUnit": {
+            "type": "number",
+            "min": 300,
+            "max": 650
+          },
+          "pitch": {
+            "type": "number",
+            "min": 30,
+            "max": 76
+          },
+          "barWidth": {
+            "type": "number",
+            "min": 20,
+            "max": 50
+          },
+          "panel": {
+            "type": "enum",
+            "values": [
+              "week"
+            ]
+          }
+        },
+        "constraints": "Topic slots increase strictly. Use role colors from Fig. 2 with panel fixed to week. durationUnit, pitch and barWidth scale the display. Actual minutes and day layout parameters are unknown.",
+        "states": {
+          "zero": "Zero speaking duration gives zero height. Slot 0 lies at the anchor.",
+          "null": "Reject nulls unless explicitly allowed.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Only the window background remains for empty topics or no valid speaking segments."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e63a0c1fc35d-p003-4c1923a5e4:1",
+        "referenceSource": {
+          "id": "e63a0c1fc35d-p003-4c1923a5e4:1",
+          "paper": "Discussion Flows: An Interactive Visualization for Analyzing Engagement in Multi-Party Meetings",
+          "page": 3,
+          "figure": 2
+        },
+        "referenceRectangle": [
+          139,
+          40,
+          231,
+          111
+        ],
+        "bundle": "bundles/8eb2e03e1589ee3ec2132aedea373c5867e71f37a701b9fc3af7932183a1ac80.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "discussion-flows",
+          "style": {
+            "data": {
+              "anchor": [
+                363,
+                397.5
+              ],
+              "background": "#ebeceb",
+              "reference": [
+                0,
+                0,
+                993,
+                767
+              ],
+              "atlasSize": [
+                5106,
+                3632
+              ]
+            },
+            "autoExtent": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "caf8663b68685fb21f135e5da79b399d7bcea992d86af5a178eb98701845bcb7",
+        "imageSHA256": "33dce1bcc6b746d201113c76d3168194424f9dc7299647b766da27e887a7c15e"
+      }
+    }
+  }
+}

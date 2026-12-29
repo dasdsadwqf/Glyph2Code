@@ -18,5 +18,5 @@ watchEffect(() => {
 </script>
 
 <template>
-  <canvas ref="canvas" role="img" aria-label="程序化不确定性 glyph" />
+  <canvas ref="canvas" role="img" aria-label="Procedural uncertainty glyph" />
 </template>

@@ -1,0 +1,528 @@
+{
+  "designId": "bombalytics-summary",
+  "description": {
+    "label": "Bombalytics · Match summary",
+    "checkedComponent": "BombalyticsSummaryGlyph.vue",
+    "verifiedInstances": 6,
+    "semantics": {
+      "summary": "Summarize a Pommerman match for comparison with two team metric bars, outcome symbols, and a duration bar.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One game between two teams."
+      },
+      "fields": {
+        "options.durationMax": {
+          "evidence": "implementation",
+          "meaning": "Common upper limit for duration bars.",
+          "unit": "State records"
+        },
+        "options.metric": {
+          "evidence": "implementation",
+          "meaning": "Currently displayed team metric.",
+          "unit": null
+        },
+        "options.metricMax": {
+          "evidence": "implementation",
+          "meaning": "Common upper limit for metric bars.",
+          "unit": null
+        },
+        "originalClockDuration": {
+          "evidence": "unknown",
+          "meaning": "Wall-clock time and seconds between states.",
+          "unit": null
+        },
+        "record.durationStates": {
+          "evidence": "observed",
+          "meaning": "Number of recorded game states, including the initial state.",
+          "unit": "State records"
+        },
+        "record.outcome": {
+          "evidence": "paper",
+          "meaning": "Winning team or draw.",
+          "unit": null
+        },
+        "record.selected": {
+          "evidence": "implementation",
+          "meaning": "Whether the interface currently selects this game.",
+          "unit": null
+        },
+        "record.teams[].id": {
+          "evidence": "paper",
+          "meaning": "Team identities for this match.",
+          "unit": null
+        },
+        "record.teams[].metrics.extra": {
+          "evidence": "paper",
+          "meaning": "Number of extra-capacity power-ups collected by the team.",
+          "unit": "Count"
+        },
+        "record.teams[].metrics.kick": {
+          "evidence": "paper",
+          "meaning": "Number of power-ups collected by the team that enable bomb kicking.",
+          "unit": "Count"
+        },
+        "record.teams[].metrics.kicked": {
+          "evidence": "paper",
+          "meaning": "Number of virtual bomb kicks by the team.",
+          "unit": "Count"
+        },
+        "record.teams[].metrics.laidBomb": {
+          "evidence": "paper",
+          "meaning": "Number of virtual bomb placements by the team.",
+          "unit": "Count"
+        },
+        "record.teams[].metrics.moved": {
+          "evidence": "paper",
+          "meaning": "Number of team movement events.",
+          "unit": "Count"
+        },
+        "record.teams[].metrics.pickedPower": {
+          "evidence": "paper",
+          "meaning": "Number of power-ups of any kind collected by the team.",
+          "unit": "Count"
+        },
+        "record.teams[].metrics.range": {
+          "evidence": "paper",
+          "meaning": "Number of range-increasing power-ups collected by the team.",
+          "unit": "Count"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Two rows and dark gray bar height",
+          "evidence": "paper",
+          "fields": [
+            "record.teams[].id",
+            "options.metric",
+            "options.metricMax",
+            "record.teams[].metrics.moved",
+            "record.teams[].metrics.laidBomb",
+            "record.teams[].metrics.kicked",
+            "record.teams[].metrics.pickedPower",
+            "record.teams[].metrics.extra",
+            "record.teams[].metrics.range",
+            "record.teams[].metrics.kick"
+          ],
+          "mapping": "Assign one row per team. Scale heights by the selected event count on a common range."
+        },
+        {
+          "channel": "Outcome symbol shape and color",
+          "evidence": "paper",
+          "fields": [
+            "record.outcome"
+          ],
+          "mapping": "Symbols denote win, loss, or draw."
+        },
+        {
+          "channel": "Thin pale purple bar height",
+          "evidence": "implementation",
+          "fields": [
+            "record.durationStates",
+            "options.durationMax"
+          ],
+          "mapping": "Normalize the state record count against the longest game to obtain bar height."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "A yellow frame marks the selected game. Pale background bands, common lines, and neighboring columns belong to the surrounding view.",
+          "role": "Yellow frame and background shading"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Bombalytics: Visualization of Competition and Collaboration Strategies of Players in a Bomb Laying Game",
+          "page": 5,
+          "figure": 3,
+          "pdfSha256": "5eada451502647a19391d0ab0903f2c57382aebc4cc81c8dc40beb2aae6d049e"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "bombalytics-summary",
+        "options": {
+          "metricMax": 152,
+          "durationMax": 802
+        },
+        "example": {
+          "countA": 20,
+          "countB": 8,
+          "topTeam": "A",
+          "winner": "A",
+          "durationStates": 85
+        },
+        "encoding": "Use topTeam to assign the upper and lower rows. Each team’s count determines its fill height and the match outcome determines its symbol. The state count affects only the right bar.\nScope. The two-team summary of the first game in Figure 3, using the authors’ hako_navo record and the fixed count metrics from Figure 3. Both teams have fixed row slots. Gray fill in each bar is proportional to that team’s game action count. The bar on the right has height proportional to the number of recorded states. The respective shared scales are 152 and 802. A green check denotes a win, a translucent red cross a loss, and a black circular arrow a draw. Evaluate only this one complete glyph without interactive highlighting.",
+        "input": "{ \"countA\": number; \"countB\": number; \"topTeam\": \"A\" | \"B\"; \"winner\": \"A\" | \"B\" | \"tie\"; \"durationStates\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {countA: number; countB: number; topTeam: \"A\"|\"B\"; winner: \"A\"|\"B\"|\"tie\"; durationStates: number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Counts and durations must be nonnegative integers. Zero denotes an observed zero. Omit unknown records.\",\"fields\":{\"countA\":{\"max\":152,\"min\":0,\"type\":\"integer\"},\"countB\":{\"max\":152,\"min\":0,\"type\":\"integer\"},\"durationStates\":{\"max\":802,\"min\":0,\"type\":\"integer\"},\"topTeam\":{\"type\":\"enum\",\"values\":[\"A\",\"B\"]},\"winner\":{\"type\":\"enum\",\"values\":[\"A\",\"B\",\"tie\"]}}},\"fields\":{\"countA\":{\"meaning\":\"Number of game actions by team A\",\"unit\":\"Count\"},\"countB\":{\"meaning\":\"Number of game actions by team B\",\"unit\":\"Count\"},\"durationStates\":{\"meaning\":\"Number of states recorded by the authors for this match. The field does not measure elapsed seconds.\",\"unit\":\"State count\"},\"topTeam\":{\"meaning\":\"Team ID in the upper slot\",\"unit\":\"Enumeration\"},\"winner\":{\"meaning\":\"Winning team ID or a tie\",\"unit\":\"Enumeration\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "countA": {
+            "type": "integer",
+            "min": 0,
+            "max": 152
+          },
+          "countB": {
+            "type": "integer",
+            "min": 0,
+            "max": 152
+          },
+          "topTeam": {
+            "type": "enum",
+            "values": [
+              "A",
+              "B"
+            ]
+          },
+          "winner": {
+            "type": "enum",
+            "values": [
+              "A",
+              "B",
+              "tie"
+            ]
+          },
+          "durationStates": {
+            "type": "integer",
+            "min": 0,
+            "max": 802
+          }
+        },
+        "constraints": "Counts and durations must be nonnegative integers. Zero denotes an observed zero. Omit unknown records."
+      },
+      "reference": {
+        "frozenAnchor": "5eada4515026-p005-cc8d8844db:1",
+        "referenceSource": {
+          "id": "5eada4515026-p005-cc8d8844db:1",
+          "paper": "Bombalytics: Visualization of Competition and Collaboration Strategies of Players in a Bomb Laying Game",
+          "page": 5,
+          "figure": 3
+        },
+        "referenceRectangle": [
+          300,
+          40,
+          331,
+          171
+        ],
+        "bundle": "bundles/42359c241fcce5dfa5644ed98ca4da038f012efb4ef5b6014f1fe6ad9727e669.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "bombalytics-summary",
+          "style": {
+            "template": {
+              "inputKind": "record",
+              "frame": [
+                50,
+                209
+              ],
+              "layout": {
+                "metrics": [
+                  {
+                    "frame": [
+                      10.50190314,
+                      33.87533551,
+                      17.72141863,
+                      39.91947322
+                    ],
+                    "area": [
+                      12.71708047,
+                      40.52858105000001,
+                      13.29106397,
+                      31.04847917
+                    ]
+                  },
+                  {
+                    "frame": [
+                      10.50190314,
+                      127.02077303,
+                      17.72141863,
+                      39.91947322
+                    ],
+                    "area": [
+                      12.71708047,
+                      133.67401855999998,
+                      13.29106397,
+                      31.04847917
+                    ]
+                  }
+                ],
+                "outcomes": [
+                  {
+                    "x": 19.36261245,
+                    "y": 7.26235336,
+                    "size": 31.04847917
+                  },
+                  {
+                    "x": 19.36261245,
+                    "y": 100.40779088,
+                    "size": 31.04847917
+                  }
+                ],
+                "duration": [
+                  39.2992084,
+                  -17.132880269999987,
+                  8.86070931,
+                  221.77485123
+                ],
+                "selection": [
+                  6.071548849999999,
+                  -19.350628800000038,
+                  46.51872393,
+                  261.69432417999997
+                ]
+              },
+              "style": {
+                "background": "#ffffff",
+                "metricBackground": "#ffffff",
+                "metricFill": "#808080",
+                "metricStroke": "#000000",
+                "durationFill": "#a8a5ca",
+                "durationStroke": "#909090",
+                "winColor": "#31a354",
+                "loseColor": "#e41a1c",
+                "tieColor": "#000000",
+                "selectionColor": "#ffdd08",
+                "unknownColor": "#777777",
+                "metricStrokeWidth": 2.21646292,
+                "metricFillStrokeWidth": 2.21646292,
+                "durationStrokeWidth": 2.21646292,
+                "selectionWidth": 4.43292584,
+                "stateSize": 8
+              },
+              "record": {
+                "id": "hako_navo/game-1",
+                "durationStates": 85,
+                "teams": [
+                  {
+                    "id": "A",
+                    "metrics": {
+                      "moved": 118,
+                      "laidBomb": 20,
+                      "kicked": 0,
+                      "pickedPower": 5,
+                      "extra": 3,
+                      "range": 1,
+                      "kick": 1
+                    }
+                  },
+                  {
+                    "id": "B",
+                    "metrics": {
+                      "moved": 107,
+                      "laidBomb": 8,
+                      "kicked": 1,
+                      "pickedPower": 8,
+                      "extra": 1,
+                      "range": 4,
+                      "kick": 3
+                    }
+                  }
+                ],
+                "outcome": {
+                  "kind": "win",
+                  "winnerId": "A"
+                },
+                "selected": false
+              },
+              "options": {
+                "metric": "laidBomb",
+                "metricMax": 152,
+                "durationMax": 802
+              },
+              "display": null,
+              "referenceCrop": [
+                0,
+                0,
+                50,
+                209
+              ],
+              "atlasSize": [
+                440,
+                233
+              ],
+              "sourceEvidence": {
+                "n": 1,
+                "sourcePDFSHA256": "5eada451502647a19391d0ab0903f2c57382aebc4cc81c8dc40beb2aae6d049e",
+                "sourceAnnotationAsset": "b67bc62dd950eb5ac01516f246fb7e73a5fd84609ad0433a080918db6dedc694",
+                "sourceAnnotationVersion": "4ea01fab489864519cc0175fc4a57cdf8dcab09be625b4e501c5ef0530061ddd",
+                "sourceBBox": [
+                  300,
+                  40,
+                  331,
+                  171
+                ],
+                "nativeWorkingFrame": [
+                  50,
+                  209
+                ],
+                "workingPixelOrigin": [
+                  651,
+                  405
+                ],
+                "sourcePNGSHA256": "b8a949dc9c890d70575bd9b4c2fa753a7b672a08b0214f1011fdd93b00f0fa0b",
+                "sourcePixelsSHA256": "d8f39f71f8b153da37b74f8d2d7ecdd10c8b923b59e19806c000ca58fa2013d8",
+                "sourceMaskSHA256": "27590f05c658bf0d459eddb440761cec94d59abd7cd37aa7b23e6339a0706530",
+                "sourceLayoutSHA256": "b019c35c6ae76f7e517b2937abedea9430da55da45a92f23889a52a2c3db9be8",
+                "authorDataSHA256": "a0d321263966d11afca7cf7877bc42731828d7c89aad994bc11128b65901b3b2",
+                "authorSource": {
+                  "paperDoi": "10.1111/cgf.13965",
+                  "supplementaryDoi": "10.17605/OSF.IO/2VXH4",
+                  "osfDownload": "https://osf.io/download/b3gau/",
+                  "osfFileMetadata": "https://api.osf.io/v2/files/5e57b4e7ef5d89009a0699fd/",
+                  "accessedDate": "2026-11-24",
+                  "zipVersion": 1,
+                  "zipDate": "2020-02-27T12:24:08.022578Z",
+                  "zipBytes": 13876640,
+                  "zipSha256": "6f58cb3f23d26a1c1fb3bd645b54a22cd9bd0075968fcd149561df43a127e876",
+                  "entries": {
+                    "renderer": [
+                      "Prototype/index.html",
+                      "70dc001d282bc7ce2550ac3d0d2b455d3ea497f51b88748534b67ffe8e2f8630"
+                    ],
+                    "stats": [
+                      "Prototype/js/visualizationScript.js",
+                      "012e83c50d513a17a5211b4ebd9b8ebb0f2ca7e1947ea8203e3075d669bb3aea"
+                    ],
+                    "gameLog": [
+                      "Prototype/data/hako_navo.js",
+                      "c0a4c3dc79646ba65e0ff9fbc00f05b6b0ffff018deefbf9d088311e7526b2a5"
+                    ],
+                    "helpScreenshot": [
+                      "Prototype/images/summary.png",
+                      "6daf0393d5f6d807c4a9ed42c3a7cfb1a1548f1d187a740bdaef6a5396984362"
+                    ],
+                    "icons": [
+                      "Prototype/fonts/glyphicons-halflings-regular.woff2",
+                      "fe185d11a49676890d47bb783312a0cda5a44c4039214094e7957b4c040ef11c"
+                    ]
+                  }
+                },
+                "authorMetricMaximum": {
+                  "moved": 1486,
+                  "laidBomb": 152,
+                  "kicked": 28,
+                  "pickedPower": 18,
+                  "extra": 9,
+                  "range": 8,
+                  "kick": 8
+                },
+                "authorGameCount": 50,
+                "sourceOriginalRecordsKnown": true,
+                "durationUnit": "recorded states (including the initial state)",
+                "metric": "laidBomb",
+                "nativeSourceLayerPixelsOutsideLockedCrop": {
+                  "selection": 0,
+                  "teamAOutcome": 0,
+                  "teamAMetricFill": 0,
+                  "teamAMetricOutline": 0,
+                  "teamBOutcome": 0,
+                  "teamBMetricFill": 0,
+                  "teamBMetricOutline": 0,
+                  "duration": 0
+                },
+                "sourceOwnershipResolved": true,
+                "qualityGatePassed": false,
+                "requiredLayersVerified": false,
+                "visualReview": "native_checked_functional_passed",
+                "sourceContext": "Alternating gray bands, shared team separator and common baseline are preserved only in the original reference; they are not extra glyph components.",
+                "nativeQuality": {
+                  "channels": {
+                    "owned": [
+                      1.0,
+                      1.0
+                    ],
+                    "teamAOutcome": [
+                      1.0,
+                      1.0
+                    ],
+                    "teamBOutcome": [
+                      1.0,
+                      1.0
+                    ],
+                    "teamAMetric": [
+                      1.0,
+                      1.0
+                    ],
+                    "teamBMetric": [
+                      1.0,
+                      1.0
+                    ],
+                    "duration": [
+                      1.0,
+                      1.0
+                    ]
+                  },
+                  "channelColorP90": {
+                    "owned": 50.0,
+                    "teamAOutcome": 66.0,
+                    "teamBOutcome": 26.0,
+                    "teamAMetric": 64.0,
+                    "teamBMetric": 52.0,
+                    "duration": 26.0
+                  },
+                  "pixelCounts": {
+                    "owned": [
+                      1861,
+                      1527
+                    ],
+                    "teamAOutcome": [
+                      269,
+                      214
+                    ],
+                    "teamBOutcome": [
+                      161,
+                      117
+                    ],
+                    "teamAMetric": [
+                      562,
+                      438
+                    ],
+                    "teamBMetric": [
+                      520,
+                      443
+                    ],
+                    "duration": [
+                      349,
+                      312
+                    ]
+                  },
+                  "bounds": [
+                    0,
+                    0,
+                    50,
+                    209
+                  ]
+                },
+                "qualityMinimum2pxCoverage": 1.0,
+                "qualityColorP90": 66.0,
+                "selectionGeometry": "Author shared formula: CSS (columnStart+3,9,21,118); available to all new records, displayed only when selected."
+              }
+            },
+            "registration": {
+              "sourceKey": "5eada4515026-p005-cc8d8844db:1",
+              "gameNumber": 1,
+              "fixedPage4xBounds": [
+                651,
+                405,
+                701,
+                614
+              ]
+            }
+          },
+          "options": {
+            "recordProp": null
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "ce26fb8f46f86f6aafeed0cc0d6b155d2fb9e5017d5d0320f62a3ea576b393c8",
+        "imageSHA256": "f35c8c0b20780f677b54aa24b47e19059178086d68288e12cb97ae68946ed8c3"
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "designId": "slinterpreter-rank",
+  "description": {
+    "label": "SLInterpreter · Ranking",
+    "checkedComponent": "SlInterpreterGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Center marker category and annular sweep from the top jointly show the category and rank of a prediction.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One Top-50 partner prediction."
+      },
+      "fields": {
+        "data.display.sweepDegrees": {
+          "evidence": "observed",
+          "meaning": "Observed clockwise sweep from the top to the terminal line.",
+          "unit": "Degrees"
+        },
+        "data.record.rank": {
+          "evidence": "paper",
+          "meaning": "Rank in the Top-50 prediction list. The exact integer rank in the original illustration is unknown.",
+          "unit": "Ordinal position"
+        },
+        "data.record.status": {
+          "evidence": "paper",
+          "meaning": "Category shown by the center dot, either predicted or correctly predicted.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Annular sector sweep and end bar",
+          "evidence": "implementation",
+          "fields": [
+            "data.record.rank"
+          ],
+          "mapping": "The authors' public front end sets the sweep to 360° times rank divided by 50. The end bar lies at the same terminal angle."
+        },
+        {
+          "channel": "Center fill",
+          "evidence": "paper",
+          "fields": [
+            "data.record.status"
+          ],
+          "mapping": "Cyan denotes predicted and orange correctly predicted."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Display styling. Radius, stroke and sector fill aid reading.",
+          "role": "Radius and stroke"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "SLInterpreter: An Exploratory and Iterative Human-AI Collaborative System for GNN-based Synthetic Lethal Prediction",
+          "page": 6,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "slinterpreter-rank",
+        "options": {},
+        "example": {
+          "sweepFraction": 0.6071754067325201,
+          "status": "predicted"
+        },
+        "encoding": "Use a fixed white 100×121 canvas with center (40.7671,60.3826), outer radius 50.35 and inner radius 18.08. Fill a light blue #a9e5ff annular sector clockwise from twelve o'clock through 360°×sweepFraction. At the end connect the inner and outer edges with a #048da5 radial bar of width 4.52. Fill the central disk with cyan #19d3f3 for predicted and orange #ef553b for correctly-predicted. Outline it in #048da5 at width 2.44. Use the publication's sampling to produce smooth edges, taking the entire circular marker as reference.\nScope. The rank arc in Figure 4C, p. 6. The arc starts at the top and lengthens clockwise as rank increases. The dark teal end bar marks the sweep. The cyan center indicates a prediction and orange indicates a prediction verified as correct. The public input gives the sweep fraction and center color read from the figure. The authors' published rendering rule uses rank/50 as the fraction of a circle. Exact integer ranks and entity identities for the two source windows were not recovered. Tests cover only angles that fit fully inside the fixed cyan source frame. The second, orange source frame serves only as an independent source check.",
+        "input": "{ \"sweepFraction\": number; \"status\": \"predicted\" | \"correctly-predicted\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { sweepFraction: number; status: 'predicted' | 'correctly-predicted' }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Evaluate sweep fractions from .02 to .63 only, fully visible in the original 100×121 frame. Use the two observed color states.\",\"fields\":{\"status\":{\"type\":\"enum\",\"values\":[\"predicted\",\"correctly-predicted\"]},\"sweepFraction\":{\"max\":0.63,\"min\":0.02,\"type\":\"number\"}},\"states\":{\"missing\":\"No implicit values.\",\"null\":\"Supply both fields explicitly.\"}},\"fields\":{\"status\":{\"meaning\":\"Two discrete states of the central circle.\",\"unit\":\"Category\"},\"sweepFraction\":{\"meaning\":\"Fraction of a full turn clockwise from the top.\",\"unit\":\"Fraction of a full turn\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "sweepFraction": {
+            "type": "number",
+            "min": 0.02,
+            "max": 0.63
+          },
+          "status": {
+            "type": "enum",
+            "values": [
+              "predicted",
+              "correctly-predicted"
+            ]
+          }
+        },
+        "states": {
+          "null": "Supply both fields explicitly.",
+          "missing": "No implicit values."
+        },
+        "constraints": "Evaluate sweep fractions from .02 to .63 only, fully visible in the original 100×121 frame. Use the two observed color states."
+      },
+      "reference": {
+        "frozenAnchor": "7d835d56fd7d-p006-2e04bd3c62:2",
+        "referenceSource": {
+          "id": "7d835d56fd7d-p006-2e04bd3c62:2",
+          "paper": "SLInterpreter: An Exploratory and Iterative Human-AI Collaborative System for GNN-based Synthetic Lethal Prediction",
+          "page": 6,
+          "figure": 4,
+          "panel": "C"
+        },
+        "referenceRectangle": [
+          519,
+          18,
+          581,
+          93
+        ],
+        "bundle": "bundles/c19849a2294da3be4421d7f7c34f095ff55e7a6b83831e5b017aa1503131275a.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "slinterpreter-rank",
+          "style": {
+            "publicationSourceKey": "7d835d56fd7d-p006-2e04bd3c62:2",
+            "data": {
+              "inputKind": "display-proxy",
+              "variant": "rank",
+              "frame": [
+                100,
+                121
+              ],
+              "record": null,
+              "display": {
+                "center": [
+                  40.76706026118791,
+                  60.38255581230493
+                ],
+                "outerRadius": 50.35,
+                "nodeRadius": 18.08,
+                "sectorFill": "#a9e5ff",
+                "sectorRim": {
+                  "stroke": "#cdd2d5",
+                  "width": 0.64
+                },
+                "rimStroke": "#048da5",
+                "leaderStroke": "#048da5",
+                "rimWidth": 2.44,
+                "leaderWidth": 4.52
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "c5fa346b73c338c778baea0206669956c271bd68c2825182cfe38b8050c75b30",
+        "imageSHA256": "d3f3310b635b146b647e53f7ea36410dff0eeac5ae87dce61894bd5754eca263"
+      }
+    }
+  }
+}

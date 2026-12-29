@@ -4,9 +4,9 @@ import { roleSeerGeometry, roleSeerRingPath, type RoleSeerData, type RoleSeerDis
 
 const props = defineProps<{ data: RoleSeerData }>()
 const labels = {
-  bars: 'RoleSeer 角色指标分布 glyph',
-  incoming: 'RoleSeer 角色转入 glyph',
-  rings: 'RoleSeer 角色转移环 glyph',
+  bars: 'RoleSeer role metric distribution glyph',
+  incoming: 'RoleSeer incoming role glyph',
+  rings: 'RoleSeer role transition ring glyph',
 }
 let lastValid: RoleSeerDisplay | null = null
 const snapshot = computed(() => {
@@ -35,5 +35,5 @@ const snapshot = computed(() => {
       <rect v-else :x="mark.corner[0]" :y="mark.corner[1]" :width="mark.size[0]" :height="mark.size[1]" />
     </g>
   </svg>
-  <p v-if="!snapshot.valid" role="status">RoleSeer 输入不可绘制</p>
+  <p v-if="!snapshot.valid" role="status">RoleSeer Input cannot be rendered</p>
 </template>

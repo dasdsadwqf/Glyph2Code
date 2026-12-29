@@ -8,7 +8,7 @@ export interface InfuseData{
 }
 const finite=(v:number)=>typeof v==='number'&&Number.isFinite(v);
 export function infuseRankImportance(ranks:readonly(number|null)[],maxRank:number):(number|null)[]{
- if(!Number.isInteger(maxRank)||maxRank<1||ranks.some(r=>r!==null&&(!Number.isInteger(r)||r<1||r>maxRank)))throw Error('原始排名须为1到最大名次的整数，未入选用null。');
+ if(!Number.isInteger(maxRank)||maxRank<1||ranks.some(r=>r!==null&&(!Number.isInteger(r)||r<1||r>maxRank)))throw Error('Raw ranks must be integers from 1 to the maximum rank. Use null for unselected entries.');
  return ranks.map(r=>r===null?null:(maxRank-r+1)/maxRank);
 }
 export function infuseGeometry(d:InfuseData){
@@ -16,7 +16,7 @@ export function infuseGeometry(d:InfuseData){
  if(![...d.frame,...d.center,d.radius,d.startAngle,d.rayFraction,d.featureOpacity,d.outlineWidth,d.spokeWidth,...d.matrixOrigin,...d.cell,d.gridTone,d.matrixContrast,d.gridWidth].every(finite)
   ||!['inward','outward','starburst','matrix'].includes(d.kind)||d.frame.some(v=>v<=0)||d.radius<=0||d.cell.some(v=>v<=0)||d.outlineWidth<0||d.matrixContrast<=0||d.matrixContrast>1||d.gridTone<0||d.gridTone>1||d.gridWidth<0||d.spokeWidth<=0||d.featureOpacity<0||d.featureOpacity>1||d.rayFraction<0||d.rayFraction>1
   ||!count||new Set(d.models.map(m=>m.name)).size!==d.models.length||d.models.some(m=>!m.name||m.folds.length!==count||m.folds.some(v=>v!==null&&(!finite(v)||v<=0||v>1))))
-  throw Error('请填写每种算法等量的折；已排名强度须在(0,1]内，未入选用独立选项表示。');
+  throw Error('Provide the same number of folds for each algorithm. Rank strength must be in (0,1] for ranked items. Use a separate option for unselected items.');
  const step=360/(d.models.length*count);
  const folds=d.models.flatMap((model,m)=>model.folds.map((value,f)=>{
   const index=m*count+f,start=d.startAngle+index*step,endAngle=start+step,angle=start+d.rayFraction*step;
@@ -29,7 +29,7 @@ export function infuseGeometry(d:InfuseData){
  const pad=Math.max(d.outlineWidth,d.spokeWidth,d.gridWidth)/2+1,matrix=d.kind==='matrix',star=d.kind==='starburst';
  const endpoints=[{x:d.center[0],y:d.center[1]},...folds.filter(f=>f.importance!==null).map(f=>f.end)];
  const left=(matrix?d.matrixOrigin[0]:star?Math.min(...endpoints.map(p=>p.x)):d.center[0]-d.radius)-pad,top=(matrix?d.matrixOrigin[1]:star?Math.min(...endpoints.map(p=>p.y)):d.center[1]-d.radius)-pad,right=(matrix?d.matrixOrigin[0]+count*d.cell[0]:star?Math.max(...endpoints.map(p=>p.x)):d.center[0]+d.radius)+pad,bottom=(matrix?d.matrixOrigin[1]+d.models.length*d.cell[1]:star?Math.max(...endpoints.map(p=>p.y)):d.center[1]+d.radius)+pad;
- if(![left,top,right,bottom].every(finite))throw Error('排名图形尺寸超出显示范围。');
+ if(![left,top,right,bottom].every(finite))throw Error('Rank glyph exceeds display bounds.');
  const x=Math.min(0,left),y=Math.min(0,top);
  return{folds,matrixClip:{x:d.matrixOrigin[0],y:d.matrixOrigin[1],width:count*d.cell[0],height:d.models.length*d.cell[1]},drawOrder:matrix?[...folds].sort((a,b)=>a.fold-b.fold||a.modelIndex-b.modelIndex):folds,viewBox:[x,y,Math.max(d.frame[0],right)-x,Math.max(d.frame[1],bottom)-y].join(' ')};
 }

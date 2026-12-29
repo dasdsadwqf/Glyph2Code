@@ -1,0 +1,150 @@
+{
+  "designId": "dataquilt-rocket-repeat",
+  "description": {
+    "label": "DataQuilt · Repeated flames",
+    "checkedComponent": "DataQuiltRocketGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "The length of a repeating rocket exhaust pattern represents a planet’s distance from the Sun.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One example planet in the Solar System."
+      },
+      "fields": {
+        "distanceAu": {
+          "evidence": "paper",
+          "meaning": "Planet’s distance from the Sun in this experiment.",
+          "unit": "AU"
+        },
+        "originalEditorCalibration": {
+          "evidence": "unknown",
+          "meaning": "Original editor’s exact drawing scale, clipping region, and texture settings.",
+          "unit": null
+        },
+        "planet": {
+          "evidence": "paper",
+          "meaning": "Planet name.",
+          "unit": null
+        },
+        "unitsPerAu": {
+          "evidence": "implementation",
+          "meaning": "Display scale for reproducing relative exhaust length.",
+          "unit": "Display units/AU"
+        },
+        "zeroLength": {
+          "evidence": "implementation",
+          "meaning": "Display reference for reconstructing exhaust.",
+          "unit": "Display coordinates"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Exhaust length and repeated segments",
+          "evidence": "paper",
+          "fields": [
+            "distanceAu"
+          ],
+          "mapping": "Longer repeated exhaust indicates greater distance. The final patch may be clipped."
+        },
+        {
+          "channel": "Default geometry",
+          "evidence": "implementation",
+          "fields": [
+            "zeroLength",
+            "unitsPerAu"
+          ],
+          "mapping": "The current scale generates exhaust length linearly and clips the last patch to the limit."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "The rocket body design is fixed in this example. The component approximates the repeated decorative pattern.",
+          "role": "Rocket body"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizations",
+          "page": 6,
+          "figure": 9,
+          "pdfSha256": "bac1fe61d71417a70724c57bdc4f87b8285d322117eceaf42aa9132c0ed638d1"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "dataquilt-rocket-repeat",
+        "options": {},
+        "example": {
+          "distanceAu": 1
+        },
+        "encoding": "Represent a planet’s distance from the Sun with a rocket trailing repeated exhaust marks.\nSet total exhaust length to max(0, zeroLength + distanceAu × unitsPerAu) and align the bottom of the body with the start of the exhaust. Repeat exhaust patches at fixed intervals, rounding the count up and clipping the last patch to the exhaust length if needed.\nKeep the body marks, colors, viewport reference axis, and exhaust endpoint alignment fixed. Set patch pitch to body width × .428 and net patch height to body width × .346. Expand the SVG viewport to avoid clipping as the rocket moves upward.\nScope. The repeated exhaust variant in Figure 6. The farther the planet from the Sun, the longer the repeated exhaust strip.",
+        "input": "{ \"distanceAu\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { distanceAu: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use finite nonnegative distances. Retain the sample planet name in the accessible label. Reuse the same shapes at new distances.\",\"fields\":{\"distanceAu\":{\"max\":31,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"At zero distance retain the baseline exhaust length at the current anchor.\"}},\"fields\":{\"distanceAu\":{\"meaning\":\"Example distance from the planet to the Sun\",\"unit\":\"AU\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "distanceAu": {
+            "type": "number",
+            "min": 0,
+            "max": 31
+          }
+        },
+        "constraints": "Use finite nonnegative distances. Retain the sample planet name in the accessible label. Reuse the same shapes at new distances.",
+        "states": {
+          "zero": "At zero distance retain the baseline exhaust length at the current anchor.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "bac1fe61d714-p006-1ec365a84b:6",
+        "referenceSource": {
+          "id": "bac1fe61d714-p006-1ec365a84b:6",
+          "paper": "DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizations",
+          "page": 6,
+          "figure": 9,
+          "panel": "9(b)"
+        },
+        "referenceRectangle": [
+          281,
+          243,
+          309,
+          300
+        ],
+        "bundle": "bundles/4ae3cc2171223133e6c83f1a28e236bad4741a4efd4a48c6918b52ffd3734c66.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "dataquilt-rocket-repeat",
+          "style": {
+            "data": {
+              "planet": "Earth",
+              "frame": [
+                11.2,
+                22.8
+              ],
+              "centerX": 6.25,
+              "bodyWidth": 7.5,
+              "bodyHeight": 11.14,
+              "flameBottom": 21.3,
+              "zeroLength": 6.01,
+              "unitsPerAu": 1.79,
+              "mode": "repeat"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "a3398f69d3a74d6cb15d178ab4bbcc3cf457b66e45db04d33191f684a39df72f",
+        "imageSHA256": "c0a63b2879672e4ac6d6cd2c24892a48384d0b370a55028d70206548d70dceda"
+      }
+    }
+  }
+}

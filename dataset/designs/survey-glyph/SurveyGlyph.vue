@@ -23,7 +23,7 @@ const viewBox = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" aria-label="问卷回答与用时"
+  <svg :viewBox="viewBox" role="img" aria-label="Survey responses and time spent"
     class="survey-glyph">
     <rect width="100%" height="100%" fill="white" />
     <rect v-if="data.shade" v-bind="data.shade" />

@@ -39,7 +39,7 @@ export function validateSplatReferencePublication(data: SplatReferencePublicatio
       data.frame.some((n,i)=>!Number.isInteger(n) || n <= 0 || n > 1024 || n !== frame[i]) ||
       data.radius <= 0 || data.radius > 360 || data.arcWidthScale <= 0 || data.arcWidthScale > 4 ||
       data.sampling[1] <= 0 || data.sampling[3] <= 0 || data.sampling[4] <= 0 || data.sampling[4] > 8 ||
-      data.labelTuning[2] <= .25 || data.labelTuning[2] > 3) throw Error('刊载参考球的投影和采样参数无效。');
+      data.labelTuning[2] <= .25 || data.labelTuning[2] > 3) throw Error('Invalid published reference sphere projection or sampling parameters.');
   return data;
 }
 
@@ -163,7 +163,7 @@ export async function paintSplatReferencePublication(target:HTMLCanvasElement,da
   source.height=nativeHeight;
   const painter=source.getContext('2d',{alpha:false,willReadFrequently:true});
   const output=target.getContext('2d',{alpha:false});
-  if(!painter||!output) throw Error('刊载参考球的画布不可用。');
+  if(!painter||!output) throw Error('Published reference sphere canvas unavailable.');
   const url=URL.createObjectURL(new Blob([splatReferenceMarkup(data)],{type:'image/svg+xml'}));
   try {
     const image=target.ownerDocument.createElement('img');

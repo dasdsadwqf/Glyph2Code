@@ -39,12 +39,12 @@ function recordInput(data: RecordData, frame: Point) {
       !Array.isArray(data.groups) || data.groups.length === 0 || data.groups.length > 12 ||
       !Array.isArray(data.keywords) || data.keywords.length === 0 || data.keywords.length > 8 ||
       !data.keywords.every(validText)) {
-    throw new RangeError('需要有效的总时间点、群体和关键词');
+    throw new RangeError('Specify a valid time point count, groups and keywords');
   }
   const ratios = data.groups.map(({ label, ledTimepoints }) => {
     if (!validText(label) || ledTimepoints !== null && (!Number.isSafeInteger(ledTimepoints) ||
         ledTimepoints < 0 || ledTimepoints > data.totalTimepoints)) {
-      throw new RangeError('群体领先时间点必须在零至总时间点之间');
+      throw new RangeError('Leading time point count must be between zero and the total number of time points');
     }
     return ledTimepoints === null ? null : ledTimepoints / data.totalTimepoints;
   });
@@ -63,12 +63,12 @@ function recordInput(data: RecordData, frame: Point) {
 }
 
 function publishedInput(data: Extract<GlobalLeadLagInput, { inputKind: 'display-proxy' }>) {
-  if (data.record !== null) throw new RangeError('出版窗的原始记录未知');
+  if (data.record !== null) throw new RangeError('Unknown raw record for source window');
   const { plot, barLabels, barRatios, keywords, guide } = data.display;
   if (!Object.values(plot).every(finite) || plot.height <= 0 || plot.width <= 0 || plot.radius < 0 ||
       !Array.isArray(barRatios) || barRatios.length !== barLabels.length || barRatios.length < 1 ||
       barRatios.length > 12 || !barRatios.every(ratio) || !Array.isArray(keywords) || keywords.length > 8) {
-    throw new RangeError('出版柱形图的比例与边界无效');
+    throw new RangeError('Invalid source bar chart scale or bounds');
   }
   return { plot, barLabels, keywords, totalTimepoints: null, guide, ...geometry(plot, barRatios) };
 }
@@ -76,9 +76,9 @@ function publishedInput(data: Extract<GlobalLeadLagInput, { inputKind: 'display-
 export function globalLeadLagGeometry(data: GlobalLeadLagInput) {
   if (!data || !Array.isArray(data.frame) || data.frame.length !== 2 ||
       !data.frame.every(value => finite(value) && value >= 40 && value <= 2048)) {
-    throw new RangeError('无效的 global lead-lag 画布');
+    throw new RangeError('Invalid global lead-lag canvas');
   }
-  if (data.inputKind !== 'record' && data.inputKind !== 'display-proxy') throw new RangeError('无效的输入类型');
+  if (data.inputKind !== 'record' && data.inputKind !== 'display-proxy') throw new RangeError('Invalid input type');
   const view = data.inputKind === 'record' ? recordInput(data.record, data.frame) : publishedInput(data);
   return { ...view, frame: data.frame };
 }

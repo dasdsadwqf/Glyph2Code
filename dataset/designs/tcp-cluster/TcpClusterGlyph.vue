@@ -9,7 +9,7 @@ const id = useId();
 
 <template>
   <svg xmlns="http://www.w3.org/2000/svg" :viewBox="`0 0 ${glyph.frame.join(' ')}`" overflow="hidden"
-    role="img" aria-label="肿瘤控制模型的聚类 glyph" :data-input-kind="data.inputKind">
+    role="img" aria-label="Cluster glyph for tumor control models" :data-input-kind="data.inputKind">
     <rect width="100%" height="100%" fill="white" />
     <g :transform="glyph.nativeToViewport ? `matrix(${glyph.nativeToViewport.join(' ')})` : undefined">
       <defs>

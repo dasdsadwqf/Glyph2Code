@@ -32,7 +32,7 @@ function ensure(x:unknown,m:string):asserts x {
 }
 
 export function motionFitClass(value:number|null,boundary?:'moderate'|'high'):Fit|null {
-  ensure(maybe(value),'速度解释比例须为 0 至 1 或未知。');
+  ensure(maybe(value),'Explained speed fraction must be between 0 and 1 or unknown.');
   if(value===null)return null;
   if(value>=.9)return 'none';
   if(value===.7)return boundary??null;
@@ -41,7 +41,7 @@ export function motionFitClass(value:number|null,boundary?:'moderate'|'high'):Fi
 
 export function motionEnergyClass(value:number|null,thresholds:Point=defaultThresholds):Energy|null {
   ensure(maybe(value)&&point(thresholds)&&thresholds.every(frac)&&thresholds[0]<thresholds[1],
-    '非刚性能比例和两个阈值无效。');
+    'Invalid nonrigid energy fraction or thresholds.');
   if(value===null)return null;
   return value>=thresholds[1]?'large':value>=thresholds[0]?'moderate':'none';
 }
@@ -50,7 +50,7 @@ function ribbonStations(points:readonly Point[]) {
   let length=0;
   const segments=points.slice(1).map((b,i)=>{
     const a=points[i]!,dx=b[0]-a[0],dy=b[1]-a[1],step=Math.hypot(dx,dy),start=length;
-    ensure(step>0,'轨迹连续点必须不同。');
+    ensure(step>0,'Consecutive trajectory points must differ.');
     length+=step;
     return {a,b,start,end:length,nx:-dy/step,ny:dx/step};
   });
@@ -91,9 +91,9 @@ function rawOverlay(path:readonly Point[],travel:number,fit:Fit|null,energy:Ener
 }
 
 export function motionReliabilityGeometry(input:MolecularMotionData) {
-  ensure(input?.inputKind==='record'||input?.inputKind==='display-proxy','输入来源无效。');
+  ensure(input?.inputKind==='record'||input?.inputKind==='display-proxy','Invalid input source.');
   const o=input.inputKind==='record'?input.options:input.display;
-  ensure(o&&point(o.frame)&&o.frame.every(pos),'固定绘制窗无效。');
+  ensure(o&&point(o.frame)&&o.frame.every(pos),'Invalid fixed drawing window.');
   const common={inputKind:input.inputKind,frame:o.frame};
   if(input.inputKind==='display-proxy'){
     const {ribbon,arrows,errorBars,fitClass,energyClass}=input.display;
@@ -102,16 +102,16 @@ export function motionReliabilityGeometry(input:MolecularMotionData) {
       array(arrows)&&arrows.length<=2&&arrows.every(a=>a&&points(a.points,3)&&color(a.fill)&&color(a.outline)&&pos(a.outlineWidth)&&
         lines(a.stripes)&&(!a.shades||array(a.shades)&&a.shades.length<=6&&a.shades.length>=2&&
           a.shades.every((s,i)=>frac(s.offset)&&color(s.color)&&(i===0||s.offset>a.shades![i-1]!.offset))))&&lines(errorBars),
-    '原窗箭、轨迹或可靠性标记无效。');
+    'Invalid source arrow, trajectory or reliability mark.');
     return {...common,ribbon,arrows,errorBars,fitClass,energyClass,travelUnknown:true,fitAmbiguous:false};
   }
   const {record:r,options}=input;
   ensure(r&&points(r.ribbon)&&(r.direction==='forward'||r.direction==='reverse')&&
     maybe(r.arrowTravelRatio)&&maybe(r.explainedVelocityFraction)&&maybe(r.nonRigidEnergyFraction),
-  '轨迹、方向和可靠性比例无效。');
+  'Invalid trajectory, direction or reliability fraction.');
   ensure(pos(options.ribbonWidth)&&pos(options.shaftWidth)&&color(options.color)&&
     (!options.fitBoundary70||options.fitBoundary70==='moderate'||options.fitBoundary70==='high'),
-  '轨迹和箭头样式无效。');
+  'Invalid trajectory or arrow style.');
   const fitClass=motionFitClass(r.explainedVelocityFraction,options.fitBoundary70);
   const energyClass=motionEnergyClass(r.nonRigidEnergyFraction,options.energyThresholds);
   const ribbon:Ribbon={points:r.ribbon,width:options.ribbonWidth,border:nc,

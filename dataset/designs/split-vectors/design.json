@@ -1,0 +1,221 @@
+{
+  "designId": "split-vectors",
+  "description": {
+    "label": "SplitVectors · Component tubes",
+    "checkedComponent": "SplitVectorsGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Axial lengths of the thick outer tube and thin inner tube show the decimal exponent and significand of a vector magnitude, respectively.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One vector and its magnitude in a vector field. The original paper uses spin vectors as an application."
+      },
+      "fields": {
+        "data.reading.coefficient": {
+          "evidence": "paper",
+          "meaning": "Significand of a positive magnitude in scientific notation, in [1, 10).",
+          "unit": "Dimensionless"
+        },
+        "data.reading.direction": {
+          "evidence": "implementation",
+          "meaning": "New records may supply a nonzero two-dimensional screen direction or leave it explicitly empty. The horizontal printed example does not specify a three-dimensional vector direction.",
+          "unit": null
+        },
+        "data.reading.exponent": {
+          "evidence": "paper",
+          "meaning": "Integer decimal exponent of a positive magnitude in scientific notation. It may be positive, zero or negative.",
+          "unit": "Dimensionless"
+        },
+        "data.reading.magnitude": {
+          "evidence": "implementation",
+          "meaning": "New records accept a finite nonnegative magnitude or an unknown state. The component decomposes positive values into normalized significand and exponent.",
+          "unit": null
+        },
+        "data.style.coefficientUnit": {
+          "evidence": "inferred",
+          "meaning": "Axial drawing scale per significand unit estimated from the projected inner tube cap in print.",
+          "unit": "Printed inset pixels per significand unit"
+        },
+        "data.style.exponentUnit": {
+          "evidence": "inferred",
+          "meaning": "Axial drawing scale per exponent unit estimated from the printed outer tube projection.",
+          "unit": "Printed inset pixels per exponent unit"
+        },
+        "sourceEvidence.originalFieldSamples": {
+          "evidence": "unknown",
+          "meaning": "Original vector field sample, location and engineering parameters corresponding to the published example.",
+          "unit": null
+        },
+        "sourceEvidence.physicalUnits": {
+          "evidence": "unknown",
+          "meaning": "Physical units of the quantity in the published example.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Axial length of the thick outer tube",
+          "evidence": "paper",
+          "fields": [
+            "data.reading.exponent",
+            "data.style.exponentUnit"
+          ],
+          "mapping": "For the published positive exponent example, the outer tube's height along the common axis represents the decimal exponent. Ticks on the tube wall mark integer units."
+        },
+        {
+          "channel": "Axial length of the thin inner tube",
+          "evidence": "paper",
+          "fields": [
+            "data.reading.coefficient",
+            "data.style.coefficientUnit"
+          ],
+          "mapping": "The coaxial height of the inner tube represents the normalized significand on a separate scale. The paper's example uses 1.2."
+        },
+        {
+          "channel": "Outer tube length and sign for new records",
+          "evidence": "implementation",
+          "fields": [
+            "data.reading.exponent"
+          ],
+          "mapping": "New records show absolute exponent by outer tube length along the shared axis. Negative exponents add a minus sign. A zero exponent retains a zero marker and the inner tube. The paper confirms negative exponents are supported without specifying the minus sign style used here."
+        },
+        {
+          "channel": "Shared tube axis orientation and magnitude state for new records",
+          "evidence": "implementation",
+          "fields": [
+            "data.reading.direction",
+            "data.reading.magnitude"
+          ],
+          "mapping": "New records rotate both tubes by a two-dimensional screen vector. Zero and unknown magnitudes display 0 and a question mark, respectively, without generating valid numeric tube lengths."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Depth cues and drawing references in the printed example. The paper also discusses other design variants using color and shape.",
+          "role": "Tube grayscale, end-cap perspective and schematic centerline"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "The fixed review frame overlaps only parts of three leaders. These are publication annotations. New data do not inherit them.",
+          "role": "Black printed scale leaders"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Validation of SplitVectors Encoding for Quantitative Visualization of Large-Magnitude-Range Vector Fields",
+          "page": 5,
+          "figure": 3,
+          "pdfSha256": "97f4a7996775d2931524b195421216ebed8af9d1a3cbd4bc3041f184bc1c70cc"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "split-vectors",
+        "options": {},
+        "example": {
+          "coefficient": 1.2,
+          "exponent": 9
+        },
+        "encoding": "Draw two coaxial horizontal tubes on a white 499×103 canvas, initially along the local horizontal axis. The outer tube has axial length 50.4×exponent, radius 53.2, base ellipse depth 39 and front ellipse depth 19. The inner tube has axial length 51.1×coefficient, radius 35.2, base ellipse depth 27.5 and front ellipse depth 24. At each integer unit before the end, draw a front-facing curved tick with depth interpolated linearly from base to tip. Layer the outer tube background, inner tube, outer ticks and cap in that order. Use grayscale constant along each tube's axis, brightening then darkening across its section. The center gray levels are about 204 for the outer tube and 229 for the inner tube. The outer end cap has gray level 192. Add a dark gray guide along the outer tube's centerline. Apply local transforms in sequence, translating to base [44, 58], scaling by [0.958462658621385, 0.8820560642930327] and translating by [-2.287994384765625, -0.4588623046875].\nScope. Fig. 3, p. 5 encodes the significand in scientific notation by the axial length of the thin inner tube and the exponent by the length of the thick outer tube. The authors' example is 1.2×10⁹. Evaluate only the original horizontal orientation and positive exponents. Exclude vertical dimension leaders from the individual glyph. The original physical field's vector orientation and quantity units are unknown.",
+        "input": "{ \"coefficient\": number; \"exponent\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { coefficient: number; exponent: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use a standard scientific notation mantissa and a positive base-ten exponent. Upper bounds fit the fixed frame.\",\"fields\":{\"coefficient\":{\"max\":8.8,\"min\":1,\"type\":\"number\"},\"exponent\":{\"max\":9,\"min\":1,\"type\":\"integer\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Exclude zero exponents and zero magnitudes.\"}},\"fields\":{\"coefficient\":{\"meaning\":\"Scientific notation mantissa.\",\"unit\":\"Relative length units\"},\"exponent\":{\"meaning\":\"Integer base-ten exponent.\",\"unit\":\"Integer exponent\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "coefficient": {
+            "type": "number",
+            "min": 1,
+            "max": 8.8
+          },
+          "exponent": {
+            "type": "integer",
+            "min": 1,
+            "max": 9
+          }
+        },
+        "constraints": "Use a standard scientific notation mantissa and a positive base-ten exponent. Upper bounds fit the fixed frame.",
+        "states": {
+          "zero": "Exclude zero exponents and zero magnitudes.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "97f4a7996775-p005-44c9b5a8b2:1",
+        "referenceSource": {
+          "id": "97f4a7996775-p005-44c9b5a8b2:1",
+          "paper": "Validation of SplitVectors Encoding for Quantitative Visualization of Large-Magnitude-Range Vector Fields",
+          "page": 5,
+          "figure": 3
+        },
+        "referenceRectangle": [
+          19,
+          70,
+          330,
+          134
+        ],
+        "bundle": "bundles/f68fd65140109886de90234c492a63280594168ffc4aa8befee48d0952806a1d.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "split-vectors",
+          "style": {
+            "data": {
+              "inputKind": "publication",
+              "style": {
+                "coefficientUnit": 51.1,
+                "exponentUnit": 50.4,
+                "innerBaseDepth": 27.5,
+                "innerRadius": 35.2,
+                "innerTipDepth": 24,
+                "outerBaseDepth": 39,
+                "outerRadius": 53.2,
+                "outerTipDepth": 19
+              },
+              "sourcePresentation": {
+                "atlasSize": [
+                  499,
+                  103
+                ],
+                "base": [
+                  44,
+                  58
+                ],
+                "frame": [
+                  499,
+                  103
+                ],
+                "guides": [],
+                "position": [
+                  -2.287994384765625,
+                  -0.4588623046875
+                ],
+                "reference": [
+                  0,
+                  0,
+                  499,
+                  103
+                ],
+                "scale": [
+                  0.958462658621385,
+                  0.8820560642930327
+                ]
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "877381feaa85b3f2a0a452ab20dcc07697b57bda6c2d13a1357023fb5f64060f",
+        "imageSHA256": "49db4851fe5246261fc51b32aaf22f409e92e8e9cf5a70343c02ad30afb437bf"
+      }
+    }
+  }
+}

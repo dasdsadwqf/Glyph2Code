@@ -1,0 +1,245 @@
+{
+  "designId": "staging-comparison",
+  "description": {
+    "label": "Tumor staging · Model comparison",
+    "checkedComponent": "StagingGlyph.vue",
+    "verifiedInstances": 27,
+    "semantics": {
+      "summary": "Equal-angle sectors compare node states under two calculation conditions of a tumor staging model.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One patient state node in a staging Bayesian network."
+      },
+      "fields": {
+        "centerRatio": {
+          "evidence": "observed",
+          "meaning": "Display size of the center disk relative to the outer ring.",
+          "unit": "Proportion"
+        },
+        "centerStyle": {
+          "evidence": "paper",
+          "meaning": "Presence of a center mark or cutout. A translucent blue disk identifies a value set from the clinical record.",
+          "unit": null
+        },
+        "sectors[].clinical": {
+          "evidence": "paper",
+          "meaning": "When supplied, the result conditioned on clinical records. Fig. 6 readings come from the printed example.",
+          "unit": "Probability in 0–1"
+        },
+        "sectors[].display": {
+          "evidence": "observed",
+          "meaning": "Radial position proxy read from the black fill in the overview.",
+          "unit": "Display radius fraction 0–1"
+        },
+        "sectors[].estimated": {
+          "evidence": "paper",
+          "meaning": "When supplied, the distribution inferred by the model itself. Fig. 6 retains the printed rounded data.",
+          "unit": "Probability in 0–1"
+        },
+        "sectors[].state": {
+          "evidence": "paper",
+          "meaning": "Discrete states corresponding to sectors, such as M0, M1 or T categories in Fig. 6.",
+          "unit": null
+        },
+        "sourceEvidence.originalModel": {
+          "evidence": "unknown",
+          "meaning": "Original model, unrounded distributions and original probability tables for overview nodes.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Equal-angle sectors for discrete states",
+          "evidence": "paper",
+          "fields": [
+            "sectors[].state"
+          ],
+          "mapping": "Each direction is assigned to one state."
+        },
+        {
+          "channel": "Black sector fill",
+          "evidence": "paper",
+          "fields": [
+            "sectors[].display"
+          ],
+          "mapping": "In the paper, black indicates close agreement between the two results. By default, agreement must exceed 90%. Only the visible fraction of black is retained."
+        },
+        {
+          "channel": "Blue and yellow radial fills",
+          "evidence": "paper",
+          "fields": [
+            "sectors[].clinical",
+            "sectors[].estimated"
+          ],
+          "mapping": "Blue denotes a run using clinical TNM and yellow one using model-computed TNM. State distribution values determine the visible colored fills."
+        },
+        {
+          "channel": "Translucent blue center disk",
+          "evidence": "paper",
+          "fields": [
+            "centerStyle",
+            "centerRatio"
+          ],
+          "mapping": "Indicates information supplied by the clinical record in the first run."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Locate sectors or connect to the model view. External node names, interactive thresholds and legend lie outside the individual component.",
+          "role": "Outer ring, radial dividers and surrounding labels"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual Verification of Cancer Staging for Therapy Decision Support",
+          "page": 6,
+          "figure": 3,
+          "pdfSha256": "9082b6073af1d98c2756f3075c9c0b96703a07423c640d5fcac06f29b9bd561a"
+        },
+        {
+          "paper": "Visual Verification of Cancer Staging for Therapy Decision Support",
+          "page": 7,
+          "figure": 6,
+          "pdfSha256": "9082b6073af1d98c2756f3075c9c0b96703a07423c640d5fcac06f29b9bd561a"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "staging-comparison",
+        "options": {},
+        "example": {
+          "sectors": [
+            {
+              "state": "M0",
+              "clinical": 1.0,
+              "estimated": 0.871
+            },
+            {
+              "state": "M1",
+              "clinical": 0.0,
+              "estimated": 0.129
+            }
+          ]
+        },
+        "encoding": "Compare node states under two computational conditions of a tumor staging model using equal-angle sectors.\nAssign each state a semicircle of equal angular span. Use clinical×R for blue and estimated×R for yellow. Layer yellow above blue in each sector. Adjust the radial values independently for each condition.\nUse the two-color branch of Fig. 6(b), crop 363×369, R=175.5529 and sectors clockwise from 12 o'clock. The translucent blue center disk indicates the observations in the clinical setting. Other mapped instances of this design show the black agreement overview. Render only the two-color low-agreement mode of Fig. 6(b). The paper also has a black high-agreement branch and an adjustable threshold.\nScope. The blue-yellow M0/M1 comparison in Fig. 6(b). Blue represents a run with known clinical staging and yellow a run with staging calculated from observations. Retain the two-color branch below the high-agreement threshold.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[179.8,182.2221],\"radius\":175.5529}. The public example uses viewBox 0 0 363 369. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"sectors\": [{ \"state\": \"M0\"; \"clinical\": number; \"estimated\": number }, { \"state\": \"M1\"; \"clinical\": number; \"estimated\": number }] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { sectors: [{state:\"M0\"; clinical:number; estimated:number}, {state:\"M1\"; clinical:number; estimated:number}] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Normalize the two distributions over M0 and M1 separately. Use the colored variant for substantial disagreement in Fig. 6(b). For M0, the probability conditioned on clinical records ranges from 0.98 to 1 and the inferred probability from 0 to 0.875.\",\"fields\":{\"sectors\":{\"items\":[{\"fields\":{\"clinical\":{\"max\":1,\"min\":0.98,\"type\":\"number\"},\"estimated\":{\"max\":0.875,\"min\":0,\"type\":\"number\"},\"state\":{\"type\":\"enum\",\"values\":[\"M0\"]}},\"type\":\"object\"},{\"fields\":{\"clinical\":{\"max\":0.02,\"min\":0,\"type\":\"number\"},\"estimated\":{\"max\":1,\"min\":0.125,\"type\":\"number\"},\"state\":{\"type\":\"enum\",\"values\":[\"M1\"]}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"referenceGuard\":\"staging-comparison\",\"states\":{\"empty\":\"An empty distribution has no model interpretation.\",\"missing\":\"Both values are required per slot.\",\"null\":\"Never set an unmeasured probability to zero.\",\"zero\":\"Zero state probability removes the corresponding colored sector.\"}},\"fields\":{\"sectors\":{\"meaning\":\"Two distributions over the two metastasis states. The clinical field gives results conditioned on clinical records, and estimated gives results under model-inferred conditions.\",\"unit\":\"Probability in 0–1\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "sectors": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "state": {
+                    "type": "enum",
+                    "values": [
+                      "M0"
+                    ]
+                  },
+                  "clinical": {
+                    "type": "number",
+                    "min": 0.98,
+                    "max": 1
+                  },
+                  "estimated": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.875
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "state": {
+                    "type": "enum",
+                    "values": [
+                      "M1"
+                    ]
+                  },
+                  "clinical": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.02
+                  },
+                  "estimated": {
+                    "type": "number",
+                    "min": 0.125,
+                    "max": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Normalize the two distributions over M0 and M1 separately. Use the colored variant for substantial disagreement in Fig. 6(b). For M0, the probability conditioned on clinical records ranges from 0.98 to 1 and the inferred probability from 0 to 0.875.",
+        "states": {
+          "zero": "Zero state probability removes the corresponding colored sector.",
+          "null": "Never set an unmeasured probability to zero.",
+          "missing": "Both values are required per slot.",
+          "empty": "An empty distribution has no model interpretation."
+        },
+        "referenceGuard": "staging-comparison"
+      },
+      "reference": {
+        "frozenAnchor": "9082b6073af1-p007-a9b13d708e:2",
+        "referenceSource": {
+          "id": "9082b6073af1-p007-a9b13d708e:2",
+          "paper": "Visual Verification of Cancer Staging for Therapy Decision Support",
+          "page": 7,
+          "figure": 6,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          87.78,
+          206.745,
+          238.887,
+          360.745
+        ],
+        "bundle": "bundles/ed9a14f6f32538baaebbbe9011703a6461e98e98104c24cdb7781337a58a842e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "staging-comparison",
+          "style": {
+            "data": {
+              "panel": "comparison",
+              "reference": [
+                19,
+                464,
+                363,
+                369
+              ],
+              "atlasSize": [
+                1149,
+                846
+              ],
+              "center": [
+                179.8,
+                182.2221
+              ],
+              "radius": 175.5529,
+              "mode": "comparison",
+              "centerStyle": "observed",
+              "centerRatio": 0.33,
+              "ringArrow": false
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "403d4353f78003db3d41b43f197de4d7dc128a502da1df62c6693fe70c36823d",
+        "imageSHA256": "a8f587236a8e660244179df1786ea41212da819673b0d4f065ef9f5ec053245f"
+      }
+    }
+  }
+}

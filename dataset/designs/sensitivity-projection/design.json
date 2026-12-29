@@ -1,0 +1,364 @@
+{
+  "designId": "sensitivity-projection",
+  "description": {
+    "label": "GSS · Sensitivity projection",
+    "checkedComponent": "SensitivityProjectionGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "Project high-dimensional subspace sensitivities onto a common two-dimensional scatterplot. Lines and fans show direction, and stars show gradient magnitudes by subspace.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One projected data point in a generalized sensitivity scatterplot and its derivatives for one or more selected subspaces."
+      },
+      "fields": {
+        "data.display.annotation": {
+          "evidence": "observed",
+          "meaning": "The double-headed scale and magnitude text inside the third window explain radial distance.",
+          "unit": null
+        },
+        "data.display.center": {
+          "evidence": "observed",
+          "meaning": "Center of the plotted point in the original illustration.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.radius": {
+          "evidence": "observed",
+          "meaning": "Display radius of the original point marker.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.rays[]": {
+          "evidence": "observed",
+          "meaning": "Position, color and width of each stroke in the original line or fan.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.vertices[]": {
+          "evidence": "observed",
+          "meaning": "Sector or star vertices in the original illustration. Do not infer the original derivatives from schematic angles or lengths.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.options.axisStart": {
+          "evidence": "implementation",
+          "meaning": "Display angle of the first star axis.",
+          "unit": "Degrees"
+        },
+        "data.options.directionRadius": {
+          "evidence": "implementation",
+          "meaning": "Half-length of the direction line or common ray length of the directional fan.",
+          "unit": "SVG pixels"
+        },
+        "data.options.magnitudeScale": {
+          "evidence": "implementation",
+          "meaning": "Common scale converting star magnitudes to radial lengths.",
+          "unit": "SVG pixels per unit of magnitude"
+        },
+        "data.options.xDomain": {
+          "evidence": "implementation",
+          "meaning": "Display domain for the projected horizontal coordinate.",
+          "unit": null
+        },
+        "data.options.yDomain": {
+          "evidence": "implementation",
+          "meaning": "Display domain for the projected vertical coordinate. Larger values appear higher.",
+          "unit": null
+        },
+        "data.record.point": {
+          "evidence": "paper",
+          "meaning": "Data point already projected into two dimensions.",
+          "unit": null
+        },
+        "data.record.sensitivities[].id": {
+          "evidence": "paper",
+          "meaning": "Subspace identifier for comparison. Z denotes the reference variable outside the projection.",
+          "unit": null
+        },
+        "data.record.sensitivities[].vector": {
+          "evidence": "paper",
+          "meaning": "Two-dimensional sensitivity derivative (u,v) precomputed by the caller. Individual numeric values are unavailable in the source window.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Center point position",
+          "evidence": "paper",
+          "fields": [
+            "data.record.point",
+            "data.display.center"
+          ],
+          "mapping": "The center marks the projected location in the two-dimensional scatterplot."
+        },
+        {
+          "channel": "Orientation of the line through the center",
+          "evidence": "paper",
+          "fields": [
+            "data.record.sensitivities[].vector",
+            "data.options.directionRadius",
+            "data.display.rays[]"
+          ],
+          "mapping": "The direction of a single subspace's projected derivative determines the slope of the unit line through the center."
+        },
+        {
+          "channel": "Ray directions in the fan",
+          "evidence": "paper",
+          "fields": [
+            "data.record.sensitivities[].vector",
+            "data.options.directionRadius",
+            "data.display.rays[]"
+          ],
+          "mapping": "Each projected derivative determines a ray from the center. The paper normalizes fan rays individually in its comparison of fans and stars."
+        },
+        {
+          "channel": "Radial distance in the star",
+          "evidence": "paper",
+          "fields": [
+            "data.record.sensitivities[].id",
+            "data.record.sensitivities[].vector",
+            "data.options.magnitudeScale",
+            "data.options.axisStart",
+            "data.display.vertices[]"
+          ],
+          "mapping": "Evenly spaced axes follow subspace order. Radius is proportional to the magnitude of the corresponding two-dimensional derivative."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Printed formula symbols, magnitude scale and projection workflow at left are explanatory. New records take projected quantities directly.",
+          "role": "Mathematical callouts and processing workflow"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "The pale gray area in the original illustration helps trace fan or star boundaries. New records use the monochrome fan allowed by the paper.",
+          "role": "Gray area"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The printed positions and lengths in Fig. 10 are illustrative. Original values, distance scale and gradients were not published.",
+          "role": "Original point observations and exact derivatives"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "The Generalized Sensitivity Scatterplot",
+          "page": 9,
+          "figure": 10
+        },
+        {
+          "paper": "The Generalized Sensitivity Scatterplot",
+          "page": 9
+        },
+        {
+          "paper": "The Generalized Sensitivity Scatterplot",
+          "page": 10
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "sensitivity-projection",
+        "propsType": "{ record: { \"point\": [number, number]; \"sensitivities\": Array<{ \"id\": \"Z1\"; \"vector\": [number, number] | null }> } | null; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "point": [
+              4.914337158203125,
+              5.540316263834636
+            ],
+            "sensitivities": [
+              {
+                "id": "Z1",
+                "vector": [
+                  1,
+                  0.6666667244992852
+                ]
+              }
+            ]
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Only the single-line input of Fig. 10 is covered. The multiline fan and magnitude star are separate configurations of this component.",
+          "fields": {
+            "record": {
+              "fields": {
+                "point": {
+                  "items": [
+                    {
+                      "max": 10,
+                      "min": 0,
+                      "type": "number"
+                    },
+                    {
+                      "max": 10,
+                      "min": 0,
+                      "type": "number"
+                    }
+                  ],
+                  "type": "tuple"
+                },
+                "sensitivities": {
+                  "items": {
+                    "fields": {
+                      "id": {
+                        "type": "enum",
+                        "values": [
+                          "Z1"
+                        ]
+                      },
+                      "vector": {
+                        "items": [
+                          {
+                            "max": 3,
+                            "min": -3,
+                            "type": "number"
+                          },
+                          {
+                            "max": 3,
+                            "min": -3,
+                            "type": "number"
+                          }
+                        ],
+                        "nullable": true,
+                        "type": "tuple"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "maxItems": 1,
+                  "minItems": 0,
+                  "type": "array"
+                }
+              },
+              "nullable": true,
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "An empty vector list means no directional entries.",
+            "missing": "Require point and sensitivity fields.",
+            "null": "Use explicit null for unknown vectors or records.",
+            "zero": "Zero vectors omit direction lines."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "A projected point in two dimensions and one sensitivity vector.",
+            "unit": "Relative coordinates"
+          }
+        },
+        "encoding": "Line variant. Use a 180×180 canvas with point center (60+6x,120−6y), radius 14.658 and line width 5.864. Use #221f1f for the point and line. Normalize a nonzero vector (u,v) and use screen direction (u,−v). Extend the line by 52.85 on each side of the point. Multiplying the vector by any nonzero constant preserves the same line. Draw only the point for a zero or unknown vector. Show a centered question mark if the entire record is missing. Include fixed padding to accommodate complete direction lines in the tests.\nScope. The single line at upper right in Fig. 10, p. 9 of Chan et al. The point marks projected two-dimensional coordinates. The fixed-length bidirectional line shows the axial orientation of the two-dimensional projection derivative. The remaining mathematical annotation on the left of the crop is explanatory text. The public input gives relative position and slope from the printed figure. The original data and derivative sign and magnitude are unknown.\nThe following rendering rules take precedence over the summary. An unknown record is an exception. Use 0 0 168 168 and draw only a size-18 ? centered at (84,90). Otherwise use the 180×180 base frame. If geometry exceeds it, allow an extra 1 beyond the point's outer edge and beyond half the stroke width at both line endpoints, rounding each bound outward to expand the frame."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "point": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 10
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 10
+                  }
+                ]
+              },
+              "sensitivities": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 1,
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "enum",
+                      "values": [
+                        "Z1"
+                      ]
+                    },
+                    "vector": {
+                      "type": "tuple",
+                      "items": [
+                        {
+                          "type": "number",
+                          "min": -3,
+                          "max": 3
+                        },
+                        {
+                          "type": "number",
+                          "min": -3,
+                          "max": 3
+                        }
+                      ],
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            },
+            "nullable": true
+          }
+        },
+        "constraints": "Only the single-line input of Fig. 10 is covered. The multiline fan and magnitude star are separate configurations of this component.",
+        "states": {
+          "zero": "Zero vectors omit direction lines.",
+          "null": "Use explicit null for unknown vectors or records.",
+          "missing": "Require point and sensitivity fields.",
+          "empty": "An empty vector list means no directional entries."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "50d879ca0371-p009-9db9c2b2be:1",
+        "referenceSource": {
+          "id": "50d879ca0371-p009-9db9c2b2be:1",
+          "paper": "The Generalized Sensitivity Scatterplot",
+          "page": 9,
+          "figure": 10
+        },
+        "referenceRectangle": [
+          849,
+          36,
+          912,
+          82
+        ],
+        "bundle": "bundles/f944e76be5d98766b46af8a5d0450867281a53f4f9cbda6efbeeae445081ab30.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "sensitivity-projection",
+          "style": {
+            "frame": [
+              180,
+              180
+            ],
+            "radius": 14.65802001953125,
+            "ink": "#221f1f",
+            "stroke": 5.863999843597412,
+            "halfLength": 52.85017083274469
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "dc30e6ad79634895eb06306ae3271d39fdad40782418aa2818d4b7429cd5113e",
+        "imageSHA256": "86f8836eb46b60541d131bc9634f28cbddf89215faa81cc1d93d671ebd8b11bb",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

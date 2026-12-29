@@ -1,0 +1,214 @@
+{
+  "designId": "chartseer-summary",
+  "description": {
+    "label": "ChartSeer · Chart summary",
+    "checkedComponent": "ChartSeerGlyph.vue",
+    "verifiedInstances": 36,
+    "semantics": {
+      "summary": "Summary of an analytical chart. The central letter identifies its mark, ring colors indicate variables, and a corner badge gives the author ID.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One chart specification or recommendation on the collaborative exploration page."
+      },
+      "fields": {
+        "data.author": {
+          "evidence": "observed",
+          "meaning": "Author ID or x visible in the original badge. Actual user identities and the attribution of x in each window are unknown.",
+          "unit": "Identifier"
+        },
+        "data.center": {
+          "evidence": "observed",
+          "meaning": "Circle center coordinates within the crop.",
+          "unit": "Layout pixels"
+        },
+        "data.fields": {
+          "evidence": "observed",
+          "meaning": "Palette keys and observed ring order for variables in the screenshot. Retain color keys where full variable names cannot be matched.",
+          "unit": "Category"
+        },
+        "data.frame": {
+          "evidence": "implementation",
+          "meaning": "Display frame width and height.",
+          "unit": "Layout pixels"
+        },
+        "data.mark": {
+          "evidence": "paper",
+          "meaning": "Central chart-type letter. The paper explicitly gives L for a line and P for a point mark.",
+          "unit": "Category"
+        },
+        "data.occluded": {
+          "evidence": "implementation",
+          "meaning": "Enable viewport compensation when the main or neighboring marks overlap the top of the original window.",
+          "unit": null
+        },
+        "data.selected": {
+          "evidence": "observed",
+          "meaning": "Whether to draw an outer black stroke to preserve interface highlighting.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Character",
+          "evidence": "paper",
+          "fields": [
+            "data.mark"
+          ],
+          "mapping": "The central character identifies the chart’s mark type."
+        },
+        {
+          "channel": "Hue and segment count",
+          "evidence": "paper",
+          "fields": [
+            "data.fields"
+          ],
+          "mapping": "Each variable occupies a ring segment in its own color. Divide equally by variable count. Sector angles carry no variable values."
+        },
+        {
+          "channel": "Badge character",
+          "evidence": "paper",
+          "fields": [
+            "data.author"
+          ],
+          "mapping": "An alphanumeric badge gives the author identifier in the source record."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The black outer contour preserves the highlighted mark in the screenshot.",
+          "role": "selection"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Distances between marks, BubbleSets cluster backgrounds, and external field labels belong to the summary view context.",
+          "role": "clustering-context"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "ChartSeer: Interactive Steering Exploratory Visual Analysis With Machine Intelligence",
+          "page": 5,
+          "figure": "5b, 5f"
+        },
+        {
+          "paper": "ChartSeer: Interactive Steering Exploratory Visual Analysis With Machine Intelligence",
+          "page": 8,
+          "figure": 8,
+          "panel": "Summarization View"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "chartseer-summary",
+        "options": {},
+        "example": {
+          "mark": "P",
+          "author": "2",
+          "fields": [
+            "grey",
+            "lightBlue"
+          ]
+        },
+        "encoding": "Use mark for the center character. Write the user code in white inside the lower right black square. Generated charts may use x. Draw two half-rings in input order clockwise from 12 o’clock, leaving a 3° gap at each end of each half-ring. Use center (11.4,11.9), radius 8.2, and ring width 3.15. Use the palette listed in the reference materials. Set a white 31×32 viewBox with fixed Arial typography and badge position. Group colors are grey #797978, orange #f07922, pink #e185a2, red #b41f30, lightBlue #98c2e8, teal #0b7d50, purple #7c4d87, and lime #83ae40.\nScope. The chart summary with two variable colors in Figure 8(a). The central uppercase initial identifies the chart mark and the badge shows a user number or x. Allocate equal angular spans to all fields as in the authors’ sumview.js. Only the variables’ display colors can be read from the original.",
+        "input": "{ \"mark\": \"P\" | \"B\" | \"C\" | \"L\"; \"author\": \"1\" | \"2\" | \"3\" | \"x\"; \"fields\": [\"grey\" | \"orange\" | \"pink\" | \"red\", \"lightBlue\" | \"teal\" | \"purple\" | \"lime\"] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {mark:\"P\"|\"B\"|\"C\"|\"L\";author:\"1\"|\"2\"|\"3\"|\"x\";fields:[string,string]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"The two field slots use a subset of observed colors. Their order determines the left and right segments.\",\"fields\":{\"author\":{\"type\":\"enum\",\"values\":[\"1\",\"2\",\"3\",\"x\"]},\"fields\":{\"items\":[{\"type\":\"enum\",\"values\":[\"grey\",\"orange\",\"pink\",\"red\"]},{\"type\":\"enum\",\"values\":[\"lightBlue\",\"teal\",\"purple\",\"lime\"]}],\"type\":\"tuple\"},\"mark\":{\"type\":\"enum\",\"values\":[\"P\",\"B\",\"C\",\"L\"]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Only the two-field style in Figure 8 is in scope.\"}},\"fields\":{\"author\":{\"meaning\":\"Contributor display code from the source figure.\",\"unit\":\"Code\"},\"fields\":{\"meaning\":\"Ordered field palette keys.\",\"unit\":\"Palette category\"},\"mark\":{\"meaning\":\"Chart mark type code accepted by the original component.\",\"unit\":\"Code\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "mark": {
+            "type": "enum",
+            "values": [
+              "P",
+              "B",
+              "C",
+              "L"
+            ]
+          },
+          "author": {
+            "type": "enum",
+            "values": [
+              "1",
+              "2",
+              "3",
+              "x"
+            ]
+          },
+          "fields": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "enum",
+                "values": [
+                  "grey",
+                  "orange",
+                  "pink",
+                  "red"
+                ]
+              },
+              {
+                "type": "enum",
+                "values": [
+                  "lightBlue",
+                  "teal",
+                  "purple",
+                  "lime"
+                ]
+              }
+            ]
+          }
+        },
+        "constraints": "The two field slots use a subset of observed colors. Their order determines the left and right segments.",
+        "states": {
+          "zero": "Only the two-field style in Figure 8 is in scope.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "5ebbba6ebe0b-p008-50377f488f:1",
+        "referenceSource": {
+          "id": "5ebbba6ebe0b-p008-50377f488f:1",
+          "paper": "ChartSeer: Interactive Steering Exploratory Visual Analysis With Machine Intelligence",
+          "page": 8,
+          "figure": 8,
+          "panel": "Summarization View"
+        },
+        "referenceRectangle": [
+          228,
+          102,
+          254,
+          129
+        ],
+        "bundle": "bundles/f08203f59d77b0ed94a2fbaa202b1f89d8c72ebae15096ad1a525d8b1454a78e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "chartseer-summary",
+          "style": {
+            "data": {
+              "frame": [
+                31,
+                32
+              ],
+              "center": [
+                11.4,
+                11.9
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "5a34cb16883c85751cdc9d7815e0cd18d518d6804fab0a03f652cafa51456f76",
+        "imageSHA256": "0050b04c156e8a83c8b4945b42f3d377f5a79a811d7e7a7238f3b06a72973ef6"
+      }
+    }
+  }
+}

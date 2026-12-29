@@ -4,7 +4,7 @@ const props=defineProps<{data:GoCompassData}>();const result=computed(()=>{try{r
 </script>
 <template>
  <p v-if="result.error" role="status">{{result.error}}</p>
- <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="GO-Compass 基因信息 glyph">
+ <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="GO-Compass gene information glyph">
   <g :transform="result.g!.transform">
    <rect :width="data.body[0]" :height="data.body[1]" :fill="result.g!.background" data-go-size/>
    <rect v-if="result.g!.showBar" v-bind="result.g!.bar" :fill="result.g!.foreground" data-go-presence/>

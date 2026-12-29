@@ -1,0 +1,145 @@
+{
+  "designId": "merge-consistency-member",
+  "description": {
+    "label": "Merge trees · Member consistency",
+    "checkedComponent": "MergeConsistencyGlyph.vue",
+    "verifiedInstances": 7,
+    "semantics": {
+      "summary": "A small blue disk shows the consistency of one vertex in an ensemble member's merge tree relative to the representative tree.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A corresponding vertex with the same label in a member merge tree and the 1-center representative tree."
+      },
+      "fields": {
+        "frame": {
+          "evidence": "implementation",
+          "meaning": "Component's relative drawing extent.",
+          "unit": "Relative display value"
+        },
+        "sourceEvidence.originalConsistency": {
+          "evidence": "unknown",
+          "meaning": "Original interlabel distance vectors, neighborhood parameter δ, actual vertex consistency and original radius domain.",
+          "unit": null
+        },
+        "sourceGeometry.radii": {
+          "evidence": "observed",
+          "meaning": "Displayed blue disk radius recorded in the earlier source comparison.",
+          "unit": "Source pixels"
+        },
+        "values[0]": {
+          "evidence": "observed",
+          "meaning": "Display parameter scaled to the visible disk radius in the fixed crop.",
+          "unit": "Relative display value"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Blue disk radius",
+          "evidence": "paper",
+          "fields": [
+            "values[0]",
+            "sourceGeometry.radii",
+            "frame"
+          ],
+          "mapping": "Radius is proportional to vertex consistency, computed as Gaussian-weighted cosine similarity of distance profiles with matching labels. Higher values indicate greater similarity."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Fixed blue identifies single-member mode. Tree edges and other node links remain in the parent figure.",
+          "role": "Blue category color and tree edges"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "A Structural Average of Labeled Merge Trees for Uncertainty Visualization",
+          "page": 7,
+          "figure": 9,
+          "pdfSha256": "bda1f706a44e9740e3c74c5680d5e952603269bac3c0f8ad246cfee9c273ce5c"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "merge-consistency-member",
+        "options": {},
+        "example": {
+          "values": [
+            0.330019
+          ]
+        },
+        "encoding": "Draw an isolated vertex mark from an ensemble member's tree in the left column of Fig. 9. The reference metric is the consistency of this member node with the identically labeled node in the 1-center. Blue disk radius is proportional to consistency. The input is the display radius after conversion to common radius units. Use blue #367eb8 with outline #333 and a fixed center. Omit the disk for zero. The paper gives no original consistency value for this member. The public example estimates it from the blue disk radius. Adjacent tree edges are outside the vertex mark.\nThe following rendering rules take precedence over the summary. Center at the origin with stroke width 0.041252. The public example uses viewBox -0.577778 -0.577778 1.155556 1.155556. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"values\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: [number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"One finite value. Cap sampling at the frozen frame radius divided by 1.025 to avoid automatic expansion outside the range.\",\"fields\":{\"values\":{\"items\":{\"max\":0.5636858536585366,\"min\":0,\"type\":\"number\"},\"maxItems\":1,\"minItems\":1,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject empty arrays or records.\",\"missing\":\"Reject missing values field.\",\"null\":\"Reject null values and empty elements.\",\"zero\":\"Skip a circle of radius 0.\"}},\"fields\":{\"values\":{\"meaning\":\"The only entry is the displayed consistency radius for this member's vertex\",\"unit\":\"Normalized radius\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 0.5636858536585366
+            }
+          }
+        },
+        "constraints": "One finite value. Cap sampling at the frozen frame radius divided by 1.025 to avoid automatic expansion outside the range.",
+        "states": {
+          "zero": "Skip a circle of radius 0.",
+          "null": "Reject null values and empty elements.",
+          "missing": "Reject missing values field.",
+          "empty": "Reject empty arrays or records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "bda1f706a44e-p007-e928c525d6:1",
+        "referenceSource": {
+          "id": "bda1f706a44e-p007-e928c525d6:1",
+          "paper": "A Structural Average of Labeled Merge Trees for Uncertainty Visualization",
+          "page": 7,
+          "figure": 9
+        },
+        "referenceRectangle": [
+          79,
+          18,
+          105,
+          44
+        ],
+        "bundle": "bundles/d94dce9bf09bcfeaa32d26764049d6e22a218a72c61d83128921eb5d39f75987.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "merge-consistency-member",
+          "style": {
+            "mode": "member",
+            "figure": 9,
+            "values": [
+              0.330019
+            ],
+            "frame": 0.577778,
+            "sourceGeometry": {
+              "center": [
+                169.21,
+                25.575
+              ],
+              "radii": [
+                16.0
+              ],
+              "medianColorError": 0.0
+            },
+            "outline": 0.041252
+          },
+          "options": {}
+        },
+        "localAssets": [],
+        "contractSHA256": "76a6f8af46f22aca8a86f9c35c2e446045d565b340e3eaf9aa4d8754c8a9c6d0",
+        "imageSHA256": "ee10efe2de25408e1fae15fe5679194c17879815b851cb2b75986bad54a9a058"
+      }
+    }
+  }
+}

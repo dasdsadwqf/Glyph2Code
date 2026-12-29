@@ -19,7 +19,7 @@ watch(()=>props.data,data=>{
 
 <template>
   <svg v-if="model" :viewBox="'0 0 '+model.frame.join(' ')" style="overflow:hidden" role="img"
-       aria-label="小组讨论参与、互动和主题构成" :data-input-kind="model.inputKind" :data-grouptrack-variant="model.variant">
+       aria-label="Group discussion participation, interaction and topic composition" :data-input-kind="model.inputKind" :data-grouptrack-variant="model.variant">
     <rect :width="model.frame[0]" :height="model.frame[1]" fill="#fff" />
     <polyline v-if="model.spiral" :points="xy(groupTrackSpiral(model.center,model.spiral))" fill="none"
       :stroke="model.spiral.color" :stroke-width="model.spiral.width" data-grouptrack-role="spiral-duration" />

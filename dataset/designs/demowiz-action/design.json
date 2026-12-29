@@ -1,0 +1,627 @@
+{
+  "designId": "demowiz-action",
+  "description": {
+    "label": "DemoWiz · Input actions and location cues",
+    "checkedComponent": "DemoWizActionGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "Mouse event symbols and movement guidance arrows guide demonstration reenactment.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One input action or a gaze cue from the current action to the next."
+      },
+      "fields": {
+        "options.guideThresholds": {
+          "evidence": "implementation",
+          "meaning": "Distance thresholds for nearly coincident and distant positions in new records.",
+          "unit": "px"
+        },
+        "originalEvents": {
+          "evidence": "unknown",
+          "meaning": "Actual input events, times, and trajectories.",
+          "unit": null
+        },
+        "originalThresholds": {
+          "evidence": "unknown",
+          "meaning": "Exact distance thresholds used in the authors’ screenshots.",
+          "unit": null
+        },
+        "record.at": {
+          "evidence": "paper",
+          "meaning": "Event position in the viewport.",
+          "unit": "px"
+        },
+        "record.delta": {
+          "evidence": "implementation",
+          "meaning": "Direction and magnitude of scroll displacement.",
+          "unit": "px"
+        },
+        "record.from": {
+          "evidence": "paper",
+          "meaning": "Starting point of a drag or guidance cue.",
+          "unit": "px"
+        },
+        "record.kind": {
+          "evidence": "paper",
+          "meaning": "Single click, double click, drag, scroll, or movement guidance.",
+          "unit": null
+        },
+        "record.nextTimestamp": {
+          "evidence": "implementation",
+          "meaning": "Next event timestamp.",
+          "unit": null
+        },
+        "record.timestamp": {
+          "evidence": "implementation",
+          "meaning": "Event timestamp. The caller maintains consistent units.",
+          "unit": null
+        },
+        "record.to": {
+          "evidence": "paper",
+          "meaning": "Endpoint of a drag or guidance cue.",
+          "unit": "px"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Concentric rings, cross, and color",
+          "evidence": "paper",
+          "fields": [
+            "record.kind",
+            "record.at"
+          ],
+          "mapping": "A target marks the mouse click position. Color and ring style can distinguish single clicks from double clicks."
+        },
+        {
+          "channel": "Dynamic arrow position and orientation",
+          "evidence": "paper",
+          "fields": [
+            "record.kind",
+            "record.from",
+            "record.to",
+            "record.at",
+            "record.delta"
+          ],
+          "mapping": "A drag arrow links its endpoints. A scroll arrow shows scroll direction."
+        },
+        {
+          "channel": "Guidance arrow layout",
+          "evidence": "paper",
+          "fields": [
+            "record.from",
+            "record.to",
+            "options.guideThresholds"
+          ],
+          "mapping": "Differences in successive event positions distinguish distant, nearby, and nearly coincident forms."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "A–C in Figure 4 are printed annotations. The screen recording background belongs to the demonstration interface.",
+          "role": "Panel letters and screen recording"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "DemoWiz: re-performing software demonstrations for a live presentation",
+          "page": 4,
+          "figure": 3,
+          "pdfSha256": "b89a7a6f294153ea3d8d967477c1d00dbb3c531aa32a28beeb6cd29ffbb01dea"
+        },
+        {
+          "paper": "DemoWiz: re-performing software demonstrations for a live presentation",
+          "page": 5,
+          "figure": 4,
+          "pdfSha256": "b89a7a6f294153ea3d8d967477c1d00dbb3c531aa32a28beeb6cd29ffbb01dea"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "demowiz-action",
+        "propsType": "{ record: { \"at\": [number, number] | null; \"kind\": \"click\" | \"double-click\"; \"timestamp\"?: number | null } | { \"at\": [number, number] | null; \"delta\": [number, number] | null; \"kind\": \"scroll\"; \"timestamp\"?: number | null } | { \"from\": [number, number] | null; \"to\": [number, number] | null; \"kind\": \"drag\"; \"timestamp\"?: number | null } | { \"from\": [number, number] | null; \"to\": [number, number] | null; \"kind\": \"guide\"; \"timestamp\"?: number | null; \"nextTimestamp\"?: number | null }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "from": [
+              243.78002328931026,
+              138.27104325011575
+            ],
+            "to": [
+              317.7382989603289,
+              127.05225897402231
+            ],
+            "kind": "guide",
+            "timestamp": 86.89918566193234,
+            "nextTimestamp": null
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Clicks require at, scrolling requires at and delta, and dragging and follow-up guidance require from and to. Set unknown coordinates explicitly to null. Only follow-up guidance uses nextTimestamp, which must be at least timestamp when both are known.",
+          "fields": {
+            "record": {
+              "type": "union",
+              "variants": [
+                {
+                  "fields": {
+                    "at": {
+                      "items": [
+                        {
+                          "max": 400,
+                          "min": 0,
+                          "type": "number"
+                        },
+                        {
+                          "max": 400,
+                          "min": 0,
+                          "type": "number"
+                        }
+                      ],
+                      "nullable": true,
+                      "type": "tuple"
+                    },
+                    "kind": {
+                      "type": "enum",
+                      "values": [
+                        "click",
+                        "double-click"
+                      ]
+                    },
+                    "timestamp": {
+                      "max": 120,
+                      "min": 0,
+                      "nullable": true,
+                      "optional": true,
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "fields": {
+                    "at": {
+                      "items": [
+                        {
+                          "max": 400,
+                          "min": 0,
+                          "type": "number"
+                        },
+                        {
+                          "max": 400,
+                          "min": 0,
+                          "type": "number"
+                        }
+                      ],
+                      "nullable": true,
+                      "type": "tuple"
+                    },
+                    "delta": {
+                      "items": [
+                        {
+                          "max": 100,
+                          "min": -100,
+                          "type": "number"
+                        },
+                        {
+                          "max": 100,
+                          "min": -100,
+                          "type": "number"
+                        }
+                      ],
+                      "nullable": true,
+                      "type": "tuple"
+                    },
+                    "kind": {
+                      "type": "enum",
+                      "values": [
+                        "scroll"
+                      ]
+                    },
+                    "timestamp": {
+                      "max": 120,
+                      "min": 0,
+                      "nullable": true,
+                      "optional": true,
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "fields": {
+                    "from": {
+                      "items": [
+                        {
+                          "max": 400,
+                          "min": 0,
+                          "type": "number"
+                        },
+                        {
+                          "max": 400,
+                          "min": 0,
+                          "type": "number"
+                        }
+                      ],
+                      "nullable": true,
+                      "type": "tuple"
+                    },
+                    "kind": {
+                      "type": "enum",
+                      "values": [
+                        "drag"
+                      ]
+                    },
+                    "timestamp": {
+                      "max": 120,
+                      "min": 0,
+                      "nullable": true,
+                      "optional": true,
+                      "type": "number"
+                    },
+                    "to": {
+                      "items": [
+                        {
+                          "max": 400,
+                          "min": 0,
+                          "type": "number"
+                        },
+                        {
+                          "max": 400,
+                          "min": 0,
+                          "type": "number"
+                        }
+                      ],
+                      "nullable": true,
+                      "type": "tuple"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "fields": {
+                    "from": {
+                      "items": [
+                        {
+                          "max": 400,
+                          "min": 0,
+                          "type": "number"
+                        },
+                        {
+                          "max": 400,
+                          "min": 0,
+                          "type": "number"
+                        }
+                      ],
+                      "nullable": true,
+                      "type": "tuple"
+                    },
+                    "kind": {
+                      "type": "enum",
+                      "values": [
+                        "guide"
+                      ]
+                    },
+                    "nextTimestamp": {
+                      "max": 120,
+                      "min": 0,
+                      "nullable": true,
+                      "optional": true,
+                      "type": "number"
+                    },
+                    "timestamp": {
+                      "max": 120,
+                      "min": 0,
+                      "nullable": true,
+                      "optional": true,
+                      "type": "number"
+                    },
+                    "to": {
+                      "items": [
+                        {
+                          "max": 400,
+                          "min": 0,
+                          "type": "number"
+                        },
+                        {
+                          "max": 400,
+                          "min": 0,
+                          "type": "number"
+                        }
+                      ],
+                      "nullable": true,
+                      "type": "tuple"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "referenceGuard": "demowiz-action",
+          "states": {
+            "empty": "Reject empty events.",
+            "missing": "Each event type requires its specified coordinate keys.",
+            "null": "Set unspecified valid positions explicitly to null to mark them as unknown.",
+            "zero": "The screen origin is valid."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "One interaction event defined by type and corresponding screen coordinates.",
+            "unit": "Pixels and relative time"
+          }
+        },
+        "encoding": "Use event position and direction to construct mouse action marks for a screen tutorial.\nSingle and double clicks use targets. A drag points from start to end. A scroll uses an arrow along its direction vector. Guidance layout depends on distance thresholds.\nReconstruct vectors from events within the frame. Published leader lines and handwritten numbers are external annotations. Evaluate complete event marks in common fixed screen coordinates with fixed padding. The publication preview retains the original viewport.\nAdditional rendering rules. Use shared viewport (−90,−90,580,580). Compute guidance distance as the Euclidean distance between endpoints. Use a same-location loop at distance ≤8, long-range guidance at ≥93, and short-range guidance in between.\nThe following rendering rules take precedence over the summary. Do not invent coordinates when required positioning data are missing. Timestamps do not determine target shape. The public example uses viewBox -90 -90 580 580. Apply any specified data-dependent frame expansion."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "object",
+                "fields": {
+                  "at": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 400
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 400
+                      }
+                    ],
+                    "nullable": true
+                  },
+                  "kind": {
+                    "type": "enum",
+                    "values": [
+                      "click",
+                      "double-click"
+                    ]
+                  },
+                  "timestamp": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 120,
+                    "nullable": true,
+                    "optional": true
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "at": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 400
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 400
+                      }
+                    ],
+                    "nullable": true
+                  },
+                  "delta": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": -100,
+                        "max": 100
+                      },
+                      {
+                        "type": "number",
+                        "min": -100,
+                        "max": 100
+                      }
+                    ],
+                    "nullable": true
+                  },
+                  "kind": {
+                    "type": "enum",
+                    "values": [
+                      "scroll"
+                    ]
+                  },
+                  "timestamp": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 120,
+                    "nullable": true,
+                    "optional": true
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "from": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 400
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 400
+                      }
+                    ],
+                    "nullable": true
+                  },
+                  "to": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 400
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 400
+                      }
+                    ],
+                    "nullable": true
+                  },
+                  "kind": {
+                    "type": "enum",
+                    "values": [
+                      "drag"
+                    ]
+                  },
+                  "timestamp": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 120,
+                    "nullable": true,
+                    "optional": true
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "from": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 400
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 400
+                      }
+                    ],
+                    "nullable": true
+                  },
+                  "to": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 400
+                      },
+                      {
+                        "type": "number",
+                        "min": 0,
+                        "max": 400
+                      }
+                    ],
+                    "nullable": true
+                  },
+                  "kind": {
+                    "type": "enum",
+                    "values": [
+                      "guide"
+                    ]
+                  },
+                  "timestamp": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 120,
+                    "nullable": true,
+                    "optional": true
+                  },
+                  "nextTimestamp": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 120,
+                    "nullable": true,
+                    "optional": true
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "states": {
+          "zero": "The screen origin is valid.",
+          "null": "Set unspecified valid positions explicitly to null to mark them as unknown.",
+          "missing": "Each event type requires its specified coordinate keys.",
+          "empty": "Reject empty events."
+        },
+        "constraints": "Clicks require at, scrolling requires at and delta, and dragging and follow-up guidance require from and to. Set unknown coordinates explicitly to null. Only follow-up guidance uses nextTimestamp, which must be at least timestamp when both are known.",
+        "referenceGuard": "demowiz-action"
+      },
+      "reference": {
+        "frozenAnchor": "b89a7a6f2941-p004-47899680ab:3",
+        "referenceSource": {
+          "id": "b89a7a6f2941-p004-47899680ab:3",
+          "paper": "DemoWiz: re-performing software demonstrations for a live presentation",
+          "page": 4,
+          "figure": 3
+        },
+        "referenceRectangle": [
+          222,
+          20,
+          397,
+          111
+        ],
+        "bundle": "bundles/f9e76dbea79e18bf4ca2df20d93de0386bfd92777c23eb37dbdfa26887741fa2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "demowiz-action",
+          "style": {
+            "data": {
+              "options": {
+                "frame": [
+                  227,
+                  177
+                ],
+                "guideThresholds": {
+                  "sameDistance": 8,
+                  "farDistance": 93
+                }
+              },
+              "inputKind": "raw"
+            },
+            "evaluationViewport": [
+              -90,
+              -90,
+              580,
+              580
+            ]
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ced668b35639671c9d66cdb8b817b8e9ebc6d94c2c449b366f4117394e3afc64",
+        "imageSHA256": "0dff6cf419513ec1c1db5f443bf3c669df911781e8369c770e8e6b81314bce21",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

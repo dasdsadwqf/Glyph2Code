@@ -1,5 +1,5 @@
 # eigenvalue-wheel
 
-[Source annotations (JSON)](../../glyphs/eigenvalue-wheel/sources.json) · [Field meanings](metadata/description.json) · [Drawing source](EigenvalueWheelGlyph.vue)
+[Source annotations (JSON)](../../glyphs/eigenvalue-wheel/sources.json) · [Design record](design.json) · [Drawing source](EigenvalueWheelGlyph.vue)
 
 - [surface](surface/)

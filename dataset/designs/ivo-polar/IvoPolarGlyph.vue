@@ -39,7 +39,7 @@ const nativePaths = computed(() => {
     :projection="nativeProjection" :context="nativeContext" :stack="nativeStack" :native-edges="nativeEdges"
     :native-refinement="nativeRefinement" />
   <svg v-else :viewBox="viewBox" role="img"
-    :aria-label="unknown.length ? `GPUVis 极坐标柱图 glyph，${unknown.length} 个扇区未知` : 'GPUVis 极坐标柱图 glyph'"
+    :aria-label="unknown.length ? `GPUVis Polar bar chart glyph, ${unknown.length} unknown sectors` : 'GPUVis polar bar glyph'"
     :data-ivo-native-projection="nativeProjection ? '' : undefined" data-ivo-polar>
     <path v-if="edgePath" :d="edgePath" fill="#000" shape-rendering="crispEdges" data-layer-role="observed-edges" />
     <circle :r="outlineRadius" :cx="nativeProjection ? center[0] : undefined" :cy="nativeProjection ? center[1] : undefined"

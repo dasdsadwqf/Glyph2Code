@@ -1,0 +1,412 @@
+{
+  "designId": "puresuggest-score",
+  "description": {
+    "label": "PUREsuggest · Rating badge",
+    "checkedComponent": "PureSuggestScoreGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Publication scorecards and circular author scores show how literature recommendations are ranked.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One publication recommended by citation links or the weighted total for an author of selected publications."
+      },
+      "fields": {
+        "options.scoreAtDarkestGray": {
+          "evidence": "implementation",
+          "meaning": "Custom upper limit of the score grayscale for new inputs.",
+          "unit": null
+        },
+        "originalRankInputs": {
+          "evidence": "unknown",
+          "meaning": "Publication identity and original grayscale mapping for the scorecard, and actual per-paper contributions to the author's score in Fig. 5.",
+          "unit": null
+        },
+        "record.citedBySelected": {
+          "evidence": "paper",
+          "meaning": "Citations received from selected publications.",
+          "unit": "Edges"
+        },
+        "record.citingSelected": {
+          "evidence": "paper",
+          "meaning": "Number of selected publications cited by this publication.",
+          "unit": "Edges"
+        },
+        "record.keywordMatches": {
+          "evidence": "paper",
+          "meaning": "Number of configured keywords matched in the title.",
+          "unit": "Count"
+        },
+        "record.selectedPublications": {
+          "evidence": "paper",
+          "meaning": "Selected publications' contributions to the author's score and first-author and recency flags.",
+          "unit": null
+        },
+        "record.useBoost": {
+          "evidence": "paper",
+          "meaning": "Whether title keyword weighting is enabled.",
+          "unit": null
+        },
+        "record.weighting": {
+          "evidence": "paper",
+          "meaning": "Whether publication scores, first authorship and recency contribute weights to the author score.",
+          "unit": null
+        },
+        "record.leftStatisticObserved": {
+          "evidence": "implementation",
+          "meaning": "Number of selected papers on which this author is first author. The original author component reads firstAuthorCount.",
+          "unit": "Papers"
+        },
+        "record.selectedCount": {
+          "evidence": "implementation",
+          "meaning": "Number of selected papers by this author, the right-hand value on the badge's bottom row.",
+          "unit": "Papers"
+        },
+        "record.recentObserved": {
+          "evidence": "implementation",
+          "meaning": "The badge shows an alarm clock if the original tool considers any selected paper newly published. The example's date threshold could not be recovered from the screenshot.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Score text and gray background",
+          "evidence": "paper",
+          "fields": [
+            "record.citingSelected",
+            "record.citedBySelected",
+            "record.keywordMatches",
+            "record.useBoost",
+            "options.scoreAtDarkestGray"
+          ],
+          "mapping": "The base score sums links in both directions. With keyword weighting enabled, multiply by 2 raised to the number of matches. Color varies by score."
+        },
+        {
+          "channel": "Author total",
+          "evidence": "paper",
+          "fields": [
+            "record.selectedPublications",
+            "record.weighting"
+          ],
+          "mapping": "Sum contributions from selected publications. When enabled, first authorship and recency each multiply the contribution by 2. The circle also shows initials and counts."
+        },
+        {
+          "fields": [
+            "record.leftStatisticObserved",
+            "record.selectedCount"
+          ],
+          "channel": "Bottom-row numbers",
+          "mapping": "The number left of the colon counts first-author papers. The number on the right counts all selected papers by the author.",
+          "evidence": "implementation"
+        },
+        {
+          "fields": [
+            "record.recentObserved"
+          ],
+          "channel": "Alarm clock icon",
+          "mapping": "Place an alarm clock at the end of the bottom row if the original tool identifies a newly published paper.",
+          "evidence": "implementation"
+        }
+      ],
+      "nonEncodings": [
+        {
+          "role": "Screenshot overlay",
+          "meaning": "The overlay gives access to explanatory text. The arrow, upward symbol and alarm clock each follow the original tool's field bindings.",
+          "evidence": "observed"
+        },
+        {
+          "role": "Print sampling",
+          "meaning": "Text rasterization and PDF resampling are display processes.",
+          "evidence": "implementation"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "PUREsuggest: Citation-based Literature Search and Visual Exploration with Keyword-controlled Rankings",
+          "page": 4,
+          "figure": 3,
+          "pdfSha256": "2c67dee468d6037599e46ce84dee2348aa1638b3d4a0299ee05b98fd2af6800f"
+        },
+        {
+          "paper": "PUREsuggest: Citation-based Literature Search and Visual Exploration with Keyword-controlled Rankings",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "2c67dee468d6037599e46ce84dee2348aa1638b3d4a0299ee05b98fd2af6800f"
+        },
+        {
+          "paper": "PUREsuggest: Citation-based Literature Search and Visual Exploration with Keyword-controlled Rankings",
+          "page": 6,
+          "figure": 5
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "puresuggest-score",
+        "propsType": "{ record: { \"kind\": \"author\"; \"initials\": \"AB\" | \"ZX\" | \"CM\"; \"selectedPublications\": Array<{ \"score\": number | null; \"firstAuthor\": false | true | null; \"recent\": false | true | null }> | null; \"weighting\": { \"considerPublicationScore\": false | true; \"boostFirstAuthors\": false | true; \"boostRecentPublications\": false | true } }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "kind": "author",
+            "initials": "CM",
+            "selectedPublications": [
+              {
+                "score": 36,
+                "firstAuthor": true,
+                "recent": true
+              },
+              {
+                "score": 36,
+                "firstAuthor": true,
+                "recent": true
+              },
+              {
+                "score": 24,
+                "firstAuthor": false,
+                "recent": false
+              }
+            ],
+            "weighting": {
+              "considerPublicationScore": true,
+              "boostFirstAuthors": true,
+              "boostRecentPublications": true
+            }
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Use the author scoring branch. Each enabled weighting option, first authorship or recency, doubles its corresponding term.",
+          "fields": {
+            "record": {
+              "fields": {
+                "initials": {
+                  "type": "enum",
+                  "values": [
+                    "AB",
+                    "ZX",
+                    "CM"
+                  ]
+                },
+                "kind": {
+                  "type": "enum",
+                  "values": [
+                    "author"
+                  ]
+                },
+                "selectedPublications": {
+                  "items": {
+                    "fields": {
+                      "firstAuthor": {
+                        "type": "enum",
+                        "values": [
+                          false,
+                          true,
+                          null
+                        ]
+                      },
+                      "recent": {
+                        "type": "enum",
+                        "values": [
+                          false,
+                          true,
+                          null
+                        ]
+                      },
+                      "score": {
+                        "max": 40,
+                        "min": 0,
+                        "nullable": true,
+                        "type": "integer"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "maxItems": 8,
+                  "minItems": 0,
+                  "nullable": true,
+                  "type": "array"
+                },
+                "weighting": {
+                  "fields": {
+                    "boostFirstAuthors": {
+                      "type": "enum",
+                      "values": [
+                        false,
+                        true
+                      ]
+                    },
+                    "boostRecentPublications": {
+                      "type": "enum",
+                      "values": [
+                        false,
+                        true
+                      ]
+                    },
+                    "considerPublicationScore": {
+                      "type": "enum",
+                      "values": [
+                        false,
+                        true
+                      ]
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "A known empty paper set has zero score and count.",
+            "missing": "Require author fields, paper array and weighting options.",
+            "null": "Use null for unknown paper sets and attributes.",
+            "zero": "Zero scores and statistics are known values."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Author initials, selected paper scores, first-author and recency flags and weighting options.",
+            "unit": "Scores, counts and categories"
+          }
+        },
+        "encoding": "Compute an author's score and publication statistics from selected papers.\nSum paper contributions under the selected weighting rules. Show initials, first-author paper count and selected paper count separately. A recency flag can trigger a clock.\nUse fixed typography inside the circle, deriving the score and statistics from the current input.\nScope. The public values 312, CM, 2:3 and the recency indicator come from the author badge in Fig. 5. The individual paper records form a synthetic, reproducible example. The actual paper scores and recency interval are unknown.\nThe following rendering rules take precedence over the summary. Center a black disk of radius R=51.75 in the frame. For each paper, use its score as the base if considerPublicationScore is enabled, otherwise use 1. First authorship and recency each multiply the base by 2 when the weighting is enabled and the condition holds. The factors compound, and a zero base stays zero. Display — for the total if a required value is unknown. An empty list scores zero. For an unknown list, show — : — for the two counts. Center the score, initials and statistics relative to the disk center. In units of R, their vertical offsets are −0.47, 0.25 and 0.72, and font sizes are 0.30, 0.60 and 0.30. Use #ddd, #eee and #ccc, respectively, with the first line bold. For recent activity, shift the statistics left by 0.14R and place a clock of radius 0.13R at relative position (0.39R,0.63R). The public example uses viewBox 0 0 115 115. Apply any specified data-dependent frame expansion."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "kind": {
+                "type": "enum",
+                "values": [
+                  "author"
+                ]
+              },
+              "initials": {
+                "type": "enum",
+                "values": [
+                  "AB",
+                  "ZX",
+                  "CM"
+                ]
+              },
+              "selectedPublications": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "score": {
+                      "type": "integer",
+                      "min": 0,
+                      "max": 40,
+                      "nullable": true
+                    },
+                    "firstAuthor": {
+                      "type": "enum",
+                      "values": [
+                        false,
+                        true,
+                        null
+                      ]
+                    },
+                    "recent": {
+                      "type": "enum",
+                      "values": [
+                        false,
+                        true,
+                        null
+                      ]
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 8,
+                "nullable": true
+              },
+              "weighting": {
+                "type": "object",
+                "fields": {
+                  "considerPublicationScore": {
+                    "type": "enum",
+                    "values": [
+                      false,
+                      true
+                    ]
+                  },
+                  "boostFirstAuthors": {
+                    "type": "enum",
+                    "values": [
+                      false,
+                      true
+                    ]
+                  },
+                  "boostRecentPublications": {
+                    "type": "enum",
+                    "values": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "states": {
+          "zero": "Zero scores and statistics are known values.",
+          "null": "Use null for unknown paper sets and attributes.",
+          "missing": "Require author fields, paper array and weighting options.",
+          "empty": "A known empty paper set has zero score and count."
+        },
+        "constraints": "Use the author scoring branch. Each enabled weighting option, first authorship or recency, doubles its corresponding term."
+      },
+      "reference": {
+        "frozenAnchor": "2c67dee468d6-p006-bfe43ef70c:1",
+        "referenceSource": {
+          "id": "2c67dee468d6-p006-bfe43ef70c:1",
+          "paper": "PUREsuggest: Citation-based Literature Search and Visual Exploration with Keyword-controlled Rankings",
+          "page": 6,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          20,
+          62,
+          85,
+          127
+        ],
+        "bundle": "bundles/f3a9b76dd36dd6867f79a2cfbc628afd998b23ecb211b872ac74e0818b23fcea.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "puresuggest-score",
+          "style": {
+            "data": {
+              "options": {
+                "frame": [
+                  115,
+                  115
+                ]
+              },
+              "inputKind": "record"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "f2adce2df5f5f6b46251a8710600ad42151109fe484812fb89fcdde1d6f0503d",
+        "imageSHA256": "b0bda1011d978386a9b98a83d5a21834e88145c2f42abccd1422c9f21e447db4",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

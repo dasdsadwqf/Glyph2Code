@@ -266,23 +266,23 @@ function point(value: unknown, check = svgLength): value is Point {
 
 function count(value: unknown) {
   if (value === null || value === undefined) return null;
-  if (!finite(value) || !Number.isSafeInteger(value) || value < 0) throw Error('Helveg 计数须为非负安全整数或 null');
+  if (!finite(value) || !Number.isSafeInteger(value) || value < 0) throw Error('Helveg counts must be nonnegative safe integers or null');
   return value;
 }
 
 function flag(value: unknown) {
   if (value === null || value === undefined) return null;
-  if (typeof value !== 'boolean') throw Error('Helveg 修饰符须为布尔值或 null');
+  if (typeof value !== 'boolean') throw Error('Helveg modifiers must be Boolean or null');
   return value;
 }
 
 function diagnostics(value: readonly Diagnostic[] | null | undefined) {
   if (value === null || value === undefined) return null;
-  if (!Array.isArray(value)) throw Error('Helveg 诊断须为列表或 null');
+  if (!Array.isArray(value)) throw Error('Helveg diagnostics must be a list or null');
   const seen = new Set<string>();
   return Array.from(value, entry => {
     if (!entry || !nameValid(entry.id) || seen.has(entry.id) || !memberOf(entry.severity, diagnosticKinds))
-      throw Error('Helveg 诊断须提供不重复的 id 和有效级别');
+      throw Error('Helveg diagnostics require unique IDs and valid levels');
     seen.add(entry.id);
     return {id: entry.id, severity: entry.severity};
   });
@@ -290,10 +290,10 @@ function diagnostics(value: readonly Diagnostic[] | null | undefined) {
 
 function descendants(value: readonly Descendant[] | null | undefined, root: string) {
   if (value === null || value === undefined) return null;
-  if (!Array.isArray(value)) throw Error('Helveg 后代节点须为列表或 null');
+  if (!Array.isArray(value)) throw Error('Helveg descendants must be a list or null');
   const seen = new Set([root]);
   return Array.from(value, entry => {
-    if (!entry || !nameValid(entry.id) || seen.has(entry.id)) throw Error('Helveg 后代实体 id 须唯一且异于当前实体');
+    if (!entry || !nameValid(entry.id) || seen.has(entry.id)) throw Error('Helveg descendant IDs must be unique and distinct from the current entity');
     seen.add(entry.id);
     return {id: entry.id, diagnostics: diagnostics(entry.diagnostics)};
   });
@@ -301,25 +301,25 @@ function descendants(value: readonly Descendant[] | null | undefined, root: stri
 
 function readRecord(value: unknown): HelvegCodeNodeRecord {
   const record = value as HelvegCodeNodeRecord | null;
-  if (!record || !nameValid(record.id) || !memberOf(record.kind, kinds)) throw Error('Helveg 须提供实体 id 与有效实体类别');
+  if (!record || !nameValid(record.id) || !memberOf(record.kind, kinds)) throw Error('Helveg requires an entity id and valid category');
   const {id, kind, typeKind = null, methodKind = null, accessibility = null} = record;
   if (typeKind !== null && (kind !== 'Type' || !memberOf(typeKind, typeKinds)))
-    throw Error('Helveg 类型细分类别仅用于 Type');
+    throw Error('Helveg type subtype requires Type');
   if (methodKind !== null && (kind !== 'Method' || !nameValid(methodKind)))
-    throw Error('Helveg 方法细分类别仅用于 Method');
-  if (accessibility !== null && !memberOf(accessibility, accessibilities)) throw Error('Helveg 访问级别无效');
+    throw Error('Helveg method subtype requires Method');
+  if (accessibility !== null && !memberOf(accessibility, accessibilities)) throw Error('Invalid Helveg access level');
   const isRecord = flag(record.isRecord), isStatic = flag(record.isStatic);
   const isAbstract = flag(record.isAbstract), isSealed = flag(record.isSealed), collapsed = flag(record.collapsed);
-  if (isAbstract && isSealed) throw Error('Helveg abstract 和 sealed 修饰状态不能同时为真');
-  if (isRecord && typeKind !== 'Class' && typeKind !== 'Struct') throw Error('Helveg record 仅用于类或结构体');
+  if (isAbstract && isSealed) throw Error('Helveg abstract and sealed cannot both be true');
+  if (isRecord && typeKind !== 'Class' && typeKind !== 'Struct') throw Error('Helveg record applies only to classes and structs');
   const staticMemberCount = count(record.staticMemberCount), instanceMemberCount = count(record.instanceMemberCount);
   if (kind !== 'Type' && (staticMemberCount !== null || instanceMemberCount !== null))
-    throw Error('Helveg 静态和实例成员计数仅用于 Type');
+    throw Error('Helveg static and instance member counts require Type');
   if (isStatic && kind === 'Type' && (instanceMemberCount ?? 0) > 0)
-    throw Error('Helveg 静态类不能声明实例成员');
+    throw Error('Static Helveg classes cannot declare instance members');
   if (staticMemberCount !== null && instanceMemberCount !== null &&
       !Number.isSafeInteger(staticMemberCount + instanceMemberCount))
-    throw Error('Helveg 成员计数总和超出安全范围');
+    throw Error('Helveg member total exceeds safe range');
   return {
     id, kind, typeKind, methodKind, accessibility, isRecord, isStatic, isAbstract, isSealed, collapsed,
     childCount: count(record.childCount), treeHeight: count(record.treeHeight), staticMemberCount, instanceMemberCount,
@@ -330,9 +330,9 @@ function readRecord(value: unknown): HelvegCodeNodeRecord {
 function readOptions(value: unknown): Required<HelvegCodeNodeOptions> {
   const options = value as HelvegCodeNodeOptions | null;
   if (!options || !svgSize(options.scale) || !memberOf(options.scaling, ['linear', 'sqrt', 'log'] as const))
-    throw Error('Helveg 须提供正尺寸比例和 linear、sqrt 或 log 缩放');
+    throw Error('Helveg requires positive size and linear, sqrt or log scaling');
   const {scale, scaling, phase = 0, background = '#ffffff'} = options;
-  if (!fraction(phase) || !hexColor(background)) throw Error('Helveg 诊断相位或背景色无效');
+  if (!fraction(phase) || !hexColor(background)) throw Error('Invalid Helveg diagnostic phase or background color');
   return {scale, scaling, phase, background};
 }
 
@@ -343,12 +343,12 @@ function makeColorPalette(record: HelvegCodeNodeRecord, calibration?: Partial<Co
     instanceHatch: foreground, contour: foreground, badge: foreground, shadow: foreground,
   };
   if (calibration === undefined) return defaults;
-  if (!calibration || typeof calibration !== 'object') throw Error('Helveg 原图 RGB 材质无效');
+  if (!calibration || typeof calibration !== 'object') throw Error('Invalid Helveg source RGB material');
   const result = {...defaults};
   for (const key of Object.keys(defaults) as (keyof Colors)[]) {
     const value = calibration[key];
     if (value === undefined) continue;
-    if (!hexColor(value)) throw Error('Helveg 原图颜色须为有效 RGB');
+    if (!hexColor(value)) throw Error('Helveg source colors must be valid RGB');
     result[key] = value;
   }
   return result;
@@ -481,12 +481,12 @@ function rawParticles(state: Severity, [cx, cy]: Point, radius: number, phase: n
 }
 
 function particlePositions(particles: readonly Particle[]): Particle[] {
-  if (!Array.isArray(particles)) throw Error('Helveg 观测烟火粒子须为数组');
+  if (!Array.isArray(particles)) throw Error('Observed Helveg firework particles must be an array');
   return Array.from(particles, particle => {
     if (!particle || !point(particle.center) || !svgSize(particle.size) || !hexColor(particle.color) ||
         (particle.opacity !== undefined && !fraction(particle.opacity)) ||
         (particle.angle !== undefined && !finite(particle.angle)))
-      throw Error('Helveg 烟火粒子的坐标、尺寸或颜色无效');
+      throw Error('Invalid Helveg firework particle coordinates, size or color');
     return {center: [particle.center[0], particle.center[1]], size: particle.size, color: particle.color,
       opacity: particle.opacity, angle: particle.angle};
   });
@@ -514,7 +514,7 @@ function build(
 ): HelvegCodeNodeGeometry {
   if (!display || !point(display.frame, svgSize) || !point(display.center) || !svgSize(display.innerRadius) ||
       !svgLength(display.gap) || display.gap < 0 || !svgSize(display.memberScale))
-    throw Error('Helveg 徽标画布、圆心、半径或环宽比例无效');
+    throw Error('Invalid Helveg badge canvas, center, radius or ring width ratio');
   const center: Point = [display.center[0], display.center[1]];
   const {frame, innerRadius, gap} = display;
   const colors = makeColorPalette(record, display.colors);
@@ -523,27 +523,27 @@ function build(
   if (measured !== undefined && (inputKind !== 'source' || record.kind !== 'Type' || count.total !== null ||
       !measured || !fraction(measured.staticFraction) || !svgSize(measured.outerRadius) ||
       measured.outerRadius <= innerRadius + gap))
-    throw Error('Helveg 仅为计数未知的原图类型使用观察环比例');
+    throw Error('Use observed Helveg ring ratios only for source types with unknown counts');
   const ringWidth = measured ? measured.outerRadius - innerRadius - gap : (count.total ?? 0) * display.memberScale;
   const staticFraction = measured?.staticFraction ?? count.ratio;
   const outerRadius = ringWidth ? innerRadius + gap + ringWidth : innerRadius;
   if (!svgSize(outerRadius) || ![center[0] - outerRadius, center[0] + outerRadius,
       center[1] - outerRadius, center[1] + outerRadius * 1.1].every(svgLength))
-    throw Error('Helveg 绘制范围超出 SVG 可用坐标');
+    throw Error('Helveg drawing exceeds available SVG coordinates');
   const iconSize = display.iconSize ?? innerRadius * 1.45;
   const hatchWidth = display.hatchWidth ?? innerRadius * .28;
   const hatchPhase = display.hatchPhase ?? 0;
   if (!svgSize(iconSize) || !svgSize(hatchWidth) || !svgLength(hatchPhase))
-    throw Error('Helveg 图标尺寸或斜纹设置无效');
+    throw Error('Invalid Helveg icon size or hatching');
 
   const direct = severity(record.diagnostics);
   const indirect = descendantSeverity(record.descendants);
   const badge = display.badge ?? {center: [center[0] - outerRadius * .76, center[1] - outerRadius * .76] as Point,
     size: innerRadius * .44};
-  if (!point(badge.center) || !svgSize(badge.size)) throw Error('Helveg 后代诊断徽标坐标或尺寸无效');
+  if (!point(badge.center) || !svgSize(badge.size)) throw Error('Invalid Helveg descendant diagnostic badge position or size');
   if (display.observedCollapsed !== undefined &&
       (inputKind !== 'source' || typeof display.observedCollapsed !== 'boolean'))
-    throw Error('Helveg 原图折叠指示无效');
+    throw Error('Invalid Helveg source collapse indicator');
   const shadow = display.observedCollapsed ?? (record.collapsed === true && (record.childCount ?? 0) > 0);
   return {
     inputKind, record, viewBox: [0, 0, frame[0], frame[1]], center, colors, background,
@@ -562,7 +562,7 @@ function build(
 }
 
 export function helvegCodeNodeGeometry(data: HelvegCodeNodeData): HelvegCodeNodeGeometry {
-  if (!data || (data.inputKind !== 'source' && data.inputKind !== 'record')) throw Error('Helveg 输入类型无效');
+  if (!data || (data.inputKind !== 'source' && data.inputKind !== 'record')) throw Error('Invalid Helveg input type');
   const record = readRecord(data.record);
   if (data.inputKind === 'source') return build(data.inputKind, record, data.display, '#ffffff');
   const options = readOptions(data.options);

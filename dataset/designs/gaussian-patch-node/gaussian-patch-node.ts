@@ -32,7 +32,7 @@ export type GaussianPatchNodeInput = { frame: Point } & (
 export function gaussianPatchNodeGeometry(data: GaussianPatchNodeInput) {
   const { frame, inputKind } = data;
   if (frame.length !== 2 || frame.some(size => !Number.isFinite(size) || size <= 0 || size > 4096)) {
-    throw new Error('画布宽高必须为 0 到 4096 的有效尺寸');
+    throw new Error('Canvas dimensions must be valid and between 0 and 4096');
   }
 
   let display: Display;
@@ -42,9 +42,9 @@ export function gaussianPatchNodeGeometry(data: GaussianPatchNodeInput) {
   if (inputKind === 'record') {
     classification = data.record.classification;
     probability = data.record.patchProbability;
-    if (!Object.hasOwn(palettes, classification)) throw new Error('未识别的临界点类型');
+    if (!Object.hasOwn(palettes, classification)) throw new Error('Unrecognized critical point type');
     if (probability !== null && (!Number.isFinite(probability) || probability < 0 || probability > 1)) {
-      throw new Error('斑块概率必须在 0 到 1 之间');
+      throw new Error('Patch probability must lie between 0 and 1');
     }
     const unit = Math.min(...frame);
     sweep = probability === null ? null : probability * 360;
@@ -52,27 +52,27 @@ export function gaussianPatchNodeGeometry(data: GaussianPatchNodeInput) {
       haloRadius: unit * .47, haloBlackThrough: .72, observedSector: [180 - (sweep ?? 0), 180],
       palette: palettes[classification], guideLines: [] };
   } else if (inputKind === 'display-proxy') {
-    if (data.record !== null) throw new Error('出版图观测值不能作为原数据');
+    if (data.record !== null) throw new Error('Source observations cannot replace raw data');
     display = data.display;
     const [start, end] = display.observedSector;
     sweep = end - start;
     if (!Number.isFinite(sweep) || start < -360 || end > 360 || sweep < 0 || sweep > 360) {
-      throw new Error('观察扇区的角度无效');
+      throw new Error('Invalid observation sector angle');
     }
     const { center, coreRadius, outerRadius, haloRadius, haloBlackThrough, palette, guideLines } = display;
     if (center.length !== 2 || center.some(v => !Number.isFinite(v)) ||
         ![coreRadius, outerRadius, haloRadius, haloBlackThrough].every(Number.isFinite) ||
         coreRadius <= 0 || coreRadius >= outerRadius || outerRadius >= haloRadius ||
-        haloBlackThrough < 0 || haloBlackThrough > 1) throw new Error('出版图节点圆与光晕尺寸无效');
+        haloBlackThrough < 0 || haloBlackThrough > 1) throw new Error('Invalid source node circle or halo size');
     if ([palette.base, palette.probability, palette.core].some(v => !/^#[\da-f]{6}$/i.test(v))) {
-      throw new Error('出版图节点色值无效');
+      throw new Error('Invalid source node color');
     }
     if (guideLines.some(({ from, to, strokeWidth }) =>
       from.length !== 2 || to.length !== 2 || ![...from, ...to, strokeWidth].every(Number.isFinite) || strokeWidth <= 0)) {
-      throw new Error('出版图指注线坐标无效');
+      throw new Error('Invalid source leader coordinates');
     }
   } else {
-    throw new Error('未识别的输入方式');
+    throw new Error('Unrecognized input mode');
   }
 
   return { ...display, frame, inputKind, classification, probability, sweep, fullProbability: sweep === 360,

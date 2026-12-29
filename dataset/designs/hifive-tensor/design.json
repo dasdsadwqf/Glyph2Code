@@ -1,0 +1,204 @@
+{
+  "designId": "hifive-tensor",
+  "description": {
+    "label": "HiFiVE · Diffusion tensor ellipse",
+    "checkedComponent": "HiFiveGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Elliptical projections compare two diffusion tensor examples.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A symmetric second-order diffusion tensor at one location in the same fiber experiment."
+      },
+      "fields": {
+        "axisAngle": {
+          "evidence": "observed",
+          "meaning": "In-plane axis orientation estimated from the printed projection.",
+          "unit": "Degrees"
+        },
+        "axisLength": {
+          "evidence": "observed",
+          "meaning": "Half-axis length measured in the working frame.",
+          "unit": "Working frame pixels"
+        },
+        "axisWidth": {
+          "evidence": "observed",
+          "meaning": "Half-width estimated in the working frame.",
+          "unit": "Working frame pixels"
+        },
+        "center": {
+          "evidence": "observed",
+          "meaning": "Projected instance center in the working frame.",
+          "unit": "Working frame pixels"
+        },
+        "colors": {
+          "evidence": "observed",
+          "meaning": "Base colors fitted at both ends of the original mark. The tensor ellipse uses the first.",
+          "unit": "sRGB"
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Select probability density, confidence cone, diffusion tensor or cylinder alternative.",
+          "unit": null
+        },
+        "sourceEvidence.original3DSamplesAndView": {
+          "evidence": "unknown",
+          "meaning": "Three-dimensional direction samples, statistically estimated true principal direction vector, camera transform and absolute scale.",
+          "unit": null
+        },
+        "sourceEvidence.originalTensorAndEVs": {
+          "evidence": "unknown",
+          "meaning": "Original tensor components, eigenvalues and diffusion units.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Projected axis orientation, length and width",
+          "evidence": "paper",
+          "fields": [
+            "axisAngle",
+            "axisLength",
+            "axisWidth"
+          ],
+          "mapping": "The authors use tensor superquadrics to compare diffusion direction and linearity. The component approximates their printed projections using independently editable ellipse semiaxes."
+        },
+        {
+          "channel": "Printed base colors",
+          "evidence": "observed",
+          "fields": [
+            "colors"
+          ],
+          "mapping": "Retain the source colors without inferring exact three-dimensional direction from them."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Gradients reproduce three-dimensional shading. Panel letters, external scatter points and comparison marks are contextual.",
+          "role": "Projected lighting, shading and external annotations"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "HiFiVE: A Hilbert Space Embedding of Fiber Variability Estimates for Uncertainty Modeling and Visualization",
+          "page": 5,
+          "figure": 2,
+          "pdfSha256": "fc5b9a60abac07040132f53a54495e07b8fca65421ea922bbb74e082a1bd8c39"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "hifive-tensor",
+        "options": {},
+        "example": {
+          "axisAngle": -78.805,
+          "axisLength": 12.005,
+          "axisWidth": 10.555,
+          "colors": [
+            "#9f97a0",
+            "#9e969f"
+          ]
+        },
+        "encoding": "Show the elliptical projection of a diffusion tensor in the image plane, preserving directional cues visible in the paper.\nRotate the local principal axes about the glyph center, with 0° horizontal.\naxisLength is the length of the ellipse's local horizontal semiaxis.\naxisWidth is the length of its local vertical semiaxis.\nUse the first base color and fixed radial shading for the ellipse. Changing the angle does not automatically update the color.\nGenerate the radial gradient from the first base color. Retain the two-color interface for compatibility with existing data, using only the first entry for the ellipse. Use a fixed 96×96 reference viewport centered at (48,48) to accommodate valid sizes and any specified rotation. Size and angle changes do not trigger recalculation of the three-dimensional camera or original tensor. Compute the gradient from colors[0]. Reserve the second slot for the shared interface.\nUse color samples fitted to the figure. Do not infer the original three-dimensional XYZ-RGB direction, original probability density function or length normalization from these samples.\nScope. The left image in Fig. 2(a) shows the diffusion tensor for comparison. Its projected ellipse is defined by principal axis orientation, semiaxis lengths and one base color.",
+        "input": "{ \"axisAngle\": number; \"axisLength\": number; \"axisWidth\": number; \"colors\": [\"#9f97a0\" | \"#9e969f\" | \"#888a88\" | \"#878987\", \"#9e969f\"] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { axisAngle: number; axisLength: number; axisWidth: number; colors: [string, string] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use display coordinates. Limit the principal axis angle to ±90° for opposite semiaxes. Both dimensions must be finite and nonnegative. Use base colors observed in source instances of this design.\",\"fields\":{\"axisAngle\":{\"max\":90,\"min\":-90,\"type\":\"number\"},\"axisLength\":{\"max\":35,\"min\":0,\"type\":\"number\"},\"axisWidth\":{\"max\":18,\"min\":0,\"type\":\"number\"},\"colors\":{\"items\":[{\"type\":\"enum\",\"values\":[\"#9f97a0\",\"#9e969f\",\"#888a88\",\"#878987\"]},{\"type\":\"enum\",\"values\":[\"#9e969f\"]}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"0° gives a horizontal principal axis. Zero half-length or half-width collapses the outline.\"}},\"fields\":{\"axisAngle\":{\"meaning\":\"Projected principal axis angle, positive clockwise on screen\",\"unit\":\"Degrees\"},\"axisLength\":{\"meaning\":\"Axial half-length estimated from the working frame\",\"unit\":\"Length in the figure\"},\"axisWidth\":{\"meaning\":\"Transverse half-width estimated from the working frame\",\"unit\":\"Length in the figure\"},\"colors\":{\"meaning\":\"First entry is the ellipse base color. The second is a compatibility placeholder fixed to the source example color.\",\"unit\":\"Discrete sRGB swatches\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "axisAngle": {
+            "type": "number",
+            "min": -90,
+            "max": 90
+          },
+          "axisLength": {
+            "type": "number",
+            "min": 0,
+            "max": 35
+          },
+          "axisWidth": {
+            "type": "number",
+            "min": 0,
+            "max": 18
+          },
+          "colors": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "enum",
+                "values": [
+                  "#9f97a0",
+                  "#9e969f",
+                  "#888a88",
+                  "#878987"
+                ]
+              },
+              {
+                "type": "enum",
+                "values": [
+                  "#9e969f"
+                ]
+              }
+            ]
+          }
+        },
+        "constraints": "Use display coordinates. Limit the principal axis angle to ±90° for opposite semiaxes. Both dimensions must be finite and nonnegative. Use base colors observed in source instances of this design.",
+        "states": {
+          "zero": "0° gives a horizontal principal axis. Zero half-length or half-width collapses the outline.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "fc5b9a60abac-p005-de589c37ed:1",
+        "referenceSource": {
+          "id": "fc5b9a60abac-p005-de589c37ed:1",
+          "paper": "HiFiVE: A Hilbert Space Embedding of Fiber Variability Estimates for Uncertainty Modeling and Visualization",
+          "page": 5,
+          "figure": 2,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          372,
+          30,
+          435,
+          101
+        ],
+        "bundle": "bundles/e18e5b7d4b60d5048adcf1538127a6ae9d05af4ea5d6f3a07294951b66307d15.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "hifive-tensor",
+          "style": {
+            "data": {
+              "mode": "tensor",
+              "size": [
+                96,
+                96
+              ],
+              "center": [
+                48,
+                48
+              ],
+              "knee": 0.5,
+              "lobes": [],
+              "sourceEvidence": {
+                "figure": 2
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "eeabc41e3826035867fa5d9c9ae5674f612a9a4b76c3e4c0a33b578282ff2be3",
+        "imageSHA256": "d4a47d4eafce27cf2831ec07ccaf3fb91c9a555524048afb28aec5cf402a3077"
+      }
+    }
+  }
+}

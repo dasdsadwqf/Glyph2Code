@@ -20,7 +20,7 @@ const result = computed<{glyph: ReturnType<typeof hyperMoocElementGeometry> | nu
     :viewBox="result.glyph.viewBox"
     overflow="hidden"
     role="img"
-    aria-label="HyperMOOC 课程元素 glyph"
+    aria-label="HyperMOOC course element glyph"
     :data-hypermooc-element-kind="result.glyph.kind ?? undefined"
     :data-hypermooc-element-state="result.glyph.state"
   >

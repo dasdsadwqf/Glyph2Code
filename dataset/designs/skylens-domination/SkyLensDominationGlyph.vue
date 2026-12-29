@@ -28,7 +28,7 @@ const clip = computed(() => {
     :viewBox="geometry.viewBox"
     overflow="hidden"
     role="img"
-    aria-label="SkyLens 支配比较 glyph"
+    aria-label="SkyLens dominance comparison glyph"
     :data-input-kind="geometry.inputKind"
     :data-state="geometry.status"
     :data-record-id="geometry.recordId ?? undefined"
@@ -37,8 +37,8 @@ const clip = computed(() => {
     :data-union-count="geometry.unionCount ?? undefined"
   >
     <title v-if="geometry.recordId">{{ geometry.recordId }}</title>
-    <desc v-if="geometry.status === 'unknown'">部分成员的支配集合未知。</desc>
-    <desc v-else-if="geometry.status === 'empty'">这些成员没有支配记录。</desc>
+    <desc v-if="geometry.status === 'unknown'">Dominance sets unknown for some members.</desc>
+    <desc v-else-if="geometry.status === 'empty'">These members dominate no records.</desc>
     <defs v-if="clip">
       <clipPath :id="clipId" clipPathUnits="userSpaceOnUse"><rect v-bind="clip" /></clipPath>
     </defs>

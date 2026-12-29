@@ -1,10 +1,10 @@
 # alignment-rectangle
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/alignment-rectangle/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/alignment-rectangle/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `alignment-rectangle` · **Reference source** `9ae785ea6148-p002-a6f35e4979:99` · **Catalog anchor** `9ae785ea6148-p002-a6f35e4979:11`
 
@@ -12,7 +12,7 @@ A Topologically-Informed Hyperstreamline Seeding Method for Alignment Tensor Fie
 
 **Drawing source**  [AlignmentProjectedPrismGlyph.vue](AlignmentProjectedPrismGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -23,7 +23,7 @@ A Topologically-Informed Hyperstreamline Seeding Method for Alignment Tensor Fie
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

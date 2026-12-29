@@ -1,0 +1,356 @@
+{
+  "designId": "disk-arrow",
+  "description": {
+    "label": "Disk-tailed Arrow · 3D vector uncertainty",
+    "checkedComponent": "DiskArrowGlyph.vue",
+    "verifiedInstances": 9,
+    "semantics": {
+      "summary": "A three-dimensional arrow with a tail disk shows representative direction, mean magnitude, and two uncertainties for local vectors.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A set of vectors aggregated at one spatial location or in one neighborhood."
+      },
+      "fields": {
+        "axis": {
+          "evidence": "observed",
+          "meaning": "Three-dimensional unit axis of the source display proxy.",
+          "unit": null
+        },
+        "camera": {
+          "evidence": "implementation",
+          "meaning": "Orthographic display camera for comparison with the source.",
+          "unit": null
+        },
+        "diskRadius": {
+          "evidence": "observed",
+          "meaning": "Display radius of the original tail disk.",
+          "unit": "Display geometry units"
+        },
+        "headLength": {
+          "evidence": "observed",
+          "meaning": "Arrowhead cone length in the original.",
+          "unit": "Display geometry units"
+        },
+        "length": {
+          "evidence": "observed",
+          "meaning": "Total original arrow length.",
+          "unit": "Display geometry units"
+        },
+        "options.directionMean": {
+          "evidence": "implementation",
+          "meaning": "Use the mean of unit vectors or normalize the mean of the original vectors to determine direction.",
+          "unit": null
+        },
+        "options.diskMapping": {
+          "evidence": "implementation",
+          "meaning": "For new instances map directional dispersion to disk radius or area.",
+          "unit": null
+        },
+        "options.metric": {
+          "evidence": "implementation",
+          "meaning": "Choose mean absolute deviation, median absolute deviation, or variance. Angular calculations use radians or squared radians.",
+          "unit": null
+        },
+        "sourceEvidence.originalVectors": {
+          "evidence": "unknown",
+          "meaning": "Actual vector set, original scale, camera, and precise physical angles used for Figure 1.",
+          "unit": null
+        },
+        "vectors": {
+          "evidence": "implementation",
+          "meaning": "Three-dimensional vectors in editable input.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Shaft direction and total length",
+          "evidence": "paper",
+          "fields": [
+            "vectors",
+            "options.directionMean",
+            "axis",
+            "length"
+          ],
+          "mapping": "The shaft indicates the representative direction. Total arrow length shows the mean of the vector magnitudes. The projected tail disk helps identify the angle of inclination out of the screen plane."
+        },
+        {
+          "channel": "Conical arrowhead length",
+          "evidence": "paper",
+          "fields": [
+            "vectors",
+            "options.metric",
+            "headLength"
+          ],
+          "mapping": "Map magnitude dispersion to arrowhead length, capped by total arrow length in the original design."
+        },
+        {
+          "channel": "Disk size",
+          "evidence": "paper",
+          "fields": [
+            "vectors",
+            "options.metric",
+            "options.diskMapping",
+            "diskRadius"
+          ],
+          "mapping": "Tail disk size indicates directional dispersion."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Improve legibility of three-dimensional outlines. The fixed view is stored as a display proxy with no additional statistical meaning.",
+          "role": "Disk thickness, material, and lighting"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Perception-Aware Uncertainty Glyphs in the 3D Vector Fields",
+          "page": 2,
+          "figure": 1,
+          "pdfSha256": "71c6546287f1ed17b7407a05bc6e3c32ed41433afbcef9767435d822d7ff7649"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "disk-arrow",
+        "options": {},
+        "example": {
+          "vectors": [
+            [
+              0,
+              95,
+              17
+            ],
+            [
+              48,
+              132,
+              29
+            ],
+            [
+              -48,
+              177,
+              30
+            ]
+          ],
+          "options": {
+            "metric": "AAD",
+            "directionMean": "unit-vector",
+            "zeroDirection": "ignore",
+            "magnitudeScale": 1,
+            "dispersionScale": 1,
+            "diskScale": 70,
+            "diskMapping": "radius",
+            "minDiskRadius": 4,
+            "minHeadLength": 8
+          }
+        },
+        "encoding": "Use a three-dimensional arrow with a disk to summarize mean direction, mean magnitude, and dispersion of a set of vectors.\nCompute magnitude mean and dispersion, plus mean direction and angular dispersion by the selected method. Point the shaft in the mean direction. Total length represents mean magnitude. Head length and tail disk size represent magnitude and directional dispersion, respectively.\nAAD is mean absolute deviation, MAD the median absolute deviation, and variance the mean of squared deviations. Compute mean direction from either unit or original vectors. Make tail disk radius or area proportional to dispersion. Cap head length at total length.\nCanvas generates the three mesh parts and projection using the reference camera, materials, fixed disk thickness, and shaft width. When ignoring zero-vector direction retain its magnitude. The error mode rejects such inputs. Apply the min scale only below threshold and verify separately with a small set of equal-length vectors in the same direction.\nAdditional rendering rules. Rotate the camera in a right-handed system about fixed Y, X, and Z axes in that order, with angles in degrees. Project rightward horizontally and upward vertically. Larger view depth is in front. Place the tail at tail and multiply projected displacements by scale for screen displacements. Segment geometry at equal angles around the mean axis, using phase for initial azimuth. Keep shaft radius, disk thickness, and material fixed. Data determine axial direction, length, and disk radius. Fixed calibration {\"frame\":[124,209],\"tail\":[63.55801029,183.79955485],\"scale\":1,\"shaftRadius\":6.36713727,\"diskThickness\":0.70680234,\"camera\":[0,0,0],\"phase\":0.29708956,\"shaftSides\":6,\"headSides\":6,\"diskSides\":64,\"smoothHead\":false,\"smoothShaft\":true,\"light\":[0.3,0.5,1],\"materials\":{\"disk\":{\"color\":\"#354d8e\",\"ambient\":0,\"diffuse\":1.51915909,\"specular\":2.49241087,\"shininess\":20},\"shaft\":{\"color\":\"#5567b2\",\"ambient\":0.26597027,\"diffuse\":1.00482321,\"specular\":0.00972065,\"shininess\":20},\"head\":{\"color\":\"#5772c1\",\"ambient\":0,\"diffuse\":1.03418147,\"specular\":0,\"shininess\":20}},\"softness\":1} Canvas refers to the original rendering method. Follow the shared SVG output convention for this task using local projected facets or line segments.",
+        "input": "{ \"vectors\": Array<[number, number, number]>; \"options\": { \"metric\": \"AAD\" | \"MAD\" | \"variance\"; \"directionMean\": \"unit-vector\" | \"vector\"; \"zeroDirection\": \"ignore\" | \"error\"; \"magnitudeScale\": number; \"dispersionScale\": number; \"diskScale\": number; \"diskMapping\": \"radius\" | \"area\"; \"minDiskRadius\": number; \"minHeadLength\": number } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<DiskArrowData, 'vectors' | 'options'> (vectors variant)\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"All vector components must be finite. Under ignore, zero vectors contribute to magnitude but not direction. Under error, reject zero vectors. Retain the defined degenerate output for insufficient data or cancellation of the mean direction.\",\"fields\":{\"options\":{\"fields\":{\"directionMean\":{\"type\":\"enum\",\"values\":[\"unit-vector\",\"vector\"]},\"diskMapping\":{\"type\":\"enum\",\"values\":[\"radius\",\"area\"]},\"diskScale\":{\"max\":100,\"min\":40,\"type\":\"number\"},\"dispersionScale\":{\"max\":1.6,\"min\":0.4,\"type\":\"number\"},\"magnitudeScale\":{\"max\":1.5,\"min\":0.5,\"type\":\"number\"},\"metric\":{\"type\":\"enum\",\"values\":[\"AAD\",\"MAD\",\"variance\"]},\"minDiskRadius\":{\"max\":5,\"min\":0,\"type\":\"number\"},\"minHeadLength\":{\"max\":10,\"min\":0,\"type\":\"number\"},\"zeroDirection\":{\"type\":\"enum\",\"values\":[\"ignore\",\"error\"]}},\"type\":\"object\"},\"vectors\":{\"items\":{\"items\":[{\"max\":250,\"min\":-250,\"type\":\"number\"},{\"max\":250,\"min\":-250,\"type\":\"number\"},{\"max\":250,\"min\":-250,\"type\":\"number\"}],\"type\":\"tuple\"},\"maxItems\":8,\"minItems\":0,\"type\":\"array\"}},\"referenceGuard\":\"disk-arrow\",\"states\":{\"empty\":\"An empty list triggers the empty-set state.\",\"missing\":\"Apply component defaults to optional fields. Missing required fields invalidate the input.\",\"null\":\"Reject null for synthetic vector validation.\",\"zero\":\"All-zero vectors have no estimable direction. Retain the zero state.\"}},\"fields\":{\"options\":{\"meaning\":\"Statistical method and scales mapping statistics to part dimensions.\",\"unit\":\"Enumerated values, SVG scales and lengths\"},\"vectors\":{\"meaning\":\"Local 3D vectors sampled from custom examples.\",\"unit\":\"Three data components\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "vectors": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 8,
+            "items": {
+              "type": "tuple",
+              "items": [
+                {
+                  "type": "number",
+                  "min": -250,
+                  "max": 250
+                },
+                {
+                  "type": "number",
+                  "min": -250,
+                  "max": 250
+                },
+                {
+                  "type": "number",
+                  "min": -250,
+                  "max": 250
+                }
+              ]
+            }
+          },
+          "options": {
+            "type": "object",
+            "fields": {
+              "metric": {
+                "type": "enum",
+                "values": [
+                  "AAD",
+                  "MAD",
+                  "variance"
+                ]
+              },
+              "directionMean": {
+                "type": "enum",
+                "values": [
+                  "unit-vector",
+                  "vector"
+                ]
+              },
+              "zeroDirection": {
+                "type": "enum",
+                "values": [
+                  "ignore",
+                  "error"
+                ]
+              },
+              "magnitudeScale": {
+                "type": "number",
+                "min": 0.5,
+                "max": 1.5
+              },
+              "dispersionScale": {
+                "type": "number",
+                "min": 0.4,
+                "max": 1.6
+              },
+              "diskScale": {
+                "type": "number",
+                "min": 40,
+                "max": 100
+              },
+              "diskMapping": {
+                "type": "enum",
+                "values": [
+                  "radius",
+                  "area"
+                ]
+              },
+              "minDiskRadius": {
+                "type": "number",
+                "min": 0,
+                "max": 5
+              },
+              "minHeadLength": {
+                "type": "number",
+                "min": 0,
+                "max": 10
+              }
+            }
+          }
+        },
+        "constraints": "All vector components must be finite. Under ignore, zero vectors contribute to magnitude but not direction. Under error, reject zero vectors. Retain the defined degenerate output for insufficient data or cancellation of the mean direction.",
+        "states": {
+          "zero": "All-zero vectors have no estimable direction. Retain the zero state.",
+          "null": "Reject null for synthetic vector validation.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "An empty list triggers the empty-set state."
+        },
+        "referenceGuard": "disk-arrow"
+      },
+      "reference": {
+        "frozenAnchor": "71c6546287f1-p002-014d10fb13:2",
+        "referenceSource": {
+          "id": "71c6546287f1-p002-014d10fb13:2",
+          "paper": "Perception-Aware Uncertainty Glyphs in the 3D Vector Fields",
+          "page": 2,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          134.408,
+          16.262,
+          204.148,
+          138.919
+        ],
+        "bundle": "bundles/38e5fde44d9db69d31ac11cc15118a487c4f1f24a59a1bbd466b6fac571d3764.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "disk-arrow",
+          "style": {
+            "data": {
+              "inputKind": "vectors",
+              "frame": [
+                124,
+                209
+              ],
+              "tail": [
+                63.55801028958687,
+                183.79955484518015
+              ],
+              "scale": 1,
+              "axis": [
+                6.078731434344612e-17,
+                0.9927321801807446,
+                0.12034458206992835
+              ],
+              "length": 172.3318491103798,
+              "headLength": 60.69879597288015,
+              "shaftRadius": 6.367137267587361,
+              "headRadius": 19.27914136755145,
+              "diskRadius": 52.00316803527053,
+              "diskThickness": 0.7068023416389313,
+              "camera": [
+                0,
+                0,
+                0
+              ],
+              "phase": 0.2970895608893639,
+              "shaftSides": 6,
+              "headSides": 6,
+              "diskSides": 64,
+              "smoothHead": false,
+              "smoothShaft": true,
+              "light": [
+                0.3,
+                0.5,
+                1
+              ],
+              "materials": {
+                "disk": {
+                  "color": "#354d8e",
+                  "ambient": 0,
+                  "diffuse": 1.5191590904197487,
+                  "specular": 2.4924108723190277,
+                  "shininess": 20
+                },
+                "shaft": {
+                  "color": "#5567b2",
+                  "ambient": 0.26597027232545517,
+                  "diffuse": 1.004823206790984,
+                  "specular": 0.009720651534121836,
+                  "shininess": 20
+                },
+                "head": {
+                  "color": "#5772c1",
+                  "ambient": 0,
+                  "diffuse": 1.0341814675875187,
+                  "specular": 0,
+                  "shininess": 20
+                }
+              },
+              "reference": [
+                450,
+                0,
+                124,
+                209
+              ],
+              "atlasSize": [
+                2000,
+                1000
+              ],
+              "softness": 1
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "db460fed25cee752fe552d4ed474b65908c984bcad4fa4327bef78088db73ee3",
+        "imageSHA256": "a1790704577c4f1af8869242e9326f877dba4f148627d350a4f9637777c76292"
+      }
+    }
+  }
+}

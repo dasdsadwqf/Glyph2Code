@@ -1,0 +1,251 @@
+{
+  "designId": "animated-edge",
+  "description": {
+    "label": "Animated particle edges · Emission frequency",
+    "checkedComponent": "AnimatedEdgeGlyph.vue",
+    "verifiedInstances": 18,
+    "semantics": {
+      "summary": "Encode directed network edge attributes with periodically emitted particle patterns, frequency, and speed.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One network edge demonstrating an animated pattern and its periodic emission parameters."
+      },
+      "fields": {
+        "focus": {
+          "evidence": "paper",
+          "meaning": "Which property the example compares, rhythm, frequency, or speed.",
+          "unit": null
+        },
+        "frequency": {
+          "evidence": "observed",
+          "meaning": "Repetitions of the entire particle sequence emitted per second. Example values are fitted to the published figure.",
+          "unit": "Display cycles/second"
+        },
+        "from": {
+          "evidence": "observed",
+          "meaning": "Displayed start of the particle edge.",
+          "unit": "Display coordinates"
+        },
+        "pattern[].at": {
+          "evidence": "implementation",
+          "meaning": "Cycle phase of one particle in the emission sequence.",
+          "unit": "Cycle fraction, 0–1"
+        },
+        "pattern[].length": {
+          "evidence": "observed",
+          "meaning": "Visible particle length in the example sequence.",
+          "unit": "Display coordinates"
+        },
+        "phase": {
+          "evidence": "implementation",
+          "meaning": "Emission phase offset for redrawing.",
+          "unit": "Seconds"
+        },
+        "sourceEvidence.originalAnimation": {
+          "evidence": "unknown",
+          "meaning": "Original animation frame order, actual speed and emission frequency, and true edge attributes.",
+          "unit": null
+        },
+        "speed": {
+          "evidence": "implementation",
+          "meaning": "Fraction of edge length traversed per second. Existing values are reconstruction speeds.",
+          "unit": "Edge lengths/second"
+        },
+        "time": {
+          "evidence": "implementation",
+          "meaning": "Current time offset for redrawing.",
+          "unit": "Seconds"
+        },
+        "to": {
+          "evidence": "observed",
+          "meaning": "Displayed end of the particle edge.",
+          "unit": "Display coordinates"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Directed particle motion",
+          "evidence": "paper",
+          "fields": [
+            "from",
+            "to",
+            "speed",
+            "time"
+          ],
+          "mapping": "Particles travel from start to end. Speed is an available channel for an edge attribute."
+        },
+        {
+          "channel": "Particle sequence and repetition frequency",
+          "evidence": "paper",
+          "fields": [
+            "pattern[].at",
+            "pattern[].length",
+            "frequency",
+            "phase",
+            "focus"
+          ],
+          "mapping": "Relative emission positions and particle lengths within a repeating unit form its rhythm. Repetition of the full sequence determines emission frequency."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Endpoint circles and connecting region provide network context. Play or pause state and initial time are display settings.",
+          "role": "Endpoints, margins, and playback settings"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Animated Edge Textures in Node-Link Diagrams: a Design Space and Initial Evaluation",
+          "page": 2,
+          "figure": 1,
+          "pdfSha256": "5c72c97e4dbbcd3575f43965ad8944d90a62cd309381f75a7e7e541e74ea08c3"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "animated-edge",
+        "options": {},
+        "example": {
+          "pattern": [
+            {
+              "at": 0.8499981971,
+              "length": 14.5656
+            }
+          ],
+          "frequency": 0.9312501108,
+          "speed": 0.25,
+          "time": 0
+        },
+        "encoding": "For each rhythm event define emission time t₀=(cycle+at)/frequency, where cycle is an integer. Draw the event on the edge when 0 ≤ (time−t₀)×speed ≤ 1. Place the rectangle center 217.0274658 × (time−t₀)×speed from the left endpoint. Use the event’s length as width and 4.3696799 as height. Frequency sets the emission period and speed sets the displacement of a given particle between frames. Fix the endpoints at x=19.0986328 and x=236.1260986. Use a tunnel of thickness 10.19592 in #030505 and particles in #fff. Draw endpoint circles above the particles with radius 14.5655518 and stroke of width 1.45656 in #231f20. Clip particles to the tunnel rectangle. Use a 252×36 artboard.\nScope. Moving particles on a single edge in Figure 1. The paper defines rhythm within a cycle, cycle repetition frequency, and screen speed. The source snapshot is used only to estimate white particle lengths and adjacent gaps. Initial phase, absolute start time, and the experimental speed in the published image are unknown.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"from\":[19.098633,17.753418],\"to\":[236.126099,17.753418],\"nodeRadius\":14.565552,\"nodeStroke\":1.45656,\"edgeWidth\":10.19592,\"edgeColor\":\"#030505\",\"borderColor\":\"#231f20\",\"particleColor\":\"#ffffff\",\"particleHeight\":4.36968,\"particleOffsetY\":0}. The public example uses viewBox 0 0 252.4199 36. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"pattern\": Array<{ \"at\": number; \"length\": number }>; \"frequency\": number; \"speed\": number; \"time\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {pattern:{at:number;length:number}[];frequency:number;speed:number;time:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply one or two emission events with positive particle length, frequency and speed. Disable playback and render the specified time explicitly.\",\"fields\":{\"frequency\":{\"max\":1.8,\"min\":0.55,\"type\":\"number\"},\"pattern\":{\"items\":{\"fields\":{\"at\":{\"max\":0.999,\"min\":0,\"type\":\"number\"},\"length\":{\"max\":30,\"min\":1,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":2,\"minItems\":1,\"type\":\"array\"},\"speed\":{\"max\":0.45,\"min\":0.18,\"type\":\"number\"},\"time\":{\"max\":3,\"min\":0,\"type\":\"number\"}},\"referenceGuard\":\"animated-edge\",\"states\":{\"empty\":\"Reject records without an emission event.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"time=0 is valid. Zero speed, frequency or particle length is outside this task.\"}},\"fields\":{\"frequency\":{\"meaning\":\"Repetitions per second.\",\"unit\":\"Repetitions/s\"},\"pattern\":{\"meaning\":\"Relative event positions within an emission cycle and displayed particle length.\",\"unit\":\"Fraction of cycle and SVG units\"},\"speed\":{\"meaning\":\"Fraction of edge length traveled per second.\",\"unit\":\"Edge lengths/s\"},\"time\":{\"meaning\":\"Explicit time of the displayed frame.\",\"unit\":\"Seconds\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "pattern": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "fields": {
+                "at": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 0.999
+                },
+                "length": {
+                  "type": "number",
+                  "min": 1,
+                  "max": 30
+                }
+              }
+            }
+          },
+          "frequency": {
+            "type": "number",
+            "min": 0.55,
+            "max": 1.8
+          },
+          "speed": {
+            "type": "number",
+            "min": 0.18,
+            "max": 0.45
+          },
+          "time": {
+            "type": "number",
+            "min": 0,
+            "max": 3
+          }
+        },
+        "constraints": "Supply one or two emission events with positive particle length, frequency and speed. Disable playback and render the specified time explicitly.",
+        "states": {
+          "zero": "time=0 is valid. Zero speed, frequency or particle length is outside this task.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject records without an emission event."
+        },
+        "referenceGuard": "animated-edge"
+      },
+      "reference": {
+        "frozenAnchor": "5c72c97e4dbb-p002-c54e56050d:1",
+        "referenceSource": {
+          "id": "5c72c97e4dbb-p002-c54e56050d:1",
+          "paper": "Animated Edge Textures in Node-Link Diagrams: a Design Space and Initial Evaluation",
+          "page": 2,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          54,
+          47,
+          211,
+          69
+        ],
+        "bundle": "bundles/ede75b71f50cf54ead8fdd67d299b4f4742f065ddc4493c3e36cbd1051ff4ef1.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "animated-edge",
+          "style": {
+            "data": {
+              "frame": [
+                252,
+                36
+              ],
+              "to": [
+                236.1260986,
+                17.753418
+              ],
+              "nodeRadius": 14.5655518,
+              "nodeStroke": 1.45656,
+              "edgeWidth": 10.19592,
+              "edgeColor": "#030505",
+              "borderColor": "#231f20",
+              "particleColor": "#ffffff",
+              "particleHeight": 4.3696799,
+              "particleOffsetY": 0,
+              "playing": false,
+              "from": [
+                19.0986328,
+                17.753418
+              ],
+              "nodeOffsets": [
+                [
+                  0,
+                  -0.0001221
+                ],
+                [
+                  0,
+                  -0.0001221
+                ]
+              ],
+              "reference": [
+                0,
+                0,
+                252,
+                36
+              ],
+              "atlasSize": [
+                810,
+                300
+              ],
+              "phase": 0,
+              "showNodes": true,
+              "focus": "pattern"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "a8ed0da37152d40fba31d74e725bce6e3b5e9b2902fbc0c5960b8c68c7210fb5",
+        "imageSHA256": "6aa0c8303cce621a506a3c4780c8ef9aca9efc57406a6c6fd159c8f4b326dc3c"
+      }
+    }
+  }
+}

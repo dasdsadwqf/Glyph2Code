@@ -1,0 +1,208 @@
+{
+  "designId": "flow-study-hedgehog",
+  "description": {
+    "label": "2D Flow Study · Directional hedgehog",
+    "checkedComponent": "FlowStudyHedgehogGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "A single two-dimensional flow hedgehog glyph indicates forward direction with a round head, arrow tip or dark-to-light gradient toward the tip. Size may be fixed or scaled by speed.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One sample location in a two-dimensional velocity field. The three windows in Table 1 illustrate distinct candidate glyph styles."
+      },
+      "fields": {
+        "data.display.angle": {
+          "evidence": "observed",
+          "meaning": "Visible forward angle in each of the three table examples.",
+          "unit": "Degrees"
+        },
+        "data.display.head": {
+          "evidence": "observed",
+          "meaning": "Arrowhead setback, upper and lower half-heights and notch position.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.length": {
+          "evidence": "observed",
+          "meaning": "Axis length measured in the source. The first window measures to the circle center, the second to the arrow tip and the third to the bright end.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.origin": {
+          "evidence": "observed",
+          "meaning": "Start of the pin shaft or gradient within the fixed crop.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.paperPatch": {
+          "evidence": "observed",
+          "meaning": "Blue line at the table edge or dark gray background embedded in the original gradient image, retained as source context.",
+          "unit": null
+        },
+        "data.display.pinRadius": {
+          "evidence": "observed",
+          "meaning": "Original round head radius.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.shaftEnd": {
+          "evidence": "observed",
+          "meaning": "Axial coordinate of the end of the original white shaft.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.shaftWidth": {
+          "evidence": "inferred",
+          "meaning": "Original vector pin shaft stroke width or fitted cross-sectional width of the brightening glyph.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.taper": {
+          "evidence": "inferred",
+          "meaning": "Brightness range, exponent and soft edge defined by observations of the original gradient and an analytic function.",
+          "unit": null
+        },
+        "data.options.size": {
+          "evidence": "paper",
+          "meaning": "Fixed drawing length or variable-size projection as described in the paper.",
+          "unit": null
+        },
+        "data.record.equalizedMagnitude": {
+          "evidence": "paper",
+          "meaning": "Caller-supplied speed already equalized across the common flow field. The original study applied histogram equalization to speeds over the entire field on a 1–1000 scale.",
+          "unit": "Equalized scale, 1–1000"
+        },
+        "data.record.vector": {
+          "evidence": "paper",
+          "meaning": "Two-dimensional Cartesian velocity components. atan2 determines direction. Units are supplied by the caller.",
+          "unit": null
+        },
+        "data.variant": {
+          "evidence": "paper",
+          "meaning": "Three hedgehog glyph styles, namely a round-headed pin, an arrow or a brightening gradient.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Axis orientation and positive end",
+          "evidence": "paper",
+          "fields": [
+            "data.record.vector",
+            "data.variant",
+            "data.display.angle"
+          ],
+          "mapping": "The axis runs parallel to the flow. The round head, arrow tip or bright end indicates the positive velocity direction."
+        },
+        {
+          "channel": "Axial length",
+          "evidence": "paper",
+          "fields": [
+            "data.record.equalizedMagnitude",
+            "data.options.size",
+            "data.display.length"
+          ],
+          "mapping": "The table lists fixed and variable sizes as separate options. The paper's final variable arrow design uses 1.2 × (2 + ln(equalized speed)) grid cells. New examples supply equalized speed to compute size."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "This table illustrates styles. Color strips and cropped regions around the original table have no additional data meaning.",
+          "role": "Black table background and blue border"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The paper separately encodes speed and angle using color maps. The axial brightness gradient of this glyph in the table indicates direction.",
+          "role": "Internal shading of the brightening style"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Table 1 omits the actual example speed, original grid location and full-field histogram.",
+          "role": "Original fluid simulation sample"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "A 2D Flow Visualization User Study Using Explicit Flow Synthesis and Implicit Task Design",
+          "page": 4,
+          "figure": "Table 1"
+        },
+        {
+          "paper": "A 2D Flow Visualization User Study Using Explicit Flow Synthesis and Implicit Task Design",
+          "page": 4
+        },
+        {
+          "paper": "A 2D Flow Visualization User Study Using Explicit Flow Synthesis and Implicit Task Design",
+          "page": 5
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "flow-study-hedgehog",
+        "options": {},
+        "example": {
+          "bearing": 0
+        },
+        "encoding": "Draw a white fixed-length pin with a round head in a black 240×240 square. Center the shaft at [109.61398315429688, 120.02392578125] with full length 211.003967, square ends, stroke width 5.860000, and head radius 17.347992. Rotate the shaft about its center. Keep the head center exactly at the positive endpoint so both move together. Rotate by bearing only. Preserve dimensions and colors.\nScope. Only the fixed-length round-headed pin at the upper left of Table 1. The head identifies the positive flow direction. Use display angle as input. The published example points right and original velocity components are unknown. The logarithmic size formula in §3.2 applies to a separate variable-length arrow experiment. Table dividers are contextual. Black margins in the fixed canvas accommodate all orientations. Omit the original table’s hairline blue rules.\nThe following rendering rules take precedence over the summary. The original full-frame background is for display only. Leave the base canvas transparent in the submission. Retain local fills, outlines, and state indicators, including their white portions. The public example uses viewBox 0 0 240 240. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"bearing\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { bearing: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Measure bearing clockwise from the right. The positive end has a white round head.\",\"fields\":{\"bearing\":{\"max\":180,\"min\":-179,\"type\":\"integer\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Head points right.\"}},\"fields\":{\"bearing\":{\"meaning\":\"Screen bearing from shaft tail to round head, zero to the right and positive clockwise.\",\"unit\":\"Integer degrees\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "bearing": {
+            "type": "integer",
+            "min": -179,
+            "max": 180
+          }
+        },
+        "constraints": "Measure bearing clockwise from the right. The positive end has a white round head.",
+        "states": {
+          "zero": "Head points right.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "20f20c770325-p004-401cf064ce:1",
+        "referenceSource": {
+          "id": "20f20c770325-p004-401cf064ce:1",
+          "paper": "A 2D Flow Visualization User Study Using Explicit Flow Synthesis and Implicit Task Design",
+          "page": 4,
+          "figure": "Table 1"
+        },
+        "referenceRectangle": [
+          378,
+          20,
+          526,
+          47
+        ],
+        "bundle": "bundles/98d3decc20a3014508935baa387158ed7401b3d86070ebb1616a3fb0c2318394.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "flow-study-hedgehog",
+          "style": {
+            "pin": {
+              "frame": [
+                240,
+                240
+              ],
+              "center": [
+                109.61398315429688,
+                120.02392578125
+              ],
+              "halfLength": 105.50198364257812,
+              "shaftWidth": 5.860000133514404,
+              "pinRadius": 17.347991943359375
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "cbb215f67240874f300890717bf3ff06d444a7a7319e56f5a73b8bd2104c3353",
+        "imageSHA256": "e2daeeaa902edb18308bed22e8ae91ee8cca3ae1ffa28d9f2abeef92e5aa9d51"
+      }
+    }
+  }
+}

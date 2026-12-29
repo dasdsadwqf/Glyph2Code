@@ -1,0 +1,372 @@
+{
+  "designId": "rasipam-hit",
+  "description": {
+    "label": "RASIPAM · Stroke status",
+    "checkedComponent": "RasipamHitGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Summarize racquet-sport stroke features and levels of typical feature values.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A shot location and its representative features in a tactical pattern."
+      },
+      "fields": {
+        "originalHitAndFrequency": {
+          "evidence": "unknown",
+          "meaning": "Original strokes and match sequence, exact frequencies, court coordinates, ball height and posture names.",
+          "unit": null
+        },
+        "record.courtCell": {
+          "evidence": "paper",
+          "meaning": "Discrete court cell for badminton contact position.",
+          "unit": null
+        },
+        "record.courtRegion": {
+          "evidence": "paper",
+          "meaning": "Tennis landing zone.",
+          "unit": null
+        },
+        "record.frequencies": {
+          "evidence": "paper",
+          "meaning": "Frequency level of a typical value, shown by opacity in the source.",
+          "unit": null
+        },
+        "record.heightLevel": {
+          "evidence": "paper",
+          "meaning": "Four-level classification of the shuttlecock's maximum trajectory height.",
+          "unit": null
+        },
+        "record.poseSector": {
+          "evidence": "paper",
+          "meaning": "One of four ring positions for tennis posture.",
+          "unit": null
+        },
+        "record.sport": {
+          "evidence": "paper",
+          "meaning": "Badminton or tennis.",
+          "unit": null
+        },
+        "record.technique": {
+          "evidence": "paper",
+          "meaning": "Abbreviated stroke technique.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Court cell and technique text",
+          "evidence": "paper",
+          "fields": [
+            "record.sport",
+            "record.courtCell",
+            "record.courtRegion",
+            "record.technique"
+          ],
+          "mapping": "Show the contact or landing position on the court according to the sport, with the corresponding abbreviation."
+        },
+        {
+          "channel": "Bands or ring cells",
+          "evidence": "paper",
+          "fields": [
+            "record.heightLevel",
+            "record.poseSector"
+          ],
+          "mapping": "Badminton uses bands for height levels and tennis uses ring cells for posture categories."
+        },
+        {
+          "channel": "Opacity",
+          "evidence": "paper",
+          "fields": [
+            "record.frequencies"
+          ],
+          "mapping": "The original system bins the occurrence proportion of the most common feature value. Visible levels are recorded separately."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Any explanatory leaders in the fixed window carry no additional frequency meaning.",
+          "role": "Leaders and side notes"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "RASIPAM: Interactive Pattern Mining of Multivariate Event Sequences in Racket Sports",
+          "page": 6,
+          "figure": 8,
+          "pdfSha256": "52c22e6bfdcb249011f6c537197e8c19f7e33caca370e6ddb7c5532850be4719"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "rasipam-hit",
+        "propsType": "{ record: { \"sport\": \"badminton\"; \"technique\": \"Sma\" | \"Clr\" | \"Drop\" | null; \"frequencies\": { \"position\": \"at-most-20\" | \"20-to-50\" | \"50-to-99\" | \"100\" | \"unknown\"; \"technique\": \"at-most-20\" | \"20-to-50\" | \"50-to-99\" | \"100\" | \"unknown\"; \"secondary\": \"at-most-20\" | \"20-to-50\" | \"50-to-99\" | \"100\" | \"unknown\" }; \"courtCell\": { \"row\": 0 | 1 | 2; \"column\": 0 | 1 } | null; \"heightLevel\": 1 | 2 | 3 | 4 | null }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "sport": "badminton",
+            "technique": "Sma",
+            "heightLevel": 2,
+            "courtCell": {
+              "row": 1,
+              "column": 1
+            },
+            "frequencies": {
+              "position": "100",
+              "technique": "100",
+              "secondary": "50-to-99"
+            }
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Badminton branch with technique labels Sma, Clr and Drop. Each channel supplies a display candidate and its frequency bin. Level 100 shows a definite choice. Other known levels show the most frequent candidate at reduced opacity. With no displayable candidate, use null and frequency unknown. Supply pre-binned frequencies.",
+          "fields": {
+            "record": {
+              "fields": {
+                "courtCell": {
+                  "fields": {
+                    "column": {
+                      "type": "enum",
+                      "values": [
+                        0,
+                        1
+                      ]
+                    },
+                    "row": {
+                      "type": "enum",
+                      "values": [
+                        0,
+                        1,
+                        2
+                      ]
+                    }
+                  },
+                  "nullable": true,
+                  "type": "object"
+                },
+                "frequencies": {
+                  "fields": {
+                    "position": {
+                      "type": "enum",
+                      "values": [
+                        "at-most-20",
+                        "20-to-50",
+                        "50-to-99",
+                        "100",
+                        "unknown"
+                      ]
+                    },
+                    "secondary": {
+                      "type": "enum",
+                      "values": [
+                        "at-most-20",
+                        "20-to-50",
+                        "50-to-99",
+                        "100",
+                        "unknown"
+                      ]
+                    },
+                    "technique": {
+                      "type": "enum",
+                      "values": [
+                        "at-most-20",
+                        "20-to-50",
+                        "50-to-99",
+                        "100",
+                        "unknown"
+                      ]
+                    }
+                  },
+                  "type": "object"
+                },
+                "heightLevel": {
+                  "type": "enum",
+                  "values": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    null
+                  ]
+                },
+                "sport": {
+                  "type": "enum",
+                  "values": [
+                    "badminton"
+                  ]
+                },
+                "technique": {
+                  "type": "enum",
+                  "values": [
+                    "Sma",
+                    "Clr",
+                    "Drop",
+                    null
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "referenceGuard": "rasipam-hit",
+          "states": {
+            "empty": "Reject empty hit records.",
+            "missing": "Specify sport, position, technique, bins and height.",
+            "null": "Unknown position, technique or height may be null.",
+            "zero": "Position indices may start at zero. Hit height starts at one."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Badminton hit position, technique abbreviation, four-level height and frequency bins for three channels.",
+            "unit": "Categories and levels"
+          }
+        },
+        "encoding": "Show the location, technique and height level of a badminton shot.\nThe court cell locates the shot, the abbreviation identifies the technique and the height level selects a band. Three discrete occurrence rates set the respective layer opacities.\nUse fixed proportions for the court and height column.\nAdditional rendering rules. Use a 227×216 court viewport. Number cells from 0, top to bottom and left to right. The three columns converge across the rows, with x-coordinates (27,107,187), (38,107,176.3), (50.5,107,163.3) and (64,107,150). The corresponding y-coordinates are (31,17.5,31), (65.4,57.3,65.4), (102.1,98.1,102.1) and (140,141,140). Center the technique at (107,181). Place the height column at x=212 with four cells of width 11 and height 47, their top edges at 4, 56, 108.7 and 161. From low to high, the four frequency levels have opacities 26/255, 77/255, 178/255 and 1. Omit unknowns."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "sport": {
+                "type": "enum",
+                "values": [
+                  "badminton"
+                ]
+              },
+              "technique": {
+                "type": "enum",
+                "values": [
+                  "Sma",
+                  "Clr",
+                  "Drop",
+                  null
+                ]
+              },
+              "frequencies": {
+                "type": "object",
+                "fields": {
+                  "position": {
+                    "type": "enum",
+                    "values": [
+                      "at-most-20",
+                      "20-to-50",
+                      "50-to-99",
+                      "100",
+                      "unknown"
+                    ]
+                  },
+                  "technique": {
+                    "type": "enum",
+                    "values": [
+                      "at-most-20",
+                      "20-to-50",
+                      "50-to-99",
+                      "100",
+                      "unknown"
+                    ]
+                  },
+                  "secondary": {
+                    "type": "enum",
+                    "values": [
+                      "at-most-20",
+                      "20-to-50",
+                      "50-to-99",
+                      "100",
+                      "unknown"
+                    ]
+                  }
+                }
+              },
+              "courtCell": {
+                "type": "object",
+                "fields": {
+                  "row": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  },
+                  "column": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      1
+                    ]
+                  }
+                },
+                "nullable": true
+              },
+              "heightLevel": {
+                "type": "enum",
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  null
+                ]
+              }
+            }
+          }
+        },
+        "states": {
+          "zero": "Position indices may start at zero. Hit height starts at one.",
+          "null": "Unknown position, technique or height may be null.",
+          "missing": "Specify sport, position, technique, bins and height.",
+          "empty": "Reject empty hit records."
+        },
+        "constraints": "Badminton branch with technique labels Sma, Clr and Drop. Each channel supplies a display candidate and its frequency bin. Level 100 shows a definite choice. Other known levels show the most frequent candidate at reduced opacity. With no displayable candidate, use null and frequency unknown. Supply pre-binned frequencies.",
+        "referenceGuard": "rasipam-hit"
+      },
+      "reference": {
+        "frozenAnchor": "52c22e6bfdcb-p006-874034a7a8:1",
+        "referenceSource": {
+          "id": "52c22e6bfdcb-p006-874034a7a8:1",
+          "paper": "RASIPAM: Interactive Pattern Mining of Multivariate Event Sequences in Racket Sports",
+          "page": 6,
+          "figure": 8,
+          "panel": "left"
+        },
+        "referenceRectangle": [
+          119.865,
+          17.556,
+          260.69,
+          151.943
+        ],
+        "bundle": "bundles/f9e76dbea79e18bf4ca2df20d93de0386bfd92777c23eb37dbdfa26887741fa2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "rasipam-hit",
+          "style": {
+            "data": {
+              "inputKind": "record"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "05fe13dcf54db1d55f6f1db4128cc7be0d46b113e0525f62bc1616c3cdd939dd",
+        "imageSHA256": "822e01fd5633d9db51f1fe94c4d978a70a72e74e02a289c79c313de43da6a0af",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

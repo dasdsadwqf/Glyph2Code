@@ -1,0 +1,240 @@
+{
+  "designId": "issue-value",
+  "description": {
+    "label": "Issue Propagation · Criterion values",
+    "checkedComponent": "IssueValueGlyph.vue",
+    "verifiedInstances": 48,
+    "semantics": {
+      "summary": "A three-state circular control specifies how a criterion value affects software issue propagation. In weight mode a vertical track with a zero line shows the relative increase or decrease in propagation confidence.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One criterion value and its propagation decision state. Fig. 3 illustrates interaction with the same example value. Fig. 4(a) shows value controls for six criteria."
+      },
+      "fields": {
+        "data.center": {
+          "evidence": "observed",
+          "meaning": "Center of the state circle in local output coordinates.",
+          "unit": "Display coordinate units"
+        },
+        "data.criterion": {
+          "evidence": "observed",
+          "meaning": "Criterion ID. Each of the six criteria in Fig. 4(a) has its own color. Fig. 3 uses a generic demonstration criterion.",
+          "unit": null
+        },
+        "data.frame": {
+          "evidence": "implementation",
+          "meaning": "Local frame width and height.",
+          "unit": "Display coordinate units"
+        },
+        "data.radius": {
+          "evidence": "observed",
+          "meaning": "Local radius of the visible circle.",
+          "unit": "Display coordinate units"
+        },
+        "data.state": {
+          "evidence": "paper",
+          "meaning": "candidate marks a candidate, noncandidate a noncandidate and weight an adjustable weight.",
+          "unit": null
+        },
+        "data.track.center": {
+          "evidence": "observed",
+          "meaning": "Vertical reference level for no change, used as zero for upward and downward handle movement.",
+          "unit": "Display coordinate units"
+        },
+        "data.track.height": {
+          "evidence": "inferred",
+          "meaning": "Display height of the vertical track.",
+          "unit": "Display coordinate units"
+        },
+        "data.track.top": {
+          "evidence": "inferred",
+          "meaning": "Displayed vertical position of the track's top edge.",
+          "unit": "Display coordinate units"
+        },
+        "data.track.width": {
+          "evidence": "inferred",
+          "meaning": "Display width of the vertical track.",
+          "unit": "Display coordinate units"
+        },
+        "data.track.x": {
+          "evidence": "inferred",
+          "meaning": "Displayed horizontal position of the vertical track.",
+          "unit": "Display coordinate units"
+        },
+        "data.value": {
+          "evidence": "observed",
+          "meaning": "Criterion value represented by the card. The original card title names the value. A published annotation partially obscures one OEM card title in Fig. 4(a).",
+          "unit": null
+        },
+        "data.weight": {
+          "evidence": "inferred",
+          "meaning": "Signed relative slider position in weight mode, normalized to [−1, 1]. Default zero in other states is a placeholder. Actual historical decision model weights are unpublished.",
+          "unit": "Proportion"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Circle fill and W symbol",
+          "evidence": "observed",
+          "fields": [
+            "data.state"
+          ],
+          "mapping": "Fig. 3 uses solid light blue for candidates, solid purple for noncandidates and an open circle containing W for weight mode. The two definite states partition products. Weight mode shows a vertical slider."
+        },
+        {
+          "channel": "Vertical handle position and fill length from centerline to handle",
+          "evidence": "paper",
+          "fields": [
+            "data.state",
+            "data.weight",
+            "data.track.center"
+          ],
+          "mapping": "In weight mode moving upward increases propagation confidence and downward decreases it. The existing model positions the handle using sign and normalized magnitude and fills to the zero line."
+        },
+        {
+          "channel": "Weight track fill color",
+          "evidence": "paper",
+          "fields": [
+            "data.criterion"
+          ],
+          "mapping": "Each criterion's color is reused in its vertical slider, criterion legend and the composite bars on the product side."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The title identifies the criterion value. Fig. 3 uses the generic VALUE title. An annotation obscures one title in Fig. 4(a). This glyph draws the circle and vertical slider.",
+          "role": "Original card title, border and panel letters"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Fig. 4(b) separately adjusts criterion importance, normalized across criteria as described by the authors.",
+          "role": "Horizontal slider under a criterion name"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "These represent aggregate results and global filtering. Products meeting both candidate and noncandidate conditions enter a gray conflict region.",
+          "role": "Product partitions at right, confidence bars and threshold slider"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Arrows show repeated clicks cycling through three states. Two miniature value cards at right illustrate positive and negative slider directions.",
+          "role": "Navigation arrows and miniature example layout in Fig. 3"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualization Support for Multi-criteria Decision Making in Software Issue Propagation",
+          "page": 2,
+          "figure": 3
+        },
+        {
+          "paper": "Visualization Support for Multi-criteria Decision Making in Software Issue Propagation",
+          "page": 3,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "issue-value",
+        "options": {},
+        "example": {
+          "state": "weight",
+          "weight": -0.5304937380770871,
+          "criterion": "example"
+        },
+        "encoding": "Set the candidate status of a software issue propagation criterion value or assign a signed weight.\nUse a solid light blue circle for a candidate and solid purple for a noncandidate. The weighted version has a W and a separate vertical slider.\nMove the handle upward for positive weights and downward for negative weights by the absolute weight times the track length on that side. Fill the segment between zero and the handle.\nIn weighted mode fill the track with the category color. Other states use only fixed circle colors.\nKeep the hollow reference circle and external track fixed. Retain the zero line and paired handles. Labels belong to the external table.\nAdditional rendering rules. Use #87ceeb for a candidate and #da70d6 for a noncandidate. Color the weighted track by criterion, with oem #b3e2cd, nandCell #fdcdac, formFactor #cbd5e8, density #f4cae4, nandDesign #e6f5c9, capacity #fff2ae and example #fdcdac.\nThe following rendering rules take precedence over the summary. Start the original frame at (0,0). When the mark expands, take the union of its outer bounds and the original frame, keeping the center fixed. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"frame\":[22,24],\"center\":[11.4,12.0],\"radius\":10.0}.",
+        "input": "{ \"state\": \"candidate\" | \"noncandidate\" | \"weight\"; \"weight\": number; \"criterion\": \"oem\" | \"nandCell\" | \"formFactor\" | \"density\" | \"nandDesign\" | \"capacity\" | \"example\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { state: 'candidate' | 'noncandidate' | 'weight'; weight: number; criterion: string }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Weight and criterion color control the slider only in the weight state. Keep inputs in the normal state.\",\"fields\":{\"criterion\":{\"type\":\"enum\",\"values\":[\"oem\",\"nandCell\",\"formFactor\",\"density\",\"nandDesign\",\"capacity\",\"example\"]},\"state\":{\"type\":\"enum\",\"values\":[\"candidate\",\"noncandidate\",\"weight\"]},\"weight\":{\"max\":1,\"min\":-1,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject missing required fields.\",\"null\":\"Reject\",\"zero\":\"Place the handle at the midpoint and omit zero-length color regions.\"}},\"fields\":{\"criterion\":{\"meaning\":\"Legend category of the current criterion\",\"unit\":\"Category\"},\"state\":{\"meaning\":\"Candidate, noncandidate or weighted display\",\"unit\":\"Category\"},\"weight\":{\"meaning\":\"Relative weight applied to propagation confidence\",\"unit\":\"Signed fraction\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "state": {
+            "type": "enum",
+            "values": [
+              "candidate",
+              "noncandidate",
+              "weight"
+            ]
+          },
+          "weight": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          },
+          "criterion": {
+            "type": "enum",
+            "values": [
+              "oem",
+              "nandCell",
+              "formFactor",
+              "density",
+              "nandDesign",
+              "capacity",
+              "example"
+            ]
+          }
+        },
+        "constraints": "Weight and criterion color control the slider only in the weight state. Keep inputs in the normal state.",
+        "states": {
+          "zero": "Place the handle at the midpoint and omit zero-length color regions.",
+          "null": "Reject",
+          "missing": "Reject missing required fields.",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "0e6de90f141e-p002-b91419c511:1",
+        "referenceSource": {
+          "id": "0e6de90f141e-p002-b91419c511:1",
+          "paper": "Visualization Support for Multi-criteria Decision Making in Software Issue Propagation",
+          "page": 2,
+          "figure": 3,
+          "panel": "left main card"
+        },
+        "referenceRectangle": [
+          26,
+          81,
+          51,
+          108
+        ],
+        "bundle": "bundles/dcac54647f6f174a1e70c62966565a5c7af2ea6ff70de8c956c7190c03f171cc.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "issue-value",
+          "style": {
+            "data": {
+              "frame": [
+                22,
+                24
+              ],
+              "center": [
+                11.4,
+                12.0
+              ],
+              "radius": 10.0,
+              "value": "VALUE",
+              "track": {
+                "x": 37.9,
+                "top": -9.5,
+                "width": 15.0,
+                "height": 31.0,
+                "center": 6.5
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "427f4cc00e3900999cb6892468f35646c67e6512edfd87a282359effded438fa",
+        "imageSHA256": "f3f815d815bb476c06348c0840dad94f209960ae91e19dfda0b8fd4c5daf6c8e"
+      }
+    }
+  }
+}

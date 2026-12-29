@@ -6,7 +6,7 @@ const geometry = computed(() => egoGeometry(props.data));
 const titleId = useId();
 </script>
 <template>
-  <svg :viewBox="geometry.frame.join(' ')" role="img" aria-label="ProtEGOnist 自我网络 glyph" xmlns="http://www.w3.org/2000/svg">
+  <svg :viewBox="geometry.frame.join(' ')" role="img" aria-label="ProtEGOnist ego network glyph" xmlns="http://www.w3.org/2000/svg">
     <template v-if="data.mode==='aggregate'">
       <circle :cx="data.center[0]" :cy="data.center[1]" :r="geometry.radius" :fill="data.propertyColor" :stroke="data.border" :stroke-width="data.borderWidth" data-ego-aggregate />
       <circle :cx="data.center[0]" :cy="data.center[1]" :r="geometry.radius*data.nestedRatio" fill="none" :stroke="data.border" :stroke-width="data.borderWidth" />

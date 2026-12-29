@@ -1,0 +1,180 @@
+{
+  "designId": "network-timeseries-both",
+  "description": {
+    "label": "Temporal networks · Heat strips with lines",
+    "checkedComponent": "NetworkTimeseriesGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "A line and color strip show network node values across conditions.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One graph node and its data under multiple conditions."
+      },
+      "fields": {
+        "data.name": {
+          "evidence": "paper",
+          "meaning": "Display name of the network node.",
+          "unit": null
+        },
+        "data.slope": {
+          "evidence": "implementation",
+          "meaning": "Positive and negative color slopes for interpolation from yellow toward red and green.",
+          "unit": null
+        },
+        "data.values": {
+          "evidence": "observed",
+          "meaning": "Node values in condition or time order. The ten values in Fig. 6 are normalized display estimates.",
+          "unit": null
+        },
+        "source.originalMeasurements": {
+          "evidence": "unknown",
+          "meaning": "Original condition names, time intervals, observation units, full measurements and normalization model.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Horizontal order",
+          "evidence": "implementation",
+          "fields": [
+            "data.values"
+          ],
+          "mapping": "Arrange conditions at equal intervals from left to right in input order."
+        },
+        {
+          "channel": "Vertical position",
+          "evidence": "implementation",
+          "fields": [
+            "data.values"
+          ],
+          "mapping": "Line height varies with value. Zero corresponds to the plot centerline."
+        },
+        {
+          "channel": "Color",
+          "evidence": "paper",
+          "fields": [
+            "data.values",
+            "data.slope"
+          ],
+          "mapping": "The paper uses green for negative values, yellow near zero and orange to red for positive values. The implementation uses explicit slopes to generate bin colors."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Identify graph nodes and network relationships without representing sequence values.",
+          "role": "Outer frame and node links"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualization of graphs with associated timeseries data",
+          "page": 3,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "network-timeseries-both",
+        "options": {},
+        "example": {
+          "values": [
+            2.414,
+            3.103,
+            3.793,
+            4.828,
+            6.152,
+            4.828,
+            3.448,
+            1.447,
+            -1.259,
+            -3.685
+          ]
+        },
+        "encoding": "Show measurements of one network node under ten ordered conditions or at ten ordered time points using a line over a color strip.\nSpace x coordinates equally by index across the available width. Set y to height×(0.5−value/20) and connect the points with a blue line. Divide the color strip evenly by cell index. Vary positive values from yellow to red and negative values from yellow to green. Set the varying RGB channel to round(255−clamp(|value|×corresponding slope,0,255)).\nRetain the node name as a fixed header and use pale beige for the data region. The strip and line use separate horizontal mappings and share the container height. Retain the left axis, ±10 labels and midline in the line layer.\nScope. Single node N14 in Fig. 6(C). Use the same ten values for both line and strip. Public readings are display approximations from the figure. Original pointwise measurements and units are unknown.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"width\":427.200012,\"height\":166.986474,\"header\":50.945026,\"leftPadding\":13.433963,\"anchor\":[7.9999,56.9743]}. The public example uses viewBox 0 0 440 248. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"values\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: (number)[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Convert observations to the listed display scales first. The fixed layout supplies appearance parameters.\",\"fields\":{\"values\":{\"items\":{\"max\":10,\"min\":-10,\"type\":\"number\"},\"maxItems\":10,\"minItems\":10,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero lies on the line chart midline and is pure yellow in the color strip. Synchronize both when shown together.\"}},\"fields\":{\"values\":{\"meaning\":\"Display values at ten ordered conditions or times\",\"unit\":\"Signed display units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 10,
+            "maxItems": 10,
+            "items": {
+              "type": "number",
+              "min": -10,
+              "max": 10
+            }
+          }
+        },
+        "constraints": "Convert observations to the listed display scales first. The fixed layout supplies appearance parameters.",
+        "states": {
+          "zero": "Zero lies on the line chart midline and is pure yellow in the color strip. Synchronize both when shown together.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "a6118dc12986-p003-7f660ef812:7",
+        "referenceSource": {
+          "id": "a6118dc12986-p003-7f660ef812:7",
+          "paper": "Visualization of graphs with associated timeseries data",
+          "page": 3,
+          "figure": 6,
+          "panel": "C"
+        },
+        "referenceRectangle": [
+          269,
+          18,
+          379,
+          80
+        ],
+        "bundle": "bundles/7419fb92d49c45a4e0b910b93048a8483f6ed0c056584a0905076a1a0183a13f.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "network-timeseries-both",
+          "style": {
+            "data": {
+              "mode": "both",
+              "name": "N14",
+              "slope": [
+                27.95943,
+                31.5793
+              ],
+              "width": 427.20001220703125,
+              "height": 166.98647426893984,
+              "header": 50.94502604815114,
+              "leftPadding": 13.43396264801985,
+              "reference": [
+                1032,
+                20,
+                440,
+                248
+              ],
+              "atlasSize": [
+                1492,
+                764
+              ],
+              "anchor": [
+                7.9999,
+                56.9743
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "760b56916eba8b1327d0b3bfe2a1c362789cb72f59a3ca83ef9d5e05a4c9ac21",
+        "imageSHA256": "8fb08629707c001f5799cee323515677480e096c4192d48b1e1e1b2ef871eaa8"
+      }
+    }
+  }
+}

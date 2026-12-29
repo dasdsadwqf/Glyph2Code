@@ -16,7 +16,7 @@ const cells = computed(() => published.value ? pedigreePublicationDigits(model.v
 
 <template>
   <svg v-if="model.glyph" :viewBox="`0 0 ${data.layout.frame.join(' ')}`" role="img"
-    aria-label="后代基因型错误" data-pedigree-errors :data-input-kind="data.inputKind" :data-state="model.glyph.state">
+    aria-label="Offspring genotype errors" data-pedigree-errors :data-input-kind="data.inputKind" :data-state="model.glyph.state">
     <g v-if="model.glyph.fills" :data-offspring-count="model.glyph.count ?? 'unknown'">
       <polygon :points="model.glyph.geometry.sire" :fill="model.glyph.fills.sire" data-pedigree-role="sire"
         :data-error-fraction="model.glyph.values.sire ?? 'unknown'" />

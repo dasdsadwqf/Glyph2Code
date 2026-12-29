@@ -1,0 +1,217 @@
+{
+  "designId": "tangram-flow",
+  "description": {
+    "label": "Tangram · Bidirectional traffic",
+    "checkedComponent": "TangramGlyph.vue",
+    "verifiedInstances": 16,
+    "semantics": {
+      "summary": "Two opposing triangles show directions of movement between rooms. Each outer shape gives cumulative transfers in its direction and the purple inner layer shows first departures from the source room.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Summary of bidirectional visitor transfers between two rooms in Fig. 6 or a directional illustration in Fig. 5."
+      },
+      "fields": {
+        "values.angle": {
+          "evidence": "observed",
+          "meaning": "Rotation angle aligning the bidirectional triangles with the link on the page.",
+          "unit": "Degrees"
+        },
+        "values.sides": {
+          "evidence": "implementation",
+          "meaning": "Two sides along the specified axis. Before rotation the first points left and the second right. Page orientation and room links establish direction.",
+          "unit": null
+        },
+        "values.sides[].share": {
+          "evidence": "inferred",
+          "meaning": "Purple first departures from the source room as a share of all transfers in this direction. Currently estimated from purple area relative to the whole side.",
+          "unit": "Proportion"
+        },
+        "values.sides[].size": {
+          "evidence": "inferred",
+          "meaning": "Outer triangle area representing total traffic on each side. Currently derived from combined green and purple area relative to a reference area. Original counts are unknown.",
+          "unit": "Normalized display ratio"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Triangle direction",
+          "evidence": "paper",
+          "fields": [
+            "values.angle",
+            "values.sides"
+          ],
+          "mapping": "The two opposing triangles point toward their respective destinations."
+        },
+        {
+          "channel": "Total area bounded by the green outer layer",
+          "evidence": "paper",
+          "fields": [
+            "values.sides[].size"
+          ],
+          "mapping": "Vary the entire area of a side with cumulative traffic in that direction."
+        },
+        {
+          "channel": "Area fraction of the purple inner triangle",
+          "evidence": "paper",
+          "fields": [
+            "values.sides[].share"
+          ],
+          "mapping": "A first transfer is a visitor's first departure from the source room. In each direction, the purple inner triangle's area relative to the whole shape shows the first-transfer share."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Locate the origin and destination rooms on the map and explain direction.",
+          "role": "Room numbers, stairs and map links"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The diagram distinguishes equal first-transfer volumes, one-way flow and a difference between first and subsequent flows.",
+          "role": "Diagram annotations"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualizing Proximity-Based Spatiotemporal Behavior of Museum Visitors using Tangram Diagrams",
+          "page": 5,
+          "figure": null
+        },
+        {
+          "paper": "Visualizing Proximity-Based Spatiotemporal Behavior of Museum Visitors using Tangram Diagrams",
+          "page": 6,
+          "figure": 5
+        },
+        {
+          "paper": "Visualizing Proximity-Based Spatiotemporal Behavior of Museum Visitors using Tangram Diagrams",
+          "page": 7,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tangram-flow",
+        "options": {
+          "frame": [
+            -44,
+            -44,
+            88,
+            88
+          ],
+          "center": [
+            0,
+            0
+          ],
+          "basisLength": 52,
+          "halfGap": 0.25,
+          "totalFill": "#b3de69",
+          "firstTimeFill": "#bc80bd"
+        },
+        "example": {
+          "angle": 0,
+          "sides": [
+            {
+              "size": 0.92517,
+              "share": 0.3981364821386203
+            },
+            {
+              "size": 0,
+              "share": 0
+            }
+          ]
+        },
+        "encoding": "Use center (0,0) and viewBox -44 -44 88 88. For each direction compute a=52√size/√2. For the inner triangle representing first-time visitors use b=a×(share+√share)/2. With s=−1 for the negative direction and s=+1 for the positive direction, a triangle of half-scale t has vertices (s×0.25,−t), (s×(t+0.25),0) and (s×0.25,t). Use green #b3de69 outside and purple #bc80bd inside. Rotate the pair clockwise about the center by angle. Both directions share a display scale. The paper does not provide a calibration from visitor counts to displayed size. Follow the average ratio rule in §4.2. Exclude blue map links, room labels and explanatory template arrows.\nScope. One glyph shows total visitor flow in each direction between two rooms and the corresponding share of first passages. Fig. 5(b) shows one visible direction. Figs. 5(a,c) and 6 show both directions and rotation along room links. Keep the opposing arrow-like triangles aligned with the room link and retain the identity of the explanatory template in Fig. 5.",
+        "input": "{ \"sides\": [{ \"size\": number; \"share\": number }, { \"size\": number; \"share\": number }]; \"angle\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { sides: [negative: Side, positive: Side]; angle:number }; type Side = { size:number; share:number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"For each direction give total size and first-passage fraction in 0–1. Measure angles clockwise from screen right.\",\"fields\":{\"angle\":{\"max\":180,\"min\":-180,\"type\":\"number\"},\"sides\":{\"items\":[{\"fields\":{\"share\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"size\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"share\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"size\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"size=0 collapses that direction. share=0 retains only its outer triangle. angle=0 is horizontal.\"}},\"fields\":{\"angle\":{\"meaning\":\"Link direction clockwise from screen right.\",\"unit\":\"Degrees\"},\"sides\":{\"meaning\":\"Local left then right. size represents normalized total traffic and share represents the proportion of first passages in that direction.\",\"unit\":\"Normalized proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "sides": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "size": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "share": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "size": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "share": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  }
+                }
+              }
+            ]
+          },
+          "angle": {
+            "type": "number",
+            "min": -180,
+            "max": 180
+          }
+        },
+        "constraints": "For each direction give total size and first-passage fraction in 0–1. Measure angles clockwise from screen right.",
+        "states": {
+          "zero": "size=0 collapses that direction. share=0 retains only its outer triangle. angle=0 is horizontal.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f743a0db62a8-p006-6d69272ad5:1",
+        "referenceSource": {
+          "id": "f743a0db62a8-p006-6d69272ad5:3",
+          "paper": "Visualizing Proximity-Based Spatiotemporal Behavior of Museum Visitors using Tangram Diagrams",
+          "page": 6,
+          "figure": 5,
+          "panel": "5(b)"
+        },
+        "referenceRectangle": [
+          346,
+          143,
+          419,
+          216
+        ],
+        "bundle": "bundles/5e3a95563cad5d3c15ebb637c1719adc7e601afb725d5c477a40aff0b403e4a3.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tangram-flow",
+          "style": {
+            "values": {
+              "figure": 5,
+              "mode": "flow"
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "8af185a531107a3ff8b7b03427c9bbfb943975d2bc60c02099dd3cb1dece6e71",
+        "imageSHA256": "c22c28199d7494d2611e15b063f4459abb094ae48168860e3d6f7f8440549511"
+      }
+    }
+  }
+}

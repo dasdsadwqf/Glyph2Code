@@ -1,0 +1,543 @@
+{
+  "designId": "rnnvis-sequence",
+  "description": {
+    "label": "RNNVis · Word sequence states",
+    "checkedComponent": "RnnVisGlyph.vue",
+    "verifiedInstances": 23,
+    "semantics": {
+      "summary": "Diverging bars, update caps and upper cursors at each word step jointly show RNN hidden-state cluster responses.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One word step for a given sentence and model."
+      },
+      "fields": {
+        "clusters[].flowColor": {
+          "evidence": "observed",
+          "meaning": "Visible line color on the retained-information track at the top of the published figure.",
+          "unit": "sRGB"
+        },
+        "clusters[].lowerChange": {
+          "evidence": "observed",
+          "meaning": "Signed height reading for the negative response update.",
+          "unit": "Relative response"
+        },
+        "clusters[].negative": {
+          "evidence": "observed",
+          "meaning": "Displayed mean aggregate negative response per cluster, entered as a negative value.",
+          "unit": "Relative response"
+        },
+        "clusters[].positive": {
+          "evidence": "observed",
+          "meaning": "Displayed mean aggregate positive response per cluster.",
+          "unit": "Relative response"
+        },
+        "clusters[].retention": {
+          "evidence": "observed",
+          "meaning": "Position proxy for the upper cursor.",
+          "unit": "Relative track position 0–1"
+        },
+        "clusters[].upperChange": {
+          "evidence": "observed",
+          "meaning": "Signed height reading for the positive response update.",
+          "unit": "Relative response"
+        },
+        "maxValue": {
+          "evidence": "implementation",
+          "meaning": "The component normalizes positive and negative bar magnitudes according to the selected display scale.",
+          "unit": "Relative response"
+        },
+        "sourceEvidence.originalModelState": {
+          "evidence": "unknown",
+          "meaning": "Raw hidden-state vectors, cluster membership, exact response and retention proportions, and full model parameters.",
+          "unit": null
+        },
+        "updatesColor": {
+          "evidence": "observed",
+          "meaning": "Cap palette used to redraw the published figure.",
+          "unit": "sRGB"
+        },
+        "word.value": {
+          "evidence": "observed",
+          "meaning": "Token visible in the source.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Bar lengths above and below zero",
+          "evidence": "paper",
+          "fields": [
+            "clusters[].positive",
+            "clusters[].negative",
+            "maxValue"
+          ],
+          "mapping": "Divide each cluster's aggregate response by its size. Positive and negative portions extend upward and downward from zero, respectively."
+        },
+        {
+          "channel": "Bar-end cap color, position and length",
+          "evidence": "paper",
+          "fields": [
+            "clusters[].upperChange",
+            "clusters[].lowerChange",
+            "updatesColor"
+          ],
+          "mapping": "Cap length represents the update to a positive or negative response. Orange indicates a growing positive or weakening negative response, blue the reverse. Increases appear inside the bar and decreases outside."
+        },
+        {
+          "channel": "Cursor position on each upper vertical track",
+          "evidence": "paper",
+          "fields": [
+            "clusters[].retention"
+          ],
+          "mapping": "Place the cursor by the fraction of aggregate information retained in the cluster."
+        },
+        {
+          "channel": "Token text",
+          "evidence": "observed",
+          "fields": [
+            "word.value"
+          ],
+          "mapping": "Identifies the displayed word step."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Bar order follows the co-clustering layout. Neighboring words, connecting lines and external model views lie outside a single word-step frame.",
+          "role": "Gaps between bars and external word-sequence links"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "The component can use flowColor to retain the visible source track color. Cursor position indicates the amount retained.",
+          "role": "Track line color"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Understanding Hidden Memories of Recurrent Neural Networks",
+          "page": 1,
+          "figure": 1,
+          "pdfSha256": "a46cdc7b154818689670888ba58b27a545c9e47f91294da9c79ae1d66e92a9a7"
+        },
+        {
+          "paper": "Understanding Hidden Memories of Recurrent Neural Networks",
+          "page": 7,
+          "figure": 6,
+          "pdfSha256": "a46cdc7b154818689670888ba58b27a545c9e47f91294da9c79ae1d66e92a9a7"
+        },
+        {
+          "paper": "Understanding Hidden Memories of Recurrent Neural Networks",
+          "page": 9,
+          "figure": 10,
+          "pdfSha256": "a46cdc7b154818689670888ba58b27a545c9e47f91294da9c79ae1d66e92a9a7"
+        },
+        {
+          "paper": "Understanding Hidden Memories of Recurrent Neural Networks",
+          "page": 9,
+          "figure": 9,
+          "pdfSha256": "a46cdc7b154818689670888ba58b27a545c9e47f91294da9c79ae1d66e92a9a7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "rnnvis-sequence",
+        "options": {},
+        "example": {
+          "clusters": [
+            {
+              "positive": 0.055593310588281694,
+              "negative": -0.4038456228923028,
+              "upperChange": 0.04884414380657503,
+              "lowerChange": 0.011869367148519928
+            },
+            {
+              "positive": 0.25746366379395347,
+              "negative": -0.0961462914390518,
+              "upperChange": 0.18903741100834204,
+              "lowerChange": 0.10364505886761197
+            },
+            {
+              "positive": 0.2338118997377088,
+              "negative": -0.16279448596840673,
+              "upperChange": -0.1170992170706214,
+              "lowerChange": -0.14919123592403416
+            },
+            {
+              "positive": 0.14210109057920997,
+              "negative": -0.20825231230402114,
+              "upperChange": 0.015124539018281499,
+              "lowerChange": -0.1273382373242353
+            },
+            {
+              "positive": 0.34439939258879443,
+              "negative": -0.06898120575068531,
+              "upperChange": 0.204076360265841,
+              "lowerChange": 0.007776243911097087
+            },
+            {
+              "positive": 0.17579860768730154,
+              "negative": -0.10426627487329165,
+              "upperChange": 0.1387575679886406,
+              "lowerChange": 0.1322030488887136
+            },
+            {
+              "positive": 0.2076338572583667,
+              "negative": -0.10111601948448931,
+              "upperChange": 0.021360167235292958,
+              "lowerChange": -0.03920425187843887
+            },
+            {
+              "positive": 0.106365984972489,
+              "negative": -0.2497716291636263,
+              "upperChange": -0.08956968465892283,
+              "lowerChange": -0.1804245962095963
+            },
+            {
+              "positive": 0.12427633265624075,
+              "negative": -0.14481925572406176,
+              "upperChange": 0.027892598655018044,
+              "lowerChange": -0.04447492456662788
+            },
+            {
+              "positive": 0.05994320310805214,
+              "negative": -0.07785078983177865,
+              "upperChange": 0.004498984361133571,
+              "lowerChange": -0.018980219693533435
+            }
+          ]
+        },
+        "encoding": "Draw a ten-cluster composite bar chart for one word step. The fixed white plotting area with a gray border measures about 30.929×30.949, starts at (.5,.5) and has a centered zero line. Convert aggregates and updates to heights with scale=plot height/(2×.7). Each equal-width bar runs from zero line−positive×scale at the top to zero line−negative×scale at the bottom. Fill with #bbbbbb and outline in dark gray. Anchor a cap at each bar boundary, top and bottom, with height |change|×scale. Negative updates extend upward from the boundary in blue #09adff and positive updates downward in orange #ff5b09. Use the sign of the input display value for color. Score only the bar area for this word step. Exclude adjacent connections, the cursor above, tokens and axis lettering.\nThe public display values come from the original vector graphic. The printed figure does not reveal the original neural activations or sample input.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"plot\":{\"origin\":[0.5,0.5],\"size\":[30.929199,30.949097]},\"maxValue\":0.7,\"borderOpacity\":0.298035,\"barStyle\":{\"fill\":\"#bbbbbb\",\"fillOpacity\":0.396072,\"stroke\":\"#000000\",\"strokeWidth\":0.429546,\"strokeOpacity\":0.498032},\"updateOpacity\":0.396072,\"updatesColor\":{\"positive\":\"#ff5b09\",\"negative\":\"#09adff\"}}. The public example uses viewBox 0 0 31.9292 31.9491. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"clusters\": [{ \"positive\": number; \"negative\": number; \"upperChange\": number; \"lowerChange\": number }, { \"positive\": number; \"negative\": number; \"upperChange\": number; \"lowerChange\": number }, { \"positive\": number; \"negative\": number; \"upperChange\": number; \"lowerChange\": number }, { \"positive\": number; \"negative\": number; \"upperChange\": number; \"lowerChange\": number }, { \"positive\": number; \"negative\": number; \"upperChange\": number; \"lowerChange\": number }, { \"positive\": number; \"negative\": number; \"upperChange\": number; \"lowerChange\": number }, { \"positive\": number; \"negative\": number; \"upperChange\": number; \"lowerChange\": number }, { \"positive\": number; \"negative\": number; \"upperChange\": number; \"lowerChange\": number }, { \"positive\": number; \"negative\": number; \"upperChange\": number; \"lowerChange\": number }, { \"positive\": number; \"negative\": number; \"upperChange\": number; \"lowerChange\": number }] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { clusters:Array<{positive:number;negative:number;upperChange:number;lowerChange:number}> }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Ten fixed slots per word. Positive aggregates are nonnegative and negative aggregates nonpositive. Updates are signed display increments.\",\"fields\":{\"clusters\":{\"items\":[{\"fields\":{\"lowerChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"},\"negative\":{\"max\":0,\"min\":-0.49,\"type\":\"number\"},\"positive\":{\"max\":0.49,\"min\":0,\"type\":\"number\"},\"upperChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"lowerChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"},\"negative\":{\"max\":0,\"min\":-0.49,\"type\":\"number\"},\"positive\":{\"max\":0.49,\"min\":0,\"type\":\"number\"},\"upperChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"lowerChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"},\"negative\":{\"max\":0,\"min\":-0.49,\"type\":\"number\"},\"positive\":{\"max\":0.49,\"min\":0,\"type\":\"number\"},\"upperChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"lowerChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"},\"negative\":{\"max\":0,\"min\":-0.49,\"type\":\"number\"},\"positive\":{\"max\":0.49,\"min\":0,\"type\":\"number\"},\"upperChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"lowerChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"},\"negative\":{\"max\":0,\"min\":-0.49,\"type\":\"number\"},\"positive\":{\"max\":0.49,\"min\":0,\"type\":\"number\"},\"upperChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"lowerChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"},\"negative\":{\"max\":0,\"min\":-0.49,\"type\":\"number\"},\"positive\":{\"max\":0.49,\"min\":0,\"type\":\"number\"},\"upperChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"lowerChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"},\"negative\":{\"max\":0,\"min\":-0.49,\"type\":\"number\"},\"positive\":{\"max\":0.49,\"min\":0,\"type\":\"number\"},\"upperChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"lowerChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"},\"negative\":{\"max\":0,\"min\":-0.49,\"type\":\"number\"},\"positive\":{\"max\":0.49,\"min\":0,\"type\":\"number\"},\"upperChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"lowerChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"},\"negative\":{\"max\":0,\"min\":-0.49,\"type\":\"number\"},\"positive\":{\"max\":0.49,\"min\":0,\"type\":\"number\"},\"upperChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"lowerChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"},\"negative\":{\"max\":0,\"min\":-0.49,\"type\":\"number\"},\"positive\":{\"max\":0.49,\"min\":0,\"type\":\"number\"},\"upperChange\":{\"max\":0.21,\"min\":-0.21,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject empty lists because they have no word-step aggregate.\",\"missing\":\"Reject missing required fields or members.\",\"null\":\"Require 10 complete clusters. There is no alternative rendering for unknown responses.\",\"zero\":\"Zero aggregate returns the endpoint to the baseline. Zero update gives zero height. Zero retention moves the cursor to the top of the available track.\"}},\"fields\":{\"clusters\":{\"meaning\":\"Ten fixed-width clusters with positive and negative aggregates and two signed update caps each.\",\"unit\":\"Relative response, 0–1 track fraction and sRGB styling\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "clusters": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "positive": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.49
+                  },
+                  "negative": {
+                    "type": "number",
+                    "min": -0.49,
+                    "max": 0
+                  },
+                  "upperChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  },
+                  "lowerChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "positive": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.49
+                  },
+                  "negative": {
+                    "type": "number",
+                    "min": -0.49,
+                    "max": 0
+                  },
+                  "upperChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  },
+                  "lowerChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "positive": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.49
+                  },
+                  "negative": {
+                    "type": "number",
+                    "min": -0.49,
+                    "max": 0
+                  },
+                  "upperChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  },
+                  "lowerChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "positive": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.49
+                  },
+                  "negative": {
+                    "type": "number",
+                    "min": -0.49,
+                    "max": 0
+                  },
+                  "upperChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  },
+                  "lowerChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "positive": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.49
+                  },
+                  "negative": {
+                    "type": "number",
+                    "min": -0.49,
+                    "max": 0
+                  },
+                  "upperChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  },
+                  "lowerChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "positive": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.49
+                  },
+                  "negative": {
+                    "type": "number",
+                    "min": -0.49,
+                    "max": 0
+                  },
+                  "upperChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  },
+                  "lowerChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "positive": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.49
+                  },
+                  "negative": {
+                    "type": "number",
+                    "min": -0.49,
+                    "max": 0
+                  },
+                  "upperChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  },
+                  "lowerChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "positive": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.49
+                  },
+                  "negative": {
+                    "type": "number",
+                    "min": -0.49,
+                    "max": 0
+                  },
+                  "upperChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  },
+                  "lowerChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "positive": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.49
+                  },
+                  "negative": {
+                    "type": "number",
+                    "min": -0.49,
+                    "max": 0
+                  },
+                  "upperChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  },
+                  "lowerChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "positive": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.49
+                  },
+                  "negative": {
+                    "type": "number",
+                    "min": -0.49,
+                    "max": 0
+                  },
+                  "upperChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  },
+                  "lowerChange": {
+                    "type": "number",
+                    "min": -0.21,
+                    "max": 0.21
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Ten fixed slots per word. Positive aggregates are nonnegative and negative aggregates nonpositive. Updates are signed display increments.",
+        "states": {
+          "zero": "Zero aggregate returns the endpoint to the baseline. Zero update gives zero height. Zero retention moves the cursor to the top of the available track.",
+          "null": "Require 10 complete clusters. There is no alternative rendering for unknown responses.",
+          "missing": "Reject missing required fields or members.",
+          "empty": "Reject empty lists because they have no word-step aggregate."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "a46cdc7b1548-p001-e3258cdfe1:1",
+        "referenceSource": {
+          "id": "a46cdc7b1548-p001-e3258cdfe1:1",
+          "paper": "Understanding Hidden Memories of Recurrent Neural Networks",
+          "page": 1,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          330,
+          66,
+          432,
+          156
+        ],
+        "bundle": "bundles/d8ffc6e868b3d07c046b76c93a7fd08ec16012936e91d431e89556d531fab329.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "rnnvis-sequence",
+          "style": {
+            "data": {
+              "frame": [
+                31.92919921875,
+                31.9490966796875
+              ],
+              "plot": {
+                "origin": [
+                  0.5,
+                  0.5
+                ],
+                "size": [
+                  30.92919921875,
+                  30.9490966796875
+                ]
+              },
+              "maxValue": 0.7,
+              "borderOpacity": 0.29803499579429626,
+              "barStyle": {
+                "fill": "#bbbbbb",
+                "fillOpacity": 0.39607200026512146,
+                "stroke": "#000000",
+                "strokeWidth": 0.4295461177825928,
+                "strokeOpacity": 0.49803200364112854
+              },
+              "updateOpacity": 0.39607200026512146,
+              "updatesColor": {
+                "positive": "#ff5b09",
+                "negative": "#09adff"
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "01edd0ea3ab0f0647f7fd63b0985edfc60ad6b6ad11f9871e3c96ce1541a8f81",
+        "imageSHA256": "d0da45f4f937a7c2210a88d60c73c11bf6786e1837c1f45a20ccab8c19cf3b59"
+      }
+    }
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "designId": "controversy-burst",
+  "description": {
+    "label": "Comment controversy · Aspect hierarchy",
+    "checkedComponent": "ControversyGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "A radial hierarchy shows review topics, sentence shares, sentiment, and representative terms.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One aspect and its subordinate aspects in film reviews."
+      },
+      "fields": {
+        "bands": {
+          "evidence": "implementation",
+          "meaning": "Relative radial layer boundaries for rendering.",
+          "unit": "0–1 fraction"
+        },
+        "originalCounts": {
+          "evidence": "unknown",
+          "meaning": "Exact sentence counts and denominators for each node.",
+          "unit": null
+        },
+        "originalHierarchy": {
+          "evidence": "unknown",
+          "meaning": "Complete hierarchy beyond the screenshot and undisplayed nodes.",
+          "unit": null
+        },
+        "originalSentiment": {
+          "evidence": "unknown",
+          "meaning": "Original sentiment scores and aggregate counts.",
+          "unit": null
+        },
+        "originalText": {
+          "evidence": "unknown",
+          "meaning": "Source reviews, sentence segmentation, and word frequency details.",
+          "unit": null
+        },
+        "tree": {
+          "evidence": "paper",
+          "meaning": "Topic hierarchy. Moving from the rim to the center progressively merges subaspects.",
+          "unit": null
+        },
+        "tree.children[].label": {
+          "evidence": "paper",
+          "meaning": "Most frequent representative term for each aspect.",
+          "unit": null
+        },
+        "tree.children[].sentiment": {
+          "evidence": "observed",
+          "meaning": "Color scale proxy for subtopic sentiment intensity.",
+          "unit": "0–1 display value"
+        },
+        "tree.children[].value": {
+          "evidence": "observed",
+          "meaning": "Relative number of sentences for a subtopic. Source values use displayed angular shares.",
+          "unit": "Display ratio"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Radial depth and sector angle",
+          "evidence": "paper",
+          "fields": [
+            "tree",
+            "tree.children[].value",
+            "bands"
+          ],
+          "mapping": "The center shows the selected aspect, with subaspects extending outward. Sibling sectors divide their parent’s span by associated sentence counts."
+        },
+        {
+          "channel": "Red–green sentiment color and text",
+          "evidence": "paper",
+          "fields": [
+            "tree.children[].sentiment",
+            "tree.children[].label"
+          ],
+          "mapping": "Red to green indicates a shift from negative toward positive sentiment. Each sector label gives the most frequent term for that aspect."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The film’s controversy trend over time and adjacent explanations are separate marks. Do not infer original review ratings from warm or cool colors.",
+          "role": "Paper sidebar"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Exploring controversy via sentiment divergences of aspects in reviews",
+          "page": 6,
+          "figure": 3,
+          "pdfSha256": "3b8ef323d28a53cbfb559ca74dedc411828d35a44201263374c7e254223aaddf"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "controversy-burst",
+        "options": {
+          "frame": [
+            384,
+            381
+          ],
+          "center": [
+            190.21978185990636,
+            189.49923606102794
+          ],
+          "radius": 184.04913895551533,
+          "bands": [
+            0,
+            0.6,
+            0.8,
+            1
+          ],
+          "fontSize": 13.5,
+          "fontFamily": "Segoe UI, sans-serif",
+          "sentimentRGB": [
+            [
+              222,
+              49,
+              41
+            ],
+            [
+              244,
+              109,
+              67
+            ],
+            [
+              253,
+              174,
+              97
+            ],
+            [
+              254,
+              224,
+              139
+            ],
+            [
+              255,
+              231,
+              140
+            ],
+            [
+              255,
+              255,
+              198
+            ],
+            [
+              217,
+              239,
+              139
+            ],
+            [
+              166,
+              217,
+              106
+            ],
+            [
+              102,
+              189,
+              99
+            ],
+            [
+              26,
+              152,
+              80
+            ],
+            [
+              0,
+              104,
+              55
+            ]
+          ]
+        },
+        "example": {
+          "shares": [
+            0.76,
+            0.7236842105263158,
+            0.6666666666666667
+          ],
+          "labels": [
+            "cooper",
+            "cooper",
+            "cooper",
+            "matthew mcconaughey",
+            "anne hathaway",
+            "anne hathaway",
+            "michael caine"
+          ],
+          "sentiments": [
+            0.4,
+            0.4,
+            0.4,
+            0.6,
+            0.5,
+            0.5,
+            0.6
+          ]
+        },
+        "encoding": "Draw an aspect burst based on the three-level Cooper tree in Figure 3(a). Use options for fixed outer radius, center, canvas, level boundaries, and font. Color the root disk by root sentiment. Proceed clockwise from −90° straight up to 270°. Divide the inner level between two branches using shares[0]. In the outer level subdivide each parent’s angular range by shares[1] and shares[2], respectively. Shares represent relative numbers of sentences associated with each topic. The original data are unpublished. Map the seven colors and terms in preorder to the root, first branch, its leaves 1 and 2, second branch, and its leaves 1 and 2. For sentiment in [0,1] interpolate between 11 evenly spaced stops in options.sentimentRGB and round each channel to the nearest integer. Estimated display colors are distinct from original sentiment scores. Draw the root as a solid disk with a white outline. Draw colored arcs along each ring’s mid-radius, using round caps and stroke width equal to ring width minus 1. Center black labels tangentially. Place the root word straight above the center at a path radius of .62 times the root’s outer radius. Place other labels along their respective mid-arcs. Extend each text arc 75° on either side of its center and reverse the path in the lower half to keep words upright. The gray frame and (a) are paper annotations.",
+        "input": "{ \"shares\": [number, number, number]; \"sentiments\": [number, number, number, number, number, number, number]; \"labels\": [\"cooper\" | \"story\", \"cooper\" | \"lead\", \"cooper\" | \"hero\", \"matthew mcconaughey\" | \"director\", \"anne hathaway\" | \"cast\", \"anne hathaway\" | \"actor\", \"michael caine\" | \"support\"] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {shares:[number,number,number];sentiments:number[];labels:string[]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fixed levels of 1+2+4 nodes. Each share gives the first child's fraction among siblings. The other child receives 1−share.\",\"fields\":{\"labels\":{\"items\":[{\"type\":\"enum\",\"values\":[\"cooper\",\"story\"]},{\"type\":\"enum\",\"values\":[\"cooper\",\"lead\"]},{\"type\":\"enum\",\"values\":[\"cooper\",\"hero\"]},{\"type\":\"enum\",\"values\":[\"matthew mcconaughey\",\"director\"]},{\"type\":\"enum\",\"values\":[\"anne hathaway\",\"cast\"]},{\"type\":\"enum\",\"values\":[\"anne hathaway\",\"actor\"]},{\"type\":\"enum\",\"values\":[\"michael caine\",\"support\"]}],\"type\":\"tuple\"},\"sentiments\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"shares\":{\"items\":[{\"max\":0.8,\"min\":0.22,\"type\":\"number\"},{\"max\":0.78,\"min\":0.2,\"type\":\"number\"},{\"max\":0.78,\"min\":0.2,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Empty records are outside the domain.\",\"missing\":\"Provide three shares, seven sentiment values and seven labels.\",\"null\":\"Fields cannot be null.\",\"zero\":\"Sentiment 0 is the negative color endpoint. All example branch shares are positive.\"}},\"fields\":{\"labels\":{\"meaning\":\"Most frequent term for each of seven nodes, in the same preorder as sentiments.\",\"unit\":\"Text\"},\"sentiments\":{\"meaning\":\"Sentiment levels of the seven nodes in preorder starting at the center.\",\"unit\":\"Display estimates based on the source color scale\"},\"shares\":{\"meaning\":\"Relative sentence counts among siblings at each split, from inner to outer branches.\",\"unit\":\"Share\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "shares": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0.22,
+                "max": 0.8
+              },
+              {
+                "type": "number",
+                "min": 0.2,
+                "max": 0.78
+              },
+              {
+                "type": "number",
+                "min": 0.2,
+                "max": 0.78
+              }
+            ]
+          },
+          "sentiments": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            ]
+          },
+          "labels": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "enum",
+                "values": [
+                  "cooper",
+                  "story"
+                ]
+              },
+              {
+                "type": "enum",
+                "values": [
+                  "cooper",
+                  "lead"
+                ]
+              },
+              {
+                "type": "enum",
+                "values": [
+                  "cooper",
+                  "hero"
+                ]
+              },
+              {
+                "type": "enum",
+                "values": [
+                  "matthew mcconaughey",
+                  "director"
+                ]
+              },
+              {
+                "type": "enum",
+                "values": [
+                  "anne hathaway",
+                  "cast"
+                ]
+              },
+              {
+                "type": "enum",
+                "values": [
+                  "anne hathaway",
+                  "actor"
+                ]
+              },
+              {
+                "type": "enum",
+                "values": [
+                  "michael caine",
+                  "support"
+                ]
+              }
+            ]
+          }
+        },
+        "constraints": "Fixed levels of 1+2+4 nodes. Each share gives the first child's fraction among siblings. The other child receives 1−share.",
+        "states": {
+          "zero": "Sentiment 0 is the negative color endpoint. All example branch shares are positive.",
+          "null": "Fields cannot be null.",
+          "missing": "Provide three shares, seven sentiment values and seven labels.",
+          "empty": "Empty records are outside the domain."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "3b8ef323d28a-p006-d801617cec:18",
+        "referenceSource": {
+          "id": "3b8ef323d28a-p006-d801617cec:18",
+          "paper": "Exploring controversy via sentiment divergences of aspects in reviews",
+          "page": 6,
+          "figure": 3,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          1098.4,
+          17.76,
+          1269.35,
+          187.5
+        ],
+        "bundle": "bundles/7f1b1da207d0d0d8010cf6a05ad6ef3446f9a446369f3c889e2ef16fabe4d2dc.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "controversy-burst",
+          "style": {
+            "data": {
+              "mode": "burst",
+              "frame": [
+                384,
+                381
+              ],
+              "center": [
+                190.21978185990636,
+                189.49923606102794
+              ],
+              "radius": 184.04913895551533,
+              "bands": [
+                0,
+                0.6,
+                0.8,
+                1
+              ],
+              "fontSize": 13.5,
+              "fontFamily": "Segoe UI, sans-serif"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "3e27ee49a39808d8248d20620aa480e8256b0e6fdb67a2b6cd9935e604cea4b5",
+        "imageSHA256": "d9c631099397480f0f321d0ee92c0c950d8ca60c7087f7529607e4053c63e4bb"
+      }
+    }
+  }
+}

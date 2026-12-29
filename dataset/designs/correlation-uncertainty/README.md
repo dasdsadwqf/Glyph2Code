@@ -1,18 +1,18 @@
 # correlation-uncertainty
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/correlation-uncertainty/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/correlation-uncertainty/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `correlation-uncertainty` · **Catalog anchor** `54e295e6dfb6-p006-3d11af7e30:1`
 
-Visual Analytics for Correlation-Based Comparison of Time Series Ensembles, p. 6, Fig. 4, panel 下网格第 1 行、第 1 列
+Visual Analytics for Correlation-Based Comparison of Time Series Ensembles, p. 6, Fig. 4, panel lower grid row 1, column 1
 
 **Drawing source**  [CorrelationGlyph.vue](CorrelationGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -25,7 +25,7 @@ Visual Analytics for Correlation-Based Comparison of Time Series Ensembles, p. 6
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

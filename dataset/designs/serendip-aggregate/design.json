@@ -1,0 +1,234 @@
+{
+  "designId": "serendip-aggregate",
+  "description": {
+    "label": "Serendip · Topic mean and quartile circles",
+    "checkedComponent": "SerendipGlyph.vue",
+    "verifiedInstances": 10,
+    "semantics": {
+      "summary": "A solid disk and concentric outlines show the mean and quartiles of one topic's share in a corpus group.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A pairing of one corpus group and one topic."
+      },
+      "fields": {
+        "displayMeanRadius": {
+          "evidence": "observed",
+          "meaning": "Visible display radius of the mean disk in the source.",
+          "unit": "Display geometry units"
+        },
+        "displayRings": {
+          "evidence": "observed",
+          "meaning": "Individually distinguishable contours in the fixed window and their dimensions.",
+          "unit": null
+        },
+        "options.sizeMapping": {
+          "evidence": "implementation",
+          "meaning": "Explicit choice of mapping by radius or area for new instances.",
+          "unit": null
+        },
+        "record.groupId": {
+          "evidence": "paper",
+          "meaning": "Document group identifier.",
+          "unit": null
+        },
+        "record.proportions": {
+          "evidence": "implementation",
+          "meaning": "Topic share for each document in the group. Keep null distinct from an empty set.",
+          "unit": "0–1"
+        },
+        "record.topicId": {
+          "evidence": "paper",
+          "meaning": "Identifier of the topic column paired with this document group.",
+          "unit": null
+        },
+        "sourceEvidence.originalStats": {
+          "evidence": "unknown",
+          "meaning": "Original document shares, exact means and quantiles, statistical estimator, size scale and quantile identity of individual contours.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Solid disk size",
+          "evidence": "paper",
+          "fields": [
+            "record.proportions",
+            "options.sizeMapping",
+            "displayMeanRadius"
+          ],
+          "mapping": "Disk size represents the mean share of this topic across the group of documents."
+        },
+        {
+          "channel": "Contour circle size and spacing between rings",
+          "evidence": "paper",
+          "fields": [
+            "record.proportions",
+            "options.sizeMapping",
+            "displayRings"
+          ],
+          "mapping": "Three outlines represent the first quartile, median and third quartile. Close values may overlap, leaving fewer than three distinct contours visible."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The grid locates groups and topics. Do not infer quantile identities from contour colors or actual shares from radii in the current source.",
+          "role": "Row and column grid, decorative colors and text context"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Serendip: Topic Model-Driven Visual Exploration of Text Corpora",
+          "page": 5,
+          "figure": 3,
+          "pdfSha256": "771d10b83a08887bf86d9a4fb8507fbc8e0ea1a01e01e0ce0cdb92e5a4cf81b8"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "serendip-aggregate",
+        "options": {
+          "radiusAtOne": 43,
+          "sizeMapping": "area"
+        },
+        "example": {
+          "meanRadius": 31.885099885352275,
+          "contourRadii": [
+            6.657822041237247,
+            15.324311535051445,
+            46.89047846528838
+          ]
+        },
+        "encoding": "Use a fixed 117×117 canvas. Center the mean disk and three quantile outlines at (57.458714,58.382881). Fill the mean disk with #ffff09 at opacity .462 and outline it with #020202 at width 5.285203. At each of the three radii draw an unfilled gray #797979 circle with stroke width 2.963091. Draw the mean disk first, then the three circles from innermost to outermost. Apply a Gaussian blur with σ=.95 to the disk and circles. Behind them draw a fixed #dadada grid cross of width 3.906240 with the horizontal line at y=58.486097 and vertical line at x=57.479026.\nScope. Section 4.3 and the second topic column for Poetry in Figure 3. The yellow disk depicts the mean and the three gray rings depict quantile estimates. The public example gives the measured mean radius and the three visible contour radii from inside out. The original scales converting topic proportions to radii for each statistic, per-document data and quantile rules are unknown. Assess only the display layer, with nondecreasing contour radii. Contours at identical radii may overlap.",
+        "input": "{ \"meanRadius\": number; \"contourRadii\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { meanRadius: number; contourRadii: [number,number,number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Three contour radii are nondecreasing from inside out and may coincide. The mean radius may lie inside or outside any contour.\",\"fields\":{\"contourRadii\":{\"items\":{\"max\":52,\"min\":2,\"type\":\"number\"},\"maxItems\":3,\"minItems\":3,\"nonDecreasing\":true,\"type\":\"array\"},\"meanRadius\":{\"max\":51.5,\"min\":4,\"type\":\"number\"}},\"states\":{\"missing\":\"Require exactly one mean radius and three contour radii.\",\"null\":\"Reject null values.\"}},\"fields\":{\"contourRadii\":{\"meaning\":\"Display radii of three quantile contours from inner to outer.\",\"unit\":\"Original crop pixels\"},\"meanRadius\":{\"meaning\":\"Mean circle expressed as a display radius.\",\"unit\":\"Original crop pixels\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "meanRadius": {
+            "type": "number",
+            "min": 4,
+            "max": 51.5
+          },
+          "contourRadii": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "nonDecreasing": true,
+            "items": {
+              "type": "number",
+              "min": 2,
+              "max": 52
+            }
+          }
+        },
+        "constraints": "Three contour radii are nondecreasing from inside out and may coincide. The mean radius may lie inside or outside any contour.",
+        "states": {
+          "missing": "Require exactly one mean radius and three contour radii.",
+          "null": "Reject null values."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "771d10b83a08-p005-4e64cfc29a:2",
+        "referenceSource": {
+          "id": "771d10b83a08-p005-4e64cfc29a:2",
+          "paper": "Serendip: Topic Model-Driven Visual Exploration of Text Corpora",
+          "page": 5,
+          "figure": 3
+        },
+        "referenceRectangle": [
+          281,
+          34,
+          346,
+          99
+        ],
+        "bundle": "bundles/9895bdf883be44c633437973ef6147b20bc518b6bbbfba1d6027c1334bd2f431.js",
+        "adapter": "existing",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "serendip-aggregate",
+          "style": {
+            "inputKind": "display-proxy",
+            "frame": [
+              117,
+              117
+            ],
+            "center": [
+              57.4587144768682,
+              58.38288122794813
+            ],
+            "scale": 1,
+            "groupId": "Poetry",
+            "topicId": "topic-column2",
+            "displayMeanRadius": 31.885099885352275,
+            "displayRings": [
+              {
+                "radius": 6.657822041237247,
+                "width": 2.96309143502856,
+                "color": "#797979"
+              },
+              {
+                "radius": 15.324311535051445,
+                "width": 2.96309143502856,
+                "color": "#797979"
+              },
+              {
+                "radius": 46.89047846528838,
+                "width": 2.96309143502856,
+                "color": "#797979"
+              }
+            ],
+            "fillColor": "#ffff09",
+            "fillOpacity": 0.462,
+            "meanColor": "#020202",
+            "meanWidth": 5.285203327230477,
+            "quartileColors": [
+              "#888888",
+              "#888888",
+              "#888888"
+            ],
+            "quartileWidths": [
+              1.4,
+              1.4,
+              1.4
+            ],
+            "stateColor": "#888888",
+            "stateRadius": 4,
+            "zeroRadius": 1,
+            "softness": 0.95,
+            "opacity": 1,
+            "grid": {
+              "x": 57.47902595094205,
+              "y": 58.48609731876862,
+              "xRange": [
+                0,
+                117
+              ],
+              "yRange": [
+                0,
+                117
+              ],
+              "color": "#dadada",
+              "width": 3.9062397989471664,
+              "opacity": 1
+            },
+            "record": null,
+            "options": null,
+            "scoreVisibleRadii": true
+          },
+          "options": {
+            "radiusAtOne": 43,
+            "sizeMapping": "area"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "530b04c683382197f2de468bf10eb91c81de681d8fed1345e4e25d048ce30243",
+        "imageSHA256": "2f561aa4d0201d6225c59fc4af4f07c4579d39464ab1005dacee8cc59d433ca9"
+      }
+    }
+  }
+}

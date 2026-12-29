@@ -1,27 +1,27 @@
 # topic-uncertainty
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/topic-uncertainty/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/topic-uncertainty/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `topic-uncertainty` · **Catalog anchor** `98004c067764-p006-42969d1dd0:1`
 
-TopicPanorama: A Full Picture of Relevant Topics, p. 6, Fig. 9, panel 不确定性原理图
+TopicPanorama: A Full Picture of Relevant Topics, p. 6, Fig. 9, panel uncertainty diagram
 
 **Drawing source**  [TopicUncertaintyGlyph.vue](TopicUncertaintyGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
   "record": {
-    "id": "测试主题",
+    "id": "Test topic",
     "corpora": [
-      "乙",
-      "甲",
-      "丙"
+      "B",
+      "A",
+      "C"
     ],
     "uncertaintyCost": 0.8293869208724731
   },
@@ -29,15 +29,15 @@ TopicPanorama: A Full Picture of Relevant Topics, p. 6, Fig. 9, panel 不确定�
     "parameters": {
       "corpora": [
         {
-          "id": "甲",
+          "id": "A",
           "color": "#99ca3b"
         },
         {
-          "id": "乙",
+          "id": "B",
           "color": "#f8a362"
         },
         {
-          "id": "丙",
+          "id": "C",
           "color": "#6da5d4"
         }
       ],
@@ -57,7 +57,7 @@ TopicPanorama: A Full Picture of Relevant Topics, p. 6, Fig. 9, panel 不确定�
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

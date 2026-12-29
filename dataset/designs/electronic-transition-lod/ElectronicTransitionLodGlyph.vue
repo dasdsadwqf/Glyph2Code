@@ -13,7 +13,7 @@ watchEffect(() => {
     geometry.value = electronicTransitionGeometry(props.data)
     error.value = ''
   } catch (problem) {
-    error.value = problem instanceof Error ? problem.message : '电子跃迁输入无效'
+    error.value = problem instanceof Error ? problem.message : 'Invalid electron transition input'
   }
 })
 </script>
@@ -22,7 +22,7 @@ watchEffect(() => {
   <svg
     v-if="geometry"
     :viewBox="`0 0 ${geometry.frame.join(' ')}`"
-    :aria-label="`电子跃迁簇 glyph，层级 ${geometry.level}`"
+    :aria-label="`Electron transition cluster glyph, Hierarchy level ${geometry.level}`"
     :data-input-kind="geometry.inputKind"
     :data-state="geometry.state"
     :data-level="geometry.level"

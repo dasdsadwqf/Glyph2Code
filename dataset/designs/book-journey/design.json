@@ -1,0 +1,251 @@
+{
+  "designId": "book-journey",
+  "description": {
+    "label": "DanteExploreVis · Book circulation stages",
+    "checkedComponent": "BookJourneyGlyph.vue",
+    "verifiedInstances": 42,
+    "semantics": {
+      "summary": "Six glyph designs for book provenance stages. A number and sequential color identify the current stage, optionally highlighted by an outer arc or blue sector.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One current stage in the ordered provenance history of a historical book. Figure 5 shows design evaluation examples."
+      },
+      "fields": {
+        "data.center": {
+          "evidence": "implementation",
+          "meaning": "Center coordinates in the display frame.",
+          "unit": "Layout pixels"
+        },
+        "data.emphasis": {
+          "evidence": "observed",
+          "meaning": "Choose no highlight, an outer arc, or a fill highlighting the current sector.",
+          "unit": null
+        },
+        "data.fill": {
+          "evidence": "observed",
+          "meaning": "Color the entire disk by current stage or draw ordered sectors for all stages.",
+          "unit": null
+        },
+        "data.frame": {
+          "evidence": "implementation",
+          "meaning": "Display frame width and height.",
+          "unit": "Layout pixels"
+        },
+        "data.radius": {
+          "evidence": "implementation",
+          "meaning": "Display radius of the design example.",
+          "unit": "Layout pixels"
+        },
+        "data.stage": {
+          "evidence": "paper",
+          "meaning": "Current provenance stage, starting at 1.",
+          "unit": "Stage index"
+        },
+        "data.stages": {
+          "evidence": "paper",
+          "meaning": "Total provenance records in this book’s sequence. Each of the six original designs illustrates seven steps.",
+          "unit": "Stage count"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Text",
+          "evidence": "observed",
+          "fields": [
+            "data.stage"
+          ],
+          "mapping": "The central number gives the current stage index."
+        },
+        {
+          "channel": "Color lightness",
+          "evidence": "observed",
+          "fields": [
+            "data.stage",
+            "data.stages",
+            "data.fill"
+          ],
+          "mapping": "In whole-disk mode green progresses from pale to dark as the current stage advances through the sequence."
+        },
+        {
+          "channel": "Sector order and count",
+          "evidence": "paper",
+          "fields": [
+            "data.stages",
+            "data.fill"
+          ],
+          "mapping": "Sequence mode presents successive stages as equal-angle sectors. Sector count equals total stage count."
+        },
+        {
+          "channel": "Angular position and highlighting",
+          "evidence": "observed",
+          "fields": [
+            "data.stage",
+            "data.stages",
+            "data.emphasis"
+          ],
+          "mapping": "The outer arc or blue sector locates the current stage. Other sectors retain stage order."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The right-hand box plots and lower Likert bars summarize user evaluations. Each glyph draws its own data from the provenance sequence.",
+          "role": "figure-study-statistics"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "White margins, center position, and common radius arrange the examples.",
+          "role": "format"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualizing Historical Book Trade Data: An Iterative Design Study with Close Collaboration with Domain Experts",
+          "page": 6,
+          "figure": null
+        },
+        {
+          "paper": "Visualizing Historical Book Trade Data: An Iterative Design Study with Close Collaboration with Domain Experts",
+          "page": 7,
+          "figure": 5,
+          "panel": "upper half"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "book-journey",
+        "options": {
+          "frame": [
+            194,
+            194
+          ],
+          "center": [
+            105.88,
+            101.02
+          ],
+          "radius": 86.1,
+          "stages": 7,
+          "fill": "stage",
+          "emphasis": "none",
+          "stagePaletteRGB": [
+            [
+              248,
+              254,
+              244
+            ],
+            [
+              229,
+              244,
+              223
+            ],
+            [
+              194,
+              233,
+              189
+            ],
+            [
+              153,
+              210,
+              155
+            ],
+            [
+              115,
+              196,
+              130
+            ],
+            [
+              65,
+              166,
+              88
+            ],
+            [
+              29,
+              127,
+              68
+            ]
+          ],
+          "fontSizeRatio": 0.424,
+          "fontBaselineRatio": 0.155,
+          "fontFamily": "Tahoma, sans-serif",
+          "fontColor": "#0a0a0a"
+        },
+        "example": {
+          "stage": 1
+        },
+        "encoding": "Draw the white background specified by options.frame. Keep the center and radius fixed. Fill the entire circle with stagePaletteRGB[stage−1]. Use the fixed settings to write the stage number in black Tahoma, centered horizontally with the baseline 0.155×radius below the center. Use font size 0.424×radius. Include all seven values of the published Design 1. Omit the blue arcs, sectors, and split colors of other candidate designs, design numbers, and ranking plot.\nScope. The seven fixed stages of Design 1 in Figure 5 of the paper. Show the ordinal number at the center and fill the entire circle with the published green shade for the current stage. Page 8 reports that this single-color fill design ranked highest. Use the seven actual examples in this row only, excluding other designs.",
+        "input": "{ \"stage\": 1 | 2 | 3 | 4 | 5 | 6 | 7 } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { stage:1 | 2 | 3 | 4 | 5 | 6 | 7 }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use the seven stages of Design 1 in Figure 5 with fixed fills and highlighting.\",\"fields\":{\"stage\":{\"type\":\"enum\",\"values\":[1,2,3,4,5,6,7]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Reject.\"}},\"fields\":{\"stage\":{\"meaning\":\"Current circulation stage, which determines its number and published shade of green.\",\"unit\":\"Index\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "stage": {
+            "type": "enum",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "constraints": "Use the seven stages of Design 1 in Figure 5 with fixed fills and highlighting.",
+        "states": {
+          "zero": "Reject.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "ad7072910898-p007-a4e4fb2ed4:1",
+        "referenceSource": {
+          "id": "ad7072910898-p007-a4e4fb2ed4:1",
+          "paper": "Visualizing Historical Book Trade Data: An Iterative Design Study with Close Collaboration with Domain Experts",
+          "page": 7,
+          "figure": 5,
+          "panel": "upper half"
+        },
+        "referenceRectangle": [
+          76,
+          28,
+          114,
+          66
+        ],
+        "bundle": "bundles/e7dbf22f4b3bc47e2527840584efebcd0ef1a7e5c725c73cbda18220370f5fdf.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "book-journey",
+          "style": {
+            "data": {
+              "frame": [
+                194,
+                194
+              ],
+              "center": [
+                105.88,
+                101.02
+              ],
+              "radius": 86.1,
+              "stages": 7,
+              "fill": "stage",
+              "emphasis": "none"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "1aec4936a08fe131dba169c42f117c4b0d1b85d2f534effc2ce09d6c30d56ded",
+        "imageSHA256": "60f1efc2d1e25592b2a1441b240f67bcaa9d328b4966b2c0644b6d05360a50ca"
+      }
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "designId": "tensor-normal",
+  "description": {
+    "label": "Normally distributed tensors · Confidence endpoints",
+    "checkedComponent": "TensorNormalGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Show the mean of a tensor distribution or positive and negative offset surfaces for one covariance eigenmode.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A distribution of symmetric second-order tensors at one location."
+      },
+      "fields": {
+        "display": {
+          "evidence": "observed",
+          "meaning": "Mean shape, offset direction and amplitude estimated for the printed display.",
+          "unit": null
+        },
+        "distribution.covariance": {
+          "evidence": "paper",
+          "meaning": "A 6×6 positive semidefinite covariance matrix in Mandel coordinates.",
+          "unit": null
+        },
+        "distribution.mean": {
+          "evidence": "paper",
+          "meaning": "Mean tensor represented in six-dimensional Mandel coordinates.",
+          "unit": null
+        },
+        "options.eigenmode": {
+          "evidence": "paper",
+          "meaning": "Index of the selected covariance eigenmode.",
+          "unit": null
+        },
+        "options.sigma": {
+          "evidence": "paper",
+          "meaning": "Number of standard deviations from the mean to each endpoint.",
+          "unit": "Standard deviation multiples"
+        },
+        "originalDistribution": {
+          "evidence": "unknown",
+          "meaning": "Original mean, covariance, directional sign convention, physical scale and camera.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Surface",
+          "evidence": "paper",
+          "fields": [
+            "distribution.mean",
+            "distribution.covariance",
+            "options.eigenmode",
+            "options.sigma"
+          ],
+          "mapping": "Offset both ways from the mean along the selected eigenvector by the given number of standard deviations. Amplitude equals the square root of the covariance eigenvalue times that multiplier."
+        },
+        {
+          "channel": "Complementary colors and additive overlap",
+          "evidence": "paper",
+          "fields": [
+            "distribution.covariance",
+            "options.eigenmode"
+          ],
+          "mapping": "Blue and orange distinguish the two ends of this mode. Additive blending brings overlapping regions toward white."
+        },
+        {
+          "channel": "Default geometry",
+          "evidence": "implementation",
+          "fields": [
+            "display"
+          ],
+          "mapping": "Retain the visual shape read from print. Nearly degenerate tensors still involve numerical approximation."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Used for projection and modeling light and shade.",
+          "role": "Camera and lighting"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualizing Tensor Normal Distributions at Multiple Levels of Detail",
+          "page": 1,
+          "figure": 1,
+          "pdfSha256": "e1c529990aab15b1a8522caf08d2b6b5eb52a743f020a018a10dad372c53e2eb"
+        },
+        {
+          "paper": "Visualizing Tensor Normal Distributions at Multiple Levels of Detail",
+          "page": 8,
+          "figure": 10,
+          "pdfSha256": "e1c529990aab15b1a8522caf08d2b6b5eb52a743f020a018a10dad372c53e2eb"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tensor-normal",
+        "options": {},
+        "example": {
+          "axes": [
+            1,
+            0.9006964552581632,
+            0.6
+          ]
+        },
+        "encoding": "Draw a positive superquadric for a diagonal mean tensor. Sort the three coefficients as A≥B≥C, retaining the corresponding spatial axes. Set u=(1+B/A)/2 and v=1+(C−B)/(2A). If u<v, use the original axis corresponding to A as the polar axis. Interpolate exponent pairs alpha, beta from (1,1), (1,0), (.5,.5) with barycentric weights for triangle vertices (1,1), (.5,1), (.75,.75), respectively. Otherwise use C as the polar axis and vertices (1,1), (.75,.75), (1,.5) with exponent pairs (1,1), (.5,.5), (1,0), respectively. Clamp exponents to a minimum of .025. Retain semiaxis lengths A, B and C along the original coordinate directions. The two normalized equatorial coordinates x,y and polar coordinate z satisfy (|x|^(2/alpha)+|y|^(2/alpha))^(alpha/beta)+|z|^(2/beta)=1. Use only the camera roll and orthographic projection of the original display. Shade surface normals with fixed ambient, diffuse and specular terms. Use the following canvas, appearance and physical-to-pixel scale settings {'inputKind': 'display-proxy', 'mode': 'mean', 'frame': [128, 126], 'center': [64.08192443847656, 62.2911491394043], 'scale': 54.68102264404297, 'camera': [0, 0, -127.3402099609375], 'light': [0, 0, 1], 'family': 'superquadric', 'distribution': None, 'options': None, 'render': {'background': '#ffffff', 'positive': '#ff8000', 'negative': '#007fff', 'mean': '#968b98', 'ambient': 0.3, 'diffuse': 0.7, 'specular': 0.015, 'shininess': 8, 'stateSize': 14, 'maxPixels': 4194304}}.\nScope. The mean superquadric in the left panel of Fig. 1, p. 1. The three public coefficients are normalized display estimates from one 2D projection, with fixed camera and scale. The original voxel's physical tensor is unknown. The blue and orange covariance endpoints at right form a separate view. Section 6.2 uses ±3σ for individual modes. This task covers only mean geometry.",
+        "input": "{ \"axes\": [number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { axes: [number, number, number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Three positive diagonal means with normalized display coefficients and fixed coordinate directions. Physical units of the original means are unknown.\",\"fields\":{\"axes\":{\"items\":[{\"max\":1.04,\"min\":0.3,\"type\":\"number\"},{\"max\":1.04,\"min\":0.3,\"type\":\"number\"},{\"max\":1.04,\"min\":0.3,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Zero is outside this range.\"}},\"fields\":{\"axes\":{\"meaning\":\"Three relative mean coefficients along fixed x, y and z directions.\",\"unit\":\"Normalized display scale\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "axes": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0.3,
+                "max": 1.04
+              },
+              {
+                "type": "number",
+                "min": 0.3,
+                "max": 1.04
+              },
+              {
+                "type": "number",
+                "min": 0.3,
+                "max": 1.04
+              }
+            ]
+          }
+        },
+        "constraints": "Three positive diagonal means with normalized display coefficients and fixed coordinate directions. Physical units of the original means are unknown.",
+        "states": {
+          "zero": "Zero is outside this range.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e1c529990aab-p001-b4ee977676:1",
+        "referenceSource": {
+          "id": "e1c529990aab-p001-b4ee977676:1",
+          "paper": "Visualizing Tensor Normal Distributions at Multiple Levels of Detail",
+          "page": 1,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          537,
+          97,
+          609,
+          168
+        ],
+        "bundle": "bundles/72c57f00202963f569c6098ce3fa9cbbaafa7bdaf1ec88c0988ed9a97ea5d307.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "tensor-normal",
+          "style": {
+            "data": {
+              "inputKind": "display-proxy",
+              "mode": "mean",
+              "frame": [
+                128,
+                126
+              ],
+              "center": [
+                64.08192443847656,
+                62.2911491394043
+              ],
+              "scale": 54.68102264404297,
+              "camera": [
+                0,
+                0,
+                -127.3402099609375
+              ],
+              "light": [
+                0,
+                0,
+                1
+              ],
+              "family": "superquadric",
+              "distribution": null,
+              "options": null,
+              "render": {
+                "background": "#ffffff",
+                "positive": "#ff8000",
+                "negative": "#007fff",
+                "mean": "#968b98",
+                "ambient": 0.3,
+                "diffuse": 0.7,
+                "specular": 0.015,
+                "shininess": 8,
+                "stateSize": 14,
+                "maxPixels": 4194304
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "942fa206a8364a3ba54c67ad9f6e4cd22aaf429bc05fc476981191f843d59f12",
+        "imageSHA256": "148abf693fd3a9e01c8173c8baf08fa755b27c62e1e7710978da058fb8ced7b6"
+      }
+    }
+  }
+}

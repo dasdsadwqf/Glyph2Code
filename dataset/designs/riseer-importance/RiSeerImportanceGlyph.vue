@@ -26,11 +26,11 @@ watch(() => props.data, data => {
 <template>
   <svg v-if="model" :viewBox="`0 0 ${model.frame[0]} ${model.frame[1]}`" :aria-labelledby="titleId" role="img"
     :data-input-kind="model.inputKind" :data-riseer-stack-count="model.stacks.length">
-    <title :id="titleId">企业登记预测与七项特征贡献</title>
+    <title :id="titleId">Enterprise registration prediction and seven feature contributions</title>
     <rect :width="model.frame[0]" :height="model.frame[1]" fill="#ffffff" />
     <g v-for="stack in model.stacks" :key="stack.id" :data-riseer-stack="stack.id" :data-riseer-stack-kind="stack.kind"
       :data-riseer-prediction="stack.record.prediction ?? 'unknown'" :data-riseer-actual="stack.record.actual ?? 'unknown'">
-      <title>{{stack.id}}，预测 {{stack.record.prediction ?? '未知'}}，实际 {{stack.record.actual ?? '未知'}}</title>
+      <title>{{stack.id}}, Prediction {{stack.record.prediction ?? 'Unknown'}}, Actual {{stack.record.actual ?? 'Unknown'}}</title>
       <template v-if="showContributions">
         <rect v-for="band in stack.display.bands" :key="band.feature" :x="band.x" :y="band.y" :width="band.width"
           :height="band.height" :fill="band.color" :data-riseer-contribution="band.feature" />

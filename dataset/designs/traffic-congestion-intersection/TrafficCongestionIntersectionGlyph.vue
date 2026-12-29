@@ -29,7 +29,7 @@ watch(()=>props.data,data=>{
 
 <template>
   <svg v-if="model" :viewBox="viewBox.join(' ')" style="overflow:hidden" role="img"
-       aria-label="路口车流速度、流量和熵" :data-input-kind="model.inputKind"
+       aria-label="Traffic speed, flow and entropy at an intersection" :data-input-kind="model.inputKind"
        :data-traffic-status="model.unknown.length ? 'partial' : 'ready'" data-traffic-intersection>
     <rect :x="viewBox[0]" :y="viewBox[1]" :width="viewBox[2]" :height="viewBox[3]" :fill="model.background" />
     <g v-if="showContext" data-traffic-intersection-role="map">
@@ -46,6 +46,6 @@ watch(()=>props.data,data=>{
         :font-size="label.size" :fill="label.color" font-family="Arial,sans-serif">{{ label.text }}</text>
     </g>
   </svg>
-  <p v-if="model?.unknown.length" role="status">部分车流数据未知。</p>
+  <p v-if="model?.unknown.length" role="status">Some traffic data unknown.</p>
   <p v-if="error" role="alert">{{ error }}</p>
 </template>

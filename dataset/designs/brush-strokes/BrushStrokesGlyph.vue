@@ -7,7 +7,7 @@ const blurId=`brush-${useId().replaceAll(':','')}`;
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" overflow="hidden" role="img" aria-label="多变量笔划纹理">
+  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" overflow="hidden" role="img" aria-label="Multivariate stroke texture">
     <defs><filter :id="blurId" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0.95" /></filter></defs>
     <rect :width="data.frame[0]" :height="data.frame[1]" fill="#000" />
     <g :filter="`url(#${blurId})`">

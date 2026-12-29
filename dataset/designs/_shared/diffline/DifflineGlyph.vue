@@ -16,7 +16,7 @@ const stroke = computed(() => props.data.variant === 'rectangular' ? '#888' : '#
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" aria-label="Diffline 文本差异">
+  <svg :viewBox="viewBox" role="img" aria-label="Diffline text difference">
     <g v-for="(part,i) in marks" :key="i" :fill="part.fill" :stroke="stroke" :stroke-width="data.strokeWidth">
       <polygon v-if="part.points" :points="part.points.map(p => p.join(',')).join(' ')" />
       <rect v-else :x="part.x" :y="part.y" :width="part.length" :height="part.height"

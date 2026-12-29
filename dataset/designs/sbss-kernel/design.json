@@ -1,0 +1,274 @@
+{
+  "designId": "sbss-kernel",
+  "description": {
+    "label": "Sensitivity analysis · Neighborhood kernel radius",
+    "checkedComponent": "SbssKernelGlyph.vue",
+    "verifiedInstances": 6,
+    "semantics": {
+      "summary": "A disk or annulus shows the radial coverage of a spatial kernel on a shared scale.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Distance range setting of a Spatial Blind Source Separation kernel."
+      },
+      "fields": {
+        "display.innerRadiusNativePx": {
+          "evidence": "observed",
+          "meaning": "Visible inner radius of the gray kernel in the source.",
+          "unit": "px"
+        },
+        "display.outerRadiusNativePx": {
+          "evidence": "observed",
+          "meaning": "Visible outer radius of the gray kernel in the source.",
+          "unit": "px"
+        },
+        "originalOtherKernelRanges": {
+          "evidence": "unknown",
+          "meaning": "Exact physical inner and outer radii apart from the 0–50 km setting specified in the caption.",
+          "unit": null
+        },
+        "originalSensitivityValue": {
+          "evidence": "unknown",
+          "meaning": "Sensitivity metric actually computed for each setting.",
+          "unit": null
+        },
+        "record.innerRadiusKm": {
+          "evidence": "paper",
+          "meaning": "Inner radius of the kernel support. A value of 0 gives a solid disk.",
+          "unit": "km"
+        },
+        "record.outerRadiusKm": {
+          "evidence": "paper",
+          "meaning": "Outer radius of the kernel support.",
+          "unit": "km"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Inner and outer radii",
+          "evidence": "paper",
+          "fields": [
+            "record.innerRadiusKm",
+            "record.outerRadiusKm"
+          ],
+          "mapping": "Draw the kernel support distances as a disk or annulus on the same scale."
+        },
+        {
+          "channel": "Printed inner and outer radii",
+          "evidence": "observed",
+          "fields": [
+            "display.innerRadiusNativePx",
+            "display.outerRadiusNativePx"
+          ],
+          "mapping": "The default figure uses visible radii at original size."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Parcel colors after rank or min–max normalization belong to the surrounding sensitivity panels in Fig. 10.",
+          "role": "Panel colors"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Data Type Agnostic Visual Sensitivity Analysis",
+          "page": 8,
+          "figure": 10,
+          "pdfSha256": "89e6215af2b05afba5b94c5969bf8a242a80212ca01f9117250fde3b167cd42c"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "sbss-kernel",
+        "propsType": "{ record: { \"id\": \"printed-minimum-2\"; \"innerRadiusKm\": number; \"outerRadiusKm\": number } | null; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "id": "printed-minimum-2",
+            "innerRadiusKm": 0,
+            "outerRadiusKm": 50
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Require 0≤inner≤outer≤55 km. Canvas and scaling limits keep the boundary within the frame. The production generator checks radius order.",
+          "fields": {
+            "record": {
+              "fields": {
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "printed-minimum-2"
+                  ]
+                },
+                "innerRadiusKm": {
+                  "max": 55,
+                  "min": 0,
+                  "type": "number"
+                },
+                "outerRadiusKm": {
+                  "max": 55,
+                  "min": 0,
+                  "type": "number"
+                }
+              },
+              "nullable": true,
+              "orderedKeys": [
+                "innerRadiusKm",
+                "outerRadiusKm"
+              ],
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Equal positive radii give a zero-area kernel without gray fill.",
+            "missing": "Known records require both bounds. ID is a frozen test identifier.",
+            "null": "null denotes unknown kernel extent.",
+            "zero": "Outer radius zero gives a known zero kernel. Inner radius zero and positive outer radius give a solid disc."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Explicit inner and outer spatial kernel radii.",
+            "unit": "Kilometers"
+          }
+        },
+        "encoding": "Show the radial extent of a spatial kernel as a disk or annulus at a common scale.\nConvert the inner and outer radii to screen units using pixels per kilometer. Fill the outer disk in gray, cut out the inner disk with the even-odd rule and emphasize both ring boundaries in black.\nThe original viewport is 53×54 with center [26.46493038, 27.85216792], scale 0.37808384118059574 pixels per kilometer and stroke width 1.2441758603147517 pixels. Solid kernels have no inner stroke. Show no circle for zero, empty-area or unknown states.\nScope. The smallest solid spatial kernel on the left of the rank-normalized panel in Fig. 10(a), p. 8. The paper specifies inner and outer radii of 0 and 50 km. Both radii share a display scale calibrated to the original projection. The inner radius cuts a white hole and the outer radius controls the coverage boundary. Keep stroke, canvas and gray fixed. Exact radii and sensitivity values for the other kernels are unknown."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "printed-minimum-2"
+                ]
+              },
+              "innerRadiusKm": {
+                "type": "number",
+                "min": 0,
+                "max": 55
+              },
+              "outerRadiusKm": {
+                "type": "number",
+                "min": 0,
+                "max": 55
+              }
+            },
+            "nullable": true,
+            "orderedKeys": [
+              "innerRadiusKm",
+              "outerRadiusKm"
+            ]
+          }
+        },
+        "constraints": "Require 0≤inner≤outer≤55 km. Canvas and scaling limits keep the boundary within the frame. The production generator checks radius order.",
+        "states": {
+          "zero": "Outer radius zero gives a known zero kernel. Inner radius zero and positive outer radius give a solid disc.",
+          "null": "null denotes unknown kernel extent.",
+          "missing": "Known records require both bounds. ID is a frozen test identifier.",
+          "empty": "Equal positive radii give a zero-area kernel without gray fill."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "89e6215af2b0-p008-905b883dd5:2",
+        "referenceSource": {
+          "id": "89e6215af2b0-p008-905b883dd5:2",
+          "paper": "Data Type Agnostic Visual Sensitivity Analysis",
+          "page": 8,
+          "figure": 10
+        },
+        "referenceRectangle": [
+          145,
+          149,
+          178,
+          182
+        ],
+        "bundle": "bundles/260190a3b14dd852a13d5359423c5cc3ad8880c1053e1d559347a7d879500857.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "sbss-kernel",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "options": {
+                "frame": [
+                  53,
+                  54
+                ],
+                "center": [
+                  26.46493038,
+                  27.85216792
+                ],
+                "pixelsPerKm": 0.37808384118059574,
+                "strokeWidth": 1.2441758603147517
+              }
+            },
+            "display": {
+              "sourceKey": "89e6215af2b0-p008-905b883dd5:2",
+              "normalization": "rank",
+              "frame": [
+                53,
+                54
+              ],
+              "center": [
+                26.46493038,
+                27.85216792
+              ],
+              "nativePixelScale": [
+                0.6225000033721081,
+                0.6224999846773667
+              ],
+              "outerRadiusNativePx": 30.36817985,
+              "innerRadiusNativePx": 0.0,
+              "outerStrokeWidthNativePx": 1.99867607,
+              "innerStrokeWidthNativePx": 0
+            },
+            "registration": {
+              "sourceKey": "89e6215af2b0-p008-905b883dd5:2",
+              "nativeImageSize": [
+                724,
+                478
+              ],
+              "nativeToPage4x": [
+                0.6225000033721081,
+                0,
+                0,
+                0.6224999846773667,
+                181.59201049804688,
+                197.99691772460938
+              ],
+              "fixedPage4xBounds": [
+                384,
+                404,
+                437,
+                458
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "00b0e80d927263a7ac3d7d6d0a45ffee867990349862d3f52cc17ac5aa93f0a4",
+        "imageSHA256": "5794ec9476549a0de00682b651470b32c2526d53e100c416fe047cbe54484f36",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

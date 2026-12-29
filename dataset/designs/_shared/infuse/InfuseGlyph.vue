@@ -7,13 +7,13 @@ const viewport=computed(()=>{const[x,y,width,height]=(result.value.g?.viewBox??'
 </script>
 <template>
  <p v-if="result.error" role="status">{{result.error}}</p>
- <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="INFUSE 特征排名 glyph">
+ <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="INFUSE feature ranking glyph">
   <rect v-bind="viewport" fill="white"/>
   <defs v-if="data.kind==='matrix'"><clipPath :id="clipId"><rect v-bind="result.g!.matrixClip"/></clipPath></defs>
   <circle v-if="data.kind==='inward'||data.kind==='outward'" :cx="data.center[0]" :cy="data.center[1]" :r="data.radius" :fill="data.featureColor" :fill-opacity="data.featureOpacity" data-infuse-category/>
   <path v-if="(data.kind==='inward'||data.kind==='outward') && result.g!.folds.some(f=>f.path)" :d="result.g!.folds.map(f=>f.path).join(' ')" :fill="data.barColor" data-infuse-bar/>
   <g v-for="f in result.g!.drawOrder" :key="f.index" :data-infuse-fold="f.index" :clip-path="data.kind==='matrix'?`url(#${clipId})`:undefined">
-   <title>{{f.model}} · 折 {{f.fold+1}} · {{f.importance===null?'未入选':`相对排名强度 ${f.importance}`}}</title>
+   <title>{{f.model}} · Fold {{f.fold+1}} · {{f.importance===null?'Not selected':`Relative rank strength ${f.importance}`}}</title>
    <rect v-if="data.kind==='matrix'" :x="f.x" :y="f.y" :width="data.cell[0]" :height="data.cell[1]" :fill="f.fill" :stroke="f.grid" :stroke-width="data.gridWidth"/>
    <line v-else-if="data.kind==='starburst' && f.importance!==null" :x1="data.center[0]" :y1="data.center[1]" :x2="f.end.x" :y2="f.end.y" :stroke="data.barColor" :stroke-width="data.spokeWidth" stroke-linecap="square" data-infuse-bar/>
    <path v-else-if="f.path && data.kind!=='starburst'" :d="f.path" fill="transparent"/>

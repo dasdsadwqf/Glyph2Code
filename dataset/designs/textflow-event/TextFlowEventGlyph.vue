@@ -27,7 +27,7 @@ const matrix = computed(() => {
     :viewBox="snapshot.viewBox"
     :overflow="snapshot.clipToFrame ? 'hidden' : 'visible'"
     role="img"
-    aria-label="TextFlow 主题事件 glyph"
+    aria-label="TextFlow topic event glyph"
     :data-input-kind="snapshot.inputKind"
     :data-state="snapshot.state"
     :data-event-kind="snapshot.eventKind ?? undefined"

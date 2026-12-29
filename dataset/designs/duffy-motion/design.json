@@ -1,0 +1,356 @@
+{
+  "designId": "duffy-motion",
+  "description": {
+    "label": "Duffy · Motion trajectories",
+    "checkedComponent": "DuffyMotionGlyph.vue",
+    "verifiedInstances": 27,
+    "semantics": {
+      "summary": "Duffy shows sperm motility and morphology through velocity rings, a gray band, and head and tail geometry.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A sperm motility record, sample summary, or morphology scale example used in the study."
+      },
+      "fields": {
+        "beat": {
+          "evidence": "observed",
+          "meaning": "Displayed beat-cross frequency read from the band near VCL and VAP.",
+          "unit": "Display frequency estimate"
+        },
+        "deviation": {
+          "evidence": "observed",
+          "meaning": "Mean angular displacement indicated by the central notch, null if unreadable.",
+          "unit": "Display angle"
+        },
+        "direction": {
+          "evidence": "observed",
+          "meaning": "Whether to retain the pointed direction mark in the fixed box.",
+          "unit": null
+        },
+        "head": {
+          "evidence": "observed",
+          "meaning": "Head ellipse width, height, angle, and color read from the figure.",
+          "unit": null
+        },
+        "lateral": {
+          "evidence": "observed",
+          "meaning": "Displayed length for lateral head displacement.",
+          "unit": "Display coordinates"
+        },
+        "scale": {
+          "evidence": "implementation",
+          "meaning": "Display factor scaling the entire glyph.",
+          "unit": "Proportion"
+        },
+        "sourceEvidence.originalMeasurement": {
+          "evidence": "unknown",
+          "meaning": "Original trajectory, motility and morphology measurements, sample identity, and original transform parameters.",
+          "unit": null
+        },
+        "tail": {
+          "evidence": "observed",
+          "meaning": "Tail lines, points, sectors, and styles read from the figure.",
+          "unit": null
+        },
+        "velocity": {
+          "evidence": "observed",
+          "meaning": "Three original display radii in order of curvilinear velocity VCL, average path velocity VAP, and straight-line velocity VSL.",
+          "unit": "Display radius"
+        },
+        "vslColor": {
+          "evidence": "observed",
+          "meaning": "Printed color scheme for the VSL band.",
+          "unit": "sRGB"
+        },
+        "zeroRadius": {
+          "evidence": "observed",
+          "meaning": "Zero-velocity reference circle.",
+          "unit": "Display radius"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Radii of three velocity arcs and inner band color",
+          "evidence": "paper",
+          "fields": [
+            "velocity",
+            "zeroRadius",
+            "vslColor"
+          ],
+          "mapping": "The radii correspond to VCL, VAP, and VSL in order. Inner band color redundantly encodes VSL. Relative circle sizes convey velocity ratios."
+        },
+        {
+          "channel": "Gray angular band, lateral ticks, and white notch",
+          "evidence": "paper",
+          "fields": [
+            "beat",
+            "lateral",
+            "deviation"
+          ],
+          "mapping": "Gray band angle represents beat-cross frequency BCF, lateral ticks show ALH, and the notch indicates mean angular displacement MAD."
+        },
+        {
+          "channel": "Direction tip, head ellipse, and tail trace",
+          "evidence": "observed",
+          "fields": [
+            "direction",
+            "head",
+            "tail"
+          ],
+          "mapping": "The original design uses additional morphology and motion channels. Current inputs retain geometry and color proxies for visible features."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Reference labels lie outside the individual glyph. In subsequent scaling comparisons size is an experimental viewing condition and adds no motility variable.",
+          "role": "Cross-species reference color scale, external explanations, and overall size scaling"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Glyph-Based Video Visualization for Semen Analysis",
+          "page": 7,
+          "figure": 5,
+          "pdfSha256": "e5e059a1260fe300e21d42baab780258e4d697d946ae1d3a7ee13989406db497"
+        },
+        {
+          "paper": "Glyph-Based Video Visualization for Semen Analysis",
+          "page": 8,
+          "figure": 6,
+          "pdfSha256": "e5e059a1260fe300e21d42baab780258e4d697d946ae1d3a7ee13989406db497"
+        },
+        {
+          "paper": "Glyph-Based Video Visualization for Semen Analysis",
+          "page": 10,
+          "figure": 7,
+          "pdfSha256": "e5e059a1260fe300e21d42baab780258e4d697d946ae1d3a7ee13989406db497"
+        },
+        {
+          "paper": "Multi-Criteria Decision Analysis for Aiding Glyph Design",
+          "page": 5,
+          "figure": 3,
+          "pdfSha256": "f808b556a87301df721ee77950d20f77bd64d86d35cc667665f7c8352e17e129"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "duffy-motion",
+        "options": {},
+        "example": {
+          "scale": 0.973661104428096,
+          "velocity": [
+            87.01302790124258,
+            57.50651073926043,
+            29.00252493426733
+          ],
+          "zeroRadius": 36.33483595394627,
+          "vslColor": "#ba51a0",
+          "beat": 2.924346398490613,
+          "lateral": 21.87937990665817,
+          "deviation": 73.73531895452861,
+          "direction": true,
+          "head": {
+            "width": 23.95585669183661,
+            "height": 37.53182110692792,
+            "rotation": 33.916091755943455,
+            "fill": "#d5d8f6"
+          },
+          "tail": {
+            "length": 72.80339199305853,
+            "angle": -71.1387895075369,
+            "width": 6.751661000284427,
+            "markers": 2,
+            "color": "#55afa6",
+            "fan": 48.39023495717657,
+            "fanLength": 25.091837791482476
+          }
+        },
+        "encoding": "Show speed layers, lateral movement, and projected head and tail morphology in one motion glyph.\nScale all marks through a shared SVG group.\nDraw three 300° arcs in order. Add an inner color band when VSL extends beyond the base disk. Projected radii are nonincreasing in VCL, VAP, VSL order, allowing ties. All three are display proxies for unavailable original speeds.\nUse as the reference for the base disk, tail origin, and several stroke widths.\nColor the VSL arc and any visible inner speed band.\nStarting at 210°, draw a gray outer band at 6° per input unit.\nExtend a segment on each side of the longest speed arc.\nDraw a white notch at the center symmetric about 0°. Hide the notch for null.\nWhen true add a black triangle above the outer arc.\nRotate the ellipse to the given orientation and fill it.\nSpace marks evenly along the tail axis and draw the tail sector separately.\nLayer the speed arcs, central disk, lateral lines, direction mark, trail, and head ellipse in component order. Retain the original crop in the evaluation viewport and extend it for actual scaled bounds and strokes. Use the original crop for the publication preview.",
+        "input": "{ \"scale\": number; \"velocity\": [number, number, number]; \"zeroRadius\": number; \"vslColor\": \"#ba51a0\" | \"#5385b4\"; \"beat\": number; \"lateral\": number; \"deviation\": number | null; \"direction\": true | false; \"head\": { \"width\": number; \"height\": number; \"rotation\": number; \"fill\": \"#c6dfaa\" | \"#d5d8f6\" }; \"tail\": { \"length\": number; \"angle\": number; \"width\": number; \"markers\": number; \"color\": \"#ffa222\" | \"#55afa6\"; \"fan\": number; \"fanLength\": number } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<DuffyData, 'scale' | 'velocity' | 'zeroRadius' | 'vslColor' | 'beat' | 'lateral' | 'deviation' | 'direction' | 'head' | 'tail'>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Sample in the usual physical order VCL ≥ VAP ≥ VSL. The contract uses display radii without assuming a common physical conversion. Stroke and tail parameters use display units. Projected radii are nonincreasing in VCL, VAP, VSL order and may tie. All three values are display proxies for speeds.\",\"fields\":{\"beat\":{\"max\":50,\"min\":0,\"type\":\"number\"},\"deviation\":{\"max\":120,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"direction\":{\"type\":\"enum\",\"values\":[true,false]},\"head\":{\"fields\":{\"fill\":{\"type\":\"enum\",\"values\":[\"#c6dfaa\",\"#d5d8f6\"]},\"height\":{\"max\":80,\"min\":8,\"type\":\"number\"},\"rotation\":{\"max\":90,\"min\":-90,\"type\":\"number\"},\"width\":{\"max\":60,\"min\":8,\"type\":\"number\"}},\"type\":\"object\"},\"lateral\":{\"max\":25,\"min\":0,\"type\":\"number\"},\"scale\":{\"max\":1.25,\"min\":0.5,\"type\":\"number\"},\"tail\":{\"fields\":{\"angle\":{\"max\":75,\"min\":-75,\"type\":\"number\"},\"color\":{\"type\":\"enum\",\"values\":[\"#ffa222\",\"#55afa6\"]},\"fan\":{\"max\":110,\"min\":0,\"type\":\"number\"},\"fanLength\":{\"max\":100,\"min\":0,\"type\":\"number\"},\"length\":{\"max\":120,\"min\":0,\"type\":\"number\"},\"markers\":{\"max\":12,\"min\":1,\"type\":\"integer\"},\"width\":{\"max\":8,\"min\":1,\"type\":\"number\"}},\"type\":\"object\"},\"velocity\":{\"items\":[{\"max\":125,\"min\":0,\"type\":\"number\"},{\"max\":125,\"min\":0,\"type\":\"number\"},{\"max\":125,\"min\":0,\"type\":\"number\"}],\"nonIncreasing\":true,\"type\":\"tuple\"},\"vslColor\":{\"type\":\"enum\",\"values\":[\"#ba51a0\",\"#5385b4\"]},\"zeroRadius\":{\"max\":60,\"min\":20,\"type\":\"number\"}},\"states\":{\"empty\":\"Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them.\",\"missing\":\"Apply component defaults to optional fields. Missing required fields invalidate the input.\",\"null\":\"deviation may be null, omitting the white notch.\",\"zero\":\"Zero speed or frequency omits the corresponding arc. Zero tail length superimposes the marks.\"}},\"fields\":{\"beat\":{\"meaning\":\"Display parameter for crossing frequency.\",\"unit\":\"Angular extent proxy\"},\"deviation\":{\"meaning\":\"Displayed opening angle for mean angular displacement.\",\"unit\":\"Degrees\"},\"direction\":{\"meaning\":\"Presence of a direction tip.\",\"unit\":\"Boolean\"},\"head\":{\"meaning\":\"Width, height, rotation and fill of the elliptical head.\",\"unit\":\"SVG units, degrees and color\"},\"lateral\":{\"meaning\":\"Displayed distance parameter for lateral motion.\",\"unit\":\"SVG coordinate units\"},\"scale\":{\"meaning\":\"Uniform scale of the entire figure.\",\"unit\":\"Multiplier\"},\"tail\":{\"meaning\":\"Tail shaft length, rotation, width, mark count and sector display parameters.\",\"unit\":\"SVG units, degrees, counts and colors\"},\"velocity\":{\"meaning\":\"Three speed proxies in VCL, VAP, VSL order. Projected radii are nonincreasing and may tie. These display values do not specify raw speeds.\",\"unit\":\"Projected radius\"},\"vslColor\":{\"meaning\":\"Secondary VSL color.\",\"unit\":\"Hexadecimal RGB\"},\"zeroRadius\":{\"meaning\":\"Radius shared by the base disc and its outline.\",\"unit\":\"SVG coordinate units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "scale": {
+            "type": "number",
+            "min": 0.5,
+            "max": 1.25
+          },
+          "velocity": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 125
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 125
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 125
+              }
+            ],
+            "nonIncreasing": true
+          },
+          "zeroRadius": {
+            "type": "number",
+            "min": 20,
+            "max": 60
+          },
+          "vslColor": {
+            "type": "enum",
+            "values": [
+              "#ba51a0",
+              "#5385b4"
+            ]
+          },
+          "beat": {
+            "type": "number",
+            "min": 0,
+            "max": 50
+          },
+          "lateral": {
+            "type": "number",
+            "min": 0,
+            "max": 25
+          },
+          "deviation": {
+            "type": "number",
+            "min": 0,
+            "max": 120,
+            "nullable": true
+          },
+          "direction": {
+            "type": "enum",
+            "values": [
+              true,
+              false
+            ]
+          },
+          "head": {
+            "type": "object",
+            "fields": {
+              "width": {
+                "type": "number",
+                "min": 8,
+                "max": 60
+              },
+              "height": {
+                "type": "number",
+                "min": 8,
+                "max": 80
+              },
+              "rotation": {
+                "type": "number",
+                "min": -90,
+                "max": 90
+              },
+              "fill": {
+                "type": "enum",
+                "values": [
+                  "#c6dfaa",
+                  "#d5d8f6"
+                ]
+              }
+            }
+          },
+          "tail": {
+            "type": "object",
+            "fields": {
+              "length": {
+                "type": "number",
+                "min": 0,
+                "max": 120
+              },
+              "angle": {
+                "type": "number",
+                "min": -75,
+                "max": 75
+              },
+              "width": {
+                "type": "number",
+                "min": 1,
+                "max": 8
+              },
+              "markers": {
+                "type": "integer",
+                "min": 1,
+                "max": 12
+              },
+              "color": {
+                "type": "enum",
+                "values": [
+                  "#ffa222",
+                  "#55afa6"
+                ]
+              },
+              "fan": {
+                "type": "number",
+                "min": 0,
+                "max": 110
+              },
+              "fanLength": {
+                "type": "number",
+                "min": 0,
+                "max": 100
+              }
+            }
+          }
+        },
+        "constraints": "Sample in the usual physical order VCL ≥ VAP ≥ VSL. The contract uses display radii without assuming a common physical conversion. Stroke and tail parameters use display units. Projected radii are nonincreasing in VCL, VAP, VSL order and may tie. All three values are display proxies for speeds.",
+        "states": {
+          "zero": "Zero speed or frequency omits the corresponding arc. Zero tail length superimposes the marks.",
+          "null": "deviation may be null, omitting the white notch.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e5e059a1260f-p007-9f4ccf0ad0:1",
+        "referenceSource": {
+          "id": "e5e059a1260f-p007-9f4ccf0ad0:1",
+          "paper": "Glyph-Based Video Visualization for Semen Analysis",
+          "page": 7,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          145,
+          30,
+          469,
+          361
+        ],
+        "bundle": "bundles/8b06ab200af899dc5dd7f7875ba1ed053f983636a53aceeebfced28e60cf8cb6.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "duffy-motion",
+          "style": {
+            "data": {
+              "view": [
+                -133.9808,
+                -142.8116,
+                270.0012,
+                276.1123
+              ]
+            },
+            "fitViewport": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "145b3419d1428c6533b66f3d0c2e1cf2d3b36e2eaa9e7a027dcfcb7802c22126",
+        "imageSHA256": "10f20dc9c26fcd7dc2c1698b94caf3ceb29d8e8ff351fc459c63722b58ded498"
+      }
+    }
+  }
+}

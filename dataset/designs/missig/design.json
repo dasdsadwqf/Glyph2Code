@@ -1,0 +1,270 @@
+{
+  "designId": "missig",
+  "description": {
+    "label": "MissiG · Missingness patterns",
+    "checkedComponent": "MissiGlyph.vue",
+    "verifiedInstances": 205,
+    "semantics": {
+      "summary": "Each MissiG glyph summarizes a variable's missingness and observed distribution, plus joint missingness and the conditional distribution relative to the selected reference variable.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One variable in a multivariate dataset. With a reference variable the panel also shows their relationship."
+      },
+      "fields": {
+        "aspect": {
+          "evidence": "implementation",
+          "meaning": "Aspect ratio matching the archived frame.",
+          "unit": "Aspect ratio"
+        },
+        "conditional": {
+          "evidence": "paper",
+          "meaning": "Distribution of observed values of the current variable among records missing the reference variable (CM). Archived arrays sample relative widths of the red histogram at right.",
+          "unit": "0–1 relative width"
+        },
+        "joint": {
+          "evidence": "paper",
+          "meaning": "Fraction of all records missing both the current and reference variables (JM). Archived inputs usually estimate it from the dark bottom overlay.",
+          "unit": "0–1 fraction"
+        },
+        "missing": {
+          "evidence": "paper",
+          "meaning": "Fraction of all records missing the current variable (AM). Archived inputs usually estimate it from the visible blue block or selected red block height.",
+          "unit": "0–1 fraction"
+        },
+        "recorded": {
+          "evidence": "paper",
+          "meaning": "Distribution shape of observed values of the current variable. Archived arrays sample relative widths of the left histogram. D in Fig. 1(b) shows category frequencies.",
+          "unit": "0–1 relative width"
+        },
+        "selected": {
+          "evidence": "paper",
+          "meaning": "Whether this panel corresponds to the selected reference variable.",
+          "unit": null
+        },
+        "style": {
+          "evidence": "implementation",
+          "meaning": "Component layout option. All archived crops in this design use the standard two-sided histogram.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Height and color of the main block at right",
+          "evidence": "paper",
+          "fields": [
+            "missing",
+            "selected"
+          ],
+          "mapping": "Full height represents 100%. Read the missing fraction from the bottom up. The reference variable uses a red missingness block and other variables use blue."
+        },
+        {
+          "channel": "Height of the dark overlay at right",
+          "evidence": "implementation",
+          "fields": [
+            "joint",
+            "missing",
+            "selected"
+          ],
+          "mapping": "Read joint missingness upward from the bottom. The standard implementation limits the overlay to the current variable's missing height and omits it for the reference variable itself."
+        },
+        {
+          "channel": "Left gray histogram width",
+          "evidence": "paper",
+          "fields": [
+            "recorded"
+          ],
+          "mapping": "Bin width shows relative frequency. Continuous values increase upward and categorical variables use category bins."
+        },
+        {
+          "channel": "Right red histogram width",
+          "evidence": "paper",
+          "fields": [
+            "conditional"
+          ],
+          "mapping": "Include only records missing the reference variable with the current variable observed. Swapping the variables usually changes this distribution."
+        },
+        {
+          "channel": "Red selection border",
+          "evidence": "paper",
+          "fields": [
+            "selected"
+          ],
+          "mapping": "Identifies the variable serving as the current reference for other glyphs."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Figs. 2 and 3 and other views also use external arcs or band widths to show joint missingness between variables. Variable labels, panel notes, parallel coordinates and heatmaps provide context outside a single crop.",
+          "role": "External links and surrounding charts"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Archived ratios and arrays come from visible outlines. Zero height or an empty array may indicate no discernible contour, an undisplayed role or the reference variable itself. Original rows, complete missingness matrix, histogram boundaries and frequencies were not recovered.",
+          "role": "Digitized estimates and blanks"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "To Explore What Isn't There—Glyph-Based Visualization for Analysis of Missing Values",
+          "page": 4,
+          "figure": 1
+        },
+        {
+          "paper": "To Explore What Isn't There—Glyph-Based Visualization for Analysis of Missing Values",
+          "page": 5,
+          "figure": 2
+        },
+        {
+          "paper": "To Explore What Isn't There—Glyph-Based Visualization for Analysis of Missing Values",
+          "page": 5,
+          "figure": 3
+        },
+        {
+          "paper": "To Explore What Isn't There—Glyph-Based Visualization for Analysis of Missing Values",
+          "page": 6,
+          "figure": 4
+        },
+        {
+          "paper": "To Explore What Isn't There—Glyph-Based Visualization for Analysis of Missing Values",
+          "page": 7,
+          "figure": 5
+        },
+        {
+          "paper": "To Explore What Isn't There—Glyph-Based Visualization for Analysis of Missing Values",
+          "page": 8,
+          "figure": 6
+        },
+        {
+          "paper": "To Explore What Isn't There—Glyph-Based Visualization for Analysis of Missing Values",
+          "page": 8,
+          "figure": 7
+        },
+        {
+          "paper": "To Explore What Isn't There—Glyph-Based Visualization for Analysis of Missing Values",
+          "page": 8,
+          "figure": 8
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "missig",
+        "options": {},
+        "example": {
+          "selected": false,
+          "missing": 0.3,
+          "joint": null,
+          "recorded": null,
+          "conditional": null
+        },
+        "encoding": "On white, use a plot of height 100 and width 61.78 with outer margin 3. Set the frame stroke width to 2 and corner radius to 2. Use #960f0f when selected and #969696 otherwise. Extend the missingness block upward from the bottom to height 100×missing, using #960f0f when selected and #7d8cc8 otherwise. Overlay the joint missingness block from the same bottom edge with height 100×joint and color #8b435b. Both blocks occupy the right half. Use the full height 100 for histograms. To the left of the centerline use #969696 for overall bin frequencies and to the right use #960f0f for the conditional distribution. Divide each column from bottom to top into 40 equal-height slots. Extend each bin left or right by half the plot width times its normalized frequency. Close the stepped outer contour back to the centerline. Stroke in #222 at width .35.\nScope. Fig. 1 and §3.1. The missingness background occupies only the right half and both distributions use the full plot height. The public example in Fig. 1(a) shows only the 30% missingness explicitly given in the paper.",
+        "input": "{ \"selected\": false | true; \"missing\": number; \"joint\": number | null; \"recorded\": Array<number> | null; \"conditional\": Array<number> | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {selected:boolean; missing:number; joint:number|null; recorded:number[]|null; conditional:number[]|null}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Joint missingness is the population fraction missing both variables. It cannot exceed this variable's missing rate. For the selected variable, joint missingness and conditional distribution are null.\",\"fields\":{\"conditional\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":40,\"minItems\":40,\"nullable\":true,\"type\":\"array\"},\"joint\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"missing\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"recorded\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":40,\"minItems\":40,\"nullable\":true,\"type\":\"array\"},\"selected\":{\"type\":\"enum\",\"values\":[false,true]}},\"nullWhen\":[{\"equals\":true,\"field\":\"joint\",\"when\":\"selected\"},{\"equals\":true,\"field\":\"conditional\",\"when\":\"selected\"}],\"orderedPairs\":[[\"joint\",\"missing\"]],\"states\":{\"empty\":\"Use null for unavailable distributions. Existing distributions use 40 evenly spaced slots.\",\"missing\":\"Supply fields explicitly.\",\"null\":\"Omit the corresponding layer for null distributions or joint missingness.\",\"zero\":\"Zero missingness or joint missingness removes the corresponding fill. Zero-frequency bins have zero width.\"}},\"fields\":{\"conditional\":{\"meaning\":\"Normalized bin frequencies of observed values of this variable in records missing the reference variable\",\"unit\":\"0–1 display ratio\"},\"joint\":{\"meaning\":\"Fraction of all records missing both this and the reference variable\",\"unit\":\"0–1\"},\"missing\":{\"meaning\":\"Fraction of records missing this variable\",\"unit\":\"0–1\"},\"recorded\":{\"meaning\":\"Normalized bin frequencies of all observed values of this variable\",\"unit\":\"0–1 display ratio\"},\"selected\":{\"meaning\":\"Whether this is the reference variable for conditional comparison\",\"unit\":\"Boolean\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "selected": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          },
+          "missing": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "joint": {
+            "type": "number",
+            "min": 0,
+            "max": 1,
+            "nullable": true
+          },
+          "recorded": {
+            "type": "array",
+            "minItems": 40,
+            "maxItems": 40,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            },
+            "nullable": true
+          },
+          "conditional": {
+            "type": "array",
+            "minItems": 40,
+            "maxItems": 40,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            },
+            "nullable": true
+          }
+        },
+        "orderedPairs": [
+          [
+            "joint",
+            "missing"
+          ]
+        ],
+        "nullWhen": [
+          {
+            "when": "selected",
+            "equals": true,
+            "field": "joint"
+          },
+          {
+            "when": "selected",
+            "equals": true,
+            "field": "conditional"
+          }
+        ],
+        "constraints": "Joint missingness is the population fraction missing both variables. It cannot exceed this variable's missing rate. For the selected variable, joint missingness and conditional distribution are null.",
+        "states": {
+          "zero": "Zero missingness or joint missingness removes the corresponding fill. Zero-frequency bins have zero width.",
+          "null": "Omit the corresponding layer for null distributions or joint missingness.",
+          "missing": "Supply fields explicitly.",
+          "empty": "Use null for unavailable distributions. Existing distributions use 40 evenly spaced slots."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "47c9e6fc3072-p004-ba35abb586:1",
+        "referenceSource": {
+          "id": "47c9e6fc3072-p004-ba35abb586:1",
+          "paper": "To Explore What Isn't There—Glyph-Based Visualization for Analysis of Missing Values",
+          "page": 4,
+          "figure": 1,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          20,
+          36,
+          85,
+          138
+        ],
+        "bundle": "bundles/d2902be13ec249125b0c899086a8844e22ce3401cd7d02800bbbf938b46457fe.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "missig",
+          "style": {
+            "style": "standard",
+            "aspect": 0.6178
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "7034bb2918d7d362ff5ee82f7ed5f5d60ecbe8e1eb8701d8e4d6ea78f3b23f58",
+        "imageSHA256": "852a6acc7af2c1928b840bcb692c9c9d4db1d9f9ccd9b85a4b3ca8dd1b7fe9c5"
+      }
+    }
+  }
+}

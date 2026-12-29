@@ -20,7 +20,7 @@ function compoundArc(outer: number, inner: number, start: number, end: number) {
 </script>
 
 <template>
-  <svg role="img" aria-label="SemiConLens 化合物属性" :viewBox="`0 0 ${data.frame.join(' ')}`">
+  <svg role="img" aria-label="SemiConLens compound properties" :viewBox="`0 0 ${data.frame.join(' ')}`">
     <g :transform="`translate(${data.center.join(' ')})`" stroke="#fff"
       :stroke-width="data.strokeWidth" stroke-linejoin="round">
       <template v-for="(sector, index) in layout" :key="index">

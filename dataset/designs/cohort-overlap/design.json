@@ -1,0 +1,173 @@
+{
+  "designId": "cohort-overlap",
+  "description": {
+    "label": "Selection bias · Cohort overlap",
+    "checkedComponent": "CohortBiasGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "Compare baseline and focus cohorts using relative widths and the shared span of two vertically stacked bars.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A baseline and focus cohort pair for comparing selection bias."
+      },
+      "fields": {
+        "baseline": {
+          "evidence": "observed",
+          "meaning": "Relative display width representing baseline cohort size.",
+          "unit": "Relative display value"
+        },
+        "focus": {
+          "evidence": "observed",
+          "meaning": "Relative display width representing focus cohort size.",
+          "unit": "Relative display value"
+        },
+        "intersection": {
+          "evidence": "observed",
+          "meaning": "Relative display width representing shared members.",
+          "unit": "Relative display value"
+        },
+        "sourceEvidence.originalMembership": {
+          "evidence": "unknown",
+          "meaning": "Names, membership lists, intersection count, and original proportional size scale of the two cohorts.",
+          "unit": null
+        },
+        "width": {
+          "evidence": "implementation",
+          "meaning": "Total display width of the union. The component applies a common scale.",
+          "unit": "Display coordinates"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Widths of upper and lower bars and their horizontal overlap",
+          "evidence": "paper",
+          "fields": [
+            "baseline",
+            "focus",
+            "intersection",
+            "width"
+          ],
+          "mapping": "The upper bar represents the baseline and the lower the focus. Lengths reflect relative member counts. Overlap represents the intersection."
+        },
+        {
+          "channel": "Dashed shared boundary",
+          "evidence": "observed",
+          "fields": [
+            "intersection"
+          ],
+          "mapping": "Dashes mark the horizontal span of shared members. Omit dashes for an empty intersection."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Provide visual continuity across the two rectangular levels. No additional category or count channel is defined.",
+          "role": "Gray fill and outer contour"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Selection Bias Tracking and Detailed Subset Comparison for High-Dimensional Data",
+          "page": 6,
+          "figure": 7,
+          "pdfSha256": "7736e76051ac858cfcb94d4168a8b60da26fb0d7d10a13b908a9090848007895"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "cohort-overlap",
+        "options": {},
+        "example": {
+          "baseline": 100.0,
+          "focus": 35.81472,
+          "intersection": 35.81472
+        },
+        "encoding": "Draw a light gray #cccccc stepped shape on white with outline and dashes in #999999. Set scale to width/(baseline+focus-intersection). Start the upper bar at start.x with width baseline×scale. Align the lower bar to the right edge of the total width and use width focus×scale. Stack the two bars flush against each other, using height for both bar heights. Along their shared boundary draw equal dashes and gaps of length 2×strokeWidth. Omit the dashed line for zero intersection. Fixed layout parameters in 2D space. {\"frame\":[1230,72],\"height\":26.5,\"start\":[11,9],\"strokeWidth\":6,\"width\":1209}.\nScope. Figure 7(a–c) and §6.2. Show relative sizes and overlap of two groups, covering containment, partial overlap, and disjoint groups. Omit the fixed Baseline and Focus labels and panel letters.",
+        "input": "{ \"baseline\": number; \"focus\": number; \"intersection\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { baseline: number; focus: number; intersection: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Both counts use the same scale. The intersection cannot exceed either group. Scale total width by the union baseline+focus−intersection.\",\"fields\":{\"baseline\":{\"max\":100,\"min\":1,\"type\":\"number\"},\"focus\":{\"max\":100,\"min\":1,\"type\":\"number\"},\"intersection\":{\"max\":100,\"min\":0,\"type\":\"number\"}},\"orderedPairs\":[[\"intersection\",\"baseline\"],[\"intersection\",\"focus\"]],\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Both groups must have positive counts. At zero intersection omit dashed lines and let the upper and lower bars meet only at the seam.\"}},\"fields\":{\"baseline\":{\"meaning\":\"Relative size of the baseline cohort\",\"unit\":\"Common relative population units\"},\"focus\":{\"meaning\":\"Relative size of the focus cohort\",\"unit\":\"Common relative population units\"},\"intersection\":{\"meaning\":\"Relative size of the intersection\",\"unit\":\"Common relative population units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "baseline": {
+            "type": "number",
+            "min": 1,
+            "max": 100
+          },
+          "focus": {
+            "type": "number",
+            "min": 1,
+            "max": 100
+          },
+          "intersection": {
+            "type": "number",
+            "min": 0,
+            "max": 100
+          }
+        },
+        "constraints": "Both counts use the same scale. The intersection cannot exceed either group. Scale total width by the union baseline+focus−intersection.",
+        "states": {
+          "zero": "Both groups must have positive counts. At zero intersection omit dashed lines and let the upper and lower bars meet only at the seam.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        },
+        "orderedPairs": [
+          [
+            "intersection",
+            "baseline"
+          ],
+          [
+            "intersection",
+            "focus"
+          ]
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "7736e76051ac-p006-74d722582f:1",
+        "referenceSource": {
+          "id": "7736e76051ac-p006-74d722582f:1",
+          "paper": "Selection Bias Tracking and Detailed Subset Comparison for High-Dimensional Data",
+          "page": 6,
+          "figure": 7,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          92,
+          18,
+          502,
+          42
+        ],
+        "bundle": "bundles/e18e5b7d4b60d5048adcf1538127a6ae9d05af4ea5d6f3a07294951b66307d15.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "cohort-overlap",
+          "style": {
+            "overlap": {
+              "frame": [
+                1230,
+                72
+              ],
+              "start": [
+                11,
+                9
+              ],
+              "width": 1209,
+              "height": 26.5,
+              "strokeWidth": 6
+            }
+          },
+          "options": {
+            "recordProp": "overlap"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "845c64aa24022b9392469250e7e46d88b19d02433305518e6c632b79edc8794b",
+        "imageSHA256": "805829f1dd9f807e64731f26d5c74ee752c95130367c7c0a8cc1506aecdc9090"
+      }
+    }
+  }
+}

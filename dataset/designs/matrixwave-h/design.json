@@ -1,0 +1,187 @@
+{
+  "designId": "matrixwave-h",
+  "description": {
+    "label": "MatrixWave · Inner square and outer color",
+    "checkedComponent": "MatrixwaveGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "Black inner square size shows mean link traffic and the surrounding diverging fill shows the difference.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Traffic in two event sequence datasets for the same transition link between stages."
+      },
+      "fields": {
+        "average": {
+          "evidence": "observed",
+          "meaning": "Normalized display quantity for mean traffic. Frozen values were measured from mark size or gray level.",
+          "unit": "0–1 display value"
+        },
+        "center": {
+          "evidence": "observed",
+          "meaning": "Two-dimensional mark placement coordinates in the fixed review frame.",
+          "unit": "PDF user units"
+        },
+        "difference": {
+          "evidence": "observed",
+          "meaning": "Signed relative difference. Only purple, orange and neutral states are verifiable in the earlier figure.",
+          "unit": "Display codes −1, 0, 1"
+        },
+        "evidence.originalCommonNormalization": {
+          "evidence": "unknown",
+          "meaning": "Original traffic units, global display denominator and full calibration from actual traffic to printed quantities.",
+          "unit": null
+        },
+        "evidence.originalDifferenceMagnitude": {
+          "evidence": "unknown",
+          "meaning": "Actual difference magnitude, whether relative or percentage differences were used, and color domain.",
+          "unit": null
+        },
+        "evidence.originalTrafficCounts": {
+          "evidence": "unknown",
+          "meaning": "Exact node or link traffic for each dataset used in the illustration.",
+          "unit": null
+        },
+        "innerOffset": {
+          "evidence": "observed",
+          "meaning": "Small fixed offset of the inner square from the outer square's center in the figure.",
+          "unit": "PDF user units"
+        },
+        "unit": {
+          "evidence": "implementation",
+          "meaning": "Local dimension reference for rendering normalized values.",
+          "unit": "PDF user units"
+        },
+        "variant": {
+          "evidence": "paper",
+          "meaning": "One of eight comparison methods in Fig. 4.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Black inner square side length",
+          "evidence": "paper",
+          "fields": [
+            "average",
+            "unit"
+          ],
+          "mapping": "The inner black square's size represents mean link traffic across both groups. Scale its side length by the input ratio."
+        },
+        {
+          "channel": "Outer square background fill",
+          "evidence": "observed",
+          "fields": [
+            "difference"
+          ],
+          "mapping": "Purple indicates a larger first value, orange a larger second value and neutral equality. The implementation can interpolate intensity. The earlier sign categories encode only color."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Original labels and thin outlines distinguish comparison groups.",
+          "role": "Thin frame, legend row names and panel letters"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Reproduce the slight offset between square centers in the source. The offset is only for layout.",
+          "role": "Interior positioning offset"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "MatrixWave: Visual Comparison of Event Sequence Data",
+          "page": 4,
+          "figure": 4,
+          "panel": "h",
+          "pdfSha256": "fb2d43b55d72fbadac25f54e7a024f1297d2e3b66ba2dcc9e1bb62e5d5163b53"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "matrixwave-h",
+        "options": {},
+        "example": {
+          "average": 0.30920401924200874,
+          "difference": 1
+        },
+        "encoding": "Compare traffic at the same link in two datasets of behavioral sequences. Encode both traffic values in the style of the source Figure 4(h).\nColor the fixed outer square by the difference. Set the side length of the black inner square to unit side length times the mean. Retain the inner square's static offset from the reference record for this group.\nColor the fixed outer square by the difference. Set the side length of the black inner square to unit side length times the mean. Retain the inner square's static offset from the reference record for this group. Use light neutral gray RGB(249,250,250) at a difference of 0. Interpolate toward pale purple RGB(213,209,227) for a positive difference or pale orange RGB(247,195,151) for a negative one. Use the absolute difference as the interpolation fraction and round each channel to an integer.\nUse the fixed frame, center, shared geometric lengths and strokes from the corresponding example in Figure 4. The thin black outer line and spacing between adjacent marks serve only for layout. Expand the SVG viewBox if shapes extend beyond the original frame.\nScope. Fig. 4(h), inner square side length and outer square difference color for a link. The public inputs are display quantities recovered from the corresponding vector elements in the paper. The diverging endpoints come from the figure. Use the project's interpolation rule for intermediate colors.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"frame\":[6.5312,6.39],\"center\":[3.286481,3.365449],\"unit\":5.43042,\"lineHeight\":5.43045,\"gap\":0.0,\"strokeWidth\":0.181015,\"innerOffset\":[-0.158554,-0.158577]}. The public example uses viewBox 0 0 6.5312 6.39. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"average\": number; \"difference\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { average: number; difference: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Compute mean and signed difference externally and normalize on shared scales with a consistent sign convention. The contract accepts display values only. The domain implies no raw sequence ratio. Fix the measured inner square offset from Fig. 4(h). Cap the mean at 0.94 to keep the inner square inside the outer square.\",\"fields\":{\"average\":{\"max\":0.94,\"min\":0,\"type\":\"number\"},\"difference\":{\"max\":1,\"min\":-1,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero mean collapses the size encoding or gives white in grayscale. Zero difference gives neutral gray.\"}},\"fields\":{\"average\":{\"meaning\":\"Externally computed mean flow display value\",\"unit\":\"Normalized display quantity\"},\"difference\":{\"meaning\":\"Externally computed normalized signed flow difference\",\"unit\":\"Normalized display quantity\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "average": {
+            "type": "number",
+            "min": 0,
+            "max": 0.94
+          },
+          "difference": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          }
+        },
+        "constraints": "Compute mean and signed difference externally and normalize on shared scales with a consistent sign convention. The contract accepts display values only. The domain implies no raw sequence ratio. Fix the measured inner square offset from Fig. 4(h). Cap the mean at 0.94 to keep the inner square inside the outer square.",
+        "states": {
+          "zero": "Zero mean collapses the size encoding or gives white in grayscale. Zero difference gives neutral gray.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "fb2d43b55d72-p004-a40ebdf3a6:28",
+        "referenceSource": {
+          "id": "fb2d43b55d72-p004-a40ebdf3a6:28",
+          "paper": "MatrixWave: Visual Comparison of Event Sequence Data",
+          "page": 4,
+          "figure": 4,
+          "panel": "h"
+        },
+        "referenceRectangle": [
+          589.692,
+          22.578,
+          606.02,
+          38.553
+        ],
+        "bundle": "bundles/43c86fa6ce7caba7adc116861648ffe4a3f077bc9dddcc2bee76ad0e01498fa8.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "matrixwave-h",
+          "style": {
+            "data": {
+              "variant": "h",
+              "center": [
+                3.2864812500000085,
+                3.365449169921874
+              ],
+              "frame": [
+                6.5312000000000126,
+                6.389999999999986
+              ],
+              "unit": 5.430419921875,
+              "lineHeight": 5.430450439453125,
+              "gap": 0.0,
+              "strokeWidth": 0.1810149997472763,
+              "innerOffset": [
+                -0.1585540771484375,
+                -0.15857696533203125
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "a22fcdade43454b6efe08ab07b30c7f7bbb51d37814a5c4ed3cbd8b51237a9a0",
+        "imageSHA256": "d6a074c499ae4056f80c4da3df9db6b6859082f44656df95be13f6861f43923f"
+      }
+    }
+  }
+}

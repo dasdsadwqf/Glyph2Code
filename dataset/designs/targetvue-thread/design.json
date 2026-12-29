@@ -1,0 +1,434 @@
+{
+  "designId": "targetvue-thread",
+  "description": {
+    "label": "TargetVue · Data thread behavior arcs",
+    "checkedComponent": "TargetVueThreadGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "A circular timeline and radial segments show one person's communication activity.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A focal user and the message threads in which they participate."
+      },
+      "fields": {
+        "bands": {
+          "evidence": "observed",
+          "meaning": "Band orientations, widths and radial endpoints read from the reprint in the survey.",
+          "unit": null
+        },
+        "originalThreadRecords": {
+          "evidence": "unknown",
+          "meaning": "Original messages, times, participant counts, sentiment, user importance and anomaly scores.",
+          "unit": null
+        },
+        "record.anomalyScore": {
+          "evidence": "paper",
+          "meaning": "Anomaly score for the focal user.",
+          "unit": null
+        },
+        "record.importance": {
+          "evidence": "paper",
+          "meaning": "User importance, exemplified by follower count in the paper.",
+          "unit": null
+        },
+        "record.threads[].end": {
+          "evidence": "paper",
+          "meaning": "Time of the last repost in the example.",
+          "unit": null
+        },
+        "record.threads[].involvedAt": {
+          "evidence": "paper",
+          "meaning": "Time at which the user joined the thread.",
+          "unit": null
+        },
+        "record.threads[].participants": {
+          "evidence": "paper",
+          "meaning": "Number of thread participants.",
+          "unit": "People"
+        },
+        "record.threads[].sentiment": {
+          "evidence": "paper",
+          "meaning": "Sentiment score of the message.",
+          "unit": null
+        },
+        "record.threads[].start": {
+          "evidence": "paper",
+          "meaning": "Time the original message was created.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Center disk size and color",
+          "evidence": "paper",
+          "fields": [
+            "record.importance",
+            "record.anomalyScore"
+          ],
+          "mapping": "The disk represents the focal user. Pale to red distinguishes anomaly levels and size represents importance."
+        },
+        {
+          "channel": "Radial band angle",
+          "evidence": "paper",
+          "fields": [
+            "record.threads[].involvedAt"
+          ],
+          "mapping": "The intersection of the radial band with the time arc marks when the user joined."
+        },
+        {
+          "channel": "Radial band length and endpoints",
+          "evidence": "paper",
+          "fields": [
+            "record.threads[].start",
+            "record.threads[].end"
+          ],
+          "mapping": "A round tail marks the start and an arrow marks the end. Length indicates duration."
+        },
+        {
+          "channel": "Stroke width",
+          "evidence": "paper",
+          "fields": [
+            "record.threads[].participants"
+          ],
+          "mapping": "Wider lines indicate more participants."
+        },
+        {
+          "channel": "Radial band color",
+          "evidence": "paper",
+          "fields": [
+            "record.threads[].sentiment"
+          ],
+          "mapping": "The paper assigns pale red, yellow and pale green to negative, neutral and positive sentiment, respectively."
+        },
+        {
+          "channel": "Envelope visible in print",
+          "evidence": "observed",
+          "fields": [
+            "bands"
+          ],
+          "mapping": "The default reconstruction uses visible segments. Several envelopes may belong to one thread or occlude one another."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "The time arc positions threads. Softening, opacity and additional marks are presentation settings.",
+          "role": "Time arc and softened edges"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Survey on Visual Analysis of Event Sequence Data",
+          "page": 15,
+          "figure": 9,
+          "pdfSha256": "14bb89116ad2240dcb6162b650c5d2104c3505a98423a703423fcc5059349c25"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "targetvue-thread",
+        "options": {},
+        "example": {
+          "userRadiusScale": 1.0,
+          "anomalyTone": 1.0,
+          "timeRotation": 0.0,
+          "extensionScale": 1.0,
+          "widthScale": 1.0
+        },
+        "encoding": "Use white and a fixed center C. The center disk has radius userRadius×userRadiusScale. Interpolate its RGB color linearly between paleUserColor and userColor. For the gray time arc of radius radius, add timeRotation to both angles of span. Measure clockwise from 0° at the top. Each activity band follows the same time arc, with center angle angle+timeRotation and angular half-width width×widthScale/2. Its inner and outer radii are radius+inner×extensionScale and radius+outer×extensionScale. Form a quadrilateral from both angles and both radii, filling in reference order with the corresponding original orange tones. Apply the specified softening. Omit names, network links and outer columns. Viewport constants and visible source envelope {\"inputKind\": \"display-proxy\", \"frame\": [104, 104], \"center\": [54.7744200031877, 42.037119581099354], \"radius\": 29.154290718220764, \"span\": [31.5, 324.5], \"angleRange\": [8, 352], \"userRadius\": 7.7632991756461465, \"userColor\": \"#a7322b\", \"userOutlineColor\": \"#333333\", \"userOutlineWidth\": 1.3509473470789677, \"timeColor\": \"#909090\", \"timeWidth\": 2.1519686562214946, \"importanceRadius\": 7.486823274630572, \"tailRadius\": 0.8, \"headLength\": 3, \"headWidth\": 3, \"markers\": true, \"opacity\": 1, \"softness\": 0.52, \"bands\": [{\"id\": \"visible-neutral-0\", \"angle\": 34.5, \"width\": 5.902889084296969, \"inner\": -0.5538875292210677, \"outer\": 6.19913807935596, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-1\", \"angle\": 38.5, \"width\": 0.6589495238165974, \"inner\": 0.2829095284106047, \"outer\": 2.0151527911975973, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-2\", \"angle\": 102.5, \"width\": 4.154909230803511, \"inner\": 0.2829095284106047, \"outer\": 6.617536608171796, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-3\", \"angle\": 105.5, \"width\": 0.6589495238165974, \"inner\": 1.9565036436739496, \"outer\": 4.525543964092615, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-4\", \"angle\": 119.5, \"width\": 0.6589495238165974, \"inner\": 1.9565036436739496, \"outer\": 3.688746906460942, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-5\", \"angle\": 123.0, \"width\": 5.0288991575502395, \"inner\": -0.1354890004052314, \"outer\": 5.780739550540123, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-6\", \"angle\": 144.0, \"width\": 5.0288991575502395, \"inner\": 0.07371026400268663, \"outer\": 5.780739550540123, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-7\", \"angle\": 147.5, \"width\": 0.6589495238165974, \"inner\": 1.538105114858113, \"outer\": 3.688746906460942, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-8\", \"angle\": 167.0, \"width\": 5.0288991575502395, \"inner\": 0.07371026400268663, \"outer\": 5.780739550540123, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-9\", \"angle\": 170.5, \"width\": 0.6589495238165974, \"inner\": 0.701308057226441, \"outer\": 2.4335513200134335, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-10\", \"angle\": 184.5, \"width\": 0.6589495238165974, \"inner\": 0.701308057226441, \"outer\": 4.107145435276779, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-11\", \"angle\": 187.5, \"width\": 4.154909230803511, \"inner\": -0.1354890004052314, \"outer\": 6.617536608171796, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-12\", \"angle\": 190.5, \"width\": 0.6589495238165974, \"inner\": -0.1354890004052314, \"outer\": 4.107145435276779, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-13\", \"angle\": 207.0, \"width\": 1.532939450563326, \"inner\": 0.4921087928185228, \"outer\": 4.316344699684697, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-14\", \"angle\": 211.0, \"width\": 5.0288991575502395, \"inner\": -0.1354890004052314, \"outer\": 5.780739550540123, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-15\", \"angle\": 228.5, \"width\": 0.6589495238165974, \"inner\": 0.2829095284106047, \"outer\": 2.0151527911975973, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-16\", \"angle\": 232.0, \"width\": 5.0288991575502395, \"inner\": -0.1354890004052314, \"outer\": 5.989938814948042, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-17\", \"angle\": 256.0, \"width\": 5.0288991575502395, \"inner\": -0.1354890004052314, \"outer\": 5.780739550540123, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-18\", \"angle\": 277.0, \"width\": 5.0288991575502395, \"inner\": 0.2829095284106047, \"outer\": 5.780739550540123, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-19\", \"angle\": 297.0, \"width\": 5.0288991575502395, \"inner\": -0.1354890004052314, \"outer\": 5.571540286132206, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-20\", \"angle\": 300.5, \"width\": 0.6589495238165974, \"inner\": 0.2829095284106047, \"outer\": 4.107145435276779, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-21\", \"angle\": 321.0, \"width\": 5.0288991575502395, \"inner\": -0.7630867936289858, \"outer\": 5.362341021724287, \"color\": \"#ec9324\"}, {\"id\": \"visible-neutral-22\", \"angle\": 324.5, \"width\": 0.6589495238165974, \"inner\": 1.1197065860422772, \"outer\": 3.688746906460942, \"color\": \"#ec9324\"}], \"record\": null, \"options\": null, \"paleUserColor\": \"#e3aaa0\"}.\nScope. The same TargetVue thread glyph reprinted in Fig. 9(4) of the survey and Fig. 1 of the original paper. The authors assign time to arc position, thread duration to radial segment length, participant count to segment width, message sentiment to segment color and importance to center size. Score the visible disk scale, center intensity, angular time offset and the radial lengths and angular widths of identifiable orange envelopes. The 23 contour fragments aid display reconstruction. They do not establish tweet counts, original times, participant counts or sentiment.",
+        "input": "{ \"userRadiusScale\": number; \"anomalyTone\": number; \"timeRotation\": number; \"extensionScale\": number; \"widthScale\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { userRadiusScale:number; anomalyTone:number; timeRotation:number; extensionScale:number; widthScale:number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Set the measured published size to 1. Edit five display values in the same frame. Angles use degrees.\",\"fields\":{\"anomalyTone\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"extensionScale\":{\"max\":1.25,\"min\":0.6,\"type\":\"number\"},\"timeRotation\":{\"max\":15,\"min\":-15,\"type\":\"number\"},\"userRadiusScale\":{\"max\":1.2,\"min\":0.72,\"type\":\"number\"},\"widthScale\":{\"max\":1.3,\"min\":0.65,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Supply all five fields.\",\"null\":\"Reject.\",\"zero\":\"Color intensity 0 gives pale red. Angle 0 retains the original direction. Scale must be positive.\"}},\"fields\":{\"anomalyTone\":{\"meaning\":\"Central color interpolation from light to dark\",\"unit\":\"Dimensionless\"},\"extensionScale\":{\"meaning\":\"Radial expansion factor from the visible activity band to the time arc\",\"unit\":\"Multiplier\"},\"timeRotation\":{\"meaning\":\"Clockwise offset of the shared time angle\",\"unit\":\"Degrees\"},\"userRadiusScale\":{\"meaning\":\"Importance disc radius multiplier\",\"unit\":\"Multiplier\"},\"widthScale\":{\"meaning\":\"Angular width multiplier of the visible activity band\",\"unit\":\"Multiplier\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "userRadiusScale": {
+            "type": "number",
+            "min": 0.72,
+            "max": 1.2
+          },
+          "anomalyTone": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "timeRotation": {
+            "type": "number",
+            "min": -15,
+            "max": 15
+          },
+          "extensionScale": {
+            "type": "number",
+            "min": 0.6,
+            "max": 1.25
+          },
+          "widthScale": {
+            "type": "number",
+            "min": 0.65,
+            "max": 1.3
+          }
+        },
+        "constraints": "Set the measured published size to 1. Edit five display values in the same frame. Angles use degrees.",
+        "states": {
+          "zero": "Color intensity 0 gives pale red. Angle 0 retains the original direction. Scale must be positive.",
+          "empty": "Reject.",
+          "null": "Reject.",
+          "missing": "Supply all five fields."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "14bb89116ad2-p015-edb5669e05:3",
+        "referenceSource": {
+          "id": "14bb89116ad2-p015-edb5669e05:3",
+          "paper": "Survey on Visual Analysis of Event Sequence Data",
+          "page": 15,
+          "figure": 9
+        },
+        "referenceRectangle": [
+          717,
+          459,
+          774,
+          516
+        ],
+        "bundle": "bundles/22eca6ce2b9e681ff186099a07669e1378bdc3da400dcd4bb4a7f1dc1db424f2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "targetvue-thread",
+          "style": {
+            "data": {
+              "inputKind": "display-proxy",
+              "frame": [
+                104,
+                104
+              ],
+              "center": [
+                54.7744200031877,
+                42.037119581099354
+              ],
+              "radius": 29.154290718220764,
+              "span": [
+                31.5,
+                324.5
+              ],
+              "angleRange": [
+                8,
+                352
+              ],
+              "userRadius": 7.7632991756461465,
+              "userColor": "#a7322b",
+              "userOutlineColor": "#333333",
+              "userOutlineWidth": 1.3509473470789677,
+              "timeColor": "#909090",
+              "timeWidth": 2.1519686562214946,
+              "importanceRadius": 7.486823274630572,
+              "tailRadius": 0.8,
+              "headLength": 3,
+              "headWidth": 3,
+              "markers": true,
+              "opacity": 1,
+              "softness": 0.52,
+              "bands": [
+                {
+                  "id": "visible-neutral-0",
+                  "angle": 34.5,
+                  "width": 5.902889084296969,
+                  "inner": -0.5538875292210677,
+                  "outer": 6.19913807935596,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-1",
+                  "angle": 38.5,
+                  "width": 0.6589495238165974,
+                  "inner": 0.2829095284106047,
+                  "outer": 2.0151527911975973,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-2",
+                  "angle": 102.5,
+                  "width": 4.154909230803511,
+                  "inner": 0.2829095284106047,
+                  "outer": 6.617536608171796,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-3",
+                  "angle": 105.5,
+                  "width": 0.6589495238165974,
+                  "inner": 1.9565036436739496,
+                  "outer": 4.525543964092615,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-4",
+                  "angle": 119.5,
+                  "width": 0.6589495238165974,
+                  "inner": 1.9565036436739496,
+                  "outer": 3.688746906460942,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-5",
+                  "angle": 123.0,
+                  "width": 5.0288991575502395,
+                  "inner": -0.1354890004052314,
+                  "outer": 5.780739550540123,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-6",
+                  "angle": 144.0,
+                  "width": 5.0288991575502395,
+                  "inner": 0.07371026400268663,
+                  "outer": 5.780739550540123,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-7",
+                  "angle": 147.5,
+                  "width": 0.6589495238165974,
+                  "inner": 1.538105114858113,
+                  "outer": 3.688746906460942,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-8",
+                  "angle": 167.0,
+                  "width": 5.0288991575502395,
+                  "inner": 0.07371026400268663,
+                  "outer": 5.780739550540123,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-9",
+                  "angle": 170.5,
+                  "width": 0.6589495238165974,
+                  "inner": 0.701308057226441,
+                  "outer": 2.4335513200134335,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-10",
+                  "angle": 184.5,
+                  "width": 0.6589495238165974,
+                  "inner": 0.701308057226441,
+                  "outer": 4.107145435276779,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-11",
+                  "angle": 187.5,
+                  "width": 4.154909230803511,
+                  "inner": -0.1354890004052314,
+                  "outer": 6.617536608171796,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-12",
+                  "angle": 190.5,
+                  "width": 0.6589495238165974,
+                  "inner": -0.1354890004052314,
+                  "outer": 4.107145435276779,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-13",
+                  "angle": 207.0,
+                  "width": 1.532939450563326,
+                  "inner": 0.4921087928185228,
+                  "outer": 4.316344699684697,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-14",
+                  "angle": 211.0,
+                  "width": 5.0288991575502395,
+                  "inner": -0.1354890004052314,
+                  "outer": 5.780739550540123,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-15",
+                  "angle": 228.5,
+                  "width": 0.6589495238165974,
+                  "inner": 0.2829095284106047,
+                  "outer": 2.0151527911975973,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-16",
+                  "angle": 232.0,
+                  "width": 5.0288991575502395,
+                  "inner": -0.1354890004052314,
+                  "outer": 5.989938814948042,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-17",
+                  "angle": 256.0,
+                  "width": 5.0288991575502395,
+                  "inner": -0.1354890004052314,
+                  "outer": 5.780739550540123,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-18",
+                  "angle": 277.0,
+                  "width": 5.0288991575502395,
+                  "inner": 0.2829095284106047,
+                  "outer": 5.780739550540123,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-19",
+                  "angle": 297.0,
+                  "width": 5.0288991575502395,
+                  "inner": -0.1354890004052314,
+                  "outer": 5.571540286132206,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-20",
+                  "angle": 300.5,
+                  "width": 0.6589495238165974,
+                  "inner": 0.2829095284106047,
+                  "outer": 4.107145435276779,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-21",
+                  "angle": 321.0,
+                  "width": 5.0288991575502395,
+                  "inner": -0.7630867936289858,
+                  "outer": 5.362341021724287,
+                  "color": "#ec9324"
+                },
+                {
+                  "id": "visible-neutral-22",
+                  "angle": 324.5,
+                  "width": 0.6589495238165974,
+                  "inner": 1.1197065860422772,
+                  "outer": 3.688746906460942,
+                  "color": "#ec9324"
+                }
+              ],
+              "record": null,
+              "options": null,
+              "paleUserColor": "#e3aaa0"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "56dee432b3854c2fc1a2eaf60c8171ebc79bf0e6fadff107424fda5a7ebc3193",
+        "imageSHA256": "f1379b3f72337eb6c4e0195580ab3fadaa6e9e5a029fe5643dc0522d0a2caccb"
+      }
+    }
+  }
+}

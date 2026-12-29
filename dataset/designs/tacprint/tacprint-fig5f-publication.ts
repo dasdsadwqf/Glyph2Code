@@ -27,7 +27,7 @@ export function planTacPrintFig5fPublication(data: TacPrintData, profile: TacPri
       right - left !== 870 || bottom - top !== 130 ||
       data.frame[0] !== 870 || data.frame[1] !== 130 ||
       data.inputKind !== 'display-proxy' || data.view !== 'unwrapped') {
-    throw Error('TacPrint 出版采样需要图 5(F) 的固定原框和展开数据。')
+    throw Error('TacPrint sampling requires the original Fig. 5(F) frame and expanded data.')
   }
   const geometry = tacprintGeometry(data)
   const { rows, paperLeader } = profile
@@ -38,11 +38,11 @@ export function planTacPrintFig5fPublication(data: TacPrintData, profile: TacPri
       !(dashWidth > 0 && dashHeight > 0 && dashWidth < period && period < 32 && dashHeight < 10) ||
       x < 0 || y < 0 || y > height || !Number.isSafeInteger(last) || last < 1 || last > 64 ||
       x + last * period > width || gray !== 0) {
-    throw Error('TacPrint 出版行格和论文引导线无效。')
+    throw Error('Invalid TacPrint source grid or guide lines.')
   }
   const rectangle = (shape: { x: number; y: number; width: number; height: number; color: string; value: number | null },
     row?: Band): NativeRect => {
-    if (shape.value === null) throw Error('TacPrint 出版采样只用于可见的原刊显示强度代理。')
+    if (shape.value === null) throw Error('TacPrint sampling requires visible source intensity proxies.')
     const [a, b] = row ?? [shape.y, shape.y + shape.height]
     return [(left + shape.x - tx) / sx, (top + a - ty) / sy,
       (left + shape.x + shape.width - tx) / sx, (top + b - ty) / sy,
@@ -52,7 +52,7 @@ export function planTacPrintFig5fPublication(data: TacPrintData, profile: TacPri
     if (shape.family === 'temporal') return rectangle(shape)
     const row = rows[shape.family][shape.dimension]
     if (!Array.isArray(row) || row.length !== 2 || !row.every(Number.isFinite) ||
-        row[0] < 0 || row[1] > 130 || row[0] >= row[1]) throw Error('TacPrint 族内色格没有有效行边界。')
+        row[0] < 0 || row[1] > 130 || row[0] >= row[1]) throw Error('TacPrint color cells lack valid row boundaries within a family.')
     return rectangle(shape, row)
   })
   const rectangles = [...cells, ...geometry.summaries.map(shape => rectangle(shape))]
@@ -123,7 +123,7 @@ export function paintTacPrintFig5fPublication(canvas: HTMLCanvasElement, plan: P
   if (canvas.width !== width) canvas.width = width
   if (canvas.height !== height) canvas.height = height
   const context = canvas.getContext('2d', {alpha: false})
-  if (!context) throw Error('TacPrint 出版画布不可用。')
+  if (!context) throw Error('TacPrint source canvas unavailable.')
   const image = context.createImageData(width, height)
   image.data.set(renderTacPrintFig5fPublication(plan))
   context.putImageData(image, 0, 0)

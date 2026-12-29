@@ -1,0 +1,466 @@
+{
+  "designId": "tax-node",
+  "description": {
+    "label": "TaxThemis · Entity profit and loss",
+    "checkedComponent": "TaxNodeGlyph.vue",
+    "verifiedInstances": 12,
+    "semantics": {
+      "summary": "An individual node in an investment graph uses border, fill and exclamation mark for different fields.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One taxpayer or investor in the TaxThemis relationship graph."
+      },
+      "fields": {
+        "crimeRecord": {
+          "evidence": "paper",
+          "meaning": "Taxpayer mark for a recorded violation in the paper's legend. Fixed instances record only the visible state.",
+          "unit": null
+        },
+        "displayFill": {
+          "evidence": "observed",
+          "meaning": "Inner fill read from the figure. Retain visible white without assuming its underlying state.",
+          "unit": "sRGB"
+        },
+        "entityId": {
+          "evidence": "observed",
+          "meaning": "Printed entity number outside the circle, retained as accessible source metadata.",
+          "unit": null
+        },
+        "entityType": {
+          "evidence": "paper",
+          "meaning": "Investor or taxpayer.",
+          "unit": null
+        },
+        "inputKind": {
+          "evidence": "implementation",
+          "meaning": "A display reading or the caller's entity record.",
+          "unit": null
+        },
+        "palette": {
+          "evidence": "implementation",
+          "meaning": "Display colors for category, profit or loss state and warning symbol.",
+          "unit": "sRGB"
+        },
+        "record.profit.status": {
+          "evidence": "implementation",
+          "meaning": "Three explicit states, known, unknown or inapplicable.",
+          "unit": null
+        },
+        "record.profit.value": {
+          "evidence": "implementation",
+          "meaning": "Net profit in a new record. When known, classify by sign as profit, loss or zero.",
+          "unit": "Consistent currency units supplied by the caller"
+        },
+        "sourceEvidence.originalCrimeRecords": {
+          "evidence": "unknown",
+          "meaning": "Source material and legal entries for the violation record.",
+          "unit": null
+        },
+        "sourceEvidence.originalProfitValues": {
+          "evidence": "unknown",
+          "meaning": "Original net amount, currency and net amount status corresponding to white nodes.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Circle border color",
+          "evidence": "paper",
+          "fields": [
+            "entityType",
+            "palette"
+          ],
+          "mapping": "A blue border identifies a taxpayer and an orange border an investor."
+        },
+        {
+          "channel": "Circle fill",
+          "evidence": "paper",
+          "fields": [
+            "displayFill",
+            "record.profit.status",
+            "record.profit.value",
+            "palette"
+          ],
+          "mapping": "Among colored nodes, cyan indicates profit and light brown loss. New records distinguish positive, negative, zero, unknown and inapplicable cases."
+        },
+        {
+          "channel": "Black exclamation mark inside the circle",
+          "evidence": "paper",
+          "fields": [
+            "crimeRecord",
+            "palette"
+          ],
+          "mapping": "The legend uses an exclamation mark for taxpayers with recorded violations."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Identifiers and relationship lines help locate entities. Relationship type and count belong to the link view.",
+          "role": "Printed numbers outside circles, transaction links and investment links"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "TaxThemis: Interactive Mining and Exploration of Suspicious Tax Evasion Groups",
+          "page": 6,
+          "figure": 4,
+          "pdfSha256": "f97cfc7ea5a1ebd3f6f38ef54530fd611058fdb39e0414dbc13df904643673d2"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tax-node",
+        "propsType": "{ record: { \"entityId\": \"7278\" | \"test-investor\" | \"test-taxpayer\"; \"entityType\": \"investor\" | \"taxpayer\"; \"profit\": { \"status\": \"known\"; \"value\": number } | { \"status\": \"unknown\" | \"not-applicable\"; \"value\": null }; \"crimeRecord\": false | true } | null; context: { inputKind: \"display-proxy\" | \"record\"; entityType: \"investor\" | \"taxpayer\"; displayFill: \"#ffffff\" | \"#76c4b8\" | \"#d4b680\" | \"#dedede\"; crimeRecord: false | true }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "entityId": "test-taxpayer",
+            "entityType": "investor",
+            "profit": {
+              "status": "known",
+              "value": 3033.6382181861477
+            },
+            "crimeRecord": false
+          },
+          "context": {
+            "inputKind": "record",
+            "entityType": "taxpayer",
+            "displayFill": "#ffffff",
+            "crimeRecord": false
+          }
+        },
+        "domain": {
+          "constraints": "The original display-proxy window takes no record. In record mode supply a complete object with finite values for known and null for unknown or not-applicable. Explicit probes test both branches. One observation-mode control includes an ignored record to check that the modes remain separate.",
+          "fields": {
+            "record": {
+              "fields": {
+                "crimeRecord": {
+                  "type": "enum",
+                  "values": [
+                    false,
+                    true
+                  ]
+                },
+                "entityId": {
+                  "type": "enum",
+                  "values": [
+                    "7278",
+                    "test-investor",
+                    "test-taxpayer"
+                  ]
+                },
+                "entityType": {
+                  "type": "enum",
+                  "values": [
+                    "investor",
+                    "taxpayer"
+                  ]
+                },
+                "profit": {
+                  "type": "union",
+                  "variants": [
+                    {
+                      "fields": {
+                        "status": {
+                          "type": "enum",
+                          "values": [
+                            "known"
+                          ]
+                        },
+                        "value": {
+                          "max": 5000,
+                          "min": -5000,
+                          "nullable": false,
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    {
+                      "fields": {
+                        "status": {
+                          "type": "enum",
+                          "values": [
+                            "unknown",
+                            "not-applicable"
+                          ]
+                        },
+                        "value": {
+                          "type": "enum",
+                          "values": [
+                            null
+                          ]
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              },
+              "nullable": true,
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {
+                "crimeRecord": {
+                  "type": "enum",
+                  "values": [
+                    false,
+                    true
+                  ]
+                },
+                "displayFill": {
+                  "type": "enum",
+                  "values": [
+                    "#ffffff",
+                    "#76c4b8",
+                    "#d4b680",
+                    "#dedede"
+                  ]
+                },
+                "entityType": {
+                  "type": "enum",
+                  "values": [
+                    "investor",
+                    "taxpayer"
+                  ]
+                },
+                "inputKind": {
+                  "type": "enum",
+                  "values": [
+                    "display-proxy",
+                    "record"
+                  ]
+                }
+              }
+            }
+          },
+          "referenceGuard": "tax-node",
+          "states": {
+            "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them.",
+            "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+            "null": "In display-proxy mode record may be null. In record mode unknown or inapplicable profit must be null.",
+            "zero": "Known zero profit selects the zero-category fill."
+          }
+        },
+        "fields": {
+          "context.crimeRecord": {
+            "meaning": "Whether the source requires a warning symbol.",
+            "unit": "Boolean"
+          },
+          "context.displayFill": {
+            "meaning": "Known source fill in display-proxy mode.",
+            "unit": "Color"
+          },
+          "context.entityType": {
+            "meaning": "Entity category identifiable in the source.",
+            "unit": "Enumeration"
+          },
+          "context.inputKind": {
+            "meaning": "Choose an explicit source observation or generation from a structured entity record.",
+            "unit": "Input mode"
+          },
+          "record": {
+            "meaning": "Entity ID, identity, profit status and value, and record presence in record mode.",
+            "unit": "IDs, categories, numbers and Booleans"
+          }
+        },
+        "encoding": "Show an investor or taxpayer entity using a circular border, fill and warning symbol.\nIn record mode, replace the display proxies for color, category and warning with the entity state.\nUse an orange outer circle for an investor and blue for a taxpayer.\nFill the disk with the specified color. Preserve the observation without inferring profit.\nIf crimeRecord is true, draw a separate exclamation mark inside the circle.\nFor known positive, negative or zero profit, choose the profit, loss or zero color, respectively. Use gray for unknown and pale for inapplicable. Identity and warning each respond to their own fields.\nGive the circular entity mark a distinct colored border and conditionally overlay a black exclamation mark at the center. Retain crop geometry and cached radius from the same source reference.\nAdditional rendering rules. Choose the outer ring by investor or taxpayer, the fill by profit status and the warning mark by crime. Fixed calibration {\"palette\":{\"investor\":\"#f69142\",\"taxpayer\":\"#468db9\",\"profit\":\"#76c4b8\",\"loss\":\"#d4b680\",\"zero\":\"#ffffff\",\"unknown\":\"#dedede\",\"notApplicable\":\"#f8f8f8\",\"crime\":\"#303030\"}}.\nThe following rendering rules take precedence over the summary. Use a 256×256 display window with design coordinates on the root SVG, uniformly centered via xMidYMid meet. Use viewBox 0 0 48 48, center (23.73375,23.84283), radius R=12.916746 and a centered stroke of width 4.377168. In record mode use record.entityType, record.profit and record.crimeRecord and ignore similarly named display proxies in context. For the violation mark, use the circle center as origin and R as the unit. Draw a vertical stem from y=−0.67 to 0.12 tapering in half-width from 0.14 to 0.077 with corner radius 0.06. Center the dot at (0,0.47) with radius 0.12. Apply an sRGB Gaussian blur of standard deviation 0.398692 to the whole group."
+      },
+      "domain": {
+        "fields": {
+          "inputKind": {
+            "type": "enum",
+            "values": [
+              "display-proxy",
+              "record"
+            ]
+          },
+          "entityType": {
+            "type": "enum",
+            "values": [
+              "investor",
+              "taxpayer"
+            ]
+          },
+          "displayFill": {
+            "type": "enum",
+            "values": [
+              "#ffffff",
+              "#76c4b8",
+              "#d4b680",
+              "#dedede"
+            ]
+          },
+          "crimeRecord": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          },
+          "record": {
+            "type": "object",
+            "fields": {
+              "entityId": {
+                "type": "enum",
+                "values": [
+                  "7278",
+                  "test-investor",
+                  "test-taxpayer"
+                ]
+              },
+              "entityType": {
+                "type": "enum",
+                "values": [
+                  "investor",
+                  "taxpayer"
+                ]
+              },
+              "profit": {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "status": {
+                        "type": "enum",
+                        "values": [
+                          "known"
+                        ]
+                      },
+                      "value": {
+                        "type": "number",
+                        "min": -5000,
+                        "max": 5000,
+                        "nullable": false
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "status": {
+                        "type": "enum",
+                        "values": [
+                          "unknown",
+                          "not-applicable"
+                        ]
+                      },
+                      "value": {
+                        "type": "enum",
+                        "values": [
+                          null
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "crimeRecord": {
+                "type": "enum",
+                "values": [
+                  false,
+                  true
+                ]
+              }
+            },
+            "nullable": true
+          }
+        },
+        "constraints": "The original display-proxy window takes no record. In record mode supply a complete object with finite values for known and null for unknown or not-applicable. Explicit probes test both branches. One observation-mode control includes an ignored record to check that the modes remain separate.",
+        "states": {
+          "zero": "Known zero profit selects the zero-category fill.",
+          "null": "In display-proxy mode record may be null. In record mode unknown or inapplicable profit must be null.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them."
+        },
+        "referenceGuard": "tax-node"
+      },
+      "reference": {
+        "frozenAnchor": "f97cfc7ea5a1-p006-b451beb0a5:1",
+        "referenceSource": {
+          "id": "f97cfc7ea5a1-p006-b451beb0a5:1",
+          "paper": "TaxThemis: Interactive Mining and Exploration of Suspicious Tax Evasion Groups",
+          "page": 6,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          23,
+          38,
+          45,
+          60
+        ],
+        "bundle": "bundles/95fac1848dafd3e5e56e30c8c6b4ee74bfead8a52d6178416d0a01db226191b2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tax-node",
+          "style": {
+            "data": {
+              "frame": [
+                48,
+                48
+              ],
+              "center": [
+                23.733749268193137,
+                23.84282890997943
+              ],
+              "radius": 12.91674647198438,
+              "strokeWidth": 4.377168376319745,
+              "entityId": "7278",
+              "palette": {
+                "investor": "#f69142",
+                "taxpayer": "#468db9",
+                "profit": "#76c4b8",
+                "loss": "#d4b680",
+                "zero": "#ffffff",
+                "unknown": "#dedede",
+                "notApplicable": "#f8f8f8",
+                "crime": "#303030"
+              },
+              "warning": {
+                "stemTop": -0.67,
+                "stemBottom": 0.12,
+                "stemHalf": 0.14,
+                "dotY": 0.47,
+                "dotRadius": 0.12,
+                "roundness": 0.06
+              },
+              "softness": 0.3986916348922984,
+              "reference": [
+                0,
+                0,
+                48,
+                48
+              ],
+              "atlasSize": [
+                600,
+                160
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "b6da5ca1614a2472739408eba8e26e15b5af217efd2770d4ab176052ddf4305b",
+        "imageSHA256": "31ae5460bb47241f8f191b4a43882d005460daf859e3dce18de75eec60818145",
+        "recordKeys": [
+          "inputKind",
+          "entityType",
+          "displayFill",
+          "crimeRecord",
+          "record"
+        ]
+      }
+    }
+  }
+}

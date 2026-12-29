@@ -1,0 +1,177 @@
+{
+  "designId": "diffusion-footprint",
+  "description": {
+    "label": "Diffusion tensor · Group member projections",
+    "checkedComponent": "TensorFootprintGlyph.vue",
+    "verifiedInstances": 30,
+    "semantics": {
+      "summary": "Black projected outlines at the top of Figure 6 show ensemble members’ visible relative shapes and orientations.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One visible diffusion tensor member icon in Figure 6. Locate each crop by group and horizontal order within that group."
+      },
+      "fields": {
+        "data.axes": {
+          "evidence": "observed",
+          "meaning": "Observed major and minor semiaxes of the projected outline. Three-dimensional eigenvalues and actual diffusion coefficients are unknown.",
+          "unit": "Display coordinate units"
+        },
+        "data.center": {
+          "evidence": "observed",
+          "meaning": "Projection center in crop coordinates.",
+          "unit": "Display coordinate units"
+        },
+        "data.corner": {
+          "evidence": "inferred",
+          "meaning": "Fitted corner radius approximating local curvature of the black contour.",
+          "unit": "Display coordinate units"
+        },
+        "data.frame": {
+          "evidence": "implementation",
+          "meaning": "Local SVG viewBox and bounds.",
+          "unit": "Display coordinate units"
+        },
+        "data.rotation": {
+          "evidence": "observed",
+          "meaning": "In-plane rotation of the outline. Original three-dimensional vectors and matrices are unknown.",
+          "unit": "Degrees"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Major and minor axes and curvature of the black outline",
+          "evidence": "inferred",
+          "fields": [
+            "data.axes",
+            "data.corner"
+          ],
+          "mapping": "Use the visible axes and corner radius to generate a rounded outline showing elongation and shape from this viewpoint."
+        },
+        {
+          "channel": "Main axis orientation of the icon",
+          "evidence": "observed",
+          "fields": [
+            "data.rotation"
+          ],
+          "mapping": "Rotate the icon in the page plane to the measured orientation."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Black supports contour comparison. Horizontal position identifies group and within-group order.",
+          "role": "Shared black color, horizontal arrangement, and grouping context"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The lower surface represents the statistical shape of the corresponding full ensemble in a separate crop.",
+          "role": "Orientation probability density surface below"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Overview + Detail Visualization for Ensembles of Diffusion Tensors",
+          "page": 6,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "diffusion-footprint",
+        "options": {},
+        "example": {
+          "axes": [
+            82.5651,
+            12.8638
+          ],
+          "corner": 0.7653,
+          "rotation": -90.0
+        },
+        "encoding": "The top of Figure 6 uses black projected silhouettes to show the visible relative shapes and orientations of ensemble members.\nCenter the rectangle at the given center. Set width and height to twice the respective half-dimensions.\nUse the minimum of corner and both half-dimensions as corner radius.\nRotate the entire rounded outline about the original footprint center.\nUse the original black #080808 silhouette in Figure 6(a), fixed center (14.0129,84.0214), and viewport [-14,-13,44,202].\nScope. The first black member of the ensemble strip above Figure 6(a). Score only its two-dimensional shape and orientation.",
+        "input": "{ \"axes\": [number, number]; \"corner\": number; \"rotation\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { axes: [number,number]; corner: number; rotation: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Limit the two half-extents and angle to the vicinity of the current portrait frame. They describe visible geometry only, without extrapolation to a 3D diffusion tensor. The minimum short half-axis exceeds the maximum corner radius, so every valid corner radius affects the outline.\",\"fields\":{\"axes\":{\"items\":[{\"max\":82.7,\"min\":40,\"type\":\"number\"},{\"max\":12.9,\"min\":3.2,\"type\":\"number\"}],\"type\":\"tuple\"},\"corner\":{\"max\":3,\"min\":0,\"type\":\"number\"},\"rotation\":{\"max\":-88,\"min\":-92,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject an empty record.\",\"missing\":\"All three fields must be present.\",\"null\":\"Do not draw a body with unknown dimensions or angle.\",\"zero\":\"Zero corner radius gives square corners. Both half-extents are positive.\"}},\"fields\":{\"axes\":{\"meaning\":\"Two half-extents of the member footprint in the source figure.\",\"unit\":\"Length in the figure\"},\"corner\":{\"meaning\":\"Displayed corner radius of the projected member shape.\",\"unit\":\"Length in the figure\"},\"rotation\":{\"meaning\":\"Display angle near the current fixed crop.\",\"unit\":\"Degrees\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "axes": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 40,
+                "max": 82.7
+              },
+              {
+                "type": "number",
+                "min": 3.2,
+                "max": 12.9
+              }
+            ]
+          },
+          "corner": {
+            "type": "number",
+            "min": 0,
+            "max": 3
+          },
+          "rotation": {
+            "type": "number",
+            "min": -92,
+            "max": -88
+          }
+        },
+        "constraints": "Limit the two half-extents and angle to the vicinity of the current portrait frame. They describe visible geometry only, without extrapolation to a 3D diffusion tensor. The minimum short half-axis exceeds the maximum corner radius, so every valid corner radius affects the outline.",
+        "states": {
+          "zero": "Zero corner radius gives square corners. Both half-extents are positive.",
+          "null": "Do not draw a body with unknown dimensions or angle.",
+          "missing": "All three fields must be present.",
+          "empty": "Reject an empty record."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f3e1890d37a9-p006-41cd813faf:1",
+        "referenceSource": {
+          "id": "f3e1890d37a9-p006-41cd813faf:1",
+          "paper": "Overview + Detail Visualization for Ensembles of Diffusion Tensors",
+          "page": 6,
+          "figure": 6,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          18,
+          24,
+          22,
+          42
+        ],
+        "bundle": "bundles/50c83365729f158c5e452b38af0e6bbda98bc66315a99f3ce1c6dccfcad89ec5.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "diffusion-footprint",
+          "style": {
+            "data": {
+              "frame": [
+                -14,
+                -13,
+                44,
+                202
+              ],
+              "center": [
+                14.0129,
+                84.0214
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "f14239d870c4139ca204492ccd8b801d17ced10a15d1bc94bd6e9af045f05614",
+        "imageSHA256": "5199bdab3155f3605dfda86764e3b9fe3d3a0915e62e2678316a105bb0fdf192"
+      }
+    }
+  }
+}

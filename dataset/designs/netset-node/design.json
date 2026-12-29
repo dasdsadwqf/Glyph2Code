@@ -1,0 +1,195 @@
+{
+  "designId": "netset-node",
+  "description": {
+    "label": "NetSet · Set network nodes",
+    "checkedComponent": "NetSetGlyph.vue",
+    "verifiedInstances": 9,
+    "semantics": {
+      "summary": "Colored nodes represent sets in an intersection network and retain interface selection state.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One set in an intersection network."
+      },
+      "fields": {
+        "community": {
+          "evidence": "observed",
+          "meaning": "Visible node community. Four color names identify categories in the current fixed figure.",
+          "unit": null
+        },
+        "radius": {
+          "evidence": "observed",
+          "meaning": "Visible center disk radius of the selected source node.",
+          "unit": "SVG user units"
+        },
+        "ringWidth": {
+          "evidence": "observed",
+          "meaning": "Displayed width of the yellow ring when selected.",
+          "unit": "SVG user units"
+        },
+        "selected": {
+          "evidence": "observed",
+          "meaning": "Whether the node is selected in the source interface.",
+          "unit": null
+        },
+        "sourceEvidence.originalSet": {
+          "evidence": "unknown",
+          "meaning": "Original set names, member counts, individual intersection data, actual selected metric values and size scale.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Node category color",
+          "evidence": "paper",
+          "fields": [
+            "community"
+          ],
+          "mapping": "Color nodes by network communities detected from relationships between sets."
+        },
+        {
+          "channel": "Node size",
+          "evidence": "paper",
+          "fields": [
+            "radius"
+          ],
+          "mapping": "By default weighted degree centrality sums intersection sizes and determines node size. The system also supports switching attributes. Stored radii are display quantities only."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Clicking or selecting a set reveals a yellow outer ring. Selection links interactions across views without encoding a separate data field.",
+          "role": "Yellow selection ring"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "NetSet: A systematic integration of visualization for analyzing set intersections with network",
+          "page": 2,
+          "figure": 1,
+          "pdfSha256": "eb9e549144b25503c2722c23eed8063ea992936f40fa0cdb80fffbca0e0fcd33"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "netset-node",
+        "options": {
+          "mode": "node",
+          "frame": [
+            164,
+            164
+          ],
+          "center": [
+            82.49,
+            82.363
+          ],
+          "reference": [
+            93,
+            372,
+            164,
+            164
+          ],
+          "ringWidth": 19.674,
+          "communityColors": {
+            "red": "#ba2a2b",
+            "orange": "#ce8b33",
+            "green": "#3fab35",
+            "blue": "#2a4b9e"
+          },
+          "selectionColor": "#e2c35e",
+          "viewPad": 4
+        },
+        "example": {
+          "community": "red",
+          "radius": 73.959,
+          "selected": false
+        },
+        "encoding": "Fix the position and four community colors. Draw a solid disk at center with radius given by radius. If selected is true first draw a fixed yellow disk of radius radius+ringWidth and overlay the inner disk. See options for default dimensions. Allow 4 pixels around the outer disk. Expand the frame only to prevent clipping. Omit neighbors, edges and network layout. The original node statistic cannot be inferred from radius.\nScope. Isolated set node on the left of Fig. 1. Color indicates community and size represents the current set metric. The paper defaults to weighted degree centrality. The yellow halo represents the highlighted state visible on other nodes in Fig. 1. Fix its width here. Inputs do not represent degree itself. Links and nearby nodes are contextual.",
+        "input": "{ \"community\": \"red\" | \"orange\" | \"green\" | \"blue\"; \"radius\": number; \"selected\": false | true } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { community:\"red\"|\"orange\"|\"green\"|\"blue\";radius:number;selected:boolean }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply node size as display radius. Fix yellow highlight width to the verified selected blue example in the same figure.\",\"fields\":{\"community\":{\"type\":\"enum\",\"values\":[\"red\",\"orange\",\"green\",\"blue\"]},\"radius\":{\"max\":80,\"min\":24,\"type\":\"number\"},\"selected\":{\"type\":\"enum\",\"values\":[false,true]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Evaluate only nodes of visible size.\"}},\"fields\":{\"community\":{\"meaning\":\"Four existing community colors.\",\"unit\":\"Category\"},\"radius\":{\"meaning\":\"Displayed node radius for the set metric.\",\"unit\":\"Source display pixels\"},\"selected\":{\"meaning\":\"Enable the yellow outer halo.\",\"unit\":\"Interface state\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "community": {
+            "type": "enum",
+            "values": [
+              "red",
+              "orange",
+              "green",
+              "blue"
+            ]
+          },
+          "radius": {
+            "type": "number",
+            "min": 24,
+            "max": 80
+          },
+          "selected": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          }
+        },
+        "constraints": "Supply node size as display radius. Fix yellow highlight width to the verified selected blue example in the same figure.",
+        "states": {
+          "zero": "Evaluate only nodes of visible size.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "eb9e549144b2-p002-eff11cedd1:1",
+        "referenceSource": {
+          "id": "eb9e549144b2-p002-eff11cedd1:1",
+          "paper": "NetSet: A systematic integration of visualization for analyzing set intersections with network",
+          "page": 2,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          28.35,
+          66.94,
+          54.87,
+          94.45
+        ],
+        "bundle": "bundles/2f36a538d32d4ed60fe065fadda4e5760b8a638a822f444c1c0133b4486537e4.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "netset-node",
+          "style": {
+            "data": {
+              "mode": "node",
+              "frame": [
+                164,
+                164
+              ],
+              "center": [
+                82.49,
+                82.363
+              ],
+              "reference": [
+                93,
+                372,
+                164,
+                164
+              ],
+              "ringWidth": 19.674
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ce88ab36009d8c98bb7056db77f683b48938a3d7473603dc051b1bf4b7face2b",
+        "imageSHA256": "d2a2531322cd03a59bf872ac9d9f8213527377077ff23614dd80240668983134"
+      }
+    }
+  }
+}

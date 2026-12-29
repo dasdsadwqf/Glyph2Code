@@ -23,7 +23,7 @@ const viewport = computed(() => {
 
 <template>
   <svg class="biofabric-bars-glyph" :viewBox="viewport.join(' ')" role="img"
-    :aria-label="`BioFabric 边 ${data.edge} 的三个属性`">
+    :aria-label="`BioFabric Edges ${data.edge} ’s three attributes`">
     <template v-for="(bar, index) in bars" :key="index">
       <rect v-if="data.mode === 'embedded'" data-biofabric-bar :x="bar.x" :y="bar.y"
         :width="bar.width" :height="bar.height" rx="1.3886" :fill="bar.color" stroke="white" stroke-width=".7744" />

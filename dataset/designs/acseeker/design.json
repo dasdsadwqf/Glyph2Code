@@ -1,0 +1,632 @@
+{
+  "designId": "acseeker",
+  "description": {
+    "label": "ACSeeker · Academic career distribution",
+    "checkedComponent": "AcSeekerGlyph.vue",
+    "verifiedInstances": 12,
+    "semantics": {
+      "summary": "Use concentric sectors to summarize academic rank and citation level, publication venue, or employment sector.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A researcher cluster or the collaborators of one person at a particular time."
+      },
+      "fields": {
+        "citationCategories[]": {
+          "evidence": "paper",
+          "meaning": "Five citation categories Q0–Q4 and their grayscale encoding.",
+          "unit": null
+        },
+        "citationOrderByTitle": {
+          "evidence": "observed",
+          "meaning": "Preserve the visible subsector order within each rank.",
+          "unit": null
+        },
+        "domainCategories[]": {
+          "evidence": "paper",
+          "meaning": "Group by most frequent publication venue. Pink denotes visualization.",
+          "unit": null
+        },
+        "inputKind": {
+          "evidence": "implementation",
+          "meaning": "Estimated from the display or generated from individual researcher records.",
+          "unit": null
+        },
+        "joint": {
+          "evidence": "observed",
+          "meaning": "Joint weights for three ranks and five citation bands. Historical records estimate them from sector angles.",
+          "unit": "3×5 relative weights"
+        },
+        "mode": {
+          "evidence": "paper",
+          "meaning": "Joint career distribution, publication venue, employment sector, or CareerLine venue with a central researcher mark.",
+          "unit": null
+        },
+        "record.members[]": {
+          "evidence": "implementation",
+          "meaning": "Categorical researcher records with unique IDs, specifying rank, citations, venue, or sector according to mode.",
+          "unit": "One vote per person"
+        },
+        "record.subjectTitle": {
+          "evidence": "implementation",
+          "meaning": "Subject’s rank supplied independently by the caller in CareerLine mode.",
+          "unit": null
+        },
+        "sectorCategories[]": {
+          "evidence": "paper",
+          "meaning": "Employment sector, blue for academia, green for industry, yellow for government.",
+          "unit": null
+        },
+        "sourceEvidence.originalIndividualOrAggregateCounts": {
+          "evidence": "unknown",
+          "meaning": "Researcher identities, underlying records, and original integer counts by displayed category.",
+          "unit": null
+        },
+        "sourceEvidence.otherVenueNames": {
+          "evidence": "unknown",
+          "meaning": "Names of the three gray non-VIS venues in the fixed figure.",
+          "unit": null
+        },
+        "subjectTitleId": {
+          "evidence": "observed",
+          "meaning": "Subject’s rank indicated by a separate central mark in CareerLine.",
+          "unit": null
+        },
+        "titleCategories[]": {
+          "evidence": "paper",
+          "meaning": "Junior, intermediate, and senior ranks and their purple shades.",
+          "unit": null
+        },
+        "values": {
+          "evidence": "observed",
+          "meaning": "Display weights for the categories in the selected mode, estimated from visible sector spans.",
+          "unit": "Relative weight"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Angular spans and shades of concentric inner and outer sectors",
+          "evidence": "paper",
+          "fields": [
+            "mode",
+            "titleCategories[]",
+            "citationCategories[]",
+            "joint",
+            "citationOrderByTitle",
+            "record.members[]"
+          ],
+          "mapping": "Each inner rank sector uses its joint row total. The outer ring divides it into citation bands using the same denominator. Use three purple shades for rank and five black-to-gray shades for citations."
+        },
+        {
+          "channel": "Annular sector area and category color",
+          "evidence": "paper",
+          "fields": [
+            "mode",
+            "domainCategories[]",
+            "sectorCategories[]",
+            "values",
+            "record.members[]"
+          ],
+          "mapping": "At fixed radius and thickness, angular width represents category share. Mode selects publication venue or employment sector colors."
+        },
+        {
+          "channel": "Color of the small central CareerLine disk",
+          "evidence": "observed",
+          "fields": [
+            "mode",
+            "subjectTitleId",
+            "record.subjectTitle",
+            "titleCategories[]"
+          ],
+          "mapping": "Central color independently identifies the subject’s rank. The outer ring shows collaborator proportions at the same time."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "These channels belong to the CareerLine context. A single ring window includes only the group breakdown and the small central disk where applicable.",
+          "role": "External time band, predicted citation band, predictions, diversity curve, and annotations"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Seek for Success: A Visualization Approach for Understanding the Dynamics of Academic Careers",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "af157b1a5a9f173b9db8bc2a346dd27bd889fb6a481f39c8c5d0a36fcb40c3d9"
+        },
+        {
+          "paper": "Seek for Success: A Visualization Approach for Understanding the Dynamics of Academic Careers",
+          "page": 7,
+          "figure": 6,
+          "pdfSha256": "af157b1a5a9f173b9db8bc2a346dd27bd889fb6a481f39c8c5d0a36fcb40c3d9"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "acseeker",
+        "options": {
+          "frame": [
+            177,
+            174
+          ],
+          "center": [
+            87.6984459286272,
+            88.7939408109362
+          ],
+          "radius": 79.79630122456949,
+          "holeRatio": 0.4840277031980749,
+          "splitRatio": 0.7616616284468498,
+          "startAngle": -90,
+          "borderWidth": 2.5,
+          "titleCategories": [
+            {
+              "id": "junior",
+              "label": "junior",
+              "color": "#e5e5ea"
+            },
+            {
+              "id": "intermediate",
+              "label": "intermediate",
+              "color": "#bfbfcc"
+            },
+            {
+              "id": "senior",
+              "label": "senior",
+              "color": "#9a9aad"
+            }
+          ],
+          "citationCategories": [
+            {
+              "id": "Q0",
+              "label": "Q0",
+              "color": "#e2e3e5"
+            },
+            {
+              "id": "Q1",
+              "label": "Q1",
+              "color": "#cfd1d1"
+            },
+            {
+              "id": "Q2",
+              "label": "Q2",
+              "color": "#b9bbbc"
+            },
+            {
+              "id": "Q3",
+              "label": "Q3",
+              "color": "#9fa2a3"
+            },
+            {
+              "id": "Q4",
+              "label": "Q4",
+              "color": "#6f6f6f"
+            }
+          ],
+          "citationOrderByTitle": [
+            [
+              "Q0",
+              "Q2",
+              "Q4",
+              "Q1",
+              "Q3"
+            ],
+            [
+              "Q1",
+              "Q3",
+              "Q0",
+              "Q2",
+              "Q4"
+            ],
+            [
+              "Q2",
+              "Q0",
+              "Q1",
+              "Q3",
+              "Q4"
+            ]
+          ]
+        },
+        "example": {
+          "titleWeights": [
+            0.31666666666666665,
+            0.23281249999999998,
+            0.45052083333333337
+          ],
+          "citationWeights": [
+            [
+              0.412280701754386,
+              0.0,
+              0.1924342105263158,
+              0.0,
+              0.39528508771929827
+            ],
+            [
+              0.0,
+              0.615958240119314,
+              0.0,
+              0.3840417598806861,
+              0.0
+            ],
+            [
+              0.7048169556840077,
+              0.0,
+              0.2951830443159923,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "encoding": "Draw the two concentric rings for a career sequence event in Figure 5(A). Use the fixed center, radius, hole ratio, ring boundary, and colors in options. Start at 12 o’clock and proceed clockwise. Divide the inner ring into junior, intermediate, and senior ranks in that order. Each span equals 360°×the corresponding titleWeights entry divided by the sum. Preserve each rank’s start and end angles in the outer ring. Within each rank, subdivide its span by the Q0–Q4 weights in its citationWeights row divided by the row sum. Use the display order in options.citationOrderByTitle, distinct from the input order Q0 through Q4. Skip zero weights. The inner ring runs from holeRatio×outer radius to splitRatio×outer radius and the outer ring from that boundary to the outer radius. Use white borders of width borderWidth. The weights in Figure 5(A) are estimates from angular spans. Original counts of people in each career event and exact bin boundaries are unavailable. Omit black legend leaders and annotations.",
+        "input": "{ \"titleWeights\": [number, number, number]; \"citationWeights\": [[number, number, number, number, number], [number, number, number, number, number], [number, number, number, number, number]] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {titleWeights:[number,number,number]; citationWeights:[[number,number,number,number,number],[number,number,number,number,number],[number,number,number,number,number]]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Each of the three ranks must have positive weight. Each row needs at least one eligible category with nonzero weight. Normalize citation weights independently within each row.\",\"fields\":{\"citationWeights\":{\"items\":[{\"items\":[{\"max\":1,\"min\":0.03,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0.03,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0.03,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"}],\"type\":\"tuple\"},\"titleWeights\":{\"items\":[{\"max\":1,\"min\":0.05,\"type\":\"number\"},{\"max\":1,\"min\":0.05,\"type\":\"number\"},{\"max\":1,\"min\":0.05,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Exclude empty groups.\",\"missing\":\"Supply three rank weights and a complete 3×5 matrix.\",\"null\":\"Missing values are invalid.\",\"zero\":\"Omit sectors with zero citation weight.\"}},\"fields\":{\"citationWeights\":{\"meaning\":\"Relative weights of citation categories Q0 through Q4 within each rank.\",\"unit\":\"Within-row weight\"},\"titleWeights\":{\"meaning\":\"Relative counts of career events at junior, intermediate and senior ranks.\",\"unit\":\"Proportional weight\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "titleWeights": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0.05,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0.05,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0.05,
+                "max": 1
+              }
+            ]
+          },
+          "citationWeights": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 0.03,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.03,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 0.03,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "constraints": "Each of the three ranks must have positive weight. Each row needs at least one eligible category with nonzero weight. Normalize citation weights independently within each row.",
+        "states": {
+          "zero": "Omit sectors with zero citation weight.",
+          "null": "Missing values are invalid.",
+          "missing": "Supply three rank weights and a complete 3×5 matrix.",
+          "empty": "Exclude empty groups."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "af157b1a5a9f-p006-619310d2ff:1",
+        "referenceSource": {
+          "id": "af157b1a5a9f-p006-619310d2ff:1",
+          "paper": "Seek for Success: A Visualization Approach for Understanding the Dynamics of Academic Careers",
+          "page": 6,
+          "figure": 5,
+          "panel": "A"
+        },
+        "referenceRectangle": [
+          34.884,
+          93.89,
+          137.598,
+          194.192
+        ],
+        "bundle": "bundles/4ce29554e698e38f4d352724c7d2181a01dcac71791b5bb220246dec01eced60.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "acseeker",
+          "style": {
+            "inputKind": "display-proxy",
+            "mode": "career",
+            "frame": [
+              177,
+              174
+            ],
+            "center": [
+              87.6984459286272,
+              88.7939408109362
+            ],
+            "radius": 79.79630122456949,
+            "holeRatio": 0.4840277031980749,
+            "splitRatio": 0.7616616284468498,
+            "subjectRatio": 0.24,
+            "startAngle": -90,
+            "borderWidth": 2.5,
+            "titleCategories": [
+              {
+                "id": "junior",
+                "label": "junior",
+                "color": "#e5e5ea"
+              },
+              {
+                "id": "intermediate",
+                "label": "intermediate",
+                "color": "#bfbfcc"
+              },
+              {
+                "id": "senior",
+                "label": "senior",
+                "color": "#9a9aad"
+              }
+            ],
+            "citationCategories": [
+              {
+                "id": "Q0",
+                "label": "Q0",
+                "color": "#e2e3e5"
+              },
+              {
+                "id": "Q1",
+                "label": "Q1",
+                "color": "#cfd1d1"
+              },
+              {
+                "id": "Q2",
+                "label": "Q2",
+                "color": "#b9bbbc"
+              },
+              {
+                "id": "Q3",
+                "label": "Q3",
+                "color": "#9fa2a3"
+              },
+              {
+                "id": "Q4",
+                "label": "Q4",
+                "color": "#6f6f6f"
+              }
+            ],
+            "domainCategories": [
+              {
+                "id": "other1",
+                "label": "other1",
+                "color": "#c4c5c5"
+              },
+              {
+                "id": "other2",
+                "label": "other2",
+                "color": "#c4c5c5"
+              },
+              {
+                "id": "other3",
+                "label": "other3",
+                "color": "#c4c5c5"
+              },
+              {
+                "id": "other4",
+                "label": "other4",
+                "color": "#c4c5c5"
+              },
+              {
+                "id": "VIS",
+                "label": "VIS",
+                "color": "#e3b0ad"
+              }
+            ],
+            "sectorCategories": [
+              {
+                "id": "academia",
+                "label": "academia",
+                "color": "#5da4bc"
+              },
+              {
+                "id": "government",
+                "label": "government",
+                "color": "#efbd32"
+              },
+              {
+                "id": "industry",
+                "label": "industry",
+                "color": "#6ab08e"
+              }
+            ],
+            "subjectTitleId": null,
+            "record": null,
+            "citationOrderByTitle": [
+              [
+                "Q0",
+                "Q2",
+                "Q4",
+                "Q1",
+                "Q3"
+              ],
+              [
+                "Q1",
+                "Q3",
+                "Q0",
+                "Q2",
+                "Q4"
+              ],
+              [
+                "Q2",
+                "Q0",
+                "Q1",
+                "Q3",
+                "Q4"
+              ]
+            ]
+          },
+          "options": {
+            "frame": [
+              177,
+              174
+            ],
+            "center": [
+              87.6984459286272,
+              88.7939408109362
+            ],
+            "radius": 79.79630122456949,
+            "holeRatio": 0.4840277031980749,
+            "splitRatio": 0.7616616284468498,
+            "startAngle": -90,
+            "borderWidth": 2.5,
+            "titleCategories": [
+              {
+                "id": "junior",
+                "label": "junior",
+                "color": "#e5e5ea"
+              },
+              {
+                "id": "intermediate",
+                "label": "intermediate",
+                "color": "#bfbfcc"
+              },
+              {
+                "id": "senior",
+                "label": "senior",
+                "color": "#9a9aad"
+              }
+            ],
+            "citationCategories": [
+              {
+                "id": "Q0",
+                "label": "Q0",
+                "color": "#e2e3e5"
+              },
+              {
+                "id": "Q1",
+                "label": "Q1",
+                "color": "#cfd1d1"
+              },
+              {
+                "id": "Q2",
+                "label": "Q2",
+                "color": "#b9bbbc"
+              },
+              {
+                "id": "Q3",
+                "label": "Q3",
+                "color": "#9fa2a3"
+              },
+              {
+                "id": "Q4",
+                "label": "Q4",
+                "color": "#6f6f6f"
+              }
+            ],
+            "citationOrderByTitle": [
+              [
+                "Q0",
+                "Q2",
+                "Q4",
+                "Q1",
+                "Q3"
+              ],
+              [
+                "Q1",
+                "Q3",
+                "Q0",
+                "Q2",
+                "Q4"
+              ],
+              [
+                "Q2",
+                "Q0",
+                "Q1",
+                "Q3",
+                "Q4"
+              ]
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "97e08a32979f53164f9d409db11cd490cb7690a48fc26633a4b245c3b258ddc2",
+        "imageSHA256": "3886ca419605aaaa388bbee53c5050f34772feec19121da594f25a8c5761bf1a"
+      }
+    }
+  }
+}

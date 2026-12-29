@@ -1,0 +1,256 @@
+{
+  "designId": "class-probability",
+  "description": {
+    "label": "Classification probabilities",
+    "checkedComponent": "ClassProbabilityGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "A central disk and vertical line show a binary prediction. Orange and blue denote positive and negative classes, respectively. Longer lines indicate greater uncertainty.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One binary prediction for a data instance."
+      },
+      "fields": {
+        "data.display.predictedClass": {
+          "evidence": "observed",
+          "meaning": "Predicted class read from positive or negative placement and corresponding color in the paper.",
+          "unit": null
+        },
+        "data.display.span": {
+          "evidence": "observed",
+          "meaning": "Full length of the published vertical line measured between PDF vector endpoints.",
+          "unit": "Pixels at 4× scale"
+        },
+        "data.record.predictedClass": {
+          "evidence": "implementation",
+          "meaning": "Positive or negative class specified by a new input.",
+          "unit": null
+        },
+        "data.record.probability": {
+          "evidence": "implementation",
+          "meaning": "Probability of the predicted class in a new input, from 0.50 to 1.00 or explicitly empty.",
+          "unit": "Dimensionless"
+        },
+        "data.record.scale": {
+          "evidence": "implementation",
+          "meaning": "Vertical lengths supplied for maximum and minimum certainty in a new input. The implementation interpolates linearly.",
+          "unit": "Display length"
+        },
+        "sourceEvidence.originalProbabilityToSpanFormula": {
+          "evidence": "unknown",
+          "meaning": "Original function mapping predicted probability to line length. The legend labels only endpoints 1.00 and 0.50.",
+          "unit": null
+        },
+        "sourceEvidence.probability": {
+          "evidence": "unknown",
+          "meaning": "True probabilities for the two published marks. Figure 6 gives no exact values.",
+          "unit": "Dimensionless"
+        },
+        "sourceEvidence.relatedDecisionBoundaryDistance": {
+          "evidence": "unknown",
+          "meaning": "Original distance from the prediction point to the virtual boundary. Position belongs to the overall layout.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Color of central disk and vertical line",
+          "evidence": "paper",
+          "fields": [
+            "data.display.predictedClass",
+            "data.record.predictedClass"
+          ],
+          "mapping": "Warm orange denotes the positive class and light blue denotes the negative class. The central disk marks the prediction point and has the same radius in both classes."
+        },
+        {
+          "channel": "Full vertical line length",
+          "evidence": "paper",
+          "fields": [
+            "data.display.span",
+            "data.record.probability"
+          ],
+          "mapping": "The line lengthens as class probability approaches 0.50 and shortens toward 1.00. Published instances use observed lengths directly."
+        },
+        {
+          "channel": "Line length or unknown indicator for new inputs",
+          "evidence": "implementation",
+          "fields": [
+            "data.record.probability",
+            "data.record.scale"
+          ],
+          "mapping": "Interpolate linearly by uncertainty between the supplied endpoints. For unknown probability retain the class disk and add a dashed circle."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "These elements explain comparisons, scales, or the full figure’s virtual boundary and remain in the source comparison.",
+          "role": "Transition arrows, double-ended scale, and gradient background"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Explaining Vulnerabilities to Adversarial Machine Learning through Visual Analytics",
+          "page": 6,
+          "figure": 6,
+          "pdfSha256": "dc74b093b4e8d4742941887c52b643335c7b464b89c5f05f58395bcf2d61608a"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "class-probability",
+        "options": {},
+        "example": {
+          "predictedClass": "positive",
+          "span": 36.666748046875
+        },
+        "encoding": "Use a white viewport of width 30 and height H=max(52,ceil(span+12)), centered at (15,H/2). Set the dot radius to 9.953338623046875. Behind it draw a vertical line of width 7.978623867034912 with butt caps and endpoint y-coordinates H/2 ± span/2. For the positive class use dot #ed9c82 and line #e3977f. For the negative class use dot #84bbd2 and line #84b5cb. Omit the line for span=0. Include no background gradient, distances, arrows, or measurement marks.\nScope. The standalone classification prediction mark in Figure 6. Red or blue dots and lines encode class. Longer lines indicate lower certainty. The paper labels only the probabilities at the shortest and longest endpoints and supplies neither individual prediction records nor an exact probability-to-length function. The public instance uses a line length recovered from the source. Evaluation inputs specify visible lengths directly.",
+        "input": "{ \"predictedClass\": \"positive\" | \"negative\"; \"span\": 0 | number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: PredictionDisplay = { predictedClass: \"positive\" | \"negative\"; span: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Total vertical line length must be 0 or in [22,93]. The dot would hide any line shorter than its diameter.\",\"fields\":{\"predictedClass\":{\"type\":\"enum\",\"values\":[\"positive\",\"negative\"]},\"span\":{\"type\":\"union\",\"variants\":[{\"type\":\"enum\",\"values\":[0]},{\"max\":93,\"min\":22,\"type\":\"number\"}]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Show only the class dot.\"}},\"fields\":{\"predictedClass\":{\"meaning\":\"Classification outcome.\",\"unit\":\"Category\"},\"span\":{\"meaning\":\"Mapped total vertical line length. Greater length indicates lower confidence.\",\"unit\":\"SVG geometry units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "predictedClass": {
+            "type": "enum",
+            "values": [
+              "positive",
+              "negative"
+            ]
+          },
+          "span": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "enum",
+                "values": [
+                  0
+                ]
+              },
+              {
+                "type": "number",
+                "min": 22,
+                "max": 93
+              }
+            ]
+          }
+        },
+        "constraints": "Total vertical line length must be 0 or in [22,93]. The dot would hide any line shorter than its diameter.",
+        "states": {
+          "zero": "Show only the class dot.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "dc74b093b4e8-p006-3bc28027d8:1",
+        "referenceSource": {
+          "id": "dc74b093b4e8-p006-3bc28027d8:1",
+          "paper": "Explaining Vulnerabilities to Adversarial Machine Learning through Visual Analytics",
+          "page": 6,
+          "figure": 6
+        },
+        "referenceRectangle": [
+          181,
+          122,
+          199,
+          154
+        ],
+        "bundle": "bundles/e0d5de572417a861eab6abbd80797bf8cf8653e15648bb9647f7475acafe8818.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "class-probability",
+          "style": {
+            "display": {
+              "display": {
+                "center": [
+                  14.5140380859375,
+                  25.603546142578125
+                ],
+                "frame": [
+                  30,
+                  52
+                ],
+                "predictedClass": "positive",
+                "span": 36.666748046875
+              },
+              "inputKind": "display-proxy",
+              "style": {
+                "lineWidth": 7.978623867034912,
+                "radius": 9.953338623046875
+              }
+            },
+            "sourceEvidence": {
+              "dotAndLineRGB": [
+                [
+                  237,
+                  156,
+                  130
+                ],
+                [
+                  227,
+                  151,
+                  127
+                ]
+              ],
+              "figure": 6,
+              "glyphOwnership": "Centered colored circle and its own vertical probability line.",
+              "knownLegendDomain": [
+                0.5,
+                1
+              ],
+              "originalProbabilityToSpanFormula": null,
+              "page": 6,
+              "paper": "Explaining Vulnerabilities to Adversarial Machine Learning through Visual Analytics",
+              "probability": null,
+              "relatedDecisionBoundaryDistance": null,
+              "sourceContext": "Gradient pane, boundary, transition arrow and printed measuring leaders.",
+              "sourcePdfSHA256": "dc74b093b4e8d4742941887c52b643335c7b464b89c5f05f58395bcf2d61608a",
+              "sourcePixelSHA256": "99e8d4a24a20ed4c320fa3c56252e62a1d3624641f449a4c67182e4e30e101bc",
+              "sourceReviewImageSHA256": "543fc4cb802e1264c09fbd76ef3e31c39a837a44b7f45310633d1c21535f9584",
+              "sourceVectorSequence": [
+                30,
+                43
+              ],
+              "workingCrop4X": [
+                465,
+                371,
+                495,
+                423
+              ],
+              "verificationSHA256": "30939ab583e71ee9516f330cd0eb2eb6255d512cf76348864385b3affb5525de"
+            },
+            "referenceCrop": [
+              0,
+              0,
+              30,
+              52
+            ],
+            "atlasSize": [
+              70,
+              113
+            ],
+            "exampleInput": {
+              "record": {
+                "predictedClass": "negative",
+                "probability": 0.75,
+                "scale": {
+                  "spanAtCertain": 0,
+                  "spanAtUncertain": 60
+                }
+              }
+            }
+          },
+          "options": {}
+        },
+        "localAssets": [],
+        "contractSHA256": "2e1a2713649f95c119d15885b03b6fe920e4090bbbb0ca56a232b1ab2ff69f42",
+        "imageSHA256": "1a6ee9cc9510ea113260a229f58618d90292011716d252bb4dc738829c43c480"
+      }
+    }
+  }
+}

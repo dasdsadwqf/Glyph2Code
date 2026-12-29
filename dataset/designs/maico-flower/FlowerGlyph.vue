@@ -29,7 +29,7 @@ const extent = computed(() => Math.max(34,2.1*Math.max(...petals.value.map(p => 
 </script>
 
 <template>
-  <svg :viewBox="`${-extent/2} ${-extent/2} ${extent} ${extent}`" role="img" aria-label="MAICO 韵律指标花瓣 glyph">
+  <svg :viewBox="`${-extent/2} ${-extent/2} ${extent} ${extent}`" role="img" aria-label="MAICO rhythm metric petal glyph">
     <rect :x="-extent/2" :y="-extent/2" :width="extent" :height="extent" :fill="background || '#fff'" />
     <circle v-if="ring" :r="ring" fill="none" stroke="#a2a2a2" stroke-width=".45" />
     <path v-for="(petal,i) in petals" :key="i" :d="petal.path" :fill="fill"

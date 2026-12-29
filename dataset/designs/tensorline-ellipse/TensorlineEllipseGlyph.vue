@@ -11,7 +11,7 @@ const endpoints = computed(() => axisEndpoints(bearing.value, props.data.axisOff
 </script>
 
 <template>
-  <svg :viewBox="data.frame.join(' ')" role="img" aria-label="Tensorlines 扩散椭圆">
+  <svg :viewBox="data.frame.join(' ')" role="img" aria-label="Tensorlines diffusion ellipse">
     <g fill="none" stroke="blue" :stroke-width="data.strokeWidth">
       <ellipse cx="0" cy="0" :rx="major" :ry="minor" :transform="`rotate(${bearing})`" />
       <line :x1="endpoints[0][0]" :y1="endpoints[0][1]" :x2="endpoints[1][0]" :y2="endpoints[1][1]" />

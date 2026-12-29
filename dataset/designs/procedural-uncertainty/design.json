@@ -1,0 +1,152 @@
+{
+  "designId": "procedural-uncertainty",
+  "description": {
+    "label": "Procedural perturbation",
+    "checkedComponent": "ProceduralUncertaintyGlyph.vue",
+    "verifiedInstances": 70,
+    "semantics": {
+      "summary": "On a regular sampling grid, ozone values determine glyph size and color, while uncertainty controls perturbation. Higher uncertainty makes glyph edges more diffuse.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One regular sample from the Nimbus‑7 total ozone grid for 1979-9-16. The paper estimates both data values and uncertainty in missing regions."
+      },
+      "fields": {
+        "proceduralUncertainty.sourceEvidence.areaRadiusPx": {
+          "evidence": "inferred",
+          "meaning": "Equivalent disk radius calculated from integrated brightness to verify the size inferred from hue.",
+          "unit": "Source raster pixels"
+        },
+        "proceduralUncertainty.sourceEvidence.column": {
+          "evidence": "observed",
+          "meaning": "Sample column index in Fig. 13 from left to right, starting at 1.",
+          "unit": null
+        },
+        "proceduralUncertainty.sourceEvidence.figure": {
+          "evidence": "observed",
+          "meaning": "Source figure number.",
+          "unit": null
+        },
+        "proceduralUncertainty.sourceEvidence.hueDegrees": {
+          "evidence": "observed",
+          "meaning": "HSV hue inferred from integrated RGB channels sampled from the embedded source image.",
+          "unit": "Degrees"
+        },
+        "proceduralUncertainty.sourceEvidence.row": {
+          "evidence": "observed",
+          "meaning": "Sample row index in Fig. 13 from top to bottom, starting at 1.",
+          "unit": null
+        },
+        "values.seed": {
+          "evidence": "implementation",
+          "meaning": "Deterministic noise seed currently set by window index.",
+          "unit": null
+        },
+        "values.uncertainty": {
+          "evidence": "inferred",
+          "meaning": "Current diffusion scale estimated from the second moment of the original image intensity after subtracting variance contributions from the base disk and a single pixel.",
+          "unit": "Equivalent source pixel scale"
+        },
+        "values.value": {
+          "evidence": "inferred",
+          "meaning": "Current 0–1 display scalar estimated from visible hue in Fig. 13 and cross-checked against the radius from pixel integration. The figure shows total ozone. The window supplies no directly recoverable physical value.",
+          "unit": "Normalized display value from 0 to 1"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Base shape size and hue",
+          "evidence": "paper",
+          "fields": [
+            "values.value"
+          ],
+          "mapping": "The authors use the data value to control glyph size and color."
+        },
+        {
+          "channel": "Base radius and HSV hue",
+          "evidence": "implementation",
+          "fields": [
+            "values.value"
+          ],
+          "mapping": "The current implementation maps the normalized value linearly to a radius of 0–8 logical pixels and a hue of 0–280 degrees."
+        },
+        {
+          "channel": "Perturbation and edge sharpness",
+          "evidence": "paper",
+          "fields": [
+            "values.uncertainty"
+          ],
+          "mapping": "The authors increase perturbation with uncertainty, softening glyphs while preserving as much of the basic structure as possible."
+        },
+        {
+          "channel": "Gaussian diffusion and perturbation amplitude",
+          "evidence": "implementation",
+          "fields": [
+            "values.uncertainty"
+          ],
+          "mapping": "The current implementation diffuses the disk using the estimated standard deviation, generates edge perturbations from a seed based on row and column indices, then corrects integrated intensity."
+        },
+        {
+          "channel": "Grid position in the source figure",
+          "evidence": "observed",
+          "fields": [
+            "proceduralUncertainty.sourceEvidence.row",
+            "proceduralUncertainty.sourceEvidence.column"
+          ],
+          "mapping": "The figure shows a regular sample of 7 rows × 10 columns. Original grid coordinates remain unknown."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "The current renderer uses a 128 × 128 pixel output canvas with a fixed black background.",
+          "role": "Black background and canvas size"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "The current program generates grain to reproduce the diffusion style. The authors' specific randomization method and seed were not recovered.",
+          "role": "Deterministic random texture"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Physical total ozone values, original uncertainty, missing or interpolated status of each point, original grid indices and exact spatial positions were not recovered.",
+          "role": "Original sample records"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Procedural annotation of uncertain information",
+          "page": 3,
+          "figure": 2
+        },
+        {
+          "paper": "Procedural annotation of uncertain information",
+          "page": 6,
+          "figure": null
+        },
+        {
+          "paper": "Procedural annotation of uncertain information",
+          "page": 8,
+          "figure": 13
+        }
+      ]
+    }
+  },
+  "variants": {},
+  "input": {
+    "design": "procedural-uncertainty",
+    "input_origin": "pdf_hue_and_dispersion_estimates",
+    "proceduralUncertainty": {
+      "value": 0.43348,
+      "uncertainty": 0.2359,
+      "seed": 1,
+      "sourceEvidence": {
+        "figure": 13,
+        "row": 1,
+        "column": 1,
+        "hueDegrees": 121.375,
+        "areaRadiusPx": 3.4768
+      }
+    },
+    "instance": "ecd7e58a5890-p008-d5638f718d:1"
+  }
+}

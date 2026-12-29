@@ -1,0 +1,178 @@
+{
+  "designId": "viscitr-usage",
+  "description": {
+    "label": "ViSCitR · Usage intensity",
+    "checkedComponent": "ViSCitRGlyph.vue",
+    "verifiedInstances": 73,
+    "semantics": {
+      "summary": "Circle outline color identifies the participant. Interior fill shows how much the participant used an interface feature or a particular level of that feature.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One anonymous participant's usage level for an interface feature at its corresponding tier in a study summary."
+      },
+      "fields": {
+        "values.feature": {
+          "evidence": "paper",
+          "meaning": "Feature row in the table, covering points of interest, category priorities, map, ratings, trends and sentiment.",
+          "unit": null
+        },
+        "values.level": {
+          "evidence": "paper",
+          "meaning": "Tiers 1–3 in the paper's table. Points of interest and category priorities are personalization features without explicit tiers in the paper, so the field is null.",
+          "unit": null
+        },
+        "values.mode": {
+          "evidence": "implementation",
+          "meaning": "The component's usage branch.",
+          "unit": null
+        },
+        "values.participant": {
+          "evidence": "paper",
+          "meaning": "Anonymous participant identifier published in the paper. L1 and L2 were recruited in the lab and P1–P4 through Prolific.",
+          "unit": null
+        },
+        "values.usage": {
+          "evidence": "paper",
+          "meaning": "Usage level manually coded by the authors from sessions. Repeated use or several minutes of use counts as high, while shorter use is classified as medium or low.",
+          "unit": "Ordered categories of low, medium and high"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Hue of circle outline and fill",
+          "evidence": "paper",
+          "fields": [
+            "values.participant"
+          ],
+          "mapping": "Each public identifier has a fixed color, allowing the same participant to be identified across feature rows."
+        },
+        {
+          "channel": "Categories of circle fill area",
+          "evidence": "paper",
+          "fields": [
+            "values.usage"
+          ],
+          "mapping": "An empty circle indicates low use, a half-filled circle medium use and a solid circle high use. The component stores these levels as 0, 1 and 2."
+        },
+        {
+          "channel": "Row and column positions in the original table",
+          "evidence": "observed",
+          "fields": [
+            "values.feature",
+            "values.level"
+          ],
+          "mapping": "The row header identifies the feature and the column header identifies the tier. Individual circles omit these labels. The interface displays them separately from instance fields."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "All usage markers use the same circular shape. The component uses a fixed radius and stroke width.",
+          "role": "Equal-sized circles and line thickness"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The right side of the original table lists separate ratings for how intuitive and useful each feature is.",
+          "role": "Intuitive and Useful columns"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Original usage duration, action counts and actual identities of individual participants were not recovered from Table 3.",
+          "role": "Session records"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "ViSCitR: Visual Summarization and Comparison of Hotel Reviews",
+          "page": 7,
+          "figure": null
+        },
+        {
+          "paper": "ViSCitR: Visual Summarization and Comparison of Hotel Reviews",
+          "page": 8,
+          "figure": "table 3"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "viscitr-usage",
+        "options": {},
+        "example": {
+          "participant": "L1",
+          "usage": 2
+        },
+        "encoding": "In the usage table of a hotel review analysis interface, show one participant's usage level for a feature or feature layer.\nEach participant has fixed circle stroke and fill colors from the participant palette in viscitr.ts.\nUse a hollow circle for 0, a filled lower semicircle for 1 and a fully filled circle for 2.\nCenter a circle of radius 45 in a 110×110 viewport with stroke width 6. The table supplies text for feature rows and hierarchy columns.\nScope. Usage marks in Table 3, p. 8. Circle color identifies one of six participants. Hollow, lower-half filled and solid circles indicate low, medium and high usage. The frozen frame shows high usage by L1 in the points-of-interest row. Table position specifies the feature and interface layer. The standalone glyph omits the table.\nAdditional rendering rules. Participant determines the stroke and used-area color. Use L1 #8c3bff, L2 #e6a500, P1 #00acc6, P2 #ff7ed1, P3 #005659 and P4 #a17569. usage controls only the extent of the fill. Hollow regions are white marks inside the circle. Fill them with opaque white. For half fill, retain a white upper semicircle and transparent exterior.",
+        "input": "{ \"participant\": \"L1\" | \"L2\" | \"P1\" | \"P2\" | \"P3\" | \"P4\"; \"usage\": 0 | 1 | 2 } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { participant: \"L1\" | \"L2\" | \"P1\" | \"P2\" | \"P3\" | \"P4\"; usage: 0 | 1 | 2 }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"IDs identify six participants in the table. Limit usage levels to 0, 1 and 2. Rows and columns specify feature names and interface levels.\",\"fields\":{\"participant\":{\"type\":\"enum\",\"values\":[\"L1\",\"L2\",\"P1\",\"P2\",\"P3\",\"P4\"]},\"usage\":{\"type\":\"enum\",\"values\":[0,1,2]}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"usage 0 keeps only a colored outline with white interior\"}},\"fields\":{\"participant\":{\"meaning\":\"Anonymous participant ID\",\"unit\":\"Category\"},\"usage\":{\"meaning\":\"Low, medium and high usage levels\",\"unit\":\"Discrete level\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "participant": {
+            "type": "enum",
+            "values": [
+              "L1",
+              "L2",
+              "P1",
+              "P2",
+              "P3",
+              "P4"
+            ]
+          },
+          "usage": {
+            "type": "enum",
+            "values": [
+              0,
+              1,
+              2
+            ]
+          }
+        },
+        "constraints": "IDs identify six participants in the table. Limit usage levels to 0, 1 and 2. Rows and columns specify feature names and interface levels.",
+        "states": {
+          "zero": "usage 0 keeps only a colored outline with white interior",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "21b0be17ab8e-p008-cd9fd049fb:1",
+        "referenceSource": {
+          "id": "21b0be17ab8e-p008-cd9fd049fb:1",
+          "paper": "ViSCitR: Visual Summarization and Comparison of Hotel Reviews",
+          "page": 8,
+          "figure": "table 3",
+          "panel": "point of interest"
+        },
+        "referenceRectangle": [
+          138,
+          74,
+          154,
+          92
+        ],
+        "bundle": "bundles/e9ab41e67a16f69f2733dd561082068f45aa98d7cb82f48f254c7d400338c565.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "viscitr-usage",
+          "style": {
+            "values": {
+              "mode": "usage",
+              "feature": "poi",
+              "level": null
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "c42ba362db914b02f376df778e19c39bb4cedc59ef3c88e8a88affb3cc9c90a1",
+        "imageSHA256": "f22acca1c24b84ba277d555402dbfbc94d727993087244f9c46a0756dff5e155"
+      }
+    }
+  }
+}

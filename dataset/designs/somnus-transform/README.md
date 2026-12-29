@@ -1,6 +1,6 @@
 # somnus-transform
 
-[Design index](../) · [Source annotations (JSON)](../../glyphs/somnus-transform/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/somnus-transform/sources.json) · [Design record](design.json) · Catalog only · No scored task
 
 ![Component preview](public-example/example.png)
 
@@ -8,7 +8,7 @@
 
 **Component**  [SomnusTransformGlyph.vue](SomnusTransformGlyph.vue)
 
-**Example**  [input.json](public-example/input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+**Example**  [The input field](design.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
 **Instance**  `5176a835f4a4-p004-fe2c091a80:1` · [Instance metadata](../../glyphs/somnus-transform/)
 

@@ -21,10 +21,10 @@ watchPostEffect(()=>{
 
 <template>
   <canvas v-if="publication" ref="publicationCanvas" :width="publication.width" :height="publication.height"
-    role="img" aria-label="元音舌位九宫格 glyph" :data-input-kind="data.inputKind"
+    role="img" aria-label="Vowel position grid glyph" :data-input-kind="data.inputKind"
     data-poem-vowel-publication="source-grid-coverage-4x4" />
   <svg v-else xmlns="http://www.w3.org/2000/svg" :viewBox="`0 0 ${glyph.frame.join(' ')}`" overflow="hidden"
-    role="img" aria-label="元音舌位九宫格 glyph" :data-input-kind="data.inputKind">
+    role="img" aria-label="Vowel position grid glyph" :data-input-kind="data.inputKind">
     <rect width="100%" height="100%" fill="white" />
     <defs>
       <template v-for="cell in glyph.cells" :key="cell.index">

@@ -25,7 +25,7 @@ const points = (path: number[][]) => path.map(point => point.join(',')).join(' '
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" aria-label="Charticulator 书架">
+  <svg :viewBox="viewBox" role="img" aria-label="Charticulator bookshelf">
     <polygon data-book="face" :points="points(outline)"
       :fill="data.category === 'fiction' ? '#a0d99b' : '#fcad6a'" stroke="black" :stroke-width="data.outline" />
     <polygon v-if="Number(data.fraction) > 0" data-book="tint" :points="points(tint)" fill="black" fill-opacity=".10" />

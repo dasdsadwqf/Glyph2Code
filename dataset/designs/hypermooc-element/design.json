@@ -1,0 +1,258 @@
+{
+  "designId": "hypermooc-element",
+  "description": {
+    "label": "HyperMOOC · Course elements",
+    "checkedComponent": "HyperMoocElementGlyph.vue",
+    "verifiedInstances": 6,
+    "semantics": {
+      "summary": "Color, outer shape and central symbol distinguish course element categories.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A content element in a MOOC video lecture."
+      },
+      "fields": {
+        "display.kind": {
+          "evidence": "observed",
+          "meaning": "Category identified from the printed shape and colored symbol.",
+          "unit": null
+        },
+        "originalCourseEvent": {
+          "evidence": "unknown",
+          "meaning": "Original course ID, event ID, onset and duration of the visible course element.",
+          "unit": null
+        },
+        "record.kind": {
+          "evidence": "paper",
+          "meaning": "The four categories are \"concepts,\" \"charts,\" \"formulas and code,\" and \"examples and quizzes.\"",
+          "unit": null
+        },
+        "sourceEvidence.illustratedTimeline.schematicTimeSeconds": {
+          "evidence": "inferred",
+          "unit": "Seconds on the schematic axis",
+          "meaning": "Fit icon center x to the 10-second ticks in Fig. 7(a) to locate the legend example on the timeline."
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Category color and shape",
+          "evidence": "paper",
+          "fields": [
+            "record.kind",
+            "display.kind"
+          ],
+          "mapping": "Blue circles represent concepts, green rectangles charts, red hexagons formulas and code, and yellow triangles examples and quizzes."
+        },
+        {
+          "channel": "Central symbol",
+          "evidence": "observed",
+          "fields": [
+            "record.kind"
+          ],
+          "mapping": "The icon reinforces the category represented by the outline."
+        },
+        {
+          "evidence": "paper",
+          "channel": "Horizontal position on the schematic timeline",
+          "fields": [
+            "sourceEvidence.illustratedTimeline.schematicTimeSeconds"
+          ],
+          "mapping": "Icon center corresponds to relative time in the figure. The standalone glyph draws only the category mark."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Other marks and the timeline are contextual. Clipping at right is retained as display evidence.",
+          "role": "Crop and marks on other tracks"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "HyperMOOC: Augmenting MOOC Videos with Concept-based Embedded Visualizations",
+          "page": 10,
+          "figure": 7,
+          "pdfSha256": "abd93d21537afa7dc8476cc5286bd4c302e6dcb8fe0592ee2e879b69e5c7dd4d"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "hypermooc-element",
+        "propsType": "{ record: { \"kind\": \"concept\" | \"figure\" | \"equation\" | \"example\" }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "kind": "concept"
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Four categories from the paper.",
+          "fields": {
+            "record": {
+              "fields": {
+                "kind": {
+                  "type": "enum",
+                  "values": [
+                    "concept",
+                    "figure",
+                    "equation",
+                    "example"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Reject.",
+            "missing": "Reject.",
+            "null": "Reject.",
+            "zero": "No numeric value."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "One of four instructional element types or unknown.",
+            "unit": "Category"
+          }
+        },
+        "encoding": "Use a categorical symbol to mark an instructional element in a course video.\nUse a blue circle for concepts, green rectangle for charts, red hexagon for formulas and code, and yellow triangle for examples and quizzes. A central emblem reinforces the shape and color encoding.\nCenter the colored shape and light category emblem on the fixed canvas. Generate each category's artwork with vector elements in Vue.\nUse a white 132×140 canvas. In the order above, use base colors #3e9dbf, #4e805f, #c55c67 and #e7b767. The near-white motifs are concentric lines, a thumbnail frame, code brackets and the letter E respectively.\nScope. Timeline element categories in Fig. 7 on page 10. The text on the same page identifies color and shape as two channels. In Fig. 7 the blue circle, green rounded square, red hexagon and yellow triangle indicate concepts, charts, formulas and code, and examples and quizzes respectively. Time position and parent course are outside the mark.\nAdditional rendering rules. Use motif color #f3ede1. Center each local bounding box. The concept box is 89×89 with a central ring at (44,46), radius 10.2 and stroke width 4.8. The chart box is 85×85 with a sun at (29.5,27.2) of radius 3.3 and mountains spanning x=26 to 51 and y=33 to 45. The formula and code box is 112×78 with a flattened hexagon. Center the angle brackets at height 39, spanning 23 to 86 with stroke width 4.6. Draw the central slash from (59,16) to (49,62). The example box is 87×78 with E spanning x=31 to 56 and y=31 to 65 and horizontal stroke width about 4. Fixed calibration {\"frame\":[132,140]}"
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "kind": {
+                "type": "enum",
+                "values": [
+                  "concept",
+                  "figure",
+                  "equation",
+                  "example"
+                ]
+              }
+            }
+          }
+        },
+        "constraints": "Four categories from the paper.",
+        "states": {
+          "zero": "No numeric value.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        },
+        "samplingLimit": 4
+      },
+      "reference": {
+        "frozenAnchor": "abd93d21537a-p010-861bf0ee72:5",
+        "referenceSource": {
+          "id": "abd93d21537a-p010-861bf0ee72:5",
+          "paper": "HyperMOOC: Augmenting MOOC Videos with Concept-based Embedded Visualizations",
+          "page": 10,
+          "figure": 7
+        },
+        "referenceRectangle": [
+          95,
+          43,
+          128,
+          78
+        ],
+        "bundle": "bundles/2f558932c2dfe98c118ad35911df675df1fc6058c60303edba9c9baaf1507bd5.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "hypermooc-element",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "frame": [
+                132,
+                140
+              ]
+            },
+            "profiles": {
+              "concept": {
+                "kind": "concept",
+                "frame": [
+                  132,
+                  140
+                ],
+                "box": [
+                  10.140840268014472,
+                  11.069955406459485,
+                  120.05815432086409,
+                  120.05815127217177
+                ],
+                "fill": "#3e9dbf",
+                "motifColor": "#f3ede1"
+              },
+              "figure": {
+                "kind": "figure",
+                "frame": [
+                  132,
+                  140
+                ],
+                "box": [
+                  14.0,
+                  18.0,
+                  104,
+                  104
+                ],
+                "fill": "#4e805f",
+                "motifColor": "#f3ede1"
+              },
+              "equation": {
+                "kind": "equation",
+                "frame": [
+                  132,
+                  140
+                ],
+                "box": [
+                  6.0,
+                  28.0,
+                  120,
+                  84
+                ],
+                "fill": "#c55c67",
+                "motifColor": "#f3ede1"
+              },
+              "example": {
+                "kind": "example",
+                "frame": [
+                  132,
+                  140
+                ],
+                "box": [
+                  11.5,
+                  21.0,
+                  109,
+                  98
+                ],
+                "fill": "#e7b767",
+                "motifColor": "#f3ede1"
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "99846e4c9b9e8d5598dd15ff0752ab712620653659395c966aab7621975f784d",
+        "imageSHA256": "2f1ad298d9e3cea231d8c84f60d3dc307144a4a97c596e40ed0d9f9f9ba3bfe6",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

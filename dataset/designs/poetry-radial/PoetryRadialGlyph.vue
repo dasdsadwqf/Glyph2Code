@@ -9,7 +9,7 @@ const spokes = computed(() => Array.from({ length: 12 },
 </script>
 
 <template>
-  <svg class="poetry-radial" :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="元音序列径向图">
+  <svg class="poetry-radial" :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="Radial vowel sequence">
     <rect width="100%" height="100%" fill="white" />
     <g fill="none" stroke="#c7c7c7" stroke-width=".65">
       <circle v-for="ring in 3" :key="ring" :cx="data.center[0]" :cy="data.center[1]" :r="data.step*ring" />

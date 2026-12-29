@@ -1,0 +1,393 @@
+{
+  "designId": "air-traffic",
+  "description": {
+    "label": "Ecological air traffic control · Heading and conflict space",
+    "checkedComponent": "AirTrafficGlyph.vue",
+    "verifiedInstances": 29,
+    "semantics": {
+      "summary": "The air traffic control display uses the outer ring for heading and the inner part of the composite mark for climb and descent information.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One aircraft in the experimental air traffic control display."
+      },
+      "fields": {
+        "heading": {
+          "evidence": "observed",
+          "meaning": "Rotation angle read from the heading line.",
+          "unit": "Angle"
+        },
+        "headingBands": {
+          "evidence": "observed",
+          "meaning": "Start, span, and visible fill or texture of current or potential heading conflicts on the outer ring.",
+          "unit": "Angle"
+        },
+        "rocd.bands": {
+          "evidence": "observed",
+          "meaning": "Visible conditions or conflict intervals inside the inner ring.",
+          "unit": null
+        },
+        "rocd.limits": {
+          "evidence": "observed",
+          "meaning": "Scale positions of rate boundaries drawn in the inner ring.",
+          "unit": null
+        },
+        "rocd.selected": {
+          "evidence": "observed",
+          "meaning": "Displayed green pattern, label, and position of the selected aircraft.",
+          "unit": null
+        },
+        "rocd.ticks": {
+          "evidence": "observed",
+          "meaning": "Printed climb and descent rate tick values and their corresponding angular positions.",
+          "unit": null
+        },
+        "rocd.value": {
+          "evidence": "observed",
+          "meaning": "Climb or descent rate position inferred from the inner pointer against the printed scale.",
+          "unit": null
+        },
+        "sourceEvidence.flightRecords": {
+          "evidence": "unknown",
+          "meaning": "Original flight records, actual states, solver inputs for each sector, and actual constraints.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Outer radial line",
+          "evidence": "paper",
+          "fields": [
+            "heading"
+          ],
+          "mapping": "Angular position shows current aircraft heading."
+        },
+        {
+          "channel": "Outer ring sectors",
+          "evidence": "paper",
+          "fields": [
+            "headingBands"
+          ],
+          "mapping": "Identify heading ranges associated with current and potential conflicts in the focus context."
+        },
+        {
+          "channel": "Inner rate pointer and intervals",
+          "evidence": "paper",
+          "fields": [
+            "rocd.value",
+            "rocd.ticks",
+            "rocd.limits",
+            "rocd.bands"
+          ],
+          "mapping": "The colored inner line shows current climb/descent rate, mapped to an angle using the printed scale. Other visible rate boundaries and sectors show the conflict-constrained space."
+        },
+        {
+          "channel": "Selected aircraft label",
+          "evidence": "observed",
+          "fields": [
+            "rocd.selected"
+          ],
+          "mapping": "The selected M example retains its letter and patterned layer. Texture details are approximated procedurally."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Background and widths are stylistic. Shared time, altitude, and nearby aircraft information appear in the context view.",
+          "role": "Background, crop, and other radar annotations"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "The component draws supplied display angles and rates, interpolating the inner ring against the printed scale.",
+          "role": "Source of sector calculations"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Exploring Effects of Ecological Visual Analytics Interfaces on Experts' and Novices' Decision-Making Processes: A Case Study in Air Traffic Control",
+          "page": 4,
+          "figure": 3,
+          "pdfSha256": "49011411eafd91257b55e13f3e9d1e4172735ffd33b3d29b8cc88977270bf983"
+        },
+        {
+          "paper": "Exploring Effects of Ecological Visual Analytics Interfaces on Experts' and Novices' Decision-Making Processes: A Case Study in Air Traffic Control",
+          "page": 6,
+          "figure": 4,
+          "pdfSha256": "49011411eafd91257b55e13f3e9d1e4172735ffd33b3d29b8cc88977270bf983"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "air-traffic",
+        "options": {
+          "frame": [
+            245,
+            239
+          ],
+          "center": [
+            119,
+            120
+          ],
+          "radius": 117.7,
+          "background": "#ffffff",
+          "body": "#ffffff",
+          "rim": "#46f0f0",
+          "rimWidth": 1.34,
+          "headingReach": 1,
+          "headingColor": "#32eeef",
+          "headingWidth": 3,
+          "headingBands": [
+            {
+              "color": "#f5a5b8"
+            },
+            {
+              "color": "#aaaaaa",
+              "pattern": true
+            }
+          ],
+          "rocd": {
+            "radius": 59,
+            "ticks": [
+              {
+                "value": -3500,
+                "angle": -125
+              },
+              {
+                "value": -1700,
+                "angle": -81
+              },
+              {
+                "value": 0,
+                "angle": -39
+              },
+              {
+                "value": 800,
+                "angle": -15
+              },
+              {
+                "value": 1600,
+                "angle": 5
+              },
+              {
+                "value": 2500,
+                "angle": 26
+              }
+            ],
+            "limits": [
+              -3132.36,
+              1982.66
+            ],
+            "width": 1.45,
+            "fontSize": 14,
+            "labelRadius": 64,
+            "selected": {
+              "start": 138,
+              "span": 180,
+              "color": "#00ff00",
+              "label": "M",
+              "labelAt": [
+                85,
+                158
+              ],
+              "fontSize": 37,
+              "pattern": {
+                "pitch": 12.0,
+                "width": 1.5,
+                "phase": [
+                  2.0,
+                  1.0
+                ]
+              }
+            }
+          }
+        },
+        "example": {
+          "current": [
+            64,
+            16
+          ],
+          "potential": [
+            149,
+            14
+          ],
+          "rocdConflict": [
+            -6.25,
+            12.5
+          ]
+        },
+        "encoding": "Draw the two-ring composite glyph for selected aircraft M in Figure 3. Use a solid pink annular sector for current conflicts and a crosshatched brown-gray annular sector for potential conflicts. Each extends from the inner to the outer radius and from its start angle to its start angle plus its span. Show climb/descent rate conflicts as a translucent, solid cyan sector over the gray disk, extending from the same center to the inner radius with the same angular reference. The cyan region’s extent is the data. There is no editable single-value pointer. See the fixed parameters for the six original scale marks, green semicircular selection area and its M label, both radii, and colors.\nScope. Selected aircraft M in Figure 3, p. 4 of the 2022 paper. Item 3.1 is the solid current heading conflict region, 3.2 the textured potential heading conflict region, and 3.3 the cyan climb/descent rate conflict sector. Section 3.3 and Figure 3 of the 2021 paper on the same ATL-Viz design distinguish the colored climb/descent rate conflict area, gray climb/descent rate solution space, green selection area, and dashed line marking the interactively selected value. The frozen reference supports the displayed angles of the three conflict regions. Flight telemetry and the underlying conflict calculations were not recovered. Keep the six printed ticks, green M selection area, circular outline, and gray background fixed. Exclude paper callouts, label 2.1, and other aircraft from scoring.",
+        "input": "{ \"current\": [number, number]; \"potential\": [number, number]; \"rocdConflict\": [number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {current:[number,number];potential:[number,number];rocdConflict:[number,number]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"The three intervals vary independently. End angle equals start angle plus span. The bounds keep the outer sectors separate and the inner cyan sector inside the gray solution space.\",\"fields\":{\"current\":{\"items\":[{\"max\":82,\"min\":47,\"type\":\"number\"},{\"max\":34,\"min\":9,\"type\":\"number\"}],\"type\":\"tuple\"},\"potential\":{\"items\":[{\"max\":171,\"min\":138,\"type\":\"number\"},{\"max\":23,\"min\":8,\"type\":\"number\"}],\"type\":\"tuple\"},\"rocdConflict\":{\"items\":[{\"max\":17,\"min\":-17,\"type\":\"number\"},{\"max\":24,\"min\":8,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"All three intervals are required.\",\"null\":\"Reject.\",\"zero\":\"0° is a valid start angle for a vertical speed conflict. Spans must be positive.\"}},\"fields\":{\"current\":{\"meaning\":\"Start angle and clockwise span of the current heading conflict sector.\",\"unit\":\"Screen degrees clockwise from 12 o’clock.\"},\"potential\":{\"meaning\":\"Start angle and clockwise span of the potential heading conflict sector.\",\"unit\":\"Screen degrees clockwise from 12 o’clock.\"},\"rocdConflict\":{\"meaning\":\"Displayed start angle and span of the vertical speed conflict sector. Negative angles start left of 12 o’clock.\",\"unit\":\"Screen degrees clockwise from 12 o’clock.\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "current": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 47,
+                "max": 82
+              },
+              {
+                "type": "number",
+                "min": 9,
+                "max": 34
+              }
+            ]
+          },
+          "potential": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 138,
+                "max": 171
+              },
+              {
+                "type": "number",
+                "min": 8,
+                "max": 23
+              }
+            ]
+          },
+          "rocdConflict": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -17,
+                "max": 17
+              },
+              {
+                "type": "number",
+                "min": 8,
+                "max": 24
+              }
+            ]
+          }
+        },
+        "constraints": "The three intervals vary independently. End angle equals start angle plus span. The bounds keep the outer sectors separate and the inner cyan sector inside the gray solution space.",
+        "states": {
+          "zero": "0° is a valid start angle for a vertical speed conflict. Spans must be positive.",
+          "null": "Reject.",
+          "missing": "All three intervals are required.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "49011411eafd-p004-840408b082:9",
+        "referenceSource": {
+          "id": "49011411eafd-p004-840408b082:9",
+          "paper": "Exploring Effects of Ecological Visual Analytics Interfaces on Experts' and Novices' Decision-Making Processes: A Case Study in Air Traffic Control",
+          "page": 4,
+          "figure": 3
+        },
+        "referenceRectangle": [
+          257,
+          189,
+          410,
+          338
+        ],
+        "bundle": "bundles/1e7fdd43cdf04b2c17cf4a5f5529a06122c7aac614f11edc9565a8b6474f1836.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "air-traffic",
+          "style": {
+            "data": {
+              "frame": [
+                245,
+                239
+              ],
+              "center": [
+                119,
+                120
+              ],
+              "radius": 117.7,
+              "background": "#ffffff",
+              "body": "#ffffff",
+              "rim": "#46f0f0",
+              "rimWidth": 1.34,
+              "headingReach": 1,
+              "headingColor": "#32eeef",
+              "headingWidth": 3,
+              "headingBands": [
+                {
+                  "color": "#f5a5b8"
+                },
+                {
+                  "color": "#aaaaaa",
+                  "pattern": true
+                }
+              ],
+              "rocd": {
+                "radius": 59,
+                "ticks": [
+                  {
+                    "value": -3500,
+                    "angle": -125
+                  },
+                  {
+                    "value": -1700,
+                    "angle": -81
+                  },
+                  {
+                    "value": 0,
+                    "angle": -39
+                  },
+                  {
+                    "value": 800,
+                    "angle": -15
+                  },
+                  {
+                    "value": 1600,
+                    "angle": 5
+                  },
+                  {
+                    "value": 2500,
+                    "angle": 26
+                  }
+                ],
+                "limits": [
+                  -3132.36,
+                  1982.66
+                ],
+                "width": 1.45,
+                "fontSize": 14,
+                "labelRadius": 64,
+                "selected": {
+                  "start": 138,
+                  "span": 180,
+                  "color": "#00ff00",
+                  "label": "M",
+                  "labelAt": [
+                    85,
+                    158
+                  ],
+                  "fontSize": 37,
+                  "pattern": {
+                    "pitch": 12.0,
+                    "width": 1.5,
+                    "phase": [
+                      2.0,
+                      1.0
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "options": {
+            "recordProp": "record"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "a92a5d0781d9c5d3dc04692e250c1eccdfe38319b8ba15d49f376825ea8bec87",
+        "imageSHA256": "ec03ce06f342929da130bf7083fc0f847fb04b72faada8267b30fc20ec5d92aa"
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "designId": "demowiz-countdown",
+  "description": {
+    "label": "DemoWiz · Countdown",
+    "checkedComponent": "DemoWizTimingGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Concentric circles fade in sequence during the final three seconds before an action.",
+      "entity": {
+        "evidence": "paper",
+        "text": "An upcoming demonstration action and its countdown state."
+      },
+      "fields": {
+        "observation.countdownPhaseRims": {
+          "evidence": "observed",
+          "meaning": "Number of visible rings at each printed stage.",
+          "unit": null
+        },
+        "originalCountdownClock": {
+          "evidence": "unknown",
+          "meaning": "Exact source frame time and original layer opacities.",
+          "unit": null
+        },
+        "remainingSeconds": {
+          "evidence": "paper",
+          "meaning": "Time remaining until the next action.",
+          "unit": "s"
+        },
+        "target": {
+          "evidence": "paper",
+          "meaning": "Target position of the next action on the demonstration screen.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Center of red cross",
+          "evidence": "paper",
+          "fields": [
+            "target"
+          ],
+          "mapping": "The cross marks the next action’s target."
+        },
+        {
+          "channel": "Ring count and fading",
+          "evidence": "paper",
+          "fields": [
+            "remainingSeconds",
+            "observation.countdownPhaseRims"
+          ],
+          "mapping": "The paper specifies that three rings fade successively over the last three seconds. Figure 5 illustrates only discrete states."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The fixed window’s rings and cross come from composited RGB. Exact original opacities were not disclosed.",
+          "role": "Captured screen"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "DemoWiz: re-performing software demonstrations for a live presentation",
+          "page": 5,
+          "figure": 5,
+          "pdfSha256": "b89a7a6f294153ea3d8d967477c1d00dbb3c531aa32a28beeb6cd29ffbb01dea"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "demowiz-countdown",
+        "options": {},
+        "example": {
+          "remainingSeconds": 0.8530858543071584
+        },
+        "encoding": "Use concentric red rings to remind a presenter how long remains before a target action.\nFor remaining time 0<s≤3 draw the first ceil(s) rings from inside out, with opacity min(1,s−i) for ring i starting at zero. Outside the time window or once time is up, retain only the cross.\nCenter the target in the frame with three fixed red ring radii, the reference stroke width, and a red cross. Enter time in seconds.\nAdditional rendering rules. Index rings from inside out and measure radii to stroke centerlines. The crossArmLengths values are the full horizontal and vertical lengths, symmetric about the target center with butt caps. Fill the interior of the outermost visible ring with opaque white and blend translucent rings over it. Do not fill the full canvas background. Fixed calibration {\"viewBox\":[0,0,200,200],\"target\":[100,100],\"style\":{\"ringRadii\":[45,62,79],\"ringWidth\":8,\"ringColor\":\"#c55e5f\",\"crossArmLengths\":[35,35],\"crossWidth\":4,\"targetColor\":\"#c55e5f\"}}",
+        "input": "{ \"remainingSeconds\": number | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { remainingSeconds: number | null }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Finite nonnegative seconds or null. Show the countdown ring only in the final three seconds.\",\"fields\":{\"remainingSeconds\":{\"max\":10,\"min\":0,\"nullable\":true,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"For an unknown time draw the target cross without substituting zero.\",\"zero\":\"At the target time keep the cross and omit the ring.\"}},\"fields\":{\"remainingSeconds\":{\"meaning\":\"Time remaining before the action\",\"unit\":\"Seconds\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "remainingSeconds": {
+            "type": "number",
+            "min": 0,
+            "max": 10,
+            "nullable": true
+          }
+        },
+        "constraints": "Finite nonnegative seconds or null. Show the countdown ring only in the final three seconds.",
+        "states": {
+          "zero": "At the target time keep the cross and omit the ring.",
+          "null": "For an unknown time draw the target cross without substituting zero.",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "b89a7a6f2941-p005-3f0e7e733f:5",
+        "referenceSource": {
+          "id": "b89a7a6f2941-p005-3f0e7e733f:5",
+          "paper": "DemoWiz: re-performing software demonstrations for a live presentation",
+          "page": 5,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          30,
+          165,
+          180,
+          320
+        ],
+        "bundle": "bundles/4ae3cc2171223133e6c83f1a28e236bad4741a4efd4a48c6918b52ffd3734c66.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "demowiz-countdown",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "mode": "countdown",
+              "viewBox": [
+                0,
+                0,
+                200,
+                200
+              ],
+              "target": [
+                100,
+                100
+              ],
+              "style": {
+                "ringRadii": [
+                  45,
+                  62,
+                  79
+                ],
+                "ringWidth": 8,
+                "ringColor": "#c55e5f",
+                "crossArmLengths": [
+                  35,
+                  35
+                ],
+                "crossWidth": 4,
+                "targetColor": "#c55e5f"
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "35cbe8d0c9d61c0ff166a8cc594bea68dc01a6963e0ca43efa801b371d96f506",
+        "imageSHA256": "002caf4df3808d1eb7564aa4acbb47c5372be1ad8033f7aa6471f95bdb9fd601"
+      }
+    }
+  }
+}

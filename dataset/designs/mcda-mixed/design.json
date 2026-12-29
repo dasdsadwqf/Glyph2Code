@@ -1,0 +1,276 @@
+{
+  "designId": "mcda-mixed",
+  "description": {
+    "label": "MCDA · Mixed channels",
+    "checkedComponent": "McdaGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Juxtapose values, trends and states to reduce repetition of a single channel.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Anonymous variable example used in MCDA to discuss the discriminability of visual channels."
+      },
+      "fields": {
+        "circle": {
+          "evidence": "observed",
+          "meaning": "Sizes of the two disks relative to their reference radii.",
+          "unit": "0–1 display ratio"
+        },
+        "filled": {
+          "evidence": "observed",
+          "meaning": "Published fill states of the four square slots.",
+          "unit": "0 or 1"
+        },
+        "originalInputs": {
+          "evidence": "unknown",
+          "meaning": "Original records or exact source values used to generate the published example.",
+          "unit": null
+        },
+        "originalUnits": {
+          "evidence": "unknown",
+          "meaning": "Original units, actual ranges or normalization rules.",
+          "unit": null
+        },
+        "originalVariableIds": {
+          "evidence": "unknown",
+          "meaning": "Actual names, meanings and objects of the anonymous variables.",
+          "unit": null
+        },
+        "trend": {
+          "evidence": "observed",
+          "meaning": "Normalized horizontal and vertical positions of each line vertex.",
+          "unit": "Display ratio"
+        },
+        "values": {
+          "evidence": "observed",
+          "meaning": "Normalized display data for five horizontal bars.",
+          "unit": "0–1 display ratio"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Length, position, square fill and disk size",
+          "evidence": "observed",
+          "fields": [
+            "values",
+            "trend",
+            "filled",
+            "circle"
+          ],
+          "mapping": "Bar lengths, vertex positions, fill states and radii encode distinct readings. Variable names and physical units for the trend are unspecified."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Background tracks define dimensions. The fixed triangle is a published rendering constant with no separate record field.",
+          "role": "Content frame and fixed triangle"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Multi-Criteria Decision Analysis for Aiding Glyph Design",
+          "page": 8,
+          "figure": 7,
+          "pdfSha256": "f808b556a87301df721ee77950d20f77bd64d86d35cc667665f7c8352e17e129"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "mcda-mixed",
+        "options": {},
+        "example": {
+          "values": [
+            0.45075,
+            0.82532,
+            0.32484,
+            0.19998,
+            0.70046
+          ],
+          "trend": [
+            [
+              0.00106,
+              0.30688
+            ],
+            [
+              0.1052,
+              0.56878
+            ],
+            [
+              0.13836,
+              0.33069
+            ],
+            [
+              0.19991,
+              0.59259
+            ],
+            [
+              0.22354,
+              0.44973
+            ],
+            [
+              0.25194,
+              0.66402
+            ],
+            [
+              0.2851,
+              0.47355
+            ],
+            [
+              0.394,
+              0.56878
+            ],
+            [
+              0.4224,
+              0.40212
+            ],
+            [
+              0.52654,
+              0.30688
+            ],
+            [
+              0.60705,
+              0.16402
+            ],
+            [
+              0.70176,
+              0.23545
+            ],
+            [
+              0.7112,
+              0.37831
+            ],
+            [
+              0.73959,
+              0.44973
+            ],
+            [
+              0.79638,
+              0.40212
+            ],
+            [
+              0.95265,
+              0.59259
+            ],
+            [
+              1.0,
+              0.87831
+            ]
+          ],
+          "filled": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "circle": [
+            0.49705,
+            0.99939
+          ]
+        },
+        "encoding": "Combine five bar values, a trend, four flags and two circle-size readings in a single glyph to distribute the visual search task.\nEach purple foreground width equals 38.63 × the corresponding value.\nConnect points in input order. Set the horizontal coordinate to 38.63 × x and the vertical coordinate to 7.73 × (1 − y), then translate to the upper trend region.\nFor 1 use gray fill and a dark border. For 0 use white fill and a light border.\nGive the left and right colored disks radii of 3.86 × the respective readings. Retain a light gray reference disk on the left.\nUse viewBox 0 0 41 41. Place the trend polyline on a green reference panel at the top and five horizontal tracks in the middle. Put a circle at each end of the bottom row with four squares and a fixed triangle between them. The triangle reproduces the original layout.\nScope. In Fig. 7 of the paper, this is complete visual search stimulus number 4. Encoding slots come from the published figure and public values are measured from its marks.",
+        "input": "{ \"values\": Array<number>; \"trend\": Array<[number, number]>; \"filled\": Array<0 | 1>; \"circle\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: number[]; trend: [number, number][]; filled: (0 | 1)[]; circle: [number, number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Array lengths follow the illustrated slots. Connect trend points in input order and sample vertices in ascending horizontal order. Radius ratios are independent.\",\"fields\":{\"circle\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"},\"filled\":{\"items\":{\"type\":\"enum\",\"values\":[0,1]},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"trend\":{\"items\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"maxItems\":17,\"minItems\":17,\"type\":\"array\"},\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":5,\"minItems\":5,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero bar length leaves the track. Zero radius hides the colored circle. filled 0 retains a white outlined shape.\"}},\"fields\":{\"circle\":{\"meaning\":\"Radius fractions of the bottom left and right circles\",\"unit\":\"0–1 display ratio\"},\"filled\":{\"meaning\":\"Light or dark states of the four bottom slots\",\"unit\":\"Binary flags\"},\"trend\":{\"meaning\":\"Seventeen pairs of normalized horizontal and vertical coordinates in source order\",\"unit\":\"Display coordinates in 0–1\"},\"values\":{\"meaning\":\"Normalized readings in five horizontal slots\",\"unit\":\"0–1 display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "trend": {
+            "type": "array",
+            "minItems": 17,
+            "maxItems": 17,
+            "items": {
+              "type": "tuple",
+              "items": [
+                {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                },
+                {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                }
+              ]
+            }
+          },
+          "filled": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "enum",
+              "values": [
+                0,
+                1
+              ]
+            }
+          },
+          "circle": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "constraints": "Array lengths follow the illustrated slots. Connect trend points in input order and sample vertices in ascending horizontal order. Radius ratios are independent.",
+        "states": {
+          "zero": "Zero bar length leaves the track. Zero radius hides the colored circle. filled 0 retains a white outlined shape.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f808b556a873-p008-d57d28e73d:4",
+        "referenceSource": {
+          "id": "f808b556a873-p008-d57d28e73d:4",
+          "paper": "Multi-Criteria Decision Analysis for Aiding Glyph Design",
+          "page": 8,
+          "figure": 7,
+          "panel": "d"
+        },
+        "referenceRectangle": [
+          414,
+          22,
+          517,
+          123
+        ],
+        "bundle": "bundles/791f25603833c8bd6ccca06e973c59f45866edc29760e8b8e5cdca84afdad2ad.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "mcda-mixed",
+          "style": {
+            "data": {
+              "mode": "mixed"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "64677554c83544f54ee2f5411acf40b3a12913a2b4c860b0c7cb58b64e9db98a",
+        "imageSHA256": "00588f2e4eb9e4d64dc595a032c46a82e254f0ce9380d23ebd08b0fe83a58e40"
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "designId": "component-membership",
+  "description": {
+    "label": "Uncertain connected components · Pie chart",
+    "checkedComponent": "ComponentPieGlyph.vue",
+    "verifiedInstances": 167,
+    "semantics": {
+      "summary": "Pie slices within a node show connected component membership across uncertain graph samples.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One node at a consistent position in an uncertain graph."
+      },
+      "fields": {
+        "fillRadius": {
+          "evidence": "implementation",
+          "meaning": "Relative inner radius fitted to the original window. New data use a 0–1 fraction.",
+          "unit": "Dimensionless"
+        },
+        "outline": {
+          "evidence": "implementation",
+          "meaning": "Show a fixed outer circle outline.",
+          "unit": null
+        },
+        "separators": {
+          "evidence": "implementation",
+          "meaning": "Show sector dividers.",
+          "unit": null
+        },
+        "slices[].color": {
+          "evidence": "paper",
+          "meaning": "Display color for the connected component. Gray denotes isolation.",
+          "unit": null
+        },
+        "slices[].weight": {
+          "evidence": "observed",
+          "meaning": "Relative component slice weight. Inventory integers are estimates from displayed angular widths.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "angle",
+          "evidence": "implementation",
+          "fields": [
+            "slices[].weight"
+          ],
+          "mapping": "Each angular width is 360 degrees times the corresponding positive weight divided by the sum of the weights."
+        },
+        {
+          "channel": "color",
+          "evidence": "paper",
+          "fields": [
+            "slices[].color"
+          ],
+          "mapping": "The paper maps the centroid of component nodes in each sample through a bivariate color space. Isolated nodes appear light gray."
+        },
+        {
+          "channel": "size",
+          "evidence": "paper",
+          "fields": [
+            "fillRadius"
+          ],
+          "mapping": "The size variant uses the inner disk to show how often the node connects to others. The component accepts the visible inner radius fraction."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Edge grayscale belongs to a separate layer and indicates the probability that the edge exists.",
+          "role": "network"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "The outer circle and dividers serve as references.",
+          "role": "guide"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Pie Chart Glyph Visualization of Uncertain Connected Components",
+          "page": 2,
+          "figure": 1
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "component-membership",
+        "options": {},
+        "example": {
+          "slices": [
+            {
+              "weight": 5,
+              "color": "#dcdcdc"
+            },
+            {
+              "weight": 1,
+              "color": "#53fa0d"
+            }
+          ]
+        },
+        "encoding": "Draw two contiguous state blocks clockwise from 12 o’clock in input order. Each spans 360°×its weight÷total weight. RGB values are already assigned by the enclosing component. Use #dcdcdc for disconnected states and solid colors for the colored ring. Use center (50,50), radius 48, no outer ring or dividing lines, and a 100×100 viewBox.\nScope. One node glyph from Figure 1(b). Samples in the component are given in known order. Angular width represents relative sample weight. Use light gray for isolated nodes and the known centroid display color for assigned components. The probability radius in Figure 1(d) has separate semantics and is excluded.",
+        "input": "{ \"slices\": Array<{ \"weight\": number; \"color\": \"#dcdcdc\" | \"#425bdb\" | \"#3b6bd0\" | \"#4e83c0\" | \"#2646d1\" | \"#53fa0d\" }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {slices:[{weight:number;color:string},{weight:number;color:string}]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply exactly two state blocks in the original sample order. Normalize the positive integer weights by their sum.\",\"fields\":{\"slices\":{\"items\":{\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#dcdcdc\",\"#425bdb\",\"#3b6bd0\",\"#4e83c0\",\"#2646d1\",\"#53fa0d\"]},\"weight\":{\"max\":50,\"min\":1,\"type\":\"integer\"}},\"type\":\"object\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Scoring requires two nonempty state blocks.\"}},\"fields\":{\"slices\":{\"meaning\":\"Display weights for connectivity states and colors derived from component centroids\",\"unit\":\"Nonnegative relative weights and RGB colors\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "slices": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "fields": {
+                "weight": {
+                  "type": "integer",
+                  "min": 1,
+                  "max": 50
+                },
+                "color": {
+                  "type": "enum",
+                  "values": [
+                    "#dcdcdc",
+                    "#425bdb",
+                    "#3b6bd0",
+                    "#4e83c0",
+                    "#2646d1",
+                    "#53fa0d"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "constraints": "Supply exactly two state blocks in the original sample order. Normalize the positive integer weights by their sum.",
+        "states": {
+          "zero": "Scoring requires two nonempty state blocks.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "9a6ebccb3ce4-p002-bdc6e67809:1",
+        "referenceSource": {
+          "id": "9a6ebccb3ce4-p002-bdc6e67809:1",
+          "paper": "Pie Chart Glyph Visualization of Uncertain Connected Components",
+          "page": 2,
+          "figure": 1,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          76,
+          187,
+          98,
+          209
+        ],
+        "bundle": "bundles/d437e535678d3d6d3a2d981809aec887f380f6e7f7ecf523c3e18b0e4ecc82b1.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "component-membership",
+          "style": {
+            "outline": false,
+            "separators": false,
+            "fillRadius": 1
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "2efb2c0edd111df13e1c2898f2d81cc0b14362488e7779881ac9d87883000f79",
+        "imageSHA256": "d30effe80b2048733bcc0f631e79adbd285a66e8b5149cd6e3c6b386d8903422"
+      }
+    }
+  }
+}

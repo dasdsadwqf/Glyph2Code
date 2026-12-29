@@ -1,0 +1,141 @@
+{
+  "designId": "action-session",
+  "description": {
+    "label": "Session action markers",
+    "checkedComponent": "ActionSessionGlyph.vue",
+    "verifiedInstances": 60,
+    "semantics": {
+      "summary": "Fill color of a fixed hexagon identifies one session action category. Horizontal position on the published timeline gives its time.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One action in a user session. The 60 windows in Figure 1 come from one illustrated session."
+      },
+      "fields": {
+        "actionSession.seconds": {
+          "evidence": "inferred",
+          "meaning": "Time estimated by linearly mapping the hexagon center’s x-coordinate against 15 timeline ticks to seconds after midnight on the day shown. Gallery instances retain it as provenance.",
+          "unit": "Seconds"
+        },
+        "actionSession.stack": {
+          "evidence": "observed",
+          "meaning": "Stack level counted upward from the bottom of the source figure to document position.",
+          "unit": "Layers"
+        },
+        "kind": {
+          "evidence": "observed",
+          "meaning": "Event category read from the printed color. The enumeration uses eight color names. Figure 1 gives no corresponding action names.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Hexagon fill",
+          "evidence": "paper",
+          "fields": [
+            "kind"
+          ],
+          "mapping": "The paper distinguishes action categories by color. The component selects the original fill by color name."
+        },
+        {
+          "channel": "Horizontal position on the published timeline",
+          "evidence": "paper",
+          "fields": [
+            "actionSession.seconds"
+          ],
+          "mapping": "Figure 1 positions each action horizontally by occurrence time. The standalone mark receives only kind. Time read from the source describes the window."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Every event uses the same hexagon with fixed shape and area.",
+          "role": "Fixed hexagon outline"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Records vertical position in the figure. Time runs horizontally in Figure 1. Stack level has no separately defined log attribute.",
+          "role": "Stack level"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "User, organization, and anomaly scores belong to session analysis. These 60 marks show only action category and position on the published timeline.",
+          "role": "Session-level information"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Understanding User Behaviour through Action Sequences: From the Usual to the Unusual",
+          "page": 2,
+          "figure": 1
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "action-session",
+        "options": {},
+        "example": {
+          "kind": "gray"
+        },
+        "encoding": "Represent the event category with a single session action mark.\nLook up the RGB fill in actionPalette and keep the hexagon fixed.\nPlace a vertical hexagon in a local 15×20 viewBox. Horizontal position on the external timeline encodes event time.\nScope. Limit the glyph to one action in Figure 1. Each vertical hexagon represents one action, with categories distinguished by the eight published colors in Figure 1. Color names serve as display categories. The original action names are unknown. Horizontal position and vertical staggering on the timeline are layout features.\nAdditional rendering rules. Map each action category to exactly one fill. Use pink #fbcde4, blue #80b0d2, orange #fcb461, green #b3de69, purple #bdb9da, gray #444444, salmon #fa8071, and mint #8dd2c6.",
+        "input": "{ \"kind\": \"pink\" | \"blue\" | \"orange\" | \"green\" | \"purple\" | \"gray\" | \"salmon\" | \"mint\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { kind: SessionAction }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"The component accepts eight display categories. Color aliases identify visible classes. The underlying action semantics remain unknown where undocumented.\",\"fields\":{\"kind\":{\"type\":\"enum\",\"values\":[\"pink\",\"blue\",\"orange\",\"green\",\"purple\",\"gray\",\"salmon\",\"mint\"]}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject missing required fields.\",\"null\":\"Reject\",\"zero\":\"No zero state is defined.\"}},\"fields\":{\"kind\":{\"meaning\":\"Action color category visible in the source\",\"unit\":\"Category\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "kind": {
+            "type": "enum",
+            "values": [
+              "pink",
+              "blue",
+              "orange",
+              "green",
+              "purple",
+              "gray",
+              "salmon",
+              "mint"
+            ]
+          }
+        },
+        "constraints": "The component accepts eight display categories. Color aliases identify visible classes. The underlying action semantics remain unknown where undocumented.",
+        "states": {
+          "zero": "No zero state is defined.",
+          "null": "Reject",
+          "missing": "Reject missing required fields.",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "994d223adf6b-p002-c02cfd62fe:1",
+        "referenceSource": {
+          "id": "994d223adf6b-p002-c02cfd62fe:1",
+          "paper": "Understanding User Behaviour through Action Sequences: From the Usual to the Unusual",
+          "page": 2,
+          "figure": 1,
+          "panel": "example session timeline, fixed crop 1"
+        },
+        "referenceRectangle": [
+          79,
+          19,
+          89,
+          32
+        ],
+        "bundle": "bundles/1920adf0f9a393b6c0a2bbd3c73dfca9ae4e763cc1f4b0fcac9f7fe96a221a49.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "action-session",
+          "style": {},
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "70b2754622403e2fc4ae438f7f400afc7f244747dc2e48ad6b48eeedbe548d85",
+        "imageSHA256": "ab523ed2d4366b81d3c9c91ebd3abc11ace1a6c5db5a067bbd3f5be561434d4d"
+      }
+    }
+  }
+}

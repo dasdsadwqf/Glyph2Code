@@ -1,0 +1,245 @@
+{
+  "designId": "matching-welfare",
+  "description": {
+    "label": "VisMatchmaker · Welfare by level",
+    "checkedComponent": "WelfareGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "A central disk and concentric arcs summarize and compare hierarchical allocation results.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Overall welfare and group welfare at each level of a centralized matching solution."
+      },
+      "fields": {
+        "levels[].groups[].color": {
+          "evidence": "paper",
+          "meaning": "Group category color.",
+          "unit": null
+        },
+        "levels[].groups[].name": {
+          "evidence": "paper",
+          "meaning": "Group name locating the fixed sector.",
+          "unit": null
+        },
+        "levels[].groups[].value": {
+          "evidence": "implementation",
+          "meaning": "Relative group welfare for arc length, supplied as a 0–1 fraction.",
+          "unit": null
+        },
+        "originalMatchingScores": {
+          "evidence": "unknown",
+          "meaning": "Actual overall and group scores, complete original matching rows, hierarchy weights and original normalization scale.",
+          "unit": null
+        },
+        "rootScale": {
+          "evidence": "implementation",
+          "meaning": "Reference radius for displaying overall area.",
+          "unit": "px"
+        },
+        "rootWelfare": {
+          "evidence": "paper",
+          "meaning": "Overall welfare input. The source crop uses a relative display quantity.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Center disk area",
+          "evidence": "paper",
+          "fields": [
+            "rootWelfare",
+            "rootScale"
+          ],
+          "mapping": "Disk size represents overall welfare. The project maps it to area."
+        },
+        {
+          "channel": "Ring level and group color",
+          "evidence": "paper",
+          "fields": [
+            "levels[].groups[].name",
+            "levels[].groups[].color"
+          ],
+          "mapping": "Inner to outer rings represent higher to lower group levels. Colors distinguish groups."
+        },
+        {
+          "channel": "Group arc length",
+          "evidence": "paper",
+          "fields": [
+            "levels[].groups[].value"
+          ],
+          "mapping": "Within each predefined angular slot at a level, arc length encodes group welfare."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Other allocation diagrams, controls and query explanations are contextual. Source proportions support visible shape comparisons.",
+          "role": "Interface comparison"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "VisMatchmaker: Cooperation of the User and the Computer in Centralized Matching Adjustment",
+          "page": 6,
+          "figure": 7,
+          "pdfSha256": "a8292077a65b3638d6cfe36e7ff8019774bd9ec7fe91dd40cb382f9bdcade958"
+        },
+        {
+          "paper": "VisMatchmaker: Cooperation of the User and the Computer in Centralized Matching Adjustment",
+          "page": 8,
+          "figure": 9,
+          "pdfSha256": "a8292077a65b3638d6cfe36e7ff8019774bd9ec7fe91dd40cb382f9bdcade958"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "matching-welfare",
+        "options": {},
+        "example": {
+          "rootWelfare": 0.85345,
+          "groups": [
+            [
+              0.7507,
+              0.8076
+            ],
+            [
+              0.7181,
+              0.6458,
+              0.8542,
+              0.8069
+            ]
+          ]
+        },
+        "encoding": "Compare the overall welfare of the central matching solution with subgroup welfare at two levels.\nUse a gray center disk of radius 50 × sqrt(rootWelfare). Its area is proportional to the normalized display quantity supplied for this task.\nAllocate two 180° slots to the inner ring and four 90° slots to the outer ring, clockwise from −90°. Each subgroup's colored arc spans its slot angle × welfare fraction. Use the fixed group color order.\nUse a white 276 × 273 canvas centered at (133.55,134.97). The rings have outer radii 88.5 and 131.5 and widths 30 and 29 respectively. Group positions and colors remain independent of input values.\nScope. The gray center disk, two inner arcs and four outer arcs in Fig. 7 on page 6. The paper maps overall welfare to disk size and group welfare to arc length within a level. Use the published display scales and group color positions. Original scores and normalization references are unknown.",
+        "input": "{ \"rootWelfare\": number; \"groups\": [Array<number>, Array<number>] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { rootWelfare: number; groups: [number[], number[]] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Each welfare value lies in [0,1] with shared layout and colors. The caller supplies overall and subgroup values separately. The display does not sum subgroup welfare.\",\"fields\":{\"groups\":{\"items\":[{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"},{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"}],\"type\":\"tuple\"},\"rootWelfare\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Reject missing required fields. Use explicit unknown states when allowed by the contract.\",\"null\":\"Reject.\",\"zero\":\"Overall 0 gives a gray circle of radius 0. Subgroup 0 gives no colored area in that slot.\"}},\"fields\":{\"groups\":{\"meaning\":\"Two fixed subgroup levels, A/B inside and A1/A2/A3/B1 outside.\",\"unit\":\"0–1 measure\"},\"rootWelfare\":{\"meaning\":\"Normalized social welfare of the full matching solution.\",\"unit\":\"0–1 measure\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "rootWelfare": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "groups": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                }
+              },
+              {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Each welfare value lies in [0,1] with shared layout and colors. The caller supplies overall and subgroup values separately. The display does not sum subgroup welfare.",
+        "states": {
+          "zero": "Overall 0 gives a gray circle of radius 0. Subgroup 0 gives no colored area in that slot.",
+          "null": "Reject.",
+          "missing": "Reject missing required fields. Use explicit unknown states when allowed by the contract.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "a8292077a65b-p006-70c04a0289:1",
+        "referenceSource": {
+          "id": "a8292077a65b-p006-70c04a0289:1",
+          "paper": "VisMatchmaker: Cooperation of the User and the Computer in Centralized Matching Adjustment",
+          "page": 6,
+          "figure": 7,
+          "panel": null
+        },
+        "referenceRectangle": [
+          436,
+          49,
+          528,
+          140
+        ],
+        "bundle": "bundles/1c0c0867ab14e24c1790f80d1a699a39531512c0d233be87fe8a0544d704c824.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "matching-welfare",
+          "style": {
+            "frame": [
+              276,
+              273
+            ],
+            "center": [
+              133.55,
+              134.97
+            ],
+            "rootWelfare": 0.85345,
+            "rootScale": 50,
+            "levels": [
+              {
+                "radius": 88.5,
+                "thickness": 30,
+                "groups": [
+                  {
+                    "name": "A",
+                    "value": 0.7507,
+                    "color": "#810f7c"
+                  },
+                  {
+                    "name": "B",
+                    "value": 0.8076,
+                    "color": "#cc4c02"
+                  }
+                ]
+              },
+              {
+                "radius": 131.5,
+                "thickness": 29,
+                "groups": [
+                  {
+                    "name": "A1",
+                    "value": 0.7181,
+                    "color": "#8c6bb1"
+                  },
+                  {
+                    "name": "A2",
+                    "value": 0.6458,
+                    "color": "#9ebcda"
+                  },
+                  {
+                    "name": "A3",
+                    "value": 0.8542,
+                    "color": "#e0ecf4"
+                  },
+                  {
+                    "name": "B1",
+                    "value": 0.8069,
+                    "color": "#fec44f"
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {}
+        },
+        "localAssets": [],
+        "contractSHA256": "b8e1b05d882336bfb02e9e89c4b81e6cd78f4c528bf77e7b9d77663e1c869d31",
+        "imageSHA256": "a3786ad1a6412c3f2527eb7f21cc0664692b82fef531252498a2df8d6aa35c8b"
+      }
+    }
+  }
+}

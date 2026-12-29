@@ -76,5 +76,5 @@ onMounted(async () => {
 </script>
 
 <template>
-  <canvas ref="canvas" width="345" height="590" aria-label="可靠性箭头和轨迹带的屏幕显示" />
+  <canvas ref="canvas" width="345" height="590" aria-label="On-screen reliability arrows and trajectory bands" />
 </template>

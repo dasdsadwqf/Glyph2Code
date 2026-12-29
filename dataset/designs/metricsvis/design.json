@@ -1,0 +1,423 @@
+{
+  "designId": "metricsvis",
+  "description": {
+    "label": "MetricsVis · Dandelion and member contributions",
+    "checkedComponent": "MetricsVisGlyph.vue",
+    "verifiedInstances": 10,
+    "semantics": {
+      "summary": "Dandelion summaries and detailed stacked radars show police shift workloads by category and member contributions.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A police shift and its category totals, or an overview of contributions by its members."
+      },
+      "fields": {
+        "bands[].fractions": {
+          "evidence": "observed",
+          "meaning": "Cumulative member boundary fractions on each category axis. Historical screenshots provide display estimates.",
+          "unit": "0–1"
+        },
+        "categories": {
+          "evidence": "paper",
+          "meaning": "Axis categories from the union of each group's top five, sorted by total. Fixed schematics may use letter placeholders.",
+          "unit": null
+        },
+        "contextProfiles": {
+          "evidence": "observed",
+          "meaning": "Secondary background reference outline in the frozen radar.",
+          "unit": "Relative display value"
+        },
+        "groupID": {
+          "evidence": "paper",
+          "meaning": "Shift abbreviation. A/B identify alternating date schedules and D/N indicate day or night shifts.",
+          "unit": null
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Dandelion summary or stacked radar.",
+          "unit": null
+        },
+        "options.transform/domain": {
+          "evidence": "implementation",
+          "meaning": "Transform counts and map them to a shared radial domain. The paper illustrates logarithmic transformation. Inputs accept an explicit domain.",
+          "unit": null
+        },
+        "record.level": {
+          "evidence": "implementation",
+          "meaning": "Whether inputs contain aggregate totals or member counts.",
+          "unit": null
+        },
+        "record.members[].counts": {
+          "evidence": "implementation",
+          "meaning": "Individual category counts or published shift totals, distinguished by record.level.",
+          "unit": "Transactions"
+        },
+        "record.referenceTotals": {
+          "evidence": "implementation",
+          "meaning": "Optional parent group reference totals.",
+          "unit": "Transactions"
+        },
+        "sourceEvidence.originalMemberData": {
+          "evidence": "unknown",
+          "meaning": "Member identities, raw category counts and exact mapping domain in frozen screenshots.",
+          "unit": null
+        },
+        "sourceEvidence.unpublishedGroupTotals": {
+          "evidence": "unknown",
+          "meaning": "Actual shift category counts for Figs. 8 and 11. Fig. 7 prints all counts for the B night shift.",
+          "unit": null
+        },
+        "values": {
+          "evidence": "observed",
+          "meaning": "Displayed radial endpoints by category in the frozen source.",
+          "unit": "Relative display value"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Category axes and radial positions",
+          "evidence": "paper",
+          "fields": [
+            "categories",
+            "record.members[].counts",
+            "options.transform/domain",
+            "values"
+          ],
+          "mapping": "Shared category axes support comparison. Dandelion spoke lengths indicate transformed category totals. The stacked radar retains the corresponding outer contour."
+        },
+        {
+          "channel": "Cumulative radial thickness of colored bands",
+          "evidence": "paper",
+          "fields": [
+            "bands[].fractions",
+            "record.level",
+            "record.members[].counts",
+            "mode"
+          ],
+          "mapping": "Each band's relative thickness along a radar axis represents a member's share of the shift total for that category."
+        },
+        {
+          "channel": "Background reference outline",
+          "evidence": "implementation",
+          "fields": [
+            "record.referenceTotals",
+            "contextProfiles"
+          ],
+          "mapping": "Source crops retain the visible gray outline. New inputs can specify counts for a group above the current shift."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The center abbreviation identifies the shift. Two-tone endpoints distinguish category axes. No separate count is assigned to them in the frozen object.",
+          "role": "Center text and two-tone outer endpoints"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "MetricsVis: A Visual Analytics System for Evaluating Employee Performance in Public Safety Agencies",
+          "page": 6,
+          "figure": 7,
+          "pdfSha256": "1393b13125c9914b1f1edafd471dbf5cdbcf91d57e7e5a42d5635513a9db04a1"
+        },
+        {
+          "paper": "MetricsVis: A Visual Analytics System for Evaluating Employee Performance in Public Safety Agencies",
+          "page": 6,
+          "figure": 8,
+          "pdfSha256": "1393b13125c9914b1f1edafd471dbf5cdbcf91d57e7e5a42d5635513a9db04a1"
+        },
+        {
+          "paper": "MetricsVis: A Visual Analytics System for Evaluating Employee Performance in Public Safety Agencies",
+          "page": 8,
+          "figure": 11,
+          "pdfSha256": "1393b13125c9914b1f1edafd471dbf5cdbcf91d57e7e5a42d5635513a9db04a1"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "metricsvis",
+        "options": {
+          "transform": "ln",
+          "domain": [
+            0,
+            8
+          ]
+        },
+        "example": {
+          "counts": [
+            2553,
+            138,
+            70,
+            19,
+            8,
+            21
+          ]
+        },
+        "encoding": "Use the paper's fixed canvas and order of six categories. Set axis i to startAngle+60i degrees with browser y increasing downward. Starting at center, use radial length radius×ln(counts[i])/8 and additionally multiply the y component by verticalRatio. Draw each axis as a solid lineColor line from the common center to its endpoint. Split the endpoint disk along a diameter aligned with the axis. Fill the semicircle sweeping through positive angles from the axis direction to its opposite with color and the complementary half with lightColor. Use the specified background disk and six fixed text labels. Label y is the baseline. Category lengths vary independently. Omit radar outlines, tables, neighboring callouts and titles. Fixed layer parameters {\"frame\": [310, 256], \"center\": [130.550294892219, 116.24192263341769], \"radius\": 87.8407081969026, \"verticalRatio\": 0.9889791364549554, \"startAngle\": -67.5, \"categories\": [\"Calls For Service\", \"All Other Offenses\", \"Drug Abuse\", \"Trespass/Threats\", \"Larceny\", \"OWI\"], \"color\": \"#c62e2e\", \"lightColor\": \"#df8e8d\", \"background\": \"#fdfdfd\", \"backgroundRadius\": 100.0, \"backgroundCenter\": [130.0, 118.0], \"markerRadius\": 6.4, \"lineColor\": \"#655343\", \"lineWidth\": 3.0, \"fontFamily\": \"Calibri\", \"labelColor\": \"#282828\", \"labels\": [{\"lines\": [\"Calls For Service\"], \"position\": [129, 19], \"align\": \"start\", \"fontSize\": 13.5, \"lineHeight\": 16.2}, {\"lines\": [\"All Other\"], \"position\": [214, 106], \"align\": \"start\", \"fontSize\": 14.0, \"lineHeight\": 16.8}, {\"lines\": [\"Offenses\"], \"position\": [215, 124], \"align\": \"start\", \"fontSize\": 14.0, \"lineHeight\": 16.8}, {\"lines\": [\"Drug Abuse\"], \"position\": [167, 207], \"align\": \"start\", \"fontSize\": 13.5, \"lineHeight\": 16.2}, {\"lines\": [\"Trespass/Threats\"], \"position\": [43, 239], \"align\": \"start\", \"fontSize\": 13.5, \"lineHeight\": 16.2}, {\"lines\": [\"Larceny\"], \"position\": [1, 135], \"align\": \"start\", \"fontSize\": 14.0, \"lineHeight\": 16.8}, {\"lines\": [\"OWI\"], \"position\": [51, 34], \"align\": \"start\", \"fontSize\": 15.0, \"lineHeight\": 18.0}]}\nScope. Six-category dandelion chart for the red B Night group in step four of Fig. 7 on page 6. Fix the six categories after sorting the two groups and keep the label positions fixed. The six fields are actual category totals from the table in Fig. 7. Scale axis length using the natural logarithm and the display domain [0,8] fitted and verified for this example. Exclude cross-group category selection, stacked radar charts, member contributions, zero-count handling, cross-view colors and the original system's global display domain from evaluation.",
+        "input": "{ \"counts\": [number, number, number, number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { counts: [number, number, number, number, number, number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply six positive integer totals for one group in the published category order. Retain the fitted display range and prevent complete overlap of endpoints.\",\"fields\":{\"counts\":{\"items\":[{\"max\":2900,\"min\":2,\"type\":\"integer\"},{\"max\":2900,\"min\":2,\"type\":\"integer\"},{\"max\":2900,\"min\":2,\"type\":\"integer\"},{\"max\":2900,\"min\":2,\"type\":\"integer\"},{\"max\":2900,\"min\":2,\"type\":\"integer\"},{\"max\":2900,\"min\":2,\"type\":\"integer\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Exclude these cases. The paper does not specify boundary rendering.\"}},\"fields\":{\"counts\":{\"meaning\":\"Completed transactions of six types in one group, in Fig. 7 order\",\"unit\":\"Transactions\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "counts": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "integer",
+                "min": 2,
+                "max": 2900
+              },
+              {
+                "type": "integer",
+                "min": 2,
+                "max": 2900
+              },
+              {
+                "type": "integer",
+                "min": 2,
+                "max": 2900
+              },
+              {
+                "type": "integer",
+                "min": 2,
+                "max": 2900
+              },
+              {
+                "type": "integer",
+                "min": 2,
+                "max": 2900
+              },
+              {
+                "type": "integer",
+                "min": 2,
+                "max": 2900
+              }
+            ]
+          }
+        },
+        "constraints": "Supply six positive integer totals for one group in the published category order. Retain the fitted display range and prevent complete overlap of endpoints.",
+        "states": {
+          "zero": "Exclude these cases. The paper does not specify boundary rendering.",
+          "missing": "Reject.",
+          "null": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "1393b13125c9-p006-9bcaaa4d4c:2",
+        "referenceSource": {
+          "id": "1393b13125c9-p006-9bcaaa4d4c:2",
+          "paper": "MetricsVis: A Visual Analytics System for Evaluating Employee Performance in Public Safety Agencies",
+          "page": 6,
+          "figure": 7
+        },
+        "referenceRectangle": [
+          1160,
+          70,
+          1321,
+          222
+        ],
+        "bundle": "bundles/68a9a03332fc6d173620cdca0147dc8bf8fe96accfb63e63beb5b303e68e9fde.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "metricsvis",
+          "style": {
+            "mode": "dandelion",
+            "inputKind": "counts",
+            "frame": [
+              310,
+              256
+            ],
+            "center": [
+              130.550294892219,
+              116.24192263341769
+            ],
+            "radius": 87.8407081969026,
+            "verticalRatio": 0.9889791364549554,
+            "startAngle": -67.5,
+            "categories": [
+              "Calls For Service",
+              "All Other Offenses",
+              "Drug Abuse",
+              "Trespass/Threats",
+              "Larceny",
+              "OWI"
+            ],
+            "values": [
+              0.9806280521551854,
+              0.6159067106446506,
+              0.5310619052561699,
+              0.36805487239580503,
+              0.25993019270997947,
+              0.3805653047154279
+            ],
+            "bands": [],
+            "groupID": "BN",
+            "color": "#c62e2e",
+            "lightColor": "#df8e8d",
+            "background": "#fdfdfd",
+            "backgroundRadius": 100.0,
+            "markerRadius": 6.4,
+            "lineColor": "#655343",
+            "lineWidth": 3.0,
+            "border": "#ffffff",
+            "borderWidth": 0,
+            "coreRadius": 23,
+            "coreBorder": "#ffffff",
+            "coreWidth": 0,
+            "centerFontSize": 14,
+            "fontFamily": "Calibri",
+            "labelColor": "#282828",
+            "labels": [
+              {
+                "lines": [
+                  "Calls For Service"
+                ],
+                "position": [
+                  129,
+                  19
+                ],
+                "align": "start",
+                "fontSize": 13.5,
+                "lineHeight": 16.2
+              },
+              {
+                "lines": [
+                  "All Other"
+                ],
+                "position": [
+                  214,
+                  106
+                ],
+                "align": "start",
+                "fontSize": 14.0,
+                "lineHeight": 16.8
+              },
+              {
+                "lines": [
+                  "Offenses"
+                ],
+                "position": [
+                  215,
+                  124
+                ],
+                "align": "start",
+                "fontSize": 14.0,
+                "lineHeight": 16.8
+              },
+              {
+                "lines": [
+                  "Drug Abuse"
+                ],
+                "position": [
+                  167,
+                  207
+                ],
+                "align": "start",
+                "fontSize": 13.5,
+                "lineHeight": 16.2
+              },
+              {
+                "lines": [
+                  "Trespass/Threats"
+                ],
+                "position": [
+                  43,
+                  239
+                ],
+                "align": "start",
+                "fontSize": 13.5,
+                "lineHeight": 16.2
+              },
+              {
+                "lines": [
+                  "Larceny"
+                ],
+                "position": [
+                  1,
+                  135
+                ],
+                "align": "start",
+                "fontSize": 14.0,
+                "lineHeight": 16.8
+              },
+              {
+                "lines": [
+                  "OWI"
+                ],
+                "position": [
+                  51,
+                  34
+                ],
+                "align": "start",
+                "fontSize": 15.0,
+                "lineHeight": 18.0
+              }
+            ],
+            "record": {
+              "groupID": "BN",
+              "categories": [
+                "Calls For Service",
+                "All Other Offenses",
+                "Drug Abuse",
+                "Trespass/Threats",
+                "Larceny",
+                "OWI"
+              ],
+              "level": "aggregate",
+              "members": [
+                {
+                  "id": "published-group-total-not-an-individual",
+                  "counts": [
+                    2553,
+                    138,
+                    70,
+                    19,
+                    8,
+                    21
+                  ]
+                }
+              ]
+            },
+            "options": {
+              "transform": "ln",
+              "domain": [
+                0,
+                8
+              ]
+            },
+            "contextProfiles": [],
+            "highlightBoundaries": [],
+            "reference": [
+              354,
+              0,
+              310,
+              256
+            ],
+            "atlasSize": [
+              2400,
+              800
+            ],
+            "backgroundCenter": [
+              130.0,
+              118.0
+            ]
+          },
+          "options": {
+            "transform": "ln",
+            "domain": [
+              0,
+              8
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "e0c91956132f0ffbca02f16349baae24da642b687f3295179e9465cae5f03ae8",
+        "imageSHA256": "0ccc6162327d05870ea3ede489cbbb2d25a59929fdc416f7136e59b8dfe9a8df"
+      }
+    }
+  }
+}

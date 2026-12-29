@@ -1,10 +1,10 @@
 # cell-motif
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/cell-motif/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/cell-motif/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `cell-motif` · **Catalog anchor** `6c2217e04b80-p008-57c9e240ba:5`
 
@@ -12,7 +12,7 @@ ImaCytE: Visual Exploration of Cellular Micro-Environments for Imaging Mass Cyto
 
 **Drawing source**  [CellMotifGlyph.vue](CellMotifGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -44,7 +44,7 @@ ImaCytE: Visual Exploration of Cellular Micro-Environments for Imaging Mass Cyto
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

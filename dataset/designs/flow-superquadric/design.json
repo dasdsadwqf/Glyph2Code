@@ -1,0 +1,178 @@
+{
+  "designId": "flow-superquadric",
+  "description": {
+    "label": "Flow field · Bi-exponential shape",
+    "checkedComponent": "FlowSuperquadricGlyph.vue",
+    "verifiedInstances": 25,
+    "semantics": {
+      "summary": "Two shape exponents define a superellipsoid whose cross sections vary continuously from rounded to pointed.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One example of superellipsoid parameters defined by the equation in Figure 1."
+      },
+      "fields": {
+        "camera": {
+          "evidence": "observed",
+          "meaning": "Camera pose fitted to the published figure.",
+          "unit": "Degrees"
+        },
+        "distance": {
+          "evidence": "observed",
+          "meaning": "Perspective camera distance used by the renderer.",
+          "unit": "Relative quantity"
+        },
+        "exponents": {
+          "evidence": "paper",
+          "meaning": "Signed-power exponents for latitude and azimuth, respectively. Fig. 1 varies both from 0 to 4 in unit steps.",
+          "unit": "Dimensionless"
+        },
+        "high": {
+          "evidence": "observed",
+          "meaning": "Approximate highlight color.",
+          "unit": "sRGB"
+        },
+        "light": {
+          "evidence": "observed",
+          "meaning": "Light direction approximating the figure.",
+          "unit": null
+        },
+        "low": {
+          "evidence": "observed",
+          "meaning": "Approximate shadow color.",
+          "unit": "sRGB"
+        },
+        "scale": {
+          "evidence": "observed",
+          "meaning": "Rendering scale.",
+          "unit": "Display coordinates"
+        },
+        "sourceEvidence.originalCamera": {
+          "evidence": "unknown",
+          "meaning": "Original camera, mesh density, light source and material parameters.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Curvature of latitude and meridian profiles",
+          "evidence": "paper",
+          "fields": [
+            "exponents"
+          ],
+          "mapping": "Signed trigonometric powers control smoothness, sharpness and concavity in two principal sections. The schematic varies both exponents in a grid."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Helps distinguish surfaces. Shape parameters in Fig. 1 follow the authors' formulas. View, lighting and material are estimated from the figure.",
+          "role": "Perspective, lighting and blue-gray shading"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Minimally immersive flow visualization",
+          "page": 3,
+          "figure": 1,
+          "pdfSha256": "8c6ec2f65847902d661d33c8b73da0d1ae55db93600a9c945d743583dc7f2cab"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "flow-superquadric",
+        "options": {},
+        "example": {
+          "exponents": [
+            0,
+            0
+          ]
+        },
+        "encoding": "Use signed power S_p(t)=sgn(t)×|t|^p, setting it to 0 when |t|<1e-10. Sample 20 latitude segments and 36 equal azimuthal segments, with latitude η from −π/2 to π/2 and azimuth ω from 0 to 2π. Equation (1) gives X=S_e1(cosη)S_e2(cosω), Y=S_e1(cosη)S_e2(sinω), Z=S_e1(sinη). Start in axis order (X,Z,Y). Apply yaw about y, pitch about x, then roll about z. Project by multiplying x,y by distance/(distance−z) and then by scale. Negate y for downward screen coordinates. Compute each face normal from the cross product using its first three points, determine outward orientation from the face center, cull back faces, and sort by depth. Normalize the light direction, clamp its dot product with the normal to nonnegative values, then interpolate linearly between the two base colors with the interpolation factor quantized to 144 levels. Retain three decimal places in projected vertices. Match stroke to fill at width 0.14. Fixed settings are {'frame': [80, 109], 'center': [38.632005925711745, 54.350419822378726], 'camera': [-4.757028098843072, 49.85174176707462, -1.1401721961724793], 'scale': 32.64615389126118, 'distance': 61.82597444457988, 'light': [0.14364026, -0.97427603, -0.17364818], 'low': '#354050', 'high': '#838999'}.\nScope. The superellipsoid construction in equation (1) on p. 2 and the 0–4 two-exponent grid in Figure 1 on p. 3. The cube-like example at the upper left uses zero exponents in both latitude and longitude. Evaluate only geometric exponents. The fixed camera and Lambertian lighting are reusable display settings estimated from the publication for same-canvas comparisons. Original halftones, print highlights, and raw physical flow quantities are unknown.",
+        "input": "{ \"exponents\": [number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { exponents: [number, number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Latitudinal and longitudinal exponents in Eq. (1) each range from 0 to 4.\",\"fields\":{\"exponents\":{\"items\":[{\"max\":4,\"min\":0,\"type\":\"number\"},{\"max\":4,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Use the sharp-edged limiting shape at exponent zero.\"}},\"fields\":{\"exponents\":{\"meaning\":\"Entry 1 is latitudinal epsilon1. Entry 2 is longitudinal epsilon2.\",\"unit\":\"Dimensionless exponent\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "exponents": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 4
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 4
+              }
+            ]
+          }
+        },
+        "constraints": "Latitudinal and longitudinal exponents in Eq. (1) each range from 0 to 4.",
+        "states": {
+          "zero": "Use the sharp-edged limiting shape at exponent zero.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "8c6ec2f65847-p003-da4e00eed9:1",
+        "referenceSource": {
+          "id": "8c6ec2f65847-p003-da4e00eed9:1",
+          "paper": "Minimally immersive flow visualization",
+          "page": 3,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          47.151,
+          13.926,
+          99.138,
+          80.602
+        ],
+        "bundle": "bundles/d411fd45126c795a5b606b9a7c24031b9828fc7579e40eb97eea6a086ef593f0.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "flow-superquadric",
+          "style": {
+            "data": {
+              "frame": [
+                80,
+                109
+              ],
+              "center": [
+                38.632005925711745,
+                54.350419822378726
+              ],
+              "camera": [
+                -4.757028098843072,
+                49.85174176707462,
+                -1.1401721961724793
+              ],
+              "scale": 32.64615389126118,
+              "distance": 61.82597444457988,
+              "light": [
+                0.14364026,
+                -0.97427603,
+                -0.17364818
+              ],
+              "low": "#354050",
+              "high": "#838999"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "4812914095facb09af533a33f5d09a47175a39d127f6ec758d0ebade6e24008c",
+        "imageSHA256": "e7c7c0387ed1958af58a074d11919b946f6f2bcce5d5d3c8c79706ad7fd1e255"
+      }
+    }
+  }
+}

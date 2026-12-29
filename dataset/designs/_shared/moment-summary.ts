@@ -8,18 +8,18 @@ export interface MomentSummaryData{
  markSize:number;strokeWidth:number;meanStrokeWidth:number;meanXOffset:number;momentUnit:number;maxMomentWidth:number;maxMomentHeight:number;skewGain:number;tailGain:number;tailSharpness:number;kurtGain:number;kurtOffset:number;colorMode:'overview'|'detail';cropToFrame:boolean;
  boxWidthRatio?:number;meanSizeRatio?:number;histogramCenter?:number;histogramStroke?:number;colorDensityMax?:number;reference?:[number,number,number,number];atlasSize?:[number,number];sourceEvidence?:any;
 }
-const finite=(...v:number[])=>{if(v.some(x=>typeof x!=='number'||!Number.isFinite(x)))throw Error('数据必须是有限数值');};
+const finite=(...v:number[])=>{if(v.some(x=>typeof x!=='number'||!Number.isFinite(x)))throw Error('Data must be finite numbers');};
 const clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
 /** Population moments, Type7 sample quantiles and an equal-width normalized histogram. */
 export function summaryFromSamples(values:number[],binCount=20):{statistics:Moments;bins:DensityBin[];domain:[number,number];densityMax:number}{
- if(!Array.isArray(values)||!values.length)throw Error('至少提供一个样本');for(const v of values)finite(v);if(!Number.isInteger(binCount)||binCount<1||binCount>10000)throw Error('分箱数应在1到10000之间');
+ if(!Array.isArray(values)||!values.length)throw Error('Provide at least one sample');for(const v of values)finite(v);if(!Number.isInteger(binCount)||binCount<1||binCount>10000)throw Error('Bin count must be between 1 and 10000');
  const a=[...values].sort((a,b)=>a-b),n=a.length,lo=a[0]!,hi=a[n-1]!;
  // Compensated mean relative to the first sample avoids cancellation under translation.
- let sum=0,c=0;for(const v of a){const y=(v-lo)-c,t=sum+y;c=(t-sum)-y;sum=t;}const mean=lo+sum/n;if(!Number.isFinite(mean)||!Number.isFinite(hi-lo))throw Error('样本范围超出有限数值精度');
+ let sum=0,c=0;for(const v of a){const y=(v-lo)-c,t=sum+y;c=(t-sum)-y;sum=t;}const mean=lo+sum/n;if(!Number.isFinite(mean)||!Number.isFinite(hi-lo))throw Error('Sample range exceeds numeric precision');
  const dev=a.map(x=>x-mean),scale=dev.reduce((m,v)=>Math.max(m,Math.abs(v)),0);let sigma=0,skew:number|null=null,kurtosis:number|null=null,tailing:number|null=null;
  if(scale>0){sigma=scale*Math.sqrt(dev.reduce((s,x)=>s+(x/scale)**2,0)/n);const z=dev.map(x=>x/sigma);skew=z.reduce((s,x)=>s+x**3,0)/n;kurtosis=z.reduce((s,x)=>s+x**4,0)/n-3;tailing=z.reduce((s,x)=>s+x**5,0)/n;}
  const q=(t:number)=>{const i=(n-1)*t,j=Math.floor(i);return a[j]!+(a[Math.min(n-1,j+1)]!-a[j]!)*(i-j);};
- const domain:[number,number]=lo===hi?[lo-1,hi+1]:[lo,hi],w=(domain[1]-domain[0])/binCount,counts=Array(binCount).fill(0)as number[];if(!Number.isFinite(w)||w<=0)throw Error('分箱宽度超出有限数值精度');
+ const domain:[number,number]=lo===hi?[lo-1,hi+1]:[lo,hi],w=(domain[1]-domain[0])/binCount,counts=Array(binCount).fill(0)as number[];if(!Number.isFinite(w)||w<=0)throw Error('Bin width exceeds numeric precision');
  for(const x of a)counts[Math.min(binCount-1,Math.floor((x-domain[0])/w))]!++;
  const bins=counts.map((count,i)=>({low:domain[0]+i*w,high:domain[0]+(i+1)*w,density:count/(n*w)}));
  return{statistics:{low:lo,q1:q(.25),median:q(.5),q3:q(.75),high:hi,mean,sigma,skew,kurtosis,tailing},bins,domain,densityMax:Math.max(...bins.map(b=>b.density))};
@@ -30,13 +30,13 @@ export function momentDensityColor(t:number,mode:'overview'|'detail'){
 }
 export function momentSummaryGeometry(d:MomentSummaryData){
  const s=d.statistics;finite(...d.frame,d.center,...d.domain,...d.range,d.halfWidth,d.densityMax,d.markSize,d.strokeWidth,d.meanStrokeWidth,d.meanXOffset,d.momentUnit,d.maxMomentWidth,d.maxMomentHeight,d.skewGain,d.tailGain,d.tailSharpness,d.kurtGain,d.kurtOffset,s.mean,s.median);
- if(d.frame.some(v=>v<=0)||d.domain[1]<=d.domain[0]||d.range[0]===d.range[1]||d.halfWidth<0||d.densityMax<=0||d.markSize<=0||d.strokeWidth<0||d.meanStrokeWidth<0||d.momentUnit<0||d.maxMomentWidth<0||d.maxMomentHeight<0||d.skewGain<0||d.tailGain<0||d.tailSharpness<0||d.kurtGain<0||d.kurtOffset<0)throw Error('尺度或样式范围无效');
+ if(d.frame.some(v=>v<=0)||d.domain[1]<=d.domain[0]||d.range[0]===d.range[1]||d.halfWidth<0||d.densityMax<=0||d.markSize<=0||d.strokeWidth<0||d.meanStrokeWidth<0||d.momentUnit<0||d.maxMomentWidth<0||d.maxMomentHeight<0||d.skewGain<0||d.tailGain<0||d.tailSharpness<0||d.kurtGain<0||d.kurtOffset<0)throw Error('Invalid scale or style range');
  for(const v of[s.low,s.q1,s.q3,s.high,s.sigma,s.skew,s.kurtosis,s.tailing])if(v!==null)finite(v);
- if(d.show.kurtosis&&s.kurtosis!==null&&s.kurtosis!==0&&s.sigma===null)throw Error('显示非零峰度需要标准差，以确定标记位置');if(s.sigma!==null&&s.sigma<0)throw Error('标准差不能为负');const qs=[s.low,s.q1,s.median,s.q3,s.high].filter((v):v is number=>v!==null);if(qs.some((v,i)=>i>0&&v<qs[i-1]!))throw Error('五数概括必须依次递增');
- if(!['overview','detail'].includes(d.colorMode))throw Error('未知颜色模式');
+ if(d.show.kurtosis&&s.kurtosis!==null&&s.kurtosis!==0&&s.sigma===null)throw Error('Nonzero kurtosis requires a standard deviation to locate the mark');if(s.sigma!==null&&s.sigma<0)throw Error('Standard deviation cannot be negative');const qs=[s.low,s.q1,s.median,s.q3,s.high].filter((v):v is number=>v!==null);if(qs.some((v,i)=>i>0&&v<qs[i-1]!))throw Error('Five-number summary must be in increasing order');
+ if(!['overview','detail'].includes(d.colorMode))throw Error('Unknown color mode');
  const y=(v:number)=>d.range[0]+(v-d.domain[0])/(d.domain[1]-d.domain[0])*(d.range[1]-d.range[0]),meanY=y(s.mean),medianY=y(s.median),a=Math.min(...d.range),b=Math.max(...d.range),x=d.center,m=d.markSize;
- const histX=d.histogramCenter??x;finite(histX,d.histogramStroke??0,d.colorDensityMax??d.densityMax,d.boxWidthRatio??.75,d.meanSizeRatio??1);if((d.boxWidthRatio??.75)<=0||(d.meanSizeRatio??1)<=0)throw Error('标记比例应为正');if((d.colorDensityMax??d.densityMax)<=0||(d.histogramStroke??0)<0)throw Error('密度颜色尺度无效');
- const histogram=d.bins.map((r,i)=>{finite(r.low,r.high,r.density);if(r.high<=r.low||r.density<0||(i>0&&r.low<d.bins[i-1]!.high-1e-9))throw Error('密度箱必须非负且不重叠');const w=Math.min(1,r.density/d.densityMax)*d.halfWidth;return{x:histX-w,y:Math.min(y(r.low),y(r.high)),width:2*w,height:Math.abs(y(r.high)-y(r.low)),fill:momentDensityColor(r.density/(d.colorDensityMax??d.densityMax),d.colorMode)};});
+ const histX=d.histogramCenter??x;finite(histX,d.histogramStroke??0,d.colorDensityMax??d.densityMax,d.boxWidthRatio??.75,d.meanSizeRatio??1);if((d.boxWidthRatio??.75)<=0||(d.meanSizeRatio??1)<=0)throw Error('Mark scale must be positive');if((d.colorDensityMax??d.densityMax)<=0||(d.histogramStroke??0)<0)throw Error('Invalid density color scale');
+ const histogram=d.bins.map((r,i)=>{finite(r.low,r.high,r.density);if(r.high<=r.low||r.density<0||(i>0&&r.low<d.bins[i-1]!.high-1e-9))throw Error('Density bins must be nonnegative and nonoverlapping');const w=Math.min(1,r.density/d.densityMax)*d.halfWidth;return{x:histX-w,y:Math.min(y(r.low),y(r.high)),width:2*w,height:Math.abs(y(r.high)-y(r.low)),fill:momentDensityColor(r.density/(d.colorDensityMax??d.densityMax),d.colorMode)};});
  const line=(x1:number,y1:number,x2:number,y2:number)=>`M${x1},${y1}L${x2},${y2}`;
  const bracket=(v:number,cap:number,ratio=1,oneSided=0)=>line(x-2*m*ratio,v,x-m*ratio,v)+line(x+m*ratio,v,x+2*m*ratio,v)+line(x-2*m*ratio,v+(oneSided<0?0:-cap),x-2*m*ratio,v+(oneSided>0?0:cap))+line(x+2*m*ratio,v+(oneSided<0?0:-cap),x+2*m*ratio,v+(oneSided>0?0:cap));
  const axis=s.low!==null&&s.high!==null?line(x,y(s.low),x,y(s.high)):'';

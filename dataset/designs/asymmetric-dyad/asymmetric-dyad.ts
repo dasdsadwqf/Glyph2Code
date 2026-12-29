@@ -61,11 +61,11 @@ function readRecord(value: unknown): AsymmetricDyadRecord {
   if (!record || !Array.isArray(record.valueDomain) || record.valueDomain.length !== 2 ||
       !record.valueDomain.every(finite) || !(record.valueDomain[1] > record.valueDomain[0]) ||
       !Number.isFinite(record.valueDomain[1] - record.valueDomain[0]) ||
-      !Array.isArray(record.rows) || !record.rows.length) throw Error('双向关系图须提供递增评分域和至少一行');
+      !Array.isArray(record.rows) || !record.rows.length) throw Error('Bidirectional graph needs an increasing score range and at least one row');
   const [min, max] = record.valueDomain;
   const rows = Array.from(record.rows, pair => {
     if (!Array.isArray(pair) || pair.length !== 2 || ![pair[0], pair[1]].every(v => v === null || finite(v) && v >= min && v <= max)) {
-      throw Error('每行须提供两项评分，允许明确的未知值 null');
+      throw Error('Each row needs two scores. Use null for an explicitly unknown score');
     }
     return [pair[0], pair[1]] as const;
   });
@@ -81,8 +81,8 @@ function readLayout(value: AsymmetricDyadLayout, span: number, rowCount: number)
       !coordinate(Math.abs(centerX) + span * pixelsPerRating + barWidth) ||
       !coordinate(Math.max(Math.abs(bottomY), Math.abs(bottomY - (rowCount - 1) * rowStep)) + span * pixelsPerRating + barWidth) ||
       (axis && (![axis.top, axis.bottom].every(coordinate) || axis.top >= axis.bottom || !size(axis.width))) ||
-      (pivot && (!size(pivot.radius) || !color(pivot.color)))) throw Error('双向关系图布局尺寸无效');
-  if (![background, ink, egoColor, alterColor].every(color)) throw Error('双向关系图样式颜色无效');
+      (pivot && (!size(pivot.radius) || !color(pivot.color)))) throw Error('Invalid bidirectional graph dimensions');
+  if (![background, ink, egoColor, alterColor].every(color)) throw Error('Invalid bidirectional graph colors');
   return {frame: [frame[0], frame[1]] as const, centerX, bottomY, rowStep, pixelsPerRating, barWidth,
     background, ink, egoColor, alterColor, axis: axis ? {...axis} : undefined,
     pivot: pivot ? {...pivot} : {radius: barWidth * 0.64, color: ink}};
@@ -98,11 +98,11 @@ export function asymmetricDyadFromRecord(value: unknown, options: AsymmetricDyad
 }
 
 export function asymmetricDyadGeometry(data: AsymmetricDyadData) {
-  if (data?.inputKind !== 'record' && data?.inputKind !== 'source') throw Error('双向关系图输入类型无效');
+  if (data?.inputKind !== 'record' && data?.inputKind !== 'source') throw Error('Invalid bidirectional graph input type');
   const source = data.inputKind === 'source';
   const record = readRecord(source ? data.display : data.record);
   const settings = source ? data.display : data.options;
-  if (!settings || !modes.includes(settings.mode)) throw Error('双向关系图编码类型无效');
+  if (!settings || !modes.includes(settings.mode)) throw Error('Invalid bidirectional graph encoding');
   const {mode} = settings;
   const [min, max] = record.valueDomain;
   const span = max - min;
@@ -112,10 +112,10 @@ export function asymmetricDyadGeometry(data: AsymmetricDyadData) {
   const tilt = source ? undefined : data.options.tiltScale;
   if (angles !== undefined && (mode !== 'gestalt-seesaw' || !Array.isArray(angles) ||
       angles.length !== record.rows.length || !angles.every(angle => finite(angle) && Math.abs(angle) < 90))) {
-    throw Error('原图跷跷板须为逐行可见的有效倾角');
+    throw Error('Supply a valid visible seesaw tilt per row');
   }
   if (tilt && (!finite(tilt.degreesPerRating) || tilt.degreesPerRating < 0 ||
-      !finite(tilt.maxDegrees) || tilt.maxDegrees < 0 || tilt.maxDegrees >= 90)) throw Error('跷跷板角度尺度无效');
+      !finite(tilt.maxDegrees) || tilt.maxDegrees < 0 || tilt.maxDegrees >= 90)) throw Error('Invalid seesaw angle scale');
 
   const rows = record.rows.map(([ego, alter], index) => {
     const y = bottomY - index * rowStep;
@@ -158,7 +158,7 @@ export function asymmetricDyadGeometry(data: AsymmetricDyadData) {
   });
   const axis = mode === 'gestalt-seesaw' ? null : layout.axis ??
     {top: rows.at(-1)!.y - rowStep, bottom: bottomY + rowStep, width: layout.barWidth / 3};
-  if (axis && (!coordinate(axis.top) || !coordinate(axis.bottom))) throw Error('双向关系图轴尺寸无效');
+  if (axis && (!coordinate(axis.top) || !coordinate(axis.bottom))) throw Error('Invalid bidirectional graph axis dimensions');
   return {inputKind: data.inputKind, mode, viewBox: [0, 0, ...layout.frame] as const, rows,
     background: layout.background, centerX, ink, barWidth: layout.barWidth, axis};
 }

@@ -41,7 +41,7 @@ function statistics(input: ShotCounts) {
   if ([regionAttempts, allAttempts, madeTwo, madeThree].some(n => n !== null && (!Number.isSafeInteger(n) || n < 0)) ||
     regionAttempts !== null && (allAttempts !== null && regionAttempts > allAttempts ||
       (madeTwo ?? 0) + (madeThree ?? 0) > regionAttempts)) {
-    throw new Error('出手及命中次数必须是相容的非负整数。');
+    throw new Error('Attempts and makes must be consistent nonnegative integers.');
   }
   return {
     frequency: regionAttempts !== null && allAttempts !== null && allAttempts > 0 ? regionAttempts / allAttempts : null,
@@ -63,13 +63,13 @@ function readDisplay(variant: Variant, d: Display) {
     d.outlineWidth < 0 || d.tipRadius < 0 || !/^#[0-9a-f]{6}$/i.test(d.fill) ||
     !['increase','decrease'].includes(d.direction) ||
     variant === 'needle' && (d.bearing <= 0 || d.bearing >= 90 || d.tipRadius <= d.width/2 || d.tipRadius >= d.length)) {
-    throw new Error('纸本显示的尺寸、方向或颜色无效。');
+    throw new Error('Invalid print dimensions, direction or color.');
   }
   if (d.context && (d.context.guides.some(g => !finite(g.width) || g.width <= 0 ||
     ![2,3].includes(g.points.length) || !g.points.every(pair)) ||
     d.context.labels.some(l => !pair(l.baseline) || !finite(l.size) || l.size <= 0 ||
       !finite(l.advance) || l.advance <= 0 || typeof l.text !== 'string'))) {
-    throw new Error('图注的位置或尺寸无效。');
+    throw new Error('Invalid caption position or size.');
   }
   return d;
 }
@@ -90,16 +90,16 @@ function symbol(variant: Variant, d: Display) {
 
 export function hoopInsightGeometry(input: HoopInsightInput) {
   const {variant} = input;
-  if (variant !== 'arrowhead' && variant !== 'needle') throw new Error('未知的投篮比较图元。');
+  if (variant !== 'arrowhead' && variant !== 'needle') throw new Error('Unknown shot comparison mark.');
   if (input.inputKind === 'display-proxy') {
     const d = readDisplay(variant,input.display);
-    if (input.record !== null || !input.sourceKey) throw new Error('原图显示观察须保留记录未知。');
+    if (input.record !== null || !input.sourceKey) throw new Error('Retain unknown raw records for source observations.');
     return {...d, status:d.direction, bodyPath:symbol(variant,d), statistics:null, efficiencyKnown:null};
   }
   const options = input.options;
   if (![options.differenceReference,options.averageReference,options.efficiencyReference].every(n => finite(n) && n > 0) ||
     options.differenceReference > 1 || options.averageReference > 1 || options.efficiencyReference > 1.5) {
-    throw new Error('需要正的共同参照比例。');
+    throw new Error('Specify a positive shared reference scale.');
   }
   const before = statistics(input.record.before), after = statistics(input.record.after);
   const frequencyDelta = before.frequency === null || after.frequency === null ? null : after.frequency-before.frequency;

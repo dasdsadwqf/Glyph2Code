@@ -1,0 +1,512 @@
+{
+  "designId": "ovis",
+  "description": {
+    "label": "Ovis · Two-sided probability distribution",
+    "checkedComponent": "OvisGlyph.vue",
+    "verifiedInstances": 41,
+    "semantics": {
+      "summary": "One-sided or two-sided probability density profiles compare ocean forecast ensembles, with fill color indicating risk.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One or two distributions from an ocean forecast ensemble at a time, location or sample point along a path."
+      },
+      "fields": {
+        "data.colorMap": {
+          "evidence": "implementation",
+          "meaning": "Risk color scale used by this source.",
+          "unit": "Category"
+        },
+        "data.left.density": {
+          "evidence": "implementation",
+          "meaning": "Ordered samples and probability densities on the left. Sea level panels may use centimeters calibrated against figure axes. Other published windows use normalized coordinates.",
+          "unit": null
+        },
+        "data.left.label": {
+          "evidence": "paper",
+          "meaning": "Left-side attribute or geographic location.",
+          "unit": "Label"
+        },
+        "data.left.mean": {
+          "evidence": "implementation",
+          "meaning": "Display position of the left mean segment. When omitted, compute the mean by integrating the input density.",
+          "unit": null
+        },
+        "data.left.risk": {
+          "evidence": "inferred",
+          "meaning": "Preset risk for the left side. Most fixed instances estimate it from color.",
+          "unit": "Probability from 0 to 1"
+        },
+        "data.left.showMean": {
+          "evidence": "implementation",
+          "meaning": "Whether to draw the left mean segment.",
+          "unit": "Boolean"
+        },
+        "data.right.density": {
+          "evidence": "implementation",
+          "meaning": "Ordered samples and probability densities on the right, using the same structure as the left.",
+          "unit": null
+        },
+        "data.right.label": {
+          "evidence": "paper",
+          "meaning": "Right-side attribute or geographic location.",
+          "unit": "Label"
+        },
+        "data.right.mean": {
+          "evidence": "implementation",
+          "meaning": "Display position of the right mean segment. When omitted, compute the mean by integrating the input density.",
+          "unit": null
+        },
+        "data.right.risk": {
+          "evidence": "inferred",
+          "meaning": "Preset risk for the right side. Most fixed instances estimate it from color.",
+          "unit": "Probability from 0 to 1"
+        },
+        "data.right.showMean": {
+          "evidence": "implementation",
+          "meaning": "Whether to draw the right mean segment.",
+          "unit": "Boolean"
+        },
+        "data.riskThreshold": {
+          "evidence": "implementation",
+          "meaning": "New inputs can specify an upper-tail threshold for the distribution. Units follow sea level height or the caller's domain.",
+          "unit": null
+        },
+        "data.thresholdReference": {
+          "evidence": "observed",
+          "meaning": "Threshold reference observed on the published axis, labeled 17 in some cases using centimeters.",
+          "unit": "Centimeters in calibrated sources"
+        },
+        "source.ensembleSamples": {
+          "evidence": "unknown",
+          "meaning": "Original forecast member values, locations, times and counts of members at risk.",
+          "unit": null
+        },
+        "source.originalDensityCalibration": {
+          "evidence": "unknown",
+          "meaning": "Actual KDE parameters, physical distance calibration or exact axis transformation.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Two sides of the central axis",
+          "evidence": "paper",
+          "fields": [
+            "data.left.label",
+            "data.right.label"
+          ],
+          "mapping": "Within one window the two sides compare different attributes or locations, or mirror the distribution at a single location."
+        },
+        {
+          "channel": "Vertical values and horizontal half-width",
+          "evidence": "paper",
+          "fields": [
+            "data.left.density",
+            "data.right.density"
+          ],
+          "mapping": "The vertical axis shows variable values. On each side, horizontal distance from the centerline is proportional to that side's relative density."
+        },
+        {
+          "channel": "Vertical position of a short horizontal line",
+          "evidence": "paper",
+          "fields": [
+            "data.left.mean",
+            "data.right.mean",
+            "data.left.showMean",
+            "data.right.showMean"
+          ],
+          "mapping": "The short line marks the mean of the corresponding attribute."
+        },
+        {
+          "channel": "Area fill color",
+          "evidence": "implementation",
+          "fields": [
+            "data.left.risk",
+            "data.right.risk",
+            "data.riskThreshold",
+            "data.colorMap"
+          ],
+          "mapping": "Colors progress from green at low risk through intermediate colors to red at high risk. New records with a threshold can use the normalized upper-tail integral of a piecewise linear density."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The full chart provides context for time, sample location or critical sea level. Fixed windows retain these features for comparison with the source.",
+          "role": "Time-series layout, location markers, threshold lines and connectors"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Ovis: A Framework for Visual Analysisof Ocean Forecast Ensembles",
+          "page": 6,
+          "figure": 5
+        },
+        {
+          "paper": "Ovis: A Framework for Visual Analysisof Ocean Forecast Ensembles",
+          "page": 11,
+          "figure": 8
+        },
+        {
+          "paper": "Ovis: A Framework for Visual Analysisof Ocean Forecast Ensembles",
+          "page": 12,
+          "figure": 10
+        },
+        {
+          "paper": "Visual analysis of uncertainties in ocean forecasts for planning and operation of off-shore structures",
+          "page": 1,
+          "figure": 1
+        },
+        {
+          "paper": "Visual analysis of uncertainties in ocean forecasts for planning and operation of off-shore structures",
+          "page": 4,
+          "figure": 5
+        }
+      ]
+    }
+  },
+  "variants": {
+    "eddy-classification": {
+      "contract": {
+        "design": "ovis",
+        "options": {},
+        "example": {
+          "left": {
+            "density": [
+              [
+                -0.9912779638207264,
+                5.142480649377352
+              ],
+              [
+                -0.9698197445090816,
+                1.9793241054270834
+              ],
+              [
+                -0.9370250089899411,
+                4.194451704525709
+              ],
+              [
+                -0.916256350980463,
+                3.345981056274056
+              ],
+              [
+                -0.7301908970346082,
+                2.515991096657045
+              ],
+              [
+                -0.5664709634583499,
+                1.3310911960559757
+              ],
+              [
+                -0.5626633830704107,
+                0.06412141342562862
+              ],
+              [
+                -0.49607608551783433,
+                5.273954898971943
+              ],
+              [
+                -0.4406700438993625,
+                2.6279052987284675
+              ],
+              [
+                -0.43823680323263137,
+                0.23989467394721875
+              ],
+              [
+                -0.4092180050970802,
+                0.25959404328961816
+              ]
+            ],
+            "halfWidth": 27.955036109284034
+          },
+          "right": {
+            "density": [
+              [
+                -0.9265423044776491,
+                5.470585508458891
+              ],
+              [
+                -0.9059050701532246,
+                4.474427558686224
+              ],
+              [
+                -0.5196392551231179,
+                1.7081968715967573
+              ],
+              [
+                -0.4107894651151851,
+                2.7086550835402714
+              ],
+              [
+                -0.1241539504342708,
+                3.160937645354365
+              ]
+            ],
+            "halfWidth": 68.29707327843536
+          },
+          "eddyClassifications": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        "encoding": "One panel shows two distributions from an ocean forecast ensemble at the same location and time. The left shows distance to the nearest eddy center and the right shows sea surface height.\nSet vertical position by normalized distance. Within the half-width normalize density to the peak on this side. Mark the integrated mean with a horizontal line.\nSet vertical position by normalized height. Within the half-width normalize density to the peak on this side. Mark the integrated mean with a horizontal line.\nDivide the number of true values by the member count to obtain local risk. Compute it once and fill both halves from the same green–yellow–red scale.\nShare a vertical centerline and frame. Use white background, thin light gray edges and neutral dark gray mean lines. Do not interpret the normalized vertical coordinates on both sides as sharing a physical unit.\nAdditional rendering rules. Space the RGB sequence evenly from the first to the last entry over risk probabilities 0 to 1. Interpolate each channel linearly between adjacent stops, round to the nearest integer and clamp out-of-range values to the nearest endpoint. Fixed calibration {\"rgb\":[[0,104,55],[26,152,80],[102,189,99],[166,217,106],[217,239,139],[255,255,191],[254,224,139],[253,174,97],[244,109,67],[215,48,39],[165,0,38]]}\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":72.5,\"domain\":[-1,0],\"range\":[375,0],\"meanStrokeWidth\":3}. The public example uses viewBox 0 0 199 375. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"left\": { \"density\": Array<[number, number]>; \"halfWidth\": number }; \"right\": { \"density\": Array<[number, number]>; \"halfWidth\": number }; \"eddyClassifications\": Array<false | true> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { left: { density: [number,number][]; halfWidth: number }; right: { density: [number,number][]; halfWidth: number }; eddyClassifications: boolean[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"On each side, the x-coordinates of the probability density function (PDF) must increase strictly and all sampled densities must be positive. Require at least one classified member.\",\"fields\":{\"eddyClassifications\":{\"items\":{\"type\":\"enum\",\"values\":[false,true]},\"maxItems\":50,\"minItems\":1,\"type\":\"array\"},\"left\":{\"fields\":{\"density\":{\"increasingKey\":0,\"items\":{\"items\":[{\"max\":0,\"min\":-1,\"type\":\"number\"},{\"max\":6,\"min\":0.05,\"type\":\"number\"}],\"type\":\"tuple\"},\"maxItems\":20,\"minItems\":2,\"type\":\"array\"},\"halfWidth\":{\"max\":70,\"min\":18,\"type\":\"number\"}},\"type\":\"object\"},\"right\":{\"fields\":{\"density\":{\"increasingKey\":0,\"items\":{\"items\":[{\"max\":0,\"min\":-1,\"type\":\"number\"},{\"max\":6,\"min\":0.05,\"type\":\"number\"}],\"type\":\"tuple\"},\"maxItems\":20,\"minItems\":2,\"type\":\"array\"},\"halfWidth\":{\"max\":70,\"min\":18,\"type\":\"number\"}},\"type\":\"object\"}},\"states\":{\"empty\":\"An empty PDF or classification group is undefined.\",\"missing\":\"All top-level fields are required.\",\"null\":\"Do not interpret unknown classifications as false. This task supplies complete records only.\",\"zero\":\"If no flags are true, risk is 0. Still draw both density profiles.\"}},\"fields\":{\"eddyClassifications\":{\"meaning\":\"Externally assigned eddy flags per member at one location and time. true denotes an eddy.\",\"unit\":\"Boolean per member\"},\"left\":{\"meaning\":\"Density of ensemble members' distances to the nearest eddy center and displayed half-width at the same location and time.\",\"unit\":\"Normalized distance, relative density and SVG display units\"},\"right\":{\"meaning\":\"Sea surface height density and displayed half-width at the same location and time.\",\"unit\":\"Normalized height, relative density and SVG display units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "left": {
+            "type": "object",
+            "fields": {
+              "density": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 20,
+                "increasingKey": 0,
+                "items": {
+                  "type": "tuple",
+                  "items": [
+                    {
+                      "type": "number",
+                      "min": -1,
+                      "max": 0
+                    },
+                    {
+                      "type": "number",
+                      "min": 0.05,
+                      "max": 6
+                    }
+                  ]
+                }
+              },
+              "halfWidth": {
+                "type": "number",
+                "min": 18,
+                "max": 70
+              }
+            }
+          },
+          "right": {
+            "type": "object",
+            "fields": {
+              "density": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 20,
+                "increasingKey": 0,
+                "items": {
+                  "type": "tuple",
+                  "items": [
+                    {
+                      "type": "number",
+                      "min": -1,
+                      "max": 0
+                    },
+                    {
+                      "type": "number",
+                      "min": 0.05,
+                      "max": 6
+                    }
+                  ]
+                }
+              },
+              "halfWidth": {
+                "type": "number",
+                "min": 18,
+                "max": 70
+              }
+            }
+          },
+          "eddyClassifications": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "enum",
+              "values": [
+                false,
+                true
+              ]
+            }
+          }
+        },
+        "constraints": "On each side, the x-coordinates of the probability density function (PDF) must increase strictly and all sampled densities must be positive. Require at least one classified member.",
+        "states": {
+          "zero": "If no flags are true, risk is 0. Still draw both density profiles.",
+          "null": "Do not interpret unknown classifications as false. This task supplies complete records only.",
+          "missing": "All top-level fields are required.",
+          "empty": "An empty PDF or classification group is undefined."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "281638b43de0-p006-0b9b02eeca:1",
+        "referenceSource": {
+          "id": "281638b43de0-p006-0b9b02eeca:1",
+          "paper": "Ovis: A Framework for Visual Analysisof Ocean Forecast Ensembles",
+          "page": 6,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          219,
+          31,
+          343,
+          265
+        ],
+        "bundle": "bundles/ef7f31cb7db0553cbb0fbd97f70d521ca69a63cc7da52ea7feb51ed789530497.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ovis",
+          "style": {
+            "data": {
+              "frame": [
+                199,
+                375
+              ],
+              "center": 72.5,
+              "domain": [
+                -1,
+                0
+              ],
+              "range": [
+                375,
+                0
+              ],
+              "strokeWidth": 0,
+              "meanStrokeWidth": 3
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "005ba913294da7e98a056aaed6d028d4e89624b75f34deaf8913179f41b47981",
+        "imageSHA256": "c2386fc9977a7c472fa07a6530fdbd3f0dae6bc6d34eb03fc91f2c349f587b0e"
+      }
+    },
+    "sea-level-threshold": {
+      "contract": {
+        "design": "ovis-sea-level-threshold",
+        "options": {},
+        "example": {
+          "densityCm": [
+            [
+              -50.3796864510149,
+              5.102798293019474
+            ],
+            [
+              -45.00771436081827,
+              4.31122430920326
+            ],
+            [
+              -33.549988521827146,
+              4.400348551548042
+            ],
+            [
+              -10.535904391867817,
+              0.47724362790594554
+            ],
+            [
+              -1.9182538271414131,
+              3.153617389559275
+            ]
+          ],
+          "criticalSeaLevelCm": -23.031768733827846
+        },
+        "encoding": "One panel shows the sea surface height distribution of an ocean forecast ensemble at a selected location and time.\nSet vertical position by height. Density relative to its peak sets the mirrored half-widths. Mark the integrated mean with a horizontal line.\nIntegrate the supplied piecewise linear density. Divide its integral above the threshold by the full integral to get the risk used for the common color. Risk is 0 above the upper limit of the support and 1 below the lower limit.\nMirror the same distribution about a common vertical centerline. Fix the half-width at 30.7 SVG units on white and omit neighboring time points.\nAdditional rendering rules. Space the RGB sequence evenly from the first to the last entry over risk probabilities 0 to 1. Interpolate each channel linearly between adjacent stops, round to the nearest integer and clamp out-of-range values to the nearest endpoint. Fixed calibration {\"rgb\":[[4,110,58],[6,117,62],[10,125,64],[12,132,69],[15,138,73],[23,146,76],[28,152,80],[39,158,82],[52,164,85],[64,170,87],[76,176,90],[87,181,93],[99,187,98],[110,191,99],[119,194,100],[129,197,102],[139,200,103],[149,203,104],[158,206,104],[167,209,108],[175,212,113],[183,215,119],[190,218,124],[198,222,129],[206,225,133],[214,228,139],[220,231,146],[226,234,153],[231,236,162],[237,239,169],[242,242,177],[247,245,185],[250,246,187],[251,247,180],[252,244,171],[254,239,162],[253,234,155],[254,230,148],[253,224,142],[254,218,135],[254,210,129],[255,204,122],[254,197,115],[253,188,109],[251,181,102],[250,172,96],[249,163,92],[248,153,88],[247,143,83],[245,133,78],[244,123,73],[244,113,69],[240,103,64],[236,95,60],[232,85,56],[228,76,51],[223,69,47],[219,59,41],[213,49,39],[206,40,40],[199,33,40],[191,31,40],[183,31,41],[175,31,40],[168,30,41]]}\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":32.5,\"domain\":[-62.001461,68.097754],\"range\":[137,0],\"meanStrokeWidth\":1.3,\"meanColor\":\"#404041\"}. The public example uses viewBox 0 0 72 137. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"densityCm\": Array<[number, number]>; \"criticalSeaLevelCm\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { densityCm: [number,number][]; criticalSeaLevelCm: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Height samples increase strictly with positive densities. Supply a finite threshold in centimeters, possibly outside the support.\",\"fields\":{\"criticalSeaLevelCm\":{\"max\":70,\"min\":-70,\"type\":\"number\"},\"densityCm\":{\"increasingKey\":0,\"items\":{\"items\":[{\"max\":60,\"min\":-60,\"type\":\"number\"},{\"max\":6,\"min\":0.05,\"type\":\"number\"}],\"type\":\"tuple\"},\"maxItems\":20,\"minItems\":2,\"type\":\"array\"}},\"states\":{\"empty\":\"An empty PDF is undefined.\",\"missing\":\"Require both fields.\",\"null\":\"Sample only complete distributions with explicit threshold heights.\",\"zero\":\"0 cm is a valid height and threshold.\"}},\"fields\":{\"criticalSeaLevelCm\":{\"meaning\":\"Sea surface height cutoff for exceedance probability.\",\"unit\":\"Centimeters\"},\"densityCm\":{\"meaning\":\"One sampled sea surface height density at a given location and time.\",\"unit\":\"Centimeters and relative density\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "densityCm": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 20,
+            "increasingKey": 0,
+            "items": {
+              "type": "tuple",
+              "items": [
+                {
+                  "type": "number",
+                  "min": -60,
+                  "max": 60
+                },
+                {
+                  "type": "number",
+                  "min": 0.05,
+                  "max": 6
+                }
+              ]
+            }
+          },
+          "criticalSeaLevelCm": {
+            "type": "number",
+            "min": -70,
+            "max": 70
+          }
+        },
+        "constraints": "Height samples increase strictly with positive densities. Supply a finite threshold in centimeters, possibly outside the support.",
+        "states": {
+          "zero": "0 cm is a valid height and threshold.",
+          "null": "Sample only complete distributions with explicit threshold heights.",
+          "missing": "Require both fields.",
+          "empty": "An empty PDF is undefined."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "281638b43de0-p006-0b9b02eeca:1",
+        "referenceSource": {
+          "id": "d7002d7c1572-p004-5b9d7a2630:1",
+          "paper": "Visual analysis of uncertainties in ocean forecasts for planning and operation of off-shore structures",
+          "page": 4,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          75,
+          68,
+          119,
+          153
+        ],
+        "bundle": "bundles/a420f9f32af02e1dd76b811f65ef469e7e95de3cc15b172768fbaa1d969bacef.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ovis-sea-level-threshold",
+          "style": {
+            "data": {
+              "frame": [
+                72,
+                137
+              ],
+              "center": 32.5,
+              "domain": [
+                -62.00146107516763,
+                68.09775385775313
+              ],
+              "range": [
+                137,
+                0
+              ],
+              "strokeWidth": 0,
+              "meanStrokeWidth": 1.3,
+              "meanColor": "#404041",
+              "colorMap": "ocean-forecast"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "9b2726ae1b1eaad84196ecfc019d60b9a4c5aab0556c3be5841a1aca4835ce72",
+        "imageSHA256": "d23793fd9bfb96637b4d6bd90644460af9886c2b8c1c437a84a424389c1d5545"
+      }
+    }
+  }
+}

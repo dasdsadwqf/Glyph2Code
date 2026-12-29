@@ -1,0 +1,231 @@
+{
+  "designId": "maico-pitch-strip",
+  "description": {
+    "label": "MAICO · Pitch class timeline",
+    "checkedComponent": "MaicoMusicGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Show pitch classes and relative durations along a horizontal phrase timeline.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A generated phrase's pitch class summary over time in a retrieval and selection workflow."
+      },
+      "fields": {
+        "bands[][0]": {
+          "evidence": "observed",
+          "meaning": "Pitch class index obtained by matching the source strip to the categorical palette.",
+          "unit": "Index 0–11"
+        },
+        "bands[][1]": {
+          "evidence": "observed",
+          "meaning": "Normalized horizontal start of a color segment.",
+          "unit": "Position 0–1"
+        },
+        "bands[][2]": {
+          "evidence": "observed",
+          "meaning": "Normalized horizontal end of a color segment.",
+          "unit": "Position 0–1"
+        },
+        "originalAbsolutePitch": {
+          "evidence": "unknown",
+          "meaning": "Actual MIDI pitches, octaves and absolute pitch reference.",
+          "unit": null
+        },
+        "originalSample": {
+          "evidence": "unknown",
+          "meaning": "Original reproducible sample and generative model configuration.",
+          "unit": null
+        },
+        "originalTiming": {
+          "evidence": "unknown",
+          "meaning": "Original note event times, beats, tempo and time signature.",
+          "unit": null
+        },
+        "palette": {
+          "evidence": "implementation",
+          "meaning": "Display colors matching the 12 pitch class slots.",
+          "unit": "RGB"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Horizontal position and span",
+          "evidence": "observed",
+          "fields": [
+            "bands[][1]",
+            "bands[][2]"
+          ],
+          "mapping": "Use start and end fractions to generate contiguous time segments. Width represents relative duration in the screenshot."
+        },
+        {
+          "channel": "Hue",
+          "evidence": "implementation",
+          "fields": [
+            "bands[][0]",
+            "palette"
+          ],
+          "mapping": "Choose color by pitch class index. Same-colored segments cannot reveal repeated attacks or octaves within a pitch class."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Clustering positions, sample selection frames and workflow arrows lie outside the strip crop.",
+          "role": "External interface in the same figure"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+          "page": 5,
+          "figure": 3,
+          "pdfSha256": "d29387e098750a9abec52b889919c230957f3c58c8905f53daa3d1c023aa1053"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "maico-pitch-strip",
+        "options": {},
+        "example": {
+          "bands": [
+            [
+              9,
+              0.0,
+              0.1389
+            ],
+            [
+              2,
+              0.1389,
+              0.2778
+            ],
+            [
+              0,
+              0.2778,
+              0.3981
+            ],
+            [
+              5,
+              0.3981,
+              0.463
+            ],
+            [
+              2,
+              0.463,
+              0.5278
+            ],
+            [
+              4,
+              0.5278,
+              0.6759
+            ],
+            [
+              2,
+              0.6759,
+              0.8056
+            ],
+            [
+              0,
+              0.8056,
+              0.9259
+            ],
+            [
+              7,
+              0.9259,
+              1.0
+            ]
+          ]
+        },
+        "encoding": "ColorGraph in Fig. 3 shows a monophonic melody. The first value is one of twelve pitch classes (MIDI pitch mod 12). Fill each segment from the authors' 12-color lookup table. Normalized onset and end set the left and right boundaries. Segments span the full height and do not encode absolute octave. For pitch classes 0–11 use #bf4040, #bf6740, #a47437, #bfa640, #adb23b, #76a136, #40bf9a, #40bfb5, #409dbf, #5e40bf, #9440bf, #bf40be in order. Leave rests white. The public example estimates pitch classes and normalized times from published color blocks and boundaries. The original MIDI file and time units are unknown.\nScope. Fig. 3 places this strip among monophonic glyphs. The authors' ColorGraph selects color by note pitch modulo twelve and sets each rectangle's horizontal position and width by note onset and end. Fixed colors come from the authors' colormap12. Public intervals are estimated from color transitions in the figure.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"palette\":[\"#bf4040\",\"#bf6740\",\"#a47437\",\"#bfa640\",\"#adb23b\",\"#76a136\",\"#40bf9a\",\"#40bfb5\",\"#409dbf\",\"#5e40bf\",\"#9440bf\",\"#bf40be\"]}. The public example uses viewBox 0 0 100 100. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"bands\": Array<[number, number, number]> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: MaicoMusic<pitch-strip>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"For a single melody, pitch%12 is precomputed. Require 0≤start<end≤1. Color segments must be ordered by increasing onset and must not overlap. Gaps denote rests.\",\"fields\":{\"bands\":{\"items\":{\"items\":[{\"max\":11,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"maxItems\":36,\"minItems\":0,\"type\":\"array\"}},\"referenceGuard\":\"maico-pitch-strip\",\"states\":{\"empty\":\"An empty array gives a blank strip.\",\"missing\":\"Supply bands.\",\"null\":\"Reject null intervals and incomplete tuples.\",\"zero\":\"Pitch class zero and start zero are valid. Intervals require positive length.\"}},\"fields\":{\"bands\":{\"meaning\":\"Color segments with pitch class, start fraction and end fraction.\",\"unit\":\"Classes 0–11 and time fractions 0–1\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "bands": {
+            "type": "array",
+            "items": {
+              "type": "tuple",
+              "items": [
+                {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 11
+                },
+                {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                },
+                {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                }
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 36
+          }
+        },
+        "states": {
+          "zero": "Pitch class zero and start zero are valid. Intervals require positive length.",
+          "null": "Reject null intervals and incomplete tuples.",
+          "missing": "Supply bands.",
+          "empty": "An empty array gives a blank strip."
+        },
+        "constraints": "For a single melody, pitch%12 is precomputed. Require 0≤start<end≤1. Color segments must be ordered by increasing onset and must not overlap. Gaps denote rests.",
+        "referenceGuard": "maico-pitch-strip"
+      },
+      "reference": {
+        "frozenAnchor": "d29387e09875-p005-bd9cb9360b:2",
+        "referenceSource": {
+          "id": "d29387e09875-p005-bd9cb9360b:2",
+          "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+          "page": 5,
+          "figure": 3,
+          "panel": "time band in workflow example"
+        },
+        "referenceRectangle": [
+          587.169,
+          69.252,
+          633.958,
+          122.584
+        ],
+        "bundle": "bundles/587245221090eefd83d72e3085da52096d90f426e188bfeadc1a74b99901e223.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "maico-pitch-strip",
+          "style": {
+            "data": {
+              "mode": "pitch-strip",
+              "palette": [
+                "#bf4040",
+                "#bf6740",
+                "#a47437",
+                "#bfa640",
+                "#adb23b",
+                "#76a136",
+                "#40bf9a",
+                "#40bfb5",
+                "#409dbf",
+                "#5e40bf",
+                "#9440bf",
+                "#bf40be"
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "9ba98bc87ef1af57497a86ea9942a1fbb0125e1096220c3d9c1b78395b6f4e92",
+        "imageSHA256": "c10c093031cb14a91d8faf46cfb5d226f6dbbab6b169c21184531430f936c9c8"
+      }
+    }
+  }
+}

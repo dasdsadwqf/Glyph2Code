@@ -14,21 +14,21 @@ const rgb=(v:unknown):v is string=>typeof v==='string'&&/^#[\da-f]{6}$/i.test(v)
 
 /** Case 1 only. The block and supplied frame define a real 3×3 tensor, not a drawing path. */
 export function basePlaneTensor(r:BasePlaneRecord,o:BasePlaneOptions){
- if(!r||typeof r.tensorId!=='string'||!r.tensorId.trim()||!Array.isArray(r.baseMatrix)||r.baseMatrix.length!==2||r.baseMatrix.some(row=>!Array.isArray(row)||row.length!==2||!row.every(finite))||!finite(r.axialValue)||!Array.isArray(r.planeFrame)||r.planeFrame.length!==2||!r.planeFrame.every(vec)||!vec(r.axialDirection))throw Error('须给出张量ID、有限2×2块、正交平面基、单位特征轴和实特征值；缺失不当0');
- if(!o||!['raw','unit-frobenius'].includes(o.scaleMode)||!finite(o.sharpness)||o.sharpness<=0||typeof o.eigensticks!=='boolean')throw Error('须明确raw或unit-frobenius、正sharpness和eigensticks');
+ if(!r||typeof r.tensorId!=='string'||!r.tensorId.trim()||!Array.isArray(r.baseMatrix)||r.baseMatrix.length!==2||r.baseMatrix.some(row=>!Array.isArray(row)||row.length!==2||!row.every(finite))||!finite(r.axialValue)||!Array.isArray(r.planeFrame)||r.planeFrame.length!==2||!r.planeFrame.every(vec)||!vec(r.axialDirection))throw Error('Provide tensor ID, finite 2×2 block, orthonormal plane basis, unit eigenaxis and real eigenvalues. Missing entries cannot count as 0');
+ if(!o||!['raw','unit-frobenius'].includes(o.scaleMode)||!finite(o.sharpness)||o.sharpness<=0||typeof o.eigensticks!=='boolean')throw Error('Specify raw or unit-frobenius, positive sharpness and eigensticks');
  const [u,v]=r.planeFrame,rawAxis=r.axialDirection;
- if([u,v,rawAxis].some(p=>Math.abs(Math.hypot(...p)-1)>1e-8)||Math.abs(dot3(u,v))>1e-8)throw Error('平面基须正交且全部方向须为单位向量');
- const n=cross(u,v),det=dot3(n,rawAxis);if(Math.abs(det)<1e-6)throw Error('特征轴须独立于平面，近奇异基不能安全还原张量');
+ if([u,v,rawAxis].some(p=>Math.abs(Math.hypot(...p)-1)>1e-8)||Math.abs(dot3(u,v))>1e-8)throw Error('Plane basis must be orthogonal and all directions unit length');
+ const n=cross(u,v),det=dot3(n,rawAxis);if(Math.abs(det)<1e-6)throw Error('Eigenaxis must be independent of the plane. A nearly singular basis prevents reliable tensor reconstruction');
  // Canonical axis orientation prevents arbitrary eigenvector signs changing colours or meshes.
  const sign=rawAxis.find(x=>Math.abs(x)>1e-12)!<0?-1:1,axis=times(rawAxis,sign);
  const P=[u,v,axis],den=dot3(n,axis),inverse=[times(cross(v,axis),1/den),times(cross(axis,u),1/den),times(n,1/den)];
  const maximum=Math.max(...r.baseMatrix.flat().map(Math.abs),Math.abs(r.axialValue));
  const scalar=maximum||1,B=r.baseMatrix.map(row=>row.map(x=>x/scalar)) as [[number,number],[number,number]],z=r.axialValue/scalar;
  const block=[[...B[0],0],[...B[1],0],[0,0,z]],scaled=Array.from({length:3},(_,i)=>Array.from({length:3},(_,j)=>P.reduce((s,p,k)=>s+p[i]!*block[k]!.reduce((t,b,l)=>t+b*inverse[l]![j]!,0),0)));
- const norm=Math.hypot(...scaled.flat()),matrix=scaled.map(row=>row.map(x=>Object.is(x*scalar,-0)?0:x*scalar));if(matrix.flat().some(x=>!Number.isFinite(x)))throw Error('张量矩阵超出双精度表示范围');
- const factor=norm>0?1/norm:0,scale=o.scaleMode==='raw'?scalar*norm:1;if(!Number.isFinite(scale))throw Error('raw尺度超出双精度表示范围');
+ const norm=Math.hypot(...scaled.flat()),matrix=scaled.map(row=>row.map(x=>Object.is(x*scalar,-0)?0:x*scalar));if(matrix.flat().some(x=>!Number.isFinite(x)))throw Error('Tensor matrix exceeds double precision range');
+ const factor=norm>0?1/norm:0,scale=o.scaleMode==='raw'?scalar*norm:1;if(!Number.isFinite(scale))throw Error('raw scale exceeds double precision range');
  const [a,b]=B[0],[c,d]=B[1],detB=a*d-b*c,trace=a+d,discriminant=(a-d)**2+4*b*c,lambda12=trace/2;
- if(norm&&(!(detB>0)||discriminant>=0&&lambda12*z>0))throw Error('本组件仅支持可逆同号或复共轭平面块与异号/零特征轴；SPD或奇异平面另用对应组件');
+ if(norm&&(!(detB>0)||discriminant>=0&&lambda12*z>0))throw Error('Only invertible same-sign or complex conjugate plane blocks with opposite-sign or zero eigenaxes are supported. Use separate components for SPD or singular planes');
  const gamma=norm?Math.atan2(c-b,a+d):0,cos=Math.cos(gamma),sin=Math.sin(gamma),h11=cos*a+sin*c,h12=cos*b+sin*d,h22=-sin*b+cos*d;
  const sigma1=norm?(h11+h22+Math.hypot(h11-h22,2*h12))/2:0,ratio=sigma1?detB/sigma1**2:0,orientation=Math.atan2(2*h12,h11-h22)/2;
  const shape=norm?generalTensor2d(gamma*180/Math.PI,.5+ratio/(1+ratio*ratio),orientation*180/Math.PI):{outline:[],regime:'ellipse' as const};
@@ -48,7 +48,7 @@ export type BasePlaneGeometry=ReturnType<typeof basePlaneTensor>;
 export interface BasePlaneLayer{color:'front'|'back'|'cap';positions:BasePlaneVec[];normals:BasePlaneVec[];triangles:number[][]}
 /** A rational tensor-product patch reduces to A(v)*base(u)+B(v)*pole. */
 export function basePlaneMesh(g:BasePlaneGeometry,levels=24){
- const layers:BasePlaneLayer[]=[];if(g.status==='zero')return{layers,sticks:g.sticks};if(!Number.isInteger(levels)||levels<2)throw Error('曲面层数须为至少2的整数');
+ const layers:BasePlaneLayer[]=[];if(g.status==='zero')return{layers,sticks:g.sticks};if(!Number.isInteger(levels)||levels<2)throw Error('Surface layer count must be an integer of at least 2');
  const N=g.outline.length,k=Math.SQRT1_2;
  for(const side of [-1,1]){
   const pole=times(g.axis,side*g.axialValue),physicalSign=Math.sign(dot3(g.normal,g.axis))*side*(Math.sign(g.axialValue)||1),ranges=g.colorCut<1?[[0,g.colorCut],[g.colorCut,1]]:[[0,1]];
@@ -69,6 +69,6 @@ export function basePlaneMesh(g:BasePlaneGeometry,levels=24){
 }
 export function basePlaneFromRecord(base:BasePlaneData,record:BasePlaneRecord,options:BasePlaneOptions):BasePlaneData{basePlaneTensor(record,options);return{...base,inputKind:'record',record:structuredClone(record),options:structuredClone(options)};}
 export function basePlaneData(d:BasePlaneData){
- if(!d||!['display-proxy','record'].includes(d.inputKind)||!Array.isArray(d.frame)||d.frame.length!==2||d.frame.some(x=>!finite(x)||x<=0)||!Array.isArray(d.center)||d.center.length!==2||!d.center.every(finite)||![d.scale,d.yaw,d.pitch,d.roll,d.ambient,d.diffuse,d.specular,d.shininess,d.stickWidth,d.softness].every(finite)||d.scale<=0||Math.min(d.ambient,d.diffuse,d.specular,d.shininess,d.stickWidth,d.softness)<0||!vec(d.light)||Math.hypot(...d.light)<1e-10||!Array.isArray(d.palette)||d.palette.length!==4||!d.palette.every(rgb)||!rgb(d.stickColor))throw Error('张量画布、摄像、光照、明确RGB色表或材质无效');
- const r=d.inputKind==='record'?d.record:d.tensor,o=d.inputKind==='record'?d.options:d.displayOptions;if(!r||!o)throw Error('缺失的原始张量或尺度选项不能用显示估计填补');return basePlaneTensor(r,o);
+ if(!d||!['display-proxy','record'].includes(d.inputKind)||!Array.isArray(d.frame)||d.frame.length!==2||d.frame.some(x=>!finite(x)||x<=0)||!Array.isArray(d.center)||d.center.length!==2||!d.center.every(finite)||![d.scale,d.yaw,d.pitch,d.roll,d.ambient,d.diffuse,d.specular,d.shininess,d.stickWidth,d.softness].every(finite)||d.scale<=0||Math.min(d.ambient,d.diffuse,d.specular,d.shininess,d.stickWidth,d.softness)<0||!vec(d.light)||Math.hypot(...d.light)<1e-10||!Array.isArray(d.palette)||d.palette.length!==4||!d.palette.every(rgb)||!rgb(d.stickColor))throw Error('Invalid tensor canvas, camera, lighting, RGB palette or material');
+ const r=d.inputKind==='record'?d.record:d.tensor,o=d.inputKind==='record'?d.options:d.displayOptions;if(!r||!o)throw Error('Do not substitute display estimates for missing raw tensors or scale options');return basePlaneTensor(r,o);
 }

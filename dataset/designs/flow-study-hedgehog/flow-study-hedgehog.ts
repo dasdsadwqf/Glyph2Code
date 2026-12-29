@@ -33,20 +33,20 @@ function verifyDisplay(d:Display, variant:Style) {
     variant==='taper' && (!t||![t.rampStart,t.rampPower,t.brightEnd,t.crossfall].every(finite)||
       t.rampStart<0||t.rampStart>=255||t.rampPower<=0||t.brightEnd<=0||t.brightEnd>1||t.crossfall<=0)||
     p && (!tuple(p.rect,4)||p.rect[2]<=0||p.rect[3]<=0||!/^#[0-9a-f]{6}$/i.test(p.color))) {
-    throw new Error('流向图元的原位几何或渐变参数无效。');
+    throw new Error('Invalid in-place geometry or gradient for the flow direction mark.');
   }
 }
 
 function projectRecord(input:Extract<FlowStudyHedgehogInput,{inputKind:'record'}>) {
   const {vector,equalizedMagnitude}=input.record;
   const {size}=input.options;
-  if (size!=='fixed' && size!=='logarithmic') throw new Error('未知的图元长度选项。');
+  if (size!=='fixed' && size!=='logarithmic') throw new Error('Unknown mark length option.');
   if (equalizedMagnitude!==null && (!finite(equalizedMagnitude)||equalizedMagnitude<1||equalizedMagnitude>1000)) {
-    throw new Error('研究尺度要求已均衡的速度在 1 到 1000 之间。');
+    throw new Error('The study scale requires equalized speeds between 1 and 1000.');
   }
-  if (vector!==null && !tuple(vector,2)) throw new Error('需要二维速度向量或空值。');
+  if (vector!==null && !tuple(vector,2)) throw new Error('Provide a two-dimensional velocity vector or null.');
   const norm=vector===null?null:Math.hypot(...vector);
-  if (norm!==null && !finite(norm)) throw new Error('速度绝对值超出可表示范围。');
+  if (norm!==null && !finite(norm)) throw new Error('Absolute speed exceeds the representable range.');
   const angle=vector===null||norm===0?0:-Math.atan2(vector[1],vector[0])*180/Math.PI;
   const state:State = vector===null?'unknown':norm===0?'zero':
     size==='logarithmic'&&equalizedMagnitude===null?'unknown-magnitude':'ready';
@@ -61,10 +61,10 @@ function projectRecord(input:Extract<FlowStudyHedgehogInput,{inputKind:'record'}
 
 export function flowStudyHedgehogGeometry(input:FlowStudyHedgehogInput) {
   const variant=input.variant;
-  if (variant!=='pin'&&variant!=='arrow'&&variant!=='taper') throw new Error('未知的流向图元形态。');
+  if (variant!=='pin'&&variant!=='arrow'&&variant!=='taper') throw new Error('Unknown flow mark shape.');
   const result=input.inputKind==='record'?projectRecord(input):{d:input.display,norm:null,state:'ready' as const};
   const {d}=result;
-  if (input.inputKind==='display-proxy' && (input.record!==null||!input.sourceKey)) throw new Error('原图速度向量应为空。');
+  if (input.inputKind==='display-proxy' && (input.record!==null||!input.sourceKey)) throw new Error('Source velocity vectors must be empty.');
   verifyDisplay(d,variant);
   const {taper,length}=d;
   const rampStops=taper ? Array.from({length:8},(_,i)=>{

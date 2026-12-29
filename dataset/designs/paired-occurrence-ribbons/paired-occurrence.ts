@@ -63,7 +63,7 @@ function quadraticTail(x: number, y: number, amount: number, side: Side, categor
 export function pairedOccurrenceGeometry(data: PairedOccurrenceData) {
   if (!data || !['display-proxy','record'].includes(data.inputKind) || !pair(data.frame) ||
       data.frame.some(v => v <= 0 || v > 4096)) {
-    throw new Error('配对流带需要独立画布和明确的记录类型');
+    throw new Error('Paired flow ribbons require an independent canvas and explicit record type');
   }
   const o = data.layout;
   const aspect = o?.tailAspect ?? 1;
@@ -73,19 +73,19 @@ export function pairedOccurrenceGeometry(data: PairedOccurrenceData) {
       o.tailRadius <= 0 || o.tailRadius > 4*Math.max(...data.frame) || !validNumber(aspect) || aspect < .2 || aspect > 4 ||
       o.right-o.left <= 2*o.barWidth || o.tailAngle <= 0 || o.tailAngle >= 90 ||
       !Array.isArray(o.palette) || o.palette.length !== 3 || o.palette.some(v => !/^#[0-9a-f]{6}$/i.test(v))) {
-    throw new Error('配对流带布局或色表无效');
+    throw new Error('Invalid paired flow ribbon layout or color palette');
   }
   const record = data.record;
-  if (record === null && data.inputKind === 'display-proxy') throw new Error('显示代理需要可见比例');
+  if (record === null && data.inputKind === 'display-proxy') throw new Error('Display proxy requires a visible proportion');
   if (record !== null && (!record || !matrix(record.paired) || !matrix(record.unpaired) ||
       [...record.paired.flat(),...record.unpaired.flat()].some(v=>v<0))) {
-    throw new Error('配对和未配对量需要有限、非负的 2×2 数值');
+    throw new Error('Paired and unpaired quantities require finite nonnegative 2×2 values');
   }
   const bars: { side: Side; category: Category; x: number; y: number; height: number }[] = [];
   const links: { from: Category; to: Category; yLeft: number; yRight: number; height: number; points: string }[] = [];
   const caps: { side: Side; category: Category; path: string }[] = [];
   const inset = o.quadraticTails?.linkInset ?? o.barWidth;
-  if (!validNumber(inset) || inset <= 0 || inset > o.barWidth) throw new Error('配对流带的连接位置超出端点条');
+  if (!validNumber(inset) || inset <= 0 || inset > o.barWidth) throw new Error('Paired flow ribbon connection extends beyond endpoint bar');
   const bounds = [o.left+inset,o.right-inset];
   const capLength = (bounds[1] - bounds[0]) * .15;
   const tailAngle = o.tailAngle * Math.PI / 180;
@@ -109,7 +109,7 @@ export function pairedOccurrenceGeometry(data: PairedOccurrenceData) {
       if (!Number.isFinite(height) || (height > 0 && y+height === y) || y+height>data.frame[1] ||
           (a>0 && first===0) || (b>0 && second===0) ||
           (record.unpaired[side][category]>0 && unpaired===0)) {
-        throw new Error('配对流带比例超出画布或数值精度');
+        throw new Error('Paired flow ribbon scale exceeds canvas bounds or numeric precision');
       }
       const start = category === 0 ? y+unpaired : y;
       starts[side][category] = [start,start+first];

@@ -10,7 +10,7 @@ export interface McdaRotationData {
   pairWedges?: Interval[];
 }
 
-export const rotationNames = ['屈曲 F','伸展 E','外展 Ab','内收 Ad','内旋 Ir','外旋 Er'];
+export const rotationNames = ['Flexion F','Extension E','Abduction Ab','Adduction Ad','Internal rotation Ir','External rotation Er'];
 export const rotationColors = ['#7c88eb','#376ba4','#73e235','#329532','#e2a835','#957e32'];
 export const normalColors = ['#96a0ef','#5f89b6','#69e837','#35aa35','#e8b037','#aa8f35'];
 

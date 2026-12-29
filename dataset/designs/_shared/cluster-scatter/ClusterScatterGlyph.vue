@@ -38,7 +38,7 @@ function waveform(positive: boolean) {
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" :aria-label="radar ? '聚类均值与标准差 glyph' : '聚类均值偏离 glyph'"
+  <svg :viewBox="viewBox" role="img" :aria-label="radar ? 'Cluster mean and standard deviation glyph' : 'Cluster mean deviation glyph'"
     xmlns="http://www.w3.org/2000/svg">
     <template v-if="flat">
       <template v-if="radar">

@@ -14,7 +14,7 @@ const result = computed(() => {
 
 <template>
   <svg v-if="result.geometry" xmlns="http://www.w3.org/2000/svg" overflow="hidden"
-    :viewBox="`0 0 ${result.geometry.frame.join(' ')}`" role="img" aria-label="水平风向量 glyph"
+    :viewBox="`0 0 ${result.geometry.frame.join(' ')}`" role="img" aria-label="Horizontal wind vector glyph"
     data-wind-arrow-record :data-input-kind="data.inputKind" :data-wind-vector-state="result.geometry.state">
     <ellipse v-if="result.geometry.state === 'effectively-zero'" :cx="result.geometry.center[0]"
       :cy="result.geometry.center[1]" :rx="result.geometry.radii[0]" :ry="result.geometry.radii[1]"

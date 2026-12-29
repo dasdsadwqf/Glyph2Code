@@ -1,0 +1,476 @@
+{
+  "designId": "tcp-cluster",
+  "description": {
+    "label": "TCP · Model clusters",
+    "checkedComponent": "TcpClusterGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Patient response clusters under tumor control model scenarios. Spheres, paired links and center boxes encode cohesion, separation and two types of variation, respectively.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A patient cluster based on responses under multiple model assumptions."
+      },
+      "fields": {
+        "data.display.box": {
+          "evidence": "observed",
+          "meaning": "Identifiable projected extent of the center box in the source. No separate box could be distinguished in the green window.",
+          "unit": "Original embedded image pixels"
+        },
+        "data.display.links": {
+          "evidence": "inferred",
+          "meaning": "Endpoints, maximum outline widths and estimated overlay opacities on discernible link axes in the original.",
+          "unit": "Original embedded image pixels"
+        },
+        "data.display.sphere": {
+          "evidence": "inferred",
+          "meaning": "Projected sphere, outer edge and a few radial brightness samples visible in the screenshot. Original physical opacity was not published.",
+          "unit": "Original embedded image pixels"
+        },
+        "data.layout.center": {
+          "evidence": "implementation",
+          "meaning": "Projected cluster center. No independent data mapping for position is documented.",
+          "unit": "Local drawing units"
+        },
+        "data.layout.color": {
+          "evidence": "implementation",
+          "meaning": "Cluster color supplied by the caller. The illustration labels colors for three categories.",
+          "unit": null
+        },
+        "data.layout.peers": {
+          "evidence": "implementation",
+          "meaning": "Caller-supplied projected position at the other end of the link.",
+          "unit": "Local drawing units"
+        },
+        "data.record.cohesion": {
+          "evidence": "paper",
+          "meaning": "Within-cluster similarity. New manual examples use an aggregate already normalized by the caller.",
+          "unit": "Normalized 0–1"
+        },
+        "data.record.links[].separation": {
+          "evidence": "paper",
+          "meaning": "Separation between two clusters. New manual examples use an aggregate already normalized by the caller.",
+          "unit": "Normalized 0–1"
+        },
+        "data.record.links[].target": {
+          "evidence": "paper",
+          "meaning": "Cluster at the opposite end of each intercluster link.",
+          "unit": null
+        },
+        "data.record.variability.interAssumption": {
+          "evidence": "paper",
+          "meaning": "Response variation across model parameter assumptions, shown vertically in the center box.",
+          "unit": "Normalized 0–1"
+        },
+        "data.record.variability.interPatient": {
+          "evidence": "paper",
+          "meaning": "Response variation across patients, shown horizontally in the center box.",
+          "unit": "Normalized 0–1"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Sphere radius and opacity",
+          "evidence": "paper",
+          "fields": [
+            "data.record.cohesion"
+          ],
+          "mapping": "Greater cohesion yields smaller, more opaque spheres. New examples use a monotonic normalized mapping. The authors did not publish the original absolute function."
+        },
+        {
+          "channel": "Width of the arrow-shaped link between two clusters",
+          "evidence": "paper",
+          "fields": [
+            "data.record.links[].target",
+            "data.record.links[].separation"
+          ],
+          "mapping": "Greater separation yields a thinner link. The opposite endpoint ID determines the other cluster in the pairwise statistic."
+        },
+        {
+          "channel": "Horizontal and vertical dimensions of the center box",
+          "evidence": "paper",
+          "fields": [
+            "data.record.variability.interPatient",
+            "data.record.variability.interAssumption"
+          ],
+          "mapping": "Horizontal extent represents variation across patients and vertical extent variation across model parameter assumptions."
+        },
+        {
+          "channel": "Cluster color",
+          "evidence": "observed",
+          "fields": [
+            "data.layout.color"
+          ],
+          "mapping": "Colors distinguish three patient clusters in the original illustration. The fixed window contains no actual patient IDs."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Source screenshot context and drawing style. The authors document no additional channel for angle or lighting.",
+          "role": "Dark gray background, projected lighting and remaining portions of links extending beyond the window"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The screenshot cannot establish whether the sphere hides the box or the example omits it. Both hidden dimensions and box presence remain unknown.",
+          "role": "Green center box not visible"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual Analysis of Tumor Control Models for Prediction of Radiotherapy Response",
+          "page": 6,
+          "figure": "Figure 7"
+        },
+        {
+          "paper": "Visual Analysis of Tumor Control Models for Prediction of Radiotherapy Response",
+          "page": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tcp-cluster",
+        "options": {},
+        "example": {
+          "cohesionDisplay": 1.0,
+          "leftLinkSeparation": 0.6153846153846152,
+          "lowerLinkSeparation": 0.6153846153846152
+        },
+        "encoding": "Use a fixed local frame with a dark gray grid background. Construct the green sphere with a fixed center, light source and radial color scale. Multiply radius by (1.06−0.06×cohesionDisplay) and set opacity to .63+.37×cohesionDisplay. Retain two local ribbons at the left and right boundaries. Along each start-to-end line, at each longitudinal sample t multiply fullWidths by (1.4−.65×the ribbon's separation value). Apply center offsets and half-widths along the normal and close the polygon. Vary ribbon brightness by linearly interpolating the specified one-dimensional opacity stops and soften the ribbons slightly. Preserve the common nativeToViewport transform and clip at the original window edges. Draw only the sphere, background and ribbons. These coefficients reproduce display changes. Baseline measurements from the paper {\"frame\": [147, 135], \"nativeToViewport\": [1.9139851485148516, 0, 0, 1.9120835634035485, -233.21728515625, 2.9691162109375], \"background\": {\"size\": [202, 214], \"color\": \"#404040\"}, \"sphere\": {\"center\": [160.9365, 34.0123], \"radius\": 31.1015, \"light\": [160.9365, 28.0123], \"stops\": [{\"offset\": 0.0, \"color\": \"#23a01b\"}, {\"offset\": 0.259259, \"color\": \"#259b1d\"}, {\"offset\": 0.462963, \"color\": \"#22921b\"}, {\"offset\": 0.648148, \"color\": \"#1e8219\"}, {\"offset\": 0.777778, \"color\": \"#1a7015\"}, {\"offset\": 0.87037, \"color\": \"#195d17\"}, {\"offset\": 0.912037, \"color\": \"#184a16\"}, {\"offset\": 0.949074, \"color\": \"#1f401e\"}, {\"offset\": 1.0, \"color\": \"#394439\"}], \"opacity\": 1}, \"box\": null, \"links\": [{\"start\": [160.9365, 34.0123], \"end\": [43.0, 103.0], \"width\": 2.95, \"fade\": {\"startOpacity\": 0.08, \"endOpacity\": 0.48, \"startUntil\": 0.21077, \"endFrom\": 0.7158}, \"profile\": {\"centerOffset\": -0.37, \"edgeSmoothing\": 0.175, \"fullWidths\": [[0, 0.3], [0.1, 1.5], [0.285, 1.86], [0.5, 2.16], [0.7, 1.57], [0.87, 1.25], [1, 0.25]], \"opacity\": [[0, 0], [0.09, 0.045], [0.16, 0.094], [0.207, 0.11], [0.232, 0.62], [0.265, 0.79], [0.38, 0.92], [0.6, 0.98], [0.75, 0.81], [0.84, 0.54], [0.9, 0.24], [0.96, 0.1], [1, 0]]}}, {\"start\": [160.9365, 34.0123], \"end\": [161.0, 171.5], \"width\": 11.1, \"fade\": {\"startOpacity\": 0.13, \"endOpacity\": 0.52, \"startUntil\": 0.20946, \"endFrom\": 0.74467}, \"profile\": {\"centerOffset\": 0.1, \"edgeSmoothing\": 0.175, \"fullWidths\": [[0, 0.15], [0.226, 3.93], [0.505, 8.9], [0.755, 4.35], [1, 0.2]], \"opacity\": [[0, 0.02], [0.07, 0.087], [0.12, 0.143], [0.205, 0.146], [0.224, 0.96], [0.736, 0.963], [0.753, 0.54], [0.835, 0.53], [0.9, 0.46], [0.96, 0.31], [1, 0.18]]}}], \"snapBackgroundToViewportPixels\": true}.\nScope. Local view of the green cluster in Fig. 7. The paper uses smaller, more opaque spheres for stronger cohesion and thinner links for stronger separation. The reference includes the complete sphere and only the visible parts of two ribbons inside the frame. Both distant ends lie outside it. The two variation dimensions in the legend's center box cannot be confirmed in this window. Original cluster metrics and underlying medical data are unknown.",
+        "input": "{ \"cohesionDisplay\": number; \"leftLinkSeparation\": number; \"lowerLinkSeparation\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { cohesionDisplay:number; leftLinkSeparation:number; lowerLinkSeparation:number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix the published sphere and two local ribbons. Use three independent display values in 0–1.\",\"fields\":{\"cohesionDisplay\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"leftLinkSeparation\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"lowerLinkSeparation\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Require all three fields.\",\"null\":\"Reject.\",\"zero\":\"Low cohesion gives a larger translucent sphere. Low separation gives a wider ribbon.\"}},\"fields\":{\"cohesionDisplay\":{\"meaning\":\"Normalized sphere cohesion control\",\"unit\":\"Dimensionless\"},\"leftLinkSeparation\":{\"meaning\":\"Normalized separation of the left ribbon\",\"unit\":\"Dimensionless\"},\"lowerLinkSeparation\":{\"meaning\":\"Normalized separation of the lower ribbon\",\"unit\":\"Dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "cohesionDisplay": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "leftLinkSeparation": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "lowerLinkSeparation": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Fix the published sphere and two local ribbons. Use three independent display values in 0–1.",
+        "states": {
+          "zero": "Low cohesion gives a larger translucent sphere. Low separation gives a wider ribbon.",
+          "null": "Reject.",
+          "missing": "Require all three fields.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "68983196075b-p006-5c550f2065:1",
+        "referenceSource": {
+          "id": "68983196075b-p006-5c550f2065:1",
+          "paper": "Visual Analysis of Tumor Control Models for Prediction of Radiotherapy Response",
+          "page": 6,
+          "figure": "Figure 7"
+        },
+        "referenceRectangle": [
+          158,
+          393,
+          249,
+          477
+        ],
+        "bundle": "bundles/043a0e0eb09f39b8619e6037a12b47f813f9da0e9d8382e2812567f683a33edb.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tcp-cluster",
+          "style": {
+            "data": {
+              "inputKind": "display-proxy",
+              "sourceKey": "68983196075b-p006-5c550f2065:1",
+              "record": null,
+              "display": {
+                "frame": [
+                  147,
+                  135
+                ],
+                "nativeToViewport": [
+                  1.9139851485148516,
+                  0,
+                  0,
+                  1.9120835634035485,
+                  -233.21728515625,
+                  2.9691162109375
+                ],
+                "background": {
+                  "size": [
+                    202,
+                    214
+                  ],
+                  "color": "#404040"
+                },
+                "sphere": {
+                  "center": [
+                    160.9365,
+                    34.0123
+                  ],
+                  "radius": 31.1015,
+                  "light": [
+                    160.9365,
+                    28.0123
+                  ],
+                  "stops": [
+                    {
+                      "offset": 0.0,
+                      "color": "#23a01b"
+                    },
+                    {
+                      "offset": 0.259259,
+                      "color": "#259b1d"
+                    },
+                    {
+                      "offset": 0.462963,
+                      "color": "#22921b"
+                    },
+                    {
+                      "offset": 0.648148,
+                      "color": "#1e8219"
+                    },
+                    {
+                      "offset": 0.777778,
+                      "color": "#1a7015"
+                    },
+                    {
+                      "offset": 0.87037,
+                      "color": "#195d17"
+                    },
+                    {
+                      "offset": 0.912037,
+                      "color": "#184a16"
+                    },
+                    {
+                      "offset": 0.949074,
+                      "color": "#1f401e"
+                    },
+                    {
+                      "offset": 1.0,
+                      "color": "#394439"
+                    }
+                  ],
+                  "opacity": 1
+                },
+                "box": null,
+                "links": [
+                  {
+                    "start": [
+                      160.9365,
+                      34.0123
+                    ],
+                    "end": [
+                      43.0,
+                      103.0
+                    ],
+                    "width": 2.95,
+                    "fade": {
+                      "startOpacity": 0.08,
+                      "endOpacity": 0.48,
+                      "startUntil": 0.21077,
+                      "endFrom": 0.7158
+                    },
+                    "profile": {
+                      "centerOffset": -0.37,
+                      "edgeSmoothing": 0.175,
+                      "fullWidths": [
+                        [
+                          0,
+                          0.3
+                        ],
+                        [
+                          0.1,
+                          1.5
+                        ],
+                        [
+                          0.285,
+                          1.86
+                        ],
+                        [
+                          0.5,
+                          2.16
+                        ],
+                        [
+                          0.7,
+                          1.57
+                        ],
+                        [
+                          0.87,
+                          1.25
+                        ],
+                        [
+                          1,
+                          0.25
+                        ]
+                      ],
+                      "opacity": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0.09,
+                          0.045
+                        ],
+                        [
+                          0.16,
+                          0.094
+                        ],
+                        [
+                          0.207,
+                          0.11
+                        ],
+                        [
+                          0.232,
+                          0.62
+                        ],
+                        [
+                          0.265,
+                          0.79
+                        ],
+                        [
+                          0.38,
+                          0.92
+                        ],
+                        [
+                          0.6,
+                          0.98
+                        ],
+                        [
+                          0.75,
+                          0.81
+                        ],
+                        [
+                          0.84,
+                          0.54
+                        ],
+                        [
+                          0.9,
+                          0.24
+                        ],
+                        [
+                          0.96,
+                          0.1
+                        ],
+                        [
+                          1,
+                          0
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "start": [
+                      160.9365,
+                      34.0123
+                    ],
+                    "end": [
+                      161.0,
+                      171.5
+                    ],
+                    "width": 11.1,
+                    "fade": {
+                      "startOpacity": 0.13,
+                      "endOpacity": 0.52,
+                      "startUntil": 0.20946,
+                      "endFrom": 0.74467
+                    },
+                    "profile": {
+                      "centerOffset": 0.1,
+                      "edgeSmoothing": 0.175,
+                      "fullWidths": [
+                        [
+                          0,
+                          0.15
+                        ],
+                        [
+                          0.226,
+                          3.93
+                        ],
+                        [
+                          0.505,
+                          8.9
+                        ],
+                        [
+                          0.755,
+                          4.35
+                        ],
+                        [
+                          1,
+                          0.2
+                        ]
+                      ],
+                      "opacity": [
+                        [
+                          0,
+                          0.02
+                        ],
+                        [
+                          0.07,
+                          0.087
+                        ],
+                        [
+                          0.12,
+                          0.143
+                        ],
+                        [
+                          0.205,
+                          0.146
+                        ],
+                        [
+                          0.224,
+                          0.96
+                        ],
+                        [
+                          0.736,
+                          0.963
+                        ],
+                        [
+                          0.753,
+                          0.54
+                        ],
+                        [
+                          0.835,
+                          0.53
+                        ],
+                        [
+                          0.9,
+                          0.46
+                        ],
+                        [
+                          0.96,
+                          0.31
+                        ],
+                        [
+                          1,
+                          0.18
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "snapBackgroundToViewportPixels": true
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "52ed7f9a0bae35e08d1fcf465607474a565be5bb9e83cfa99aa3e51af554cdf7",
+        "imageSHA256": "92475e4c2a4e906e4d0e8f95ae2fe1ba58359f5691ecc6fd61ed665b1f5db035"
+      }
+    }
+  }
+}

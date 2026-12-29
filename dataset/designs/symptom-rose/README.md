@@ -1,10 +1,10 @@
 # symptom-rose
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/symptom-rose/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/symptom-rose/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `symptom-rose` · **Catalog anchor** `74ef261b1dcf-p005-006d345d20:1`
 
@@ -12,7 +12,7 @@ Roses Have Thorns: Understanding the Downside of Oncological Care Delivery Throu
 
 **Drawing source**  [SymptomRoseGlyph.vue](SymptomRoseGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -33,7 +33,7 @@ Roses Have Thorns: Understanding the Downside of Oncological Care Delivery Throu
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

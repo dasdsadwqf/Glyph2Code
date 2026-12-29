@@ -9,7 +9,7 @@ const id = useId();
 
 <template>
   <svg xmlns="http://www.w3.org/2000/svg" :viewBox="`0 0 ${glyph.style.frame.join(' ')}`"
-    role="img" aria-label="粒子密度球 glyph" overflow="hidden" :data-input-kind="data.inputKind" :data-particle-density="glyph.density">
+    role="img" aria-label="Particle density sphere glyph" overflow="hidden" :data-input-kind="data.inputKind" :data-particle-density="glyph.density">
     <rect width="100%" height="100%" :fill="glyph.style.background" data-particle-density-role="frame-background" />
     <rect v-if="glyph.matte" :x="glyph.matte[0]" :y="glyph.matte[1]"
       :width="glyph.matte[2]" :height="glyph.matte[3]" fill="black" data-particle-density-role="source-matte" />

@@ -1,10 +1,10 @@
 # rank-explorer-flow
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/rank-explorer-flow/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/rank-explorer-flow/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `rank-explorer-flow` · **Catalog anchor** `adfb7e6e9b1f-p005-21f42c4bee:1`
 
@@ -12,7 +12,7 @@ RankExplorer: Visualization of Ranking Changes in Large Time Series Data, p. 5, 
 
 **Drawing source**  [RankExplorerGlyph.vue](../_shared/rank-explorer/RankExplorerGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -53,7 +53,7 @@ RankExplorer: Visualization of Ranking Changes in Large Time Series Data, p. 5, 
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

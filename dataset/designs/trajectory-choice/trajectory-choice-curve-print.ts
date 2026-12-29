@@ -30,7 +30,7 @@ export type TrajectoryChoiceCurvePrintProfile = {
 function direction(from: Point, to: Point): Point {
   const dx = to[0] - from[0], dy = to[1] - from[1];
   const length = Math.hypot(dx, dy);
-  if (!length) throw new RangeError('曲线轨迹的端点方向不可为零');
+  if (!length) throw new RangeError('Curve endpoint direction cannot be zero');
   return [dx / length, dy / length];
 }
 
@@ -55,7 +55,7 @@ function validate(profile: TrajectoryChoiceCurvePrintProfile) {
       (profile.sampleMode !== undefined && profile.sampleMode !== 'row-truncated-bilinear') ||
       ink < 0 || ink > 255 || ![authorQuantization, publicationQuantization].every(levels =>
         levels.length === 64 && levels.every(value => Number.isInteger(value) && value >= 1 && value <= 255))) {
-    throw new RangeError('无效的曲线轨迹绘制参数');
+    throw new RangeError('Invalid curve trajectory settings');
   }
 }
 
@@ -79,7 +79,7 @@ function bezierPoints(segments: readonly Segment[]) {
 function headPainter(vertices: Triangle, softness: number) {
   const [a, b, c] = vertices;
   const side = Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
-  if (!side) throw new RangeError('轨迹箭头的三个顶点须构成三角形');
+  if (!side) throw new RangeError('The three trajectory arrow vertices must form a triangle');
   const edges = vertices.map((from, index) => {
     const [dx, dy] = direction(from, vertices[(index + 1) % 3]!);
     return {from, x: -side * dy / softness, y: side * dx / softness};

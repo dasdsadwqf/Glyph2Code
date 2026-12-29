@@ -65,7 +65,7 @@ watch(() => props.data, data => {
     :data-vci-scientific-components="model.scientificSignedComponents?.join(' ') ?? 'unknown'"
     :data-vci-displayed-components="model.displayedSignedComponents?.join(' ') ?? 'unknown'"
     :data-vci-stack-magnitude="model.stackMagnitude ?? 'unknown'">
-    <title :id="uid + '-title'">主要过渡方向</title>
+    <title :id="uid + '-title'">Main transition direction</title>
     <rect :x="viewBox[0]" :y="viewBox[1]" :width="viewBox[2]" :height="viewBox[3]" :fill="model.background" />
     <defs v-if="showHatch">
       <template v-for="segment in model.bars" :key="segment.dimension">
@@ -110,5 +110,5 @@ watch(() => props.data, data => {
     </g>
   </svg>
   <p v-if="error" role="alert" data-vci-error>{{ error }}</p>
-  <p v-else-if="model?.state === 'unknown'" role="status">过渡分量未知。</p>
+  <p v-else-if="model?.state === 'unknown'" role="status">Unknown transition component.</p>
 </template>

@@ -1,0 +1,187 @@
+{
+  "designId": "staging-prediction",
+  "description": {
+    "label": "Tumor staging · Prediction distribution",
+    "checkedComponent": "StagingGlyph.vue",
+    "verifiedInstances": 4,
+    "semantics": {
+      "summary": "Relative fills of equal-angle sectors compare model probabilities across states of a staging variable.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A state variable computed from available information in a tumor staging network."
+      },
+      "fields": {
+        "centerStyle": {
+          "evidence": "paper",
+          "meaning": "Center state distinguishing computed and observed nodes.",
+          "unit": null
+        },
+        "originalModel": {
+          "evidence": "unknown",
+          "meaning": "Original case evidence, model parameters and specific states without assigned identities in the figure.",
+          "unit": null
+        },
+        "sectors[].percent": {
+          "evidence": "paper",
+          "meaning": "State probabilities as percentages in the published example.",
+          "unit": "%"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Radial fill",
+          "evidence": "paper",
+          "fields": [
+            "sectors[].percent"
+          ],
+          "mapping": "Scale by the maximum probability. Fill the most probable sector completely and set other radii by their relative probabilities."
+        },
+        {
+          "channel": "Center state",
+          "evidence": "paper",
+          "fields": [
+            "centerStyle"
+          ],
+          "mapping": "Computed and observed nodes have distinct centers."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The detailed system view can show numeric probabilities and state names. The fixed source overview does not identify every angular slot.",
+          "role": "Interactive labels"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual Verification of Cancer Staging for Therapy Decision Support",
+          "page": 7,
+          "figure": 5,
+          "pdfSha256": "9082b6073af1d98c2756f3075c9c0b96703a07423c640d5fcac06f29b9bd561a"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "staging-prediction",
+        "options": {},
+        "example": {
+          "sectors": [
+            {
+              "percent": 0.9
+            },
+            {
+              "percent": 59.6
+            },
+            {
+              "percent": 39.5
+            }
+          ]
+        },
+        "encoding": "Compare model probabilities for the states of a staging variable by relative fill in equal-angle sectors.\nUse the node's maximum percentage pmax as the radial scale. Start the sequence of sectors at −90°. Each sector has radius R×p/pmax and spans 120°. Tied maxima all use the full radius.\nThe prediction example in Fig. 5 has a 208×214 crop, center (112.2992,107.85) and R=102.4164. Use black sectors without the observation window's center mask. The right edge was revised to include the complete original rim. The scoring canvas is 219 wide.\nScope. The three-state calculated stage in Fig. 5(c). The highest probability uses the full radius and other sectors use their probability divided by the maximum. Omit peripheral probability labels.\nThe following rendering rules take precedence over the summary. The corrected size is 219×214. Start with a white disk. Use #222 for sectors and #999 for dividers at opacity .6 and width .78×.023R. Draw the #383838 outer ring last at width .023R. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[112.2992,107.85],\"radius\":102.4164}. The public example uses viewBox 0 0 219 214. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"sectors\": [{ \"percent\": number }, { \"percent\": number }, { \"percent\": number }] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { sectors: [{percent:number},{percent:number},{percent:number}] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Three fixed slots with percentages in 0–100 summing to 100.\",\"fields\":{\"sectors\":{\"items\":[{\"fields\":{\"percent\":{\"max\":100,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"percent\":{\"max\":100,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"percent\":{\"max\":100,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"referenceGuard\":\"staging-prediction\",\"states\":{\"empty\":\"An empty list has no prediction meaning.\",\"missing\":\"Supply percentages for every slot.\",\"null\":\"Missing probabilities cannot render as null.\",\"zero\":\"Omit regions of zero probability. All zeros do not form a probability distribution.\"}},\"fields\":{\"sectors\":{\"meaning\":\"Predicted distribution in the three displayed slots in order.\",\"unit\":\"Percentage\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "sectors": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "percent": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 100
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "percent": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 100
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "percent": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 100
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Three fixed slots with percentages in 0–100 summing to 100.",
+        "states": {
+          "zero": "Omit regions of zero probability. All zeros do not form a probability distribution.",
+          "null": "Missing probabilities cannot render as null.",
+          "missing": "Supply percentages for every slot.",
+          "empty": "An empty list has no prediction meaning."
+        },
+        "referenceGuard": "staging-prediction"
+      },
+      "reference": {
+        "frozenAnchor": "9082b6073af1-p007-d4bc568825:5",
+        "referenceSource": {
+          "id": "9082b6073af1-p007-d4bc568825:5",
+          "paper": "Visual Verification of Cancer Staging for Therapy Decision Support",
+          "page": 7,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          465,
+          74,
+          552,
+          163
+        ],
+        "bundle": "bundles/ed9a14f6f32538baaebbbe9011703a6461e98e98104c24cdb7781337a58a842e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "staging-prediction",
+          "style": {
+            "data": {
+              "panel": "examples",
+              "reference": [
+                1016,
+                15,
+                219,
+                214
+              ],
+              "atlasSize": [
+                1246,
+                491
+              ],
+              "center": [
+                112.2992,
+                107.85
+              ],
+              "radius": 102.4164,
+              "mode": "prediction",
+              "centerStyle": "none",
+              "centerRatio": 0,
+              "ringArrow": false
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ddb44e3df6e0a93ac26fec49806ab6da980161df723284824aca5a7a8f998262",
+        "imageSHA256": "e1343438b0f710ae2881db85feacea78bbbef54ed44e58bffb5a2649641855d6"
+      }
+    }
+  }
+}

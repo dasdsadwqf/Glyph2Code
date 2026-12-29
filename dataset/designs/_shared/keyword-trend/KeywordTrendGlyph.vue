@@ -22,7 +22,7 @@ const viewBox = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" :aria-label="data.kind === 'series' ? '关键词年度趋势' : '关键词总数'">
+  <svg :viewBox="viewBox" role="img" :aria-label="data.kind === 'series' ? 'Annual keyword trend' : 'Total keyword count'">
     <polyline v-if="data.kind === 'series'" :points="points.map(point => point.join(',')).join(' ')"
       stroke="#207cb6" :stroke-width="data.strokeWidth" fill="none" />
     <template v-else>

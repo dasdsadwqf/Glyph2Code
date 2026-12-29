@@ -1,18 +1,18 @@
 # nameclarifier-indirect
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/nameclarifier-indirect/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/nameclarifier-indirect/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `nameclarifier-indirect` · **Catalog anchor** `6e8fb0583243-p006-d570f58e1b:7`
 
-NameClarifier: A Visual Analytics System for Author Name Disambiguation, p. 6, Fig. 6, panel 比较链接中的 IC 圆
+NameClarifier: A Visual Analytics System for Author Name Disambiguation, p. 6, Fig. 6, panel in comparison link IC circle
 
 **Drawing source**  [ScopedNameClarifier.vue](../_shared/nameclarifier-indirect/ScopedNameClarifier.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -20,7 +20,7 @@ NameClarifier: A Visual Analytics System for Author Name Disambiguation, p. 6, F
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

@@ -1,0 +1,174 @@
+{
+  "designId": "cowradar",
+  "description": {
+    "label": "CoWRadar · Vessel segments",
+    "checkedComponent": "CowradarGlyph.vue",
+    "verifiedInstances": 23,
+    "semantics": {
+      "summary": "An outer length arc and two inner intensity arcs summarize a vessel segment of the circle of Willis.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One vessel segment on a circle of Willis connectivity map."
+      },
+      "fields": {
+        "intensityMax": {
+          "evidence": "observed",
+          "meaning": "Maximum projected image intensity estimated from the bright purple inner arc.",
+          "unit": "Relative intensity"
+        },
+        "intensityMin": {
+          "evidence": "observed",
+          "meaning": "Minimum projected image intensity estimated from the dark purple inner arc.",
+          "unit": "Relative intensity"
+        },
+        "intensityReference": {
+          "evidence": "implementation",
+          "meaning": "Full-circle intensity reference shared by the two inner arcs.",
+          "unit": "Relative intensity"
+        },
+        "lengthReference": {
+          "evidence": "implementation",
+          "meaning": "Reference segment length for a complete outer arc.",
+          "unit": "Relative length"
+        },
+        "segmentLength": {
+          "evidence": "observed",
+          "meaning": "Vessel segment length estimated from outer angular span.",
+          "unit": "Relative length"
+        },
+        "sourceEvidence.originalVessel": {
+          "evidence": "unknown",
+          "meaning": "Patient images and centerlines, actual vessel length units, intensity values, and global reference values.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Angular width of yellow outer arc",
+          "evidence": "paper",
+          "fields": [
+            "segmentLength",
+            "lengthReference"
+          ],
+          "mapping": "Longer vessel segments yield longer yellow arcs. Divide segment length by reference length to obtain the counterclockwise fraction of a turn."
+        },
+        {
+          "channel": "Angular widths of bright and dark purple inner arcs",
+          "evidence": "paper",
+          "fields": [
+            "intensityMin",
+            "intensityMax",
+            "intensityReference"
+          ],
+          "mapping": "Bright purple represents maximum image intensity and dark purple the minimum. Use a shared scale and draw the maximum before overlaying the minimum."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Show the full circle and center as reading guides. Vessel connections in the static map lie outside the glyph box.",
+          "role": "Pale ring tracks and gray center"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Vessel Maps: A Survey of Map-Like Visualizations of the Cardiovascular System",
+          "page": 21,
+          "figure": 16,
+          "pdfSha256": "f6b49d189b0be99f2f2c26bfe0ac869ce298bbbb668dafe28a5a8ef03709269c"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "cowradar",
+        "options": {},
+        "example": {
+          "segmentLength": 0.037839602077518984,
+          "intensityMin": 0.301576868189313,
+          "intensityMax": 0.4042985972374095
+        },
+        "encoding": "Fix the center and outer radius. Draw all filled arcs counterclockwise from 12 o’clock through 360°×input value without inferring units across figures. Use segmentLength for the outer arc. Inside, first paint the entire maximum-value span bright purple, then cover the minimum-value span with dark purple. Two thin base tracks show the remaining angles. Mask the interior with a dark central hole and preserve the stacking order. Use base viewport dimensions [40, 40], center [21.966811780814286, 18.624983921830513], and radius 16.088912320369953. Colors and ratios are {'background': '#202020', 'lengthColor': '#ffff91', 'maximumColor': '#ff5088', 'minimumColor': '#902e42', 'innerRadiusRatio': 0.6, 'holeRadiusRatio': 0.2, 'outerTrackRatio': 0.078, 'innerTrackRatio': 0.05, 'centerStrokeRatio': 0.14, 'outerTrackOpacity': 1, 'innerTrackOpacity': 0.5, 'centerStroke': '#999999'}.\nScope. The R4a mark in Figure 16(b) of the survey, corresponding to Figure 10(b) of the original paper. The authors’ Figure 8 explains that the yellow outer arc shows relative length and the dark and bright purple inner arcs show minimum and maximum image intensity along the segment, respectively. Normalize length and intensity separately by their respective maxima across all segments in this figure.\nThe following rendering rules take precedence over the summary. The fixed full-frame background is for the source display only. Leave the root canvas transparent in the submission. Omit only the full background and retain local backplates, fills, outlines, and white marks. Retain the dark central hole and base tracks. The public example uses viewBox 0 0 40 40. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"segmentLength\": number; \"intensityMin\": number; \"intensityMax\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { segmentLength: number; intensityMin: number; intensityMax: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Three normalized inputs in [0,1] with intensityMin≤intensityMax.\",\"fields\":{\"intensityMax\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"intensityMin\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"segmentLength\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"orderedPairs\":[[\"intensityMin\",\"intensityMax\"]],\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Omit the corresponding colored arc for a zero share. The empty base ring remains visible.\"}},\"fields\":{\"intensityMax\":{\"meaning\":\"Display proxy for the segment's maximum image intensity\",\"unit\":\"Relative intensity\"},\"intensityMin\":{\"meaning\":\"Display proxy for the segment's minimum image intensity\",\"unit\":\"Relative intensity\"},\"segmentLength\":{\"meaning\":\"Display proxy for vessel segment length\",\"unit\":\"Relative length\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "segmentLength": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "intensityMin": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "intensityMax": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Three normalized inputs in [0,1] with intensityMin≤intensityMax.",
+        "states": {
+          "zero": "Omit the corresponding colored arc for a zero share. The empty base ring remains visible.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        },
+        "orderedPairs": [
+          [
+            "intensityMin",
+            "intensityMax"
+          ]
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "f6b49d189b0b-p021-25a13dab44:1",
+        "referenceSource": {
+          "id": "f6b49d189b0b-p021-25a13dab44:1",
+          "paper": "Vessel Maps: A Survey of Map-Like Visualizations of the Cardiovascular System",
+          "page": 21,
+          "figure": 16,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          49,
+          552,
+          75,
+          578
+        ],
+        "bundle": "bundles/731492844d5df34477a37d8aff8b3cff2d412707e3a68aed7bee42bf246833ad.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "cowradar",
+          "style": {
+            "data": {
+              "frame": [
+                40,
+                40
+              ],
+              "center": [
+                21.966811780814286,
+                18.624983921830513
+              ],
+              "radius": 16.088912320369953,
+              "lengthReference": 1,
+              "intensityReference": 1
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "af4734ea9c202294d4cef7b52c60f272230f7034e2f87e66af5981d9c0b29594",
+        "imageSHA256": "e7eaac7702057b362cabf5f47333b10b0a2cf3d9f244ffbbbc77a3dd710791fd"
+      }
+    }
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "designId": "schultz-superquadric",
+  "description": {
+    "label": "Schultz–Kindlmann · Signed superquadric",
+    "checkedComponent": "SchultzTensorGlyph.vue",
+    "verifiedInstances": 17,
+    "semantics": {
+      "summary": "A signed superquadric encodes the spectrum, positive and negative regions and degeneracies of a real symmetric tensor in one shape.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A three-dimensional real symmetric second-order tensor and illustrations of the same spectrum under different viewing conditions."
+      },
+      "fields": {
+        "betaMax": {
+          "evidence": "implementation",
+          "meaning": "Upper bound on the superquadric exponents.",
+          "unit": null
+        },
+        "camera": {
+          "evidence": "observed",
+          "meaning": "Euler angles projecting the principal axes into the visible source orientation.",
+          "unit": "Degrees"
+        },
+        "eigenvalues": {
+          "evidence": "observed",
+          "meaning": "Three signed eigenvalues. Zero, isotropic and rank-one cases follow the paper's conditions. Others are shape estimates.",
+          "unit": "Relative spectral value"
+        },
+        "epsilon": {
+          "evidence": "implementation",
+          "meaning": "Adjusts shape continuity near zero.",
+          "unit": null
+        },
+        "method": {
+          "evidence": "paper",
+          "meaning": "Use the main surface, offset eigenvalues or a separate halo highlighting near-zero directions.",
+          "unit": null
+        },
+        "negative": {
+          "evidence": "implementation",
+          "meaning": "Body color for negative quadratic form regions.",
+          "unit": "sRGB"
+        },
+        "offset": {
+          "evidence": "implementation",
+          "meaning": "Increment in eigenvalue magnitude used for offset or halo.",
+          "unit": "Relative spectral value"
+        },
+        "positive": {
+          "evidence": "implementation",
+          "meaning": "Body color for positive quadratic form regions.",
+          "unit": "sRGB"
+        },
+        "scale": {
+          "evidence": "observed",
+          "meaning": "Scale for redrawing on screen.",
+          "unit": "Display coordinates per spectral unit"
+        },
+        "sourceEvidence.originalTensor": {
+          "evidence": "unknown",
+          "meaning": "Unprinted exact eigenvalues, original absolute norm, camera, original material and lighting.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Surface geometry, orientation and dimensionality of degeneracy",
+          "evidence": "paper",
+          "fields": [
+            "eigenvalues",
+            "camera",
+            "scale",
+            "betaMax",
+            "epsilon"
+          ],
+          "mapping": "Construct and project a superquadric from the relative spectrum. Its extent along each principal axis reflects the corresponding eigenvalue's magnitude. Eigenvalues of small magnitude yield thin or flattened shapes."
+        },
+        {
+          "channel": "Warm and cool colors of positive and negative regions",
+          "evidence": "paper",
+          "fields": [
+            "eigenvalues",
+            "positive",
+            "negative"
+          ],
+          "mapping": "The sign of the original tensor's quadratic form at a surface point determines whether the color is warm or cool."
+        },
+        {
+          "channel": "Halo extent and color scale",
+          "evidence": "paper",
+          "fields": [
+            "method",
+            "offset",
+            "eigenvalues"
+          ],
+          "mapping": "The offset spectrum gives near-zero directions visible extent in the halo. The paper sets halo color by the trace, using gray near zero."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Variable viewing conditions for the same tensor. The two rows of Figure 7 use the same spectra and different viewpoints.",
+          "role": "Viewpoint, lighting and column comparisons"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Superquadric Glyphs for Symmetric Second-Order Tensors",
+          "page": 6,
+          "figure": 6,
+          "pdfSha256": "e1a9ebb01b47bf290726ba77d90584f306a18033ce9f7d7d8cbd93da58258190"
+        },
+        {
+          "paper": "Superquadric Glyphs for Symmetric Second-Order Tensors",
+          "page": 7,
+          "figure": 7,
+          "pdfSha256": "e1a9ebb01b47bf290726ba77d90584f306a18033ce9f7d7d8cbd93da58258190"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "schultz-superquadric",
+        "options": {},
+        "example": {
+          "eigenvalues": [
+            1,
+            0.14593010033764323,
+            -0.14384361949741156
+          ],
+          "method": "halo",
+          "offset": 0.03808599754971519
+        },
+        "encoding": "Encode a real symmetric tensor's spectrum, positive and negative regions and degeneracies in a single signed superquadric.\nDetermine the shape regime and superquadric exponents from the relative spectrum. Scale along each basis axis by the magnitude of its eigenvalue and assign warm and cool colors by the sign of the quadratic form.\nplain draws the main surface from the original spectrum. halo adds a rear layer from the offset spectrum, showing only the parts unoccluded by the main surface. The trace determines the halo color. offset uses the offset spectrum directly for the main surface.\nIncrease each magnitude while retaining the original sign, treating zero as positive. plain ignores the offset.\nUse the nominal 195×180 crop of Fig. 7(b). Retain the existing camera, warm and cool colors, translucent raster edges and shared lighting. The canvas can expand to the actual geometry bounds.\nScope. Fig. 7 compares shapes with the same spectrum and view. Assess superquadric alone. Check the halo and direct offset as the paper's methods for handling zeros.\nAdditional rendering rules. Rotate the camera about the fixed Y, X and Z axes in that order using the right-hand rule, with angles in degrees. The horizontal projection axis points right and the vertical axis up. Larger view depths are in front. Project the corresponding world axes, multiply by scale and translate to center. Expand the frame outward to the projection bounds. Use distinct base colors for positive and negative regions. Use normalized light with ambient and specular lighting terms. Fixed calibration {\"frame\":[195,180],\"center\":[96,90],\"scale\":211.61217912,\"camera\":[70.75319562,-16.56854037,93.35198275],\"positive\":\"#eb694b\",\"negative\":\"#4f6bd8\",\"light\":[0.00122978,0.00365702,1],\"ambient\":0.227529,\"specular\":0.154504,\"betaMax\":4,\"epsilon\":0.001}. Canvas refers to the original drawing method. Follow the common SVG output convention for this task, using local projected facets or line segments.",
+        "input": "{ \"eigenvalues\": [number, number, number]; \"method\": \"plain\" | \"halo\" | \"offset\"; \"offset\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { eigenvalues: [number,number,number]; method: \"plain\" | \"halo\" | \"offset\"; offset: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix the signed superquadric representation and anchor camera. Eigenvalues lie in −1 to 1 and offset in 0–0.25. Preserve signs without requiring input sorted by sign.\",\"fields\":{\"eigenvalues\":{\"items\":[{\"max\":1,\"min\":-1,\"type\":\"number\"},{\"max\":1,\"min\":-1,\"type\":\"number\"},{\"max\":1,\"min\":-1,\"type\":\"number\"}],\"type\":\"tuple\"},\"method\":{\"type\":\"enum\",\"values\":[\"plain\",\"halo\",\"offset\"]},\"offset\":{\"max\":0.25,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty spectra.\",\"missing\":\"Provide all three entries.\",\"null\":\"Spectrum and mode must be known.\",\"zero\":\"All zeros collapse the plain body. Positive offsets can yield nonzero auxiliary geometry in halo/offset modes.\"}},\"fields\":{\"eigenvalues\":{\"meaning\":\"Signed symmetric tensor eigenvalues bound in order to three basis directions.\",\"unit\":\"Dimensionless relative eigenvalues\"},\"method\":{\"meaning\":\"Rendering mode for lower-order or degenerate shapes.\",\"unit\":\"Display category\"},\"offset\":{\"meaning\":\"Display offset added to absolute eigenvalues in halo or offset mode.\",\"unit\":\"Relative eigenvalue increment\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "eigenvalues": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -1,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": -1,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": -1,
+                "max": 1
+              }
+            ]
+          },
+          "method": {
+            "type": "enum",
+            "values": [
+              "plain",
+              "halo",
+              "offset"
+            ]
+          },
+          "offset": {
+            "type": "number",
+            "min": 0,
+            "max": 0.25
+          }
+        },
+        "constraints": "Fix the signed superquadric representation and anchor camera. Eigenvalues lie in −1 to 1 and offset in 0–0.25. Preserve signs without requiring input sorted by sign.",
+        "states": {
+          "zero": "All zeros collapse the plain body. Positive offsets can yield nonzero auxiliary geometry in halo/offset modes.",
+          "null": "Spectrum and mode must be known.",
+          "missing": "Provide all three entries.",
+          "empty": "Reject empty spectra."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e1a9ebb01b47-p007-4a6184388c:8",
+        "referenceSource": {
+          "id": "e1a9ebb01b47-p007-4a6184388c:8",
+          "paper": "Superquadric Glyphs for Symmetric Second-Order Tensors",
+          "page": 7,
+          "figure": 7,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          426,
+          33,
+          491,
+          93
+        ],
+        "bundle": "bundles/419ed7a74dcfa118ba6b70534588cf62ccc85aefa0717f387913d39d1b5443d2.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "schultz-superquadric",
+          "style": {
+            "data": {
+              "frame": [
+                195,
+                180
+              ],
+              "center": [
+                96,
+                90
+              ],
+              "scale": 211.61217911867323,
+              "camera": [
+                70.75319561634382,
+                -16.568540369726353,
+                93.35198274817856
+              ],
+              "representation": "superquadric",
+              "betaMax": 4,
+              "epsilon": 0.001,
+              "positive": "#eb694b",
+              "negative": "#4f6bd8",
+              "light": [
+                0.0012297786295279484,
+                0.003657021679800153,
+                1
+              ],
+              "ambient": 0.227529,
+              "specular": 0.154504,
+              "haloPositive": "#7b2f1f"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "104a9a48dae179971189cfc235872e63422901db546a422dd0e4d18b778dc4c6",
+        "imageSHA256": "ee756c6244d4c4742f401044e7963af2c51e023300c9a740d36a569c75450f4a"
+      }
+    }
+  }
+}

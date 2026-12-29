@@ -15,7 +15,7 @@ const geometry = computed(() => result.value.geometry)
 </script>
 
 <template>
-  <svg v-if="geometry" v-bind="$attrs" :viewBox="geometry.viewBox" role="img" aria-label="编辑历史聚合 glyph"
+  <svg v-if="geometry" v-bind="$attrs" :viewBox="geometry.viewBox" role="img" aria-label="Edit history summary glyph"
     :data-input-kind="geometry.inputKind" :data-edit-history-stage="geometry.stage"
     :data-record-id="geometry.id ?? undefined" :data-state="geometry.state">
     <rect x="0" y="0" width="100%" height="100%" fill="white" data-layer="background" v-if="geometry.inputKind === 'display-proxy'" />

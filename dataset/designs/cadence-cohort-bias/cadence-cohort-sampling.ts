@@ -71,7 +71,7 @@ export function sampleCadencePublication(
       !['disk', 'outline'].includes(sampling.firstLayer) || Object.keys(sampling).length !== 1 ||
       !Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width < 1 || height < 1 ||
       width * height > maximumSampledPixels || typeof visible.showDisk !== 'boolean' || typeof visible.showOutline !== 'boolean') {
-    throw new Error('Cadence 出版图采样参数无效。')
+    throw new Error('Invalid Cadence source sampling parameters.')
   }
   const {outline} = geometry
   const disk: CirclePaint | null = visible.showDisk && geometry.diskRadius !== null && geometry.diskRadius > 0
@@ -91,7 +91,7 @@ export function paintCadencePublication(
   canvas: HTMLCanvasElement, sample: ReturnType<typeof sampleCadencePublication>,
 ) {
   const context = canvas.getContext('2d', {alpha: false})
-  if (!context) throw new Error('Cadence 出版图画布不可用。')
+  if (!context) throw new Error('Cadence source canvas unavailable.')
   if (canvas.width !== sample.width) canvas.width = sample.width
   if (canvas.height !== sample.height) canvas.height = sample.height
   const image = context.createImageData(sample.width, sample.height)

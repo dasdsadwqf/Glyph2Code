@@ -17,7 +17,7 @@ const points=(value:readonly (readonly [number,number])[])=>value.map(p=>p.join(
 
 <template>
   <svg v-if="g" :viewBox="`0 0 ${g.frame.join(' ')}`" xmlns="http://www.w3.org/2000/svg" overflow="hidden"
-    role="img" aria-label="到达速度 glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey"
+    role="img" aria-label="Arrival velocity glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey"
     :data-arrival-diameter-micrometers="g.particleDiameterMicrometers">
     <defs>
       <clipPath :id="`${uid}-velocity-domain`">

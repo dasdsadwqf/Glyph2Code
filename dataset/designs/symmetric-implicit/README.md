@@ -1,18 +1,18 @@
 # symmetric-implicit
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/symmetric-implicit/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/symmetric-implicit/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `symmetric-implicit` · **Catalog anchor** `e1a9ebb01b47-p004-42643f4653:64`
 
-Superquadric Glyphs for Symmetric Second-Order Tensors, p. 4, Fig. 2, panel d，第 1 行第 1 列
+Superquadric Glyphs for Symmetric Second-Order Tensors, p. 4, Fig. 2, panel d, row 1, column 1
 
 **Drawing source**  [SymmetricTensorGlyph.vue](../_shared/symmetric-tensor/SymmetricTensorGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -21,7 +21,7 @@ Superquadric Glyphs for Symmetric Second-Order Tensors, p. 4, Fig. 2, panel d，
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

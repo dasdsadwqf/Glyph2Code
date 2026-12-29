@@ -1,0 +1,261 @@
+{
+  "designId": "trasculptor-road",
+  "description": {
+    "label": "TraSculptor · Road conditions",
+    "checkedComponent": "TraSculptorGlyph.vue",
+    "verifiedInstances": 16,
+    "semantics": {
+      "summary": "Rectangles or paired bars show road capacity, actual volume and two travel time differences.",
+      "entity": {
+        "evidence": "paper",
+        "text": "The state of one road under one scenario in a traffic scenario comparison matrix, or an illustration of this encoding."
+      },
+      "fields": {
+        "capacity": {
+          "evidence": "observed",
+          "meaning": "Visible relative value of road capacity.",
+          "unit": "Relative display value"
+        },
+        "change": {
+          "evidence": "observed",
+          "meaning": "Signed display proxy for actual travel time minus baseline travel time.",
+          "unit": "Relative display value"
+        },
+        "colorBackground": {
+          "evidence": "implementation",
+          "meaning": "Whether this example uses a background encoding relative to the baseline.",
+          "unit": null
+        },
+        "delay": {
+          "evidence": "observed",
+          "meaning": "Display proxy for actual travel time minus free-flow travel time.",
+          "unit": "Relative display value"
+        },
+        "layout": {
+          "evidence": "paper",
+          "meaning": "Layout with overlaid road rectangles or paired bars.",
+          "unit": null
+        },
+        "scales": {
+          "evidence": "implementation",
+          "meaning": "Shared ranges for comparing capacity, delay and change.",
+          "unit": null
+        },
+        "sourceEvidence.originalTrafficAssignment": {
+          "evidence": "unknown",
+          "meaning": "Traffic assignment output, original volume and capacity units, free-flow time, scenario identifiers and exact color scale.",
+          "unit": null
+        },
+        "stage": {
+          "evidence": "implementation",
+          "meaning": "Whether to show capacity alone or the road state.",
+          "unit": null
+        },
+        "volume": {
+          "evidence": "observed",
+          "meaning": "Visible relative value of actual traffic volume.",
+          "unit": "Relative display value"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "White road width or capacity reference line in the paired bars",
+          "evidence": "paper",
+          "fields": [
+            "capacity",
+            "layout",
+            "stage",
+            "scales"
+          ],
+          "mapping": "A white base or horizontal reference line represents capacity."
+        },
+        {
+          "channel": "Purple rectangle dimensions and paired bar lengths",
+          "evidence": "paper",
+          "fields": [
+            "volume",
+            "delay",
+            "layout",
+            "scales"
+          ],
+          "mapping": "In the overlaid view, width represents actual traffic volume and the vertical shortfall represents the excess over free-flow travel time. The paired bars show time difference and volume, respectively."
+        },
+        {
+          "channel": "Blue–white–orange background",
+          "evidence": "paper",
+          "fields": [
+            "change",
+            "colorBackground",
+            "scales"
+          ],
+          "mapping": "Blue indicates faster travel than in the original state and orange indicates slower travel. Darker colors indicate larger changes."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Arrows, column headings and visible reference elements help locate the road. Display proxies cannot be read as physical traffic measurements.",
+          "role": "Cell borders, surrounding matrix and road description"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "TraSculptor: Visual Analytics for Enhanced Decision-Making in Road Traffic Planning",
+          "page": 9,
+          "figure": 4,
+          "pdfSha256": "2f7994f1fd5a33d68b38222f20509ccb59d998bb9f178d31e4471ddaf6f6e1f1"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "trasculptor-road",
+        "options": {
+          "capacity": 100,
+          "delay": 18
+        },
+        "example": {
+          "capacity": 95.284,
+          "volume": 127.474,
+          "freeFlowTime": 14.375,
+          "travelTime": 20,
+          "originalTravelTime": 54,
+          "matrixMaxChange": 65
+        },
+        "encoding": "One road state glyph represents one road under a single scenario in a traffic comparison matrix. Draw the pale purple capacity width and dark purple actual flow width with the same 132/100 pixel scale and common center. The capacity rectangle fills the cell height. Draw the flow rectangle from the top with height 225 × (1 − clamp((travelTime − freeFlowTime)/18, 0, 1)). The background shows the travel time change from the original scenario. For negative travelTime − originalTravelTime interpolate linearly from white to blue. For a positive change interpolate from white to orange. Normalize magnitude as abs(change)/matrixMaxChange, with the denominator shared by the entire matrix. Fix endpoint colors, layout and display scales for capacity and delay. The public example is synthetic input matching visible dimensions in the modified Road 5 cell of Fig. 5(C). Original capacity, flow, travel time and the paper's shared numeric scale are unknown. The road component omits the letters, leaders and dimension arrows in the instructional Fig. 4(C) and interface grid lines in Fig. 5(C).\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"cell\":[8.0,10.0,249.0,225.0],\"capacityWidth\":132.0,\"barBaseline\":239,\"timeBar\":[43.04,53.8],\"volumeBar\":[150.64,53.8],\"referenceLine\":[145.26,220.58],\"referenceHeight\":116.5,\"referenceStroke\":3}. The public example uses viewBox 0 0 269 245. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"capacity\": number | null; \"volume\": number | null; \"freeFlowTime\": number | null; \"travelTime\": number | null; \"originalTravelTime\": number | null; \"matrixMaxChange\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { capacity: number | null; volume: number | null; freeFlowTime: number | null; travelTime: number | null; originalTravelTime: number | null; matrixMaxChange: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use common time units. Cell times span 0–60. The synthetic shared matrix maximum absolute change spans 60–120 to cover every possible cell difference. Capacity and flow vary independently. Capacity and delay scales are display settings.\",\"fields\":{\"capacity\":{\"max\":140,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"freeFlowTime\":{\"max\":60,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"matrixMaxChange\":{\"max\":120,\"min\":60,\"type\":\"number\"},\"originalTravelTime\":{\"max\":60,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"travelTime\":{\"max\":60,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"volume\":{\"max\":130,\"min\":0,\"nullable\":true,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Reject omitted required fields. Use explicit permitted states for unknowns.\",\"null\":\"Missing capacity gives an unknown mark. Missing flow or time inputs show the corresponding width, height or background as unknown. For unknown delay with known flow retain the flow width marker.\",\"zero\":\"Capacity or flow 0 gives zero width. Travel time 0 is valid in difference calculations.\"}},\"fields\":{\"capacity\":{\"meaning\":\"Road capacity under the current plan.\",\"unit\":\"Throughput units matching actual flow\"},\"freeFlowTime\":{\"meaning\":\"Travel time under free-flow conditions.\",\"unit\":\"Same units as the other two travel times\"},\"matrixMaxChange\":{\"meaning\":\"Maximum absolute change in travel time across matrix cells relative to each cell's original state\",\"unit\":\"Same time units as travelTime\"},\"originalTravelTime\":{\"meaning\":\"Baseline travel time.\",\"unit\":\"Common time units supplied by the caller\"},\"travelTime\":{\"meaning\":\"Actual travel time under the current plan.\",\"unit\":\"Common time units supplied by the caller\"},\"volume\":{\"meaning\":\"Actual traffic volume under the current plan.\",\"unit\":\"Throughput units matching capacity\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "capacity": {
+            "type": "number",
+            "min": 0,
+            "max": 140,
+            "nullable": true
+          },
+          "volume": {
+            "type": "number",
+            "min": 0,
+            "max": 130,
+            "nullable": true
+          },
+          "freeFlowTime": {
+            "type": "number",
+            "min": 0,
+            "max": 60,
+            "nullable": true
+          },
+          "travelTime": {
+            "type": "number",
+            "min": 0,
+            "max": 60,
+            "nullable": true
+          },
+          "originalTravelTime": {
+            "type": "number",
+            "min": 0,
+            "max": 60,
+            "nullable": true
+          },
+          "matrixMaxChange": {
+            "type": "number",
+            "min": 60,
+            "max": 120
+          }
+        },
+        "constraints": "Use common time units. Cell times span 0–60. The synthetic shared matrix maximum absolute change spans 60–120 to cover every possible cell difference. Capacity and flow vary independently. Capacity and delay scales are display settings.",
+        "states": {
+          "zero": "Capacity or flow 0 gives zero width. Travel time 0 is valid in difference calculations.",
+          "null": "Missing capacity gives an unknown mark. Missing flow or time inputs show the corresponding width, height or background as unknown. For unknown delay with known flow retain the flow width marker.",
+          "missing": "Reject omitted required fields. Use explicit permitted states for unknowns.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "2f7994f1fd5a-p009-bc5a60110e:3",
+        "referenceSource": {
+          "id": "2f7994f1fd5a-p009-bc5a60110e:3",
+          "paper": "TraSculptor: Visual Analytics for Enhanced Decision-Making in Road Traffic Planning",
+          "page": 9,
+          "figure": 4,
+          "panel": "C"
+        },
+        "referenceRectangle": [
+          455,
+          44,
+          615,
+          189
+        ],
+        "bundle": "bundles/53c6edc8f9e998e9f16c8f29bb51d7a84ed257995a29492d884408ed487edf45.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "trasculptor-road",
+          "style": {
+            "inputKind": "display-estimate",
+            "layout": "road",
+            "stage": "status",
+            "frame": [
+              269,
+              245
+            ],
+            "cell": [
+              8.0,
+              10.0,
+              249.0,
+              225.0
+            ],
+            "capacityWidth": 132.0,
+            "barBaseline": 239,
+            "timeBar": [
+              43.04,
+              53.800000000000004
+            ],
+            "volumeBar": [
+              150.64000000000001,
+              53.800000000000004
+            ],
+            "referenceLine": [
+              145.26000000000002,
+              220.57999999999998
+            ],
+            "referenceHeight": 116.5,
+            "referenceStroke": 3,
+            "capacity": 1,
+            "volume": 0.696969696969697,
+            "delay": 0.18666666666666665,
+            "change": -1,
+            "scales": {
+              "capacity": 1,
+              "delay": 1,
+              "change": 1
+            },
+            "colorBackground": true,
+            "empty": false,
+            "palette": {
+              "capacity": "#d3d2e2",
+              "volume": "#7a7ab8",
+              "bars": "#d8d8d8",
+              "reference": "#111111",
+              "improve": "#9fc9ff",
+              "worsen": "#f29d67",
+              "neutral": "#ffffff"
+            },
+            "record": null,
+            "statistics": null
+          },
+          "options": {
+            "capacity": 100,
+            "delay": 18
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "39dfd74388ebd97a667f6428983f5f5e2056ac2ca208c49b841e294c348388c7",
+        "imageSHA256": "b6a81d32c103b7fc901699301e70e59977a88f6722bf284a90c2d72e0f57b808"
+      }
+    }
+  }
+}

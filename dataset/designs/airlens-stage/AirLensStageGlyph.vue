@@ -4,7 +4,7 @@ const props=defineProps<{data:AirLensStageData}>();const result=computed(()=>{tr
 </script>
 <template>
  <p v-if="result.error" role="status">{{result.error}}</p>
- <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="AirLens 阶段卡 glyph">
+ <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="AirLens phase card glyph">
   <rect :x="data.cardBox[0]" :y="data.cardBox[1]" :width="data.cardBox[2]" :height="data.cardBox[3]" fill="white" stroke="#777" :stroke-width="data.strokeWidth"/>
   <rect :x="data.headerBox[0]" :y="data.headerBox[1]" :width="data.headerBox[2]" :height="data.headerBox[3]" fill="white" stroke="#aaa" :stroke-width="data.strokeWidth*.6"/>
   <rect v-bind="result.g!.range" fill="#6baed6" fill-opacity=".32" stroke="#6baed6" :stroke-width="data.strokeWidth*.65" data-stage-range/>

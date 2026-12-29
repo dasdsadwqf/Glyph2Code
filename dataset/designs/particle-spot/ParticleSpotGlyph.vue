@@ -12,7 +12,7 @@ const offsets = Array.from({ length: 17 }, (_, i) => i/16);
 </script>
 
 <template>
-  <svg :viewBox="`${-extent/2} ${-extent/2} ${extent} ${extent}`" role="img" aria-label="纳米粒子高斯点 glyph">
+  <svg :viewBox="`${-extent/2} ${-extent/2} ${extent} ${extent}`" role="img" aria-label="Gaussian dot glyph for nanoparticles">
     <defs>
       <radialGradient :id="paintId">
         <stop v-for="offset in offsets" :key="offset" :offset="offset" :stop-color="color"

@@ -1,0 +1,250 @@
+{
+  "designId": "kindlmann-superquadric",
+  "description": {
+    "label": "Kindlmann · Superquadric tensor",
+    "checkedComponent": "KindlmannGlyph.vue",
+    "verifiedInstances": 79,
+    "semantics": {
+      "summary": "Scale a superquadric by normalized tensor spectral ratios. Linear and planar anisotropy and edge sharpness control its shape.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A superquadric representing a symmetric tensor with nonnegative eigenvalues at a specified viewpoint."
+      },
+      "fields": {
+        "gamma": {
+          "evidence": "paper",
+          "meaning": "Edge sharpness γ affects the base superquadric's exponents. The paper specifies three levels in Fig. 7 and γ in Fig. 9.",
+          "unit": "Dimensionless"
+        },
+        "kindlmann.isotropic": {
+          "evidence": "inferred",
+          "meaning": "Sphericity cₛ in the grid of Fig. 7, equal to 1−cₗ−cₚ. The component computes the corresponding scale internally.",
+          "unit": "0–1 fraction"
+        },
+        "kindlmann.sourceBounds": {
+          "evidence": "observed",
+          "meaning": "Screenshot width and height of the largest discernible connected surface in Fig. 7.",
+          "unit": "Display pixels"
+        },
+        "linear": {
+          "evidence": "paper",
+          "meaning": "Linear anisotropy cₗ, derived from triangular grid position in Fig. 7 and fitted to paired views in Fig. 9.",
+          "unit": "0–1 fraction"
+        },
+        "planar": {
+          "evidence": "paper",
+          "meaning": "Planar anisotropy cₚ, derived from triangular grid position in Fig. 7 and fitted to paired views in Fig. 9.",
+          "unit": "0–1 fraction"
+        },
+        "shape": {
+          "evidence": "implementation",
+          "meaning": "Fixed to superquadric for this design.",
+          "unit": null
+        },
+        "view.ambient": {
+          "evidence": "inferred",
+          "meaning": "Ambient grayscale contribution in the renderer, estimated from print for Fig. 9.",
+          "unit": "Display gray levels"
+        },
+        "view.camera": {
+          "evidence": "inferred",
+          "meaning": "Projection angles in yaw, pitch, roll order. Fitted to paired views in Fig. 9.",
+          "unit": "Degrees"
+        },
+        "view.center": {
+          "evidence": "observed",
+          "meaning": "Estimated center of the projected surface within the crop in Fig. 9.",
+          "unit": "Display pixels"
+        },
+        "view.diffuse": {
+          "evidence": "inferred",
+          "meaning": "Diffuse grayscale contribution in the renderer, estimated from print for Fig. 9.",
+          "unit": "Display gray levels"
+        },
+        "view.frame": {
+          "evidence": "observed",
+          "meaning": "Standalone viewport width and height.",
+          "unit": "Display pixels"
+        },
+        "view.light": {
+          "evidence": "inferred",
+          "meaning": "Display light direction fitted for Fig. 9. Original light pose unknown.",
+          "unit": "Relative direction components"
+        },
+        "view.scale": {
+          "evidence": "inferred",
+          "meaning": "Fitted scale mapping the normalized surface to drawing coordinates in Fig. 9.",
+          "unit": "Display pixels per normalized unit"
+        },
+        "view.smooth": {
+          "evidence": "implementation",
+          "meaning": "Select smooth raster projection. When disabled, use an SVG polygon surface.",
+          "unit": null
+        },
+        "view.specular": {
+          "evidence": "implementation",
+          "meaning": "Specular grayscale contribution in the renderer, calibrated for Fig. 9.",
+          "unit": "Display gray levels"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Normalized spectrum and three axis lengths",
+          "evidence": "implementation",
+          "fields": [
+            "linear",
+            "planar",
+            "kindlmann.isotropic"
+          ],
+          "mapping": "Equation (2) defines cₗ, cₚ and cₛ as (λ₁−λ₂)/Σλ, 2(λ₂−λ₃)/Σλ and 3λ₃/Σλ. For a spectrum summing to 1 the component recovers λ₃=cₛ/3, λ₂=λ₃+cₚ/2 and λ₁=λ₂+cₗ and sets a lower bound on displayed axis lengths."
+        },
+        {
+          "channel": "Longer axis orientation, surface exponents and edge sharpness",
+          "evidence": "paper",
+          "fields": [
+            "linear",
+            "planar",
+            "gamma"
+          ],
+          "mapping": "Equation (7) gives α=(1−min(cₗ,cₚ))^γ and β=(1−max(cₗ,cₚ))^γ. Linear or planar dominance determines the polar axis branch. The component imposes a numerical lower bound on near-zero exponents."
+        },
+        {
+          "channel": "Surface projection",
+          "evidence": "inferred",
+          "fields": [
+            "shape",
+            "view.camera",
+            "view.center",
+            "view.scale"
+          ],
+          "mapping": "View, display center and scale determine the superquadric projection. The two rows of Fig. 9 show different views of the same tensors. Each column shares fitted anisotropy parameters."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Ambient, diffuse and specular lighting aid surface perception. Fitted parameters encode no additional physical scalar.",
+          "role": "Grayscale lighting"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Rows and columns of three triangular grids in Fig. 7 show construction parameter changes. Two rows in Fig. 9 show different viewpoints.",
+          "role": "Grid and view positions in the paper"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The construction grid in Fig. 7 does not give absolute physical measurement scales. Fig. 9 does not disclose the eight original spectra, eigenvectors or precise optical settings.",
+          "role": "Original tensor data"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Superquadric tensor glyphs",
+          "page": 2,
+          "figure": null
+        },
+        {
+          "paper": "Superquadric tensor glyphs",
+          "page": 4,
+          "figure": 7
+        },
+        {
+          "paper": "Superquadric tensor glyphs",
+          "page": 5,
+          "figure": 9
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "kindlmann-superquadric",
+        "options": {},
+        "example": {
+          "linear": 0.41,
+          "planar": 0.13,
+          "gamma": 1.6
+        },
+        "encoding": "Use a superquadric to show tensor principal axis magnitudes, linear or planar dominance and edge sharpness.\nScale the three axes using λ₃=(1−cₗ−cₚ)/3, λ₂=λ₃+cₚ/2 and λ₁=λ₂+cₗ. When linearity is at least as great as planarity, parameterize with x as the polar axis.\nPlanarity sets the difference between the second and third axes to cₚ/2. Use z as the polar axis when planarity dominates. cₚ and cₗ jointly determine the shape exponents.\nα=max(0.001,(1−min(cₗ,cₚ))^γ) and β=max(0.001,(1−max(cₗ,cₚ))^γ). With nonzero shape components, increasing γ sharpens edges.\nFix the default SVG projection and grayscale lighting. Use .0173 as the minimum displayed principal axis length. Project visible faces from a 20×36 parametric mesh. The explicit camera and smooth Canvas rendering in Fig. 9 use a separate path and are excluded from this contract's SVG reference.\nThe published apex is an isotropic sphere with equal eigenvalues. Its parametric mesh orientation gives no diffusion eigendirection.\nUse axis lengths and exponents from the authors' Eqs. 2 and 7 where applicable. Fix the comparison view and retain the printed anchor separately for verification.\nScope. Three-dimensional superquadric in Fig. 7(a). The authors explicitly label the equal-eigenvalue apex γ=1.5. Shape exponents follow Eq. 7.\nThe public example uses synthetic demonstration data in the valid parameter domain.\nAdditional rendering rules. Use orthographic projection with right vector X=(0.72517537,0.67574798,0.13223216), up vector U=(−0.37944294,0.55243057,−0.74218833) and depth vector U×X. Dot each point with the basis vectors and use screen coordinates (44x,−44y). Draw faces in order of increasing centroid depth. Use gray level round(49+144×max(0,dot product of the outward unit normal and normalized light direction (0.1,0.75,1.4))).\nThe following rendering rules take precedence over the summary. Center the frame at the origin with half-side length max(22,1.15×maximum extent of the visible facets).",
+        "input": "{ \"linear\": number; \"planar\": number; \"gamma\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { linear: number; planar: number; gamma: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Both shape coefficients are nonnegative and sum to at most 1. Require nonnegative γ. At isotropy γ does not affect shape. Use the Fig. 7 SVG as reference.\",\"fields\":{\"gamma\":{\"max\":6,\"min\":0,\"type\":\"number\"},\"linear\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"planar\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Require both shape coefficients and γ.\",\"null\":\"Reject.\",\"zero\":\"Two zero shape coefficients give a sphere. γ=0 sets both shape exponents to 1 while retaining spectral axis scaling.\"},\"sumUpperBounds\":[{\"fields\":[\"linear\",\"planar\"],\"max\":1}]},\"fields\":{\"gamma\":{\"meaning\":\"Sharpness γ applied to both shape exponents.\",\"unit\":\"Dimensionless\"},\"linear\":{\"meaning\":\"Linear anisotropy coefficient cₗ.\",\"unit\":\"Unit-trace proportion\"},\"planar\":{\"meaning\":\"Planar anisotropy coefficient cₚ.\",\"unit\":\"Unit-trace proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "linear": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "planar": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "gamma": {
+            "type": "number",
+            "min": 0,
+            "max": 6
+          }
+        },
+        "sumUpperBounds": [
+          {
+            "fields": [
+              "linear",
+              "planar"
+            ],
+            "max": 1
+          }
+        ],
+        "constraints": "Both shape coefficients are nonnegative and sum to at most 1. Require nonnegative γ. At isotropy γ does not affect shape. Use the Fig. 7 SVG as reference.",
+        "states": {
+          "zero": "Two zero shape coefficients give a sphere. γ=0 sets both shape exponents to 1 while retaining spectral axis scaling.",
+          "null": "Reject.",
+          "missing": "Require both shape coefficients and γ.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "c0e595e30638-p004-b5566f6ccc:1",
+        "referenceSource": {
+          "id": "c0e595e30638-p004-b5566f6ccc:1",
+          "paper": "Superquadric tensor glyphs",
+          "page": 4,
+          "figure": 7,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          245,
+          5,
+          306,
+          66
+        ],
+        "bundle": "bundles/b98d142630382fa5a20b8d6ed86c994f240e8071fc72fcb2fb969144e50bf59e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "kindlmann-superquadric",
+          "style": {
+            "shape": "superquadric",
+            "alpha": 1,
+            "beta": 1
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "80fe01dc7c20e94d939fff863d01cdf500071b185808f77a455da0fa9df769e1",
+        "imageSHA256": "ac701f474a706f10f4579e64798dd2b48e790d957214456bff84a75f7e873abb",
+        "extraPublic": [
+          {
+            "linear": 0.0,
+            "planar": 0.0,
+            "gamma": 1.5
+          }
+        ]
+      }
+    }
+  }
+}

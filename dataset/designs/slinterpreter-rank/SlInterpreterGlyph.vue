@@ -33,7 +33,7 @@ watchPostEffect(() => {
 </script>
 
 <template>
-  <svg v-bind="useCanvas ? {} : $attrs" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SLInterpreter 数据标记"
+  <svg v-bind="useCanvas ? {} : $attrs" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SLInterpreter data mark"
     :viewBox="`0 0 ${glyph?.frame.join(' ') ?? '260 260'}`" overflow="hidden"
     :style="useCanvas ? { display: 'none' } : undefined" :aria-hidden="useCanvas || undefined"
     :data-input-kind="snapshot?.inputKind" :data-slinterpreter-variant="glyph?.variant" :data-state="glyph?.state ?? 'invalid'">
@@ -61,11 +61,11 @@ watchPostEffect(() => {
           font-family="Arial, sans-serif" font-weight="700" :font-size="glyph.contextLabel.fontSize">B</text>
       </g>
     </template>
-    <text v-else x="50%" y="50%" text-anchor="middle" aria-label="输入未知">?</text>
+    <text v-else x="50%" y="50%" text-anchor="middle" aria-label="Unknown input">?</text>
   </svg>
   <canvas v-if="snapshot?.raster" ref="canvas" v-bind="useCanvas ? $attrs : {}" :hidden="!useCanvas"
     :width="snapshot.raster.width" :height="snapshot.raster.height"
     :style="{ display: useCanvas ? 'block' : 'none', maxWidth: '100%', height: 'auto' }"
-    role="img" aria-label="SLInterpreter 原图排名指示器" data-input-kind="display-proxy" data-slinterpreter-variant="rank"
+    role="img" aria-label="SLInterpreter source ranking indicator" data-input-kind="display-proxy" data-slinterpreter-variant="rank"
     :data-slinterpreter-publication="slInterpreterPublicationProfile" :data-slinterpreter-source-key="snapshot.sourceKey" />
 </template>

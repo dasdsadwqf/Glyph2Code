@@ -26,12 +26,12 @@ watch(() => props.data, data => {
 
 <template>
   <svg v-if="model" :viewBox="model.viewBox.join(' ')" xmlns="http://www.w3.org/2000/svg" role="img"
-    aria-label="加权图邻接矩阵比较 glyph" :data-input-kind="model.inputKind"
+    aria-label="Weighted graph adjacency matrix comparison glyph" :data-input-kind="model.inputKind"
     :data-source-key="model.sourceKey" :data-dominant-graph="model.dominantGraph"
     :shape-rendering="model.inputKind === 'display-proxy' ? 'crispEdges' : undefined">
     <desc v-if="model.record && (model.record.graph1Weight === null || model.record.graph2Weight === null)">
-      {{ model.record.graph1Weight === null ? 'Graph 1 边权重未知。' : '' }}
-      {{ model.record.graph2Weight === null ? 'Graph 2 边权重未知。' : '' }}
+      {{ model.record.graph1Weight === null ? 'Unknown Graph 1 edge weight.' : '' }}
+      {{ model.record.graph2Weight === null ? 'Unknown Graph 2 edge weight.' : '' }}
     </desc>
     <rect x="0" y="0" :width="model.viewBox[2]" :height="model.viewBox[3]" :fill="rgb(model.backgroundGray)"
       data-weighted-adjacency-role="background" />

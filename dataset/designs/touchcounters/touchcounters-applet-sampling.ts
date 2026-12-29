@@ -50,7 +50,7 @@ function validateProfile(profile: TouchCountersAppletProfile) {
     || profile.radialStops.length < 2 || profile.radialStops.length > 64
     || profile.radialStops.some(([r, gray], i) => !Number.isFinite(r) || r < 0 || r > 1
       || (i > 0 && r <= profile.radialStops[i-1]![0]) || !grayscale(gray + profile.paperGray))) {
-    throw new Error('TouchCounters 出版灰阶或边框无效');
+    throw new Error('Invalid TouchCounters source grayscale or border');
   }
 }
 
@@ -76,7 +76,7 @@ function sideGray(edge: readonly BorderRow[], depth: number, normalizedSide: num
 
 /** The applet is drawn from its 64 states plus publication sampling parameters. */
 export function paintTouchCountersApplet(geometry: TouchCountersAppletGeometry, profile: TouchCountersAppletProfile) {
-  if (!canSampleTouchCountersApplet(geometry, profile)) throw new Error('TouchCounters 原刊框和点阵实例不符');
+  if (!canSampleTouchCountersApplet(geometry, profile)) throw new Error('TouchCounters source frame and light grid mismatch');
   validateProfile(profile);
   const [width, height] = profile.frame;
   const [sx, sy, tx, ty] = geometry.sourceViewport!.transform;
@@ -85,7 +85,7 @@ export function paintTouchCountersApplet(geometry: TouchCountersAppletGeometry, 
     x: sx*cell.center.x+tx, y: sy*cell.center.y+ty, on: cell.level === 1,
   }));
   if (!Number.isFinite(pitch) || pitch <= 0 || dots.some(dot => !Number.isFinite(dot.x) || !Number.isFinite(dot.y))) {
-    throw new Error('TouchCounters 点阵位置无效');
+    throw new Error('Invalid TouchCounters light grid position');
   }
   const pixels = new Uint8ClampedArray(width*height*4);
   const base = profile.paperGray;

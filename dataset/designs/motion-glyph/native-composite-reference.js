@@ -130,7 +130,7 @@
         canvas.dataset.nativeRendered = 'true';
       });
       return () => Vue.h('canvas', {
-        ref: target, width: 44, height: 48, role: 'img', 'aria-label': 'MotionGlyph 运动关系',
+        ref: target, width: 44, height: 48, role: 'img', 'aria-label': 'MotionGlyph motion relationships',
         style: { display: 'block', width: '234.6666667px', height: '256px' },
       });
     },

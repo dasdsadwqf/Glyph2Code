@@ -130,7 +130,7 @@ function paintOpticalLabel(geometry: AorticVortexGeometry, native: Uint8ClampedA
     canvas.width = maskWidth
     canvas.height = maskHeight
     const ctx = canvas.getContext('2d', { willReadFrequently: true })
-    if (!ctx) throw new Error('主动脉涡流编号需要 Canvas 2D')
+    if (!ctx) throw new Error('Aortic vortex labels require Canvas 2D')
     ctx.setTransform(scale * emX / 20, 0, 0, scale * emY / 20,
       (baselineX - left) * scale, (baselineY - top) * scale)
     ctx.font = '20px "Times New Roman", serif'
@@ -210,13 +210,13 @@ function paintRegisteredField(geometry: AorticVortexGeometry, pixels: Uint8Clamp
 }
 
 const browserPng: AorticVortexEncoder = ({ width, height }, paint) => {
-  if (typeof document === 'undefined') throw new Error('主动脉涡流 glyph 需要 Canvas')
+  if (typeof document === 'undefined') throw new Error('Aortic vortex glyph requires Canvas')
   const canvas = document.createElement('canvas')
   canvas.width = width
   canvas.height = height
-  if (canvas.width !== width || canvas.height !== height) throw new Error('主动脉涡流 glyph 的 Canvas 尺寸无效')
+  if (canvas.width !== width || canvas.height !== height) throw new Error('Invalid aortic vortex canvas dimensions')
   const context = canvas.getContext('2d')
-  if (!context) throw new Error('主动脉涡流 glyph 无法创建 Canvas 2D 上下文')
+  if (!context) throw new Error('Cannot create Canvas 2D context for aortic vortex glyph')
   const image = context.createImageData(width, height)
   paint(image.data)
   context.putImageData(image, 0, 0)
@@ -244,7 +244,7 @@ export function prepareAorticVortexRender(
   const imageFrame = registered ? geometry.bounds : geometry.rasterFrame
   const painter = registered ? paintRegisteredField : paintField
   const nativeHref = encode(imageFrame, pixels => painter(geometry, pixels))
-  if (!/^data:image\/png;base64,.+/.test(nativeHref)) throw new Error('主动脉涡流 glyph 的 PNG 编码失败')
+  if (!/^data:image\/png;base64,.+/.test(nativeHref)) throw new Error('Aortic vortex PNG encoding failed')
 
   const snapshot = Object.freeze({ geometry: freezeGenerated(geometry), imageFrame, nativeHref })
   preparedByInput.set(key, { signature, encode, snapshot })

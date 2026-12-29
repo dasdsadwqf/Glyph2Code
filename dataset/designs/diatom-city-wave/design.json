@@ -1,0 +1,361 @@
+{
+  "designId": "diatom-city-wave",
+  "description": {
+    "label": "Diatoms · City waveforms",
+    "checkedComponent": "DiatomCityGlyph.vue",
+    "verifiedInstances": 17,
+    "semantics": {
+      "summary": "A city droplet and three waves show one city’s region and mobility scores.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One city in the data table in Figure 2."
+      },
+      "fields": {
+        "area": {
+          "evidence": "paper",
+          "meaning": "City area in the Figure 2 data table.",
+          "unit": "km²"
+        },
+        "bike": {
+          "evidence": "paper",
+          "meaning": "City cycling score.",
+          "unit": "Points"
+        },
+        "name": {
+          "evidence": "paper",
+          "meaning": "City name in the Figure 2 data table.",
+          "unit": null
+        },
+        "population": {
+          "evidence": "paper",
+          "meaning": "Total city population in the Figure 2 data table.",
+          "unit": "People"
+        },
+        "region": {
+          "evidence": "paper",
+          "meaning": "Region in the Figure 2 data table.",
+          "unit": null
+        },
+        "sourceEvidence.originalTransfer": {
+          "evidence": "unknown",
+          "meaning": "Full mapping functions, angular scales, and detailed layout parameters omitted by the authors.",
+          "unit": null
+        },
+        "transit": {
+          "evidence": "paper",
+          "meaning": "City public transit score.",
+          "unit": "Points"
+        },
+        "variant": {
+          "evidence": "implementation",
+          "meaning": "Switch between the paper’s wave design A and star design B.",
+          "unit": null
+        },
+        "walk": {
+          "evidence": "paper",
+          "meaning": "City walking score.",
+          "unit": "Points"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Droplet fill, size, and rotation",
+          "evidence": "paper",
+          "fields": [
+            "region",
+            "area",
+            "population"
+          ],
+          "mapping": "Region sets color, area sets droplet size, and population sets rotation."
+        },
+        {
+          "channel": "Amplitude of purple, brown, and pink waves",
+          "evidence": "paper",
+          "fields": [
+            "bike",
+            "transit",
+            "walk"
+          ],
+          "mapping": "Purple, brown, and pink represent cycling, public transit, and walking, respectively. Amplitude increases with the corresponding score."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The scaffold positions data marks. Direction cues aid rotation reading. Scaffold shape and position serve styling and layout.",
+          "role": "Light gray spiral scaffold and white circular orientation cues"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Generative Design Inspiration for Glyphs with Diatoms",
+          "page": 1,
+          "figure": 1,
+          "pdfSha256": "d1a0672e7e1438234437ffedeb0ae737af7c5ff36cd501b04e7319a8b48159ba"
+        },
+        {
+          "paper": "Generative Design Inspiration for Glyphs with Diatoms",
+          "page": 4,
+          "figure": 2,
+          "pdfSha256": "d1a0672e7e1438234437ffedeb0ae737af7c5ff36cd501b04e7319a8b48159ba"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "diatom-city-wave",
+        "options": {
+          "frame": [
+            254,
+            228
+          ],
+          "scaffold": {
+            "center": [
+              114,
+              104
+            ],
+            "radius": 104,
+            "start": -2.22,
+            "sweep": 11.9
+          },
+          "drop": {
+            "center": [
+              108.3,
+              102
+            ],
+            "minRadius": 10.25,
+            "nycRadius": 20.5
+          },
+          "waves": {
+            "walk": {
+              "start": [
+                44,
+                28
+              ],
+              "end": [
+                104.36,
+                95.32
+              ],
+              "cycles": 1.01849,
+              "amplitude": 53.54359,
+              "anchorScore": 89,
+              "color": "#e377c2",
+              "opacity": 0.43,
+              "lineWidth": 2.1,
+              "pipRadius": 9,
+              "pipWidth": 1.5
+            },
+            "transit": {
+              "start": [
+                147,
+                164
+              ],
+              "end": [
+                113.5,
+                107.62
+              ],
+              "cycles": 0.99634,
+              "amplitude": 41.84626,
+              "anchorScore": 85,
+              "color": "#8c564b",
+              "opacity": 0.45,
+              "lineWidth": 2.2,
+              "pipRadius": 9,
+              "pipWidth": 1.6
+            },
+            "bike": {
+              "start": [
+                102,
+                61
+              ],
+              "end": [
+                107.05,
+                84.75
+              ],
+              "cycles": 0.65021,
+              "amplitude": 20.63701,
+              "anchorScore": 65,
+              "color": "#9467bd",
+              "opacity": 0.45,
+              "lineWidth": 2.0,
+              "pipRadius": 9,
+              "pipWidth": 1.5
+            }
+          },
+          "regionColors": {
+            "northeast": "#1f77b4",
+            "midwest": "#ff7f0e",
+            "southwest": "#2ca02c",
+            "west-coast": "#d62728"
+          }
+        },
+        "example": {
+          "region": "northeast",
+          "area": 1213,
+          "population": 8537673,
+          "bike": 65,
+          "transit": 85,
+          "walk": 89
+        },
+        "encoding": "Draw city Design A from Figures 1 and 2 on white in a 254×228 frame. The original blue A badge and cell borders are publication annotations. The fixed light gray spiral organizes the background and carries no data. Center it at options.scaffold.center from start to start+sweep radians. At progress t use radius×(1−t) for radius and (.9+12t)×min(1,(1.02−t)×8) for band width. Fill the droplet using regionColors at opacity .5. Use options.drop for its center and print dimensions. Map area to minRadius+(area−214)×(nycRadius−minRadius)/(1213−214) and population to rotation 180°×(population−385810)/(8537673−385810), clockwise from 0° pointing right outward. Give the droplet a pointed right end and rounded left end, with local width about 3.4 size units and height 2. Place a white reverse orientation dot near the rounded end. Use the published mobility colors, pink for walk, brown for transit, and purple for bike. See options.waves for endpoints, cycles, strokes, and orientation dots of all three waves. Sample 65 evenly spaced points along direction u between each pair of endpoints. Add amplitude×score/anchorScore×sin(2π×cycles×t) along the left normal, anchoring display estimates to the NYC values in Figure 2. Draw a light circle at the start with an outline in the corresponding channel color. The paper confirms the channels and common 0–100 domain. Scaling and strokes are reproducible display calibrations. The authors’ generation settings are unavailable.",
+        "input": "{ \"region\": \"northeast\" | \"midwest\" | \"southwest\" | \"west-coast\"; \"area\": number; \"population\": number; \"bike\": number; \"transit\": number; \"walk\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { region: string; area: number; population: number; bike: number; transit: number; walk: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Area and population use the sample ranges published in Fig. 2. The three travel scores share the integer domain 0–100. Only a single city in Design A is included.\",\"fields\":{\"area\":{\"max\":1345,\"min\":214,\"type\":\"number\"},\"bike\":{\"max\":100,\"min\":0,\"type\":\"integer\"},\"population\":{\"max\":8537673,\"min\":385810,\"type\":\"integer\"},\"region\":{\"type\":\"enum\",\"values\":[\"northeast\",\"midwest\",\"southwest\",\"west-coast\"]},\"transit\":{\"max\":100,\"min\":0,\"type\":\"integer\"},\"walk\":{\"max\":100,\"min\":0,\"type\":\"integer\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"A score of 0 gives zero amplitude, retaining the line and anchor. Neither area nor population may be zero in the sampling domain.\"}},\"fields\":{\"area\":{\"meaning\":\"City area\",\"unit\":\"km²\"},\"bike\":{\"meaning\":\"Bike score\",\"unit\":\"Points\"},\"population\":{\"meaning\":\"Total city population\",\"unit\":\"People\"},\"region\":{\"meaning\":\"City region\",\"unit\":\"Category\"},\"transit\":{\"meaning\":\"Transit score\",\"unit\":\"Points\"},\"walk\":{\"meaning\":\"Walk score\",\"unit\":\"Points\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "region": {
+            "type": "enum",
+            "values": [
+              "northeast",
+              "midwest",
+              "southwest",
+              "west-coast"
+            ]
+          },
+          "area": {
+            "type": "number",
+            "min": 214,
+            "max": 1345
+          },
+          "population": {
+            "type": "integer",
+            "min": 385810,
+            "max": 8537673
+          },
+          "bike": {
+            "type": "integer",
+            "min": 0,
+            "max": 100
+          },
+          "transit": {
+            "type": "integer",
+            "min": 0,
+            "max": 100
+          },
+          "walk": {
+            "type": "integer",
+            "min": 0,
+            "max": 100
+          }
+        },
+        "constraints": "Area and population use the sample ranges published in Fig. 2. The three travel scores share the integer domain 0–100. Only a single city in Design A is included.",
+        "states": {
+          "zero": "A score of 0 gives zero amplitude, retaining the line and anchor. Neither area nor population may be zero in the sampling domain.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "d1a0672e7e14-p001-af3ce17e64:3",
+        "referenceSource": {
+          "id": "d1a0672e7e14-p001-af3ce17e64:3",
+          "paper": "Generative Design Inspiration for Glyphs with Diatoms",
+          "page": 1,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          446,
+          31,
+          573,
+          145
+        ],
+        "bundle": "bundles/37985f55cef81b64465042397fb365e4ca36acdf809db197d9c5e4b4f0523a2c.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "diatom-city-wave",
+          "style": {
+            "calibration": {
+              "frame": [
+                254,
+                228
+              ],
+              "scaffold": {
+                "center": [
+                  114,
+                  104
+                ],
+                "radius": 104,
+                "start": -2.22,
+                "sweep": 11.9
+              },
+              "drop": {
+                "center": [
+                  108.3,
+                  102
+                ],
+                "minRadius": 10.25,
+                "nycRadius": 20.5
+              },
+              "waves": {
+                "walk": {
+                  "start": [
+                    44,
+                    28
+                  ],
+                  "end": [
+                    104.36,
+                    95.32
+                  ],
+                  "cycles": 1.01849,
+                  "amplitude": 53.54359,
+                  "anchorScore": 89,
+                  "color": "#e377c2",
+                  "opacity": 0.43,
+                  "lineWidth": 2.1,
+                  "pipRadius": 9,
+                  "pipWidth": 1.5
+                },
+                "transit": {
+                  "start": [
+                    147,
+                    164
+                  ],
+                  "end": [
+                    113.5,
+                    107.62
+                  ],
+                  "cycles": 0.99634,
+                  "amplitude": 41.84626,
+                  "anchorScore": 85,
+                  "color": "#8c564b",
+                  "opacity": 0.45,
+                  "lineWidth": 2.2,
+                  "pipRadius": 9,
+                  "pipWidth": 1.6
+                },
+                "bike": {
+                  "start": [
+                    102,
+                    61
+                  ],
+                  "end": [
+                    107.05,
+                    84.75
+                  ],
+                  "cycles": 0.65021,
+                  "amplitude": 20.63701,
+                  "anchorScore": 65,
+                  "color": "#9467bd",
+                  "opacity": 0.45,
+                  "lineWidth": 2.0,
+                  "pipRadius": 9,
+                  "pipWidth": 1.5
+                }
+              }
+            }
+          },
+          "options": {
+            "recordProp": "record"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "37bd1c3c4ca3de6a612545e56485f4dc1e1199f1889d99a680c5f2cb7eb152f1",
+        "imageSHA256": "086f42f4ac7a96ad47e592c776762f113d63fea669f409b618da525af6a433e8"
+      }
+    }
+  }
+}

@@ -1,18 +1,18 @@
 # force-arrow
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/force-arrow/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/force-arrow/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `force-arrow` · **Catalog anchor** `b732dd9dbce3-p005-c4482eb2d3:2`
 
-Sketching Uncertainty into Simulations, p. 5, Fig. 7, panel 局部力场箭图
+Sketching Uncertainty into Simulations, p. 5, Fig. 7, panel local force-field arrows
 
 **Drawing source**  [ForceArrowGlyph.vue](ForceArrowGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -21,7 +21,7 @@ Sketching Uncertainty into Simulations, p. 5, Fig. 7, panel 局部力场箭图
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

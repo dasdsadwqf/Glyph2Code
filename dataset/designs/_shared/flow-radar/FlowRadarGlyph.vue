@@ -16,5 +16,5 @@ watchEffect(() => {
 </script>
 
 <template>
-  <canvas ref="canvas" :width="side" :height="side" role="img" aria-label="Flow Radar 方向时序" />
+  <canvas ref="canvas" :width="side" :height="side" role="img" aria-label="Flow Radar direction series" />
 </template>

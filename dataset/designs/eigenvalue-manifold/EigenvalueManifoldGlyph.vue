@@ -31,7 +31,7 @@ watchPostEffect(() => {
 
 <template>
   <canvas v-if="image" ref="canvas" class="eigenvalue-manifold"
-    :width="image.width" :height="image.height" role="img" aria-label="特征值流形张量字形"
+    :width="image.width" :height="image.height" role="img" aria-label="Eigenvalue manifold tensor glyph"
     :data-input-kind="image.inputKind" :data-manifold-family="image.family"
     :data-manifold-state="image.state" :data-manifold-class="image.deviatorClass ?? 'unknown'"
     :data-manifold-mode="image.mode ?? 'unknown'" :data-manifold-mode-evidence="image.modeEvidence"
@@ -41,8 +41,8 @@ watchPostEffect(() => {
     :data-manifold-minor-band="image.minorBandPixels" :data-manifold-clipped="image.clipped"
     data-manifold-renderer="cpu" />
   <p v-if="error" role="alert" data-manifold-error>{{ error }}</p>
-  <p v-else-if="image?.state === 'unknown'" role="status">三个特征值未知，无法计算偏量模式。</p>
-  <p v-else-if="image?.state === 'zero-deviator'" role="status">偏量为零，模式无定义。</p>
+  <p v-else-if="image?.state === 'unknown'" role="status">Three unknown eigenvalues prevent computation of deviatoric mode.</p>
+  <p v-else-if="image?.state === 'zero-deviator'" role="status">Zero deviator. Mode undefined.</p>
 </template>
 
 <style scoped>

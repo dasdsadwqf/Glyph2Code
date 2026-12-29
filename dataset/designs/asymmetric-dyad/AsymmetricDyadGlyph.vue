@@ -25,7 +25,7 @@ watch(() => props.data, data => {
 <template>
   <svg v-if="model" :viewBox="model.viewBox.join(' ')" role="img" :aria-labelledby="`${uid}-title`"
     :data-input-kind="model.inputKind" :data-asymmetric-dyad-mode="model.mode" :data-row-count="model.rows.length">
-    <title :id="`${uid}-title`">双向关系时间序列，{{ model.rows.length }} 行，从下往上。</title>
+    <title :id="`${uid}-title`">Bidirectional relationship time series, {{ model.rows.length }} rows from bottom to top.</title>
     <rect :width="model.viewBox[2]" :height="model.viewBox[3]" :fill="model.background" />
     <g v-for="row in model.rows" :key="row.index" :data-dyad-row="row.index"
       :data-ego="row.ego ?? 'unknown'" :data-alter="row.alter ?? 'unknown'"

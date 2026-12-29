@@ -16,7 +16,7 @@ const star = computed(() => data.value.map(p => polar(50, 50, p.value * 44, p.an
 </script>
 
 <template>
-  <svg viewBox="0 0 100 100" role="img" :aria-label="`时序 glyph ${design}`">
+  <svg viewBox="0 0 100 100" role="img" :aria-label="`Time series glyph ${design}`">
     <rect x="1" y="1" width="98" height="98" fill="white" :stroke="highlighted ? '#ed3237' : '#c8c8c8'" />
     <template v-if="design === 'dot'">
       <circle v-for="(p, index) in data" :key="index" :cx="p.x" :cy="p.y" r="1.1" fill="#333" data-channel="sample" />

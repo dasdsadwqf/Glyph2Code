@@ -1,0 +1,380 @@
+{
+  "designId": "tpflow-ring",
+  "description": {
+    "label": "TPFlow · Group deviation ring",
+    "checkedComponent": "TpflowRingGlyph.vue",
+    "verifiedInstances": 7,
+    "semantics": {
+      "summary": "Node radius, partition sectors and radial quartile arcs show latent patterns and partition deviations at a time point.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One latent pattern node at a single time point."
+      },
+      "fields": {
+        "display": {
+          "evidence": "observed",
+          "meaning": "Relative sector sizes, colors, visible arcs and occlusion in the source window.",
+          "unit": null
+        },
+        "originalTensor": {
+          "evidence": "unknown",
+          "meaning": "Original tensor values, partition identities, deviation samples, scaling and normalization range of the original run.",
+          "unit": null
+        },
+        "record.magnitude": {
+          "evidence": "paper",
+          "meaning": "Latent value of the pattern at this time point.",
+          "unit": null
+        },
+        "record.parts[].normalizedDeviations": {
+          "evidence": "paper",
+          "meaning": "Normalized samples of within-partition deviation used to estimate quartiles.",
+          "unit": null
+        },
+        "record.parts[].weight": {
+          "evidence": "paper",
+          "meaning": "Relative contribution of each partition to this node.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Node size",
+          "evidence": "implementation",
+          "fields": [
+            "record.magnitude"
+          ],
+          "mapping": "Node size represents the latent pattern value. The implementation scales the radius by the square root of the value so that area represents magnitude."
+        },
+        {
+          "channel": "Partition sectors",
+          "evidence": "paper",
+          "fields": [
+            "record.parts[].weight"
+          ],
+          "mapping": "Angular share represents relative contribution, and color distinguishes partitions."
+        },
+        {
+          "channel": "Radial quartile arcs",
+          "evidence": "paper",
+          "fields": [
+            "record.parts[].normalizedDeviations"
+          ],
+          "mapping": "Visible radial marks show Q1, the median and Q3 of deviations in each partition."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Flow ribbons, interactive highlights and illustrative labels outside the source node are excluded from the standalone node. Statistics arcs that are not visible remain hidden or marked as unknown.",
+          "role": "Flow ribbons and interaction"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "TPFlow: Progressive Partition and Multidimensional Pattern Extraction for Large-Scale Spatio-Temporal Data Analysis",
+          "page": 5,
+          "figure": 4,
+          "pdfSha256": "e83d069e8e690fcfaae3c2b46242e66815cd347d0ac7b5f5d90dc13957b66656"
+        },
+        {
+          "paper": "TPFlow: Progressive Partition and Multidimensional Pattern Extraction for Large-Scale Spatio-Temporal Data Analysis",
+          "page": 5,
+          "figure": 5,
+          "panel": "c",
+          "pdfSha256": "e83d069e8e690fcfaae3c2b46242e66815cd347d0ac7b5f5d90dc13957b66656"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tpflow-ring",
+        "propsType": "{ record: { \"id\": \"UNSEEN\"; \"magnitude\": number | null; \"parts\": Array<{ \"id\": \"A\" | \"B\"; \"weight\": number | null; \"color\": \"#70b69e\" | \"#fa9066\"; \"normalizedDeviations\": Array<number | null> | null }> } | null; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "id": "UNSEEN",
+            "magnitude": 15.52782082530879,
+            "parts": [
+              {
+                "id": "B",
+                "weight": 7.851947227225919,
+                "color": "#70b69e",
+                "normalizedDeviations": [
+                  0.37086734261599097,
+                  -0.07359017248169808,
+                  0.2785701418337898,
+                  0.35785355377767725,
+                  0.12856404064940619,
+                  0.15506214839044197,
+                  null,
+                  0.7144824021587941,
+                  0.97207731477909,
+                  0.8545265742008148,
+                  -0.9165476514420803,
+                  -0.5768433717438,
+                  0.5177361110301364,
+                  -0.5258318490804441,
+                  0.6987986453345463,
+                  0.6348770880417944
+                ]
+              }
+            ]
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Unique partition IDs, nonnegative weights and residuals in [-1,1]. Magnitude must lie on the reference scale of 0–100.",
+          "fields": {
+            "record": {
+              "fields": {
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "UNSEEN"
+                  ]
+                },
+                "magnitude": {
+                  "max": 100,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                },
+                "parts": {
+                  "items": {
+                    "fields": {
+                      "color": {
+                        "type": "enum",
+                        "values": [
+                          "#70b69e",
+                          "#fa9066"
+                        ]
+                      },
+                      "id": {
+                        "type": "enum",
+                        "values": [
+                          "A",
+                          "B"
+                        ]
+                      },
+                      "normalizedDeviations": {
+                        "items": {
+                          "max": 1,
+                          "min": -1,
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "maxItems": 20,
+                        "minItems": 0,
+                        "nullable": true,
+                        "type": "array"
+                      },
+                      "weight": {
+                        "max": 20,
+                        "min": 0,
+                        "nullable": true,
+                        "type": "number"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "maxItems": 2,
+                  "minItems": 0,
+                  "sampleWithoutReplacement": true,
+                  "type": "array",
+                  "uniqueBy": [
+                    "id"
+                  ]
+                }
+              },
+              "nullable": true,
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "No partitions or zero total weight means empty composition. Distinguish an empty deviation array from unknown.",
+            "missing": "Specify weight, color and residuals per partition. The whole record may be null.",
+            "null": "Use null for unknown measures. Omit composition if any weight is unknown. A null residual makes all quantiles of that partition unknown.",
+            "zero": "Zero magnitude gives zero area. Omit zero-weight partitions."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Pattern magnitude, partition weights, category colors and normalized residual sequences by partition",
+            "unit": "Dimensionless residuals and weights with consistent input units for magnitude"
+          }
+        },
+        "encoding": "Show latent patterns and partition deviations at a time point through node radius, partition sectors and radial quartile arcs.\nRadius varies with the square root of magnitude, making area proportional to magnitude. Normalize sector angles by weight. Calculate Type 7 quartiles from deviation samples and map signed normalized quantiles linearly to arc radius.\nDraw the ring composition before the short quartile arcs and state marks. Fix the palette, center and example range. Partition names only associate arcs and colors with their partition. Use distinct state marks for unknown deviations and no samples, keeping them separate from actual zero deviations.\nAdditional rendering rules. Use outer radius R=13√(magnitude/100) and inner radius R×innerRatio. Center each arc on its partition's bisector with radius R(1+quantile value) and angular width quantileSpan degrees. At radius 0 draw a center point. For global unknown, empty and zero states use a dashed ring with ?, a solid-stroke ring with ∅ and a solid-stroke ring with 0, respectively. Fixed calibration {\"frame\":[40,41],\"center\":[19.63239782,21.38988453],\"innerRatio\":0.63984702,\"startAngle\":-90,\"quantileWidth\":0.9,\"quantileSpan\":23,\"quantileColor\":\"#111111\",\"stateRadius\":7}.\nThe display window is 256×256. Use the design coordinates below for the root SVG viewBox, centered uniformly with xMidYMid meet. Scale only once and keep margins transparent. frame starts at (0,0) and center is the absolute circle center. Evaluate global states in order. If record, magnitude or any weight is unknown, use unknown. If magnitude is zero, use zero. If partitions are empty or all weights are zero, use empty. Otherwise use normal. For the first three states draw only the specified state ring and centered character. Use a known positive R if available, otherwise stateRadius. Use dash pattern 2 2 for unknown. In the normal state draw a solid #b2b9b7 inner disk and colored annular sectors clockwise in array order. Skip zero weights and use no outlines. A single valid partition forms a complete ring, which may consist of two half-rings.\nCompute deviations separately for each partition. For a null deviation array or one containing null, write ? on the bisector at 1.1R. For an empty array write ∅ there. Retain the sector and omit that partition's arcs in both cases. Otherwise calculate the three quantiles by linearly interpolating sorted ascending samples at (n−1)×p. Center arc angles on the bisector. Center state characters in Arial at size 1.3×stateRadius in the arc color. Apply an sRGB Gaussian blur of standard deviation 0.45 to the whole group. Set viewBox to the union of the original frame and mark bounds expanded outward by 2.8. Include actual circles, arc endpoints and axial extrema on the arcs. Bound state characters by squares of half-side stateRadius."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "UNSEEN"
+                ]
+              },
+              "magnitude": {
+                "type": "number",
+                "min": 0,
+                "max": 100,
+                "nullable": true
+              },
+              "parts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "enum",
+                      "values": [
+                        "A",
+                        "B"
+                      ]
+                    },
+                    "weight": {
+                      "type": "number",
+                      "min": 0,
+                      "max": 20,
+                      "nullable": true
+                    },
+                    "color": {
+                      "type": "enum",
+                      "values": [
+                        "#70b69e",
+                        "#fa9066"
+                      ]
+                    },
+                    "normalizedDeviations": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "min": -1,
+                        "max": 1,
+                        "nullable": true
+                      },
+                      "minItems": 0,
+                      "maxItems": 20,
+                      "nullable": true
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 2,
+                "uniqueBy": [
+                  "id"
+                ],
+                "sampleWithoutReplacement": true
+              }
+            },
+            "nullable": true
+          }
+        },
+        "constraints": "Unique partition IDs, nonnegative weights and residuals in [-1,1]. Magnitude must lie on the reference scale of 0–100.",
+        "states": {
+          "zero": "Zero magnitude gives zero area. Omit zero-weight partitions.",
+          "null": "Use null for unknown measures. Omit composition if any weight is unknown. A null residual makes all quantiles of that partition unknown.",
+          "missing": "Specify weight, color and residuals per partition. The whole record may be null.",
+          "empty": "No partitions or zero total weight means empty composition. Distinguish an empty deviation array from unknown."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e83d069e8e69-p005-4de3c34869:1",
+        "referenceSource": {
+          "id": "e83d069e8e69-p005-4de3c34869:1",
+          "paper": "TPFlow: Progressive Partition and Multidimensional Pattern Extraction for Large-Scale Spatio-Temporal Data Analysis",
+          "page": 5,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          167,
+          222,
+          184,
+          240
+        ],
+        "bundle": "bundles/10aaef46dbddac74ae83424d383765af674141a5481282e262b31fbca09dd3f2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tpflow-ring",
+          "style": {
+            "data": {
+              "frame": [
+                40,
+                41
+              ],
+              "center": [
+                19.632397816249824,
+                21.389884525967105
+              ],
+              "display": {
+                "radius": 11.00429328406277,
+                "parts": [
+                  {
+                    "id": "green",
+                    "fraction": 1,
+                    "color": "#6fac9b",
+                    "quartiles": null,
+                    "deviationState": "hidden"
+                  }
+                ]
+              },
+              "innerRatio": 0.6398470233511032,
+              "startAngle": -90,
+              "fill": "#b2b9b7",
+              "outline": "#888888",
+              "outlineWidth": 0,
+              "quantileWidth": 0.9,
+              "quantileSpan": 23,
+              "quantileColor": "#111111",
+              "showQuantileLabels": false,
+              "labelFontSize": 20,
+              "labelOffsets": [
+                [
+                  -12,
+                  21
+                ],
+                [
+                  0,
+                  24
+                ],
+                [
+                  9,
+                  26
+                ]
+              ],
+              "grid": null,
+              "softness": 0.45,
+              "stateRadius": 7,
+              "inputKind": "record",
+              "options": {
+                "magnitudeReference": 100,
+                "radiusAtReference": 13,
+                "showDeviation": true
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "01f3a812550ffab890ed4d1adb5abe90dbb75d3c2a538c471dc116fe942ad409",
+        "imageSHA256": "6392052d03f0f801237cc7cbf5c37d39bb2433dad4daf85c1d2f4f4b5a36f9f5",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

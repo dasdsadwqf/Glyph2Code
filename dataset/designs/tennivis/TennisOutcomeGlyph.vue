@@ -16,7 +16,7 @@ const result = computed(() => {
 
 <template>
   <p v-if="result.error" role="status">{{result.error}}</p>
-  <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="TenniVis 点结果 glyph" :data-state="result.g!.status">
+  <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="TenniVis point outcome glyph" :data-state="result.g!.status">
     <rect :x="result.g!.bounds[0]" :y="result.g!.bounds[1]" :width="result.g!.bounds[2]"
       :height="result.g!.bounds[3]" :fill="data.palette.background" />
     <g :transform="`translate(${data.center.join(' ')}) scale(1 ${data.aspect})`" :opacity="data.opacity">

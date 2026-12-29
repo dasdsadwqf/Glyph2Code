@@ -11,7 +11,7 @@ const viewBox = computed(() => {
 </script>
 
 <template>
-  <svg class="semantic-glyph" :viewBox="viewBox" role="img" aria-label="合并树节点一致性">
+  <svg class="semantic-glyph" :viewBox="viewBox" role="img" aria-label="Merge tree node consistency">
     <circle v-for="(circle, index) in layers" :key="index" :r="circle.radius" :fill="circle.color"
       :fill-opacity="circle.opacity" stroke="#333" :stroke-width="circle.outline" data-merge-ring />
   </svg>

@@ -5,7 +5,7 @@ const props=defineProps<{data:TacTrainerData}>();
 const model=computed(()=>tacTrainerGeometry(props.data));
 </script>
 <template>
- <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="Tac-Trainer 击球仪表盘 glyph">
+ <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="Tac-Trainer stroke dial glyph">
   <rect :width="data.frame[0]" :height="data.frame[1]" fill="white" />
   <circle v-if="data.highlighted" :cx="data.center[0]" :cy="data.center[1]" :r="data.radius*1.27" :fill="model.colors.background" data-tac-highlight />
   <circle v-if="data.selected" :cx="model.selection.center[0]" :cy="model.selection.center[1]" :r="model.selection.radius" fill="none" :stroke="model.colors.selection" :stroke-width="model.selection.width" data-tac-selection />

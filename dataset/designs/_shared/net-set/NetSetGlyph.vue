@@ -16,7 +16,7 @@ const viewBox = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" aria-label="NetSet 集合 glyph">
+  <svg :viewBox="viewBox" role="img" aria-label="NetSet set glyph">
     <template v-if="data.mode==='node'">
       <circle v-if="data.selected" :cx="data.center[0]" :cy="data.center[1]"
         :r="Math.max(0,data.radius)+Math.max(0,data.ringWidth)" :fill="selectionColor" data-channel="netset-selection" />

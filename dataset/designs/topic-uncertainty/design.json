@@ -1,0 +1,584 @@
+{
+  "designId": "topic-uncertainty",
+  "description": {
+    "label": "TopicPanorama · Matching uncertainty",
+    "checkedComponent": "TopicUncertaintyGlyph.vue",
+    "verifiedInstances": 11,
+    "semantics": {
+      "summary": "Equal-angle pie sectors represent corpora matched to a common topic. The angle between two sliders on an outer red track indicates topic mapping uncertainty.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A common topic node formed by matching corresponding topics across corpora."
+      },
+      "fields": {
+        "display.sectors": {
+          "evidence": "observed",
+          "meaning": "Sector ranges and visible category color aliases read from the original.",
+          "unit": null
+        },
+        "display.sliderAngles": {
+          "evidence": "observed",
+          "meaning": "Angles of the two red PDF vector slider tips about the inner disk center, clockwise from screen right.",
+          "unit": "Degrees"
+        },
+        "options.angleRange": {
+          "evidence": "implementation",
+          "meaning": "Angular interval available to map cost. The implementation uses explicit linear calibration.",
+          "unit": "Degrees"
+        },
+        "options.corpora": {
+          "evidence": "implementation",
+          "meaning": "Corpus IDs, display order and palette specified by the caller for generating new data.",
+          "unit": null
+        },
+        "options.costDomain": {
+          "evidence": "implementation",
+          "meaning": "Caller-specified cost range shared across new records.",
+          "unit": null
+        },
+        "record.corpora": {
+          "evidence": "paper",
+          "meaning": "Set of corpora matched to this common topic.",
+          "unit": null
+        },
+        "record.uncertaintyCost": {
+          "evidence": "paper",
+          "meaning": "Matching cost of the topic mapping. A higher cost suggests greater uncertainty. Original example costs are unknown.",
+          "unit": null
+        },
+        "sourceEvidence.sourceCorpusIdentitiesKnown": {
+          "evidence": "unknown",
+          "meaning": "Whether the two printed color regions in the fixed window can be linked to specific corpus names.",
+          "unit": null
+        },
+        "sourceEvidence.sourceOriginalCostToAngleFunctionKnown": {
+          "evidence": "unknown",
+          "meaning": "Whether the original cost-to-angle calibration function is known for the fixed window.",
+          "unit": null
+        },
+        "sourceEvidence.sourceOriginalMatchingCostsKnown": {
+          "evidence": "unknown",
+          "meaning": "Whether the original matching cost is traceable for the fixed window. Fig. 9 gives no value.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Pie colors",
+          "evidence": "paper",
+          "fields": [
+            "record.corpora",
+            "options.corpora"
+          ],
+          "mapping": "Each corpus matched to the common topic occupies one sector in its corresponding color."
+        },
+        {
+          "channel": "Angular sector share",
+          "evidence": "observed",
+          "fields": [
+            "record.corpora",
+            "display.sectors"
+          ],
+          "mapping": "The two categories in Fig. 9 occupy one half each, indicating two members. The implementation allocates equal-angle sectors to all members. Fig. 9 provides no news counts, weights or probabilities."
+        },
+        {
+          "channel": "Angle between the two sliders",
+          "evidence": "paper",
+          "fields": [
+            "record.uncertaintyCost",
+            "display.sliderAngles"
+          ],
+          "mapping": "More uncertain matches produce a wider angle between the sliders. The red track guides slider positioning."
+        },
+        {
+          "channel": "Common angle calibration",
+          "evidence": "implementation",
+          "fields": [
+            "record.uncertaintyCost",
+            "options.costDomain",
+            "options.angleRange"
+          ],
+          "mapping": "Map new inputs linearly to opening angles over an explicit common range. Separate the sliders equally about a shared centerline."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "A black arc, two diagonal black leaders and a title following the arc explain the angle between the red sliders. The annotation crosses both sliders in the original.",
+          "role": "Black angle annotation in Fig. 9"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "TopicPanorama: A Full Picture of Relevant Topics",
+          "page": 6,
+          "figure": 9
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "topic-uncertainty",
+        "propsType": "{ record: { \"id\": \"Test topic\"; \"corpora\": Array<\"A\" | \"B\" | \"C\"> | null; \"uncertaintyCost\": number | null } | null; context: { parameters: { \"corpora\": [{ \"id\": \"A\"; \"color\": \"#99ca3b\" }, { \"id\": \"B\"; \"color\": \"#f8a362\" }, { \"id\": \"C\"; \"color\": \"#6da5d4\" }]; \"costDomain\": [0, 1]; \"angleRange\": [0, number]; \"startAngle\": number; \"uncertaintyCenter\": number; \"showUncertainty\": false | true } }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "id": "Test topic",
+            "corpora": [
+              "B",
+              "A",
+              "C"
+            ],
+            "uncertaintyCost": 0.8293869208724731
+          },
+          "context": {
+            "parameters": {
+              "corpora": [
+                {
+                  "id": "A",
+                  "color": "#99ca3b"
+                },
+                {
+                  "id": "B",
+                  "color": "#f8a362"
+                },
+                {
+                  "id": "C",
+                  "color": "#6da5d4"
+                }
+              ],
+              "costDomain": [
+                0,
+                1
+              ],
+              "angleRange": [
+                0,
+                155
+              ],
+              "startAngle": -70.33971238684133,
+              "uncertaintyCenter": 259.4942885053894,
+              "showUncertainty": false
+            }
+          }
+        },
+        "domain": {
+          "constraints": "Require unique corpus IDs in the palette. Test synthetic costs in 0–1 with derived calibration. Retain independently readable source angles and colors as visual evidence.",
+          "fields": {
+            "record": {
+              "fields": {
+                "corpora": {
+                  "items": {
+                    "type": "enum",
+                    "values": [
+                      "A",
+                      "B",
+                      "C"
+                    ]
+                  },
+                  "maxItems": 3,
+                  "minItems": 0,
+                  "nullable": true,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "Test topic"
+                  ]
+                },
+                "uncertaintyCost": {
+                  "max": 1,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                }
+              },
+              "nullable": true,
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {
+                "parameters": {
+                  "fields": {
+                    "angleRange": {
+                      "items": [
+                        {
+                          "type": "enum",
+                          "values": [
+                            0
+                          ]
+                        },
+                        {
+                          "max": 180,
+                          "min": 90,
+                          "type": "integer"
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    "corpora": {
+                      "items": [
+                        {
+                          "fields": {
+                            "color": {
+                              "type": "enum",
+                              "values": [
+                                "#99ca3b"
+                              ]
+                            },
+                            "id": {
+                              "type": "enum",
+                              "values": [
+                                "A"
+                              ]
+                            }
+                          },
+                          "type": "object"
+                        },
+                        {
+                          "fields": {
+                            "color": {
+                              "type": "enum",
+                              "values": [
+                                "#f8a362"
+                              ]
+                            },
+                            "id": {
+                              "type": "enum",
+                              "values": [
+                                "B"
+                              ]
+                            }
+                          },
+                          "type": "object"
+                        },
+                        {
+                          "fields": {
+                            "color": {
+                              "type": "enum",
+                              "values": [
+                                "#6da5d4"
+                              ]
+                            },
+                            "id": {
+                              "type": "enum",
+                              "values": [
+                                "C"
+                              ]
+                            }
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    "costDomain": {
+                      "items": [
+                        {
+                          "type": "enum",
+                          "values": [
+                            0
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            1
+                          ]
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    "showUncertainty": {
+                      "type": "enum",
+                      "values": [
+                        false,
+                        true
+                      ]
+                    },
+                    "startAngle": {
+                      "max": 180,
+                      "min": -180,
+                      "type": "number"
+                    },
+                    "uncertaintyCenter": {
+                      "max": 300,
+                      "min": 230,
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "states": {
+            "empty": "Zero matches give ∅ and hide the cost arc.",
+            "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+            "null": "Use a question mark on the corresponding channel for an unknown corpus or cost.",
+            "zero": "Zero cost gives the minimum angle."
+          }
+        },
+        "fields": {
+          "context.parameters": {
+            "meaning": "Fixed corpus colors and shared mapping of matching cost to angle.",
+            "unit": "Categories, angles and multipliers"
+          },
+          "record": {
+            "meaning": "Matched topics, participating corpus categories and matching cost on the common domain.",
+            "unit": "IDs, categories and normalized quantities"
+          }
+        },
+        "encoding": "Show which corpora contain a matched topic and the uncertainty of cross-corpus matching in one circle.\nGive each member an equal colored sector in the predefined category order. Higher cost moves two sliders farther apart on either side of the midline.\nControl the color order, maximum opening angle and midline. The additional uncertainty channel can be hidden.\nDraw the category composition disk from a common center. An outer red arc and two triangular sliders indicate matching cost. Expand the base frame as needed for slider positions.\nThe following rendering rules take precedence over the summary. If corpora is null or empty, draw only the state ring and ? or ∅, respectively. Otherwise take present members in context.parameters.corpora order. Map cost linearly from costDomain to angleRange. The two slider angles are uncertaintyCenter plus and minus half the mapped angle. Omit both sliders when cost is unknown or showUncertainty is false. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"frame\":[385,308],\"center\":[195.083984,207.81604],\"radius\":94.750061,\"arcRadius\":118.411987,\"arcWidth\":9.62,\"sliderTipRadius\":123.362963,\"sliderLength\":59.987615,\"sliderWidth\":69.303913,\"arcRange\":[180,360],\"uncertaintyColor\":\"#e94023\",\"stateSize\":11,\"softness\":0}. The public example uses viewBox 0 0 385 308. Apply any specified data-dependent frame expansion."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "Test topic"
+                ]
+              },
+              "corpora": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 3,
+                "items": {
+                  "type": "enum",
+                  "values": [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                },
+                "nullable": true,
+                "uniqueItems": true
+              },
+              "uncertaintyCost": {
+                "type": "number",
+                "min": 0,
+                "max": 1,
+                "nullable": true
+              }
+            },
+            "nullable": true
+          },
+          "options": {
+            "type": "object",
+            "fields": {
+              "corpora": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "id": {
+                        "type": "enum",
+                        "values": [
+                          "A"
+                        ]
+                      },
+                      "color": {
+                        "type": "enum",
+                        "values": [
+                          "#99ca3b"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "id": {
+                        "type": "enum",
+                        "values": [
+                          "B"
+                        ]
+                      },
+                      "color": {
+                        "type": "enum",
+                        "values": [
+                          "#f8a362"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "id": {
+                        "type": "enum",
+                        "values": [
+                          "C"
+                        ]
+                      },
+                      "color": {
+                        "type": "enum",
+                        "values": [
+                          "#6da5d4"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "costDomain": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      1
+                    ]
+                  }
+                ]
+              },
+              "angleRange": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "min": 90,
+                    "max": 180
+                  }
+                ]
+              },
+              "startAngle": {
+                "type": "number",
+                "min": -180,
+                "max": 180
+              },
+              "uncertaintyCenter": {
+                "type": "number",
+                "min": 230,
+                "max": 300
+              },
+              "showUncertainty": {
+                "type": "enum",
+                "values": [
+                  false,
+                  true
+                ]
+              }
+            }
+          }
+        },
+        "constraints": "Require unique corpus IDs in the palette. Test synthetic costs in 0–1 with derived calibration. Retain independently readable source angles and colors as visual evidence.",
+        "states": {
+          "zero": "Zero cost gives the minimum angle.",
+          "null": "Use a question mark on the corresponding channel for an unknown corpus or cost.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Zero matches give ∅ and hide the cost arc."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "98004c067764-p006-42969d1dd0:1",
+        "referenceSource": {
+          "id": "98004c067764-p006-42969d1dd0:1",
+          "paper": "TopicPanorama: A Full Picture of Relevant Topics",
+          "page": 6,
+          "figure": 9,
+          "panel": "uncertainty diagram"
+        },
+        "referenceRectangle": [
+          16,
+          16,
+          256,
+          208
+        ],
+        "bundle": "bundles/06d3ae013ad02919e2d4bc1ec90fc485d4da80af89a1dc9d48d5c244b8735af5.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "topic-uncertainty",
+          "style": {
+            "data": {
+              "center": [
+                195.083984375,
+                207.8160400390625
+              ],
+              "radius": 94.75006103515625,
+              "arcRadius": 118.4119873046875,
+              "arcWidth": 9.619999885559082,
+              "sliderTipRadius": 123.36296301689808,
+              "sliderLength": 59.987615128670534,
+              "sliderWidth": 69.30391324006074,
+              "inputKind": "record",
+              "frame": [
+                385,
+                308
+              ],
+              "display": {
+                "sectors": [
+                  {
+                    "id": "visible-green",
+                    "fraction": 0.5,
+                    "color": "#99ca3b"
+                  },
+                  {
+                    "id": "visible-orange",
+                    "fraction": 0.5,
+                    "color": "#f8a362"
+                  }
+                ],
+                "startAngle": 0,
+                "sliderAngles": [
+                  201.91998880081655,
+                  339.1842266396736
+                ]
+              },
+              "arcRange": [
+                180,
+                360
+              ],
+              "uncertaintyColor": "#e94023",
+              "stateSize": 11,
+              "softness": 0,
+              "background": "#ffffff",
+              "reference": [
+                0,
+                353,
+                385,
+                308
+              ],
+              "atlasSize": [
+                434,
+                661
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "55b95b6b1a201a198c2c083fba227e3c108572c42adddfbea3c96a40457ec484",
+        "imageSHA256": "cc511d448cd3ccd8a88253a3afcb5884e1a779950c889df137b55de687d0e720",
+        "recordKeys": [
+          "record",
+          "options"
+        ]
+      }
+    }
+  }
+}

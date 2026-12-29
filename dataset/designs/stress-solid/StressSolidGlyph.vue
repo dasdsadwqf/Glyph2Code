@@ -9,7 +9,7 @@ const viewport = computed(() => props.fitViewport ? stressSolidViewport(props.da
 </script>
 
 <template>
-  <svg :viewBox="viewport.join(' ')" role="img" aria-label="主应力超二次曲面">
+  <svg :viewBox="viewport.join(' ')" role="img" aria-label="Principal stress superquadric">
     <rect :x="viewport[0] || undefined" :y="viewport[1] || undefined"
       :width="fitViewport ? viewport[2] : '100%'" :height="fitViewport ? viewport[3] : '100%'" fill="white" />
     <g v-for="({ layer, faces, alpha, beta }) in model" :key="layer.wall"

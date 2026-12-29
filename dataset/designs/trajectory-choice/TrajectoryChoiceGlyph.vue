@@ -33,7 +33,7 @@ watch(() => props.data, data => {
     :data-trajectory-time-units="image.timeUnits ?? 'unknown'" :data-trajectory-space-units="image.spaceUnits ?? 'unknown'"
     :data-trajectory-sample-count="image.inputKind === 'record' ? image.positions.length : 'unknown'"
     :data-trajectory-tip="image.headTip?.join(' ')">
-    <title :id="uid + '-title'">运动轨迹字形</title>
+    <title :id="uid + '-title'">Motion trajectory glyph</title>
     <rect :width="image.viewBox[2]" :height="image.viewBox[3]" :fill="image.paint.background" />
     <rect v-if="showFrame && image.paint.border"
       :x="image.paint.border.bounds[0]" :y="image.paint.border.bounds[1]"
@@ -46,6 +46,6 @@ watch(() => props.data, data => {
       :r="image.paint.strokeWidth / 2" :fill="image.paint.stroke" data-trajectory-stationary />
   </svg>
   <p v-if="error" role="alert" data-trajectory-error>{{ error }}</p>
-  <p v-else-if="image?.state === 'unknown'" role="status">轨迹采样未知。</p>
-  <p v-else-if="image?.state === 'empty'" role="status">轨迹无采样。</p>
+  <p v-else-if="image?.state === 'unknown'" role="status">Trajectory samples unknown.</p>
+  <p v-else-if="image?.state === 'empty'" role="status">No trajectory samples.</p>
 </template>

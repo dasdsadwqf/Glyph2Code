@@ -37,7 +37,7 @@ const viewport = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="viewport.join(' ')" role="img" aria-label="微博客排名与不确定性">
+  <svg :viewBox="viewport.join(' ')" role="img" aria-label="Microblog rank and uncertainty">
     <rect :x="viewport[0]" :y="viewport[1]" :width="viewport[2]" :height="viewport[3]" fill="white" />
     <circle data-microblog-node :cx="data.center[0]" :cy="data.center[1]" :r="geometry.radius" :fill="data.color" />
     <circle v-if="geometry.previousRadius !== undefined" data-microblog-previous :cx="data.center[0]" :cy="data.center[1]"

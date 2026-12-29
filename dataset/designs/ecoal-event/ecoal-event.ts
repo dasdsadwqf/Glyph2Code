@@ -48,19 +48,19 @@ function check(condition: unknown, message: string): asserts condition {
 function resolvedStyle(input: EcoalEventInput) {
   if (input.inputKind === 'display-proxy') {
     const {stageColor, icon, sensorName, eventKind, trend} = input.observed
-    check(input.record === null && color(stageColor) && icons.includes(icon) && labelText(sensorName), '来源图的阶段色或传感器无效')
+    check(input.record === null && color(stageColor) && icons.includes(icon) && labelText(sensorName), 'Invalid source phase color or sensor')
     return {state: input.inputKind, stageColor, icon, sensorName, eventKind, trend, unknownFields: ['stage', 'sensorId']}
   }
-  check(input.inputKind === 'record', '不支持的事件输入模式')
+  check(input.inputKind === 'record', 'Unsupported event input mode')
   const {record, options} = input
   if (record === null) return {state: 'empty', stageColor: null, icon: null, sensorName: null, eventKind: null, trend: null, unknownFields: [] as string[]}
-  check(options && typeof options.stageColors === 'object' && typeof options.sensorIcons === 'object', '新记录需要阶段色和传感器图标表')
+  check(options && typeof options.stageColors === 'object' && typeof options.sensorIcons === 'object', 'New records need phase colors and a sensor icon table')
   const {stage, sensor, eventKind, trend} = record
   const stageColor = stage === null ? null : Object.hasOwn(options.stageColors, stage) ? options.stageColors[stage] : undefined
-  check(stageColor === null || labelText(stage) && color(stageColor), '阶段须对应已配置的颜色，未知用 null')
-  check(sensor === null || labelText(sensor.id) && labelText(sensor.type) && labelText(sensor.name), '传感器需要标识、类型和名称')
+  check(stageColor === null || labelText(stage) && color(stageColor), 'Each phase needs a configured color. Use null for unknown')
+  check(sensor === null || labelText(sensor.id) && labelText(sensor.type) && labelText(sensor.name), 'Sensor requires ID, type and name')
   const icon = sensor === null ? null : Object.hasOwn(options.sensorIcons, sensor.type) ? options.sensorIcons[sensor.type] : undefined
-  check(icon === null || icon !== undefined && icons.includes(icon), '类型须对应已配置的传感器图标，未知传感器用 null')
+  check(icon === null || icon !== undefined && icons.includes(icon), 'Type must match a configured sensor icon. Use null for an unknown sensor')
   const unknownFields = Object.entries({stage, sensor, eventKind, trend}).flatMap(([key,value]) => value === null ? [key] : [])
   return {state: input.inputKind, stageColor, icon, sensorName: sensor?.name ?? null, eventKind, trend, unknownFields}
 }
@@ -102,16 +102,16 @@ function checkPublication(publication: PublicationRegistration, width: number, h
   const [left, top, right, bottom] = trendBox
   check(frameRect(cardBox) && frameRect(stageBox) && frameRect([left, top, right-left, bottom-top]) &&
     Number.isFinite(cardStroke) && cardStroke > 0 && cardStroke <= 5,
-  '来源图的卡框、阶段块或趋势边界无效')
+  'Invalid source card frame, phase block or trend boundary')
   const {cx, cy, radius, strokeWidth, iconRadius} = sensor
   const outerRadius = radius + strokeWidth/2
   check(radius > iconRadius && iconRadius > 0 && strokeWidth > 0 &&
-    frameRect([cx-outerRadius, cy-outerRadius, outerRadius*2, outerRadius*2]), '来源图的传感器符号位置或尺度无效')
+    frameRect([cx-outerRadius, cy-outerRadius, outerRadius*2, outerRadius*2]), 'Invalid source sensor position or scale')
   check(label.prefixX >= 0 && label.nameX > label.prefixX && label.nameX < width &&
     label.baseline > 0 && label.baseline < height && label.fontSize > 0 && label.fontSize <= height &&
     label.nameScale.every(scale => Number.isFinite(scale) && scale >= .8 && scale <= 1.2) &&
     Number.isFinite(label.edgeSoftness) && label.edgeSoftness >= 0 && label.edgeSoftness <= 2,
-  '来源图的字符位置或尺度无效')
+  'Invalid source character position or scale')
 }
 
 export function ecoalEventGeometry(input: EcoalEventInput) {
@@ -120,12 +120,12 @@ export function ecoalEventGeometry(input: EcoalEventInput) {
   const {margin, iconWidth, fontSize} = layout
   check([width, height, margin, iconWidth, fontSize].every(v => Number.isFinite(v) && v > 0) &&
     width > iconWidth + 3*margin && height > 2*margin && fontSize <= height,
-  '事件卡尺寸、边距或字体尺度无效')
-  check([layout.background, layout.outline, layout.trendColor, layout.textColor].every(color), '显示颜色须为六位 RGB')
+  'Invalid event card size, margin or font scale')
+  check([layout.background, layout.outline, layout.trendColor, layout.textColor].every(color), 'Display colors must be six-digit RGB')
   const result = resolvedStyle(input)
   const {sensorName, eventKind, trend, icon} = result
-  check(trend === null || trends.includes(trend), '不支持的趋势类别')
-  check(eventKind === null || eventKind === 'state' || eventKind === 'control', '事件需为状态 S 或控制 V，未知用 null')
+  check(trend === null || trends.includes(trend), 'Unsupported trend category')
+  check(eventKind === null || eventKind === 'state' || eventKind === 'control', 'Event must be state S or control V, or null if unknown')
   const publication = input.inputKind === 'display-proxy' ? input.publication : undefined
   if (publication) checkPublication(publication, width, height)
   const iconRadius = Math.min(iconWidth, height-2*margin) * .34

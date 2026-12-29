@@ -16,7 +16,7 @@ watchEffect(() => {
     element.width = width;
     element.height = height;
     const context = element.getContext('2d');
-    if (!context) throw new Error('无法绘制学校容量');
+    if (!context) throw new Error('Cannot draw school capacity');
     const image = context.createImageData(width, height);
     image.data.set(rgba);
     context.putImageData(image, 0, 0);
@@ -29,7 +29,7 @@ watchEffect(() => {
 </script>
 
 <template>
-  <canvas ref="canvas" v-show="!error" role="img" aria-label="学校容量 glyph" data-school-capacity-publication
+  <canvas ref="canvas" v-show="!error" role="img" aria-label="School capacity glyph" data-school-capacity-publication
     data-school-mode="display-proxy" data-occupied="1" data-overflow="true"
     :data-school-id="profile.schoolId" :data-school-source="profile.sourceKey" />
   <p v-if="error" role="status" data-school-publication-error>{{ error }}</p>

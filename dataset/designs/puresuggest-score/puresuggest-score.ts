@@ -76,7 +76,7 @@ const hex=(v:unknown):v is string=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v
 
 function readPublication(p:PureSuggestPublicationRecord){
   if(!p||p.kind!=='publication'||![p.citingSelected,p.citedBySelected,p.keywordMatches].every(numberOrUnknown)||
-    typeof p.useBoost!=='boolean') throw Error('引文计数和关键词数量须为非负整数或 null，并提供加权设置');
+    typeof p.useBoost!=='boolean') throw Error('Citation and keyword counts must be nonnegative integers or null. Supply weight settings');
   return {kind:p.kind,citingSelected:p.citingSelected,citedBySelected:p.citedBySelected,keywordMatches:p.keywordMatches,useBoost:p.useBoost};
 }
 
@@ -84,13 +84,13 @@ function readAuthor(a:PureSuggestAuthorRecord){
   if(!a||a.kind!=='author'||!initials(a.initials)||!a.weighting||
     [a.weighting.considerPublicationScore,a.weighting.boostFirstAuthors,a.weighting.boostRecentPublications].some(v=>typeof v!=='boolean')||
     (a.selectedPublications!==null&&(!Array.isArray(a.selectedPublications)||Array.from(a.selectedPublications).some(p=>
-      !p||!numberOrUnknown(p.score)||!flag(p.firstAuthor)||!flag(p.recent)))))throw Error('作者信息、选定出版物或加权设置无效');
+      !p||!numberOrUnknown(p.score)||!flag(p.firstAuthor)||!flag(p.recent)))))throw Error('Invalid author details, selected publications or weighting settings');
   const selected=a.selectedPublications?.map(p=>({score:p.score,firstAuthor:p.firstAuthor,recent:p.recent}))??null;
   return {kind:a.kind,initials:a.initials,selectedPublications:selected,weighting:{...a.weighting}};
 }
 
 function ensureScore(score:number){
-  if(!integer(score))throw Error('评分超出可精确表示的范围');
+  if(!integer(score))throw Error('Rating exceeds the exact numeric range');
   return score;
 }
 
@@ -121,32 +121,32 @@ function authorReadout(a:PureSuggestAuthorRecord){
 }
 
 function text(p:TextPlace){
-  if(!p||!pair(p.at)||!size(p.size)||!hex(p.color)||![400,700].includes(p.weight))throw Error('徽标文字显示位置无效');
+  if(!p||!pair(p.at)||!size(p.size)||!hex(p.color)||![400,700].includes(p.weight))throw Error('Invalid badge text position');
   return {...p,at:[...p.at] as Point};
 }
 
 function disk(d:Disk){
-  if(!d||!pair(d.center)||!size(d.radius)||!hex(d.color))throw Error('徽标圆盘显示无效');
+  if(!d||!pair(d.center)||!size(d.radius)||!hex(d.color))throw Error('Invalid badge disc display');
   return {...d,center:[...d.center] as Point};
 }
 
 function box(b:Box,lengths=false):Box{
   if(!Array.isArray(b)||b.length!==4||!Array.from(b).every(coordinate)||
-    (lengths?(!size(b[2])||!size(b[3])):(b[2]<=b[0]||b[3]<=b[1])))throw Error('徽标边界无效');
+    (lengths?(!size(b[2])||!size(b[3])):(b[2]<=b[0]||b[3]<=b[1])))throw Error('Invalid badge boundary');
   return [b[0],b[1],b[2],b[3]];
 }
 
 function readPublicationDisplay(d:PublicationDisplay){
   if(!d||!pair(d.frame,size)||!d.body||!hex(d.body.fill)||!hex(d.body.border)||!size(d.body.borderWidth)||
     !d.boostBadge||!pair(d.boostBadge.center)||!size(d.boostBadge.radius)||
-    ![d.boostBadge.fill,d.boostBadge.border,d.boostBadge.iconColor].every(hex))throw Error('出版物徽标画框或颜色无效');
+    ![d.boostBadge.fill,d.boostBadge.border,d.boostBadge.iconColor].every(hex))throw Error('Invalid publication badge frame or color');
   return {...d,frame:[...d.frame] as Point,body:{...d.body,box:box(d.body.box,true)},
     boostBadge:{...d.boostBadge,center:[...d.boostBadge.center] as Point},scoreText:text(d.scoreText),
     outgoingText:text(d.outgoingText),incomingText:text(d.incomingText),outgoingArrow:box(d.outgoingArrow),incomingArrow:box(d.incomingArrow)};
 }
 
 function readAuthorDisplay(d:AuthorDisplay){
-  if(!d||!pair(d.frame,size))throw Error('作者徽标画框无效');
+  if(!d||!pair(d.frame,size))throw Error('Invalid author badge frame');
   return {...d,frame:[...d.frame] as Point,disk:disk(d.disk),recentIcon:d.recentIcon===null?null:disk(d.recentIcon),
     scoreText:text(d.scoreText),initialsText:text(d.initialsText),statisticsText:text(d.statisticsText)};
 }
@@ -178,19 +178,19 @@ export function pureSuggestScoreGeometry(data:PureSuggestScoreData){
     }
     const r=data.record;
     if(data.kind!=='author'||!r||r.kind!=='author'||!integer(r.printedScore)||!initials(r.initials)||
-      !numberOrUnknown(r.leftStatisticObserved)||!numberOrUnknown(r.selectedCount)||!flag(r.recentObserved))throw Error('作者原图读数无效');
+      !numberOrUnknown(r.leftStatisticObserved)||!numberOrUnknown(r.selectedCount)||!flag(r.recentObserved))throw Error('Invalid reading from the authors’ figure');
     const display=readAuthorDisplay(data.display);
-    if(Boolean(display.recentIcon)!==Boolean(r.recentObserved))throw Error('原图新作标记不一致');
+    if(Boolean(display.recentIcon)!==Boolean(r.recentObserved))throw Error('Inconsistent source new-work flag');
     return {kind:r.kind,inputKind:data.inputKind,display,viewBox:[0,0,...display.frame] as const,score:r.printedScore,
       initials:r.initials,counts:{left:r.leftStatisticObserved,selected:r.selectedCount,leftMeaning:null},
       recent:r.recentObserved,contributions:null};
   }
-  if(data?.inputKind!=='record'||!data.options||!pair(data.options.frame,size))throw Error('评分图符输入或画框无效');
+  if(data?.inputKind!=='record'||!data.options||!pair(data.options.frame,size))throw Error('Invalid rating glyph input or frame');
   const frame=[...data.options.frame] as Point,viewBox=[0,0,...frame] as const;
   if(data.record?.kind==='publication'){
     const record=readPublication(data.record),score=paperScore(record);
     const scale=data.options.scoreAtDarkestGray??100;
-    if(!finite(scale)||scale<=0)throw Error('灰度评分域须为正数');
+    if(!finite(scale)||scale<=0)throw Error('Grayscale score domain must be positive');
     const chevrons=record.useBoost?Math.min(3,record.keywordMatches??0):0;
     return {kind:record.kind,inputKind:data.inputKind,record,display:publicationDisplay(frame,scale,score,chevrons),viewBox,score,chevrons};
   }

@@ -1,6 +1,6 @@
 export const materialModes = ['counted-metaphor', 'number', 'dots', 'metaphor', 'hue', 'pictogram'] as const;
 export type MaterialMode = typeof materialModes[number];
-export const materialLevels = ['分子', '细胞组分', '细胞', '组织', '器官', '个体', '种群'];
+export const materialLevels = ['Molecule', 'Cellular component', 'Cell', 'Organization', 'Organ', 'Individual', 'Population'];
 
 const orange = '#f79646';
 const grey = '#d9d9d9';

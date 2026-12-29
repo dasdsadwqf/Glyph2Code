@@ -11,7 +11,7 @@ const clip = 'global-lead-lag-' + useId().replaceAll(':', '');
 
 <template>
   <svg xmlns="http://www.w3.org/2000/svg" :viewBox="'0 0 '+view.frame.join(' ')"
-    role="img" aria-label="想法在社会组中的领先时间占比" :data-input-kind="data.inputKind"
+    role="img" aria-label="Fraction of time an idea leads in a social group" :data-input-kind="data.inputKind"
     :data-lead-lag-total="view.totalTimepoints ?? 'unknown'">
     <rect width="100%" height="100%" fill="white" />
     <defs>
@@ -23,7 +23,7 @@ const clip = 'global-lead-lag-' + useId().replaceAll(':', '');
         :rx="view.plot.radius" fill="#eff7f9" data-lead-lag-backplate />
       <rect v-for="(bar, index) in view.bars" :key="index" :x="bar.x" :y="bar.y" :width="bar.width"
         :height="bar.height" fill="#73c4d2" data-lead-lag-bar :data-lead-lag-share="bar.ratio ?? 'unknown'"
-        :aria-label="view.barLabels[index].text + ' ' + (bar.ratio === null ? '未知' : (bar.ratio*100).toFixed(2)+'%')" />
+        :aria-label="view.barLabels[index].text + ' ' + (bar.ratio === null ? 'Unknown' : (bar.ratio*100).toFixed(2)+'%')" />
       <g v-for="(band,index) in view.dividers" :key="index" data-lead-lag-divider>
         <rect :x="band.x" :y="view.plot.y" :width="view.plot.dividerWidth" :height="view.plot.height" fill="#9caeb6" />
         <rect :x="band.x" :y="band.leadingTop" :width="view.plot.dividerWidth/2"

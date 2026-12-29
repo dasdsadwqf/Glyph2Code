@@ -22,7 +22,7 @@ watch(() => props.data,data => {
 
 <template>
   <svg v-if="model" :viewBox="viewport.join(' ')" xmlns="http://www.w3.org/2000/svg"
-    role="img" aria-label="刚体向量箭头 glyph" overflow="hidden"
+    role="img" aria-label="Rigid body vector arrow glyph" overflow="hidden"
     :data-input-kind="model.inputKind" :data-source-key="model.sourceKey" :data-arrow-style="model.variant"
     :data-vector-state="model.state" :data-vector-magnitude="model.magnitude" :data-apparent-length="model.apparentLength">
     <rect :x="viewport[0]" :y="viewport[1]" :width="viewport[2]" :height="viewport[3]" fill="white" data-rigid-body-background />

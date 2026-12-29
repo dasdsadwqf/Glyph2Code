@@ -15,7 +15,7 @@ const vertices = computed(() => {
 </script>
 
 <template>
-  <svg role="img" aria-label="SemiConLens 设计备选" :viewBox="`0 0 ${data.frame.join(' ')}`">
+  <svg role="img" aria-label="SemiConLens design alternative" :viewBox="`0 0 ${data.frame.join(' ')}`">
     <g :transform="`translate(${data.center.join(' ')})`">
       <template v-if="data.mode==='paired-arcs'">
         <g v-for="(s,i) in data.sectors" :key="i">

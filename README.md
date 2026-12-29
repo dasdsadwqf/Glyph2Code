@@ -29,7 +29,7 @@ Click an example to open its **input, drawing code and source location**. SmartA
 
 Only the chosen task's `contract.json`, `example.png` and method instructions go to the generation model. Keep the evaluation records, reference code and results separate. Historical test records are public for reproduction.
 
-For example, [task C](benchmark/tasks.json) selects [design C](dataset/designs/C/). Its [contract](dataset/designs/C/public-example/contract.json), [example](dataset/designs/C/public-example/example.png), [legal domain](dataset/designs/C/metadata/domain.json) and [reference settings](dataset/designs/C/metadata/reference.json) live together. Run `python evaluation/protocol.py C output/C` to export just the two public inputs. Three examples require [local artwork](PROTOCOL.md#local-artwork).
+For example, [task C](benchmark/tasks.json) selects [design C](dataset/designs/C/). The [design record](dataset/designs/C/design.json) groups its English contract, sampling domain and reference settings under `variants.default`. The [example image](dataset/designs/C/public-example/example.png) sits beside the record. Run `python evaluation/protocol.py C output/C` to export just the two public inputs. Three examples require [local artwork](PROTOCOL.md#local-artwork).
 
 ## Reproduce the results
 

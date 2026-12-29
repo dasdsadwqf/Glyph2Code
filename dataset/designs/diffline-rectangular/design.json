@@ -1,0 +1,208 @@
+{
+  "designId": "diffline-rectangular",
+  "description": {
+    "label": "Diffline · Rectangular",
+    "checkedComponent": "DifflineGlyph.vue",
+    "verifiedInstances": 11,
+    "semantics": {
+      "summary": "Rectangular Diffline shows edit status and relative length for one aligned text segment.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A pair of aligned segments in source and suspect texts, or a segment present on only one side."
+      },
+      "fields": {
+        "alignment": {
+          "evidence": "observed",
+          "meaning": "Select left, center, or right alignment according to the figure.",
+          "unit": null
+        },
+        "block": {
+          "evidence": "observed",
+          "meaning": "Shape and placement of the continuous double-height block for identical content.",
+          "unit": "PDF points"
+        },
+        "center": {
+          "evidence": "observed",
+          "meaning": "Reference x-coordinate for aligning the upper and lower trapezoid edges.",
+          "unit": "PDF points"
+        },
+        "shared": {
+          "evidence": "observed",
+          "meaning": "Whether a shared double-height block marks identical content in the two segments.",
+          "unit": null
+        },
+        "source": {
+          "evidence": "observed",
+          "meaning": "Upper track rectangle position, thickness, and corner radius.",
+          "unit": "PDF points"
+        },
+        "sourceEvidence.originalFragments": {
+          "evidence": "unknown",
+          "meaning": "Actual source and suspect text, character counts, context, and editing history.",
+          "unit": null
+        },
+        "sourceLength": {
+          "evidence": "observed",
+          "meaning": "Displayed source segment length indicated by the upper track outline or top edge.",
+          "unit": "PDF points"
+        },
+        "target": {
+          "evidence": "observed",
+          "meaning": "Lower track rectangle position, thickness, and corner radius.",
+          "unit": "PDF points"
+        },
+        "targetLength": {
+          "evidence": "observed",
+          "meaning": "Displayed suspect segment length read from the lower track or bottom edge.",
+          "unit": "PDF points"
+        },
+        "variant": {
+          "evidence": "paper",
+          "meaning": "Fixed to the rectangular design in Figure 5.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Length, vertical position, and grayscale",
+          "evidence": "paper",
+          "fields": [
+            "variant",
+            "sourceLength",
+            "targetLength",
+            "source",
+            "target",
+            "center",
+            "alignment"
+          ],
+          "mapping": "Place source and suspect texts on upper and lower tracks, respectively, to compare relative lengths of visible character sequences. If either side is absent, draw only the other."
+        },
+        {
+          "channel": "Dark gray rectangle spanning both tracks",
+          "evidence": "paper",
+          "fields": [
+            "shared",
+            "block"
+          ],
+          "mapping": "Use one block spanning both tracks for exactly matching text."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Contours and coordinates support compact juxtaposition. Row titles and external links remain independent of individual segment data.",
+          "role": "Outline stroke and surrounding row layout"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual Assessment of Alleged Plagiarism Cases",
+          "page": 8,
+          "figure": 5,
+          "pdfSha256": "e84a73c4bfe0f9d3313a42fd882e199deca0aeddc40be58ebd35305acd8e94ce"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "diffline-rectangular",
+        "options": {},
+        "example": {
+          "sourceLength": 42.55165100097656,
+          "targetLength": null
+        },
+        "encoding": "Fix horizontal placement at the left starting point of this published example. For identical text draw a double-height, rounded dark gray rectangle using the source length. For a modified segment draw a light gray upper bar and a darker gray lower bar, each using its own length.\nScope. Figure 5(a). The source text is above and the suspect passage below. A double-height dark gray bar represents identical text. Modified bars each use their respective length.\nAdditional rendering rules. For modified segments use the positions and corner radii of the source and target layers with fills #f2f2f2 and #d1d1d1, respectively. Omit zero lengths. For identical segments use block with fill #a5a5a5. The x and y coordinates give the starting point and rx and ry the corner radii. Fixed calibration {\"frame\":[43.2,16.8],\"source\":{\"x\":0.48266907,\"y\":0.91,\"height\":7.44427872,\"rx\":0.0,\"ry\":0.0,\"right\":false},\"target\":{\"x\":0.48266907,\"y\":8.35427872,\"height\":7.44427872,\"rx\":0.0,\"ry\":0.0,\"right\":false},\"block\":{\"x\":0.48266907,\"y\":0.90844574,\"height\":14.88855743,\"rx\":1.37857056,\"ry\":1.37857056,\"right\":false},\"strokeWidth\":0.34464264,\"alignment\":\"left\",\"center\":0.48266907} Use the bounding union of the original frame and each bar expanded by half the stroke width as the viewBox. Use stroke #888 for the rectangular variant and #777 for the other two.",
+        "input": "{ \"sourceLength\": number; \"targetLength\": number | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { sourceLength: number; targetLength: number | null }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use a common unit for displayed lengths in the paper. A null targetLength means identical original and suspect passages. This task covers edits with text on both sides.\",\"fields\":{\"sourceLength\":{\"max\":60,\"min\":1,\"type\":\"number\"},\"targetLength\":{\"max\":60,\"min\":1,\"nullable\":true,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Both fields are required.\",\"null\":\"Only targetLength may be null. In that case draw a dark gray block of original length and double height.\",\"zero\":\"Exclude pure insertions and deletions.\"}},\"fields\":{\"sourceLength\":{\"meaning\":\"Original passage length\",\"unit\":\"SVG display units\"},\"targetLength\":{\"meaning\":\"Final passage length, or null for identical text\",\"unit\":\"SVG display units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "sourceLength": {
+            "type": "number",
+            "min": 1,
+            "max": 60
+          },
+          "targetLength": {
+            "type": "number",
+            "min": 1,
+            "max": 60,
+            "nullable": true
+          }
+        },
+        "constraints": "Use a common unit for displayed lengths in the paper. A null targetLength means identical original and suspect passages. This task covers edits with text on both sides.",
+        "states": {
+          "empty": "Reject empty records.",
+          "missing": "Both fields are required.",
+          "null": "Only targetLength may be null. In that case draw a dark gray block of original length and double height.",
+          "zero": "Exclude pure insertions and deletions."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e84a73c4bfe0-p008-30d356d3e2:1",
+        "referenceSource": {
+          "id": "e84a73c4bfe0-p008-30d356d3e2:1",
+          "paper": "Visual Assessment of Alleged Plagiarism Cases",
+          "page": 8,
+          "figure": 5,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          49,
+          73,
+          157,
+          115
+        ],
+        "bundle": "bundles/75bcbb2f86efc8d4b92815217ffec2de3112ecec0806b8f71164ef873a4fa021.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "diffline-rectangular",
+          "style": {
+            "data": {
+              "variant": "rectangular",
+              "frame": [
+                43.2,
+                16.80000000000001
+              ],
+              "source": {
+                "x": 0.48266906738281534,
+                "y": 0.9100000000000108,
+                "height": 7.444278717041016,
+                "rx": 0.0,
+                "ry": 0.0,
+                "right": false
+              },
+              "target": {
+                "x": 0.48266906738281534,
+                "y": 8.354278717041026,
+                "height": 7.444278717041016,
+                "rx": 0.0,
+                "ry": 0.0,
+                "right": false
+              },
+              "block": {
+                "x": 0.48266906738281534,
+                "y": 0.9084457397460994,
+                "height": 14.888557434082031,
+                "rx": 1.378570556640625,
+                "ry": 1.378570556640625,
+                "right": false
+              },
+              "strokeWidth": 0.34464263916015625,
+              "alignment": "left",
+              "center": 0.48266906738281534
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "005fb5700090881b055f3368256dd8abda993cca96d559abd6d51b8ab277f875",
+        "imageSHA256": "76c658f4f4ab9d32910e1934f2f06f2517b8bfd6d2edca91e8a08151924a70e0"
+      }
+    }
+  }
+}

@@ -30,7 +30,7 @@ const clip = computed(() => {
     :viewBox="geometry.viewBox"
     overflow="hidden"
     role="img"
-    aria-label="SkyLens 比较雷达 glyph"
+    aria-label="SkyLens comparison radar glyph"
     :data-input-kind="geometry.inputKind"
     :data-variant="geometry.variant"
     :data-state="geometry.status"
@@ -38,7 +38,7 @@ const clip = computed(() => {
     :data-display-id="geometry.displayId ?? undefined"
   >
     <title v-if="geometry.recordId">{{ geometry.recordId }}</title>
-    <desc v-if="geometry.status === 'unknown'">所选记录的属性和分数未知。</desc>
+    <desc v-if="geometry.status === 'unknown'">Selected record attributes and scores unknown.</desc>
     <defs v-if="clip">
       <clipPath :id="clipId" clipPathUnits="userSpaceOnUse"><rect v-bind="clip" /></clipPath>
     </defs>

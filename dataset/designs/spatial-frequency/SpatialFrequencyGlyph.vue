@@ -17,9 +17,9 @@ const result=computed(()=>{
 
 <template>
   <p v-if="result.error" role="status">{{result.error}}</p>
-  <svg v-else :viewBox="result.g!.viewBox.join(' ')" role="img" aria-label="空间频率风险 glyph"
+  <svg v-else :viewBox="result.g!.viewBox.join(' ')" role="img" aria-label="Spatial frequency risk glyph"
     :data-frequency="result.g!.frequency" :data-record-id="result.g!.id">
-    <title>{{result.g!.id}} · {{result.g!.frequency}}周期/周</title>
+    <title>{{result.g!.id}} · {{result.g!.frequency}}Period/Cycles</title>
     <rect width="100%" height="100%" :fill="data.background" />
     <circle v-bind="result.g!.outer" :fill="data.outerColor" :opacity="result.sampled ? 0 : undefined" data-sf-outer />
     <path :d="result.g!.path" :fill="data.waveColor" :opacity="result.sampled ? 0 : undefined" data-sf-wave />

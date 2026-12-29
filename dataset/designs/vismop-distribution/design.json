@@ -1,0 +1,402 @@
+{
+  "designId": "vismop-distribution",
+  "description": {
+    "label": "visMOP · Regulation distribution",
+    "checkedComponent": "VisMopGlyph.vue",
+    "verifiedInstances": 11,
+    "semantics": {
+      "summary": "Two concentric layers of radial sectors show multi-omics regulation distributions alongside measurement coverage.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A summary of multi-omics regulation for a biological pathway or a group of related entities."
+      },
+      "fields": {
+        "mode": {
+          "evidence": "paper",
+          "meaning": "This design uses regulation distribution mode throughout, with discrete subsectors in the outer ring and coverage in the inner ring.",
+          "unit": null
+        },
+        "sectors[].measured": {
+          "evidence": "observed",
+          "meaning": "Number of entities with measurements in the authors' figure. Where labels are missing, frozen values rely on sector structure and prior checks.",
+          "unit": "Entities"
+        },
+        "sectors[].title": {
+          "evidence": "paper",
+          "meaning": "Omics category and visible category name, such as transcriptomics, proteomics or metabolomics.",
+          "unit": null
+        },
+        "sectors[].total": {
+          "evidence": "observed",
+          "meaning": "Total number of entities in the corresponding omics category. If the label is missing, retain the count derived from the original figure.",
+          "unit": "Entities"
+        },
+        "sectors[].values": {
+          "evidence": "observed",
+          "meaning": "Relative regulation values inferred from the blue–white–red colors of the source figure. Dense color bands may retain only samples of the displayed colors.",
+          "unit": "Color scale proxy from −1 to 1"
+        },
+        "showLabels": {
+          "evidence": "implementation",
+          "meaning": "Controls whether to label categories, measured counts, totals and the central sum.",
+          "unit": null
+        },
+        "sourceEvidence.originalMeasurements": {
+          "evidence": "unknown",
+          "meaning": "Individual molecular identities, original regulation values, measurement units, transformation conventions and exact inverse mapping of the color scale.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Equal-angle main sectors and category labels",
+          "evidence": "paper",
+          "fields": [
+            "sectors[].title",
+            "showLabels"
+          ],
+          "mapping": "Available omics categories divide the circle equally. Category labels may appear outside the sectors."
+        },
+        {
+          "channel": "Red–white–blue outer band",
+          "evidence": "paper",
+          "fields": [
+            "sectors[].values"
+          ],
+          "mapping": "Sort measurements within each category by increasing regulation. Negative values tend toward blue, zero toward white and positive values toward red. Gray marks regions without measurements."
+        },
+        {
+          "channel": "Dark gray inner arc sweep and count labels",
+          "evidence": "paper",
+          "fields": [
+            "sectors[].measured",
+            "sectors[].total",
+            "showLabels"
+          ],
+          "mapping": "Within each sector, the dark gray arc fraction equals the number of measured entities divided by the total for that category. Show counts as well when labels are enabled."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "These styles distinguish the two rings and the omics categories. Sectors have equal total angular widths and do not encode category counts by angle.",
+          "role": "Outer stroke width, separators between rings and gaps between category sectors"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "visMOP - A Visual Analytics Approach for Multi-omics Pathways",
+          "page": 6,
+          "figure": 4,
+          "pdfSha256": "86da901dba231303287537fa9778d6326570fc3a6d411611bdcd9cd2b92003ea"
+        },
+        {
+          "paper": "visMOP - A Visual Analytics Approach for Multi-omics Pathways",
+          "page": 8,
+          "figure": 9,
+          "pdfSha256": "86da901dba231303287537fa9778d6326570fc3a6d411611bdcd9cd2b92003ea"
+        },
+        {
+          "paper": "visMOP - A Visual Analytics Approach for Multi-omics Pathways",
+          "page": 9,
+          "figure": 11,
+          "pdfSha256": "86da901dba231303287537fa9778d6326570fc3a6d411611bdcd9cd2b92003ea"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "vismop-distribution",
+        "options": {
+          "titles": [
+            "Transcriptomics",
+            "Proteomics",
+            "Metabolomics"
+          ],
+          "layout": {
+            "mode": "distribution",
+            "frame": [
+              243.0,
+              244.0
+            ],
+            "center": [
+              121.2712,
+              121.7446
+            ],
+            "radius": 115.9276,
+            "innerRadius": 49.6834,
+            "splitRadius": 82.8063,
+            "strokeWidth": 5.1523,
+            "gap": 6.0,
+            "showLabels": false
+          },
+          "paletteRGB": [
+            [
+              5,
+              48,
+              97
+            ],
+            [
+              33,
+              102,
+              172
+            ],
+            [
+              67,
+              147,
+              195
+            ],
+            [
+              146,
+              197,
+              222
+            ],
+            [
+              209,
+              229,
+              240
+            ],
+            [
+              247,
+              247,
+              247
+            ],
+            [
+              253,
+              219,
+              199
+            ],
+            [
+              244,
+              165,
+              130
+            ],
+            [
+              214,
+              96,
+              77
+            ],
+            [
+              178,
+              24,
+              43
+            ],
+            [
+              103,
+              0,
+              31
+            ]
+          ]
+        },
+        "example": {
+          "omics": [
+            {
+              "values": [
+                -1.0,
+                -1.0,
+                -1.0,
+                -0.919,
+                -0.492,
+                -0.429,
+                -0.315,
+                -0.296,
+                -0.292,
+                -0.237,
+                -0.215,
+                0.045,
+                0.045,
+                0.167,
+                0.182,
+                0.202,
+                0.279,
+                0.296,
+                0.326,
+                0.412,
+                0.551,
+                0.664,
+                0.754,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "unmeasured": 6
+            },
+            {
+              "values": [
+                -1.0,
+                -1.0,
+                -0.776,
+                -0.697,
+                -0.42,
+                -0.318,
+                -0.082,
+                -0.038,
+                0.014,
+                0.036,
+                0.241,
+                0.373,
+                0.93
+              ],
+              "unmeasured": 19
+            },
+            {
+              "values": [
+                0.061,
+                0.536
+              ],
+              "unmeasured": 52
+            }
+          ]
+        },
+        "encoding": "Original paper, Fig. 4(a) and §4.3 on p. 6 and Fig. 11 on p. 9. Each outer sub-sector represents one measured entity value, sorted and colored by value. The dark gray angular span on the inner ring represents measured entities divided by all entities.\nWithin each slot, sort values in ascending order and draw equal-angle segments. The number of outer tiles equals the number of measured entities. The dark gray share of the inner ring is values.length/(values.length+unmeasured). If no entities were measured, use gray for the outer ring. If the total is zero, use a zero dark gray span on the inner ring. Map normalized values to color along the cubic B-spline defined by options.paletteRGB.",
+        "input": "{ \"omics\": Array<{ \"values\": Array<number>; \"unmeasured\": number }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { omics: [{ values: number[]; unmeasured: number }, { values: number[]; unmeasured: number }, { values: number[]; unmeasured: number }] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix the illustrated omics order and use 0 as neutral. The actual range and measurements are unknown. Example colors estimate visible ones.\",\"fields\":{\"omics\":{\"items\":{\"fields\":{\"unmeasured\":{\"max\":500,\"min\":0,\"type\":\"integer\"},\"values\":{\"items\":{\"max\":1,\"min\":-1,\"nullable\":false,\"type\":\"number\"},\"maxItems\":80,\"minItems\":0,\"type\":\"array\"}},\"type\":\"object\"},\"maxItems\":3,\"minItems\":3,\"type\":\"array\"}},\"states\":{\"empty\":\"Only distribution mode allows an empty measurement list for a slot.\",\"missing\":\"Every declared field must be present.\",\"null\":\"Only mean values or node color patches may be unknown.\",\"zero\":\"Zero regulation is neutral. Display empty measurements according to mode.\"}},\"fields\":{\"omics\":{\"meaning\":\"Three fixed omics slots. Each entry in values denotes one measured entity. unmeasured counts unmeasured entities.\",\"unit\":\"Normalized display values and entity counts\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "omics": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "fields": {
+                "values": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 80,
+                  "items": {
+                    "type": "number",
+                    "min": -1,
+                    "max": 1,
+                    "nullable": false
+                  }
+                },
+                "unmeasured": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 500
+                }
+              }
+            }
+          }
+        },
+        "constraints": "Fix the illustrated omics order and use 0 as neutral. The actual range and measurements are unknown. Example colors estimate visible ones.",
+        "states": {
+          "zero": "Zero regulation is neutral. Display empty measurements according to mode.",
+          "null": "Only mean values or node color patches may be unknown.",
+          "missing": "Every declared field must be present.",
+          "empty": "Only distribution mode allows an empty measurement list for a slot."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "86da901dba23-p006-4995d43489:1",
+        "referenceSource": {
+          "id": "86da901dba23-p006-4995d43489:1",
+          "paper": "visMOP - A Visual Analytics Approach for Multi-omics Pathways",
+          "page": 6,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          15,
+          15,
+          258,
+          259
+        ],
+        "bundle": "bundles/d8e0725ee867002fec462a72f5dfd16ce7e0062f276277bcbedb034baa617c68.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "vismop-distribution",
+          "style": {},
+          "options": {
+            "titles": [
+              "Transcriptomics",
+              "Proteomics",
+              "Metabolomics"
+            ],
+            "layout": {
+              "mode": "distribution",
+              "frame": [
+                243.0,
+                244.0
+              ],
+              "center": [
+                121.2712,
+                121.7446
+              ],
+              "radius": 115.9276,
+              "innerRadius": 49.6834,
+              "splitRadius": 82.8063,
+              "strokeWidth": 5.1523,
+              "gap": 6.0,
+              "showLabels": false
+            },
+            "paletteRGB": [
+              [
+                5,
+                48,
+                97
+              ],
+              [
+                33,
+                102,
+                172
+              ],
+              [
+                67,
+                147,
+                195
+              ],
+              [
+                146,
+                197,
+                222
+              ],
+              [
+                209,
+                229,
+                240
+              ],
+              [
+                247,
+                247,
+                247
+              ],
+              [
+                253,
+                219,
+                199
+              ],
+              [
+                244,
+                165,
+                130
+              ],
+              [
+                214,
+                96,
+                77
+              ],
+              [
+                178,
+                24,
+                43
+              ],
+              [
+                103,
+                0,
+                31
+              ]
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "16caf2cf980a772c15fcafaea73d9dfad8a3e89c20f17359dd1456529c568e17",
+        "imageSHA256": "c1a6fdd47968ac35e4c07e0cf00f5940695659cb4f56596eb923c14788c3f928"
+      }
+    }
+  }
+}

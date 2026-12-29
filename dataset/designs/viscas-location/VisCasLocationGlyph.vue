@@ -8,7 +8,7 @@ const result = computed(() => {
   try {
     return { model: viscasLocationGeometry(props.data), error: '' };
   } catch (error) {
-    return { model: null, error: error instanceof Error ? error.message : '地点事件 glyph 输入无效' };
+    return { model: null, error: error instanceof Error ? error.message : 'Invalid location event glyph input' };
   }
 });
 const model = computed(() => result.value.model);
@@ -18,7 +18,7 @@ const numberAttribute = (value: number | null) => value ?? 'unknown';
 
 <template>
   <svg
-    v-if="model" :viewBox="model.viewBox.join(' ')" role="img" aria-label="VisCas 地点事件 glyph"
+    v-if="model" :viewBox="model.viewBox.join(' ')" role="img" aria-label="VisCas location event glyph"
     :data-input-kind="data.inputKind" :data-total-events="numberAttribute(model.totalEvents)"
     :data-core-radius="numberAttribute(model.coreRadius)" :data-core-opacity="numberAttribute(model.coreOpacity)"
   >
@@ -42,7 +42,7 @@ const numberAttribute = (value: number | null) => value ?? 'unknown';
         :fill-opacity="bin.opacity ?? 1" :data-bin-label="bin.label"
         :data-bin-count="numberAttribute(bin.count)" :data-bin-opacity="numberAttribute(bin.opacity)"
       >
-        <title>{{ bin.label }}{{ data.inputKind === 'record' ? ` · ${bin.count ?? '未知'}` : '' }}</title>
+        <title>{{ bin.label }}{{ data.inputKind === 'record' ? ` · ${bin.count ?? 'Unknown'}` : '' }}</title>
       </path>
       <g v-if="data.strokeWidth > 0" fill="none" :stroke="data.strokeColor" :stroke-width="data.strokeWidth">
         <circle :cx="data.center[0]" :cy="data.center[1]" :r="data.ringOuterRadius" />
@@ -59,11 +59,11 @@ const numberAttribute = (value: number | null) => value ?? 'unknown';
         :cx="data.center[0]" :cy="data.center[1]" :r="model.coreRadius"
         :fill="data.locationColor" :fill-opacity="model.coreOpacity ?? 0"
       >
-        <title>{{ model.totalEvents ?? '总事件数未知' }}</title>
+        <title>{{ model.totalEvents ?? 'Unknown event total' }}</title>
       </circle>
     </g>
     <g v-if="model.coreRadius === null" data-core-state="unknown">
-      <title>总事件数未知</title>
+      <title>Unknown event total</title>
       <circle
         :cx="data.center[0]" :cy="data.center[1]" :r="unknownCoreRadius"
         fill="none" :stroke="data.strokeColor" :stroke-width="unknownCoreRadius / 7"

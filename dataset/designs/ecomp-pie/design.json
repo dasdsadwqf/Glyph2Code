@@ -1,0 +1,573 @@
+{
+  "designId": "ecomp-pie",
+  "description": {
+    "label": "E-Comp · Merchant rating ring",
+    "checkedComponent": "ECompGlyph.vue",
+    "verifiedInstances": 9,
+    "semantics": {
+      "summary": "A pie ring, center color, and price strip summarize online reviews of a business.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Review profile of a local business."
+      },
+      "fields": {
+        "originalReviewMetadata": {
+          "evidence": "unknown",
+          "meaning": "Original review count, individual ratings, and actual business identity.",
+          "unit": null
+        },
+        "originalScales": {
+          "evidence": "unknown",
+          "meaning": "Original area scale for review volume and color function for mean rating.",
+          "unit": null
+        },
+        "record.priceLevel": {
+          "evidence": "paper",
+          "meaning": "Discrete spending level supplied by the review platform.",
+          "unit": null
+        },
+        "record.ratings": {
+          "evidence": "paper",
+          "meaning": "Rating records from one to five stars.",
+          "unit": "Stars"
+        },
+        "values": {
+          "evidence": "observed",
+          "meaning": "Relative distribution read from the original sectors. Integer counts by rating were not recovered.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Outer disk area",
+          "evidence": "paper",
+          "fields": [
+            "record.ratings"
+          ],
+          "mapping": "More reviews produce a larger outer disk area."
+        },
+        {
+          "channel": "Angles of five sectors",
+          "evidence": "paper",
+          "fields": [
+            "record.ratings"
+          ],
+          "mapping": "Divide each rating count by total reviews for its sector share."
+        },
+        {
+          "channel": "Center color",
+          "evidence": "paper",
+          "fields": [
+            "record.ratings"
+          ],
+          "mapping": "The fixed-area inner disk’s color indicates mean star rating."
+        },
+        {
+          "channel": "Upper price strip",
+          "evidence": "paper",
+          "fields": [
+            "record.priceLevel"
+          ],
+          "mapping": "Shows the business’s discrete price level."
+        },
+        {
+          "channel": "Default sectors",
+          "evidence": "observed",
+          "fields": [
+            "values"
+          ],
+          "mapping": "Reconstruct from the relative shares read from printed sectors."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Map, selection rectangle, and dashed explanatory arrows are contextual. Alternative designs retain their own rating scales.",
+          "role": "Map and annotations"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Towards Easy Comparison of Local Businesses Using Online Reviews",
+          "page": 3,
+          "figure": 1,
+          "pdfSha256": "5d3d2a4a7deade5450dc7043abcc7ff8f10c48da33cf8df58c76fb936cd623c9"
+        },
+        {
+          "paper": "Towards Easy Comparison of Local Businesses Using Online Reviews",
+          "page": 4,
+          "figure": 2,
+          "pdfSha256": "5d3d2a4a7deade5450dc7043abcc7ff8f10c48da33cf8df58c76fb936cd623c9"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ecomp-pie",
+        "options": {
+          "display": {
+            "inputKind": "display-proxy",
+            "layout": "pie",
+            "frame": [
+              64,
+              70
+            ],
+            "center": [
+              23.146626581987306,
+              44.72571424329309
+            ],
+            "radius": 14.520841130757434,
+            "innerRadius": 5.027923562955854,
+            "startAngle": -90.50188969946113,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "colors": [
+              "#d62436",
+              "#f5ac68",
+              "#e6ec9a",
+              "#a8d3e2",
+              "#4370aa"
+            ],
+            "overallColor": "#eeeeee",
+            "overallPosition": null,
+            "priceLevel": null,
+            "price": [
+              14.257907661561562,
+              9.657913531310006,
+              9.684179554417359,
+              10.049055013855709
+            ],
+            "priceColor": "#c18fbf",
+            "background": "#e6dfd7",
+            "borderColor": "#7a7875",
+            "strokeWidth": 1.2834519021271786,
+            "priceStrokeWidth": 1.5965747570307873,
+            "linkWidth": 0.2589387771186788,
+            "linkArrow": 0.6395589282665401,
+            "plot": [
+              2.0,
+              2.0,
+              60.0,
+              66.0
+            ],
+            "plotBackground": "#c9caca",
+            "markerWidth": 5.0,
+            "markerHeight": 12.0,
+            "softness": 0.45,
+            "axisLabelSize": 0.0,
+            "axisLabelOffset": 10.0,
+            "businessId": "example-store",
+            "record": null,
+            "options": null,
+            "priceBorderColor": "#7a7a7a"
+          },
+          "meanColors": [
+            "#d62436",
+            "#f5ac68",
+            "#e6ec9a",
+            "#a8d3e2",
+            "#4370aa"
+          ],
+          "referenceCount": 70,
+          "emptyColor": "#eeeeee",
+          "centerCalibration": {
+            "anchorScore": 4.271428571428571,
+            "anchorColor": "#a8d3e2"
+          }
+        },
+        "example": {
+          "ratings": [
+            2,
+            7,
+            8,
+            6,
+            47
+          ],
+          "priceLevel": 1
+        },
+        "encoding": "Figure 1(B) on p. 3, Figure 2(c) and §5.1 on p. 4, and Figure 3 on p. 5. Pie area represents total reviews, sectors represent rating shares, a fixed-size inner disk encodes mean rating by color, and a top bar shows price level.\nUse outer radius options.display.radius×sqrt(T/70). Draw clockwise from one to five stars, each sector spanning 360×count for that rating/T degrees. Keep inner disk area fixed and compute the rating mean weighted by counts. Interpolate linearly per RGB channel between adjacent rating color anchors. The paper gives no continuous interpolation formula. Add one anchor using the observed example color. Example counts approximate visible proportions. T=70 is only the area reference for this task. For all-zero counts omit the outer pie and use the empty color for the inner disk. Omit the map, filter rectangle, and roads. Fill price cells from left to right, leaving all white for unknown price.\nThe following rendering rules take precedence over the summary. The fixed full-frame background is for the source display only. Leave the root canvas transparent in the submission. Omit only the full background and retain local backplates, fills, outlines, and white marks. Omit only the full #e6dfd7 background. Render local fills according to their options. The public example uses viewBox 0 0 64 70. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"ratings\": [number, number, number, number, number] | [number, number, number, number, number] | [number, number, number, number, number] | [number, number, number, number, number] | [number, number, number, number, number] | [0, 0, 0, 0, 0]; \"priceLevel\": 1 | 2 | 3 | 4 | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { ratings: [number, number, number, number, number]; priceLevel: 1 | 2 | 3 | 4 | null }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"The total review count T may be zero and must not exceed 105. For nonempty input, at least one star rating must have 15–70 reviews and each remaining rating must have 0–70. These bounds keep the outer sectors visible around the fixed mean disk and clear of the price bar. Use a common area scale. Do not infer actual counts from the published arc angles.\",\"fields\":{\"priceLevel\":{\"type\":\"enum\",\"values\":[1,2,3,4,null]},\"ratings\":{\"type\":\"union\",\"variants\":[{\"items\":[{\"max\":70,\"min\":15,\"type\":\"integer\"},{\"max\":70,\"min\":0,\"type\":\"integer\"},{\"max\":70,\"min\":0,\"type\":\"integer\"},{\"max\":70,\"min\":0,\"type\":\"integer\"},{\"max\":70,\"min\":0,\"type\":\"integer\"}],\"sumUpperBounds\":[{\"fields\":[0,1,2,3,4],\"max\":105}],\"type\":\"tuple\"},{\"items\":[{\"max\":70,\"min\":0,\"type\":\"integer\"},{\"max\":70,\"min\":15,\"type\":\"integer\"},{\"max\":70,\"min\":0,\"type\":\"integer\"},{\"max\":70,\"min\":0,\"type\":\"integer\"},{\"max\":70,\"min\":0,\"type\":\"integer\"}],\"sumUpperBounds\":[{\"fields\":[0,1,2,3,4],\"max\":105}],\"type\":\"tuple\"},{\"items\":[{\"max\":70,\"min\":0,\"type\":\"integer\"},{\"max\":70,\"min\":0,\"type\":\"integer\"},{\"max\":70,\"min\":15,\"type\":\"integer\"},{\"max\":70,\"min\":0,\"type\":\"integer\"},{\"max\":70,\"min\":0,\"type\":\"integer\"}],\"sumUpperBounds\":[{\"fields\":[0,1,2,3,4],\"max\":105}],\"type\":\"tuple\"},{\"items\":[{\"max\":70,\"min\":0,\"type\":\"integer\"},{\"max\":70,\"min\":0,\"type\":\"integer\"},{\"max\":70,\"min\":0,\"type\":\"integer\"},{\"max\":70,\"min\":15,\"type\":\"integer\"},{\"max\":70,\"min\":0,\"type\":\"integer\"}],\"sumUpperBounds\":[{\"fields\":[0,1,2,3,4],\"max\":105}],\"type\":\"tuple\"},{\"items\":[{\"max\":70,\"min\":0,\"type\":\"integer\"},{\"max\":70,\"min\":0,\"type\":\"integer\"},{\"max\":70,\"min\":0,\"type\":\"integer\"},{\"max\":70,\"min\":0,\"type\":\"integer\"},{\"max\":70,\"min\":15,\"type\":\"integer\"}],\"sumUpperBounds\":[{\"fields\":[0,1,2,3,4],\"max\":105}],\"type\":\"tuple\"},{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[0]},{\"type\":\"enum\",\"values\":[0]}],\"type\":\"tuple\"}]}},\"states\":{\"empty\":\"An empty record is invalid.\",\"missing\":\"All declared fields must be present.\",\"null\":\"Only the price level permits null.\",\"zero\":\"Rating values may display as zero.\"}},\"fields\":{\"priceLevel\":{\"meaning\":\"Highlight the first n cells from the left. Fill white for unknown price.\",\"unit\":\"Price level\"},\"ratings\":{\"meaning\":\"Nonnegative integer review counts for one through five stars. Each count is at most 70 and the total at most 105. Either all are zero or at least one reaches 15.\",\"unit\":\"Edges\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "ratings": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "integer",
+                    "min": 15,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  }
+                ],
+                "sumUpperBounds": [
+                  {
+                    "fields": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4
+                    ],
+                    "max": 105
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 15,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  }
+                ],
+                "sumUpperBounds": [
+                  {
+                    "fields": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4
+                    ],
+                    "max": 105
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 15,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  }
+                ],
+                "sumUpperBounds": [
+                  {
+                    "fields": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4
+                    ],
+                    "max": 105
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 15,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  }
+                ],
+                "sumUpperBounds": [
+                  {
+                    "fields": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4
+                    ],
+                    "max": 105
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 70
+                  },
+                  {
+                    "type": "integer",
+                    "min": 15,
+                    "max": 70
+                  }
+                ],
+                "sumUpperBounds": [
+                  {
+                    "fields": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4
+                    ],
+                    "max": 105
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "priceLevel": {
+            "type": "enum",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              null
+            ]
+          }
+        },
+        "constraints": "The total review count T may be zero and must not exceed 105. For nonempty input, at least one star rating must have 15–70 reviews and each remaining rating must have 0–70. These bounds keep the outer sectors visible around the fixed mean disk and clear of the price bar. Use a common area scale. Do not infer actual counts from the published arc angles.",
+        "states": {
+          "zero": "Rating values may display as zero.",
+          "null": "Only the price level permits null.",
+          "missing": "All declared fields must be present.",
+          "empty": "An empty record is invalid."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "5d3d2a4a7dea-p003-fab444f0dd:1",
+        "referenceSource": {
+          "id": "5d3d2a4a7dea-p003-fab444f0dd:1",
+          "paper": "Towards Easy Comparison of Local Businesses Using Online Reviews",
+          "page": 3,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          360,
+          57,
+          392,
+          93
+        ],
+        "bundle": "bundles/6762e4a9c81ced28599e704a2b3153ffc156b74276d745ad207f6d42395e592f.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ecomp-pie",
+          "style": {},
+          "options": {
+            "display": {
+              "inputKind": "display-proxy",
+              "layout": "pie",
+              "frame": [
+                64,
+                70
+              ],
+              "center": [
+                23.146626581987306,
+                44.72571424329309
+              ],
+              "radius": 14.520841130757434,
+              "innerRadius": 5.027923562955854,
+              "startAngle": -90.50188969946113,
+              "values": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "colors": [
+                "#d62436",
+                "#f5ac68",
+                "#e6ec9a",
+                "#a8d3e2",
+                "#4370aa"
+              ],
+              "overallColor": "#eeeeee",
+              "overallPosition": null,
+              "priceLevel": null,
+              "price": [
+                14.257907661561562,
+                9.657913531310006,
+                9.684179554417359,
+                10.049055013855709
+              ],
+              "priceColor": "#c18fbf",
+              "background": "#e6dfd7",
+              "borderColor": "#7a7875",
+              "strokeWidth": 1.2834519021271786,
+              "priceStrokeWidth": 1.5965747570307873,
+              "linkWidth": 0.2589387771186788,
+              "linkArrow": 0.6395589282665401,
+              "plot": [
+                2.0,
+                2.0,
+                60.0,
+                66.0
+              ],
+              "plotBackground": "#c9caca",
+              "markerWidth": 5.0,
+              "markerHeight": 12.0,
+              "softness": 0.45,
+              "axisLabelSize": 0.0,
+              "axisLabelOffset": 10.0,
+              "businessId": "example-store",
+              "record": null,
+              "options": null,
+              "priceBorderColor": "#7a7a7a"
+            },
+            "meanColors": [
+              "#d62436",
+              "#f5ac68",
+              "#e6ec9a",
+              "#a8d3e2",
+              "#4370aa"
+            ],
+            "referenceCount": 70,
+            "emptyColor": "#eeeeee",
+            "centerCalibration": {
+              "anchorScore": 4.271428571428571,
+              "anchorColor": "#a8d3e2"
+            }
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "cc44548e558108096ba90314c5f82c2c1911fd0597cf705d2ec0a51833b4a909",
+        "imageSHA256": "727eea0708fb1a67d2712c8971625f58373d4f77cd1c34926986a088dadc44ba"
+      }
+    }
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "designId": "glyphboard-star",
+  "description": {
+    "label": "Glyphboard · Multidimensional star",
+    "checkedComponent": "GlyphboardGlyph.vue",
+    "verifiedInstances": 4,
+    "semantics": {
+      "summary": "Connect radial endpoints for each dimension into a star to compare high-dimensional records.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One high-dimensional data record."
+      },
+      "fields": {
+        "options.dimensions": {
+          "evidence": "paper",
+          "meaning": "Value range or discrete mapping for each dimension.",
+          "unit": null
+        },
+        "options.groups": {
+          "evidence": "implementation",
+          "meaning": "Optional hierarchical dimension groups and labels.",
+          "unit": null
+        },
+        "originalDataItem": {
+          "evidence": "unknown",
+          "meaning": "Actual source values, ranges before normalization and complete color functions.",
+          "unit": null
+        },
+        "record.category": {
+          "evidence": "paper",
+          "meaning": "Record type used to select categorical colors.",
+          "unit": null
+        },
+        "record.fields": {
+          "evidence": "paper",
+          "meaning": "Named numerical or qualitative fields of a high-dimensional record.",
+          "unit": null
+        },
+        "values": {
+          "evidence": "observed",
+          "meaning": "Normalized display values read from the source axes. Missing values are distinct from visible zeros.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Radial slot",
+          "evidence": "paper",
+          "fields": [
+            "record.fields",
+            "options.dimensions"
+          ],
+          "mapping": "Assign radial positions by dimension. Normalize numerical values within each dimension's range and use explicit mappings for qualitative values."
+        },
+        {
+          "channel": "Polyline vertex positions",
+          "evidence": "paper",
+          "fields": [
+            "record.fields",
+            "values"
+          ],
+          "mapping": "Locate and connect endpoints by normalized value. Leave a missing dimension's vertex disconnected from adjacent edges."
+        },
+        {
+          "channel": "Missing and zero indicators",
+          "evidence": "paper",
+          "fields": [
+            "values",
+            "record.fields"
+          ],
+          "mapping": "Omit the axis for a missing value. A zero retains the axis without a positive length."
+        },
+        {
+          "channel": "Categorical colors and grouping",
+          "evidence": "paper",
+          "fields": [
+            "record.category",
+            "options.groups"
+          ],
+          "mapping": "Color scales or optional grouping arcs help distinguish dimensions and records."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Labeled definition diagrams retain axis names and groups associated with the marks. Neighboring panel positions have no local encoding.",
+          "role": "Legend group arcs and labels"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Glyphboard: Visual Exploration of High-Dimensional Data Combining Glyphs with Dimensionality Reduction",
+          "page": 2,
+          "figure": 2,
+          "pdfSha256": "31a51f3fa56ffdc71ac05d22d2bf17fad36213705592a5e4d85cfe0c0bc1118d"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "glyphboard-star",
+        "options": {
+          "figure": {
+            "mode": "star",
+            "frame": [
+              129,
+              157
+            ],
+            "center": [
+              63.05169998978828,
+              70.00967134208068
+            ],
+            "radius": 62.9356915459553,
+            "startAngle": 0.087909912902578,
+            "background": "#ffffff",
+            "areaColor": "#ffffff",
+            "axisColor": "#c6c6c6",
+            "ringColor": "#d4d4d4",
+            "axisWidth": 2.471905252511503,
+            "ringWidth": 2.4997859121479804,
+            "petalWidth": 1.4997466163616877,
+            "starWidth": 2.654678789920896,
+            "starOpacity": 0.2897497232397879,
+            "showArea": false,
+            "showRing": false,
+            "softness": 0.8873390635706907
+          },
+          "featureKeys": [
+            "feature-1",
+            "feature-2",
+            "feature-3",
+            "feature-4",
+            "feature-5"
+          ],
+          "palettes": {
+            "red": [
+              "#b82c29",
+              "#b82c29",
+              "#b82c29",
+              "#b82c29",
+              "#b82c29"
+            ],
+            "violet": [
+              "#4b316e",
+              "#4b316e",
+              "#4b316e",
+              "#4b316e",
+              "#4b316e"
+            ]
+          }
+        },
+        "example": {
+          "values": [
+            null,
+            0.7995579223157891,
+            0.7692852958080986,
+            0.9371037895488286,
+            0
+          ],
+          "palette": "red"
+        },
+        "encoding": "Fig. 2, right, page 2 and “Glyph Level,” page 3 of the paper. Show the same type of five-dimensional record using radial vertices for attribute values and lines joining adjacent vertices. At the highest level of detail, omit the axis for a missing value and retain an empty axis for zero.\nEach record contains five normalized display values. Numerical values are generally scaled linearly using each field's extrema and qualitative levels are positioned by a predefined table. The original variable names, values, category identities and mapping dictionary are unknown. Use the normalized display values directly as inputs. The figure settings fix frame, center, radius, startAngle, axis color and axis width. Assign slots in array order clockwise from startAngle at 72° intervals, with zero pointing right on screen. Extend each valid gray axis from the center to R. Omit the gray axis for a null slot. Close the five points in slot order to form the filled region. Place point i at distance R×v from the center. Move the fill vertex to the center for both missing and zero values. Fill the closed region with the first color in palette at opacity starOpacity. Connect adjacent vertices only when both values are present. Omit both outline edges incident to a missing value. Retain edges to a valid zero at the center. Use the same color and starWidth for each edge. Omit the outer ring and external legend. Draw on the white figure.background using the supplied slight Gaussian blur parameter softness. Exclude the neighboring panel on the right, caption, interaction overlays and legend text from this glyph. The per-slot palette shades petals in the flower variant only. The original shading variations and their magnitudes are unknown. This star uses the first palette color throughout.",
+        "input": "{ \"values\": [number, number, number | null, number | null, number | null] | [number | null, number, number, number | null, number | null] | [number | null, number | null, number, number, number | null] | [number | null, number | null, number | null, number, number] | [number, number | null, number | null, number | null, number]; \"palette\": \"red\" | \"violet\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: [number | null, number | null, number | null, number | null, number | null]; palette: \"red\" | \"violet\" }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Exactly five dimensions, each in 0–1 or null. At least one cyclically adjacent pair must both reach 0.01.\",\"fields\":{\"palette\":{\"type\":\"enum\",\"values\":[\"red\",\"violet\"]},\"values\":{\"type\":\"union\",\"variants\":[{\"items\":[{\"max\":1,\"min\":0.01,\"type\":\"number\"},{\"max\":1,\"min\":0.01,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0.01,\"type\":\"number\"},{\"max\":1,\"min\":0.01,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0.01,\"type\":\"number\"},{\"max\":1,\"min\":0.01,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0.01,\"type\":\"number\"},{\"max\":1,\"min\":0.01,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0.01,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},{\"max\":1,\"min\":0.01,\"type\":\"number\"}],\"type\":\"tuple\"}]}},\"states\":{\"empty\":\"Reject empty records or inputs lacking the required nonzero support.\",\"missing\":\"Reject missing fields and short arrays.\",\"null\":\"Omit the gray axis but keep its angular slot.\",\"zero\":\"Keep the full gray axis with zero encoded length.\"}},\"fields\":{\"palette\":{\"meaning\":\"Two color families identifiable in the paper. Category names identify palettes only.\",\"unit\":\"Discrete color family\"},\"values\":{\"meaning\":\"Normalized values in display order of the five anonymous feature axes.\",\"unit\":\"Dimensionless [0,1]\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1,
+                    "nullable": true
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "palette": {
+            "type": "enum",
+            "values": [
+              "red",
+              "violet"
+            ]
+          }
+        },
+        "constraints": "Exactly five dimensions, each in 0–1 or null. At least one cyclically adjacent pair must both reach 0.01.",
+        "states": {
+          "zero": "Keep the full gray axis with zero encoded length.",
+          "null": "Omit the gray axis but keep its angular slot.",
+          "missing": "Reject missing fields and short arrays.",
+          "empty": "Reject empty records or inputs lacking the required nonzero support."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "31a51f3fa56f-p002-bee001784c:5",
+        "referenceSource": {
+          "id": "31a51f3fa56f-p002-bee001784c:5",
+          "paper": "Glyphboard: Visual Exploration of High-Dimensional Data Combining Glyphs with Dimensionality Reduction",
+          "page": 2,
+          "figure": 2
+        },
+        "referenceRectangle": [
+          297,
+          34,
+          369,
+          124
+        ],
+        "bundle": "bundles/d6e784c4b62430427e145fbec6ad22c1f2264137afca7ba573fff9ace94b6592.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "glyphboard-star",
+          "style": {},
+          "options": {
+            "figure": {
+              "mode": "star",
+              "frame": [
+                129,
+                157
+              ],
+              "center": [
+                63.05169998978828,
+                70.00967134208068
+              ],
+              "radius": 62.9356915459553,
+              "startAngle": 0.087909912902578,
+              "background": "#ffffff",
+              "areaColor": "#ffffff",
+              "axisColor": "#c6c6c6",
+              "ringColor": "#d4d4d4",
+              "axisWidth": 2.471905252511503,
+              "ringWidth": 2.4997859121479804,
+              "petalWidth": 1.4997466163616877,
+              "starWidth": 2.654678789920896,
+              "starOpacity": 0.2897497232397879,
+              "showArea": false,
+              "showRing": false,
+              "softness": 0.8873390635706907
+            },
+            "featureKeys": [
+              "feature-1",
+              "feature-2",
+              "feature-3",
+              "feature-4",
+              "feature-5"
+            ],
+            "palettes": {
+              "red": [
+                "#b82c29",
+                "#b82c29",
+                "#b82c29",
+                "#b82c29",
+                "#b82c29"
+              ],
+              "violet": [
+                "#4b316e",
+                "#4b316e",
+                "#4b316e",
+                "#4b316e",
+                "#4b316e"
+              ]
+            }
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "2e887ea5bf5fd540e278f0fde4276a43824de5d42a6014f234716058246804ea",
+        "imageSHA256": "af6518edaab15b76772e47c10c757b10d87ff051048083faf96af6ed4f45a70b"
+      }
+    }
+  }
+}

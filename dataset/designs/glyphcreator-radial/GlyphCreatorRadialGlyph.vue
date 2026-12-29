@@ -8,7 +8,7 @@ const guides = computed(() => radialGuides(props.data));
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="GlyphCreator 圆形组合">
+  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="GlyphCreator circular composite">
     <rect width="100%" height="100%" fill="white" />
     <template v-for="(disc, i) in data.discs" :key="`under-${i}`">
       <circle v-if="disc.beforeLayers" :data-radial-disc="i"

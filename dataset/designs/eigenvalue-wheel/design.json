@@ -1,0 +1,204 @@
+{
+  "designId": "eigenvalue-wheel",
+  "description": {
+    "label": "Invariant Creases · Tensor surfaces and eigenvalue wheels",
+    "checkedComponent": "EigenvalueWheelGlyph.vue",
+    "verifiedInstances": 4,
+    "semantics": {
+      "summary": "An eigenvalue wheel and accompanying surfaces explain tensor spectral modes and the locations of repeated eigenvalues.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One configuration of an eigenvalue triple or an equivalent spectral shape given by statistical moments."
+      },
+      "fields": {
+        "options.wheel.pixelsPerEigenvalue": {
+          "evidence": "implementation",
+          "meaning": "Display scale for eigenvalue axes in new records.",
+          "unit": null
+        },
+        "originalAppearance": {
+          "evidence": "unknown",
+          "meaning": "Original calibration of exponents, materials and lighting.",
+          "unit": null
+        },
+        "originalProjection": {
+          "evidence": "unknown",
+          "meaning": "Original three-dimensional projection and camera.",
+          "unit": null
+        },
+        "originalScale": {
+          "evidence": "unknown",
+          "meaning": "Original eigenvalue scale and physical units of the published surface.",
+          "unit": null
+        },
+        "record.statistics.mean": {
+          "evidence": "paper",
+          "meaning": "Mean in the statistical moments input.",
+          "unit": null
+        },
+        "record.statistics.sorted": {
+          "evidence": "paper",
+          "meaning": "Descending triple in the eigenvalue input.",
+          "unit": null
+        },
+        "record.statistics.thetaRadians": {
+          "evidence": "paper",
+          "meaning": "Angle Θ on the eigenvalue wheel.",
+          "unit": "rad"
+        },
+        "record.statistics.variance": {
+          "evidence": "paper",
+          "meaning": "Variance in the statistical moments input.",
+          "unit": null
+        },
+        "thetaRadians": {
+          "evidence": "paper",
+          "meaning": "Angle Θ marked on the wheel for the published example.",
+          "unit": "rad"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Angle on the wheel and mode",
+          "evidence": "paper",
+          "fields": [
+            "record.statistics.thetaRadians",
+            "thetaRadians"
+          ],
+          "mapping": "m=cos(3Θ). At ±1 two eigenvalues coincide. The figure shows shapes at five angles."
+        },
+        {
+          "channel": "Projections onto axes and surface shape",
+          "evidence": "implementation",
+          "fields": [
+            "record.statistics.sorted",
+            "record.statistics.mean",
+            "record.statistics.variance",
+            "options.wheel.pixelsPerEigenvalue"
+          ],
+          "mapping": "New inputs generate positions and a surface representing the spectrum. The figure establishes normalized relationships. The actual spectral scale is unknown."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The original frame encloses only the surface. The wheel, π/Θ markings and lighting serve explanatory or rendering purposes.",
+          "role": "Shared wheel annotations and camera"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Invariant Crease Lines for Topological and Structural Analysis of Tensor fields",
+          "page": 3,
+          "figure": 1,
+          "pdfSha256": "451198cf423d20250578c35e8d9efcaa8d460524846101ca2cff8ff2f2312c86"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "surface": {
+      "contract": {
+        "design": "eigenvalue-wheel-surface",
+        "options": {
+          "frame": [
+            180,
+            242
+          ],
+          "surface": {
+            "center": [
+              90,
+              121
+            ],
+            "pixelsPerUnit": 18,
+            "camera": [
+              44,
+              18,
+              11
+            ],
+            "sharpness": 3
+          }
+        },
+        "example": {
+          "mean": 2.1,
+          "variance": 0.5,
+          "thetaRadians": 1.0471975511965976
+        },
+        "encoding": "Draw a single tensor superquadric from Figure 1 of the original paper. Given three moment parameters compute λᵢ=mean+sqrt(2×variance)×cos(Θ+φᵢ) with phases [0,−2π/3,+2π/3] in order. The three ordered positive eigenvalues give the relative scales of the three principal axes.\nThe reference renderer estimates linear and planar anisotropy using (λ₁−λ₂)/Σλ and 2(λ₂−λ₃)/Σλ, respectively. Order these two quantities by magnitude and transform each to a superquadric exponent using (1−quantity)³. If planar anisotropy is greater, cyclically permute local surface coordinates before applying the same camera, gray material, and scale.\nShow only the surface on fixed white. Exclude the projection wheel, horizontal axis, spokes, and the Θ and m labels below. The projection wheel provides numerical and pattern cues for readers and lies outside all current original boxes. Evaluate input response through surface shape. The three exact coefficients need not be directly readable from the shape.",
+        "input": "{ \"mean\": number; \"variance\": number; \"thetaRadians\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { mean: number; variance: number; thetaRadians: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Mean, population variance and mode angle determine the eigenvalues. The spectrum stays positive throughout the domain. At zero variance the surface is isotropic and the angle has no visible effect.\",\"fields\":{\"mean\":{\"max\":2.55,\"min\":1.4,\"type\":\"number\"},\"thetaRadians\":{\"max\":1.0471975511965976,\"min\":0,\"type\":\"number\"},\"variance\":{\"max\":0.8,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Empty records are outside the visible surface task.\",\"missing\":\"Reject missing mean, population variance or mode angle.\",\"null\":\"Provide all three numbers without null.\",\"zero\":\"Zero variance is valid. All eigenvalues then equal the mean and the display is invariant to mode angle. With positive variance and zero mode angle the two smaller eigenvalues coincide.\"}},\"fields\":{\"mean\":{\"meaning\":\"Population mean of the three eigenvalues, shifting the spectrum on all three axes.\",\"unit\":\"Relative spectral value\"},\"thetaRadians\":{\"meaning\":\"Mode angle controlling the ordered spectrum's shape. No visual effect at zero variance.\",\"unit\":\"Radians\"},\"variance\":{\"meaning\":\"Population variance of the three eigenvalues, controlling spectral spacing.\",\"unit\":\"Squared relative spectral value\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "mean": {
+            "type": "number",
+            "min": 1.4,
+            "max": 2.55
+          },
+          "variance": {
+            "type": "number",
+            "min": 0,
+            "max": 0.8
+          },
+          "thetaRadians": {
+            "type": "number",
+            "min": 0,
+            "max": 1.0471975511965976
+          }
+        },
+        "constraints": "Mean, population variance and mode angle determine the eigenvalues. The spectrum stays positive throughout the domain. At zero variance the surface is isotropic and the angle has no visible effect.",
+        "states": {
+          "zero": "Zero variance is valid. All eigenvalues then equal the mean and the display is invariant to mode angle. With positive variance and zero mode angle the two smaller eigenvalues coincide.",
+          "null": "Provide all three numbers without null.",
+          "missing": "Reject missing mean, population variance or mode angle.",
+          "empty": "Empty records are outside the visible surface task."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "451198cf423d-p003-6e31acead0:1",
+        "referenceSource": {
+          "id": "451198cf423d-p003-6e31acead0:1",
+          "paper": "Invariant Crease Lines for Topological and Structural Analysis of Tensor fields",
+          "page": 3,
+          "figure": 1,
+          "panel": "Fig. 1, separate surface crop"
+        },
+        "referenceRectangle": [
+          34,
+          419,
+          110,
+          522
+        ],
+        "bundle": "bundles/2c36681f0071dd590a0bedb03ab3fea7231ccbc3d31ecc3c0727de09dbbe67a8.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "eigenvalue-wheel-surface",
+          "style": {},
+          "options": {
+            "frame": [
+              180,
+              242
+            ],
+            "surface": {
+              "center": [
+                90,
+                121
+              ],
+              "pixelsPerUnit": 18,
+              "camera": [
+                44,
+                18,
+                11
+              ],
+              "sharpness": 3
+            }
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "84c97ff9353ba67d7f6a781b0266ed046f1be145a262c58a445ba6339d01b6ba",
+        "imageSHA256": "62e0c92dec355c271ead832fab868736a0db90539b3c52d6763b0d42f2ba0cef"
+      }
+    }
+  }
+}

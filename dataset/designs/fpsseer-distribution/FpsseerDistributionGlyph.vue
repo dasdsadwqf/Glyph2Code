@@ -30,7 +30,7 @@ const matrix = computed(() => {
     :viewBox="`0 0 ${snapshot.frame[0]} ${snapshot.frame[1]}`"
     overflow="hidden"
     role="img"
-    :aria-label="snapshot.mode === 'absolute' ? 'FPSSeer 帧率绝对分布' : 'FPSSeer 帧率累计分布'"
+    :aria-label="snapshot.mode === 'absolute' ? 'FPSSeer absolute frame rate distribution' : 'FPSSeer cumulative frame rate distribution'"
     :data-input-kind="snapshot.inputKind"
     :data-mode="snapshot.mode"
     :data-state="snapshot.state"

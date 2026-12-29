@@ -1,0 +1,183 @@
+{
+  "designId": "dataquilt-texture-ring",
+  "description": {
+    "label": "DataQuilt · Fruit texture ring",
+    "checkedComponent": "DataQuiltTextureRingGlyph.vue",
+    "verifiedInstances": 9,
+    "semantics": {
+      "summary": "Fruit peel texture identifies juice type. Ring size shows another numerical variable.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Ring for the same usability study’s juice record in the second target chart."
+      },
+      "fields": {
+        "category": {
+          "evidence": "observed",
+          "meaning": "Fruit type determining image texture inside the ring.",
+          "unit": null
+        },
+        "diameterScale": {
+          "evidence": "implementation",
+          "meaning": "Scale converting relative diameter to PDF points in SVG.",
+          "unit": "PDF points"
+        },
+        "holeRatio": {
+          "evidence": "implementation",
+          "meaning": "Inner-to-outer diameter ratio, a fixed reconstruction style parameter.",
+          "unit": "Dimensionless ratio"
+        },
+        "juiceId": {
+          "evidence": "observed",
+          "meaning": "Index identified from the printed record label or corresponding juice scatterplot point.",
+          "unit": null
+        },
+        "sizeRatio": {
+          "evidence": "observed",
+          "meaning": "Relative display size derived from the printed ring’s outer diameter and used to generate the ring.",
+          "unit": "Relative diameter"
+        },
+        "sourceEvidence.calories": {
+          "evidence": "unknown",
+          "meaning": "Original calorie values for each record and the rule mapping them to size in the figure. The printed diameters were recovered. The actual calorie values remain unknown.",
+          "unit": null
+        },
+        "sugarGrams": {
+          "evidence": "observed",
+          "meaning": "Sugar content corresponding to the record’s horizontal source position, read from axis ticks. It does not directly affect the individual ring diameter.",
+          "unit": "g"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Fruit texture within the ring",
+          "evidence": "observed",
+          "fields": [
+            "category"
+          ],
+          "mapping": "Select a texture sample by fruit type and clip it to the ring."
+        },
+        {
+          "channel": "Outer ring diameter",
+          "evidence": "inferred",
+          "fields": [
+            "sizeRatio",
+            "diameterScale"
+          ],
+          "mapping": "Use printed diameter as an editable proxy. Available evidence suggests diameter likely encodes calories. The original gives no explicit size scale."
+        },
+        {
+          "channel": "Original horizontal coordinate",
+          "evidence": "observed",
+          "fields": [
+            "sugarGrams"
+          ],
+          "mapping": "The original positions rings by sugar content. Each single ring retains this field."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The component fixes the hole ratio. Photos on the left supply textures. External labels are outside the ring fill.",
+          "role": "Ring hole, texture assets on the left, and record labels"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizations",
+          "page": 8,
+          "figure": 10,
+          "pdfSha256": "bac1fe61d71417a70724c57bdc4f87b8285d322117eceaf42aa9132c0ed638d1"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "dataquilt-texture-ring",
+        "options": {},
+        "example": {
+          "category": "apple",
+          "sizeRatio": 0.24709
+        },
+        "encoding": "Use fruit texture for category and a relative size to determine the ring’s outer diameter.\nDynamically clip the category’s local texture to the ring.\nMultiply the relative outer diameter by the common diameter, retaining displayed size as a proxy.\nFix the inner-to-outer diameter ratio at 0.29.\nSugar content belongs to the external horizontal axis and serves only as source metadata.\nForm a mask with outer and inner circles in the same coordinates. Use only the component texture and generate the ring from the input.\nScope. The fruit-textured ring in the middle target chart of Figure 10. Texture identifies fruit type and outer diameter is an independently editable display quantity.\nThe following rendering rules take precedence over the summary. Use published photos only on the reference side. Generate approximate fruit textures from local SVG primitives in the submission without image textures. Light/dark pairs are apple #fd9439/#dc3021, orange #ffd371/#ed961d, pear #f4e475/#a4b837, and peach #ffd46a/#e06a2f. Use center as the center and diameterScale×sizeRatio as outer diameter. Take the union of the initial frame and the full outer circle. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"frame\":[5.6,6.4],\"center\":[2.9,3.25],\"diameterScale\":17.2,\"holeRatio\":0.29}.",
+        "input": "{ \"category\": \"apple\" | \"orange\" | \"pear\" | \"peach\"; \"sizeRatio\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: QuiltTextureData\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Evaluate only fruit texture and displayed outer diameter. Fix the inner-to-outer diameter ratio at 0.29.\",\"fields\":{\"category\":{\"type\":\"enum\",\"values\":[\"apple\",\"orange\",\"pear\",\"peach\"]},\"sizeRatio\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"All four entries are required.\",\"null\":\"All inputs must be known.\",\"zero\":\"Zero relative outer diameter hides the ring. Zero grams is representable.\"}},\"fields\":{\"category\":{\"meaning\":\"Fruit category.\",\"unit\":\"Category\"},\"sizeRatio\":{\"meaning\":\"Outer diameter as a fraction of the common display diameter.\",\"unit\":\"0–1 fraction\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "category": {
+            "type": "enum",
+            "values": [
+              "apple",
+              "orange",
+              "pear",
+              "peach"
+            ]
+          },
+          "sizeRatio": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "states": {
+          "zero": "Zero relative outer diameter hides the ring. Zero grams is representable.",
+          "null": "All inputs must be known.",
+          "missing": "All four entries are required.",
+          "empty": "Reject empty records."
+        },
+        "constraints": "Evaluate only fruit texture and displayed outer diameter. Fix the inner-to-outer diameter ratio at 0.29."
+      },
+      "reference": {
+        "frozenAnchor": "bac1fe61d714-p008-cc865b9afd:10",
+        "referenceSource": {
+          "id": "bac1fe61d714-p008-cc865b9afd:10",
+          "paper": "DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizations",
+          "page": 8,
+          "figure": 10,
+          "panel": "middle"
+        },
+        "referenceRectangle": [
+          581,
+          53,
+          595,
+          69
+        ],
+        "bundle": "bundles/4ae3cc2171223133e6c83f1a28e236bad4741a4efd4a48c6918b52ffd3734c66.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": true,
+        "payload": {
+          "design": "dataquilt-texture-ring",
+          "style": {
+            "data": {
+              "juiceId": 2,
+              "frame": [
+                5.6,
+                6.4
+              ],
+              "center": [
+                2.9,
+                3.25
+              ],
+              "diameterScale": 17.2,
+              "holeRatio": 0.29,
+              "sugarGrams": 11
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [
+          "dataquilt-textures/peach.jpg",
+          "dataquilt-textures/apple.jpg",
+          "dataquilt-textures/pear.jpg",
+          "dataquilt-textures/orange.jpg"
+        ],
+        "contractSHA256": "e77633d9e71a28c695953dc48c9028ff0cdc289368ae90cf41d24074681dc3f9",
+        "imageSHA256": "e6d171b13293f7d785d4fe64c419ddb3f749fffd2c2dece0e83e8687f9bdc3fc"
+      }
+    }
+  }
+}

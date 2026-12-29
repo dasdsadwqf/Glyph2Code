@@ -114,26 +114,26 @@ function validateDisplay(display: ClusterDisplay) {
   if (!display || !vector(display.center, 2, -1024, 1024) || !vector(display.radii, 2, .1, 1024) ||
       !Array.isArray(display.rgbCoefficients) || display.rgbCoefficients.length !== 9 ||
       !display.rgbCoefficients.every(row => vector(row, 3, -10000, 10000))) {
-    throw new RangeError('出版图需要有效椭圆和九项 RGB 系数');
+    throw new RangeError('Source requires a valid ellipse and nine RGB coefficients');
   }
   const {logRadiusHarmonics, rimFloorRgbHarmonics} = display;
   if (logRadiusHarmonics !== undefined && (!vector(logRadiusHarmonics, 9, -.25, .25) ||
       logRadiusHarmonics.reduce((total, value) => total + Math.abs(value), 0) > .25)) {
-    throw new RangeError('投影轮廓需要九项有效谐波系数');
+    throw new RangeError('Projected outline needs nine valid harmonic coefficients');
   }
   if (rimFloorRgbHarmonics !== undefined && (!logRadiusHarmonics ||
       !Array.isArray(rimFloorRgbHarmonics) || rimFloorRgbHarmonics.length !== 5 ||
       !rimFloorRgbHarmonics.every(row => vector(row, 3, -255, 255)))) {
-    throw new RangeError('投影暗部需要五项有效 RGB 方向系数');
+    throw new RangeError('Projected shadows require five valid RGB direction coefficients');
   }
   if (display.foregroundOcclusion !== undefined && !vector(display.foregroundOcclusion, 3, -1024, 1024)) {
-    throw new RangeError('前景遮挡需要三个有限的边界系数');
+    throw new RangeError('Foreground occlusion needs three finite boundary coefficients');
   }
   const lighting = display.surfaceLighting;
   if (lighting !== undefined && (!lighting || !validLightingAxis(lighting.diffuseAxis) ||
       !validLightingAxis(lighting.halfAxis) || !bounded(lighting.shininess, 1.25, 64) ||
       ![lighting.ambientRgb, lighting.diffuseRgb, lighting.specularRgb].every(rgb => vector(rgb, 3, 0, 500)))) {
-    throw new RangeError('投影反射光照需要有效方向、指数和 RGB 强度');
+    throw new RangeError('Projected reflections require valid direction, exponent and RGB intensity');
   }
 }
 
@@ -211,23 +211,23 @@ function paintDisplay(image: ClusterFieldPixels, scale: number, display: Cluster
 function validateRecord(record: ClusterRecord) {
   if (!record || !['compact-quartic', 'blanc-schlick'].includes(record.kernel) || !Array.isArray(record.sources) ||
       record.sources.length < 1 || record.sources.length > 32) {
-    throw new RangeError('需要 1–32 个场源和支持的有限场函数');
+    throw new RangeError('Provide 1–32 field sources and a supported finite field function');
   }
   if (record.kernel === 'blanc-schlick' && !bounded(record.hardness, 1e-5, 1e4)) {
-    throw new RangeError('Blanc–Schlick 硬度必须在 0.00001–10000 内');
+    throw new RangeError('Blanc–Schlick hardness must lie in 0.00001–10000');
   }
-  if (!bounded(record.isoLevel, 1e-5, 1024)) throw new RangeError('等值面阈值必须是有效正数');
+  if (!bounded(record.isoLevel, 1e-5, 1024)) throw new RangeError('Isosurface threshold must be a valid positive number');
   for (const source of record.sources) {
     if (!source || !vector(source.center3d, 3, -64, 64) || !bounded(source.supportRadius, .02, 32) ||
         !bounded(source.weight, 0, 32)) {
-      throw new RangeError('场源的位置、支持半径或权重超出有效范围');
+      throw new RangeError('Field source position, support radius or weight out of range');
     }
   }
   const { view } = record;
   if (!view || !bounded(view.azimuth, -360, 360) || !bounded(view.elevation, -90, 90) ||
       !vector(view.center, 2, -1024, 1024) || !bounded(view.pixelsPerUnit, .025, 256) ||
       !vector(view.light, 3, -16, 16) || Math.hypot(...view.light) === 0 || !vector(view.material, 3, 0, 255)) {
-    throw new RangeError('视角、比例、光照或材质超出有效范围');
+    throw new RangeError('Viewing angle, scale, lighting or material out of range');
   }
 }
 
@@ -342,20 +342,20 @@ function paintRecord(image: ClusterFieldPixels, record: ClusterRecord) {
 export function implicitDocumentClusterPixels(input: ClusterFieldInput): ClusterFieldPixels {
   if (!input || !['record', 'display-proxy'].includes(input.inputKind) ||
       !vector(input.frame, 2, 1, 512) || input.frame.some(value => !Number.isInteger(value))) {
-    throw new RangeError('无效的画布尺寸或输入类型');
+    throw new RangeError('Invalid canvas dimensions or input type');
   }
   const scale = input.inputKind === 'display-proxy' ? input.scale : 1;
-  if (!Number.isInteger(scale) || scale < 1 || scale > 4) throw new RangeError('出版图缩放需为 1–4 的整数');
+  if (!Number.isInteger(scale) || scale < 1 || scale > 4) throw new RangeError('Source scale must be an integer in 1–4');
   const width = input.frame[0] * scale;
   const height = input.frame[1] * scale;
-  if (width * height > (input.inputKind === 'record' ? 96_000 : 550_000)) throw new RangeError('画布超出最大像素预算');
+  if (width * height > (input.inputKind === 'record' ? 96_000 : 550_000)) throw new RangeError('Canvas exceeds maximum pixel budget');
   const image: ClusterFieldPixels = {
     width, height, pixels: new Uint8ClampedArray(4 * width * height),
     inputKind: input.inputKind, inkPixels: 0, state: 'empty',
   };
   for (let i = 3; i < image.pixels.length; i += 4) image.pixels[i] = 255;
   if (input.inputKind === 'display-proxy') {
-    if (input.record !== null) throw new RangeError('出版显示拟合的原始记录必须留空');
+    if (input.record !== null) throw new RangeError('Leave raw records empty for a fitted source display');
     paintDisplay(image, scale, input.display);
   } else {
     paintRecord(image, input.record);

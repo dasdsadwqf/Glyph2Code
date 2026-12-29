@@ -1,0 +1,236 @@
+{
+  "designId": "ensemble-modes",
+  "description": {
+    "label": "Vector ensembles · Multimodal directions",
+    "checkedComponent": "EnsembleModesGlyph.vue",
+    "verifiedInstances": 7,
+    "semantics": {
+      "summary": "Lobes or sectors depict the multimodal mixture structure of local vector directions.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Distribution of unit directions at one location in a vector field ensemble."
+      },
+      "fields": {
+        "display.modes": {
+          "evidence": "observed",
+          "meaning": "Visible shapes, angles, relative lengths and angular spans determined directly from the frozen figure.",
+          "unit": null
+        },
+        "display.uniformRadius": {
+          "evidence": "observed",
+          "meaning": "Display radius of the solid disk for a uniform distribution.",
+          "unit": "Display coordinates"
+        },
+        "record.distribution.components[].circularStdDegrees": {
+          "evidence": "paper",
+          "meaning": "Circular standard deviation of a directional mode.",
+          "unit": "°"
+        },
+        "record.distribution.components[].meanDegrees": {
+          "evidence": "paper",
+          "meaning": "Representative direction of a single directional mode.",
+          "unit": "°"
+        },
+        "record.distribution.components[].weight": {
+          "evidence": "paper",
+          "meaning": "Weight of a directional mode in the mixture model.",
+          "unit": "Share"
+        },
+        "record.distribution.kind": {
+          "evidence": "paper",
+          "meaning": "Distinct shapes depict uniform and mixture distributions of directions.",
+          "unit": null
+        },
+        "sourceEvidence.originalEnsemble": {
+          "evidence": "unknown",
+          "meaning": "Original vectors, mixture component parameters, direction data for Figure 1 and exact equations for the original outlines.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Number, orientation and radial length of lobes",
+          "evidence": "paper",
+          "fields": [
+            "record.distribution.kind",
+            "record.distribution.components[].meanDegrees",
+            "record.distribution.components[].weight",
+            "display.modes"
+          ],
+          "mapping": "Each lobe represents one mode. Its axis marks the mean direction. Length is normalized by the largest weight in the group, subject to a minimum visible length."
+        },
+        {
+          "channel": "Angular span of a lobe or sector",
+          "evidence": "paper",
+          "fields": [
+            "record.distribution.components[].circularStdDegrees",
+            "display.modes"
+          ],
+          "mapping": "Angular span is based on twice the circular standard deviation, subject to a minimum visible angle. Sector tips are oriented according to the convention for incoming or outgoing directions."
+        },
+        {
+          "channel": "Solid disk for a uniform distribution",
+          "evidence": "paper",
+          "fields": [
+            "record.distribution.kind",
+            "display.uniformRadius"
+          ],
+          "mapping": "A disk with no directional preference represents equally likely directions."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Overall color links the glyph to its location in the spatial view. Softened edges and gradients preserve the style of the source.",
+          "role": "Color and location on the base map"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Comparative visual analysis of vector field ensembles",
+          "page": 2,
+          "figure": 1,
+          "pdfSha256": "d04ebbd13cb5f097643cea6d730c998022f7da126709dc0c92f33871b0e08c38"
+        },
+        {
+          "paper": "Comparative visual analysis of vector field ensembles",
+          "page": 4,
+          "figure": 3,
+          "pdfSha256": "d04ebbd13cb5f097643cea6d730c998022f7da126709dc0c92f33871b0e08c38"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ensemble-modes",
+        "options": {},
+        "example": {
+          "components": [
+            {
+              "meanDegrees": 105.96423666542414,
+              "weight": 1.0,
+              "circularStdDegrees": 13.969450681281083
+            },
+            {
+              "meanDegrees": 45.086791123048556,
+              "weight": 0.49938650667345796,
+              "circularStdDegrees": 15.258278861496448
+            }
+          ]
+        },
+        "encoding": "Set 0° to the right and measure positive angles counterclockwise. Use lobe tip radius 42.87825887118794×weight/max(weight) and opening angle twice the circular standard deviation. Divide u=0..1 into 200 equal steps. Trace both sides as (uR,±tan(opening angle/2)×uR×(1−u³)^(2/3)), rotate by direction, then translate to the fixed center. Draw 100 proportionally scaled layers from outside inward, interpolating linearly from #3168b3 to white. Use a black origin dot of radius 4.10840044184951. Use a minimum viewBox of 57×69, center (28.50372049828212,53.54644346159755), and blur .6, preserving the full bounds.\nScope. The two-lobed shape in Figure 1. Section 6.2 defines three channels, circular mean direction, length relative to maximum weight, and opening angle twice the circular standard deviation. Original observations are unknown. Public values reflect relative display weights in the paper.",
+        "input": "{ \"components\": [{ \"meanDegrees\": number; \"weight\": number; \"circularStdDegrees\": number }, { \"meanDegrees\": number; \"weight\": number; \"circularStdDegrees\": number }] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {components:[Mode,Mode]}; Mode={meanDegrees:number;weight:number;circularStdDegrees:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Both lobes lie in the 5–175° viewing range. The first lobe has greater weight. Circular standard deviations and weights must be positive.\",\"fields\":{\"components\":{\"items\":[{\"fields\":{\"circularStdDegrees\":{\"max\":39,\"min\":5,\"type\":\"number\"},\"meanDegrees\":{\"max\":175,\"min\":5,\"type\":\"number\"},\"weight\":{\"max\":1,\"min\":0.65,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"circularStdDegrees\":{\"max\":39,\"min\":5,\"type\":\"number\"},\"meanDegrees\":{\"max\":175,\"min\":5,\"type\":\"number\"},\"weight\":{\"max\":0.6,\"min\":0.22,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"The fixed bimodal domain excludes zero weights and zero angular spread.\"}},\"fields\":{\"components\":{\"meaning\":\"Circular means, relative weights and circular standard deviations of two directional peaks\",\"unit\":\"Degrees, fractions, degrees\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "components": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "meanDegrees": {
+                    "type": "number",
+                    "min": 5,
+                    "max": 175
+                  },
+                  "weight": {
+                    "type": "number",
+                    "min": 0.65,
+                    "max": 1
+                  },
+                  "circularStdDegrees": {
+                    "type": "number",
+                    "min": 5,
+                    "max": 39
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "meanDegrees": {
+                    "type": "number",
+                    "min": 5,
+                    "max": 175
+                  },
+                  "weight": {
+                    "type": "number",
+                    "min": 0.22,
+                    "max": 0.6
+                  },
+                  "circularStdDegrees": {
+                    "type": "number",
+                    "min": 5,
+                    "max": 39
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Both lobes lie in the 5–175° viewing range. The first lobe has greater weight. Circular standard deviations and weights must be positive.",
+        "states": {
+          "zero": "The fixed bimodal domain excludes zero weights and zero angular spread.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "d04ebbd13cb5-p002-2a903a32fc:1",
+        "referenceSource": {
+          "id": "d04ebbd13cb5-p002-2a903a32fc:1",
+          "paper": "Comparative visual analysis of vector field ensembles",
+          "page": 2,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          390,
+          47,
+          418,
+          82
+        ],
+        "bundle": "bundles/3d8f5d9e036597c271fc70f55d8391819928b83cdab89f2f96d98bf1d63f0ce9.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ensemble-modes",
+          "style": {
+            "data": {
+              "inputKind": "display-proxy",
+              "frame": [
+                57,
+                69
+              ],
+              "center": [
+                28.50372049828212,
+                53.54644346159755
+              ],
+              "record": null,
+              "options": null,
+              "members": [],
+              "illustrationVectors": [],
+              "anchorRadius": 4.10840044184951,
+              "color": "#3168b3",
+              "nearColor": "#ffffff",
+              "contour": "#b3b3b3",
+              "contourWidth": 0,
+              "softness": 0.6,
+              "stateSize": 7
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "618008b3f350ca46be3a35491d03ec73775d2d14d6bea1659bcac09b5ec0b86e",
+        "imageSHA256": "f18ef09447809f3aa00e9ec55c5ac3ce107918c47a5ec7d50c7b20656a7256de"
+      }
+    }
+  }
+}

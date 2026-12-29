@@ -6,7 +6,7 @@ const geometry = computed(() => cellMotifGeometry(props.data));
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="ImaCytE 细胞微环境">
+  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="ImaCytE cell microenvironment">
     <rect width="100%" height="100%" :fill="data.background" />
     <circle v-if="data.backdropRadius > 0" :cx="data.center[0]" :cy="data.center[1]" :r="data.backdropRadius" :fill="data.holeColor" />
     <g v-for="sector in geometry.sectors" :key="sector.index">

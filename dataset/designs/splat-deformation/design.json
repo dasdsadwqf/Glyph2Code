@@ -1,0 +1,549 @@
+{
+  "designId": "splat-deformation",
+  "description": {
+    "label": "Splat · Tangential flow deformation",
+    "checkedComponent": "SplatDeformationGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Three tensor views show the same isotropic volume element at reference, after advection and under tangential projection. Spherical or ellipsoidal sections convey length changes and principal axes.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A local isotropic fluid element along a streamline. Two papers reproduce the same three-stage illustration."
+      },
+      "fields": {
+        "data.display.axes[]": {
+          "evidence": "inferred",
+          "meaning": "Estimated positions of inner axis curves along visible principal directions in the source.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.body": {
+          "evidence": "inferred",
+          "meaning": "Projected ellipse dimensions, rotation and color measured from the same source raster.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.center": {
+          "evidence": "inferred",
+          "meaning": "Center fitted to the colored source outline.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.labels[]": {
+          "evidence": "observed",
+          "meaning": "Printed λ symbols and their display positions. Exact values were not printed.",
+          "unit": null
+        },
+        "data.display.plane": {
+          "evidence": "observed",
+          "meaning": "Gray plane in the tangent view and its visible portion inside the fixed frame.",
+          "unit": null
+        },
+        "data.options.camera": {
+          "evidence": "implementation",
+          "meaning": "Orthographic viewing angles for new records.",
+          "unit": "Degrees"
+        },
+        "data.options.pixelsPerUnit": {
+          "evidence": "implementation",
+          "meaning": "Common scale mapping a unit reference length to the frame.",
+          "unit": "SVG pixels per reference length"
+        },
+        "data.record.gradient": {
+          "evidence": "paper",
+          "meaning": "F along the trajectory, the local gradient of the deformation map with respect to reference position. The caller supplies a precomputed 3×3 matrix.",
+          "unit": null
+        },
+        "data.record.tangentBasis": {
+          "evidence": "paper",
+          "meaning": "Two orthonormal vectors tangent to the surface, treated as columns of M.",
+          "unit": null
+        },
+        "data.stage": {
+          "evidence": "paper",
+          "meaning": "Reference sphere, advected deformation or tangential deformation.",
+          "unit": null
+        },
+        "data.display.publication.center": {
+          "meaning": "Projected center of the reference sphere in the shared published illustration.",
+          "unit": "Illustration pixels",
+          "evidence": "inferred"
+        },
+        "data.display.publication.radius": {
+          "meaning": "Nominal projected radius of the reference unit sphere in illustration coordinates.",
+          "unit": "Illustration pixels",
+          "evidence": "inferred"
+        },
+        "data.display.publication.sourceToPrint": {
+          "meaning": "Per-axis scale and translation from shared illustration coordinates to this version's fixed crop.",
+          "unit": null,
+          "evidence": "observed"
+        },
+        "data.display.publication.sampling": {
+          "meaning": "Subpixel sampling settings reproducing published downscaling and color blending.",
+          "unit": null,
+          "evidence": "implementation"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Sphere to deformed outline",
+          "evidence": "paper",
+          "fields": [
+            "data.stage",
+            "data.record.gradient",
+            "data.record.tangentBasis"
+          ],
+          "mapping": "The reference is a unit sphere. Advection transforms the element by F, with right Cauchy–Green tensor C=FᵀF. The tangent plane uses Cₜ=MᵀCM and the orthogonal normal gives nᵀCn."
+        },
+        {
+          "channel": "Principal axis direction",
+          "evidence": "paper",
+          "fields": [
+            "data.record.gradient",
+            "data.record.tangentBasis",
+            "data.options.camera",
+            "data.display.axes[]"
+          ],
+          "mapping": "Align axes with the principal deformation directions. Map the eigendirections of Cₜ back to the plane for the tangent axes."
+        },
+        {
+          "channel": "Principal axis lengths",
+          "evidence": "implementation",
+          "fields": [
+            "data.record.gradient",
+            "data.options.pixelsPerUnit",
+            "data.display.body"
+          ],
+          "mapping": "The new implementation takes square roots of eigenvalues for actual length changes and projects them with an orthographic camera. The exact printed scale is unknown."
+        },
+        {
+          "fields": [
+            "data.stage",
+            "data.display.publication.radius",
+            "data.display.publication.sourceToPrint"
+          ],
+          "channel": "Circular outline of the reference unit sphere",
+          "mapping": "Draw the projected sphere disk and visible arcs of three projected circles in shared illustration coordinates, then project and sample within this version's crop. The sphere has unit radius in the data definition. Its pixel radius is fitted to the illustration.",
+          "evidence": "paper"
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "unknown",
+          "meaning": "The plane and text explain the projection and its direction. The original camera, exact F, basis directions and actual values are unknown.",
+          "role": "Gray plane, links between views and λ labels"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Six fixed windows correspond to the three shapes as published in two PDFs. Each retains its own source context.",
+          "role": "Reuse of the parent illustration"
+        },
+        {
+          "role": "Black coordinate axes and text at the crop boundary",
+          "meaning": "The axes indicate orientation. Text from the preceding row visible at the crop boundary retains the publication context in the fixed frame.",
+          "evidence": "observed"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Detection and Visualization of Splat and Antisplat Events in Turbulent Flows",
+          "page": 5,
+          "figure": 3,
+          "panel": "b"
+        },
+        {
+          "paper": "Analysis of the Near-Wall Flow in a Turbine Cascade by Splat Visualization",
+          "page": 3,
+          "figure": 4,
+          "panel": "b"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "splat-deformation",
+        "propsType": "{ record: { \"gradient\": [[number, number, number], [number, number, number], [number, number, number]]; \"tangentBasis\": [[1, 0, 0], [0, 1, 0]] }; context: { stage: \"reference\" | \"advected\" | \"tangential\" }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "gradient": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "tangentBasis": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "context": {
+            "stage": "reference"
+          }
+        },
+        "domain": {
+          "constraints": "Finite three-by-three gradient and fixed Cartesian section. Reference mode emphasizes the original shape and need not change with the gradient. Verify gradient effects in the deformation stage.",
+          "fields": {
+            "record": {
+              "fields": {
+                "gradient": {
+                  "items": [
+                    {
+                      "items": [
+                        {
+                          "max": 1.8,
+                          "min": -1.8,
+                          "type": "number"
+                        },
+                        {
+                          "max": 1.8,
+                          "min": -1.8,
+                          "type": "number"
+                        },
+                        {
+                          "max": 1.8,
+                          "min": -1.8,
+                          "type": "number"
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    {
+                      "items": [
+                        {
+                          "max": 1.8,
+                          "min": -1.8,
+                          "type": "number"
+                        },
+                        {
+                          "max": 1.8,
+                          "min": -1.8,
+                          "type": "number"
+                        },
+                        {
+                          "max": 1.8,
+                          "min": -1.8,
+                          "type": "number"
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    {
+                      "items": [
+                        {
+                          "max": 1.8,
+                          "min": -1.8,
+                          "type": "number"
+                        },
+                        {
+                          "max": 1.8,
+                          "min": -1.8,
+                          "type": "number"
+                        },
+                        {
+                          "max": 1.8,
+                          "min": -1.8,
+                          "type": "number"
+                        }
+                      ],
+                      "type": "tuple"
+                    }
+                  ],
+                  "type": "tuple"
+                },
+                "tangentBasis": {
+                  "items": [
+                    {
+                      "items": [
+                        {
+                          "type": "enum",
+                          "values": [
+                            1
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            0
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            0
+                          ]
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    {
+                      "items": [
+                        {
+                          "type": "enum",
+                          "values": [
+                            0
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            1
+                          ]
+                        },
+                        {
+                          "type": "enum",
+                          "values": [
+                            0
+                          ]
+                        }
+                      ],
+                      "type": "tuple"
+                    }
+                  ],
+                  "type": "tuple"
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {
+                "stage": {
+                  "type": "enum",
+                  "values": [
+                    "reference",
+                    "advected",
+                    "tangential"
+                  ]
+                }
+              }
+            }
+          },
+          "states": {
+            "empty": "Reject empty matrices.",
+            "missing": "Supply the full gradient and both section basis vectors.",
+            "null": "Do not infer shape for an unknown gradient.",
+            "zero": "Zero gradient gives zero extension."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Caller-supplied three-dimensional deformation gradient and orthogonal basis of the section in this example.",
+            "unit": "Dimensionless local gradient"
+          },
+          "context.stage": {
+            "meaning": "Three modes showing the undeformed shape, flow deformation and section deformation.",
+            "unit": "Category"
+          }
+        },
+        "encoding": "Illustrate the tensor of a single isotropic volume element at three stages, namely reference, advection and tangential projection. Use spherical or ellipsoidal sections to show length changes and principal axes.\nInitially show the reference section. During deformation, construct the Cauchy–Green tensor from the input gradient and display the corresponding section.\nCompute the deformation quadratic form FᵀF, project it onto the tangent basis and perform eigendecomposition. Use eigenvectors and square roots of eigenvalues to obtain the ellipse axes.\nUse the camera, display scale and plane from the existing editable example. The sampled sphere in the source image belongs to a separate rendering branch. If the tangent plane edges exceed the standard viewport during evaluation, expand only the centered viewport. Preserve the camera and pixels per unit for the scientific geometry.\nThe undeformed sphere and its principal axes in Fig. 4(b) are part of the glyph. The title and lower-left XYZ orientation diagram are context. The initial shape is independent of the gradient and uses the three world XYZ unit vectors. The advected state shows the unit sphere transformed by F. Multiply each of the three unit eigenvectors of C=FᵀF by F to get world-space semiaxes. For the tangent stage, compute Bᵀ Fᵀ F B with orthonormal XY basis B, obtain two-dimensional semiaxes from eigenvectors and square roots of eigenvalues and multiply by B to return to world space. Use orthographic projection with yaw 28°, pitch −20°, roll −13° and a flipped vertical axis at 31 px per unit. For projected two-dimensional semiaxis vectors wᵢ, take the square roots of the eigenvalues of Σwᵢwᵢᵀ as ellipse radii and use the principal eigenvector for orientation. On white, fill the ellipse with #ffdc40 and outline it in #a8801b at width 1.05. When only one valid semiaxis remains, draw a line segment in the same color. If all are zero, draw a point of radius 2.5. Draw each projected axis from its negative to positive endpoint relative to the center in #9e7309 at width 1. For semiaxes longer than 8 px, label the point 53% along the positive half with λ₁, λ₂ or λ₃. In the tangent state, draw a gray #c4c4c4 plane with vertices at screen center plus (±projected B₁±projected B₂)×(1.35×major radius/31). Set the square side to the maximum of 140, ceil(3.1×major radius+26) and ceil(2×maximum gray plane offset+8). Center the marks. The exact F in the figure was not published. The public example is the reference sphere and the hidden cases use computable synthetic inputs."
+      },
+      "domain": {
+        "fields": {
+          "stage": {
+            "type": "enum",
+            "values": [
+              "reference",
+              "advected",
+              "tangential"
+            ]
+          },
+          "record": {
+            "type": "object",
+            "fields": {
+              "gradient": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": -1.8,
+                        "max": 1.8
+                      },
+                      {
+                        "type": "number",
+                        "min": -1.8,
+                        "max": 1.8
+                      },
+                      {
+                        "type": "number",
+                        "min": -1.8,
+                        "max": 1.8
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": -1.8,
+                        "max": 1.8
+                      },
+                      {
+                        "type": "number",
+                        "min": -1.8,
+                        "max": 1.8
+                      },
+                      {
+                        "type": "number",
+                        "min": -1.8,
+                        "max": 1.8
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": -1.8,
+                        "max": 1.8
+                      },
+                      {
+                        "type": "number",
+                        "min": -1.8,
+                        "max": 1.8
+                      },
+                      {
+                        "type": "number",
+                        "min": -1.8,
+                        "max": 1.8
+                      }
+                    ]
+                  }
+                ]
+              },
+              "tangentBasis": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "enum",
+                        "values": [
+                          1
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          1
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "constraints": "Finite three-by-three gradient and fixed Cartesian section. Reference mode emphasizes the original shape and need not change with the gradient. Verify gradient effects in the deformation stage.",
+        "states": {
+          "zero": "Zero gradient gives zero extension.",
+          "null": "Do not infer shape for an unknown gradient.",
+          "missing": "Supply the full gradient and both section basis vectors.",
+          "empty": "Reject empty matrices."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "658c13232ca0-p003-1102b297ee:1",
+        "referenceSource": {
+          "id": "658c13232ca0-p003-1102b297ee:1",
+          "paper": "Analysis of the Near-Wall Flow in a Turbine Cascade by Splat Visualization",
+          "page": 3,
+          "figure": 4,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          296,
+          89,
+          359,
+          157
+        ],
+        "bundle": "bundles/c1e078575dce24d9a048ac1b0e46e3548dc543833d519a2819e1d2abc94298d0.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "splat-deformation",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "options": {
+                "pixelsPerUnit": 31,
+                "camera": [
+                  28,
+                  -20,
+                  -13
+                ],
+                "fitTangentPlane": true
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "02020e485263061bb19f078775ffec8ed137efe093e62855b61657784192b187",
+        "imageSHA256": "be81ecb42038eb9020f6c4db0e0efc45a68753257c5b1cb748222bbf4bf23827",
+        "recordKeys": [
+          "stage",
+          "record"
+        ]
+      }
+    }
+  }
+}

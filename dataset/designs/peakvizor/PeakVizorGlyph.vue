@@ -12,7 +12,7 @@ const edge = computed(() => Math.min(1.35,props.data.knob[0]*.235));
 </script>
 
 <template>
-  <svg class="peakvizor-glyph" :viewBox="`0 0 ${frame.join(' ')}`" role="img" aria-label="PeakVizor 点击峰值">
+  <svg class="peakvizor-glyph" :viewBox="`0 0 ${frame.join(' ')}`" role="img" aria-label="PeakVizor click peak">
     <rect width="100%" height="100%" fill="white" />
     <rect v-for="(band,index) in g.bars" :key="index" class="peakvizor-band"
       :x="band.x" :y="g.y" :width="band.width" :height="data.clicks" :fill="band.color" />

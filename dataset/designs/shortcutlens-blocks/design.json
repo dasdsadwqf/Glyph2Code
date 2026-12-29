@@ -1,0 +1,193 @@
+{
+  "designId": "shortcutlens-blocks",
+  "description": {
+    "label": "ShortcutLens · Prediction patterns",
+    "checkedComponent": "ShortcutLensBlocksGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Language data shortcuts appear as statistical disks for coverage and readable word-order templates.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One candidate shortcut and its coverage, productivity or word-order rule."
+      },
+      "fields": {
+        "options.coverageAtFullScale": {
+          "evidence": "implementation",
+          "meaning": "Caller-defined maximum display scale for coverage.",
+          "unit": null
+        },
+        "originalShortcutStatistics": {
+          "evidence": "unknown",
+          "meaning": "Original exact disk coverage and productivity, unrounded template productivity and individual aggregate members.",
+          "unit": null
+        },
+        "record.coverage": {
+          "evidence": "paper",
+          "meaning": "Number of samples satisfying the rule.",
+          "unit": "Edges"
+        },
+        "record.prediction": {
+          "evidence": "paper",
+          "meaning": "Dominant label among samples covered by the rule.",
+          "unit": null
+        },
+        "record.productivity": {
+          "evidence": "paper",
+          "meaning": "Fraction of covered samples matching the predicted label.",
+          "unit": "Ratio"
+        },
+        "record.selected": {
+          "evidence": "implementation",
+          "meaning": "Selection state of the template.",
+          "unit": null
+        },
+        "record.slots": {
+          "evidence": "paper",
+          "meaning": "Word-order template with words, parts of speech and optional aggregate counts. Empty slots are wildcards.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Statistical disk radius, color and outer arc",
+          "evidence": "paper",
+          "fields": [
+            "record.coverage",
+            "record.productivity",
+            "record.prediction",
+            "options.coverageAtFullScale"
+          ],
+          "mapping": "In the statistical view, radius shows coverage, color distinguishes predicted labels and outer arc angle shows productivity."
+        },
+        {
+          "channel": "Word slots, count bars and aggregation indicators",
+          "evidence": "paper",
+          "fields": [
+            "record.slots",
+            "record.coverage",
+            "record.productivity"
+          ],
+          "mapping": "The template view shows parts of speech, text and wildcard slots. It also displays coverage and productivity as numbers or bars."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Selection buttons and explanatory leaders provide interaction context. Whether both windows represent the same underlying rule is unknown.",
+          "role": "State and explanation"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "ShortcutLens: A Visual Analytics Approach for Exploring Shortcuts in Natural Language Understanding Dataset",
+          "page": 5,
+          "figure": 2,
+          "pdfSha256": "9926799e074c75d535e203f43143474d34fb912eb068b5758aaf7c72a794f4fd"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "shortcutlens-blocks",
+        "options": {},
+        "example": {
+          "densityScale": 1,
+          "productivity": 0.9027777777777778,
+          "prediction": "true"
+        },
+        "encoding": "Use a white 102×100 canvas. Draw an ellipse centered at (49.352661,47.975555) with radii (34.424438,34.997406) × densityScale. Use true=#2e4553 and false=#bc5555 for its color. Center the black outer ring at (49.351990,48.548920) and add 34.424438 × (densityScale−1) to both its inner radius 40.155259 and outer radius 45.888367. Starting near the top at 270.25°, draw clockwise through 360°×productivity. Omit the ring at zero. Exclude gray leader lines from scoring.\nScope. The statistical view in Fig. 2(a), p. 5. The paper assigns radius to coverage, disk color to predicted class and outer ring angle to productivity. The printed coverage count and radius transform are unknown, so this task uses relative display radius for coverage. Exclude gray explanatory leaders.",
+        "input": "{ \"densityScale\": number; \"productivity\": number; \"prediction\": \"true\" | \"false\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {densityScale:number;productivity:number;prediction:\"true\"|\"false\"}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Relative coverage radius ranges from 0.36 to 1 and productivity from 0 to 1. The predicted class must be one of the strings \\\"true\\\" or \\\"false\\\".\",\"fields\":{\"densityScale\":{\"max\":1,\"min\":0.36,\"type\":\"number\"},\"prediction\":{\"type\":\"enum\",\"values\":[\"true\",\"false\"]},\"productivity\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Omit the outer arc when productivity is 0.\"}},\"fields\":{\"densityScale\":{\"meaning\":\"Relative coverage radius without raw count calibration\",\"unit\":\"Proportion\"},\"prediction\":{\"meaning\":\"Dominant predicted class\",\"unit\":\"Category\"},\"productivity\":{\"meaning\":\"Fraction of samples covered by the rule whose label matches the predicted class\",\"unit\":\"Proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "densityScale": {
+            "type": "number",
+            "min": 0.36,
+            "max": 1
+          },
+          "productivity": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "prediction": {
+            "type": "enum",
+            "values": [
+              "true",
+              "false"
+            ]
+          }
+        },
+        "constraints": "Relative coverage radius ranges from 0.36 to 1 and productivity from 0 to 1. The predicted class must be one of the strings \"true\" or \"false\".",
+        "states": {
+          "zero": "Omit the outer arc when productivity is 0.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "9926799e074c-p005-9533d032a9:1",
+        "referenceSource": {
+          "id": "9926799e074c-p005-9533d032a9:1",
+          "paper": "ShortcutLens: A Visual Analytics Approach for Exploring Shortcuts in Natural Language Understanding Dataset",
+          "page": 5,
+          "figure": 2,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          16,
+          40,
+          79,
+          102
+        ],
+        "bundle": "bundles/3123668b8c03d9abb579768709d582544d279411e4ca8b97e76f7f6787a48fe3.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "shortcutlens-blocks",
+          "style": {
+            "data": {
+              "inputKind": "source",
+              "kind": "statistics",
+              "display": {
+                "center": [
+                  49.35198974609375,
+                  48.548919677734375
+                ],
+                "diskCenter": [
+                  49.3526611328125,
+                  47.975555419921875
+                ],
+                "diskRadii": [
+                  34.4244384765625,
+                  34.997406005859375
+                ],
+                "diskColor": "#2e4553",
+                "ringInnerRadius": 40.155259012231156,
+                "ringOuterRadius": 45.88836669921875,
+                "ringStartDegrees": 270.25,
+                "ringSweepDegrees": 325.0,
+                "ringColor": "#000000",
+                "frame": [
+                  102,
+                  100
+                ],
+                "leaders": []
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "9f3ac94bd78661e2ffb5d61e87e937e57095c52c929ec1f4160045832752ee88",
+        "imageSHA256": "f050d7186a5d7a8b8cb0889f991a6b6dc226a372a21f003865da90233a8e993e"
+      }
+    }
+  }
+}

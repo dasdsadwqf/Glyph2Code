@@ -1,18 +1,18 @@
 # data-garden-plant
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/data-garden-plant/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/data-garden-plant/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `data-garden-plant` · **Catalog anchor** `0e1b79e19cdd-p004-5721ad4763:2`
 
-DataGarden: Formalizing Personal Sketches into Structured Visualization Templates, p. 4, Fig. 4, panel A 面板第 2 枝
+DataGarden: Formalizing Personal Sketches into Structured Visualization Templates, p. 4, Fig. 4, panel A panel branch 2
 
 **Drawing source**  [DataGardenPlantGlyph.vue](DataGardenPlantGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -63,7 +63,7 @@ DataGarden: Formalizing Personal Sketches into Structured Visualization Template
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

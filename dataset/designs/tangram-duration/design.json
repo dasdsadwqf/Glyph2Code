@@ -1,0 +1,172 @@
+{
+  "designId": "tangram-duration",
+  "description": {
+    "label": "Tangram · Exhibit dwell time",
+    "checkedComponent": "TangramGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "A fixed-width vertical rectangle shows dwell time at an exhibit, with a lighter inner shape for the relative duration of guide use.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One visitor's stay at an exhibit. The five windows in Fig. 7 illustrate time encodings and a sequence of visits."
+      },
+      "fields": {
+        "values.duration": {
+          "evidence": "inferred",
+          "meaning": "Outer height corresponds to total dwell time. The current rendering reproduces the original rectangle's aspect ratio. Original duration and units are unknown.",
+          "unit": "Normalized display ratio"
+        },
+        "values.guides[0].share": {
+          "evidence": "inferred",
+          "meaning": "Proxy for guide use relative to total dwell time, measured as the first inner block's height divided by outer height.",
+          "unit": "Proportion"
+        },
+        "values.guides[1].share": {
+          "evidence": "inferred",
+          "meaning": "Relative display height of the lighter inner shape on the opposite side. The illustration allows another sequence variable there. This window identifies no second actual variable.",
+          "unit": "Proportion"
+        },
+        "values.guides[].width": {
+          "evidence": "observed",
+          "meaning": "Measured share of outer width occupied by each inner shape, preserving the illustrative layout.",
+          "unit": "Normalized display ratio"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Height of the fixed-width rectangle",
+          "evidence": "paper",
+          "fields": [
+            "values.duration"
+          ],
+          "mapping": "The paper varies outer rectangle height linearly with total dwell time. The current display rescales to a fixed width."
+        },
+        {
+          "channel": "Relative height of the pale inner shape",
+          "evidence": "paper",
+          "fields": [
+            "values.guides[0].share"
+          ],
+          "mapping": "The paper expresses mobile guide use time as a fraction of dwell time at this exhibit."
+        },
+        {
+          "channel": "Opposite inner shape and width",
+          "evidence": "implementation",
+          "fields": [
+            "values.guides[1].share",
+            "values.guides[].width"
+          ],
+          "mapping": "Generate both inner shapes from the supplied display proportions. The original illustration reserves the other side for an optional sequence variable."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Illustrate how to read total and relative duration and visit order.",
+          "role": "Exhibit text, diagonal, t₀/t₁ and timeline"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Fig. 8 uses room colors and separates visitor timelines. This group uses the examples in Fig. 7.",
+          "role": "Room colors and individual swimlanes"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualizing Proximity-Based Spatiotemporal Behavior of Museum Visitors using Tangram Diagrams",
+          "page": 7,
+          "figure": 7
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tangram-duration",
+        "options": {
+          "frame": [
+            -44,
+            -44,
+            88,
+            88
+          ],
+          "center": [
+            0,
+            0
+          ],
+          "baseWidth": 40,
+          "fills": [
+            "#31859c",
+            "#93cddd",
+            "#dbeef4"
+          ],
+          "oppositeExtent": 0.6984733
+        },
+        "example": {
+          "duration": 1.0,
+          "guideShare": 0.4088961327394873
+        },
+        "encoding": "Set the outer rectangle to width 40, height 40×duration, center (0,0) and color #31859c. Use fixed SVG viewBox -44 -44 88 88. For the pale cyan #93cddd upper-left triangle, scale the rectangle's half-width and half-height by the same ratio g=(guideShare+sqrt(guideShare))/2. Order its vertices lower left, upper left, upper right. For the pale blue #dbeef4 lower-right triangle, scale similarly by fixed oppositeExtent and use lower left, lower right, upper right. Both use the outer rectangle's center. Apply the same interpretation of the average proportion encoding as in §4.2. Text in Fig. 7, the red demonstration border and the timeline are explanatory. Evaluate the individual filled shapes. Public values are estimated from relative side lengths in print and have no known equivalents in minutes.\nScope. Fig. 7 and §5.3. The outer rectangle has fixed width and height linear in dwell time. The upper-left light blue half represents the share of guide use. The lower-right half preserves only the illustrative appearance in Fig. 7. The text assigns it no real variable.",
+        "input": "{ \"duration\": number; \"guideShare\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { duration: number; guideShare: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Share and normalized duration lie in 0–1. The opposite side is a fixed example from the same figure and takes no input.\",\"fields\":{\"duration\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"guideShare\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero duration collapses all three marks. Zero guide share collapses the upper-left half while the opposite side keeps its fixed relative scale.\"}},\"fields\":{\"duration\":{\"meaning\":\"Dwell time at the exhibit relative to the demonstration time scale\",\"unit\":\"Proportion\"},\"guideShare\":{\"meaning\":\"Fraction of that stay using a guide\",\"unit\":\"Proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "duration": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "guideShare": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Share and normalized duration lie in 0–1. The opposite side is a fixed example from the same figure and takes no input.",
+        "states": {
+          "zero": "Zero duration collapses all three marks. Zero guide share collapses the upper-left half while the opposite side keeps its fixed relative scale.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f743a0db62a8-p007-25b6f6cc38:1",
+        "referenceSource": {
+          "id": "f743a0db62a8-p007-25b6f6cc38:1",
+          "paper": "Visualizing Proximity-Based Spatiotemporal Behavior of Museum Visitors using Tangram Diagrams",
+          "page": 7,
+          "figure": 7,
+          "panel": "encoding example"
+        },
+        "referenceRectangle": [
+          40,
+          55,
+          323,
+          340
+        ],
+        "bundle": "bundles/72945d09f7fcea3ca1d392eb7acb5c04c5d308ce5dc1d359739919fab89810cd.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tangram-duration",
+          "style": {
+            "values": {
+              "figure": 7,
+              "mode": "duration"
+            },
+            "comparisonExtent": 0.6984733
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "fc65c139dd295fff35f2198efd458366056f71e56b1c676169f27494b7246bd1",
+        "imageSHA256": "d1019546072059df8ab907c54d82de8730a7c22abcdbd18bfe1f5ac3b45f16c2"
+      }
+    }
+  }
+}

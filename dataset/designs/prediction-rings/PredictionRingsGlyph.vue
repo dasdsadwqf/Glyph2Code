@@ -15,16 +15,16 @@ function select(id:string){const n=result.value.g?.nodes.find(n=>n.id===id&&n.vi
 </script>
 <template>
   <p v-if="result.error" role="status">{{result.error}}</p>
-  <svg v-else-if="result.g" role="img" aria-label="事件预测分层环 glyph" :viewBox="result.g.viewBox.join(' ')" :data-prediction-status="result.g.status" :data-prediction-population="result.g.population??'unknown'" :data-center-probability="confidence??'unknown'">
+  <svg v-else-if="result.g" role="img" aria-label="Layered event prediction ring glyph" :viewBox="result.g.viewBox.join(' ')" :data-prediction-status="result.g.status" :data-prediction-population="result.g.population??'unknown'" :data-center-probability="confidence??'unknown'">
     <defs><filter :id="id" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur :stdDeviation="data.softness"/></filter></defs>
     <g :opacity="data.opacity" :filter="data.softness>0?`url(#${id})`:undefined">
-      <path v-for="s in result.g.sectors" :key="s.id" :d="s.path" :fill="s.color" :data-prediction-node="s.id" :data-prediction-depth="s.depth" :data-prediction-start="s.start" :data-prediction-end="s.end" :data-node-population="s.population??'unknown'" :data-node-probability="s.meanProbability??'unknown'" :tabindex="data.inputKind==='record'?0:undefined" :role="data.inputKind==='record'?'button':undefined" :aria-label="`预测${s.depth===0?'首选':'替代'+s.depth}：${s.event}`" @pointerenter="hover=s.id" @pointerleave="hover=null" @focus="hover=s.id" @blur="hover=null" @click="select(s.id)" @keydown.enter.prevent="select(s.id)" @keydown.space.prevent="select(s.id)">
-        <title>{{s.event}} · {{s.population===null?'原人数未知':`${s.population}条记录`}} · {{s.meanProbability===null?'原概率未知':`平均概率${s.meanProbability.toFixed(4)}`}}</title>
+      <path v-for="s in result.g.sectors" :key="s.id" :d="s.path" :fill="s.color" :data-prediction-node="s.id" :data-prediction-depth="s.depth" :data-prediction-start="s.start" :data-prediction-end="s.end" :data-node-population="s.population??'unknown'" :data-node-probability="s.meanProbability??'unknown'" :tabindex="data.inputKind==='record'?0:undefined" :role="data.inputKind==='record'?'button':undefined" :aria-label="`Prediction${s.depth===0?'Preferred':'Substitute'+s.depth} · ${s.event}`" @pointerenter="hover=s.id" @pointerleave="hover=null" @focus="hover=s.id" @blur="hover=null" @click="select(s.id)" @keydown.enter.prevent="select(s.id)" @keydown.space.prevent="select(s.id)">
+        <title>{{s.event}} · {{s.population===null?'Original headcount unknown':`${s.population} records`}} · {{s.meanProbability===null?'Original probability unknown':`Mean probability${s.meanProbability.toFixed(4)}`}}</title>
       </path>
       <circle v-for="(edge,i) in edges" :key="i" :cx="data.center[0]" :cy="data.center[1]" :r="edge.r" fill="none" :stroke="data.boundaryColor" :stroke-width="data.outlineWidth" pointer-events="none"/>
       <template v-if="data.separatorWidth>0"><line v-for="s in result.g.sectors.filter(s=>!s.fullCircle)" :key="s.id" :x1="point(s.inner,s.start).x" :y1="point(s.inner,s.start).y" :x2="point(s.outer,s.start).x" :y2="point(s.outer,s.start).y" :stroke="data.boundaryColor" :stroke-width="data.separatorWidth" pointer-events="none"/></template>
       <circle :cx="data.center[0]" :cy="data.center[1]" :r="data.centerRadius" :fill="result.g.sectors.length?centerFill:'none'" :stroke="result.g.sectors.length?data.boundaryColor:data.emptyColor" :stroke-width="Math.max(data.outlineWidth,1)" :stroke-dasharray="result.g.status==='unknown'?'3 3':undefined" data-prediction-center/>
     </g>
   </svg>
-  <p v-if="result.g?.status==='empty'" role="status">已知没有记录，未绘制预测类别。</p><p v-else-if="result.g?.status==='unknown'" role="status">记录未知，未按零概率填补。</p>
+  <p v-if="result.g?.status==='empty'" role="status">Known absence of records. Prediction classes omitted.</p><p v-else-if="result.g?.status==='unknown'" role="status">Unknown record. No zero probability imputed.</p>
 </template>

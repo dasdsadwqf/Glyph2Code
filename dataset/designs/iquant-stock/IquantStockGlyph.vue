@@ -39,7 +39,7 @@ const viewBox = computed(() => {
 </script>
 
 <template>
-  <svg role="img" aria-label="iQUANT 股票 glyph" :viewBox="viewBox">
+  <svg role="img" aria-label="iQUANT stock glyph" :viewBox="viewBox">
     <g v-for="(ring, i) in rings" :key="i" :transform="`translate(${ring.x} ${ring.y})`">
       <g v-for="sector in ring.sectors" :key="sector.type">
         <clipPath :id="`${id}-stock-${i}-${sector.type}`">

@@ -1,0 +1,517 @@
+{
+  "designId": "targetvue-z",
+  "description": {
+    "label": "TargetVue · Feature deviations",
+    "checkedComponent": "TargetVueZGlyph.vue",
+    "verifiedInstances": 22,
+    "semantics": {
+      "summary": "Show deviations of a focal user's communication features from the averages across all users.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A focal user's average communication feature profile or an illustration of the design."
+      },
+      "fields": {
+        "anomalyTone": {
+          "evidence": "observed",
+          "meaning": "Red intensity for user anomaly in the original rendering.",
+          "unit": "0–1 display fraction"
+        },
+        "baseRadius": {
+          "evidence": "observed",
+          "meaning": "Reference circle size in the image.",
+          "unit": "Display radius"
+        },
+        "importanceRadius": {
+          "evidence": "observed",
+          "meaning": "Ratio of center disk radius to reference circle radius.",
+          "unit": "Relative radius"
+        },
+        "radialOffsets": {
+          "evidence": "observed",
+          "meaning": "Array of displayed offsets relative to the reference radius. Actual application z-scores and original scaling are unknown.",
+          "unit": "Relative radius"
+        },
+        "sourceEvidence.originalFeatures": {
+          "evidence": "unknown",
+          "meaning": "Complete original feature name order, values, standardization statistics and anomaly scores.",
+          "unit": null
+        },
+        "variant": {
+          "evidence": "implementation",
+          "meaning": "Standard z-glyph, two design illustrations and the palette variant used in Fig. 7.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Direction and inward or outward offset from the reference circle",
+          "evidence": "paper",
+          "fields": [
+            "radialOffsets",
+            "baseRadius"
+          ],
+          "mapping": "Arrange features along fixed directions. Each uses its corresponding population mean as reference. Offsets vary with standardized feature deviations."
+        },
+        {
+          "channel": "Outline and deviation regions",
+          "evidence": "paper",
+          "fields": [
+            "radialOffsets",
+            "variant"
+          ],
+          "mapping": "Connect adjacent axis endpoints to form an outline. The display fills positive and negative regions on opposite sides of the reference circle. Design illustrations often use arrows or radial guides."
+        },
+        {
+          "channel": "Center disk size and fill",
+          "evidence": "paper",
+          "fields": [
+            "importanceRadius",
+            "anomalyTone"
+          ],
+          "mapping": "Center size encodes user importance and a white-to-dark-red scale encodes anomaly level. The star comparison variant has no central user disk."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Explain the reference and deviations in the design illustration. Rendering requires no separate observations.",
+          "role": "Reference guides, dashes and arrows"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Used for positioning or side-by-side comparison. They are not fields identifying original features.",
+          "role": "External user labels and grid layout"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "TargetVue: Visual Analysis of Anomalous User Behaviors in Online Communication Systems",
+          "page": 1,
+          "figure": 1,
+          "pdfSha256": "3db54279b8ea4a6945159973fbd2c4f74cffe740d0049228da8e1df02aa253d3"
+        },
+        {
+          "paper": "TargetVue: Visual Analysis of Anomalous User Behaviors in Online Communication Systems",
+          "page": 6,
+          "figure": 6,
+          "pdfSha256": "3db54279b8ea4a6945159973fbd2c4f74cffe740d0049228da8e1df02aa253d3"
+        },
+        {
+          "paper": "TargetVue: Visual Analysis of Anomalous User Behaviors in Online Communication Systems",
+          "page": 8,
+          "figure": 7,
+          "pdfSha256": "3db54279b8ea4a6945159973fbd2c4f74cffe740d0049228da8e1df02aa253d3"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "targetvue-z",
+        "options": {},
+        "example": {
+          "radialOffsets": [
+            0.38799,
+            0.05653,
+            0.02213,
+            0.11909,
+            0.14286,
+            0.04353,
+            0.03808,
+            0.04958,
+            0.1428,
+            0.47297,
+            0.06635,
+            0.24968,
+            0.51357,
+            0.13417,
+            0.3043,
+            0.03734,
+            0.22015,
+            0.19862,
+            0.06115,
+            0.04096,
+            0.04851,
+            0.19215,
+            0.02219,
+            0.14925,
+            0.00269,
+            0.00204,
+            -0.00402,
+            0.09628,
+            0.03894,
+            0.04164,
+            -0.03492,
+            -0.0098,
+            0.09017,
+            0.01986,
+            0.12541,
+            0.07753,
+            -0.01973,
+            -0.03895,
+            0.10748,
+            0.10986,
+            0.04137,
+            0.07834,
+            0.02663,
+            0.06067,
+            0.21813,
+            0.16404,
+            0.0796,
+            0.08383,
+            0.08219,
+            0.1229,
+            0.00326,
+            0.09969,
+            0.02162,
+            0.00834
+          ],
+          "importanceRadius": 0.32499,
+          "anomalyTone": 0.5754
+        },
+        "encoding": "Use a fixed circle as the baseline. Place features clockwise from the right. Each vertex radius is the baseline radius times (1+offset). Fill polygon regions outside the baseline in dark red and areas inside the baseline left uncovered by the polygon in blue. Set the center disk radius to the baseline radius times the importance proportion. Anomaly level controls a white-to-dark-red color scale.\nScope. User features in Fig. 1(b). Section 5.4 defines the z-score relative to the population mean. Position inside or outside the reference circle and dark red or blue indicate deviations from the mean. The central disk retains user importance as size and anomaly level as color.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[46.896,50.0533],\"baseRadius\":34.6168,\"centerOutline\":0.01075}. The public example uses viewBox 0 0 96.6915 107.5631. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"radialOffsets\": [number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number]; \"importanceRadius\": number; \"anomalyTone\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { radialOffsets: number[]; importanceRadius: number; anomalyTone: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"54 fixed equiangular slots. Each axis offset is capped according to the calibrated frame and axis direction.\",\"fields\":{\"anomalyTone\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"importanceRadius\":{\"max\":0.55,\"min\":0.14,\"type\":\"number\"},\"radialOffsets\":{\"items\":[{\"max\":0.40959,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.419186,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.448638,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.500054,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.577371,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.687146,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.840089,\"min\":-0.38,\"type\":\"number\"},{\"max\":1.054073,\"min\":-0.38,\"type\":\"number\"},{\"max\":1.035147,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.884977,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.777837,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.704025,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.657621,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.635205,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.635205,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.657621,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.704025,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.777837,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.884977,\"min\":-0.38,\"type\":\"number\"},{\"max\":1.035147,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.932017,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.730748,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.586894,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.483641,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.410919,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.362558,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.334856,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.32583,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.334856,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.362558,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.410919,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.483641,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.586894,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.730748,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.932017,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.766608,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.636254,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.54325,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.479178,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.438897,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.419439,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.419439,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.438897,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.479178,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.54325,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.636254,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.766608,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.948156,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.840089,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.687146,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.577371,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.500054,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.448638,\"min\":-0.38,\"type\":\"number\"},{\"max\":0.419186,\"min\":-0.38,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Omitting layout variant uses the regular display.\",\"null\":\"Reject\",\"zero\":\"Zero deviation lies on the reference circle. Zero importance gives zero center radius.\"}},\"fields\":{\"anomalyTone\":{\"meaning\":\"Relative anomaly level of the center circle\",\"unit\":\"Color scale position in 0–1\"},\"importanceRadius\":{\"meaning\":\"Center size fraction representing user importance\",\"unit\":\"Radius fraction in 0–1\"},\"radialOffsets\":{\"meaning\":\"Display deviations of each feature from its reference group mean, in fixed order\",\"unit\":\"Relative radial deviation\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "radialOffsets": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.40959
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.419186
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.448638
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.500054
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.577371
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.687146
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.840089
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 1.054073
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 1.035147
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.884977
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.777837
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.704025
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.657621
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.635205
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.635205
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.657621
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.704025
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.777837
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.884977
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 1.035147
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.932017
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.730748
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.586894
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.483641
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.410919
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.362558
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.334856
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.32583
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.334856
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.362558
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.410919
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.483641
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.586894
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.730748
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.932017
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.766608
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.636254
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.54325
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.479178
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.438897
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.419439
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.419439
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.438897
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.479178
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.54325
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.636254
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.766608
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.948156
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.840089
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.687146
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.577371
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.500054
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.448638
+              },
+              {
+                "type": "number",
+                "min": -0.38,
+                "max": 0.419186
+              }
+            ]
+          },
+          "importanceRadius": {
+            "type": "number",
+            "min": 0.14,
+            "max": 0.55
+          },
+          "anomalyTone": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "54 fixed equiangular slots. Each axis offset is capped according to the calibrated frame and axis direction.",
+        "states": {
+          "zero": "Zero deviation lies on the reference circle. Zero importance gives zero center radius.",
+          "null": "Reject",
+          "missing": "Omitting layout variant uses the regular display.",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "3db54279b8ea-p001-86562dfe76:20",
+        "referenceSource": {
+          "id": "3db54279b8ea-p001-86562dfe76:20",
+          "paper": "TargetVue: Visual Analysis of Anomalous User Behaviors in Online Communication Systems",
+          "page": 1,
+          "figure": 1,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          731,
+          12,
+          789,
+          70
+        ],
+        "bundle": "bundles/731492844d5df34477a37d8aff8b3cff2d412707e3a68aed7bee42bf246833ad.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "targetvue-z",
+          "style": {
+            "data": {
+              "frame": [
+                96.6915,
+                107.56309137931032
+              ],
+              "center": [
+                46.896,
+                50.0533
+              ],
+              "baseRadius": 34.6168,
+              "centerOutline": 0.01075
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "63805607b4582aab0897421cdb92912124730006437501a2ebd77122be3ee96e",
+        "imageSHA256": "141f86ca54ae340ba6ca2244c6f3db8d280d403e4579a26810b8ba4d9dd439b5"
+      }
+    }
+  }
+}

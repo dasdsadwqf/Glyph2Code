@@ -57,41 +57,41 @@ function copyBounds(bounds: Bounds): Bounds {
 
 function inside(bounds: Bounds, container: Bounds, label: string, strict = false): Bounds {
   if (!Array.isArray(bounds) || bounds.length !== 4 || !Array.from(bounds).every(Number.isFinite)) {
-    throw new Error(`${label}需要四个有限坐标`);
+    throw new Error(`${label} requires four finite coordinates`);
   }
   const [left, top, right, bottom] = bounds;
   const room = [left-container[0], top-container[1], container[2]-right, container[3]-bottom];
   if (right <= left || bottom <= top || room.some(margin => strict ? margin <= 0 : margin < 0)) {
-    throw new Error(`${label}须位于所属范围内并具有正尺寸`);
+    throw new Error(`${label} must have positive dimensions and fit inside its bounds`);
   }
   return copyBounds(bounds);
 }
 
 function grayChannel(gray: number): number {
   if (!Number.isInteger(gray) || gray < 0 || gray > 255) {
-    throw new Error('观测灰度须为 0–255 的整数');
+    throw new Error('Observed grayscale must be an integer in 0–255');
   }
   return gray;
 }
 
 function displayGeometry(input: WeightedAdjacencyDisplay): WeightedAdjacencyGeometry {
   if (!Array.isArray(input.frame) || input.frame.length !== 2 || !Array.from(input.frame).every(size => Number.isFinite(size) && size > 0)) {
-    throw new Error('源画布须具有有限的正宽和正高');
+    throw new Error('Source canvas dimensions must be finite and positive');
   }
-  if (input.record != null) throw new Error('观测灰度无法提供原始边权重');
+  if (input.record != null) throw new Error('Observed grayscale cannot recover original edge weights');
   if (input.sourceKey !== undefined && (typeof input.sourceKey !== 'string' || !input.sourceKey.trim())) {
-    throw new Error('来源键须为非空字符串');
+    throw new Error('Source key must be a nonempty string');
   }
   const viewBox: Bounds = [0, 0, input.frame[0], input.frame[1]];
-  if (!input.grid) throw new Error('需要原窗网格位置和灰度');
-  const grid = { bounds: inside(input.grid.bounds, viewBox, '原窗网格'), gray: grayChannel(input.grid.gray) };
-  const outerBounds = inside(input.outerBounds, grid.bounds, '网格内的外方块');
+  if (!input.grid) throw new Error('Supply source window grid positions and grayscale values');
+  const grid = { bounds: inside(input.grid.bounds, viewBox, 'Source grid'), gray: grayChannel(input.grid.gray) };
+  const outerBounds = inside(input.outerBounds, grid.bounds, 'Outer square within the grid');
   const outerGray = grayChannel(input.outerGray);
   const innerGray = grayChannel(input.innerGray);
   if (input.innerBounds === null && outerGray !== innerGray) {
-    throw new Error('不同观测灰度需要明确的内方块边界');
+    throw new Error('Different observed gray levels require explicit inner square bounds');
   }
-  const innerBounds = input.innerBounds === null ? null : inside(input.innerBounds, outerBounds, '内方块', true);
+  const innerBounds = input.innerBounds === null ? null : inside(input.innerBounds, outerBounds, 'Inner square', true);
   return {
     inputKind: 'display-proxy',
     viewBox,
@@ -107,11 +107,11 @@ function displayGeometry(input: WeightedAdjacencyDisplay): WeightedAdjacencyGeom
 
 function copyRecord(record: WeightedAdjacencyRecord): WeightedAdjacencyRecord {
   if (!record || ![record.graph1Weight, record.graph2Weight].every(weight => weight === null || Number.isFinite(weight))) {
-    throw new Error('两个图的边权重须分别为有限数值或 null');
+    throw new Error('Each graph edge weight must be finite or null');
   }
   const domain = record.magnitudeDomain;
   if (!Array.isArray(domain) || domain.length !== 2 || !Array.from(domain).every(Number.isFinite) || domain[0] < 0 || domain[1] <= domain[0]) {
-    throw new Error('绝对权重域须为递增的有限非负数值');
+    throw new Error('Absolute weight domain must consist of increasing finite nonnegative values');
   }
   return { graph1Weight: record.graph1Weight, graph2Weight: record.graph2Weight, magnitudeDomain: [domain[0], domain[1]] };
 }
@@ -128,7 +128,7 @@ function glyphSquare(weight: number | null, graph: GraphRectangle['graph'], doma
 
 export function weightedAdjacencyGeometry(data: WeightedAdjacencyInput): WeightedAdjacencyGeometry {
   if (data?.inputKind === 'display-proxy') return displayGeometry(data);
-  if (data?.inputKind !== 'record') throw new Error('需要原始权重记录或原窗显示观测');
+  if (data?.inputKind !== 'record') throw new Error('Provide raw weights or display observations from the source window');
   const record = copyRecord(data.record);
   const { graph1Weight, graph2Weight, magnitudeDomain } = record;
   let dominantGraph: WeightedAdjacencyGeometry['dominantGraph'] = null;

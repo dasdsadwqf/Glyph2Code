@@ -1,10 +1,10 @@
 # popi-table
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/popi-table/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/popi-table/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `popi-table` · **Catalog anchor** `86bb935fcc81-p002-1e892c7123:4`
 
@@ -12,7 +12,7 @@ PoPI: Glyph Designs for Collaborative Filtering on Interactive Tabletops, p. 2, 
 
 **Drawing source**  [PopiGlyph.vue](../_shared/popi/PopiGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -52,7 +52,7 @@ PoPI: Glyph Designs for Collaborative Filtering on Interactive Tabletops, p. 2, 
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

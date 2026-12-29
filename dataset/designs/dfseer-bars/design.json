@@ -1,0 +1,580 @@
+{
+  "designId": "dfseer-bars",
+  "description": {
+    "label": "DFSeer · Product bars",
+    "checkedComponent": "DFSeerGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Bars and a variance color band show performance of multiple forecasting models for one product.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Performance of a set of demand forecasting models for one product."
+      },
+      "fields": {
+        "density.samples": {
+          "evidence": "observed",
+          "meaning": "Relative position and width samples from the adjacent violin contour.",
+          "unit": "Relative display value"
+        },
+        "models[].accuracy": {
+          "evidence": "observed",
+          "meaning": "Accuracy estimated from radial extent.",
+          "unit": "0–1 display fraction"
+        },
+        "models[].id": {
+          "evidence": "implementation",
+          "meaning": "Model identifier in the neighboring design. Exact model names are unknown for many original slots.",
+          "unit": null
+        },
+        "models[].type": {
+          "evidence": "observed",
+          "meaning": "Forecasting model category corresponding to outer sector color. Record unreadable white regions as unidentified.",
+          "unit": null
+        },
+        "models[].variance": {
+          "evidence": "observed",
+          "meaning": "Recent forecast accuracy variance estimated from the inner ring shade.",
+          "unit": "Relative display value"
+        },
+        "sourceEvidence.originalForecasts": {
+          "evidence": "unknown",
+          "meaning": "Original product and model identities, monthly forecasts, actual accuracy and variance, and overall distribution.",
+          "unit": null
+        },
+        "varianceDomain": {
+          "evidence": "implementation",
+          "meaning": "Common reconstruction range for variance color.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Bar height and column order",
+          "evidence": "paper",
+          "fields": [
+            "models[].accuracy",
+            "models[].id"
+          ],
+          "mapping": "Place the highest accuracy first on the left."
+        },
+        {
+          "channel": "Upper bar fill",
+          "evidence": "paper",
+          "fields": [
+            "models[].type"
+          ],
+          "mapping": "Use the specified color for each model category."
+        },
+        {
+          "channel": "Saturation of lower color block",
+          "evidence": "paper",
+          "fields": [
+            "models[].variance",
+            "varianceDomain"
+          ],
+          "mapping": "Map variance to saturation within an explicit domain."
+        },
+        {
+          "channel": "Right-hand density profile",
+          "evidence": "paper",
+          "fields": [
+            "density.samples"
+          ],
+          "mapping": "The adjacent density shows the accuracy distribution of other models."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Describe alternative designs without representing individual scores.",
+          "role": "Legend names and panel letters"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "DFSeer: A Visual Analytics Approach to Facilitate Model Selection for Demand Forecasting",
+          "page": 5,
+          "figure": 3,
+          "panel": "b"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "dfseer-bars",
+        "options": {},
+        "example": {
+          "models": [
+            {
+              "id": "model-1",
+              "type": "knn",
+              "accuracy": 0.993,
+              "variance": 0.06273511582814573
+            },
+            {
+              "id": "model-2",
+              "type": "cat",
+              "accuracy": 0.963,
+              "variance": 0.061748872333911624
+            },
+            {
+              "id": "model-3",
+              "type": "arimax",
+              "accuracy": 0.673,
+              "variance": 0.058522685988366165
+            },
+            {
+              "id": "model-4",
+              "type": "unidentified",
+              "accuracy": 0.673,
+              "variance": 0.05675914889274416
+            },
+            {
+              "id": "model-5",
+              "type": "myarimax",
+              "accuracy": 0.667,
+              "variance": 0.05465293397285437
+            }
+          ],
+          "density": {
+            "amplitudes": [
+              0,
+              0,
+              0,
+              0.025,
+              0.275,
+              0.475,
+              0.675,
+              0.775,
+              0.775,
+              0.675,
+              0.525,
+              0.375,
+              0.325,
+              0.325,
+              0.325,
+              0.175,
+              0.0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "encoding": "One glyph represents five models for a single product. Sort by descending accuracy, preserving input order for ties. Each bar’s upper height represents accuracy and the top strip color identifies the model category according to this legend. Below, the same column uses a white-to-orange block for recent accuracy variance. Show the density profile of other models on the right. Fix the variance scale at 0–0.1638. Use white for unknown categories. Display data were estimated from the figure. Linear segments connect relative density amplitudes at fixed positions sampled from the original curve. Do not infer raw forecast records. Legend colors are myarimax=#fbb4ae, cat=#b3cde3, arimax=#ccebc5, knn=#decbe4, extra=#fed9a6, unidentified=#ffffff.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"origin\":[14.5,9.5],\"columnStep\":60,\"barWidth\":49,\"plotHeight\":300,\"varianceHeight\":60,\"varianceGap\":10,\"strokeWidth\":4,\"varianceDomain\":[0,0.1638]}. The public example uses viewBox 0 0 340 396. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"models\": [{ \"id\": \"model-1\"; \"type\": \"myarimax\" | \"cat\" | \"arimax\" | \"knn\" | \"extra\" | \"unidentified\"; \"accuracy\": number; \"variance\": number }, { \"id\": \"model-2\"; \"type\": \"myarimax\" | \"cat\" | \"arimax\" | \"knn\" | \"extra\" | \"unidentified\"; \"accuracy\": number; \"variance\": number }, { \"id\": \"model-3\"; \"type\": \"myarimax\" | \"cat\" | \"arimax\" | \"knn\" | \"extra\" | \"unidentified\"; \"accuracy\": number; \"variance\": number }, { \"id\": \"model-4\"; \"type\": \"myarimax\" | \"cat\" | \"arimax\" | \"knn\" | \"extra\" | \"unidentified\"; \"accuracy\": number; \"variance\": number }, { \"id\": \"model-5\"; \"type\": \"myarimax\" | \"cat\" | \"arimax\" | \"knn\" | \"extra\" | \"unidentified\"; \"accuracy\": number; \"variance\": number }]; \"density\": { \"amplitudes\": [0, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, 0] } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { models:{id:string;type:string;accuracy:number;variance:number}[]; density:{amplitudes:number[]} }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Accuracy lies in [0,1] and variance in [0,0.1638]. Stably sort five fixed IDs by descending accuracy. Use the model categories in the source legend and fixed density sample positions.\",\"fields\":{\"density\":{\"fields\":{\"amplitudes\":{\"items\":[{\"type\":\"enum\",\"values\":[0]},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"type\":\"enum\",\"values\":[0]}],\"type\":\"tuple\"}},\"type\":\"object\"},\"models\":{\"items\":[{\"fields\":{\"accuracy\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"id\":{\"type\":\"enum\",\"values\":[\"model-1\"]},\"type\":{\"type\":\"enum\",\"values\":[\"myarimax\",\"cat\",\"arimax\",\"knn\",\"extra\",\"unidentified\"]},\"variance\":{\"max\":0.1638,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"accuracy\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"id\":{\"type\":\"enum\",\"values\":[\"model-2\"]},\"type\":{\"type\":\"enum\",\"values\":[\"myarimax\",\"cat\",\"arimax\",\"knn\",\"extra\",\"unidentified\"]},\"variance\":{\"max\":0.1638,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"accuracy\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"id\":{\"type\":\"enum\",\"values\":[\"model-3\"]},\"type\":{\"type\":\"enum\",\"values\":[\"myarimax\",\"cat\",\"arimax\",\"knn\",\"extra\",\"unidentified\"]},\"variance\":{\"max\":0.1638,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"accuracy\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"id\":{\"type\":\"enum\",\"values\":[\"model-4\"]},\"type\":{\"type\":\"enum\",\"values\":[\"myarimax\",\"cat\",\"arimax\",\"knn\",\"extra\",\"unidentified\"]},\"variance\":{\"max\":0.1638,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"accuracy\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"id\":{\"type\":\"enum\",\"values\":[\"model-5\"]},\"type\":{\"type\":\"enum\",\"values\":[\"myarimax\",\"cat\",\"arimax\",\"knn\",\"extra\",\"unidentified\"]},\"variance\":{\"max\":0.1638,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject empty records lacking required inputs.\",\"missing\":\"Reject omitted required fields.\",\"null\":\"Reject null. Preserve unknown source data in the provenance record.\",\"zero\":\"Zero accuracy or variance is a known value. Zero density samples lie on the outline baseline.\"}},\"fields\":{\"density\":{\"meaning\":\"Displayed density amplitudes of other models in [0,1]. Use uniformly spaced horizontal positions in [0,1] with zero amplitudes at both ends.\",\"unit\":\"0–1 display position and relative density\"},\"models\":{\"meaning\":\"Five fixed IDs, model categories from the source legend, accuracy in 0–1 and recent accuracy variance in 0–0.1638. unidentified denotes the white unclassified category in the figure.\",\"unit\":\"0–1 fraction, category and accuracy variance scale\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "models": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "enum",
+                    "values": [
+                      "model-1"
+                    ]
+                  },
+                  "type": {
+                    "type": "enum",
+                    "values": [
+                      "myarimax",
+                      "cat",
+                      "arimax",
+                      "knn",
+                      "extra",
+                      "unidentified"
+                    ]
+                  },
+                  "accuracy": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "variance": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.1638
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "enum",
+                    "values": [
+                      "model-2"
+                    ]
+                  },
+                  "type": {
+                    "type": "enum",
+                    "values": [
+                      "myarimax",
+                      "cat",
+                      "arimax",
+                      "knn",
+                      "extra",
+                      "unidentified"
+                    ]
+                  },
+                  "accuracy": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "variance": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.1638
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "enum",
+                    "values": [
+                      "model-3"
+                    ]
+                  },
+                  "type": {
+                    "type": "enum",
+                    "values": [
+                      "myarimax",
+                      "cat",
+                      "arimax",
+                      "knn",
+                      "extra",
+                      "unidentified"
+                    ]
+                  },
+                  "accuracy": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "variance": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.1638
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "enum",
+                    "values": [
+                      "model-4"
+                    ]
+                  },
+                  "type": {
+                    "type": "enum",
+                    "values": [
+                      "myarimax",
+                      "cat",
+                      "arimax",
+                      "knn",
+                      "extra",
+                      "unidentified"
+                    ]
+                  },
+                  "accuracy": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "variance": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.1638
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "enum",
+                    "values": [
+                      "model-5"
+                    ]
+                  },
+                  "type": {
+                    "type": "enum",
+                    "values": [
+                      "myarimax",
+                      "cat",
+                      "arimax",
+                      "knn",
+                      "extra",
+                      "unidentified"
+                    ]
+                  },
+                  "accuracy": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "variance": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.1638
+                  }
+                }
+              }
+            ]
+          },
+          "density": {
+            "type": "object",
+            "fields": {
+              "amplitudes": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      0
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "constraints": "Accuracy lies in [0,1] and variance in [0,0.1638]. Stably sort five fixed IDs by descending accuracy. Use the model categories in the source legend and fixed density sample positions.",
+        "states": {
+          "zero": "Zero accuracy or variance is a known value. Zero density samples lie on the outline baseline.",
+          "null": "Reject null. Preserve unknown source data in the provenance record.",
+          "missing": "Reject omitted required fields.",
+          "empty": "Reject empty records lacking required inputs."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "706b0c694b58-p005-0d14adcf89:2",
+        "referenceSource": {
+          "id": "706b0c694b58-p005-0d14adcf89:2",
+          "paper": "DFSeer: A Visual Analytics Approach to Facilitate Model Selection for Demand Forecasting",
+          "page": 5,
+          "figure": 3,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          165.452,
+          73.14,
+          275.546,
+          201.4
+        ],
+        "bundle": "bundles/a8429beeb18a94b10c61aa74999b62dd640bfaeeb3543bc3eab80466a307afdc.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "dfseer-bars",
+          "style": {
+            "data": {
+              "kind": "bars",
+              "origin": [
+                14.5,
+                9.5
+              ],
+              "columnStep": 60,
+              "barWidth": 49,
+              "plotHeight": 300,
+              "varianceHeight": 60,
+              "varianceGap": 10,
+              "strokeWidth": 4,
+              "varianceDomain": [
+                0,
+                0.1638
+              ],
+              "frame": [
+                340,
+                396
+              ],
+              "paletteGroup": "alternatives",
+              "density": {
+                "axisRange": [
+                  309.5,
+                  9.5
+                ],
+                "baseline": 315.5,
+                "halfWidth": 20,
+                "orientation": "vertical",
+                "side": "positive",
+                "color": "#d9d9d9",
+                "samplePositions": [
+                  0.0,
+                  0.041666666666666664,
+                  0.08333333333333333,
+                  0.125,
+                  0.16666666666666666,
+                  0.20833333333333331,
+                  0.25,
+                  0.29166666666666663,
+                  0.3333333333333333,
+                  0.375,
+                  0.41666666666666663,
+                  0.4583333333333333,
+                  0.5,
+                  0.5416666666666666,
+                  0.5833333333333333,
+                  0.625,
+                  0.6666666666666666,
+                  0.7083333333333333,
+                  0.75,
+                  0.7916666666666666,
+                  0.8333333333333333,
+                  0.875,
+                  0.9166666666666666,
+                  0.9583333333333333,
+                  1.0
+                ]
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "3b7fbfe87e5b84f25446161234a08bd57ba8c6d50872a32adce534968902b7d4",
+        "imageSHA256": "402b5697d5b7d7a3dc48033886cdd6a69f33548c7f4da3a469962b735a560f75"
+      }
+    }
+  }
+}

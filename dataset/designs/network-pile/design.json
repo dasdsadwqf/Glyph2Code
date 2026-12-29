@@ -1,0 +1,252 @@
+{
+  "designId": "network-pile",
+  "description": {
+    "label": "Neural networks · Repeated operation nodes",
+    "checkedComponent": "NetworkPileGlyph.vue",
+    "verifiedInstances": 41,
+    "semantics": {
+      "summary": "Stack corresponding nodes of isomorphic subgraphs in a computation graph. Pale blue and pink identify two groups. Layer count and the top number indicate merged repetitions.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One computation graph operation node or several corresponding nodes merged in a stack of isomorphic subgraphs."
+      },
+      "fields": {
+        "data.category": {
+          "evidence": "paper",
+          "meaning": "Isomorphic subgraph groups in Fig. 8. Pale blue and pink identify the two groups. neutral denotes a retained unfilled branch.",
+          "unit": "Category"
+        },
+        "data.center": {
+          "evidence": "observed",
+          "meaning": "Center of the lowest ellipse in page coordinates relative to the original review frame.",
+          "unit": "PDF points"
+        },
+        "data.count": {
+          "evidence": "paper",
+          "meaning": "Number of corresponding operation nodes shown at one position. Each node in Fig. 8a has one layer. Pale blue and pink stacks in Fig. 8b have 2 and 3 layers respectively.",
+          "unit": "Count"
+        },
+        "data.fontSize": {
+          "evidence": "implementation",
+          "meaning": "Count label font size. Existing stacks retain PDF sizes. New digits use Times New Roman or a serif fallback.",
+          "unit": "PDF points"
+        },
+        "data.frame": {
+          "evidence": "implementation",
+          "meaning": "Original review frame dimensions. Adding layers expands the viewport upward to accommodate the top outline.",
+          "unit": "PDF points"
+        },
+        "data.labelOffset": {
+          "evidence": "implementation",
+          "meaning": "Horizontal and baseline offsets of the count label relative to the top layer center. Existing labels are measured from PDF text.",
+          "unit": "PDF points"
+        },
+        "data.radii": {
+          "evidence": "observed",
+          "meaning": "Horizontal and vertical ellipse radii registered to the original PDF single-layer contour.",
+          "unit": "PDF points"
+        },
+        "data.sourceEvidence.figure": {
+          "evidence": "observed",
+          "meaning": "Source figure number.",
+          "unit": null
+        },
+        "data.sourceEvidence.pageOrigin": {
+          "evidence": "observed",
+          "meaning": "Top-left position of the original review frame on the PDF page.",
+          "unit": "PDF points"
+        },
+        "data.sourceEvidence.panel": {
+          "evidence": "paper",
+          "meaning": "Original panel letter. a denotes before stacking and b after stacking.",
+          "unit": "Category"
+        },
+        "data.sourceEvidence.paths": {
+          "evidence": "observed",
+          "meaning": "PDF drawing sequence numbers from bottom to top for tracing individual layers.",
+          "unit": "Index"
+        },
+        "data.spacing": {
+          "evidence": "implementation",
+          "meaning": "Vertical spacing between layers. Existing stacks use the median adjacent center separation. Adding to a single layer uses 2.4 points.",
+          "unit": "PDF points"
+        },
+        "data.strokeWidth": {
+          "evidence": "inferred",
+          "meaning": "Ellipse stroke width derived from fill and outer contours for colored layers. Hollow layers use the previous calibration's common width.",
+          "unit": "PDF points"
+        },
+        "source.operationIdentity": {
+          "evidence": "unknown",
+          "meaning": "Specific operation names, parameters or actual neural network layers corresponding to each ellipse.",
+          "unit": null
+        },
+        "source.originalSubgraphIdentifiers": {
+          "evidence": "unknown",
+          "meaning": "Complete original computation graph node IDs and hashes used to detect isomorphism.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Ellipse fill",
+          "evidence": "paper",
+          "fields": [
+            "data.category"
+          ],
+          "mapping": "The caption and vectors show pale blue, pink and unfilled states. The first two distinguish the isomorphic subgraph groups. Preserve unfilled branches."
+        },
+        {
+          "channel": "Stack count and top number",
+          "evidence": "paper",
+          "fields": [
+            "data.count"
+          ],
+          "mapping": "Draw one layer per corresponding operation node. Stack multiple layers upward and label the top with the count. Omit the number for one layer. The paper's repetition count comes from the number of corresponding isomorphic subgraphs."
+        },
+        {
+          "channel": "Display range of layer counts",
+          "evidence": "implementation",
+          "fields": [
+            "data.count",
+            "data.spacing",
+            "data.center",
+            "data.radii",
+            "data.frame"
+          ],
+          "mapping": "Floor finite inputs and clamp to 1–100 layers. For nonfinite inputs use 1 layer. Label the actual generated count. New upper layers may expand the viewport."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "A/B endpoints, connecting arrows and panel marks are part of the full diagram's connectivity. The standalone node draws its ellipses and count.",
+          "role": "Graph structure context in the original figure"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "The paper identifies isomorphic subgraphs upstream and stacks corresponding nodes individually. The component receives category and count. Semiaxes, spacing and glyph shapes control display.",
+          "role": "Isomorphism detection and source figure scaling"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Towards Efficient Visual Simplification of Computational Graphs in Deep Neural Networks",
+          "page": 6,
+          "figure": 8
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "network-pile",
+        "options": {},
+        "example": {
+          "category": "blue",
+          "count": 1,
+          "spacing": 4.773787479118942,
+          "labelOffset": [
+            7.550413885035439,
+            -1.331752352692436
+          ]
+        },
+        "encoding": "Use a stack of ellipses to represent collapsed repeated operation nodes in a neural network computation graph.\nUse pale blue for the blue group, pale pink for the pink group and no fill for neutral.\nDraw one layer per corresponding operation. For multiple layers show the actual stack count on top.\nSet layer i's vertical coordinate to the bottom center's y coordinate minus i × spacing. Layers coincide for zero spacing.\nFor multiple layers add both offset components to the text anchor.\nStack ellipses from bottom to top. Expand the frame upward if the highest ellipse extends beyond the original frame. Leave edges in the source diagram.\nAdditional rendering rules. Start the original frame at (0,0). Set its top to the smaller of 0 and the highest layer's center y minus vertical radius minus stroke width. Keep the bottom fixed. Center the stack count horizontally, shift by labelOffset and use text color #010101. Fixed calibration {\"frame\":[16,7.2],\"center\":[8.22969666,3.64996338],\"radii\":[7.06837463,3.01794434],\"strokeWidth\":0.31848145,\"fontSize\":6.0454}. Use Times New Roman with the label point on the baseline.",
+        "input": "{ \"category\": \"blue\" | \"pink\" | \"neutral\"; \"count\": number; \"spacing\": number; \"labelOffset\": [number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<NetworkPileData, 'category' | 'count' | 'spacing' | 'labelOffset'>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Count 1–100. Use the source anchor's base ellipse and viewport. Layer gap and label offset apply only to multiple layers. The uncolored, uncollapsed neutral branch has exactly 1 layer. Colored groups permit single nodes or repeated stacks.\",\"fields\":{\"category\":{\"type\":\"enum\",\"values\":[\"blue\",\"pink\",\"neutral\"]},\"count\":{\"max\":100,\"min\":1,\"type\":\"integer\"},\"labelOffset\":{\"items\":[{\"max\":8,\"min\":-4,\"type\":\"number\"},{\"max\":8,\"min\":-4,\"type\":\"number\"}],\"type\":\"tuple\"},\"spacing\":{\"max\":6,\"min\":0,\"type\":\"number\"}},\"referenceGuard\":\"network-pile\",\"states\":{\"empty\":\"Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them.\",\"missing\":\"Apply component defaults to optional fields. Missing required fields invalidate the input.\",\"null\":\"Reject nulls unless explicitly allowed.\",\"zero\":\"Zero count is invalid. Zero gap and offset are valid.\"}},\"fields\":{\"category\":{\"meaning\":\"One of two isomorphic subgraph categories or an unfilled, uncollapsed node.\",\"unit\":\"Category\"},\"count\":{\"meaning\":\"Displayed repetition count for the node.\",\"unit\":\"Count\"},\"labelOffset\":{\"meaning\":\"Offset of the top label from the top layer center.\",\"unit\":\"SVG coordinate units\"},\"spacing\":{\"meaning\":\"Vertical distance between adjacent layer centers.\",\"unit\":\"SVG coordinate units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "category": {
+            "type": "enum",
+            "values": [
+              "blue",
+              "pink",
+              "neutral"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "min": 1,
+            "max": 100
+          },
+          "spacing": {
+            "type": "number",
+            "min": 0,
+            "max": 6
+          },
+          "labelOffset": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -4,
+                "max": 8
+              },
+              {
+                "type": "number",
+                "min": -4,
+                "max": 8
+              }
+            ]
+          }
+        },
+        "constraints": "Count 1–100. Use the source anchor's base ellipse and viewport. Layer gap and label offset apply only to multiple layers. The uncolored, uncollapsed neutral branch has exactly 1 layer. Colored groups permit single nodes or repeated stacks.",
+        "states": {
+          "zero": "Zero count is invalid. Zero gap and offset are valid.",
+          "null": "Reject nulls unless explicitly allowed.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them."
+        },
+        "referenceGuard": "network-pile"
+      },
+      "reference": {
+        "frozenAnchor": "e9cb7b36e28d-p006-1c37cfada9:1",
+        "referenceSource": {
+          "id": "e9cb7b36e28d-p006-1c37cfada9:1",
+          "paper": "Towards Efficient Visual Simplification of Computational Graphs in Deep Neural Networks",
+          "page": 6,
+          "figure": 8,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          109,
+          17,
+          149,
+          35
+        ],
+        "bundle": "bundles/419ed7a74dcfa118ba6b70534588cf62ccc85aefa0717f387913d39d1b5443d2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "network-pile",
+          "style": {
+            "data": {
+              "center": [
+                8.229696655273415,
+                3.64996337890625
+              ],
+              "radii": [
+                7.0683746337890625,
+                3.0179443359375
+              ],
+              "strokeWidth": 0.3184814453125,
+              "fontSize": 6.0454,
+              "frame": [
+                16,
+                7.199999999999989
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "74b1ceff7c1f9a453df455cf6a77346e9a097c9e6ef483fb7f9dc7ef1019213c",
+        "imageSHA256": "b7bd819fc5594f7c43ccdf6a16dd22ecd0488ad9729d833df8eb2eb635d47f0b"
+      }
+    }
+  }
+}

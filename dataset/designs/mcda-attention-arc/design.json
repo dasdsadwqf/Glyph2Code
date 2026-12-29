@@ -1,0 +1,180 @@
+{
+  "designId": "mcda-attention-arc",
+  "description": {
+    "label": "MCDA · Attention and arc length",
+    "checkedComponent": "McdaGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Juxtapose a solid arc, dotted arc, background color, interior bars and triangle to illustrate channels that attract little attention.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One synthetic set of abstract variables for an attention discrimination task."
+      },
+      "fields": {
+        "data.arc": {
+          "evidence": "observed",
+          "meaning": "Visible angular length of the solid arc in print.",
+          "unit": "°"
+        },
+        "data.dotArc": {
+          "evidence": "observed",
+          "meaning": "Visible angular length of the dotted arc in print.",
+          "unit": "°"
+        },
+        "data.field": {
+          "evidence": "observed",
+          "meaning": "Visible source background color.",
+          "unit": null
+        },
+        "data.marker": {
+          "evidence": "observed",
+          "meaning": "Normalized position of the triangle within the internal range.",
+          "unit": null
+        },
+        "data.values": {
+          "evidence": "observed",
+          "meaning": "Visible vertical length fractions of two black bars.",
+          "unit": null
+        },
+        "originalMcdaVariables": {
+          "evidence": "unknown",
+          "meaning": "Original variable names, true values, units and evaluation inputs.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Arc length, background color and internal lengths",
+          "evidence": "observed",
+          "fields": [
+            "data.arc",
+            "data.field",
+            "data.values"
+          ],
+          "mapping": "Retain visible parameters from the original comparison. The domain meanings of colors and lengths are undetermined."
+        },
+        {
+          "channel": "Dotted arc and marker position",
+          "evidence": "paper",
+          "fields": [
+            "data.dotArc",
+            "data.marker"
+          ],
+          "mapping": "The paper uses dotted arc length and triangle position to illustrate changes that other channels can mask."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The paper discusses perceptual salience. The output here consists of drawing positions and styles.",
+          "role": "Attention explanation"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Multi-Criteria Decision Analysis for Aiding Glyph Design",
+          "page": 8,
+          "figure": 6,
+          "pdfSha256": "f808b556a87301df721ee77950d20f77bd64d86d35cc667665f7c8352e17e129"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "mcda-attention-arc",
+        "options": {},
+        "example": {
+          "values": [
+            0.4065,
+            0.60128
+          ],
+          "arc": 293.486,
+          "dotArc": 123.365,
+          "marker": 0.10637,
+          "field": "#c3d69b"
+        },
+        "encoding": "Combine a solid arc, a dotted arc and an interior position to show anonymous variables and illustrate a channel that attracts little attention.\nFill black bars from their fixed inner edges, extending upward and downward respectively to heights of 9.81 × reading.\nDraw the solid arc clockwise from the top through the specified sweep angle.\nPlace dots clockwise from the top in steps of about 13.34°, using floor(dotArc / 13.34) + 1 dots.\nSet the triangle's horizontal coordinate relative to the center to 21 × marker − 10.5.\nFill the disk directly with the supplied color.\nUse viewBox −26 −26 52 52. Draw a base disk of radius about 19.65, peripheral gray dots at radius about 23.55, a solid cyan arc, interior white slots and black bars. Short internal horizontal ticks provide position references.\nScope. The two types of competing attention stimuli in Fig. 6. The solid arc, row of gray dots and position marker vary independently.\nThe following rendering rules take precedence over the summary. Draw the glyph about its own local origin and translate the whole glyph 2 left and 2 down. The public example uses viewBox -26 -26 52 52. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"values\": Array<number>; \"arc\": number; \"dotArc\": number; \"marker\": number; \"field\": \"#c3d69b\" | \"#b3a2c7\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: [number, number]; arc: number; dotArc: number; marker: number; field: string }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix the order of two measurement slots. Use the closed angle interval [0,360]. Sample backgrounds from the two published examples. Cap the dotted sweep at 173.4° to keep all gray dots in the viewport. The solid arc supports a full circle.\",\"fields\":{\"arc\":{\"max\":360,\"min\":0,\"type\":\"number\"},\"dotArc\":{\"max\":173.4,\"min\":0,\"type\":\"number\"},\"field\":{\"type\":\"enum\",\"values\":[\"#c3d69b\",\"#b3a2c7\"]},\"marker\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Omit the solid arc if its sweep is 0. If the dotted arc's sweep is 0, retain its starting dot at the top. An internal value of 0 leaves only the base track. A marker value of 0 places it at the far left.\"}},\"fields\":{\"arc\":{\"meaning\":\"Visible sweep of the solid cyan arc\",\"unit\":\"Degrees\"},\"dotArc\":{\"meaning\":\"Visible sweep of the dotted arc\",\"unit\":\"Degrees\"},\"field\":{\"meaning\":\"Example fill for the circular base\",\"unit\":\"Legend color\"},\"marker\":{\"meaning\":\"Relative horizontal position of the central triangle\",\"unit\":\"0–1 display ratio\"},\"values\":{\"meaning\":\"Relative heights of the upper and lower black bars\",\"unit\":\"0–1 display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "arc": {
+            "type": "number",
+            "min": 0,
+            "max": 360
+          },
+          "dotArc": {
+            "type": "number",
+            "min": 0,
+            "max": 173.4
+          },
+          "marker": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "field": {
+            "type": "enum",
+            "values": [
+              "#c3d69b",
+              "#b3a2c7"
+            ]
+          }
+        },
+        "constraints": "Fix the order of two measurement slots. Use the closed angle interval [0,360]. Sample backgrounds from the two published examples. Cap the dotted sweep at 173.4° to keep all gray dots in the viewport. The solid arc supports a full circle.",
+        "states": {
+          "zero": "Omit the solid arc if its sweep is 0. If the dotted arc's sweep is 0, retain its starting dot at the top. An internal value of 0 leaves only the base track. A marker value of 0 places it at the far left.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f808b556a873-p008-08fd058771:3",
+        "referenceSource": {
+          "id": "f808b556a873-p008-08fd058771:3",
+          "paper": "Multi-Criteria Decision Analysis for Aiding Glyph Design",
+          "page": 8,
+          "figure": 6,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          691,
+          94,
+          816,
+          216
+        ],
+        "bundle": "bundles/791f25603833c8bd6ccca06e973c59f45866edc29760e8b8e5cdca84afdad2ad.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "mcda-attention-arc",
+          "style": {
+            "data": {
+              "mode": "attention-arc"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "a7a2eaf8b4eb5eaed93c6cec269095c238e73aea26271081ec1ec7d5b0f385e1",
+        "imageSHA256": "13ee0cc755d181ea4b5ba3c140d4b3e1fbddcdb610be7cf236f94ffb585483c4"
+      }
+    }
+  }
+}

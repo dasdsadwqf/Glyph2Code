@@ -9,9 +9,9 @@ export interface CommentGlyphValues {
   };
 }
 
-export const commentStances = ['极左', '左', '矛盾立场', '无立场', '未知', '右', '极右'];
+export const commentStances = ['Far left', 'Left', 'Conflicting positions', 'No stance', 'Unknown', 'Right', 'Far right'];
 export const commentStanceColors = ['#b5191b', '#f2bac8', '#888888', '#cccccc', '#ffffff', '#8bcdf3', '#405bd2'];
-export const commentDimensions = ['相关性', '理性', '尊重', '解决方案'];
+export const commentDimensions = ['Correlation', 'Rationality', 'Respect', 'Solution'];
 export const commentDimensionColors = ['#ff8000', '#f7d719', '#659f54', '#88539d'];
 const counts = [3, 4, 5, 3];
 const finiteWeight = (n: number) => Number.isFinite(n) && n > 0 ? n : 0;

@@ -16,7 +16,7 @@ const fill = computed(() => props.values.baseline === 'neutral' ? props.values.c
 </script>
 
 <template>
-  <svg :viewBox="frame" role="img" aria-label="ThreadStates 特征分布 glyph">
+  <svg :viewBox="frame" role="img" aria-label="ThreadStates feature distribution glyph">
     <path v-if="values.mode === 'numeric'" :d="threadStatesArea(marks)" :fill="fill" data-thread-area />
     <template v-else>
       <rect v-for="(mark, index) in marks" :key="index" :x="mark.x" :y="mark.y"

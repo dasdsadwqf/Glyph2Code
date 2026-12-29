@@ -4,7 +4,7 @@ const props=defineProps<{data:MomentSummaryData}>();const result=computed(()=>{t
 </script>
 <template>
  <p v-if="result.error" role="status">{{result.error}}</p>
- <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="统计矩摘要 glyph" :overflow="data.cropToFrame?'hidden':'visible'">
+ <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="Statistical moment summary glyph" :overflow="data.cropToFrame?'hidden':'visible'">
   <template v-if="data.show.histogram"><rect v-for="(bin,i) in result.g!.histogram" :key="i" :x="bin.x" :y="bin.y" :width="bin.width" :height="bin.height" :fill="bin.fill" :stroke="bin.fill" :stroke-width="data.histogramStroke??0" :data-moment-bin="i"/></template>
   <path v-if="data.show.axis" :d="result.g!.axis" stroke="#8b9d97" :stroke-width="data.strokeWidth*.65" fill="none"/>
   <template v-if="data.show.box"><path v-for="(path,i) in result.g!.box" :key="i" :d="path" stroke="#3a3a3a" :stroke-width="data.strokeWidth" fill="none" stroke-linecap="round" data-moment-quartile/></template>

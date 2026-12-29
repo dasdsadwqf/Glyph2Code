@@ -1,0 +1,244 @@
+{
+  "designId": "popi-table",
+  "description": {
+    "label": "PoPI · Desktop filtering",
+    "checkedComponent": "PopiGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "A tabletop-centered miniature shows collaborator positions and filter states.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A group of collaborators' filtered views of the same content item on an interactive table."
+      },
+      "fields": {
+        "data.collaborators[].bearing": {
+          "evidence": "paper",
+          "meaning": "Direction relative to the table center.",
+          "unit": "°"
+        },
+        "data.collaborators[].color": {
+          "evidence": "paper",
+          "meaning": "Collaborator color for the match marker.",
+          "unit": null
+        },
+        "data.collaborators[].distance": {
+          "evidence": "paper",
+          "meaning": "Distance of the relative position from the table center.",
+          "unit": null
+        },
+        "data.collaborators[].matched": {
+          "evidence": "paper",
+          "meaning": "Whether the item satisfies the corresponding collaborator's filter.",
+          "unit": null
+        },
+        "data.hideUnmatched": {
+          "evidence": "paper",
+          "meaning": "Whether to hide nonmatching marks.",
+          "unit": null
+        },
+        "originalParticipantRecords": {
+          "evidence": "unknown",
+          "meaning": "Actual participant identities, physical position scale, original filter expressions and source dataset.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Positions inside and outside the tabletop",
+          "evidence": "paper",
+          "fields": [
+            "data.collaborators[].bearing",
+            "data.collaborators[].distance"
+          ],
+          "mapping": "Version C directly maps each position relative to the table center."
+        },
+        {
+          "channel": "Color and visibility",
+          "evidence": "paper",
+          "fields": [
+            "data.collaborators[].color",
+            "data.collaborators[].matched",
+            "data.hideUnmatched"
+          ],
+          "mapping": "Matching points use collaborator colors. Nonmatching points appear gray or are hidden in the simplified version."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The central rectangle represents the tabletop. Hidden points in the second window are recorded using paired states in the same figure.",
+          "role": "Tabletop schematic and visibility toggle"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "PoPI: Glyph Designs for Collaborative Filtering on Interactive Tabletops",
+          "page": 2,
+          "figure": 2,
+          "pdfSha256": "86bb935fcc8139a32f7599ecde60dc783214d411a05671107e2c13f90d940aae"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "popi-table",
+        "options": {},
+        "example": {
+          "collaborators": [
+            {
+              "color": "#aaaacc",
+              "matched": false,
+              "bearing": -28.24334,
+              "distance": 16.10482
+            },
+            {
+              "color": "#aaaacc",
+              "matched": false,
+              "bearing": -117.4108,
+              "distance": 10.05405
+            },
+            {
+              "color": "#b2f344",
+              "matched": true,
+              "bearing": -148.76,
+              "distance": 14.33539
+            },
+            {
+              "color": "#5ee5ff",
+              "matched": true,
+              "bearing": 149.66151,
+              "distance": 14.79076
+            },
+            {
+              "color": "#f18ce9",
+              "matched": true,
+              "bearing": 57.49108,
+              "distance": 12.83601
+            }
+          ],
+          "hideUnmatched": false
+        },
+        "encoding": "Show collaborators' positions relative to the table center in a tabletop schematic and indicate match status.\nSet marker x to distance×cos(bearing) and y to distance×sin(bearing). Use the input personal color for a match and #d9d9d9 otherwise.\nIf true omit nonmatching markers.\nFor the synthetic verification preview use a deep black 256 × 256 canvas with five positions relative to a fixed anchor at scale 5. A gray rectangle represents the tabletop. Use equal-sized elliptical markers for collaborators.\nScope. Tabletop variant in Fig. 2(C1). Marker positions around the table vary with participants' relative positions. Matches use identification colors.\nThe following rendering rules take precedence over the summary. The full-frame solid background is only for the original display. Leave the submitted root canvas transparent. Omit only the full background fill. Retain local base panels, fills, outlines and white marks. Translate first to (128,128) and scale local coordinates by 5. Center a #d9d9d9 rectangle with half-width 8.5 and half-height 5.4 at the origin for the tabletop. Use horizontal and vertical collaborator ellipse radii 2.1 and 2.3 respectively. The public example uses viewBox 0 0 256 256. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"collaborators\": Array<{ \"color\": \"#b2f344\" | \"#f18ce9\" | \"#5ee5ff\" | \"#aaaacc\" | \"#d2a85b\"; \"matched\": true | false; \"bearing\": number; \"distance\": number }>; \"hideUnmatched\": true | false } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { collaborators: { color:string; matched:boolean; bearing:number; distance:number }[]; hideUnmatched:boolean }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use five collaborator slots. Angles and distances are display values. Physical tabletop measurements are unknown. Supply positions independently. The selection ring is fixed layout geometry.\",\"fields\":{\"collaborators\":{\"items\":{\"fields\":{\"bearing\":{\"max\":180,\"min\":-180,\"type\":\"number\"},\"color\":{\"type\":\"enum\",\"values\":[\"#b2f344\",\"#f18ce9\",\"#5ee5ff\",\"#aaaacc\",\"#d2a85b\"]},\"distance\":{\"max\":22,\"min\":0,\"type\":\"number\"},\"matched\":{\"type\":\"enum\",\"values\":[true,false]}},\"type\":\"object\"},\"maxItems\":5,\"minItems\":5,\"type\":\"array\"},\"hideUnmatched\":{\"type\":\"enum\",\"values\":[true,false]}},\"states\":{\"empty\":\"Reject empty records and arrays missing fixed slots.\",\"missing\":\"Reject any missing required display input.\",\"null\":\"Do not use null.\",\"zero\":\"distance=0 centers the mark. bearing=0° points right. matched=false indicates a miss.\"}},\"fields\":{\"collaborators\":{\"meaning\":\"Match states, identity colors and display polar coordinates relative to the center for five collaborators.\",\"unit\":\"Booleans, sRGB, degrees and SVG display units\"},\"hideUnmatched\":{\"meaning\":\"Whether to hide unmatched collaborators in the view.\",\"unit\":\"Boolean\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "collaborators": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "fields": {
+                "color": {
+                  "type": "enum",
+                  "values": [
+                    "#b2f344",
+                    "#f18ce9",
+                    "#5ee5ff",
+                    "#aaaacc",
+                    "#d2a85b"
+                  ]
+                },
+                "matched": {
+                  "type": "enum",
+                  "values": [
+                    true,
+                    false
+                  ]
+                },
+                "bearing": {
+                  "type": "number",
+                  "min": -180,
+                  "max": 180
+                },
+                "distance": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 22
+                }
+              }
+            }
+          },
+          "hideUnmatched": {
+            "type": "enum",
+            "values": [
+              true,
+              false
+            ]
+          }
+        },
+        "constraints": "Use five collaborator slots. Angles and distances are display values. Physical tabletop measurements are unknown. Supply positions independently. The selection ring is fixed layout geometry.",
+        "states": {
+          "zero": "distance=0 centers the mark. bearing=0° points right. matched=false indicates a miss.",
+          "null": "Do not use null.",
+          "missing": "Reject any missing required display input.",
+          "empty": "Reject empty records and arrays missing fixed slots."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "86bb935fcc81-p002-1e892c7123:4",
+        "referenceSource": {
+          "id": "86bb935fcc81-p002-1e892c7123:4",
+          "paper": "PoPI: Glyph Designs for Collaborative Filtering on Interactive Tabletops",
+          "page": 2,
+          "figure": 2,
+          "panel": "C1"
+        },
+        "referenceRectangle": [
+          344,
+          24,
+          427,
+          96
+        ],
+        "bundle": "bundles/5b5779df56212d5777874ca64bc8aeabbf930dd2ab25a511ca49e2430567fd78.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "popi-table",
+          "style": {
+            "data": {
+              "mode": "table",
+              "panel": "variants",
+              "reference": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "atlasSize": [
+                256,
+                256
+              ],
+              "anchor": [
+                128,
+                128
+              ],
+              "scale": 5,
+              "background": "#000000",
+              "core": [
+                8.5,
+                5.4
+              ],
+              "marker": [
+                2.1,
+                2.3
+              ],
+              "linkWidth": 0,
+              "selected": false
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "169ca9d631f18293f7edc3fb13ceb89fd2faee2aee46845aeba43fbd7b6852bd",
+        "imageSHA256": "892c571027d655cafced2ce10202e0c10a5d12053889853a33cbf901b133b4d8"
+      }
+    }
+  }
+}

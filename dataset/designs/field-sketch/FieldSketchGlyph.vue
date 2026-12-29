@@ -10,7 +10,7 @@ const viewBox = computed(() => (
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" aria-label="二维矢量场手绘 glyph">
+  <svg :viewBox="viewBox" role="img" aria-label="Hand-drawn planar vector field glyph">
     <g :transform="`translate(${data.tail[0]} ${data.tail[1]}) rotate(${data.bearing})`" :fill="data.ink" data-field-sketch>
       <path v-for="(mark,i) in marks" :key="i" :d="mark.paths.join(' ')"
         :fill-opacity="mark.opacity" :fill-rule="mark.fillRule" />

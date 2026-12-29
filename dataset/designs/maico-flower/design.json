@@ -1,0 +1,233 @@
+{
+  "designId": "maico-flower",
+  "description": {
+    "label": "MAICO · Rhythm metric petals",
+    "checkedComponent": "FlowerGlyph.vue",
+    "verifiedInstances": 306,
+    "semantics": {
+      "summary": "Four petal lengths encode four musical measures. Fig. 11 uses rhythmic complexity measures and Fig. 5(c) illustrates another set.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One generated music sample and a selected set of musical measures."
+      },
+      "fields": {
+        "background": {
+          "evidence": "observed",
+          "meaning": "Background RGB estimated from the original layout crop. Fig. 11 uses background to show generation temperature.",
+          "unit": null
+        },
+        "hideCenter": {
+          "evidence": "implementation",
+          "meaning": "Whether to omit the small center disk to match the published illustration.",
+          "unit": null
+        },
+        "labels": {
+          "evidence": "observed",
+          "meaning": "Names of the four petal measures available in review controls. Fig. 5(c) labels each petal.",
+          "unit": null
+        },
+        "lengths": {
+          "evidence": "observed",
+          "meaning": "Four petal lengths in top, right, bottom and left order. Historical values estimate visible lengths in the original crop.",
+          "unit": "Display length units"
+        },
+        "lengths[0]": {
+          "evidence": "paper",
+          "meaning": "Top petal length. Both Fig. 11 and Fig. 5(c) label it note count. Its measure in Fig. 3 is unconfirmed.",
+          "unit": "Display length units"
+        },
+        "lengths[1]": {
+          "evidence": "paper",
+          "meaning": "Right petal length. Fig. 11 uses the number of rhythmic changes and Fig. 5(c) mean note duration.",
+          "unit": "Display length units"
+        },
+        "lengths[2]": {
+          "evidence": "paper",
+          "meaning": "Bottom petal length. Fig. 11 uses the non-silent fraction and Fig. 5(c) variance of interval jumps.",
+          "unit": "Display length units"
+        },
+        "lengths[3]": {
+          "evidence": "paper",
+          "meaning": "Left petal length. Fig. 11 uses off-beat note count and Fig. 5(c) distance from the initial phrase.",
+          "unit": "Display length units"
+        },
+        "model": {
+          "evidence": "observed",
+          "meaning": "Petal fill enumeration. Fig. 11 distinguishes model groups using petals of a common color. Historical fields are aliases for nine visible colors.",
+          "unit": null
+        },
+        "ring": {
+          "evidence": "observed",
+          "meaning": "Radius of the optional reference ring in the petal illustrations of Figs. 3 and 5.",
+          "unit": "Display length units"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Petal direction and length",
+          "evidence": "paper",
+          "fields": [
+            "lengths",
+            "lengths[0]",
+            "lengths[1]",
+            "lengths[2]",
+            "lengths[3]"
+          ],
+          "mapping": "Petals always follow top, right, bottom, left order. Fig. 11 maps them to note count, rhythmic changes, non-silent fraction and off-beat note count. Fig. 5(c) maps them to note count, mean note duration, variance of interval jumps and distance from the initial phrase."
+        },
+        {
+          "channel": "Petal geometry in editable examples",
+          "evidence": "implementation",
+          "fields": [
+            "lengths"
+          ],
+          "mapping": "Scale each petal path independently by its input length. Zero in a source record means no distinguishable petal was visible. It does not establish a zero original measure."
+        },
+        {
+          "channel": "Petal fill in Fig. 11",
+          "evidence": "paper",
+          "fields": [
+            "model"
+          ],
+          "mapping": "Nine visible colors distinguish generative model groups. Specific model names remain unknown. Illustration petal colors are recorded separately as observed colors."
+        },
+        {
+          "channel": "Generation temperature background in Fig. 11",
+          "evidence": "paper",
+          "fields": [
+            "background"
+          ],
+          "mapping": "The legend associates redder backgrounds with higher generation temperatures. Retain crop backgrounds without inferring temperatures from local RGB."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Layout and positioning aids. Petal length is the geometric data channel.",
+          "role": "Reference ring and center mark"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The green frame identifies the area discussed by the authors. The nearby temperature legend and petal diagram are explanatory context.",
+          "role": "Green selection frame and full legend in Fig. 11"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Position in the shared melody similarity space belongs to external layout. Individual petal inputs omit these coordinates.",
+          "role": "Layout position"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+          "page": 5,
+          "figure": 3
+        },
+        {
+          "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+          "page": 7,
+          "figure": 5,
+          "panel": "c"
+        },
+        {
+          "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+          "page": 11,
+          "figure": 11
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "maico-flower",
+        "options": {},
+        "example": {
+          "lengths": [
+            4.5,
+            6.25,
+            13.25,
+            7.0
+          ],
+          "model": "green",
+          "background": "#fffdf5"
+        },
+        "encoding": "Use four petal lengths, petal color and background color to show metrics, model group and a temperature cue for a generated music sample.\nFix the four directions and scale the two-sided Bézier outline of each petal by its length.\nChoose one fill from the nine-color palette for all four petals.\nCover the viewport with the observed background color retained after normalization.\nThe petals share an origin and common curve controls, pointing up, right, down and left respectively. Fix the gray center dot. Exclude the legend, green highlight and sample layout in the display window. Only the rhythmic complexity design in Fig. 11 is covered. The top, right, bottom and left petals encode note count, rhythmic variation, non-silent fraction and off-beat note count respectively. Public inputs use existing length measurements and display color proxies from the complete source frame. Original notes, normalization scales and exact temperature are unknown. Fig. 5(c) uses another metric combination and the workflow petal semantics in Fig. 3 remain undetermined.\nAdditional rendering rules. model indexes only petal fill. Handle background color separately. Fixed calibration {\"rgb\":{\"orange\":[242,142,44],\"purple\":[175,122,161],\"blue\":[78,121,167],\"red\":[225,87,89],\"pink\":[255,157,167],\"teal\":[118,183,178],\"green\":[89,161,79],\"brown\":[156,117,95],\"yellow\":[237,201,73]}}\nThe following rendering rules take precedence over the summary. Background color encodes input data. Draw the data rectangle for this layer and update its fill as specified above. Do not omit it as a fixed canvas background. Center the origin in a square viewport of side max(34,2.1×maximum petal length). For a downward petal of length L draw a cubic Bézier from the origin to (0,L) with controls L×(−.42,.49) and L×(−.44,.99). Close it with the reversed curve mirrored across the vertical axis. Rotate petals by 180°, −90°, 0° and 90° in order. Finally draw the #808080 center disk of radius 1.75. Use #f28e2c #af7aa1 #4e79a7 #e15759 #ff9da7 #76b7b2 #59a14f #9c755f #edc949 for orange, purple, blue, red, pink, teal, green, brown and yellow respectively.",
+        "input": "{ \"lengths\": Array<number>; \"model\": \"orange\" | \"purple\" | \"blue\" | \"red\" | \"pink\" | \"teal\" | \"green\" | \"brown\" | \"yellow\"; \"background\": \"#fffaf2\" | \"#ffede8\" | \"#eaeaf4\" | \"#fffdf5\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { lengths: number[]; model: \"orange\" | \"purple\" | \"blue\" | \"red\" | \"pink\" | \"teal\" | \"green\" | \"brown\" | \"yellow\"; background: \"#fffaf2\" | \"#ffede8\" | \"#eaeaf4\" | \"#fffdf5\" }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"lengths contains exactly 4 nonnegative display lengths in [0,22]. Keep model category and background color independent. Color is a display proxy for temperature.\",\"fields\":{\"background\":{\"type\":\"enum\",\"values\":[\"#fffaf2\",\"#ffede8\",\"#eaeaf4\",\"#fffdf5\"]},\"lengths\":{\"items\":{\"max\":22,\"min\":0,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"model\":{\"type\":\"enum\",\"values\":[\"orange\",\"purple\",\"blue\",\"red\",\"pink\",\"teal\",\"green\",\"brown\",\"yellow\"]}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"A petal length of 0 collapses the path and leaves no visible petal in that direction.\"}},\"fields\":{\"background\":{\"meaning\":\"Temperature-related background color proxy from the original window in Figure 11\",\"unit\":\"RGB color\"},\"lengths\":{\"meaning\":\"Top, right, bottom and left petals. In Figure 11 these represent note count, rhythm change count, nonsilent fraction and offbeat note count\",\"unit\":\"Display length\"},\"model\":{\"meaning\":\"Visible color alias for the generative model group\",\"unit\":\"Category\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "lengths": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 22
+            }
+          },
+          "model": {
+            "type": "enum",
+            "values": [
+              "orange",
+              "purple",
+              "blue",
+              "red",
+              "pink",
+              "teal",
+              "green",
+              "brown",
+              "yellow"
+            ]
+          },
+          "background": {
+            "type": "enum",
+            "values": [
+              "#fffaf2",
+              "#ffede8",
+              "#eaeaf4",
+              "#fffdf5"
+            ]
+          }
+        },
+        "constraints": "lengths contains exactly 4 nonnegative display lengths in [0,22]. Keep model category and background color independent. Color is a display proxy for temperature.",
+        "states": {
+          "zero": "A petal length of 0 collapses the path and leaves no visible petal in that direction.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "d29387e09875-p011-bbfec6f69a:1",
+        "referenceSource": {
+          "id": "d29387e09875-p011-bbfec6f69a:216",
+          "paper": "MAICO: A Visualization Design Study on AI-Assisted Music Composition",
+          "page": 11,
+          "figure": 11
+        },
+        "referenceRectangle": [
+          863,
+          354,
+          878,
+          375
+        ],
+        "bundle": "bundles/d437e535678d3d6d3a2d981809aec887f380f6e7f7ecf523c3e18b0e4ecc82b1.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "maico-flower",
+          "style": {},
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "df0bd69479137971413d239f921510040c0469e77f89784ff314fc4760ed6576",
+        "imageSHA256": "d88d6c731fde6ec697807973bbaf3eb66eddb4533b6c962070663440a19ea560"
+      }
+    }
+  }
+}

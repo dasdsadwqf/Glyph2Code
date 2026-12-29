@@ -1,0 +1,166 @@
+{
+  "designId": "forecast-feature",
+  "description": {
+    "label": "MultiRNNExplorer · Predictive features",
+    "checkedComponent": "ForecastFeatureGlyph.vue",
+    "verifiedInstances": 29,
+    "semantics": {
+      "summary": "A feature glyph uses hue, a direction line and an inner square to show the spatial relationship between an air pollution forecast input and the target.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One air pollution input feature in a time series forecasting model."
+      },
+      "fields": {
+        "bearing": {
+          "evidence": "observed",
+          "meaning": "Direction angle of the central line read from the figure. Instances with only a center dot have no angle.",
+          "unit": "Degrees"
+        },
+        "category": {
+          "evidence": "paper",
+          "meaning": "Pollutant category. The legend also lists O₃ and SO₂. The released instances and component inputs in this batch cover PM10 and PM2.5.",
+          "unit": null
+        },
+        "distanceFraction": {
+          "evidence": "observed",
+          "meaning": "Displayed width of the inner square as a fraction of the base width.",
+          "unit": "Proportion"
+        },
+        "sourceEvidence.geographicData": {
+          "evidence": "unknown",
+          "meaning": "Station identity, actual geographic distance, normalization range for distance and original observed concentration.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Base hue",
+          "evidence": "paper",
+          "fields": [
+            "category"
+          ],
+          "mapping": "Different hues distinguish input variable categories."
+        },
+        {
+          "channel": "Radial line direction",
+          "evidence": "paper",
+          "fields": [
+            "bearing"
+          ],
+          "mapping": "The line from the glyph center shows direction relative to the target. The preview follows the figure's local convention of north up and west to the right."
+        },
+        {
+          "channel": "Inner square scale",
+          "evidence": "paper",
+          "fields": [
+            "distanceFraction"
+          ],
+          "mapping": "Inner square size encodes distance from the target. The display parameter expresses square width relative to the base width."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Explanatory text, dashed direction guides and response links from feature clusters to hidden-unit clusters lie outside the individual mark.",
+          "role": "Figure labels and response links"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual Interpretation of Recurrent Neural Network on Multi-dimensional Time-series Forecast",
+          "page": 6,
+          "figure": 6,
+          "pdfSha256": "1171e1069971526e21cf7d47867b779da6ff5b99564452f5ea12e0e2936adc8b"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "forecast-feature",
+        "options": {},
+        "example": {
+          "category": "pm10",
+          "bearing": 315.0,
+          "distanceFraction": 0.8
+        },
+        "encoding": "Multiply the base width and height by .125 for the respective corner radii. Scale both dimensions of the base by distanceFraction for the distance frame and shrink the inner cutout by .2. Draw a line from the center to (cx−Lsin(θ), cy−Lcos(θ)), where θ is the input angle converted from degrees to radians. For the base, distance frame and direction line respectively, use #a0d5a3, #8fa561, #109517 for PM10 and #c2dd9a, #b1ad58, #66aa00 for PM2.5. Fixed artboard [8.4, 8.4], base [0.6355, 0.7972, 7.2117, 6.6622], L=3.2731 and line width 0.6757.\nScope. Input variable glyph in Fig. 6(C), with direction and distance keys in Fig. 6(D). Green and light green distinguish PM10 and PM2.5. The line from the center indicates bearing and the central rounded frame varies in size with distance. Scoring covers distant variables with a bearing line of fixed width and length.",
+        "input": "{ \"category\": \"pm10\" | \"pm25\"; \"bearing\": number; \"distanceFraction\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {category:\"pm10\"|\"pm25\";bearing:number;distanceFraction:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Direction and distance follow the distant-variable style. Distance is .24–1. North is up and west is right.\",\"fields\":{\"bearing\":{\"max\":360,\"min\":0,\"type\":\"number\"},\"category\":{\"type\":\"enum\",\"values\":[\"pm10\",\"pm25\"]},\"distanceFraction\":{\"max\":1,\"min\":0.24,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Bearing 0° points up.\"}},\"fields\":{\"bearing\":{\"meaning\":\"Relative bearing in the source orientation.\",\"unit\":\"Degrees\"},\"category\":{\"meaning\":\"Input variable category.\",\"unit\":\"Variable enum\"},\"distanceFraction\":{\"meaning\":\"Inner frame width relative to the base plate.\",\"unit\":\"Normalized distance display value\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "category": {
+            "type": "enum",
+            "values": [
+              "pm10",
+              "pm25"
+            ]
+          },
+          "bearing": {
+            "type": "number",
+            "min": 0,
+            "max": 360
+          },
+          "distanceFraction": {
+            "type": "number",
+            "min": 0.24,
+            "max": 1
+          }
+        },
+        "constraints": "Direction and distance follow the distant-variable style. Distance is .24–1. North is up and west is right.",
+        "states": {
+          "zero": "Bearing 0° points up.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "1171e1069971-p006-6a461f6cb6:1",
+        "referenceSource": {
+          "id": "1171e1069971-p006-6a461f6cb6:1",
+          "paper": "Visual Interpretation of Recurrent Neural Network on Multi-dimensional Time-series Forecast",
+          "page": 6,
+          "figure": 6,
+          "panel": "C"
+        },
+        "referenceRectangle": [
+          306,
+          42,
+          327,
+          63
+        ],
+        "bundle": "bundles/8eb2e03e1589ee3ec2132aedea373c5867e71f37a701b9fc3af7932183a1ac80.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "forecast-feature",
+          "style": {
+            "data": {
+              "frame": [
+                8.4,
+                8.4
+              ],
+              "face": [
+                0.6355,
+                0.7972,
+                7.2117,
+                6.6622
+              ],
+              "directionLength": 3.2731,
+              "directionWidth": 0.6757
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "71753a9c0d9d5e36a1ef83f49bb7dc2f1a4dac7ae59df4b9055fe78a84cf62e1",
+        "imageSHA256": "69fc4d19866c739d9ea02df8b3de511eca5b03e678fefb505f22494870cef824"
+      }
+    }
+  }
+}

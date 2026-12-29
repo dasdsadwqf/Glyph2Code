@@ -169,11 +169,11 @@ function publicationHistogram(data: ConceptEvaPublicationHistogram) {
       !axis || ![axis.x, axis.top, axis.height, axis.width].every(finite) ||
       axis.x <= 0 || axis.top < 0 || axis.height <= 0 || axis.top + axis.height > frame[1] ||
       axis.width <= 0 || axis.x + axis.width > frame[0] || ![background, documentColor, axis.color].every(rgb)) {
-    throw new Error('原刊直方须提供有效名称、画幅、中轴和颜色')
+    throw new Error('Source histogram requires valid name, canvas, central axis and colors')
   }
   if (!Array.isArray(sectionWidths) || !sectionWidths.length ||
       sectionWidths.some(width => !finite(width) || width < 0 || width > axis.x)) {
-    throw new Error('各节显示宽度必须落在中轴左侧的画幅中')
+    throw new Error('Section widths must fit left of the central axis')
   }
   const height = axis.height / sectionWidths.length
   const bars = sectionWidths.flatMap((width, index) => width === 0 ? [] :

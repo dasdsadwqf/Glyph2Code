@@ -1,0 +1,286 @@
+{
+  "designId": "sg-rad",
+  "description": {
+    "label": "SG-RAD · Risk factor rings",
+    "checkedComponent": "SgRadGlyph.vue",
+    "verifiedInstances": 15,
+    "semantics": {
+      "summary": "Blue intensity in equal-angle sectors compares relative differences in each attribute of a combination between two subgroups.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A subgroup comparison pattern containing one to three attribute values."
+      },
+      "fields": {
+        "attributes": {
+          "evidence": "paper",
+          "meaning": "List of attribute values in a combination.",
+          "unit": null
+        },
+        "attributes[].category": {
+          "evidence": "observed",
+          "meaning": "Specific value category for the attribute. Retain null if unknown.",
+          "unit": null
+        },
+        "attributes[].growth": {
+          "evidence": "paper",
+          "meaning": "Larger group support ÷ smaller group support. Distinguish an unbounded ratio due to a zero denominator, two zero supports and insufficient evidence.",
+          "unit": "Dimensionless ratio"
+        },
+        "attributes[].name": {
+          "evidence": "observed",
+          "meaning": "Attribute name when known from the figure. Most overview entries lack known names.",
+          "unit": null
+        },
+        "colorMode": {
+          "evidence": "implementation",
+          "meaning": "Current rendering uses shared display calibration. A linear color scale is also available.",
+          "unit": null
+        },
+        "sourceEvidence.originalGroupCounts": {
+          "evidence": "unknown",
+          "meaning": "Original subgroup sizes and frequencies, unlabeled attributes and values, and the complete published color scale function.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Center fill and equal-angle outer ring segments",
+          "evidence": "paper",
+          "fields": [
+            "attributes",
+            "attributes[].name",
+            "attributes[].category"
+          ],
+          "mapping": "Center color distinguishes the number of attributes in the combination. Each attribute occupies an equal-angle slot in the outer ring. Slot positions preserve the attribute correspondence."
+        },
+        {
+          "channel": "White-to-blue intensity of each outer slot",
+          "evidence": "paper",
+          "fields": [
+            "attributes[].growth",
+            "colorMode"
+          ],
+          "mapping": "Stronger blue indicates a larger relative difference in the attribute's occurrence between groups. Dividing the larger value by the smaller leaves the favored group unspecified by color."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Aid sector reading and mark the enlarged position of the same comparison combination. They encode no additional risk values.",
+          "role": "Dividers, links and enlarged view boundaries"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "SG-RAD: A Visual Analytics System in Subgroup and Risk Factors Analysis and Discovery",
+          "page": 4,
+          "figure": 3,
+          "pdfSha256": "d79e90591aa8ae127a74e38aee2255de4512304c0d43a21e67a96abaf3f269dc"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "sg-rad",
+        "options": {
+          "colorMode": "linear-legend"
+        },
+        "example": {
+          "attributes": [
+            {
+              "name": "Attribute 3",
+              "category": "Present",
+              "counts": [
+                17,
+                3
+              ],
+              "groupSizes": [
+                100,
+                100
+              ]
+            }
+          ],
+          "combination": {
+            "counts": [
+              17,
+              3
+            ],
+            "groupSizes": [
+              100,
+              100
+            ]
+          },
+          "population": 200
+        },
+        "encoding": "Compare relative growth between two groups for up to three risk attributes and retain aggregate statistics for the same attribute combination.\nFor each attribute, divide each group's count by its population to obtain two rates. Divide the larger rate by the smaller. Interpolate finite growth linearly from white to blue over 1 to 9, clamping values above 9 to blue. Place equal-angle sectors in array order clockwise from 12 o'clock.\nValidate and calculate combined growth. The benchmark reference adapter passes only the individual attribute array to Vue. The combined metric does not affect pixels.\nUse population as the denominator for the coverage proportion of the combination. The current Vue view omits this summary.\nUse a 32 × 32 canvas with center (13.5,13.9), outer radius 12 and hole radius 6. Fix the outline and evenly spaced radial lines. Use gold, light brown and coral at the center for 1, 2 and 3 attributes, respectively.\nAdditional rendering rules. The center colors for 1 through 3 attributes are #ffd700, #f4a460 and #ff7f50, respectively. Use RGB (c,c,255) for the linear growth scale, where c=round(255×(9−growth)/8) and growth is clamped to 1 through 9. Treat unbounded growth as 9 and use #dddddd for missing values.",
+        "input": "{ \"attributes\": Array<{ \"name\": \"Attribute 1\" | \"Attribute 2\" | \"Attribute 3\"; \"category\": \"Present\"; \"counts\": Array<number>; \"groupSizes\": [100, 100] }>; \"combination\": { \"counts\": Array<number>; \"groupSizes\": [100, 100] }; \"population\": 200 } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { attributes: {name:string; category:string; counts:[number,number]; groupSizes:[number,number]}[]; combination: {counts:[number,number]; groupSizes:[number,number]}; population: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Each benchmark group contains 100 people. No count may exceed its group size. Within each group, the joint count must be no greater than any constituent attribute count and no less than the implied intersection bound max(0, Σ attribute counts − (number of attributes−1)×group size). The overall population is a separate denominator and must be at least as large as both the larger group and the sum of the joint counts.\",\"fields\":{\"attributes\":{\"items\":{\"fields\":{\"category\":{\"type\":\"enum\",\"values\":[\"Present\"]},\"counts\":{\"items\":{\"max\":100,\"min\":0,\"type\":\"integer\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"},\"groupSizes\":{\"items\":[{\"type\":\"enum\",\"values\":[100]},{\"type\":\"enum\",\"values\":[100]}],\"type\":\"tuple\"},\"name\":{\"type\":\"enum\",\"values\":[\"Attribute 1\",\"Attribute 2\",\"Attribute 3\"]}},\"type\":\"object\"},\"maxItems\":3,\"minItems\":0,\"type\":\"array\"},\"combination\":{\"fields\":{\"counts\":{\"items\":{\"max\":100,\"min\":0,\"type\":\"integer\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"},\"groupSizes\":{\"items\":[{\"type\":\"enum\",\"values\":[100]},{\"type\":\"enum\",\"values\":[100]}],\"type\":\"tuple\"}},\"type\":\"object\"},\"population\":{\"type\":\"enum\",\"values\":[200]}},\"intersectionBounds\":{\"joint\":\"combination\",\"members\":\"attributes\",\"population\":\"population\"},\"states\":{\"empty\":\"attributes=[] gives no sectors or central count. Reject empty records.\",\"missing\":\"Reject missing required fields. Use explicit unknown states when allowed by the contract.\",\"null\":\"Reject null counts or group sizes.\",\"zero\":\"Two zero rates give gray hatching. One zero and one nonzero rate imply unbounded growth, shown in blue with ∞.\"}},\"fields\":{\"attributes\":{\"meaning\":\"Constituent attributes and categories, occurrence counts and sizes for each group.\",\"unit\":\"Headcounts and category text\"},\"combination\":{\"meaning\":\"Count of people with all constituent attributes together in each group and the corresponding group size.\",\"unit\":\"Headcount\",\"visual\":false},\"population\":{\"meaning\":\"Population denominator for the full dataset.\",\"unit\":\"Headcount\",\"visual\":false}}}"
+      },
+      "domain": {
+        "fields": {
+          "attributes": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "fields": {
+                "name": {
+                  "type": "enum",
+                  "values": [
+                    "Attribute 1",
+                    "Attribute 2",
+                    "Attribute 3"
+                  ]
+                },
+                "category": {
+                  "type": "enum",
+                  "values": [
+                    "Present"
+                  ]
+                },
+                "counts": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 100
+                  }
+                },
+                "groupSizes": {
+                  "type": "tuple",
+                  "items": [
+                    {
+                      "type": "enum",
+                      "values": [
+                        100
+                      ]
+                    },
+                    {
+                      "type": "enum",
+                      "values": [
+                        100
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "combination": {
+            "type": "object",
+            "fields": {
+              "counts": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 100
+                }
+              },
+              "groupSizes": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      100
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      100
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "population": {
+            "type": "enum",
+            "values": [
+              200
+            ]
+          }
+        },
+        "constraints": "Each benchmark group contains 100 people. No count may exceed its group size. Within each group, the joint count must be no greater than any constituent attribute count and no less than the implied intersection bound max(0, Σ attribute counts − (number of attributes−1)×group size). The overall population is a separate denominator and must be at least as large as both the larger group and the sum of the joint counts.",
+        "states": {
+          "zero": "Two zero rates give gray hatching. One zero and one nonzero rate imply unbounded growth, shown in blue with ∞.",
+          "null": "Reject null counts or group sizes.",
+          "missing": "Reject missing required fields. Use explicit unknown states when allowed by the contract.",
+          "empty": "attributes=[] gives no sectors or central count. Reject empty records."
+        },
+        "intersectionBounds": {
+          "members": "attributes",
+          "joint": "combination",
+          "population": "population"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "d79e90591aa8-p004-a41ef7fcc6:1",
+        "referenceSource": {
+          "id": "d79e90591aa8-p004-a41ef7fcc6:1",
+          "paper": "SG-RAD: A Visual Analytics System in Subgroup and Risk Factors Analysis and Discovery",
+          "page": 4,
+          "figure": 3
+        },
+        "referenceRectangle": [
+          69,
+          162,
+          81,
+          174
+        ],
+        "bundle": "bundles/d94dce9bf09bcfeaa32d26764049d6e22a218a72c61d83128921eb5d39f75987.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "sg-rad",
+          "style": {
+            "frame": [
+              32,
+              32
+            ],
+            "center": [
+              13.5,
+              13.9
+            ],
+            "radius": 12,
+            "innerRatio": 0.5,
+            "strokeWidth": 1.43,
+            "colorMode": "paper-display",
+            "attributes": [
+              {
+                "name": null,
+                "category": null,
+                "growth": 4.3
+              },
+              {
+                "name": null,
+                "category": null,
+                "growth": 1.0667
+              },
+              {
+                "name": null,
+                "category": null,
+                "growth": 1.0667
+              }
+            ]
+          },
+          "options": {
+            "colorMode": "linear-legend"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "c4b88683cbe148b61c1c412c510530ab236d9e24905782fdd749dfd9d2f4cbc1",
+        "imageSHA256": "17b3c0614d66db7b09fdd353f13b91fa2dd44174202a83d2139a074d963f1a14"
+      }
+    }
+  }
+}

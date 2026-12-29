@@ -12,7 +12,7 @@ const xy=(points:readonly (readonly [number,number])[])=>points.map(point=>point
 
 <template>
   <svg v-if="model.result" :viewBox="`0 0 ${data.layout.frame.join(' ')}`" overflow="hidden"
-    role="img" aria-label="击球编辑预览" data-racquet-editor :data-input-kind="data.inputKind" :data-state="model.result.state">
+    role="img" aria-label="Stroke editing preview" data-racquet-editor :data-input-kind="data.inputKind" :data-state="model.result.state">
     <g>
       <circle :cx="data.layout.center[0]" :cy="data.layout.center[1]" :r="data.layout.radius" fill="none"
         :stroke="data.layout.colors.track"

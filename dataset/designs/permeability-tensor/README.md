@@ -1,6 +1,6 @@
 # permeability-tensor
 
-[Design index](../) · [Source annotations (JSON)](../../glyphs/permeability-tensor/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/permeability-tensor/sources.json) · [Design record](design.json) · Catalog only · No scored task
 
 ![Component preview](public-example/example.png)
 
@@ -8,7 +8,7 @@
 
 **Component**  [PermeabilityTensorGlyph.vue](PermeabilityTensorGlyph.vue)
 
-**Example**  [input.json](public-example/input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+**Example**  [The input field](design.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
 **Instance**  `d92815f6ee2c-p006-3483454623:1` · [Instance metadata](../../glyphs/permeability-tensor/)
 

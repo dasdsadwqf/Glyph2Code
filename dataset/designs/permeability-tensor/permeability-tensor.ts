@@ -35,17 +35,17 @@ const maxCanvasPixels = 1024 * 1024;
 export function permeabilityTensorGeometry(data: PermeabilityTensorInput) {
   const { frame, inputKind } = data;
   if (!isVector(frame, 2) || !frame.every(v => Number.isSafeInteger(v) && v > 0) || frame[0]*frame[1] > maxCanvasPixels) {
-    throw Error('渗透率画布必须为正整数宽高且不超过 1,048,576 像素。');
+    throw Error('Permeability canvas dimensions must be positive integers totaling at most 1,048,576 pixels.');
   }
-  if (inputKind !== 'record' && inputKind !== 'schematic-estimate') throw Error('渗透率输入模式无效。');
+  if (inputKind !== 'record' && inputKind !== 'schematic-estimate') throw Error('Invalid permeability input mode.');
   const [width, height] = frame;
   const style = inputKind === 'record' ? data.options : data.display;
   const { center = [width/2, height/2], camera = [30, 20, 15],
     epsilon = .3, colors = stripeColors,
     baseColor = inputKind === 'record' ? [236, 236, 236] : [253, 253, 253] } = style;
   if (!isVector(center, 2) || !isVector(camera, 3) || colors.length !== 3 ||
-      !colors.every(isColor) || !isColor(baseColor)) throw Error('节点中心、相机或配色无效。');
-  if (!Number.isFinite(epsilon) || epsilon < 0 || epsilon > Math.PI/6) throw Error('色带边距 ε 应在 0 到 π/6 之间。');
+      !colors.every(isColor) || !isColor(baseColor)) throw Error('Invalid node center, camera or colors.');
+  if (!Number.isFinite(epsilon) || epsilon < 0 || epsilon > Math.PI/6) throw Error('Color band margin ε must be between 0 and π/6.');
   const rotate = tensorCamera(camera[0] % 360, camera[1] % 360, camera[2] % 360);
   const basis: [Vec3, Vec3, Vec3] = [rotate(unitAxes[0]), rotate(unitAxes[1]), rotate(unitAxes[2])];
   const stripeThreshold = epsilon === Math.PI/6 ? 0 : Math.cos(Math.PI/3 + epsilon);
@@ -55,7 +55,7 @@ export function permeabilityTensorGeometry(data: PermeabilityTensorInput) {
   let axisRadii: Vec3 | null = null;
   if (inputKind === 'schematic-estimate') {
     if (data.record !== null || !isVector(data.display.axisRadii, 3) ||
-        !data.display.axisRadii.every(v => v > 0)) throw Error('出版图只能输入正的观察轴半径。');
+        !data.display.axisRadii.every(v => v > 0)) throw Error('Published view requires positive observed axis radii.');
     state = 'schematic';
     axisRadii = data.display.axisRadii;
   } else {
@@ -63,9 +63,9 @@ export function permeabilityTensorGeometry(data: PermeabilityTensorInput) {
     const { magnitudeFullScale } = data.options;
     if (!Array.isArray(permeability) || permeability.length !== 3 ||
         !permeability.every(v => v === null || (Number.isFinite(v) && v >= 0))) {
-      throw Error('三个渗透率分量需要非负有限数值或未知。');
+      throw Error('Permeability components must be finite and nonnegative or unknown.');
     }
-    if (!Number.isFinite(magnitudeFullScale) || magnitudeFullScale <= 0) throw Error('共同渗透率量程必须为正。');
+    if (!Number.isFinite(magnitudeFullScale) || magnitudeFullScale <= 0) throw Error('Common permeability range must be positive.');
     if (permeability.some(v => v === null)) {
       state = 'unknown';
     } else {
@@ -80,7 +80,7 @@ export function permeabilityTensorGeometry(data: PermeabilityTensorInput) {
         axisProportions = [normalized[0]/sum, normalized[1]/sum, normalized[2]/sum];
         const scale = Math.min(width,height) * .9 * (magnitude / magnitudeFullScale);
         axisRadii = [axisProportions[0]*scale, axisProportions[1]*scale, axisProportions[2]*scale];
-        if (!Number.isFinite(magnitude) || !axisRadii.every(Number.isFinite)) throw Error('渗透率超出显示量程。');
+        if (!Number.isFinite(magnitude) || !axisRadii.every(Number.isFinite)) throw Error('Permeability outside the display range.');
         state = axisRadii.some(v => v === 0) ? 'degenerate' : 'ready';
       }
     }
@@ -103,7 +103,7 @@ export function permeabilityTensorPixels(data: PermeabilityTensorInput, fitViewp
   const bottom = fit ? Math.max(g.height,Math.ceil(center[1]+sy+1)) : g.height;
   const width = right-left, height = bottom-top;
   if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width*height > maxCanvasPixels) {
-    throw Error('扩展渗透率画布超过 1,048,576 像素。');
+    throw Error('Expanded permeability canvas exceeds 1,048,576 pixels.');
   }
   const frame = {...g,width,height,origin:[left,top] as Point};
   const pixels = new Uint8ClampedArray(width*height*4).fill(255);

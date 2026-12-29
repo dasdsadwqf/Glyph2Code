@@ -13,6 +13,8 @@ Generate one reusable implementation of a glyph. Keep that submission fixed whil
 
 [SmartAdP C](../dataset/designs/C/) maps to design `C` and its default variant. [Ovis](../dataset/designs/ovis/) and [LBSN](../dataset/designs/lbsn-anonymization/) each have two named variants. [Eigenvalue Wheel](../dataset/designs/eigenvalue-wheel/surface/) uses the surface alone. The keys of [tasks.json](tasks.json) are also the random stream identifiers and the filenames under the optional `heldout/` installation.
 
+The design index maps each ID to one `file`. Within that file, `variants[variant].contract` holds the English model input. The example image and source code paths are in the index.
+
 From the repository root, export the two public files for a task into a new directory. Give those files and your method instructions to the generator. Exclude reference sources, runtime settings, test draws and results. The three tasks with [private artwork](../PROTOCOL.md#local-artwork) require locally reconstructed examples.
 
 ```sh

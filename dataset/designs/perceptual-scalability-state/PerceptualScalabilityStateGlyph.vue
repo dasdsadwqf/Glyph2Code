@@ -11,7 +11,7 @@ const transform = computed(() => {
 </script>
 
 <template>
-  <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="感知可扩展性单州 glyph"
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perceptual scalability state glyph"
     :viewBox="`0 0 ${glyph.frame.join(' ')}`" overflow="hidden"
     :data-input-kind="data.inputKind" :data-perceptual-state-mode="data.mode"
     :data-unknown-values="glyph.unknownValues">

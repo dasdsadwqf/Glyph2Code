@@ -1,0 +1,355 @@
+{
+  "designId": "axi-aster",
+  "description": {
+    "label": "AxiSketcher · Attribute star",
+    "checkedComponent": "AxiAsterGlyph.vue",
+    "verifiedInstances": 10,
+    "semantics": {
+      "summary": "At each scatterplot point, radii within equal-angle sectors show multiple attributes of a data record.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One multidimensional record in an AxiSketcher scatterplot."
+      },
+      "fields": {
+        "colors": {
+          "evidence": "observed",
+          "meaning": "Sector fills in the fixed window.",
+          "unit": null
+        },
+        "options.dimensions": {
+          "evidence": "implementation",
+          "meaning": "Sector order, attribute names, domains, and colors.",
+          "unit": null
+        },
+        "options.radiusBaseline": {
+          "evidence": "implementation",
+          "meaning": "Explicit zero baseline for the data-to-radius mapping, either the center or the hole boundary.",
+          "unit": null
+        },
+        "record.fields": {
+          "evidence": "implementation",
+          "meaning": "A numerical value or explicit missing state for each attribute key.",
+          "unit": null
+        },
+        "sourceEvidence.originalAsterData": {
+          "evidence": "unknown",
+          "meaning": "Original record name, five field names, values, domains, and exact radius baseline.",
+          "unit": null
+        },
+        "values": {
+          "evidence": "observed",
+          "meaning": "Visible normalized radii of the five fixed sectors.",
+          "unit": "0–1"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Sector angular positions and fills",
+          "evidence": "paper",
+          "fields": [
+            "options.dimensions",
+            "colors"
+          ],
+          "mapping": "Equal-angle sectors correspond to fixed attributes. Colors help distinguish dimensions."
+        },
+        {
+          "channel": "Outer radius of each colored sector",
+          "evidence": "paper",
+          "fields": [
+            "record.fields",
+            "options.dimensions",
+            "options.radiusBaseline",
+            "values"
+          ],
+          "mapping": "Colored radius represents attribute magnitude. New inputs use explicit domains and radial baselines."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Help identify sector bounds. Scatterplot location comes from the parent projection or axis selection. Sectors encode no additional projection error.",
+          "role": "Small central disk, border, and background"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "AxiSketcher: Interactive Nonlinear Axis Mapping of Visualizations through User Drawings",
+          "page": 6,
+          "figure": 4,
+          "pdfSha256": "277666c79e19eaa978e8817b949ff3b5e3201e6c0c6f4d7b46b4d493854d25bb"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "axi-aster",
+        "options": {
+          "dimensions": [
+            {
+              "key": "dimension1",
+              "domain": [
+                0,
+                100
+              ],
+              "color": "#fdbb84"
+            },
+            {
+              "key": "dimension2",
+              "domain": [
+                0,
+                100
+              ],
+              "color": "#fc8d58"
+            },
+            {
+              "key": "dimension3",
+              "domain": [
+                0,
+                100
+              ],
+              "color": "#ef6548"
+            },
+            {
+              "key": "dimension4",
+              "domain": [
+                0,
+                100
+              ],
+              "color": "#d7301e"
+            },
+            {
+              "key": "dimension5",
+              "domain": [
+                0,
+                100
+              ],
+              "color": "#b40101"
+            }
+          ],
+          "radiusBaseline": "hole"
+        },
+        "example": {
+          "recordId": "benchmark-sample",
+          "fields": {
+            "dimension1": 50.4400998471612,
+            "dimension2": 50.85987842492008,
+            "dimension3": 28.086155903841693,
+            "dimension4": 75.46820958389499,
+            "dimension5": 99.77761992967974
+          }
+        },
+        "encoding": "U1 in Figure 4 is one point on the reference axis. Five relative display values control five equal-angle sectors with fixed colors, arranged clockwise from approximately −90.224° at 72° each. Linearly interpolate each sector’s outer fill radius between the edge of the white central hole and the maximum display radius. For 0 omit the color of that lobe, preserving all other angular positions, the background, dividers, and central hole. Reject invalid or missing values. Numbers, scales, and dimension names are evaluation conventions. The public example values were estimated from the original colored radii. The original values and physical dimensions of the quantities are unknown.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[38.410645,39.083264],\"radius\":24.153581,\"hole\":7.006976,\"startAngle\":-90.22405,\"colors\":[\"#fdbb84\",\"#fc8d58\",\"#ef6548\",\"#d7301e\",\"#b40101\"],\"outlineColor\":\"#f2f2f2\",\"outlineWidth\":0.751224,\"spokeColor\":\"#f2f2f2\",\"spokeWidth\":0.77565,\"hubColor\":\"#ffffff\",\"softness\":0.432431}. The public example uses viewBox 0 0 71 71. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"recordId\": \"benchmark-sample\"; \"fields\": { \"dimension1\": number; \"dimension2\": number; \"dimension3\": number; \"dimension4\": number; \"dimension5\": number } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { recordId: string; fields: Record<string, number> }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Five ordered fields use finite display proxies in [0,100] and fixed colors.\",\"fields\":{\"fields\":{\"fields\":{\"dimension1\":{\"max\":100,\"min\":0,\"type\":\"number\"},\"dimension2\":{\"max\":100,\"min\":0,\"type\":\"number\"},\"dimension3\":{\"max\":100,\"min\":0,\"type\":\"number\"},\"dimension4\":{\"max\":100,\"min\":0,\"type\":\"number\"},\"dimension5\":{\"max\":100,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"recordId\":{\"type\":\"enum\",\"values\":[\"benchmark-sample\"]}},\"states\":{\"empty\":\"Reject missing dimensions and empty field dictionaries.\",\"missing\":\"Require all dimensions.\",\"null\":\"Reject. Only finite values for the five documented dimensions are covered.\",\"zero\":\"At 0 the radius ends at the hole boundary, leaving no filled sector thickness.\"}},\"fields\":{\"fields\":{\"meaning\":\"Measurements for the five fixed dimensions.\",\"unit\":\"Common 0–100 test scale for all dimensions\"},\"recordId\":{\"meaning\":\"Input record identifier.\",\"unit\":\"Text\",\"visual\":false}}}"
+      },
+      "domain": {
+        "fields": {
+          "recordId": {
+            "type": "enum",
+            "values": [
+              "benchmark-sample"
+            ]
+          },
+          "fields": {
+            "type": "object",
+            "fields": {
+              "dimension1": {
+                "type": "number",
+                "min": 0,
+                "max": 100
+              },
+              "dimension2": {
+                "type": "number",
+                "min": 0,
+                "max": 100
+              },
+              "dimension3": {
+                "type": "number",
+                "min": 0,
+                "max": 100
+              },
+              "dimension4": {
+                "type": "number",
+                "min": 0,
+                "max": 100
+              },
+              "dimension5": {
+                "type": "number",
+                "min": 0,
+                "max": 100
+              }
+            }
+          }
+        },
+        "constraints": "Five ordered fields use finite display proxies in [0,100] and fixed colors.",
+        "states": {
+          "zero": "At 0 the radius ends at the hole boundary, leaving no filled sector thickness.",
+          "null": "Reject. Only finite values for the five documented dimensions are covered.",
+          "missing": "Require all dimensions.",
+          "empty": "Reject missing dimensions and empty field dictionaries."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "277666c79e19-p006-ae975e84e4:1",
+        "referenceSource": {
+          "id": "277666c79e19-p006-ae975e84e4:1",
+          "paper": "AxiSketcher: Interactive Nonlinear Axis Mapping of Visualizations through User Drawings",
+          "page": 6,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          30,
+          117,
+          66,
+          153
+        ],
+        "bundle": "bundles/1c0c0867ab14e24c1790f80d1a699a39531512c0d233be87fe8a0544d704c824.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "axi-aster",
+          "style": {
+            "inputKind": "display-proxy",
+            "frame": [
+              71,
+              71
+            ],
+            "center": [
+              38.41064511162742,
+              39.0832640668249
+            ],
+            "radius": 24.153581074018042,
+            "hole": 7.006975805601296,
+            "startAngle": -90.22405048823536,
+            "values": [
+              0.6481747189128056,
+              0.651154723223931,
+              0.4894842738753516,
+              0.8258490426312146,
+              0.998421325900429
+            ],
+            "colors": [
+              "#fdbb84",
+              "#fc8d58",
+              "#ef6548",
+              "#d7301e",
+              "#b40101"
+            ],
+            "outlineColor": "#f2f2f2",
+            "outlineWidth": 0.7512239717768795,
+            "spokeColor": "#f2f2f2",
+            "spokeWidth": 0.7756497426017014,
+            "hubColor": "#ffffff",
+            "background": "#ffffff",
+            "opacity": 1,
+            "missingColor": "#777777",
+            "recordId": "figure4-position-1",
+            "record": null,
+            "options": null,
+            "reference": [
+              0,
+              0,
+              71,
+              71
+            ],
+            "atlasSize": [
+              1000,
+              600
+            ],
+            "sourceEvidence": {
+              "n": 1,
+              "reviewBBox": [
+                30,
+                117,
+                66,
+                153
+              ],
+              "reviewAsset": "13804b5d97f7e19b9efa63972a4a9d18d8e9f51606c91f0ff8688540bdf81034",
+              "sourcePDFSHA256": "277666c79e19eaa978e8817b949ff3b5e3201e6c0c6f4d7b46b4d493854d25bb",
+              "sourcePage": 6,
+              "sourceFigure": "4",
+              "workingPixelOrigin": [
+                110,
+                347
+              ],
+              "workingFrame": [
+                71,
+                71
+              ],
+              "referenceScale": 4,
+              "sourceOriginalAttributeValuesKnown": false,
+              "sourceOriginalFieldNamesKnown": false,
+              "sourceOriginalDomainsKnown": false,
+              "sourceOriginalRadiusBaselineKnown": false,
+              "sourceSVGPathReused": false,
+              "sourceProjectionUncertaintyClaimed": false,
+              "sourcePointerOccluded": false,
+              "parametersComplete": true,
+              "requiredLayersVerified": true,
+              "qualityGatePassed": true,
+              "sourceSemanticsKnown": true,
+              "dataOrigin": "paper_display_estimate",
+              "qualityMinimum2pxCoverage": 0.9620991253644315,
+              "qualityColorP90": 16.400000000000006,
+              "visualReview": "assistant_checked_display",
+              "qualityCandidate": "matched_candidate",
+              "sourceExpectedRecordId": "figure4-position-1",
+              "sourceExpectedFieldCount": 5
+            },
+            "softness": 0.4324312096069683
+          },
+          "options": {
+            "dimensions": [
+              {
+                "key": "dimension1",
+                "domain": [
+                  0,
+                  100
+                ],
+                "color": "#fdbb84"
+              },
+              {
+                "key": "dimension2",
+                "domain": [
+                  0,
+                  100
+                ],
+                "color": "#fc8d58"
+              },
+              {
+                "key": "dimension3",
+                "domain": [
+                  0,
+                  100
+                ],
+                "color": "#ef6548"
+              },
+              {
+                "key": "dimension4",
+                "domain": [
+                  0,
+                  100
+                ],
+                "color": "#d7301e"
+              },
+              {
+                "key": "dimension5",
+                "domain": [
+                  0,
+                  100
+                ],
+                "color": "#b40101"
+              }
+            ],
+            "radiusBaseline": "hole"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "1fdffd8d3cb054302c7497ebbddf27827e7baaa2a96a1533931d5cc0f4f34da4",
+        "imageSHA256": "78032d2ce08824078d5bf8f438d88425cb1faf8e6a7e99a82c7762941fb586dd"
+      }
+    }
+  }
+}

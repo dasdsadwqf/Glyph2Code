@@ -1,0 +1,251 @@
+{
+  "designId": "entourage-node",
+  "description": {
+    "label": "Entourage · Gene experiment nodes",
+    "checkedComponent": "EntourageNodeGlyph.vue",
+    "verifiedInstances": 18,
+    "semantics": {
+      "summary": "Pathway node colors, short bars along the lower edge and exclamation marks summarize gene-related experimental statistics.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One node corresponding to a gene or protein label in the current pathway view."
+      },
+      "fields": {
+        "datasets[].color": {
+          "evidence": "observed",
+          "meaning": "Category color for a variability bar or alert.",
+          "unit": "sRGB"
+        },
+        "datasets[].id": {
+          "evidence": "implementation",
+          "meaning": "Identifier of an optional variability dataset.",
+          "unit": null
+        },
+        "deviation": {
+          "evidence": "observed",
+          "meaning": "Estimate of the selected dataset's standard deviation from bar width.",
+          "unit": "Relative display value"
+        },
+        "deviationReference": {
+          "evidence": "implementation",
+          "meaning": "Display reference value for the standard deviation bar.",
+          "unit": null
+        },
+        "label": {
+          "evidence": "observed",
+          "meaning": "Visible label inside the published node.",
+          "unit": null
+        },
+        "mean": {
+          "evidence": "observed",
+          "meaning": "Estimate of the selected dataset's mean from color.",
+          "unit": "Relative display value"
+        },
+        "meanDomain": {
+          "evidence": "implementation",
+          "meaning": "Range for mapping the mean to a three-point color scale in the rendering.",
+          "unit": null
+        },
+        "selectedDataset": {
+          "evidence": "paper",
+          "meaning": "Dataset currently shown by mean and standard deviation. Figure 5 uses copy number.",
+          "unit": null
+        },
+        "sourceEvidence.originalExperiments": {
+          "evidence": "unknown",
+          "meaning": "Experimental values per sample, original color scale, exact standard deviation scale, variability alert threshold and rules for comparing datasets.",
+          "unit": null
+        },
+        "warning.dataset": {
+          "evidence": "observed",
+          "meaning": "Dataset identified by this visible alert.",
+          "unit": null
+        },
+        "warning.state": {
+          "evidence": "observed",
+          "meaning": "Whether a variability alert is visible on the published node.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Node fill",
+          "evidence": "paper",
+          "fields": [
+            "mean",
+            "meanDomain",
+            "selectedDataset"
+          ],
+          "mapping": "In Figure 5, node color encodes mean copy number across samples."
+        },
+        {
+          "channel": "Length and category color of the bar along the lower edge",
+          "evidence": "paper",
+          "fields": [
+            "deviation",
+            "deviationReference",
+            "selectedDataset",
+            "datasets[].id",
+            "datasets[].color"
+          ],
+          "mapping": "Bar length represents standard deviation. Red identifies the copy number dataset selected in Figure 5."
+        },
+        {
+          "channel": "Exclamation mark and its color",
+          "evidence": "paper",
+          "fields": [
+            "warning.state",
+            "warning.dataset",
+            "datasets[].color"
+          ],
+          "mapping": "The alert indicates high variability. Blue denotes mutation and green mRNA expression. Current defaults preserve the observed alert categories."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Node labels identify the entities. The orange path and connected nodes belong to the full figure. Windows with unresolved gray side markers are retained separately for review.",
+          "role": "Pathway edges, external selection boxes and text"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Entourage: Visualizing Relationships between Biological Pathways using Contextual Subsets",
+          "page": 7,
+          "figure": 5,
+          "pdfSha256": "1fe935d92bc5eb784e39f38632d4e4f0862bb6a7156f2fe70fa213e6577f08c9"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "entourage-node",
+        "options": {},
+        "example": {
+          "mean": -0.6443298969072165,
+          "deviation": 0.09649122807017543,
+          "warningDataset": "mutation"
+        },
+        "encoding": "Use a white background. Color the fixed box by mean using piecewise linear RGB interpolation between low, middle, and high colors at [-1,0,1]. Center EGF in black Times New Roman. Draw a red bar from the left of the white track below with length box width×deviation. Inset an exclamation mark on the right. For warningDataset use blue for mutation, green for mrna, and omit for none. Draw the upper stroke as a trapezoid with a full-width top and bottom vertices inset 0.27×width from each side at y=0.61×height. Below, draw a rectangle starting at y=0.67×height with height 0.33×height. Fixed line widths, glyph shapes, and palette {\"frame\": [142, 73], \"box\": [16.5, 11.5, 114, 39], \"barHeight\": 12, \"barGap\": 0, \"fontSize\": 29, \"fontFamily\": \"serif\", \"label\": \"EGF\", \"selected\": false, \"unit\": \"display-proxy\", \"meanDomain\": [-1, 0, 1], \"meanColors\": [\"#c4d6de\", \"#d6d6d6\", \"#e0bec9\"], \"deviationReference\": 1, \"selectedDataset\": \"copy\", \"datasets\": [{\"id\": \"copy\", \"label\": \"\\u62f7\\u8d1d\\u6570\", \"color\": \"#a72c32\"}, {\"id\": \"mutation\", \"label\": \"\\u7a81\\u53d8\", \"color\": \"#4181a6\"}, {\"id\": \"mrna\", \"label\": \"mRNA\\u8868\\u8fbe\", \"color\": \"#5aaf44\"}], \"warningPlacement\": \"inset\", \"warningWidth\": 12.0, \"warningHeight\": 40.0, \"warningGap\": 0, \"warningYOffset\": 1.0, \"borderWidth\": 1.8, \"borderColor\": \"#303030\"}\nScope. The EGF rectangular node in Figure 5(a). The paper assigns the selected copy number dataset’s mean to the background color and standard deviation to red bar length. A blue exclamation mark signals variation in mutation data and green signals variation in mRNA expression. Mean and standard deviation use measured display fractions only. Warning inputs are observed categories. Original statistics and trigger thresholds are unknown.",
+        "input": "{ \"mean\": number; \"deviation\": number; \"warningDataset\": \"none\" | \"mutation\" | \"mrna\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { mean:number; deviation:number; warningDataset:'none'|'mutation'|'mrna' }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix the EGF node and copy number view. Hints indicate observations in two other data categories.\",\"fields\":{\"deviation\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"mean\":{\"max\":1,\"min\":-1,\"type\":\"number\"},\"warningDataset\":{\"type\":\"enum\",\"values\":[\"none\",\"mutation\",\"mrna\"]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Provide all three fields.\",\"null\":\"Reject.\",\"zero\":\"Zero mean uses a neutral color. Zero standard deviation omits the red bar.\"}},\"fields\":{\"deviation\":{\"meaning\":\"Bar length fraction for copy number standard deviation\",\"unit\":\"Dimensionless\"},\"mean\":{\"meaning\":\"Mean copy number normalized to the display domain\",\"unit\":\"Dimensionless\"},\"warningDataset\":{\"meaning\":\"Observed hint data categories\",\"unit\":\"Identifier\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "mean": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          },
+          "deviation": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "warningDataset": {
+            "type": "enum",
+            "values": [
+              "none",
+              "mutation",
+              "mrna"
+            ]
+          }
+        },
+        "constraints": "Fix the EGF node and copy number view. Hints indicate observations in two other data categories.",
+        "states": {
+          "zero": "Zero mean uses a neutral color. Zero standard deviation omits the red bar.",
+          "null": "Reject.",
+          "missing": "Provide all three fields.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "1fe935d92bc5-p007-227834517d:1",
+        "referenceSource": {
+          "id": "1fe935d92bc5-p007-227834517d:1",
+          "paper": "Entourage: Visualizing Relationships between Biological Pathways using Contextual Subsets",
+          "page": 7,
+          "figure": 5,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          13,
+          57,
+          68,
+          83
+        ],
+        "bundle": "bundles/4bba8fb807e235a369976e9c3aefbe02f9a60c6c746ba1d29fe04bc13e86e402.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "entourage-node",
+          "style": {
+            "data": {
+              "frame": [
+                142,
+                73
+              ],
+              "box": [
+                16.5,
+                11.5,
+                114,
+                39
+              ],
+              "barHeight": 12,
+              "barGap": 0,
+              "fontSize": 29,
+              "fontFamily": "serif",
+              "label": "EGF",
+              "selected": false,
+              "unit": "display-proxy",
+              "meanDomain": [
+                -1,
+                0,
+                1
+              ],
+              "meanColors": [
+                "#c4d6de",
+                "#d6d6d6",
+                "#e0bec9"
+              ],
+              "deviationReference": 1,
+              "selectedDataset": "copy",
+              "datasets": [
+                {
+                  "id": "copy",
+                  "label": "Copy number",
+                  "color": "#a72c32"
+                },
+                {
+                  "id": "mutation",
+                  "label": "Mutation",
+                  "color": "#4181a6"
+                },
+                {
+                  "id": "mrna",
+                  "label": "mRNA expression",
+                  "color": "#5aaf44"
+                }
+              ],
+              "warningPlacement": "inset",
+              "warningWidth": 12.0,
+              "warningHeight": 40.0,
+              "warningGap": 0,
+              "warningYOffset": 1.0,
+              "borderWidth": 1.8,
+              "borderColor": "#303030"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "5036394ad819770d529697ea3d953db32fdce2538ff2cc74fe8124a574afbd89",
+        "imageSHA256": "095e39aa911d96bb30c7e67fd9198087b4418ca0ee3de124d3696dba09ee12a6"
+      }
+    }
+  }
+}

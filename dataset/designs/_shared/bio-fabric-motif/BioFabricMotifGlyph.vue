@@ -49,7 +49,7 @@ const diagram = computed(() => {
 
 <template>
   <svg class="biofabric-motif-glyph" :viewBox="`0 0 ${data.frame.join(' ')}`"
-    role="img" aria-label="BioFabric 网络模体">
+    role="img" aria-label="BioFabric network motif">
     <rect v-if="data.mode==='clique'" data-biofabric-motif
       :x="data.origin[0]" :y="data.origin[1]" :width="motifSize[0]" :height="motifSize[1]"
       :rx="data.corner" :fill="data.color" />

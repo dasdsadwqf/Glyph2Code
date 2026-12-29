@@ -19,7 +19,7 @@ const top = computed(() => bottom - height.value)
 <template>
   <svg class="dataquilt-juice-box-glyph" viewBox="0 0 9.2 41.6" role="img"
     :data-box-top="top" :data-box-bottom="bottom" :data-box-width="width"
-    :aria-label="`果汁 ${record.juiceId}，归一化热量显示值 ${record.normalizedCalories}`">
+    :aria-label="`Juice ${record.juiceId}, Normalized calorie display value ${record.normalizedCalories}`">
     <g transform="translate(0.8 0)" stroke="#2f2809" :stroke-width="scale * 3"
       stroke-linejoin="round" stroke-linecap="round">
       <path data-quilt-box-side :d="`M0 ${top + capDepth * .76}

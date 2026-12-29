@@ -10,7 +10,7 @@ const markers = computed(() => stressMarkers(props.data));
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="主应力方向分布">
+  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="Principal stress direction distribution">
     <defs>
       <radialGradient :id="`${id}-stress-gradient`">
         <stop offset="0%" :stop-color="data.gradient[0]" />

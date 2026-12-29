@@ -37,7 +37,7 @@ const jointGrid=computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="view" role="img" aria-label="关节旋转 glyph">
+  <svg :viewBox="view" role="img" aria-label="Joint rotation glyph">
     <g v-if="lines">
       <line v-if="data.layout==='six-lines'" :x1="lineX(data.readings[0].range[1])" :x2="lineZero"
         y1="54" y2="54" stroke="#b3b3b3" stroke-width="5" />

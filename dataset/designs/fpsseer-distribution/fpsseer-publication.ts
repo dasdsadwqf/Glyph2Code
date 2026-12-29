@@ -103,7 +103,7 @@ function wrapInk(wrap: NonNullable<CumulativePublication['wrapStyle']>, points: 
   if (!validKnots(seamMixing) || !validKnots(cap.transverse) ||
       ![cap.axisOffset,cap.slope,cap.intercept,cap.end,cap.lightening].every(Number.isFinite) ||
       cap.slope <= 0 || cap.intercept < 0 || cap.lightening < 0 || cap.lightening > 1) {
-    throw Error('累计帧率轮廓收口参数无效。')
+    throw Error('Invalid cumulative frame rate contour closure parameters.')
   }
   const [x0,y0] = points[points.length - 1], [x1,y1] = points[0]
   const dx = x1 - x0, dy = y1 - y0, length = Math.hypot(dx,dy)
@@ -124,13 +124,13 @@ function wrapInk(wrap: NonNullable<CumulativePublication['wrapStyle']>, points: 
 }
 
 function rgb(hex: string) {
-  if (!/^#[\da-f]{6}$/i.test(hex)) throw Error('累计帧率出版颜色须为 RGB。')
+  if (!/^#[\da-f]{6}$/i.test(hex)) throw Error('Published cumulative frame rate colors must be RGB.')
   return [1,3,5].map(start => Number.parseInt(hex.slice(start,start+2),16))
 }
 
 function renderCumulative(data: FpsseerDistributionData, recipe: CumulativePublication) {
   if (data.inputKind !== 'display-proxy' || data.display?.id !== recipe.sourceKey || data.options.mode !== 'cumulative') {
-    throw Error('累计帧率出版参数须匹配确定的原窗。')
+    throw Error('Published cumulative frame rate settings must match the identified source window.')
   }
   const geometry = fpsseerDistributionGeometry(data)
   const [originX,originY] = recipe.localOrigin
@@ -143,18 +143,18 @@ function renderCumulative(data: FpsseerDistributionData, recipe: CumulativePubli
       geometry.frame[0] !== width || geometry.frame[1] !== height || !geometry.baseFill || !geometry.polygon ||
       recipe.diskMixing.length !== 25 || recipe.profileMixing.length !== 33 ||
       ![...recipe.diskMixing,...recipe.profileMixing].every(value => Number.isFinite(value) && value >= -.5 && value <= 1.5)) {
-    throw Error('累计帧率出版范围或采样参数无效。')
+    throw Error('Invalid published cumulative frame rate range or sampling parameters.')
   }
   const cx = geometry.layout.center[0] + recipe.diskCenterOffset[0]
   const cy = geometry.layout.center[1] + recipe.diskCenterOffset[1]
   const radius = geometry.outerRadius + recipe.diskRadiusOffset
-  if (radius <= 0) throw Error('累计帧率出版圆盘半径无效。')
+  if (radius <= 0) throw Error('Invalid disk radius in the published cumulative frame rate figure.')
   const points = geometry.bins.map(bin => [bin.point!.x,bin.point!.y] as const)
   const disk = rgb(geometry.baseFill), profile = rgb(geometry.profileFill)
   const closure = recipe.wrapStyle ? wrapInk(recipe.wrapStyle, points) : null
   const xs = axis(w,xGain,xOffset,left,right), ys = axis(h,yGain,yOffset,top,bottom)
   const firstX = xs[0], firstY = ys[0], stride = xs[width - 1] - firstX + 1, rows = ys[height - 1] - firstY + 1
-  if (firstX < 0 || firstY < 0 || firstX+stride > w || firstY+rows > h) throw Error('累计帧率出版框超出原图。')
+  if (firstX < 0 || firstY < 0 || firstX+stride > w || firstY+rows > h) throw Error('Published cumulative frame rate frame extends beyond the source image.')
   const native = new Uint8ClampedArray(stride * rows * 3)
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < stride; x++) {
@@ -188,7 +188,7 @@ function polygonEdges(points: readonly Pair[], ink: readonly Ink[]) {
   return points.map(([x,y],i) => {
     const [a,b] = next(i), dx = a-x, dy = b-y
     const length = Math.hypot(dx,dy)
-    if (length < 1e-6) throw Error('绝对分布示意的相邻测距点重合。')
+    if (length < 1e-6) throw Error('Adjacent measurement points in the absolute distribution diagram coincide.')
     const orientation = Math.sign(area)
     const u = -dy/length*orientation, v = dx/length*orientation
     return {u,v,c:u*x+v*y,ink:ink[i]}
@@ -199,7 +199,7 @@ function insetPolygon(edges: ReturnType<typeof polygonEdges>): Pair[] {
   return edges.map(({u,v,c,ink},i) => {
     const prior = edges[(i+edges.length-1)%edges.length]
     const determinant = prior.u*v - prior.v*u
-    if (Math.abs(determinant) < 1e-6) throw Error('绝对分布示意的相邻描边平行。')
+    if (Math.abs(determinant) < 1e-6) throw Error('Adjacent strokes in the absolute distribution diagram are parallel.')
     const first = prior.c+prior.ink[0], second = c+ink[0]
     return [(first*v-prior.v*second)/determinant,(prior.u*second-first*u)/determinant]
   })
@@ -227,13 +227,13 @@ function coverage(distance: number, width: number) {
 
 function renderAbsolute(data: FpsseerDistributionData, recipe: AbsolutePublication) {
   if (data.inputKind !== 'display-proxy' || data.display?.id !== recipe.sourceKey || data.options.mode !== 'absolute') {
-    throw Error('绝对帧率示意须匹配确定的原窗。')
+    throw Error('Absolute frame rate diagram must match the identified source window.')
   }
   const geometry = fpsseerDistributionGeometry(data)
   const {observedBearingRadians: bearings, observedRelativeRadius: radii, ink, registeredRadii} = recipe.outline
   if (data.display.relativeRadii.length !== registeredRadii.length ||
       !data.display.relativeRadii.every((radius,index) => radius === registeredRadii[index])) {
-    throw Error('原刊细轮廓须与已登记的显示半径一致。')
+    throw Error('Source fine outline must match registered radius.')
   }
   const [w,h]=recipe.nativeImageSize, [sx,sy]=recipe.nativeToPageScale, [tx,ty]=recipe.nativeToPageOffset
   const [ox,oy]=recipe.localOrigin, [left,top,right,bottom]=recipe.framePageBounds
@@ -244,12 +244,12 @@ function renderAbsolute(data: FpsseerDistributionData, recipe: AbsolutePublicati
       bearings.length<3 || bearings.length>60 || radii.length!==bearings.length || ink.length!==bearings.length ||
       !bearings.every(Number.isFinite) || !radii.every(r=>Number.isFinite(r)&&r>0&&r<=4) ||
       !ink.every(values=>values.length===3&&values.every(v=>Number.isFinite(v)&&v>0&&v<=8))) {
-    throw Error('绝对帧率示意的观测和采样参数无效。')
+    throw Error('Invalid observations or sampling parameters for the absolute frame rate diagram.')
   }
   const context=recipe.annotationRule
   if (context && (!context.every(Number.isFinite) || context.length!==3 ||
       context[0]<0 || context[0]>=w || context[1]<0 || context[2]<=context[1] || context[2]>h)) {
-    throw Error('绝对帧率示意的原刊横栏范围无效。')
+    throw Error('Invalid source horizontal bar range in the absolute frame rate diagram.')
   }
   const [cx,cy]=geometry.layout.center, radius=geometry.outerRadius
   const outer = bearings.map((angle,i): Pair => [cx+radius*radii[i]*Math.sin(angle),cy-radius*radii[i]*Math.cos(angle)])
@@ -257,7 +257,7 @@ function renderAbsolute(data: FpsseerDistributionData, recipe: AbsolutePublicati
   const fillColor=rgb(geometry.profileFill), lineColor=rgb(recipe.outline.observedStroke)
   const xs=axis(w,sx,tx,left,right),ys=axis(h,sy,ty,top,bottom)
   const firstX=xs[0], firstY=ys[0], stride=xs[width-1]-firstX+1, rows=ys[height-1]-firstY+1
-  if (firstX<0 || firstY<0 || firstX+stride>w || firstY+rows>h) throw Error('绝对帧率出版框超出原图。')
+  if (firstX<0 || firstY<0 || firstX+stride>w || firstY+rows>h) throw Error('Published absolute frame rate frame extends beyond the source image.')
   const native = new Uint8ClampedArray(stride*rows*3)
   for (let y=0;y<rows;y++) {
     for (let x=0;x<stride;x++) {

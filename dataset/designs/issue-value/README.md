@@ -1,18 +1,18 @@
 # issue-value
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/issue-value/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/issue-value/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `issue-value` · **Catalog anchor** `0e6de90f141e-p002-b91419c511:1`
 
-Visualization Support for Multi-criteria Decision Making in Software Issue Propagation, p. 2, Fig. 3, panel 左侧主卡片
+Visualization Support for Multi-criteria Decision Making in Software Issue Propagation, p. 2, Fig. 3, panel left main card
 
 **Drawing source**  [IssueValueGlyph.vue](IssueValueGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -22,7 +22,7 @@ Visualization Support for Multi-criteria Decision Making in Software Issue Propa
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

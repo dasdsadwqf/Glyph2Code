@@ -1,10 +1,10 @@
 # uncertain-tensor
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/uncertain-tensor/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/uncertain-tensor/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `uncertain-tensor` · **Catalog anchor** `390e08a0905a-p007-61a75dbfa6:1`
 
@@ -12,7 +12,7 @@ Towards Glyphs for Uncertain Symmetric Second-Order Tensors, p. 7, Fig. 6
 
 **Drawing source**  [UncertainTensorGlyph.vue](UncertainTensorGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -25,7 +25,7 @@ Towards Glyphs for Uncertain Symmetric Second-Order Tensors, p. 7, Fig. 6
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

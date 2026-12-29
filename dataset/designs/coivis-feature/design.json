@@ -1,0 +1,205 @@
+{
+  "designId": "coivis-feature",
+  "description": {
+    "label": "COIVis · Learning state icons",
+    "checkedComponent": "CoiVisGlyph.vue",
+    "verifiedInstances": 15,
+    "semantics": {
+      "summary": "Five familiar icons summarize learning-state metrics for concepts of interest in instructional videos.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One overall learner metric for a concept of interest or an illustration of its high and low values."
+      },
+      "fields": {
+        "features[].color": {
+          "evidence": "observed",
+          "meaning": "Color identifying icon category.",
+          "unit": "sRGB"
+        },
+        "features[].kind": {
+          "evidence": "paper",
+          "meaning": "One of five categories, attention, cognitive load, interest, preference, and synchrony.",
+          "unit": null
+        },
+        "features[].right": {
+          "evidence": "observed",
+          "meaning": "Relative length proxy for the preference icon’s right leaf.",
+          "unit": "Relative display length"
+        },
+        "features[].value": {
+          "evidence": "observed",
+          "meaning": "Store the triangle's height-to-width ratio, relative liquid level, mouth curvature, left leaf length, or clock hand angle according to category.",
+          "unit": null
+        },
+        "sourceEvidence.originalCoiMetrics": {
+          "evidence": "unknown",
+          "meaning": "Actual eye-tracking data, learning metrics, and original rendering functions.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Red triangle height-to-width ratio, liquid level in the purple vessel, and mouth curvature on the pink face",
+          "evidence": "paper",
+          "fields": [
+            "features[].kind",
+            "features[].value",
+            "features[].color"
+          ],
+          "mapping": "The triangle represents attention. The liquid level indicates cognitive load, and the facial expression shows interest. Display parameters for each category are estimated from the original illustration."
+        },
+        {
+          "channel": "Green leaves and yellow clock hand",
+          "evidence": "paper",
+          "fields": [
+            "features[].kind",
+            "features[].value",
+            "features[].right",
+            "features[].color"
+          ],
+          "mapping": "Changes in leaf length show preference level. Changes in clock hand angle express synchrony."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Aid positioning and category recognition. Local shape variables are proxies that cannot recover the learner’s original metrics.",
+          "role": "Base icon size, position, and bubble backing"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "<i>COIVis</i>\n                    : Eye-Tracking-Based Visual Exploration of Concept Learning in MOOC Videos",
+          "page": 9,
+          "figure": 3,
+          "pdfSha256": "9333e7490f9e4d60a8df204b9c7ea979858395980ec5ee4b0a407dd4c43b50a4"
+        },
+        {
+          "paper": "<i>COIVis</i>\n                    : Eye-Tracking-Based Visual Exploration of Concept Learning in MOOC Videos",
+          "page": 10,
+          "figure": 4,
+          "pdfSha256": "9333e7490f9e4d60a8df204b9c7ea979858395980ec5ee4b0a407dd4c43b50a4"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "coivis-feature",
+        "options": {},
+        "example": {
+          "features": [
+            {
+              "kind": "attention",
+              "width": 11.5,
+              "color": "#ff5000",
+              "value": 0.6261,
+              "center": [
+                6.3,
+                4.0
+              ]
+            }
+          ]
+        },
+        "encoding": "Use fixed red #ff5000 for the attention mark in Figure 3. Translate the triangle by center and use local horizontal endpoints ±width/2. Set base and apex y-coordinates to +width×value/2 and −width×value/2, respectively. Fix the canvas at 12.35×8.0. Position and scale are in display units and value is a dimensionless height-to-width ratio.\nScope. A single red triangle in Figure 3 denotes attention, as confirmed on p. 10. Parameter changes redraw its aspect ratio, size, and position.",
+        "input": "{ \"features\": [{ \"kind\": \"attention\"; \"center\": [number, number]; \"width\": number; \"color\": \"#ff5000\"; \"value\": number }] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { features: [{ kind: 'attention'; center: [number, number]; width: number; color: '#ff5000'; value: number }] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"One red attention triangle. Constrain width, center and aspect ratio to fit the revised frame.\",\"fields\":{\"features\":{\"items\":[{\"fields\":{\"center\":{\"items\":[{\"max\":6.45,\"min\":6.1499999999999995,\"type\":\"number\"},{\"max\":4.15,\"min\":3.85,\"type\":\"number\"}],\"type\":\"tuple\"},\"color\":{\"type\":\"enum\",\"values\":[\"#ff5000\"]},\"kind\":{\"type\":\"enum\",\"values\":[\"attention\"]},\"value\":{\"max\":0.6609395509499136,\"min\":0.14,\"type\":\"number\"},\"width\":{\"max\":11.58,\"min\":9.200000000000001,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject inputs with zero or multiple features.\",\"missing\":\"Reject missing required fields or members.\",\"null\":\"Reject unknown states. No mark is defined.\",\"zero\":\"Only triangles with positive height are evaluated.\"}},\"fields\":{\"features\":{\"meaning\":\"Single attention mark from Figure 3. The value is the red triangle’s height-to-width ratio. Width and center set the layout.\",\"unit\":\"Height-to-width ratio, SVG coordinates and sRGB styling\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "features": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "kind": {
+                    "type": "enum",
+                    "values": [
+                      "attention"
+                    ]
+                  },
+                  "center": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 6.1499999999999995,
+                        "max": 6.45
+                      },
+                      {
+                        "type": "number",
+                        "min": 3.85,
+                        "max": 4.15
+                      }
+                    ]
+                  },
+                  "width": {
+                    "type": "number",
+                    "min": 9.200000000000001,
+                    "max": 11.58
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#ff5000"
+                    ]
+                  },
+                  "value": {
+                    "type": "number",
+                    "min": 0.14,
+                    "max": 0.6609395509499136
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "One red attention triangle. Constrain width, center and aspect ratio to fit the revised frame.",
+        "states": {
+          "zero": "Only triangles with positive height are evaluated.",
+          "null": "Reject unknown states. No mark is defined.",
+          "missing": "Reject missing required fields or members.",
+          "empty": "Reject inputs with zero or multiple features."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "9333e7490f9e-p009-0f1ab9664f:1",
+        "referenceSource": {
+          "id": "9333e7490f9e-p009-0f1ab9664f:1",
+          "paper": "<i>COIVis</i>\n                    : Eye-Tracking-Based Visual Exploration of Concept Learning in MOOC Videos",
+          "page": 9,
+          "figure": 3
+        },
+        "referenceRectangle": [
+          1133,
+          249,
+          1156,
+          271
+        ],
+        "bundle": "bundles/d8ffc6e868b3d07c046b76c93a7fd08ec16012936e91d431e89556d531fab329.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "coivis-feature",
+          "style": {
+            "data": {
+              "frame": [
+                12.35,
+                8.0
+              ],
+              "mode": "features"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "3cf4081ef8260a5ef539d60da16bb9fa77c74434a5b415f7c8fdeaa79e8864d4",
+        "imageSHA256": "0c3be1a2f10c4fd6941ebb238c860515b0f1a5addad2340f0f6adb47d8d84be7"
+      }
+    }
+  }
+}

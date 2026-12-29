@@ -1,0 +1,256 @@
+{
+  "designId": "tender-individual-dual",
+  "description": {
+    "label": "Tender · Two hues with independent scales",
+    "checkedComponent": "TenderGlyph.vue",
+    "verifiedInstances": 21,
+    "semantics": {
+      "summary": "Octants alternating in a checkerboard pattern compare diffusion tensor shapes. Brightness encodes each tensor's scale, and two hues distinguish the tensors.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A pair of diffusion tensors at one location. All four panels of Fig. 4 share the same synthetic inputs."
+      },
+      "fields": {
+        "tender.cell": {
+          "evidence": "observed",
+          "meaning": "Index among 21 positions shared by the same synthetic tensor pair across all panels of Fig. 4.",
+          "unit": "Index starting at 1"
+        },
+        "values.firstScale": {
+          "evidence": "implementation",
+          "meaning": "Reconstruction reference for the first tensor's overall diffusion scale. The paper uses the Frobenius norm. Historical windows set the reference to 1.",
+          "unit": "Relative diffusion scale"
+        },
+        "values.first[]": {
+          "evidence": "inferred",
+          "meaning": "Ratios of three ordered spectral axes of the first tensor. Infer inputs from the triangular anisotropy grid, normalize the largest component to 1, then normalize shape.",
+          "unit": "Relative spectral value"
+        },
+        "values.phase": {
+          "evidence": "inferred",
+          "meaning": "Determines which member occupies the reference part of the alternating octants. Historical windows are calibrated to the printed appearance.",
+          "unit": null
+        },
+        "values.pitch": {
+          "evidence": "inferred",
+          "meaning": "Calibrated estimate of the shared projection pitch.",
+          "unit": "Degrees"
+        },
+        "values.roll": {
+          "evidence": "inferred",
+          "meaning": "Calibrated estimate of the shared projection roll.",
+          "unit": "Degrees"
+        },
+        "values.scheme": {
+          "evidence": "paper",
+          "meaning": "Choose individual scales or scale difference for coloring, with one or two hues.",
+          "unit": null
+        },
+        "values.secondScale": {
+          "evidence": "inferred",
+          "meaning": "Fitted display value of the second tensor's overall diffusion scale using the same reference as the first. The original norm was not recovered.",
+          "unit": "Relative diffusion scale"
+        },
+        "values.second[]": {
+          "evidence": "inferred",
+          "meaning": "Ratios of three ordered spectral axes of the second tensor. Published windows use a joint fit to projected octants. The original random perturbations are unknown.",
+          "unit": "Relative spectral value"
+        },
+        "values.yaw": {
+          "evidence": "inferred",
+          "meaning": "Calibrated estimate of the shared projection yaw.",
+          "unit": "Degrees"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Alternating octants and steps at seams",
+          "evidence": "paper",
+          "fields": [
+            "values.first[]",
+            "values.second[]",
+            "values.phase"
+          ],
+          "mapping": "Align the two eigenbases first. The four octants of each member use a superquadric generated from its normalized spectrum. Steps at seams reveal shape differences."
+        },
+        {
+          "channel": "Surface projection",
+          "evidence": "inferred",
+          "fields": [
+            "values.yaw",
+            "values.pitch",
+            "values.roll"
+          ],
+          "mapping": "The calibrated common projection makes steps between adjacent octants visible."
+        },
+        {
+          "channel": "Brightness, hue and outline",
+          "evidence": "paper",
+          "fields": [
+            "values.firstScale",
+            "values.secondScale",
+            "values.scheme"
+          ],
+          "mapping": "Each member's brightness reflects its norm. Blue and red distinguish members."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The paper uses the same synthetic dataset and arranges corresponding positions by shape type. The four panels show the same tensor pair. Retain these repeated associations.",
+          "role": "Triangular arrangement of spectrum samples"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "Camera, cut-face shading and highlights clarify the stepped shape. Each member's octants use its normalized spectrum. The legend lies outside.",
+          "role": "Shape projection and lighting"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The paper constructs the second set by adding small random perturbations to the first. The original second spectrum at each point, absolute diffusion scale, random seed and original physical eigenvectors are unavailable for these windows.",
+          "role": "Original physical scale and second dataset"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Glyph-Based Comparative Visualization for Diffusion Tensor Fields",
+          "page": 2,
+          "figure": 1
+        },
+        {
+          "paper": "Glyph-Based Comparative Visualization for Diffusion Tensor Fields",
+          "page": 3,
+          "figure": null
+        },
+        {
+          "paper": "Glyph-Based Comparative Visualization for Diffusion Tensor Fields",
+          "page": 4,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tender-individual-dual",
+        "options": {},
+        "example": {
+          "first": [
+            1,
+            1.0,
+            1.0
+          ],
+          "second": [
+            1.0,
+            0.994903,
+            0.981011
+          ],
+          "firstScale": 1,
+          "secondScale": 1.0599
+        },
+        "encoding": "Compare two diffusion tensors at the same location using interleaved octants. Compare the members' individual relative diffusion scales using separate blue and red ramps.\nUse eigenvalues in descending order to calculate the Westin shape regime, superquadric exponents and three normalized axis lengths. With phase fixed at 0, assign the four octants with a negative product of local coordinate signs to the first member.\nCompute the second member's superquadric independently by the same rules. With phase=0 it occupies the remaining four octants with positive sign product.\nThe first member's blue ramp coordinate is t = clamp((firstScale − 0.918) / 0.172, 0, 1).\nThe second member's red ramp coordinate is t = clamp((secondScale − 0.918) / 0.172, 0, 1).\nCenter the origin in SVG viewBox −49 −49 98 98. Use orthographic projection with fixed yaw 37.16536°, pitch 30.65928° and roll −47.78192°, screen scale 44 and a flipped vertical axis. Draw triangles from far to near and add visible radial cut faces. Use the blue and red ramps for the two members, respectively. Modulate the base colors with fixed lighting and omit halos.\nIn Fig. 4(a), the two hues distinguish datasets. Each member's brightness independently encodes its Frobenius norm. The tensors are already aligned. The public example is fitted to the original figure cell. Original data, pose and lighting were not recovered.",
+        "input": "{ \"first\": Array<number>; \"second\": Array<number>; \"firstScale\": number; \"secondScale\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { first: [number, number, number]; second: [number, number, number]; firstScale: number; secondScale: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Two triples of finite positive values represent relative eigenvalues of aligned tensors. Sort each spectrum in descending order and L2-normalize independently. Use [0.02, 1] to exclude zero tensors and indistinguishable raster edges. Both scales share a reference and affect face colors only. Example inputs are visual estimates. The authors' original tensors are unknown.\",\"fields\":{\"first\":{\"items\":{\"max\":1,\"min\":0.02,\"type\":\"number\"},\"maxItems\":3,\"minItems\":3,\"type\":\"array\"},\"firstScale\":{\"max\":1.09,\"min\":0.918,\"type\":\"number\"},\"second\":{\"items\":{\"max\":1,\"min\":0.02,\"type\":\"number\"},\"maxItems\":3,\"minItems\":3,\"type\":\"array\"},\"secondScale\":{\"max\":1.09,\"min\":0.918,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records and arrays.\",\"missing\":\"Reject omitted fields. Do not inherit record values from the frozen layout.\",\"null\":\"Reject without substituting zero or example values.\",\"zero\":\"Outside the display domain of strictly positive spectra and scales.\"}},\"fields\":{\"first\":{\"meaning\":\"Three relative eigenvalues of the first symmetric diffusion tensor supplied by the caller.\",\"unit\":\"Dimensionless relative value\"},\"firstScale\":{\"meaning\":\"Relative diffusion scale of the first tensor using the common reference Frobenius norm.\",\"unit\":\"Dimensionless relative scale\"},\"second\":{\"meaning\":\"Three relative eigenvalues of the second symmetric diffusion tensor supplied by the caller.\",\"unit\":\"Dimensionless relative value\"},\"secondScale\":{\"meaning\":\"Relative diffusion scale of the second tensor using the common reference Frobenius norm.\",\"unit\":\"Dimensionless relative scale\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "first": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "min": 0.02,
+              "max": 1
+            }
+          },
+          "second": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "min": 0.02,
+              "max": 1
+            }
+          },
+          "firstScale": {
+            "type": "number",
+            "min": 0.918,
+            "max": 1.09
+          },
+          "secondScale": {
+            "type": "number",
+            "min": 0.918,
+            "max": 1.09
+          }
+        },
+        "constraints": "Two triples of finite positive values represent relative eigenvalues of aligned tensors. Sort each spectrum in descending order and L2-normalize independently. Use [0.02, 1] to exclude zero tensors and indistinguishable raster edges. Both scales share a reference and affect face colors only. Example inputs are visual estimates. The authors' original tensors are unknown.",
+        "states": {
+          "zero": "Outside the display domain of strictly positive spectra and scales.",
+          "null": "Reject without substituting zero or example values.",
+          "missing": "Reject omitted fields. Do not inherit record values from the frozen layout.",
+          "empty": "Reject empty records and arrays."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e23865f571da-p004-58b70ce4c2:1",
+        "referenceSource": {
+          "id": "e23865f571da-p004-58b70ce4c2:1",
+          "paper": "Glyph-Based Comparative Visualization for Diffusion Tensor Fields",
+          "page": 4,
+          "figure": 4,
+          "panel": "a, row 1, column 1"
+        },
+        "referenceRectangle": [
+          131,
+          19,
+          167,
+          55
+        ],
+        "bundle": "bundles/d94dce9bf09bcfeaa32d26764049d6e22a218a72c61d83128921eb5d39f75987.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tender-individual-dual",
+          "style": {
+            "first": [
+              1,
+              1.0,
+              1.0
+            ],
+            "second": [
+              1.0,
+              0.994903,
+              0.981011
+            ],
+            "firstScale": 1,
+            "secondScale": 1.0599,
+            "phase": 0,
+            "scheme": "individual-dual",
+            "yaw": 37.16536,
+            "pitch": 30.65928,
+            "roll": -47.78192,
+            "figure": 4,
+            "cell": 1,
+            "row": 1,
+            "column": 1,
+            "sourceEvidence": {
+              "secondScaleRange": [
+                1.05646,
+                1.0642
+              ],
+              "fitIoU": 0.96141,
+              "fitColoredRegionError": 0.13027
+            }
+          },
+          "options": {}
+        },
+        "localAssets": [],
+        "contractSHA256": "42677381ac9c5c4d3f78cb7266112faa1ecd214e28e5f2f57c5cfbbc0816d4a7",
+        "imageSHA256": "8ab288d94e2a90c1e16f795f7fb01eed05d5ad6a292c5670982b9956956d6fbe"
+      }
+    }
+  }
+}

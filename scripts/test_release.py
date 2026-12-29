@@ -1,6 +1,7 @@
 """Small regression tests for installed data and the public task-to-code index."""
 import hashlib
 import io
+import re
 import json
 import unittest
 from collections import Counter
@@ -45,24 +46,20 @@ class ReleaseTests(unittest.TestCase):
         counts = Counter(row["designId"] for row in instances.values())
         owners = {}
         for design, entry in index.items():
-            self.assertEqual(entry["description"], f"dataset/designs/{design}/metadata/description.json")
-            desc = read(entry["description"])
+            self.assertEqual(entry.get("file"), f"dataset/designs/{design}/design.json")
+            doc = read(entry["file"])
+            self.assertEqual(doc["designId"], design)
+            self.assertEqual(set(doc["variants"]), set(entry["variants"]))
+            desc = doc["description"]
             self.assertEqual(counts[design], desc["verifiedInstances"])
             self.assertIn("semantics", desc)
             for obj in (entry["variants"].values() if entry["variants"] else [entry]):
-                record = Path(obj.get("contract") or obj["input"])
-                self.assertEqual(record.parent.name, "public-example")
-                if obj["example"]:
-                    self.assertEqual(Path(obj["example"]), record.with_name("example.png"))
-                if "contract" in obj:
-                    for key in ("domain", "reference"):
-                        self.assertEqual(Path(obj[key]), record.parents[1] / "metadata" / (key + ".json"))
                 owners.setdefault(obj["source"], set()).add(design)
                 for file in [obj["source"], *obj.get("related", [])]:
                     self.assertTrue(file.startswith("dataset/designs/"), file)
                     self.assertTrue((ROOT / file).is_file(), file)
             if not entry["variants"]:
-                self.assertEqual(read(entry["input"])["design"], design)
+                self.assertEqual(doc["input"]["design"], design)
                 self.assertEqual(instances[entry["instance"]]["designId"],design)
                 if entry["example"]:
                     self.assertTrue((ROOT / entry["example"]).is_file())
@@ -91,26 +88,39 @@ class ReleaseTests(unittest.TestCase):
             self.assertLessEqual(set(selector),{"designId","variant"})
             design = selector["designId"]
             obj = index[design]["variants"][selector.get("variant","default")]
-            task = read(obj["reference"])
+            record = read(index[design]["file"])["variants"][selector.get("variant", "default")]
+            task = record["reference"]
             self.assertEqual(instances[task["frozenAnchor"]]["designId"],design)
-            self.assertIn("fields", read(obj["domain"]))
+            self.assertIn("fields", record["domain"])
             self.assertRegex(task["bundle"], r"^bundles/[a-f0-9]{64}\.js$")
             for path in obj["related"]:
                 self.assertTrue((ROOT / path).is_file())
             self.assertTrue((ROOT / obj["source"]).is_file())
-            self.assertEqual(hashlib.sha256((ROOT / obj["contract"]).read_bytes()).hexdigest(), task["contractSHA256"])
-            self.assertEqual(read(obj["contract"])["design"], key)
+            self.assertEqual(hashlib.sha256((json.dumps(record["contract"], ensure_ascii=False, indent=1) + "\n").encode()).hexdigest(), task["contractSHA256"])
+            self.assertEqual(record["contract"]["design"], key)
             if task["localAssets"]:
                 self.assertIsNone(obj["example"])
             else:
                 self.assertEqual(hashlib.sha256((ROOT / obj["example"]).read_bytes()).hexdigest(), task["imageSHA256"])
-            page = ((ROOT / obj["contract"]).parents[1] / "README.md").read_text("utf8")
+            page_dir = (ROOT / index[design]["file"]).parent
+            if "variant" in selector:
+                page_dir /= selector["variant"]
+            page = (page_dir / "README.md").read_text("utf8")
             self.assertIn(Path(obj["source"]).name, page)
-            self.assertIn("contract.json", page)
+            self.assertIn("design.json", page)
             self.assertIn(key, page)
-            self.assertIn("](public-example/contract.json)", page)
+            self.assertNotIn("](public-example/contract.json)", page)
             if obj["example"]:
                 self.assertIn("](public-example/example.png)", page)
+
+    def test_english_catalog(self):
+        data = ROOT / "dataset"
+        han = re.compile(r"[\u3400-\u9fff]")
+        for path in data.rglob("*"):
+            if path.suffix in (".md", ".json", ".vue", ".ts", ".js", ".mjs", ".txt"):
+                self.assertNotRegex(path.read_text("utf8"), han, str(path))
+        self.assertEqual(len(list((data / "designs").glob("*/design.json"))), 612)
+        self.assertFalse(list((data / "designs").rglob("contract.json")))
 
     def test_crop_sources(self):
         instances = read("dataset/glyphs/index.json")

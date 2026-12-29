@@ -32,10 +32,10 @@ export const nycValues:CityMeasures = {
   name:'New York City, NY',region:'northeast',area:1213,population:8537673,bike:65,transit:85,walk:89,
 };
 export const measureLabels: Record<Measure,string> = {
-  region:'地区',area:'面积',population:'人口',bike:'骑行',transit:'公交',walk:'步行',
+  region:'Region',area:'Area',population:'Population',bike:'Cycling',transit:'Public transit',walk:'Walking',
 };
 export const channelLabels: Record<Channel,string> = {
-  color:'颜色',size:'尺寸',rotation:'旋转',alpha:'透明度',length:'波形长度',amplitude:'振幅',frequency:'频率',
+  color:'Color',size:'Size',rotation:'Rotation',alpha:'Opacity',length:'Waveform length',amplitude:'Amplitude',frequency:'Frequency',
 };
 const numericDomains={area:[214,1345],population:[385810,8537673],bike:[0,100],transit:[0,100],walk:[0,100]};
 const clamp = (n:number,min:number,max:number) => Math.max(min,Math.min(max,n));

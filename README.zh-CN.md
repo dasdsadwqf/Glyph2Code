@@ -20,8 +20,8 @@
 
 1. 打开裁图所在目录的 [sources.json](dataset/glyphs/C/sources.json)，在 `images` 中按完整 WebP 文件名查出处。每张裁图对应一组标注，包含实例 ID、论文、页码、图表编号、已知分图和标注框。可用 `instanceId` 回查 [实例索引](dataset/glyphs/index.json)。14,826 条标注对应 612 个设计，原文与裁图不随仓库发布。
 2. 在 [设计索引](dataset/designs/) 或 [index.json](dataset/designs/index.json) 里定位该设计。569 个设计进入正式评测，Ovis 和 LBSN 各拆成两项，共 571 项任务。另有 43 个设计只有案例记录，没有正式得分。
-3. 打开设计页查看源码链接。`source` 指向本设计的绘图代码或 [共用组件](dataset/designs/_shared/)，`related` 列出相关实现。以 [SmartAdP C](dataset/designs/C/) 为例，[公开示例](dataset/designs/C/public-example/) 中的 `contract.json` 给出公开输入、接口和绘制要求，`example.png` 是参考组件用这份输入画出的示例，模型生成代码时会看到这张图。仅收录的设计用 `input.json` 保存示例输入。
-4. [metadata](dataset/designs/C/metadata/) 中的 `description.json` 说明字段与视觉编码，`domain.json` 规定采样范围，`reference.json` 记录出处、固定设置和冻结参考程序的位置。有多个变体时，各变体共用设计说明，分别提供示例和评测设置。
+3. 打开设计页查看源码链接。`source` 指向本设计的绘图代码或 [共用组件](dataset/designs/_shared/)，`related` 列出相关实现。以 [SmartAdP C](dataset/designs/C/) 为例，[示例图](dataset/designs/C/public-example/example.png) 由参考组件根据公开输入绘制。
+4. 每种设计一份 [design.json](dataset/designs/C/design.json)。`description` 说明字段语义，`variants.default` 或具名变体中依次有英文题面 `contract`、采样域 `domain` 和参考设置 `reference`。仅收录的设计用 `input` 保存示例。用 `python evaluation/protocol.py C output/C` 导出给模型的两个文件，请勿把整份设计记录发给模型。
 5. 生成时仅使用当项题面、示例图和方法指令。参考代码、留出输入与得分只供评测。公开后的历史留出输入已无法作为保密测试集。
 
 运行 `python evaluation/protocol.py C output/C` 可单独导出题面和示例图。Benchmark 指定[生成要求](benchmark/generation.json)、[采样策略](benchmark/sampling.json)与[评分参数](benchmark/scoring.json)，执行程序放在 [evaluation](evaluation/)。

@@ -1,0 +1,161 @@
+{
+  "designId": "historical-fire-wind",
+  "description": {
+    "label": "Historical fires · Wind direction and strength",
+    "checkedComponent": "HistoricalFireGlyph.vue",
+    "verifiedInstances": 23,
+    "semantics": {
+      "summary": "Weather station circles and rays show wind direction and strength on a fire map.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One weather station displayed at a selected time."
+      },
+      "fields": {
+        "accent": {
+          "evidence": "observed",
+          "meaning": "Whether the dark arc on the ring is visible.",
+          "unit": "Boolean"
+        },
+        "bearing": {
+          "evidence": "observed",
+          "meaning": "Direction estimated from the visible ray and passed to the drawing function.",
+          "unit": "Degrees"
+        },
+        "center": {
+          "evidence": "observed",
+          "meaning": "Center coordinates of the station circle in the source frame.",
+          "unit": "Display coordinates"
+        },
+        "length": {
+          "evidence": "observed",
+          "meaning": "Display length proxy from the ring edge to the line endpoint.",
+          "unit": "Display coordinates"
+        },
+        "radius": {
+          "evidence": "observed",
+          "meaning": "Display radius of the station circle.",
+          "unit": "Display coordinates"
+        },
+        "sourceEvidence.originalWind": {
+          "evidence": "unknown",
+          "meaning": "Station identity, original wind observations, strength units, wind-from or wind-to convention and meaning of the dark arc.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Ray extending from the station",
+          "evidence": "paper",
+          "fields": [
+            "bearing",
+            "length",
+            "center",
+            "radius"
+          ],
+          "mapping": "The paper assigns wind direction and strength to the station ray. The component renders observed bearing and length proxy as rotation and extension respectively."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Only its visible presence is recorded.",
+          "role": "Local dark arc"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The surrounding interpolated weather field and fire perimeters belong to the map layer.",
+          "role": "Base map and fire boundaries"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "An Interactive System for Exploring Historical Fire Data",
+          "page": 4,
+          "figure": 4,
+          "pdfSha256": "c182e476bb7e261e41c31ccf5798196809b318330787ef35449d5bee77ea9fd1"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "historical-fire-wind",
+        "options": {},
+        "example": {
+          "bearing": 175.0,
+          "length": 28.5
+        },
+        "encoding": "Show wind bearing and displayed intensity outside a weather station circle.\nRotate the horizontal line group by bearing−90° so bearing 0 points due north.\nStart the ray near the station circle radius and extend to that radius + length. Extension beyond the circle varies linearly with length.\nFix the hollow station circle and figure center. Use light green for the thin circle and a dark color for the ray. Retain the localized dark accent visible in the original crop as a fixed layout feature. The scoring viewport may expand to include the entire ray and stroke, with the source frame as its minimum extent. Keep the original crop by default in the source view. Use #63735a at width 2.3 for the station circle and #142019 at width 2.7 for the radial line, starting at the radius minus 0.7. Fixed layout in display units {\"center\":[16.0,18.0],\"radius\":9.5,\"reference\":[54,46,32,59]}.\nScope. Weather station wind line in Fig. 4 and explanation in Fig. 3(c). The circle marks the station. Line direction and length show wind direction and visible strength respectively. Use display length for this task.",
+        "input": "{ \"bearing\": number; \"length\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { bearing: number; length: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Keep the bearing convention of the figure. Length is estimated from the publication. The interface does not infer physical wind speed.\",\"fields\":{\"bearing\":{\"max\":360,\"min\":0,\"type\":\"number\"},\"length\":{\"max\":40,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Direction 0 points up. Zero length leaves only the starting mark and cap at the circle edge.\"}},\"fields\":{\"bearing\":{\"meaning\":\"Wind ray bearing clockwise from north\",\"unit\":\"Screen angle\"},\"length\":{\"meaning\":\"Visible radial extent outside the source circle\",\"unit\":\"Drawing length\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "bearing": {
+            "type": "number",
+            "min": 0,
+            "max": 360
+          },
+          "length": {
+            "type": "number",
+            "min": 0,
+            "max": 40
+          }
+        },
+        "constraints": "Keep the bearing convention of the figure. Length is estimated from the publication. The interface does not infer physical wind speed.",
+        "states": {
+          "zero": "Direction 0 points up. Zero length leaves only the starting mark and cap at the circle edge.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "c182e476bb7e-p004-a1a9cd93d6:1",
+        "referenceSource": {
+          "id": "c182e476bb7e-p004-a1a9cd93d6:1",
+          "paper": "An Interactive System for Exploring Historical Fire Data",
+          "page": 4,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          34,
+          61,
+          44,
+          79
+        ],
+        "bundle": "bundles/dcac54647f6f174a1e70c62966565a5c7af2ea6ff70de8c956c7190c03f171cc.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "historical-fire-wind",
+          "style": {
+            "data": {
+              "mode": "wind",
+              "reference": [
+                54,
+                46,
+                32,
+                59
+              ],
+              "center": [
+                16,
+                18
+              ],
+              "radius": 9.5,
+              "accent": false
+            },
+            "autoExtent": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "2f04fdc37ad8f9dbfd875dd303a8dc2ff14ba314e5717d1f53fbd7868b093c3b",
+        "imageSHA256": "0d0b421948b151933239bbcbebeac40600274bfe7c27dc7b1895a278f6e11caf"
+      }
+    }
+  }
+}

@@ -1,10 +1,10 @@
 # reaction
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/reaction/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/reaction/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `reaction` · **Reference source** `8543e6aef0b2-p006-f04-public-reaction62` · **Catalog anchor** `2a765d8d8e21-p008-255a436c06:1`
 
@@ -12,7 +12,7 @@ SynthLens: Visual Analytics for Facilitating Multi-Step Synthetic Route Design, 
 
 **Drawing source**  [SynthReactionGlyph.vue](SynthReactionGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -28,7 +28,7 @@ SynthLens: Visual Analytics for Facilitating Multi-Step Synthetic Route Design, 
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

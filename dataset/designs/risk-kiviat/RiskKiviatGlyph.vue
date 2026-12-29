@@ -9,7 +9,7 @@ const color = computed(() => riskKiviatColor(props.data));
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="患者属性与生存概率 Kiviat">
+  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="Patient attributes and survival probability Kiviat plot">
     <rect width="100%" height="100%" fill="white" />
     <path v-for="axis in axes" :key="`background-${axis.label}`" :d="axis.ticks" fill="none" stroke="#e5e5e5" stroke-width="1.4" />
     <polygon data-patient-profile :points="points" :fill="color" stroke="#202124" :stroke-width="data.radius * .009" />

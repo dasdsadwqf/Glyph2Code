@@ -7,7 +7,7 @@ const geometry = computed(() => welfareGeometry(props.data));
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="VisMatchmaker 分层福利">
+  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="VisMatchmaker hierarchical welfare">
     <rect width="100%" height="100%" fill="white" />
     <path v-for="arc in geometry.arcs" :key="`${arc.depth}-${arc.index}`"
           :data-welfare-level="arc.depth" :data-welfare-group="arc.index" :d="arc.path" :fill="arc.color" />

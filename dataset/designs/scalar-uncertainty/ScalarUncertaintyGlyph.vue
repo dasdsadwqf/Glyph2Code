@@ -10,7 +10,7 @@ const result = computed(() => {
   try {
     return { model: scalarUncertaintyGeometry(props.data), error: '' };
   } catch (error) {
-    return { model: null, error: error instanceof Error ? error.message : 'ScalarUncertainty 输入无效' };
+    return { model: null, error: error instanceof Error ? error.message : 'Invalid ScalarUncertainty input' };
   }
 });
 const model = computed(() => result.value.model);
@@ -19,14 +19,14 @@ const uniformRecord = computed(() => {
   return props.data.inputKind === 'record' && !!regions?.length && regions.every(region => region.fill === regions[0].fill);
 });
 const descriptions = {
-  'display-proxy': '论文图形的显示测量，原始分布未知',
-  unknown: '分布未知',
-  empty: '分布记录为空',
-  zero: '分布分量的权重均为零',
+  'display-proxy': 'Measured from the published figure. Original distribution unknown',
+  unknown: 'Unknown distribution',
+  empty: 'Empty distribution record',
+  zero: 'All distribution component weights are zero',
 } as const;
 const description = computed(() => {
   if (!model.value) return undefined;
-  if (model.value.state === 'known') return `${model.value.summary.components?.length} 个正权分量`;
+  if (model.value.state === 'known') return `${model.value.summary.components?.length} positive-weight components`;
   return descriptions[model.value.state];
 });
 
@@ -50,7 +50,7 @@ function markAttributes(region: ReturnType<typeof scalarUncertaintyGeometry>['re
 
 <template>
   <svg
-    v-if="model" :viewBox="model.viewBox.join(' ')" role="img" aria-label="ScalarUncertainty 分布 glyph"
+    v-if="model" :viewBox="model.viewBox.join(' ')" role="img" aria-label="ScalarUncertainty distribution glyph"
     :data-input-kind="data.inputKind" :data-scalar-mode="model.mode" :data-scalar-status="model.state"
     :data-scalar-record-id="model.recordId ?? undefined"
   >

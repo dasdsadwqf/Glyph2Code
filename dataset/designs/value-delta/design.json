@@ -1,0 +1,249 @@
+{
+  "designId": "value-delta",
+  "description": {
+    "label": "Value and difference symbols",
+    "checkedComponent": "ValueDeltaGlyph.vue",
+    "verifiedInstances": 24,
+    "semantics": {
+      "summary": "In a perception experiment, bar height or line inclination shows individual values in a pair or their difference directly.",
+      "entity": {
+        "evidence": "paper",
+        "text": "The low value, high value or difference between them in a stimulus for a relational perception experiment."
+      },
+      "fields": {
+        "mark.kind": {
+          "evidence": "paper",
+          "meaning": "Bar length or direction of an inclined line.",
+          "unit": null
+        },
+        "mark.scale": {
+          "evidence": "implementation",
+          "meaning": "Conversion factor from length to image coordinates in the redraw.",
+          "unit": "Display coordinates per stimulus unit"
+        },
+        "part": {
+          "evidence": "paper",
+          "meaning": "Individual low value, high value or explicit difference.",
+          "unit": null
+        },
+        "set": {
+          "evidence": "paper",
+          "meaning": "Groups A, B and C from the original table and the Preview group.",
+          "unit": null
+        },
+        "value": {
+          "evidence": "paper",
+          "meaning": "Stimulus values in Table 1, in units determined by the encoding. Use the printed differences for the Preview group.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Bar length and direction relative to the zero line",
+          "evidence": "implementation",
+          "fields": [
+            "value",
+            "mark.kind",
+            "mark.scale"
+          ],
+          "mapping": "Bar length represents the stimulus value. In the component, positive and negative values extend in opposite directions from the baseline."
+        },
+        {
+          "channel": "Line inclination",
+          "evidence": "paper",
+          "fields": [
+            "value",
+            "mark.kind"
+          ],
+          "mapping": "The stimulus value sets the line angle. The individual-value version shows the original stimulus angle and the difference version shows the angular difference directly."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Interpret values in axis-free stimuli according to the authors' display conventions. Current annotations cover bars and inclined lines.",
+          "role": "Other experimental conditions in the chart and uniform display size"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Measures of the Benefit of Direct Encoding of Data Deltas for Data Pair Relation Perception",
+          "page": 3,
+          "figure": "Table 1",
+          "pdfSha256": "33c4014b796f5e548eee2cbac8e6f21db4907936593cf835cf44623f5d3ab8a7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "value-delta",
+        "options": {
+          "plates": {
+            "bar": {
+              "viewBox": [
+                0,
+                0,
+                36,
+                128
+              ],
+              "left": 11.03,
+              "baseline": 64,
+              "width": 13.94,
+              "scale": 0.35,
+              "ink": "#040808",
+              "blurSigma": 0.52
+            },
+            "slope": {
+              "viewBox": [
+                0,
+                0,
+                28,
+                28
+              ],
+              "center": [
+                14,
+                14
+              ],
+              "length": 20.9,
+              "thickness": 3.57,
+              "ink": "#030606",
+              "blurSigma": 0.59
+            }
+          }
+        },
+        "example": {
+          "stimulus": {
+            "kind": "bar",
+            "start": 20,
+            "end": 60
+          }
+        },
+        "encoding": "Use the direct difference bar and sloped difference line in Table 1, with sign directions from §2. stimulus is an ordered pair of values. Compute delta = end - start. The bar extends between y=64 and y=64-0.35×delta. Positive differences point up, negative differences down and zero gives no visible bar. Use x=11.03 and fixed width 13.94. For the sloped line, take delta degrees as the signed inclination from horizontal, positive toward the upper right on screen. Center the line at [14,14] with length 20.9 and stroke width 3.57. At zero draw a horizontal line. For both layouts read the fixed canvas, ink color and filter settings from options.plates. Apply an sRGB Gaussian blur to the ink to approximate print sampling. Draw one difference mark and retain the blank space that fixes its position. Bar inputs are experimental display values. Line inputs are display values already converted to angles. Equal changes to both inputs leave the mark unchanged.",
+        "input": "{ \"stimulus\": { \"kind\": \"bar\"; \"start\": number; \"end\": number } | { \"kind\": \"slope\"; \"start\": number; \"end\": number } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { stimulus: { kind: 'bar' | 'slope'; start: number; end: number } }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Endpoint order determines sign. Use inclusive ranges 0–160 for bars and 0–89 for angles.\",\"fields\":{\"stimulus\":{\"type\":\"union\",\"variants\":[{\"fields\":{\"end\":{\"max\":160,\"min\":0,\"type\":\"number\"},\"kind\":{\"type\":\"enum\",\"values\":[\"bar\"]},\"start\":{\"max\":160,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"end\":{\"max\":89,\"min\":0,\"type\":\"number\"},\"kind\":{\"type\":\"enum\",\"values\":[\"slope\"]},\"start\":{\"max\":89,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"}]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Equal values give zero difference. The bar disappears and the line is horizontal.\"}},\"fields\":{\"stimulus\":{\"meaning\":\"Direct difference display mode with ordered start and end values.\",\"unit\":\"Bars use experimental display values and lines use precalibrated degrees.\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "stimulus": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "object",
+                "fields": {
+                  "kind": {
+                    "type": "enum",
+                    "values": [
+                      "bar"
+                    ]
+                  },
+                  "start": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 160
+                  },
+                  "end": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 160
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "kind": {
+                    "type": "enum",
+                    "values": [
+                      "slope"
+                    ]
+                  },
+                  "start": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 89
+                  },
+                  "end": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 89
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Endpoint order determines sign. Use inclusive ranges 0–160 for bars and 0–89 for angles.",
+        "states": {
+          "zero": "Equal values give zero difference. The bar disappears and the line is horizontal.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "33c4014b796f-p003-2aa5a2015b:1",
+        "referenceSource": {
+          "id": "33c4014b796f-p003-2aa5a2015b:17",
+          "paper": "Measures of the Benefit of Direct Encoding of Data Deltas for Data Pair Relation Perception",
+          "page": 3,
+          "figure": "Table 1",
+          "panel": "bar/difference"
+        },
+        "referenceRectangle": [
+          131,
+          186,
+          140,
+          196
+        ],
+        "bundle": "bundles/865fe15de3b6d201852add3f0b181a85c04dfadd7b37e8b3f4e6a6864e654307.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "value-delta",
+          "style": {
+            "plates": {
+              "bar": {
+                "viewBox": [
+                  0,
+                  0,
+                  36,
+                  128
+                ],
+                "left": 11.03,
+                "baseline": 64,
+                "width": 13.94,
+                "scale": 0.35,
+                "ink": "#040808",
+                "blurSigma": 0.52
+              },
+              "slope": {
+                "viewBox": [
+                  0,
+                  0,
+                  28,
+                  28
+                ],
+                "center": [
+                  14,
+                  14
+                ],
+                "length": 20.9,
+                "thickness": 3.57,
+                "ink": "#030606",
+                "blurSigma": 0.59
+              }
+            }
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "82dc432579f560a72274989e0aa45acf49c001b3ad5979f837175dcf45422644",
+        "imageSHA256": "2af949a7d933368135f4560b3ceb9d37dab7da9795192b0422847a7c0f4cf059"
+      }
+    }
+  }
+}

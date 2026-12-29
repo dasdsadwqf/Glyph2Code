@@ -1,0 +1,257 @@
+{
+  "designId": "crystal-ball-ring",
+  "description": {
+    "label": "CrystalBall · Temporal distribution ring",
+    "checkedComponent": "CrystalBallGlyph.vue",
+    "verifiedInstances": 27,
+    "semantics": {
+      "summary": "A map ring shows the date distribution of future events aggregated by location.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Events representing one location or a location aggregate at the current zoom level."
+      },
+      "fields": {
+        "count": {
+          "evidence": "observed",
+          "meaning": "Printed integer at the center, verified from the original figure. The text defines total tweet count explicitly for the flower glyph. What the integer in the center of the ring counts remains unconfirmed.",
+          "unit": "Displayed integer"
+        },
+        "muted": {
+          "evidence": "observed",
+          "meaning": "Faded state in the source figure.",
+          "unit": null
+        },
+        "panel": {
+          "evidence": "implementation",
+          "meaning": "Overview thumbnail or zoomed map palette.",
+          "unit": null
+        },
+        "sourceEvidence.originalDateRecords": {
+          "evidence": "unknown",
+          "meaning": "Original events at each location, counts by time bin, and what the central number counts.",
+          "unit": null
+        },
+        "start": {
+          "evidence": "observed",
+          "meaning": "Estimated display direction at the start of the printed ring.",
+          "unit": "Degrees"
+        },
+        "timing[].rank": {
+          "evidence": "paper",
+          "meaning": "The catalog labels five date bins from pale to dark blue as tomorrow, within one week, within two weeks, within 30 days and beyond 30 days. The intermediate cutoffs are unconfirmed. The task uses ordered color ranks.",
+          "unit": null
+        },
+        "timing[].weight": {
+          "evidence": "observed",
+          "meaning": "Relative angular width of each partition read from the figure.",
+          "unit": "Relative angular width"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Ring segment color scale",
+          "evidence": "paper",
+          "fields": [
+            "timing[].rank"
+          ],
+          "mapping": "Darker colors indicate events farther in the future."
+        },
+        {
+          "channel": "Angular span of ring segments",
+          "evidence": "observed",
+          "fields": [
+            "timing[].weight",
+            "start"
+          ],
+          "mapping": "Retain the printed angular shares of time categories. The component recomputes angles from normalized weights."
+        },
+        {
+          "channel": "Central number",
+          "evidence": "observed",
+          "fields": [
+            "count"
+          ],
+          "mapping": "Display the observed integer as text without inferring its meaning from angular shares."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The system map supplies geographic context. The legend explains ring colors. Separate event labels and tweet hover cards lie outside the ring.",
+          "role": "Base map, hover details, and color legend"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "Styling parameters for reproducing the original display conditions.",
+          "role": "Overview and zoom palettes and fading style"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "CrystalBall: A Visual Analytic System for Future Event Discovery and Analysis from Social Media Data",
+          "page": 1,
+          "figure": 1,
+          "pdfSha256": "4a32c239fda016cb3ffa6c25c7487ea74e7a83ce3dfa09ced56bac5b0de1a752"
+        },
+        {
+          "paper": "CrystalBall: A Visual Analytic System for Future Event Discovery and Analysis from Social Media Data",
+          "page": 6,
+          "figure": 7,
+          "pdfSha256": "4a32c239fda016cb3ffa6c25c7487ea74e7a83ce3dfa09ced56bac5b0de1a752"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "crystal-ball-ring",
+        "options": {
+          "kind": "ring",
+          "center": [
+            13.20324,
+            13.92159
+          ],
+          "radius": 12.61009,
+          "frame": [
+            28,
+            28
+          ],
+          "fontFamily": "Arial, sans-serif",
+          "fontWeight": 700,
+          "textFill": "#161616",
+          "innerRatio": 0.49286,
+          "palette": [
+            "#eef3ff",
+            "#bad7e7",
+            "#60afd7",
+            "#1284be",
+            "#00559d"
+          ],
+          "rimStroke": "#7485ba",
+          "rimWidth": 1,
+          "separatorStroke": "#7485ba",
+          "separatorWidth": 0.65,
+          "centerFill": "#d1d1d1",
+          "centerStroke": "#6878ae",
+          "centerStrokeWidth": 0.85,
+          "numberSize": 8.4
+        },
+        "example": {
+          "originDegrees": -90.0,
+          "label": 16,
+          "segments": [
+            {
+              "rank": 1,
+              "arcWeight": 1.0
+            }
+          ]
+        },
+        "encoding": "Figure 1(B) on p. 1, Figure 7 (left) on p. 6, and §6.2 of the paper. Map rings correspond to locations. Near-white to dark blue encodes how far in the future events occur. The text explicitly assigns near-white to the next day and dark blue to more than a month ahead. It does not specify all intermediate bins, the relationship between angles and statistics, or what the center number counts.\nDraw sectors in order at a fixed outer radius, advancing clockwise from originDegrees. Each spans 360°× arcWeight / total weight. Look up each rank in palette, from 0 near-white to 4 dark blue. Exact temporal thresholds for 1–3 are unknown. For one segment draw a full circle without spokes. For multiple segments draw thin dividing lines. Outline the entire perimeter, overlay the gray central disk, then draw the numeric label. Use options for the fixed canvas, center, inner and outer radii, font, stroke widths, and full palette. Colors reproduce observations from the printed figure. Exclude the background map, place names, other rings, and interaction marks. Use 1 to 5 distinct levels with weights from 0.025 to 1, in display order. Start angles range from −180 to 179 degrees. Restrict the central integer label to 1 through 99 to fit the small ring. Reject empty records, empty arrays, unknown values, and null.",
+        "input": "{ \"originDegrees\": number; \"label\": number; \"segments\": Array<{ \"rank\": number; \"arcWeight\": number }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { originDegrees: number; segments: { rank: number; arcWeight: number }[]; label: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply 1 to 5 distinct levels, weights from 0.025 to 1 and segments in display order. Start angles range from −180 to 179 degrees. The central integer label is limited to 1–99 to fit the small ring. Reject empty records, empty arrays, unknowns and null.\",\"fields\":{\"label\":{\"max\":99,\"min\":1,\"type\":\"integer\"},\"originDegrees\":{\"max\":179,\"min\":-180,\"type\":\"number\"},\"segments\":{\"items\":{\"fields\":{\"arcWeight\":{\"max\":1,\"min\":0.025,\"type\":\"number\"},\"rank\":{\"max\":4,\"min\":0,\"type\":\"integer\"}},\"type\":\"object\"},\"maxItems\":5,\"minItems\":1,\"type\":\"array\",\"uniqueBy\":[\"rank\"]}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Supply 1 to 5 distinct levels, weights from 0.025 to 1 and segments in display order. Start angles range from −180 to 179 degrees. The central integer label is limited to 1–99 to fit the small ring. Reject empty records, empty arrays, unknowns and null.\"}},\"fields\":{\"label\":{\"meaning\":\"Integer label shown at the center in the publication.\",\"unit\":\"Counted object unknown\"},\"originDegrees\":{\"meaning\":\"Visible start angle of the first segment.\",\"unit\":\"Degrees clockwise from screen right\"},\"segments\":{\"meaning\":\"Chronological color levels and relative weights of visible arc widths in clockwise order.\",\"unit\":\"Level and dimensionless arc weight\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "originDegrees": {
+            "type": "number",
+            "min": -180,
+            "max": 179
+          },
+          "label": {
+            "type": "integer",
+            "min": 1,
+            "max": 99
+          },
+          "segments": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "uniqueBy": [
+              "rank"
+            ],
+            "items": {
+              "type": "object",
+              "fields": {
+                "rank": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 4
+                },
+                "arcWeight": {
+                  "type": "number",
+                  "min": 0.025,
+                  "max": 1
+                }
+              }
+            }
+          }
+        },
+        "constraints": "Supply 1 to 5 distinct levels, weights from 0.025 to 1 and segments in display order. Start angles range from −180 to 179 degrees. The central integer label is limited to 1–99 to fit the small ring. Reject empty records, empty arrays, unknowns and null.",
+        "states": {
+          "zero": "Supply 1 to 5 distinct levels, weights from 0.025 to 1 and segments in display order. Start angles range from −180 to 179 degrees. The central integer label is limited to 1–99 to fit the small ring. Reject empty records, empty arrays, unknowns and null.",
+          "missing": "Reject.",
+          "empty": "Reject empty records.",
+          "null": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "4a32c239fda0-p001-07bf2884eb:1",
+        "referenceSource": {
+          "id": "4a32c239fda0-p001-07bf2884eb:1",
+          "paper": "CrystalBall: A Visual Analytic System for Future Event Discovery and Analysis from Social Media Data",
+          "page": 1,
+          "figure": 1,
+          "panel": "B"
+        },
+        "referenceRectangle": [
+          384,
+          210,
+          410,
+          236
+        ],
+        "bundle": "bundles/5da9720c29cc3ba76540614b1e24ede8a704dcdc874855552316ab4fb71c64c8.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "crystal-ball-ring",
+          "style": {},
+          "options": {
+            "kind": "ring",
+            "center": [
+              13.20324,
+              13.92159
+            ],
+            "radius": 12.61009,
+            "frame": [
+              28,
+              28
+            ],
+            "fontFamily": "Arial, sans-serif",
+            "fontWeight": 700,
+            "textFill": "#161616",
+            "innerRatio": 0.49286,
+            "palette": [
+              "#eef3ff",
+              "#bad7e7",
+              "#60afd7",
+              "#1284be",
+              "#00559d"
+            ],
+            "rimStroke": "#7485ba",
+            "rimWidth": 1,
+            "separatorStroke": "#7485ba",
+            "separatorWidth": 0.65,
+            "centerFill": "#d1d1d1",
+            "centerStroke": "#6878ae",
+            "centerStrokeWidth": 0.85,
+            "numberSize": 8.4
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "c60b34e49bcf352e66f08a9f2fc1e3dc7e61649c86b552be536372bd64e0a2f2",
+        "imageSHA256": "a8181359aa10979a9d0ad64a75929f07611ca960ec2aa8baf6abc10dc968cd70"
+      }
+    }
+  }
+}

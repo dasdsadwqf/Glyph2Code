@@ -108,7 +108,7 @@
       const canvas = Vue.ref();
       Vue.onMounted(() => paint(canvas.value, props.geometry));
       return () => Vue.h('canvas', {ref: canvas, width: scoringSize, height: scoringSize,
-        'aria-label': 'Serendip 主题统计圆及三条轮廓'});
+        'aria-label': 'Serendip topic statistics circle with three contours'});
     },
   };
 
@@ -118,7 +118,7 @@
     if (!Number.isFinite(meanRadius) || meanRadius < 4 || meanRadius > 51.5
         || !Array.isArray(contourRadii) || contourRadii.length !== 3
         || contourRadii.some((r, i) => !Number.isFinite(r) || r < 2 || r > 52 || (i > 0 && r < contourRadii[i - 1]))) {
-      throw Error('显示半径超出范围或轮廓顺序无效');
+      throw Error('Radius out of range or invalid contour order');
     }
     const displayRings = style.displayRings.map((ring, index) => ({...ring, radius:contourRadii[index]}));
     return {component: ScoredSerendipVisibleRadiusGlyph, props:{geometry:{

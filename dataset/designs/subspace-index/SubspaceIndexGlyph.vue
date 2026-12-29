@@ -15,7 +15,7 @@ const g=computed(()=>result.value.geometry)
 
 <template>
   <svg v-if="g" :viewBox="`0 0 ${g.frame.join(' ')}`" xmlns="http://www.w3.org/2000/svg" overflow="hidden"
-    role="img" aria-label="子空间维度索引 glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey" :data-subspace-count="g.count">
+    role="img" aria-label="Subspace dimension index glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey" :data-subspace-count="g.count">
     <rect :width="g.frame[0]" :height="g.frame[1]" fill="white" data-subspace-background="true" />
     <rect v-for="(p,i) of g.grid" :key="i" :x="p.bounds[0]" :y="p.bounds[1]" :width="p.bounds[2]" :height="p.bounds[3]"
       :fill="p.fill" data-subspace-grid="true" />

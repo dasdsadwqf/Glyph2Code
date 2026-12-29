@@ -31,7 +31,7 @@ const dash = (a: number, b: number) => `${a} ${b}`;
 
 <template>
   <svg v-if="shape && endpoint" :key="result.inputKind" :viewBox="`0 0 ${shape.frame.join(' ')}`"
-    role="img" aria-label="ParetoTracker 进化操作 glyph" :data-input-kind="result.inputKind"
+    role="img" aria-label="ParetoTracker evolutionary operation glyph" :data-input-kind="result.inputKind"
     :data-operation="shape.kind">
     <defs>
       <clipPath :id="`${id}-plate`">

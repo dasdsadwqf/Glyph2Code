@@ -1,18 +1,18 @@
 # meta-burger-nutrient
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/meta-burger-nutrient/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/meta-burger-nutrient/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `meta-burger-nutrient` · **Catalog anchor** `edf2b597bc53-p008-1567f4ed28:1`
 
-MetaGlyph: Automatic Generation of Metaphoric Glyph-based Visualization, p. 8, Fig. 6, panel 生成示例第 1 行第 1 列
+MetaGlyph: Automatic Generation of Metaphoric Glyph-based Visualization, p. 8, Fig. 6, panel generated example row 1, column 1
 
 **Drawing source**  [MetaNutrientAnchored.vue](MetaNutrientAnchored.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -28,7 +28,7 @@ MetaGlyph: Automatic Generation of Metaphoric Glyph-based Visualization, p. 8, F
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

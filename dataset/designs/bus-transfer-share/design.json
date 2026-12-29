@@ -1,0 +1,345 @@
+{
+  "designId": "bus-transfer-share",
+  "description": {
+    "label": "Transit transfer shares",
+    "checkedComponent": "BusTransferShareGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "A highlighted sector in a small pie shows one route’s share of inbound or outbound transfers.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A transfer route paired with the focus route at the selected station."
+      },
+      "fields": {
+        "data.display.sweepDegrees": {
+          "evidence": "observed",
+          "meaning": "Sweep of the highlighted sector from the PDF illustration’s vector mask.",
+          "unit": "Degrees"
+        },
+        "data.record.direction": {
+          "evidence": "paper",
+          "meaning": "Transfer to or from the focus route. Direction selects the observed population and color scheme.",
+          "unit": null
+        },
+        "data.record.flow.routeTransfers": {
+          "evidence": "paper",
+          "meaning": "Transfer count for this route in the specified direction. The original illustration gives no counts.",
+          "unit": "Passenger trips"
+        },
+        "data.record.flow.share": {
+          "evidence": "paper",
+          "meaning": "Route share in the specified transfer pool, optionally supplied as a normalized value.",
+          "unit": "Proportion"
+        },
+        "data.record.flow.totalTransfers": {
+          "evidence": "paper",
+          "meaning": "Total transfers at the same station for the same focus route and direction. The source gives no denominator.",
+          "unit": "Passenger trips"
+        },
+        "data.record.route": {
+          "evidence": "paper",
+          "meaning": "Transfer route name. The source lists Route #a or Route #b.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Angular fraction of highlighted sector",
+          "evidence": "paper",
+          "fields": [
+            "data.record.flow.share",
+            "data.record.flow.routeTransfers",
+            "data.record.flow.totalTransfers"
+          ],
+          "mapping": "Supply the share directly or divide this route’s transfer count by all transfers in the same direction."
+        },
+        {
+          "channel": "Color grouping",
+          "evidence": "inferred",
+          "fields": [
+            "data.record.direction"
+          ],
+          "mapping": "Pies in one transfer pool share a color family. The orange source branch indicates transfers after alighting. Green for incoming transfers is inferred from the analysis panel."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Route list and expanded branch context. The original fixed box retains partial outlines along the edges.",
+          "role": "Horizontal connectors and dashed gray frame"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Towards Better Bus Networks: A Visual Analytics Approach",
+          "page": 6,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "bus-transfer-share",
+        "propsType": "{ record: { \"route\": \"Route #a\"; \"direction\": \"outgoing\"; \"flow\": { \"kind\": \"ratio\"; \"share\": number } | { \"kind\": \"counts\"; \"routeTransfers\": number; \"totalTransfers\": number } | { \"kind\": \"counts\"; \"routeTransfers\": 0; \"totalTransfers\": number } }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "route": "Route #a",
+            "direction": "outgoing",
+            "flow": {
+              "kind": "ratio",
+              "share": 0.3512683501519678
+            }
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Fix the outbound direction and route label. Accept either a share in [0,1] or counts with numerator at most the positive denominator.",
+          "fields": {
+            "record": {
+              "fields": {
+                "direction": {
+                  "type": "enum",
+                  "values": [
+                    "outgoing"
+                  ]
+                },
+                "flow": {
+                  "type": "union",
+                  "variants": [
+                    {
+                      "fields": {
+                        "kind": {
+                          "type": "enum",
+                          "values": [
+                            "ratio"
+                          ]
+                        },
+                        "share": {
+                          "max": 1,
+                          "min": 0,
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    {
+                      "fields": {
+                        "kind": {
+                          "type": "enum",
+                          "values": [
+                            "counts"
+                          ]
+                        },
+                        "routeTransfers": {
+                          "max": 100,
+                          "min": 1,
+                          "type": "integer"
+                        },
+                        "totalTransfers": {
+                          "max": 100,
+                          "min": 1,
+                          "type": "integer"
+                        }
+                      },
+                      "orderedKeys": [
+                        "routeTransfers",
+                        "totalTransfers"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "fields": {
+                        "kind": {
+                          "type": "enum",
+                          "values": [
+                            "counts"
+                          ]
+                        },
+                        "routeTransfers": {
+                          "type": "enum",
+                          "values": [
+                            0
+                          ]
+                        },
+                        "totalTransfers": {
+                          "max": 100,
+                          "min": 1,
+                          "type": "integer"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                },
+                "route": {
+                  "type": "enum",
+                  "values": [
+                    "Route #a"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Reject.",
+            "missing": "Reject.",
+            "null": "Reject.",
+            "zero": "Draw only the pale background disk."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Fix the outbound pool and route from Figure 4E. Use flow to supply either the share or route and total pool counts.",
+            "unit": "Passenger trips, ratios from 0 to 1 and categories"
+          }
+        },
+        "encoding": "Center a circle of radius 21.45 at (30,27.5) in a white 60×55 viewport. If flow.kind=counts, compute the fraction as routeTransfers/totalTransfers. Otherwise use share directly. Starting at the left (180°), sweep clockwise on screen through 360°×fraction in solid #ffd078. Use #ffebcc for the remainder. At fraction 0 show only the pale disk and at 1 fill the entire disk with the darker color. Use the route label only for the accessibility description. Omit external connectors and the dashed selection region.\nScope. Transfer share of Route #a on the orange alighting branch in Figure 4E, with fixed center and outbound pool color. The two PDF marks belonging to the glyph were recovered separately. Connectors, the surrounding frame, and route table text are panel context. The public fraction comes from the published sector angle. Actual counts and denominator are unknown. Use the count input mode only for separately supplied independent inputs."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "route": {
+                "type": "enum",
+                "values": [
+                  "Route #a"
+                ]
+              },
+              "direction": {
+                "type": "enum",
+                "values": [
+                  "outgoing"
+                ]
+              },
+              "flow": {
+                "type": "union",
+                "variants": [
+                  {
+                    "type": "object",
+                    "fields": {
+                      "kind": {
+                        "type": "enum",
+                        "values": [
+                          "ratio"
+                        ]
+                      },
+                      "share": {
+                        "type": "number",
+                        "min": 0,
+                        "max": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "kind": {
+                        "type": "enum",
+                        "values": [
+                          "counts"
+                        ]
+                      },
+                      "routeTransfers": {
+                        "type": "integer",
+                        "min": 1,
+                        "max": 100
+                      },
+                      "totalTransfers": {
+                        "type": "integer",
+                        "min": 1,
+                        "max": 100
+                      }
+                    },
+                    "orderedKeys": [
+                      "routeTransfers",
+                      "totalTransfers"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "fields": {
+                      "kind": {
+                        "type": "enum",
+                        "values": [
+                          "counts"
+                        ]
+                      },
+                      "routeTransfers": {
+                        "type": "enum",
+                        "values": [
+                          0
+                        ]
+                      },
+                      "totalTransfers": {
+                        "type": "integer",
+                        "min": 1,
+                        "max": 100
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "constraints": "Fix the outbound direction and route label. Accept either a share in [0,1] or counts with numerator at most the positive denominator.",
+        "states": {
+          "zero": "Draw only the pale background disk.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "af60248f8ee7-p006-354d2b0ed2:1",
+        "referenceSource": {
+          "id": "af60248f8ee7-p006-354d2b0ed2:1",
+          "paper": "Towards Better Bus Networks: A Visual Analytics Approach",
+          "page": 6,
+          "figure": 4,
+          "panel": "E"
+        },
+        "referenceRectangle": [
+          392,
+          176,
+          429,
+          210
+        ],
+        "bundle": "bundles/c30e3788124977d961674c33cd5a3e319d91eaa5915bfb2590f35cdebf59eae4.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "bus-transfer-share",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "frame": [
+                60,
+                55
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "2e8b5e5f32d48db72a1cb31eb8d7ad690d6b4eb80fab770621465f63a8e2c82f",
+        "imageSHA256": "938f4c273fa4ee7e46925177a71856dd33813ac08ce8cad667504f16dc7c03e3",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

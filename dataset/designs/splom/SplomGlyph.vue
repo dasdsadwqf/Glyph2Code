@@ -17,7 +17,7 @@ const fill = computed(() => {
 </script>
 
 <template>
-  <svg viewBox="0 0 2 2" role="img" aria-label="Glyph SPLOM 逻辑依赖 glyph" shape-rendering="crispEdges">
+  <svg viewBox="0 0 2 2" role="img" aria-label="Glyph SPLOM logical dependency glyph" shape-rendering="crispEdges">
     <rect width="2" height="2" fill="white" />
     <template v-for="([x, y], i) in positions" :key="i">
       <rect v-if="style.mask[i] === '1'" :x="x" :y="y" width="1" height="1"

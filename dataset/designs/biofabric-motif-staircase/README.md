@@ -1,10 +1,10 @@
 # biofabric-motif-staircase
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/biofabric-motif-staircase/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/biofabric-motif-staircase/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `biofabric-motif-staircase` · **Reference source** `592664da96b2-p009-f14-left-karate-head-5` · **Catalog anchor** `6c6cebf05c99-p001-21a8659677:6`
 
@@ -12,7 +12,7 @@ Motif Simplification for BioFabric Network Visualizations: Improving Pattern Rec
 
 **Drawing source**  [PublishedBioFabricStaircaseGlyph.vue](PublishedBioFabricStaircaseGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -42,7 +42,7 @@ Motif Simplification for BioFabric Network Visualizations: Improving Pattern Rec
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

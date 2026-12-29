@@ -1,6 +1,8 @@
 """Protocol boundary tests. No browser or installed packs required."""
 import json
 import unittest
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
 import protocol as p
 from sampling.regenerate import sample
@@ -15,6 +17,35 @@ class ProtocolTests(unittest.TestCase):
                 p.generation_files('C')
         with self.assertRaises(ValueError):
             p.generation_files('eye-flower')
+
+    def test_language_boundary(self):
+        for name in p.tasks:
+            with self.subTest(name=name):
+                packet = p.contract(name)
+                self.assertEqual(packet['design'], name)
+                self.assertNotRegex(json.dumps(packet, ensure_ascii=False), r'[\u3400-\u9fff]')
+                if 'input' in packet:
+                    json.loads(packet['input'].split('Field definitions and legal input domain: ', 1)[1])
+                if p.settings(name)['localAssets']:
+                    with self.assertRaises(ValueError):
+                        p.generation_files(name)
+                    continue
+                files = p.generation_files(name)
+                self.assertEqual(list(files), ['contract.json', 'example.png'])
+                self.assertEqual(json.loads(files['contract.json']), packet)
+
+    def test_reject_mixed_label_sets(self):
+        from sampling import materialize as m
+        with tempfile.TemporaryDirectory() as work:
+            dest = Path(work)
+            names = list(m.ALIASES)
+            for name in names:
+                (dest / (name+'.json')).write_text(json.dumps(list(m.ALIASES[name].values())), 'utf8')
+            self.assertFalse(m.archive_labels(dest))
+            first = names[0]
+            (dest / (first+'.json')).write_text(json.dumps(list(m.ALIASES[first]), ensure_ascii=False), 'utf8')
+            with self.assertRaisesRegex(ValueError, 'Mixed'):
+                m.archive_labels(dest)
 
     def test_draws(self):
         d = p.domain('C')

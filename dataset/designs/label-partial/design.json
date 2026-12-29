@@ -1,0 +1,203 @@
+{
+  "designId": "label-partial",
+  "description": {
+    "label": "Multilabel glyph · Partial fill",
+    "checkedComponent": "RadialLabelsGlyph.vue",
+    "verifiedInstances": 32,
+    "semantics": {
+      "summary": "Fixed sectors show partial fills for multiple labels of one instance.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One image instance with multiple candidate labels."
+      },
+      "fields": {
+        "colors[]": {
+          "evidence": "paper",
+          "meaning": "Consistent label color across the view. The component defaults to gray when omitted.",
+          "unit": null
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Select full fill, continuous radial fill or rounding to five segments.",
+          "unit": null
+        },
+        "values[]": {
+          "evidence": "observed",
+          "meaning": "Label association states or 0–1 probabilities in sector order. Original crops use display fractions recovered from the figure.",
+          "unit": "Dimensionless"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "fill",
+          "evidence": "paper",
+          "fields": [
+            "values[]",
+            "mode"
+          ],
+          "mapping": "Map probability linearly to radial sector length."
+        },
+        {
+          "channel": "color",
+          "evidence": "paper",
+          "fields": [
+            "colors[]"
+          ],
+          "mapping": "Color and fixed sector position distinguish labels."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Black outlines and spokes divide sectors. Gray lines mark 0.2 intervals in the segmented version.",
+          "role": "guide"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "The category legend and object cluster positions provide separate reading context.",
+          "role": "context"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Instance-Centric Visualization of Probabilistic Multi-Label Data",
+          "page": 1,
+          "figure": 1
+        },
+        {
+          "paper": "Instance-Centric Visualization of Probabilistic Multi-Label Data",
+          "page": 3,
+          "figure": 3
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "label-partial",
+        "options": {
+          "colors": [
+            null,
+            null,
+            "#e15759",
+            "#fabfd2",
+            "#a0cbe8",
+            null,
+            null,
+            "#b07aa1",
+            null,
+            null,
+            null,
+            "#d4a6c8",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "example": {
+          "values": [
+            0.0,
+            0.0,
+            0.13657,
+            0.45546,
+            0.4733,
+            0.0,
+            0.0,
+            0.17622,
+            0.0,
+            0.0,
+            0.0,
+            0.89591,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "encoding": "An image instance with multiple candidate labels.\nSet the triangle radius to 46p. p encodes the radius fraction, so filled area varies with the square of p.\nUse a 100×100 frame centered at (50,50). Divide the full circle into 19 equal angular slots clockwise from the top. Draw the outline and dividers in #222 at width 1. Use each label's corresponding option color, substituting #777777 for null palette entries.\nScope. Each of the 19 slots in Fig. 1(b) extends linearly outward from the center independently. The public example uses verified lengths and colors from the figure. Original predicted probabilities are unknown.",
+        "input": "{ \"values\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Exactly 19 independent probabilities. No requirement to sum to 1.\",\"fields\":{\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":19,\"minItems\":19,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero-probability slots have no fill. The fixed grid remains visible.\"}},\"fields\":{\"values\":{\"meaning\":\"19 probabilities in fixed label order\",\"unit\":\"Probability\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            },
+            "minItems": 19,
+            "maxItems": 19
+          }
+        },
+        "constraints": "Exactly 19 independent probabilities. No requirement to sum to 1.",
+        "states": {
+          "zero": "Zero-probability slots have no fill. The fixed grid remains visible.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f8996ff3087f-p001-afd49536b2:4",
+        "referenceSource": {
+          "id": "f8996ff3087f-p001-afd49536b2:4",
+          "paper": "Instance-Centric Visualization of Probabilistic Multi-Label Data",
+          "page": 1,
+          "figure": 1,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          618,
+          19,
+          671,
+          72
+        ],
+        "bundle": "bundles/d94dce9bf09bcfeaa32d26764049d6e22a218a72c61d83128921eb5d39f75987.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "label-partial",
+          "style": {
+            "variant": "partial"
+          },
+          "options": {
+            "colors": [
+              null,
+              null,
+              "#e15759",
+              "#fabfd2",
+              "#a0cbe8",
+              null,
+              null,
+              "#b07aa1",
+              null,
+              null,
+              null,
+              "#d4a6c8",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "aad7b61b2ac7a878152ceb5ad5c6c8de6c5917a2e6ed805fb17d3b0f5ae0e4ce",
+        "imageSHA256": "dc1262d5ce80d5baf4bf3be65037359b128df09afa2aff3ace3a562082a5862d"
+      }
+    }
+  }
+}

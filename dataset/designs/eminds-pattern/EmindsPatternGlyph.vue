@@ -3,7 +3,7 @@ import{computed}from'vue';import{emindsGeometry,type EmindsData}from'./eminds-pa
 </script>
 <template>
  <p v-if="result.error" role="status">{{result.error}}</p>
- <svg v-else-if="result.g" :viewBox="result.g.viewBox.join(' ')" role="img" aria-label="EMINDS 阶段模式节点 glyph" :data-status="result.g.status">
+ <svg v-else-if="result.g" :viewBox="result.g.viewBox.join(' ')" role="img" aria-label="EMINDS phase pattern node glyph" :data-status="result.g.status">
   <rect :x="result.g.viewBox[0]" :y="result.g.viewBox[1]" :width="result.g.viewBox[2]" :height="result.g.viewBox[3]" :fill="data.style.background"/>
   <rect :x="result.g.panel[0]" :y="result.g.panel[1]" :width="result.g.panel[2]" :height="result.g.panel[3]" :fill="data.style.panelBackground" :stroke="data.style.outline?data.style.stroke:'none'" :stroke-width="data.style.strokeWidth" data-node-panel/>
   <g v-for="c in result.g.cells" :key="c.id" :data-pattern="c.patternId" :data-stage="c.stage">

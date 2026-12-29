@@ -1,0 +1,559 @@
+{
+  "designId": "riseer-importance",
+  "description": {
+    "label": "RISeer · Feature contributions",
+    "checkedComponent": "RiSeerImportanceGlyph.vue",
+    "verifiedInstances": 4,
+    "semantics": {
+      "summary": "A local summary pairs predicted and observed business registration curves with signed feature contributions.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Predicted registrations and corresponding feature contributions for one period or a set of consecutive periods."
+      },
+      "fields": {
+        "display.stacks": {
+          "evidence": "observed",
+          "meaning": "Displayed slopes, colors and line geometry of each stack in the target window.",
+          "unit": null
+        },
+        "options.importancePixelsPerUnit": {
+          "evidence": "implementation",
+          "meaning": "Explicit scale the component uses to convert contribution magnitude to pixel height.",
+          "unit": null
+        },
+        "originalRegistrationAndShapValues": {
+          "evidence": "unknown",
+          "meaning": "Original registration counts, exact SHAP values, model parameters and actual time series.",
+          "unit": null
+        },
+        "records[].actual": {
+          "evidence": "paper",
+          "meaning": "Observed business registrations.",
+          "unit": "Businesses"
+        },
+        "records[].features[].feature": {
+          "evidence": "paper",
+          "meaning": "Feature category.",
+          "unit": null
+        },
+        "records[].features[].value": {
+          "evidence": "paper",
+          "meaning": "Signed feature contribution to the prediction, measured by SHAP in the paper.",
+          "unit": null
+        },
+        "records[].prediction": {
+          "evidence": "paper",
+          "meaning": "Predicted business registrations.",
+          "unit": "Businesses"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Two registration count lines",
+          "evidence": "paper",
+          "fields": [
+            "records[].prediction",
+            "records[].actual"
+          ],
+          "mapping": "The solid black line represents predictions and the dotted line observations."
+        },
+        {
+          "channel": "Colored stacks and placement on opposite sides",
+          "evidence": "paper",
+          "fields": [
+            "records[].features[].feature",
+            "records[].features[].value",
+            "options.importancePixelsPerUnit"
+          ],
+          "mapping": "Color distinguishes features, side preserves the contribution sign and band thickness encodes magnitude."
+        },
+        {
+          "channel": "Existing observed geometry",
+          "evidence": "observed",
+          "fields": [
+            "display.stacks"
+          ],
+          "mapping": "The fixed window retains visible contribution bands and line segments. Leave unknown source values explicitly blank."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Screenshots may contain magnification indicators, selection boxes or adjacent stacks. Retain them as associated context.",
+          "role": "Magnification marks and selection borders"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "RISeer: Inspecting the Status and Dynamics of Regional Industrial Structure via Visual Analytics",
+          "page": 5,
+          "figure": 2,
+          "pdfSha256": "d7b8f5a8cb10ffd3b21e3a8e22a7fdffa0269f2fd829333dfba834d905fd18d7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "riseer-importance",
+        "propsType": "{ record: { \"predictionY\": number; \"actualY\": number | null; \"features\": { \"year\": number | null; \"month\": number | null; \"classification\": number | null; \"enterprise-state\": number | null; \"enterprise-property\": number | null; \"registered-capital\": number | null; \"credit-rating\": number | null } } | { \"predictionY\": number; \"actualY\": number | null; \"features\": { \"year\": number | null; \"month\": number | null; \"classification\": number | null; \"enterprise-state\": number | null; \"enterprise-property\": number | null; \"registered-capital\": number | null; \"credit-rating\": number | null } }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "predictionY": 69.52987012987013,
+            "actualY": 35.54031209362809,
+            "features": {
+              "year": -18.03026333989908,
+              "month": -17.85349605225301,
+              "classification": -18.03026333989908,
+              "enterprise-state": 17.85349605225301,
+              "enterprise-property": 17.85349605225301,
+              "registered-capital": 17.85349605225301,
+              "credit-rating": 17.85349605225301
+            }
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Use one domain per contribution set. In the illustrated domain the first three lie in [−19,0], the last four in [0,19] and predicted Y≤72. In the mixed-sign domain all seven lie in [−6,6] and predicted Y in [70,91].",
+          "fields": {
+            "record": {
+              "type": "union",
+              "variants": [
+                {
+                  "fields": {
+                    "actualY": {
+                      "max": 140,
+                      "min": 12,
+                      "nullable": true,
+                      "type": "number"
+                    },
+                    "features": {
+                      "fields": {
+                        "classification": {
+                          "max": 0,
+                          "min": -19,
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "credit-rating": {
+                          "max": 19,
+                          "min": 0,
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "enterprise-property": {
+                          "max": 19,
+                          "min": 0,
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "enterprise-state": {
+                          "max": 19,
+                          "min": 0,
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "month": {
+                          "max": 0,
+                          "min": -19,
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "registered-capital": {
+                          "max": 19,
+                          "min": 0,
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "year": {
+                          "max": 0,
+                          "min": -19,
+                          "nullable": true,
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "predictionY": {
+                      "max": 72,
+                      "min": 68,
+                      "nullable": false,
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "fields": {
+                    "actualY": {
+                      "max": 140,
+                      "min": 12,
+                      "nullable": true,
+                      "type": "number"
+                    },
+                    "features": {
+                      "fields": {
+                        "classification": {
+                          "max": 6,
+                          "min": -6,
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "credit-rating": {
+                          "max": 6,
+                          "min": -6,
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "enterprise-property": {
+                          "max": 6,
+                          "min": -6,
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "enterprise-state": {
+                          "max": 6,
+                          "min": -6,
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "month": {
+                          "max": 6,
+                          "min": -6,
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "registered-capital": {
+                          "max": 6,
+                          "min": -6,
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "year": {
+                          "max": 6,
+                          "min": -6,
+                          "nullable": true,
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "predictionY": {
+                      "max": 91,
+                      "min": 70,
+                      "nullable": false,
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "If all seven entries are zero or missing, show only value lines.",
+            "missing": "Require the prediction and all seven feature fields.",
+            "null": "Omit bands for missing contributions and the dashed line for missing actual values.",
+            "zero": "0 gives no color band."
+          }
+        },
+        "fields": {
+          "record.actualY": {
+            "meaning": "Position of the dashed actual registration count line, increasing downward",
+            "unit": "SVG display units"
+          },
+          "record.features.classification": {
+            "meaning": "Signed normalized contribution of enterprise category",
+            "unit": "SVG display units for band height"
+          },
+          "record.features.credit-rating": {
+            "meaning": "Signed normalized contribution of credit rating",
+            "unit": "SVG display units for band height"
+          },
+          "record.features.enterprise-property": {
+            "meaning": "Signed normalized display contribution of the nature of the enterprise",
+            "unit": "SVG display units for band height"
+          },
+          "record.features.enterprise-state": {
+            "meaning": "Signed normalized contribution of enterprise status",
+            "unit": "SVG display units for band height"
+          },
+          "record.features.month": {
+            "meaning": "Signed normalized contribution of month",
+            "unit": "SVG display units for band height"
+          },
+          "record.features.registered-capital": {
+            "meaning": "Signed normalized contribution of registered capital",
+            "unit": "SVG display units for band height"
+          },
+          "record.features.year": {
+            "meaning": "Signed normalized contribution of year",
+            "unit": "SVG display units for band height"
+          },
+          "record.predictionY": {
+            "meaning": "Baseline of the solid line and stacked bands, increasing downward",
+            "unit": "SVG display units"
+          }
+        },
+        "encoding": "Use a white background and viewBox 0 0 168 161. Vertical values are already display coordinates measured downward from the top. Bands start at x=48.633071, have width 48.787931 and are separated by 3.623729. The fixed top-to-bottom order and colors are year #65c2a7, month #fd8e61, enterprise category #8ea1cb, enterprise status #e78ac3, enterprise type #a5d855, registered capital #e5c395 and credit rating #ffd930. Filter separately for the two sides, preserving relative order. Each band's height is the absolute contribution. Negative bands extend upward from the prediction line, with the nearest lower edge 1.123403 from the line. Positive bands extend downward, with the nearest upper edge 2.411943 from the line. Omit zero and null contributions without leaving empty slots. Draw the black lines after the bands, with stroke width 3.005044. The solid prediction line spans x=[0.198675,158.052380]. The dashed observation line consists of six fixed segments spanning x intervals [0.728979,18.582533], [30.779516,48.633071], [60.830053,78.683608], [90.880591,108.734145], [120.931128,138.784683] and [150.981665,158.759452]. If the lines share a height, the solid prediction line covers the overlapping dashes. Only the bands and two reference lines are within the annotation.\nScope. Evaluate only the individual explanatory illustration on the right of Fig. 2. Section 6.2 specifies the solid prediction line, dashed observation line and seven normalized SHAP contributions. Negative features appear above the prediction and positive ones below. Retain the within-side order and fixed spacing from the framed illustration. Public inputs were read from visible positions and bar heights. Original enterprise registration values, raw SHAP values, normalization denominator and time labels are unknown. Hidden comparisons vary only display quantities and make no claim to reconstruct the source data or a continuous time series."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "object",
+                "fields": {
+                  "predictionY": {
+                    "type": "number",
+                    "min": 68,
+                    "max": 72,
+                    "nullable": false
+                  },
+                  "actualY": {
+                    "type": "number",
+                    "min": 12,
+                    "max": 140,
+                    "nullable": true
+                  },
+                  "features": {
+                    "type": "object",
+                    "fields": {
+                      "year": {
+                        "type": "number",
+                        "min": -19,
+                        "max": 0,
+                        "nullable": true
+                      },
+                      "month": {
+                        "type": "number",
+                        "min": -19,
+                        "max": 0,
+                        "nullable": true
+                      },
+                      "classification": {
+                        "type": "number",
+                        "min": -19,
+                        "max": 0,
+                        "nullable": true
+                      },
+                      "enterprise-state": {
+                        "type": "number",
+                        "min": 0,
+                        "max": 19,
+                        "nullable": true
+                      },
+                      "enterprise-property": {
+                        "type": "number",
+                        "min": 0,
+                        "max": 19,
+                        "nullable": true
+                      },
+                      "registered-capital": {
+                        "type": "number",
+                        "min": 0,
+                        "max": 19,
+                        "nullable": true
+                      },
+                      "credit-rating": {
+                        "type": "number",
+                        "min": 0,
+                        "max": 19,
+                        "nullable": true
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "predictionY": {
+                    "type": "number",
+                    "min": 70,
+                    "max": 91,
+                    "nullable": false
+                  },
+                  "actualY": {
+                    "type": "number",
+                    "min": 12,
+                    "max": 140,
+                    "nullable": true
+                  },
+                  "features": {
+                    "type": "object",
+                    "fields": {
+                      "year": {
+                        "type": "number",
+                        "min": -6,
+                        "max": 6,
+                        "nullable": true
+                      },
+                      "month": {
+                        "type": "number",
+                        "min": -6,
+                        "max": 6,
+                        "nullable": true
+                      },
+                      "classification": {
+                        "type": "number",
+                        "min": -6,
+                        "max": 6,
+                        "nullable": true
+                      },
+                      "enterprise-state": {
+                        "type": "number",
+                        "min": -6,
+                        "max": 6,
+                        "nullable": true
+                      },
+                      "enterprise-property": {
+                        "type": "number",
+                        "min": -6,
+                        "max": 6,
+                        "nullable": true
+                      },
+                      "registered-capital": {
+                        "type": "number",
+                        "min": -6,
+                        "max": 6,
+                        "nullable": true
+                      },
+                      "credit-rating": {
+                        "type": "number",
+                        "min": -6,
+                        "max": 6,
+                        "nullable": true
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Use one domain per contribution set. In the illustrated domain the first three lie in [−19,0], the last four in [0,19] and predicted Y≤72. In the mixed-sign domain all seven lie in [−6,6] and predicted Y in [70,91].",
+        "states": {
+          "zero": "0 gives no color band.",
+          "null": "Omit bands for missing contributions and the dashed line for missing actual values.",
+          "missing": "Require the prediction and all seven feature fields.",
+          "empty": "If all seven entries are zero or missing, show only value lines."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "d7b8f5a8cb10-p005-661d0285d9:1",
+        "referenceSource": {
+          "id": "d7b8f5a8cb10-p005-661d0285d9:1",
+          "paper": "RISeer: Inspecting the Status and Dynamics of Regional Industrial Structure via Visual Analytics",
+          "page": 5,
+          "figure": 2
+        },
+        "referenceRectangle": [
+          1001.238,
+          58.123,
+          1105.398,
+          157.794
+        ],
+        "bundle": "bundles/29f2c9ab86c21eff4022eb5eb68815c64728f9d625dbbe8deb83195e6a8823d2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "riseer-importance",
+          "style": {
+            "order": [
+              {
+                "feature": "year",
+                "color": "#65c2a7"
+              },
+              {
+                "feature": "month",
+                "color": "#fd8e61"
+              },
+              {
+                "feature": "classification",
+                "color": "#8ea1cb"
+              },
+              {
+                "feature": "enterprise-state",
+                "color": "#e78ac3"
+              },
+              {
+                "feature": "enterprise-property",
+                "color": "#a5d855"
+              },
+              {
+                "feature": "registered-capital",
+                "color": "#e5c395"
+              },
+              {
+                "feature": "credit-rating",
+                "color": "#ffd930"
+              }
+            ],
+            "frame": [
+              168,
+              161
+            ],
+            "band": {
+              "x": 48.633070670244706,
+              "width": 48.787931212038075,
+              "gap": 3.623729396744423,
+              "firstAbove": 1.1234032389352813,
+              "firstBelow": 2.411942513986107
+            },
+            "line": {
+              "solid": [
+                0.19867519162721692,
+                158.05238016390967
+              ],
+              "dashes": [
+                [
+                  0.7289787917582089,
+                  18.582533329496755
+                ],
+                [
+                  30.77951613250616,
+                  48.633070670244706
+                ],
+                [
+                  60.83005347325411,
+                  78.68360801099266
+                ],
+                [
+                  90.88059081400229,
+                  108.73414535174084
+                ],
+                [
+                  120.93112815475024,
+                  138.7846826924888
+                ],
+                [
+                  150.98166549549842,
+                  158.75945163075085
+                ]
+              ],
+              "width": 3.00504388998318
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "e9be250b1e1cd42eaad33b621bfefc108cd054ab595d05341391670808421fb8",
+        "imageSHA256": "313788a3154fe82cfc6b0170b20421e94d8fa9c8746bc4c139d4a62c3be092c9",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

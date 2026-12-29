@@ -74,21 +74,21 @@ const tone={true:'#2f4554',false:'#bc5555',unknown:'#a2a2a2'};
 
 function readRecord(value:unknown):ShortcutLensRecord {
   const r=value as ShortcutLensRecord|null;
-  if(!r||!count(r.coverage)||!ratio(r.productivity))throw Error('覆盖数量及产出率须为非负整数和 0 到 1 的比例，允许 null');
+  if(!r||!count(r.coverage)||!ratio(r.productivity))throw Error('Coverage count must be a nonnegative integer and yield a fraction from 0 to 1. Null is allowed');
   if(r.kind==='statistics'){
-    if(r.prediction!==null&&r.prediction!=='true'&&r.prediction!=='false')throw Error('预测标签须为 true、false 或 null');
+    if(r.prediction!==null&&r.prediction!=='true'&&r.prediction!=='false')throw Error('Prediction label must be true, false or null');
     return {kind:r.kind,coverage:r.coverage,productivity:r.productivity,prediction:r.prediction};
   }
   if(r.kind!=='template'||(r.selected!==null&&typeof r.selected!=='boolean')||
     r.slots!==null&&(!Array.isArray(r.slots)||r.slots.length>32||!Array.from(r.slots).every(t=>t===null||
-      t&&word(t.word)&&word(t.pos)&&count(t.aggregateCount))))throw Error('模板须提供词、词性、聚合数量或明确的通配位置');
+      t&&word(t.word)&&word(t.pos)&&count(t.aggregateCount))))throw Error('Provide a word, part of speech, aggregate count or explicit wildcard position in the template');
   return {kind:r.kind,coverage:r.coverage,productivity:r.productivity,selected:r.selected,slots:r.slots?.map(t=>t?{...t}:null)??null};
 }
 
 function readBase(d:BaseDisplay){
   if(!d||!pair(d.frame,positive)||!Array.isArray(d.leaders)||d.leaders.length>16||Array.from(d.leaders).some(line=>
     !line||!pair(line.from)||!pair(line.to)||!positive(line.width)||!hex(line.color)||
-    !Array.isArray(line.dash)||line.dash.length>8||!Array.from(line.dash).every(positive)))throw Error('原图画框或注释引线无效');
+    !Array.isArray(line.dash)||line.dash.length>8||!Array.from(line.dash).every(positive)))throw Error('Invalid source frame or annotation leader');
   return {frame:[...d.frame] as Point,leaders:d.leaders.map(line=>({...line,from:[line.from[0],line.from[1]] as Point,
     to:[line.to[0],line.to[1]] as Point,dash:[...line.dash]}))};
 }
@@ -99,18 +99,18 @@ function readStatistics(d:StatisticsDisplay):StatisticsDisplay {
     (d.ringInnerRadius!==null&&!dim(d.ringInnerRadius))||(d.ringOuterRadius!==null&&
     (!dim(d.ringOuterRadius)||d.ringInnerRadius===null||d.ringOuterRadius<d.ringInnerRadius))||
     !angle(d.ringStartDegrees)||(d.ringSweepDegrees!==null&&(!finite(d.ringSweepDegrees)||d.ringSweepDegrees<0||d.ringSweepDegrees>360))||
-    !hex(d.diskColor)||!hex(d.ringColor))throw Error('统计圆和产出率弧无效');
+    !hex(d.diskColor)||!hex(d.ringColor))throw Error('Invalid statistics circle or yield arc');
   return {...d,...base,center:[...d.center],diskCenter:[...d.diskCenter],diskRadii:d.diskRadii?[...d.diskRadii]:null};
 }
 
 function readText(v:TextPlace){
-  if(!v||!pair(v.at)||!positive(v.size))throw Error('文本格坐标或尺寸无效');
+  if(!v||!pair(v.at)||!positive(v.size))throw Error('Invalid text cell coordinates or dimensions');
   return {...v,at:[...v.at] as Point};
 }
 
 function readTrack(t:Track){
   if(!t||!box(t.box)||!hex(t.trackColor)||!hex(t.valueColor)||!dim(t.cornerRadius)||
-    (t.observedFillWidth!==null&&(!dim(t.observedFillWidth)||t.observedFillWidth>t.box[2])))throw Error('模板数据条超出轨道');
+    (t.observedFillWidth!==null&&(!dim(t.observedFillWidth)||t.observedFillWidth>t.box[2])))throw Error('Template data bar exceeds track');
   return {...t,box:[...t.box] as Box,label:readText(t.label)};
 }
 
@@ -118,22 +118,22 @@ function readTemplate(d:TemplateDisplay,record:ShortcutLensTemplateRecord):Templ
   const base=readBase(d);
   const expected=record.slots?.length??0;
   if(!Array.isArray(d.blocks)||d.blocks.length!==expected||!Array.isArray(d.aggregates)||d.aggregates.length>expected||!d.bars) {
-    throw Error('模板块和记录位置须一致');
+    throw Error('Template blocks and record positions must match');
   }
   const blocks=d.blocks.map(block=>{
-    if(!block||!box(block.box)||!hex(block.fill)||!hex(block.stroke)||!positive(block.strokeWidth)||!dim(block.cornerRadius))throw Error('模板块样式无效');
+    if(!block||!box(block.box)||!hex(block.fill)||!hex(block.stroke)||!positive(block.strokeWidth)||!dim(block.cornerRadius))throw Error('Invalid template block style');
     const [x,y,w,h]=block.box;
     return {...block,box:[x,y,w,h] as Box,label:block.label===null?null:readText(block.label)};
   });
   const aggregates=d.aggregates.map(mark=>{
     if(!mark||!Number.isInteger(mark.slot)||mark.slot<0||mark.slot>=expected||!(record.slots?.[mark.slot]?.aggregateCount??0)||
-      !Array.isArray(mark.triangle)||mark.triangle.length!==3||!Array.from(mark.triangle).every(p=>pair(p))||!hex(mark.color))throw Error('聚合三角位置无效');
+      !Array.isArray(mark.triangle)||mark.triangle.length!==3||!Array.from(mark.triangle).every(p=>pair(p))||!hex(mark.color))throw Error('Invalid aggregate triangle position');
     const [a,b,c]=mark.triangle;
     const triangle:[Point,Point,Point]=[[a[0],a[1]],[b[0],b[1]],[c[0],c[1]]];
     return {...mark,triangle,label:readText(mark.label)};
   });
   const radio=d.radio;
-  if(radio!==null&&(!radio||!pair(radio.center)||!positive(radio.radius)||!positive(radio.strokeWidth)||!hex(radio.stroke)))throw Error('选择标记样式无效');
+  if(radio!==null&&(!radio||!pair(radio.center)||!positive(radio.radius)||!positive(radio.strokeWidth)||!hex(radio.stroke)))throw Error('Invalid selection marker style');
   return {...base,blocks,aggregates,radio:radio?{...radio,center:[...radio.center]}:null,
     bars:{coverage:readTrack(d.bars.coverage),productivity:readTrack(d.bars.productivity)}};
 }
@@ -176,7 +176,7 @@ export function shortcutLensArcPath(center:Point,inner:number|null,outer:number|
 }
 
 export function shortcutLensBlocksGeometry(data:ShortcutLensBlocksData){
-  if(!data||data.inputKind!=='source'&&data.inputKind!=='record')throw Error('捷径图符输入类型无效');
+  if(!data||data.inputKind!=='source'&&data.inputKind!=='record')throw Error('Invalid shortcut glyph input type');
   const record=readRecord(data.record);
   if(data.inputKind==='source'){
     if(data.kind==='statistics'&&record.kind==='statistics'){
@@ -187,12 +187,12 @@ export function shortcutLensBlocksGeometry(data:ShortcutLensBlocksData){
       const display=readTemplate(data.display,record);
       return {kind:record.kind,inputKind:data.inputKind,record,display,viewBox:[0,0,...display.frame] as const};
     }
-    throw Error('原图记录模式不一致');
+    throw Error('Inconsistent source record mode');
   }
   const o=data.options;
   if(!o||!pair(o.frame,positive)||!finite(o.coverageAtFullScale)||o.coverageAtFullScale<=0||
     o.posColors!==undefined&&(!o.posColors||typeof o.posColors!=='object'||Array.isArray(o.posColors)||
-    !Object.entries(o.posColors).every(([name,color])=>word(name)&&hex(color))))throw Error('需要明确的画框、覆盖尺度和有效词性颜色');
+    !Object.entries(o.posColors).every(([name,color])=>word(name)&&hex(color))))throw Error('Specify the frame, coverage scale and valid part-of-speech colors');
   const viewBox=[0,0,...o.frame] as const;
   if(record.kind==='statistics')return {kind:record.kind,inputKind:data.inputKind,record,display:readStatistics(statisticsDisplay(record,o)),viewBox};
   return {kind:record.kind,inputKind:data.inputKind,record,display:readTemplate(templateDisplay(record,o),record),viewBox};

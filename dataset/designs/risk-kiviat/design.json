@@ -1,0 +1,251 @@
+{
+  "designId": "risk-kiviat",
+  "description": {
+    "label": "Patient attributes · Kiviat diagram",
+    "checkedComponent": "RiskKiviatGlyph.vue",
+    "verifiedInstances": 30,
+    "semantics": {
+      "summary": "Eight discrete axes and one fill color compare patient characteristics and five-year survival probability.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A representation of the selected patient or a similar patient in the clinical data."
+      },
+      "fields": {
+        "colorStops": {
+          "evidence": "observed",
+          "meaning": "Ordered palette used for figure sampling and approximate color correction.",
+          "unit": "sRGB"
+        },
+        "probability": {
+          "evidence": "observed",
+          "meaning": "Display level of five-year survival probability inferred from the printed color scale.",
+          "unit": "Display estimate 0–1"
+        },
+        "sourceEvidence.originalCategories": {
+          "evidence": "unknown",
+          "meaning": "The patient's original eight categories and the full mapping from categories to radial positions.",
+          "unit": null
+        },
+        "sourceEvidence.originalProbability": {
+          "evidence": "unknown",
+          "meaning": "Unrounded patient prediction from the original risk model.",
+          "unit": null
+        },
+        "tint": {
+          "evidence": "implementation",
+          "meaning": "RGB channel correction factors used by the component for this instance.",
+          "unit": "Proportion"
+        },
+        "values": {
+          "evidence": "observed",
+          "meaning": "Eight radial position proxies from the source outline, in order for chemotherapy, local therapy, ethnicity, lesion site, T classification, gender, nodal status and ECOG.",
+          "unit": "Display radius fraction 0–1"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Radial axes and outline vertices",
+          "evidence": "paper",
+          "fields": [
+            "values"
+          ],
+          "mapping": "Each of the eight attributes has one axis. Each category has a predefined radial position. Connect vertices in order to compare patients."
+        },
+        {
+          "channel": "Polygon fill",
+          "evidence": "paper",
+          "fields": [
+            "probability"
+          ],
+          "mapping": "Higher five-year survival probability shifts the fill toward blue and lower probability toward orange."
+        },
+        {
+          "channel": "Component color scale and correction",
+          "evidence": "implementation",
+          "fields": [
+            "probability",
+            "colorStops",
+            "tint"
+          ],
+          "mapping": "Interpolate between fixed color stops and multiply by per-channel correction factors."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Labels and ticks identify attribute axes. Small multiples compare the selected patient with the five nearest patients.",
+          "role": "Axis ticks, labels and reference patient positions"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Precision Risk Analysis of Cancer Therapy with Interactive Nomograms and Survival Plots",
+          "page": 2,
+          "figure": 1,
+          "pdfSha256": "5b8f2d0d2f9d16baaeb277966192b631b4ebff873fd9e96415ad908e00bc0550"
+        },
+        {
+          "paper": "Precision Risk Analysis of Cancer Therapy with Interactive Nomograms and Survival Plots",
+          "page": 5,
+          "figure": 2,
+          "pdfSha256": "5b8f2d0d2f9d16baaeb277966192b631b4ebff873fd9e96415ad908e00bc0550"
+        },
+        {
+          "paper": "Precision Risk Analysis of Cancer Therapy with Interactive Nomograms and Survival Plots",
+          "page": 10,
+          "figure": 7,
+          "pdfSha256": "5b8f2d0d2f9d16baaeb277966192b631b4ebff873fd9e96415ad908e00bc0550"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "risk-kiviat",
+        "options": {},
+        "example": {
+          "values": [
+            0.75,
+            1.0,
+            0.21202,
+            0.26263,
+            1.0,
+            0.50947,
+            0.99369,
+            0.26263
+          ],
+          "legendPosition": 0.56
+        },
+        "encoding": "Use a 357×408 canvas with center (177,214) and maximum radius 157.434. Place Chem, L_Ther, Eth, Site, Tcat, Gend, Nod and ecog clockwise at 45° intervals from the top. Multiply the position on each axis by the maximum radius to obtain its radial distance. Close the eight points into a polygon. Use 17 evenly spaced color stops in order: #f7835a, #f7835a, #f7835a, #f7835e, #e78667, #d88973, #ca8c7f, #ba908c, #a99295, #9c96a3, #8d99ae, #7f9cbc, #6f9fc6, #63a3cf, #63a3cf, #63a3cf, #63a3cf. Interpolate RGB between adjacent stops, multiply by the fixed per-channel print correction [0.95439, 0.9775, 0.9489], round to the nearest integer and clamp to 0–255. Use light gray labels of size 28.338 with a thin white outline at [[177, 79], [266, 116], [304, 205], [268, 294], [177, 332], [87, 294], [52, 205], [87, 117]], respectively. Place 52 evenly spaced perpendicular ticks along each radius. Draw light gray ticks first, then the outlined polygon, then paler ticks and labels. Use a white background.\nScope. Figure 1 on PDF p. 2 and §3.5 on p. 5. Each vertex of the eight-axis polygon represents a categorical attribute's display position. The axes run clockwise from the top in the order Chem, L_Ther, Eth, Site, Tcat, Gend, Nod, ecog. The printed scale on the same page runs from orange at 0 to blue at 1 for the five-year survival probability computed by the original system. The earlier public example used synthetic radial values and a shuffled palette. The current public input contains eight readings from the original image and an estimated position on the color scale. The exact source probability and attribute codebook remain unknown.",
+        "input": "{ \"values\": Array<number>; \"legendPosition\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: number[]; legendPosition: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"All values are display ratios. Radial order of categories implies no numerical ranking.\",\"fields\":{\"legendPosition\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":8,\"minItems\":8,\"type\":\"array\"}},\"states\":{\"empty\":\"Supply eight axis positions.\",\"missing\":\"Both entries are mandatory.\",\"null\":\"Reject.\",\"zero\":\"Axis position zero centers the vertex. Color value zero selects the orange endpoint.\"}},\"fields\":{\"legendPosition\":{\"meaning\":\"Position on the five-year survival scale marked in the source figure.\",\"unit\":\"Color scale fraction in 0–1\"},\"values\":{\"meaning\":\"Radial positions of eight vertices clockwise from the top.\",\"unit\":\"0–1\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 8,
+            "maxItems": 8,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "legendPosition": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "states": {
+          "zero": "Axis position zero centers the vertex. Color value zero selects the orange endpoint.",
+          "null": "Reject.",
+          "missing": "Both entries are mandatory.",
+          "empty": "Supply eight axis positions."
+        },
+        "constraints": "All values are display ratios. Radial order of categories implies no numerical ranking."
+      },
+      "reference": {
+        "frozenAnchor": "5b8f2d0d2f9d-p002-31b03a120e:1",
+        "referenceSource": {
+          "id": "5b8f2d0d2f9d-p002-31b03a120e:1",
+          "paper": "Precision Risk Analysis of Cancer Therapy with Interactive Nomograms and Survival Plots",
+          "page": 2,
+          "figure": 1
+        },
+        "referenceRectangle": [
+          16,
+          149,
+          135,
+          285
+        ],
+        "bundle": "bundles/fe24362f8e38457ebb073530bf310e7246afd6bae1713847312b592b7c6201f2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "risk-kiviat",
+          "style": {
+            "data": {
+              "frame": [
+                357,
+                408
+              ],
+              "center": [
+                177.0,
+                214.0
+              ],
+              "radius": 157.434,
+              "tint": [
+                0.95439,
+                0.9775,
+                0.9489
+              ],
+              "labelSize": 28.338,
+              "colorStops": [
+                "#f7835a",
+                "#f7835a",
+                "#f7835a",
+                "#f7835e",
+                "#e78667",
+                "#d88973",
+                "#ca8c7f",
+                "#ba908c",
+                "#a99295",
+                "#9c96a3",
+                "#8d99ae",
+                "#7f9cbc",
+                "#6f9fc6",
+                "#63a3cf",
+                "#63a3cf",
+                "#63a3cf",
+                "#63a3cf"
+              ]
+            },
+            "sourceLabelPositions": {
+              "Chem": [
+                177,
+                79
+              ],
+              "L_Ther": [
+                266,
+                116
+              ],
+              "Eth": [
+                304,
+                205
+              ],
+              "Site": [
+                268,
+                294
+              ],
+              "Tcat": [
+                177,
+                332
+              ],
+              "Gend": [
+                87,
+                294
+              ],
+              "Nod": [
+                52,
+                205
+              ],
+              "ecog": [
+                87,
+                117
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ad9dc2330244faca169a866c95ad2e5dae2d00723a716f2f647b57599e5dabf0",
+        "imageSHA256": "b461a2610abd4006cfc3bf333fbd617aad5701fd0e04b0133a1990299d5b8fc8"
+      }
+    }
+  }
+}

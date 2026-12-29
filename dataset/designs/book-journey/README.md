@@ -1,18 +1,18 @@
 # book-journey
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/book-journey/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/book-journey/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `book-journey` · **Catalog anchor** `ad7072910898-p007-a4e4fb2ed4:1`
 
-Visualizing Historical Book Trade Data: An Iterative Design Study with Close Collaboration with Domain Experts, p. 7, Fig. 5, panel 上半部
+Visualizing Historical Book Trade Data: An Iterative Design Study with Close Collaboration with Domain Experts, p. 7, Fig. 5, panel upper half
 
 **Drawing source**  [BookJourneyGlyph.vue](BookJourneyGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -20,7 +20,7 @@ Visualizing Historical Book Trade Data: An Iterative Design Study with Close Col
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

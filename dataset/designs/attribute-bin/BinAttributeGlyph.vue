@@ -9,7 +9,7 @@ const selected=computed(()=>props.data.colors.length>1?`url(#${id}-selected)`:pr
 const outline = computed(() => binOutline(props.data));
 </script>
 <template>
- <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="属性与分箱 glyph">
+ <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="Attribute and bin glyph">
   <defs>
    <linearGradient :id="`${id}-border`" x1="0%" y1="0%" x2="100%" y2="0%">
     <template v-for="(color,i) in data.colors" :key="i"><stop :offset="i/data.colors.length" :stop-color="color" /><stop :offset="(i+1)/data.colors.length" :stop-color="color" /></template>

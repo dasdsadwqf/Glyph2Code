@@ -15,7 +15,7 @@ const viewBox = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" aria-label="MatrixWave 流量对比">
+  <svg :viewBox="viewBox" role="img" aria-label="MatrixWave flow comparison">
     <template v-for="(mark,i) in marks" :key="i">
       <polygon v-if="mark.points" :points="mark.points" :fill="mark.fill" :stroke="mark.stroke" :stroke-width="data.strokeWidth" />
       <rect v-else :x="mark.x" :y="mark.y" :width="mark.width" :height="mark.height" :fill="mark.fill"

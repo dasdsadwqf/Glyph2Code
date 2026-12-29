@@ -4,7 +4,7 @@ export interface KeywordMapData {
  color:string;background:string;outline:string;markerColor:string;markerRadius:number;outlineWidth:number;
  reference?:[number,number,number,number];atlasSize?:[number,number];panel?:'purple'|'brown';sourceEvidence?:Record<string,unknown>;
 }
-export const keywordMapAxes=['AWI 影响力排序位置','中介中心性排序位置','TF-IDF 排序位置'] as const;
+export const keywordMapAxes=['AWI influence rank','Betweenness centrality rank','TF-IDF rank'] as const;
 const unit=(value:number)=>Number.isFinite(value)?Math.max(0,Math.min(1,value)):0;
 export function keywordMapGeometry(data:KeywordMapData){
  const [cx,cy]=data.center,radius=Math.max(0,Number.isFinite(data.radius)?data.radius:0);

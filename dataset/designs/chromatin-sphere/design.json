@@ -1,0 +1,233 @@
+{
+  "designId": "chromatin-sphere",
+  "description": {
+    "label": "Chromatin · Spherical region summary",
+    "checkedComponent": "ChromatinGlyph.vue",
+    "verifiedInstances": 10,
+    "semantics": {
+      "summary": "Represent one chromatin subregion with a sphere summarizing its spatial distribution.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A spatial chromatin subregion whose distribution can be summarized from its constituent three-dimensional bin coordinates."
+      },
+      "fields": {
+        "camera": {
+          "evidence": "implementation",
+          "meaning": "Custom view for the fixed figure. The authors’ actual camera parameters were not recovered.",
+          "unit": "Display angle"
+        },
+        "center": {
+          "evidence": "observed",
+          "meaning": "Projection center in the frozen figure. The standalone component places geometry at the local display center.",
+          "unit": "Image pixels"
+        },
+        "color": {
+          "evidence": "observed",
+          "meaning": "The original colors regions separately. Current colors are estimated from the figure. Exact unlit base colors are unknown.",
+          "unit": "sRGB"
+        },
+        "inputKind": {
+          "evidence": "implementation",
+          "meaning": "The source window uses visual estimates. User-supplied three-dimensional point clouds can also yield region summaries.",
+          "unit": null
+        },
+        "multiplier": {
+          "evidence": "implementation",
+          "meaning": "The original design allows shrinking abstract shapes to reduce occlusion. Divide statistical dimensions by this factor.",
+          "unit": "Dimensionless scale factor"
+        },
+        "points[]": {
+          "evidence": "implementation",
+          "meaning": "Array of three-dimensional bin coordinates for a new region. These coordinates are absent from the original figure.",
+          "unit": "Determined by input data"
+        },
+        "shape.radius": {
+          "evidence": "observed",
+          "meaning": "Display radius inferred from the projected sphere’s outer diameter, independent of the original three-dimensional statistical radius.",
+          "unit": "Relative display length"
+        },
+        "sourceEvidence.originalScientificValues": {
+          "evidence": "unknown",
+          "meaning": "Original three-dimensional points, world coordinates and units, statistics, camera, and lighting parameters.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Position of the abstract shape in the original three-dimensional scene",
+          "evidence": "paper",
+          "fields": [
+            "points[]",
+            "center"
+          ],
+          "mapping": "Place the region at the mean of its bins. The standalone center estimates the original projection. The point cloud interface can recompute the three-dimensional mean."
+        },
+        {
+          "channel": "Sphere outer radius",
+          "evidence": "paper",
+          "fields": [
+            "points[]",
+            "shape.radius",
+            "multiplier"
+          ],
+          "mapping": "For new point clouds use the distance from the centroid to the farthest bin, adjusted by a shared display scale. Fixed windows use measured display radii."
+        },
+        {
+          "channel": "Region color identifier",
+          "evidence": "observed",
+          "fields": [
+            "color"
+          ],
+          "mapping": "Color distinguishes subregions in the original scene. The input color is estimated to reproduce this window."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Decorative materials, projection, and rounded tips aid legibility. Connecting lines outside the glyph in the original figure can indicate linear order. A single window redraws only the solid.",
+          "role": "Connecting tubes, lighting, camera, and rounding parameters"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Tasks and Visual Abstractions for 3D Chromatin Representation",
+          "page": 6,
+          "figure": 2,
+          "pdfSha256": "d00731a05cb3eea8ab6caf88eba5daf9171f45a832cdf3e109cae1821647c5bc"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "chromatin-sphere",
+        "options": {},
+        "example": {
+          "points": [
+            [
+              -1.3284130434782608,
+              0,
+              0
+            ],
+            [
+              1.3284130434782608,
+              0,
+              0
+            ]
+          ],
+          "multiplier": 1.0,
+          "color": "#9dc24e"
+        },
+        "encoding": "Compute the centroid as the arithmetic mean of all input points. Let R be the maximum three-dimensional Euclidean distance of a point from that centroid. Draw a circular projection at fixed center (220,220) with screen radius 46R/multiplier. Use a white 440×440 background and orthographic projection. Set the light vector to [0.009582,−0.012882,1], ambient to 0.234878, diffuse to 0.769168, specular to 0, shininess to 20, and rim multiplier to 0.661507+(1−0.661507)×max(0,nz)^0.735345. Use the nonnegative dot product of the unit normal and unit light vector for diffuse shading. Multiply RGB channels by the shading factor and clamp to 0–255. For an empty point cloud draw only the white background. For a radius below 0.25 px draw a colored dot of radius 0.7 px at the same center. Color, local center, and lighting are stylistic.\nScope. In Figure 2(b) one sphere represents one selected region. The authors place the sphere at the interval sample centroid and use the farthest point’s distance from it as radius. The single-sphere close-up uses a fixed local center, so global translation leaves it unchanged. Public points are synthetic, matching the original radius. The original sample coordinates are unknown. Gray connecting tubes show neighboring interval context. Color identifies only the region’s style.",
+        "input": "{ \"points\": Array<Array<number>>; \"multiplier\": number; \"color\": \"#9dc24e\" | \"#598bd3\" | \"#ce7567\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { points:[number,number,number][]; multiplier:number; color:string }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Up to 4 finite synthetic 3D points with each coordinate in [−1.6,1.6]. Allow scale factors from 0.9 to 2 and repeated points. Base the sphere radius on the farthest distance from the centroid.\",\"fields\":{\"color\":{\"type\":\"enum\",\"values\":[\"#9dc24e\",\"#598bd3\",\"#ce7567\"]},\"multiplier\":{\"max\":2,\"min\":0.9,\"type\":\"number\"},\"points\":{\"items\":{\"items\":{\"max\":1.6,\"min\":-1.6,\"type\":\"number\"},\"maxItems\":3,\"minItems\":3,\"type\":\"array\"},\"maxItems\":4,\"minItems\":0,\"type\":\"array\"}},\"states\":{\"empty\":\"points=[] means an empty region. Retain only the background.\",\"missing\":\"Reject omitted required inputs.\",\"null\":\"Supply the point cloud as an explicit array.\",\"zero\":\"A coordinate of 0 can denote the axis origin. Draw a degenerate point mark for a single point or when all points coincide.\"}},\"fields\":{\"color\":{\"meaning\":\"Fixed color settings for the region.\",\"unit\":\"sRGB\"},\"multiplier\":{\"meaning\":\"Positive scale denominator controlling display size.\",\"unit\":\"Dimensionless scale factor\"},\"points\":{\"meaning\":\"Synthetic 3D sample points for a single region.\",\"unit\":\"Consistent 3D coordinate units supplied by the caller\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "points": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 4,
+            "items": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number",
+                "min": -1.6,
+                "max": 1.6
+              }
+            }
+          },
+          "multiplier": {
+            "type": "number",
+            "min": 0.9,
+            "max": 2
+          },
+          "color": {
+            "type": "enum",
+            "values": [
+              "#9dc24e",
+              "#598bd3",
+              "#ce7567"
+            ]
+          }
+        },
+        "constraints": "Up to 4 finite synthetic 3D points with each coordinate in [−1.6,1.6]. Allow scale factors from 0.9 to 2 and repeated points. Base the sphere radius on the farthest distance from the centroid.",
+        "states": {
+          "zero": "A coordinate of 0 can denote the axis origin. Draw a degenerate point mark for a single point or when all points coincide.",
+          "null": "Supply the point cloud as an explicit array.",
+          "missing": "Reject omitted required inputs.",
+          "empty": "points=[] means an empty region. Retain only the background."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "d00731a05cb3-p006-803f5c9680:1",
+        "referenceSource": {
+          "id": "d00731a05cb3-p006-803f5c9680:1",
+          "paper": "Tasks and Visual Abstractions for 3D Chromatin Representation",
+          "page": 6,
+          "figure": 2,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          271,
+          26,
+          304,
+          60
+        ],
+        "bundle": "bundles/419ed7a74dcfa118ba6b70534588cf62ccc85aefa0717f387913d39d1b5443d2.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "chromatin-sphere",
+          "style": {
+            "data": {
+              "mode": "sphere",
+              "inputKind": "point-data",
+              "shape": null,
+              "frame": [
+                440,
+                440
+              ],
+              "center": [
+                220.0,
+                220.0
+              ],
+              "scale": 46,
+              "camera": [
+                0,
+                0,
+                0
+              ],
+              "background": "#ffffff",
+              "tipRadius": 0.0001,
+              "degeneratePixelRadius": 0.7,
+              "light": [
+                0.009582,
+                -0.012882,
+                1
+              ],
+              "material": {
+                "ambient": 0.234878,
+                "diffuse": 0.769168,
+                "specular": 0,
+                "shininess": 20,
+                "rim": 0.661507,
+                "rimPower": 0.735345
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "34470cc12708cd1db4aa3055c310e2eb4e097c27341da08fe98111c563d7dcc8",
+        "imageSHA256": "5814055351a9fe171f674b31b728f14d59bf2d05fce2109a0320213c6bc8f59b"
+      }
+    }
+  }
+}

@@ -19,7 +19,7 @@ function shade(hex: string, strength: number) {
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" aria-label="HiFiVE 投影 glyph" class="hifive-glyph">
+  <svg :viewBox="viewBox" role="img" aria-label="HiFiVE projection glyph" class="hifive-glyph">
     <defs>
       <linearGradient v-for="(color, index) in data.colors" :id="`${id}-pole-${index}`"
         :key="index" x1="0" x2="0" y1="0" y2="1">

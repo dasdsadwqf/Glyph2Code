@@ -1,0 +1,222 @@
+{
+  "designId": "animated-share",
+  "description": {
+    "label": "Animated proportion ring",
+    "checkedComponent": "AnimatedShareGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "A numeric label and arc endpoint show a proportion in a narrative video. Both frames read 90%, while the black arc shortens in the second.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One animation frame of a proportion mark for a narrative topic."
+      },
+      "fields": {
+        "display.layout.publication": {
+          "evidence": "implementation",
+          "meaning": "Projection of the published embedded image within the fixed crop and bounds of the numerals and percent sign on the native grid. Used to reconstruct the source frame’s display layer.",
+          "unit": "Pixels"
+        },
+        "originalDataDenominator": {
+          "evidence": "unknown",
+          "meaning": "Specific population or denominator used to normalize the original number.",
+          "unit": null
+        },
+        "originalEasing": {
+          "evidence": "unknown",
+          "meaning": "Original easing function governing endpoint angle over time.",
+          "unit": null
+        },
+        "originalTimestamp": {
+          "evidence": "unknown",
+          "meaning": "Original source video frame timestamp.",
+          "unit": null
+        },
+        "record.displayedShare": {
+          "evidence": "observed",
+          "meaning": "Fraction of the circumference clockwise from the top to the white endpoint in the current frame.",
+          "unit": "Turns, 0–1"
+        },
+        "record.reportedShare": {
+          "evidence": "observed",
+          "meaning": "Numeric percentage beside the mark. Both frames printed side by side in the paper read 90%.",
+          "unit": "Proportion, 0–1"
+        },
+        "record.topic": {
+          "evidence": "inferred",
+          "meaning": "Topic option controlling the central dining symbol. The dining topic is inferred from the video title and visible utensils.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Percentage text",
+          "evidence": "observed",
+          "fields": [
+            "record.reportedShare"
+          ],
+          "mapping": "Multiply the fraction by 100 for the numerals and typeset the percent sign separately."
+        },
+        {
+          "channel": "Arc length and position along the ring",
+          "evidence": "paper",
+          "fields": [
+            "record.displayedShare"
+          ],
+          "mapping": "Draw the black arc clockwise from twelve o’clock through the current frame’s fraction of a turn. The white dot follows the endpoint. Two published frames show it retracting."
+        },
+        {
+          "channel": "Interior pictogram",
+          "evidence": "implementation",
+          "fields": [
+            "record.topic"
+          ],
+          "mapping": "Use a fork and spoon for dining. Other generic topics may leave the interior blank."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Gray brick texture, outer frame, panel titles, and the arrow between frames are video or publication context.",
+          "role": "Video background and panels"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "The full-window preview approximates the decorative video background with a uniform published-style fill. The utensils identify the topic. Color mainly distinguishes utensils from the arc.",
+          "role": "Pale video background pattern"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Investigating the Role and Interplay of Narrations and Animations in Data Videos",
+          "page": 7,
+          "figure": "2(c)"
+        },
+        {
+          "paper": "Investigating the Role and Interplay of Narrations and Animations in Data Videos",
+          "page": 7,
+          "figure": "2(c)"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "animated-share",
+        "options": {
+          "nativeQuad": [
+            -7,
+            -12,
+            385,
+            217
+          ],
+          "numerals": [
+            42,
+            310,
+            203,
+            408
+          ],
+          "unit": [
+            236.5,
+            343.5,
+            1
+          ],
+          "marker": 19.03709090909091,
+          "frameWidth": 283,
+          "frameHeight": 192,
+          "reportedLabel": "90%",
+          "nativeSize": [
+            1280,
+            720
+          ],
+          "center": [
+            640,
+            360
+          ],
+          "radius": 257.95,
+          "strokeWidth": 94.57,
+          "colors": {
+            "background": "#ebe9ec",
+            "track": "#c7c5c8",
+            "arc": "#262626",
+            "endpoint": "#fcfaff",
+            "accent": "#7db0e9"
+          }
+        },
+        "example": {
+          "displayedShare": 0.8541707
+        },
+        "encoding": "Draw the current frame of the animated dining glyph in Figure 2(c) of the paper. Use options.frameWidth/frameHeight for the outer viewport dimensions. Draw in native 1280×720 coordinates, scale and translate using nativeQuad=[left,top,width,height], then clip to the viewport. Use ring center (640,360), radius 257.95, stroke width 94.57, and gray track #c7c5c8. Draw a black #262626 arc with round caps spanning 360°×displayedShare clockwise from 12 o’clock. Place the white #fcfaff endpoint dot of radius options.marker at [640+257.95*sin(θ),360−257.95*cos(θ)]. The printed figure reads 90% in both frames. Bound the bold blue 90 on the left by the left, top, right, and bottom coordinates in options.numerals. Draw the percent sign in dark gray using the offset and scale in options.unit. Keep the dining icon fixed inside the ring. Rotate a dark gray four-tined fork by −31° around local origin (555,374) and a blue spoon by 29° around (702,395). The elliptical spoon bowl has relative center (5,−44) and semiaxes 56 and 81. The slender handle starts at y=−3 and has height 234 and width 33. Place the fork and spoon under the ring, then draw the black arc and endpoint. Use a fixed light gray background and omit the faint decorative print unrelated to the data. In the original footage the arc shortens as the endpoint recedes counterclockwise. The input controls the displayed angular fraction independently of the printed 90%. The original denominator, frame times, and animation easing are unknown.",
+        "input": "{ \"displayedShare\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { displayedShare:number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Keep the reported 90% and the food icon fixed as shown in the source frame. Original timing and easing are unavailable. Evaluate only the black arc and white endpoint.\",\"fields\":{\"displayedShare\":{\"max\":0.95,\"min\":0.1,\"type\":\"number\"}},\"states\":{\"empty\":\"Empty input is invalid.\",\"missing\":\"Supply the fraction of the circumference covered in the current frame.\",\"null\":\"Unknown shares are outside the domain.\",\"zero\":\"Only the partially visible arc in Figure 2(c) is covered. Exclude 0 and a complete circle.\"}},\"fields\":{\"displayedShare\":{\"meaning\":\"Fraction of the circumference covered by the black arc clockwise from the top to the white dot.\",\"unit\":\"Fraction of circumference\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "displayedShare": {
+            "type": "number",
+            "min": 0.1,
+            "max": 0.95
+          }
+        },
+        "states": {
+          "zero": "Only the partially visible arc in Figure 2(c) is covered. Exclude 0 and a complete circle.",
+          "null": "Unknown shares are outside the domain.",
+          "missing": "Supply the fraction of the circumference covered in the current frame.",
+          "empty": "Empty input is invalid."
+        },
+        "constraints": "Keep the reported 90% and the food icon fixed as shown in the source frame. Original timing and easing are unavailable. Evaluate only the black arc and white endpoint."
+      },
+      "reference": {
+        "frozenAnchor": "f3871738116d-p007-c97752a1f5:1",
+        "referenceSource": {
+          "id": "f3871738116d-p007-c97752a1f5:1",
+          "paper": "Investigating the Role and Interplay of Narrations and Animations in Data Videos",
+          "page": 7,
+          "figure": "2(c)"
+        },
+        "referenceRectangle": [
+          63,
+          277,
+          239,
+          396
+        ],
+        "bundle": "bundles/b409847451c28bc83f6f9620277f75a203ddf30fbfcb619a014fb96f06e49e16.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "animated-share",
+          "style": {
+            "plan": {
+              "nativeQuad": [
+                -7,
+                -12,
+                385,
+                217
+              ],
+              "numerals": [
+                42,
+                310,
+                203,
+                408
+              ],
+              "unit": [
+                236.5,
+                343.5,
+                1
+              ],
+              "marker": 19.03709090909091,
+              "frameWidth": 283,
+              "frameHeight": 192
+            }
+          },
+          "options": {
+            "recordProp": "record"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "54f1844445b915669d037047c8e58b1b76c9b6aac6dad25c95d23d84d6163cc6",
+        "imageSHA256": "83d5dc3446f22651b0682d31c1bd738d3fcb100ac06a8759a160b3f09a6e5f84"
+      }
+    }
+  }
+}

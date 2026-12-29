@@ -1,0 +1,141 @@
+{
+  "designId": "ego-slider-tilt",
+  "description": {
+    "label": "egoSlider · Diagonal transitions",
+    "checkedComponent": "EgoSliderDesignGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "A thick sloping line shows how many contacts persist and whether ties strengthen or weaken.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Contacts maintaining a direct tie to the ego at both consecutive times."
+      },
+      "fields": {
+        "amount": {
+          "evidence": "observed",
+          "meaning": "Single line width normalized to the working width. Fixed inputs were measured from the figure.",
+          "unit": "SVG user units"
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Choose the transition style between adjacent times.",
+          "unit": null
+        },
+        "sourceEvidence.originalTransition": {
+          "evidence": "unknown",
+          "meaning": "Original tie strengths in consecutive frames, contact IDs, actual counts, and original interface scales.",
+          "unit": null
+        },
+        "strength": {
+          "evidence": "observed",
+          "meaning": "Direction and relative magnitude of strength change measured from source color or hatch angle.",
+          "unit": "Degrees"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Width of the single line",
+          "evidence": "paper",
+          "fields": [
+            "amount"
+          ],
+          "mapping": "Shows the relative number of first-degree contacts connected to the ego at both times."
+        },
+        {
+          "channel": "Slope of the entire line",
+          "evidence": "paper",
+          "fields": [
+            "strength"
+          ],
+          "mapping": "An upward slope indicates strengthening, a horizontal line no change and a downward slope weakening."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The original shows local networks at both ends for context. This component draws the transition alone.",
+          "role": "Outline reference line, adjacent snapshots, and explanatory text"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "f7833d0f256d4c55df1dfbf81c76fcfef4129a1731ad976fbb19df3d73ab4cb7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ego-slider-tilt",
+        "options": {},
+        "example": {
+          "amount": 4.47774,
+          "strength": 13.60969
+        },
+        "encoding": "Use a single tilted line to show the number of persistent direct contacts and the change in tie strength between two frames.\nDraw a light gray line of width amount.\nSet the endpoint y-coordinates to +50 tan(tilt) and −50 tan(tilt). Positive values rise to the right and negative values fall to the right.\nUse endpoints x=0 and 100 and tilt the line relative to the horizontal through (50,0). Use #d3d4d5 and expand the SVG vertically to fit.\nPublic values measure the geometry of the strengthening row of this alternative. Actual contact counts and tie strengths are unknown. The dashed baseline and angle explanation are contextual.\nScope. The strengthening row of Figure 5(b), Alternative 1. Page 5 specifies line thickness for persistent first-degree contact count and tilt for overall strength change. The dashed baseline, angle arc, and two alternative states below belong to the original explanation. Public values measure the geometry of the strengthening row of this alternative. Actual contact counts and tie strengths are unknown. The dashed baseline and angle explanation are contextual.\nThe following rendering rules take precedence over the summary. Use horizontal bounds −8 to 108. Allow max(16,maximum over all endpoints of absolute y-coordinate plus corresponding stroke width) above and below.",
+        "input": "{ \"amount\": number; \"strength\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {amount:number; strength:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use a finite, inspectable tilt range and amount directly as stroke width. High-resolution output adapts to the vertical extent. Evaluation does not convert raw tie strengths.\",\"fields\":{\"amount\":{\"max\":24,\"min\":0,\"type\":\"number\"},\"strength\":{\"max\":60,\"min\":-60,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records. Use the specified array lengths. Represent empty visuals with valid zeros.\",\"missing\":\"Reject omission of any required display input.\",\"null\":\"This display contract rejects null. See the source fields for missing original data.\",\"zero\":\"amount 0 leaves no visible color. strength 0 gives a horizontal line.\"}},\"fields\":{\"amount\":{\"meaning\":\"Display scale for the number of contacts directly connected at both time points.\",\"unit\":\"SVG display units\"},\"strength\":{\"meaning\":\"Strength change mapped to the direction and magnitude of line tilt.\",\"unit\":\"Degrees (display angle)\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "amount": {
+            "type": "number",
+            "min": 0,
+            "max": 24
+          },
+          "strength": {
+            "type": "number",
+            "min": -60,
+            "max": 60
+          }
+        },
+        "constraints": "Use a finite, inspectable tilt range and amount directly as stroke width. High-resolution output adapts to the vertical extent. Evaluation does not convert raw tie strengths.",
+        "states": {
+          "zero": "amount 0 leaves no visible color. strength 0 gives a horizontal line.",
+          "null": "This display contract rejects null. See the source fields for missing original data.",
+          "missing": "Reject omission of any required display input.",
+          "empty": "Reject empty records. Use the specified array lengths. Represent empty visuals with valid zeros."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f7833d0f256d-p006-929b465899:4",
+        "referenceSource": {
+          "id": "f7833d0f256d-p006-929b465899:4",
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 6,
+          "figure": 5,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          33,
+          214,
+          179,
+          263
+        ],
+        "bundle": "bundles/791f25603833c8bd6ccca06e973c59f45866edc29760e8b8e5cdca84afdad2ad.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ego-slider-tilt",
+          "style": {
+            "values": {
+              "mode": "tilt",
+              "marks": 1,
+              "shares": []
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "b8966b920939a601f04637e57294c5aab9340a3ae6ab40c040474cfb36ac6d59",
+        "imageSHA256": "9e92a5c1bf823623a892714b17ebb17ba490961e986c189e1c050b56b75d04fe"
+      }
+    }
+  }
+}

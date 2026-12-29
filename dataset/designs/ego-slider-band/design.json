@@ -1,0 +1,142 @@
+{
+  "designId": "ego-slider-band",
+  "description": {
+    "label": "egoSlider · Ribbon transitions",
+    "checkedComponent": "EgoSliderDesignGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "A blue-to-red band shows direct ties persisting across consecutive times.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Contacts maintaining a direct tie to the ego at both consecutive times."
+      },
+      "fields": {
+        "amount": {
+          "evidence": "observed",
+          "meaning": "Band thickness normalized to working width. Fixed inputs are measured from the figure.",
+          "unit": "SVG user units"
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Choose the transition style between adjacent times.",
+          "unit": null
+        },
+        "sourceEvidence.originalTransition": {
+          "evidence": "unknown",
+          "meaning": "Original tie strengths in consecutive frames, contact IDs, actual counts, and original interface scales.",
+          "unit": null
+        },
+        "strength": {
+          "evidence": "observed",
+          "meaning": "Direction and relative magnitude of strength change measured from source color or hatch angle.",
+          "unit": "Color levels −4 through 4"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Band thickness",
+          "evidence": "paper",
+          "fields": [
+            "amount"
+          ],
+          "mapping": "Shows the relative number of first-degree contacts connected to the ego at both times."
+        },
+        {
+          "channel": "Blue-to-red scale and line pattern",
+          "evidence": "paper",
+          "fields": [
+            "strength",
+            "amount"
+          ],
+          "mapping": "Blue denotes weakening, gray no change, and red strengthening. A dashed line indicates no persistent contacts."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The original shows local networks at both ends for context. This component draws the transition alone.",
+          "role": "Outline reference line, adjacent snapshots, and explanatory text"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 5,
+          "figure": 4,
+          "pdfSha256": "f7833d0f256d4c55df1dfbf81c76fcfef4129a1731ad976fbb19df3d73ab4cb7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ego-slider-band",
+        "options": {},
+        "example": {
+          "amount": 18.85625,
+          "strength": -3
+        },
+        "encoding": "Use a horizontal link to show persistent tie count and the direction of strength change between two ego snapshots.\nSet horizontal stroke width to amount. For zero amount use a 1-unit-wide 3:3 dashed line.\nMap −4…4 to nine colors from blue through gray to red. Negative means weaker and positive means stronger.\nTypical endpoints are (0,0) and (100,0). Allow 8 SVG units of horizontal margin. Size vertical margins according to maximum line width with at least 16 on each side.\nPublic thickness and blue level are visual estimates from the example link. Circles, dimension arrows beside the band, and text belong to the source context.\nScope. Figure 4(a) uses thickness for persistent first-degree contacts and blue through red for weakening through strengthening. Page 5 specifies a dashed line for zero persistence. Public thickness and blue level are visual estimates from the example link. Circles, dimension arrows beside the band, and text belong to the source context.\nAdditional rendering rules. Clamp strength to [−4,4], round to the nearest integer, and assign from negative to positive #32649b #4887ad #88bed1 #c3dbe5 #f2f2f2 #fcd2ba #eb9f85 #d26355 #a7292f. Use neutral color at zero strength and omit the line only at zero width.\nThe following rendering rules take precedence over the summary. The omission rule at the end of the summary is incorrect. For zero amount retain a 3:3 dashed line of width 1. Set viewBox left edge to −8 and width to 116. Center at y=0 with half-height max(16,line width).",
+        "input": "{ \"amount\": number; \"strength\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {amount:number; strength:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"amount is a nonnegative display width. strength gives discrete change direction and magnitude. Retain the fixed line orientation of the band variant.\",\"fields\":{\"amount\":{\"max\":26,\"min\":0,\"type\":\"number\"},\"strength\":{\"max\":4,\"min\":-4,\"type\":\"integer\"}},\"states\":{\"empty\":\"Reject empty records. Use the specified array lengths. Represent empty visuals with valid zeros.\",\"missing\":\"Reject omission of any required display input.\",\"null\":\"This display contract rejects null. See the source fields for missing original data.\",\"zero\":\"amount=0 draws a dashed line of width 1. strength=0 selects gray.\"}},\"fields\":{\"amount\":{\"meaning\":\"Display scale for the number of contacts directly connected at both time points.\",\"unit\":\"SVG display units\"},\"strength\":{\"meaning\":\"Nine-level display code for change in mean strength.\",\"unit\":\"Ordered levels −4 to 4\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "amount": {
+            "type": "number",
+            "min": 0,
+            "max": 26
+          },
+          "strength": {
+            "type": "integer",
+            "min": -4,
+            "max": 4
+          }
+        },
+        "constraints": "amount is a nonnegative display width. strength gives discrete change direction and magnitude. Retain the fixed line orientation of the band variant.",
+        "states": {
+          "zero": "amount=0 draws a dashed line of width 1. strength=0 selects gray.",
+          "null": "This display contract rejects null. See the source fields for missing original data.",
+          "missing": "Reject omission of any required display input.",
+          "empty": "Reject empty records. Use the specified array lengths. Represent empty visuals with valid zeros."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f7833d0f256d-p005-a10fc0c40c:2",
+        "referenceSource": {
+          "id": "f7833d0f256d-p005-a10fc0c40c:2",
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 5,
+          "figure": 4,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          129,
+          88,
+          339,
+          131
+        ],
+        "bundle": "bundles/791f25603833c8bd6ccca06e973c59f45866edc29760e8b8e5cdca84afdad2ad.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ego-slider-band",
+          "style": {
+            "values": {
+              "mode": "band",
+              "marks": 0,
+              "shares": []
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "aba5b8e7d5059a7c91e596e6ae1d18ba9e06626a7fa9f7f9d2b022eacc0aa18f",
+        "imageSHA256": "5c0d446e5c27869e9a0892aa909b91eddfe5db42b3e12d3cb22b74a4b85720b0"
+      }
+    }
+  }
+}

@@ -61,12 +61,12 @@ export function pedigreeErrorsGeometry(input: PedigreeErrorsInput) {
   const [bandTop,bandBottom] = layout.band
   const offsetX=layout.countOffsetX ?? 0, scaleX=layout.countScaleX ?? 1
   check(layout.publication === undefined || (layout.publication === pedigreePublication
-    && w === pedigreePublicationFrame[0] && h === pedigreePublicationFrame[1]), '原刊版式须使用已知的固定画幅')
+    && w === pedigreePublicationFrame[0] && h === pedigreePublicationFrame[1]), 'Published layout requires the known fixed canvas')
   check([w,h,left,top,right,bottom,bandTop,bandBottom,layout.fontSize].every(Number.isFinite) &&
     0 <= left && left < right && right <= w && 0 <= top && top < bandTop && bandTop < bandBottom && bandBottom < bottom &&
     bottom <= h && layout.fontSize > 0 && layout.fontSize <= bandBottom-bandTop &&
     Number.isFinite(offsetX) && Math.abs(offsetX)<(right-left)/2 && Number.isFinite(scaleX) && scaleX>0,
-    '六边形、数字带或画框尺寸无效')
+    'Invalid hexagon, number band or frame size')
   const midX = (left+right)/2
   const geometry = {sire:`${midX},${top} ${right},${bandTop} ${left},${bandTop}`,
     dam:`${left},${bandBottom} ${right},${bandBottom} ${midX},${bottom}`,
@@ -75,18 +75,18 @@ export function pedigreeErrorsGeometry(input: PedigreeErrorsInput) {
 
   if (input.inputKind === 'display-proxy') {
     const {count,fills} = input.observed
-    check(input.record === null && Number.isSafeInteger(count) && count > 0 && roles.every(role=>rgb(fills[role])), '来源须有印刷计数及三块显示色')
+    check(input.record === null && Number.isSafeInteger(count) && count > 0 && roles.every(role=>rgb(fills[role])), 'Supply the printed count and three display colors')
     return {state:input.inputKind,count,fills,geometry,values:unknown}
   }
-  check(input.inputKind === 'record', '不支持的系谱输入模式')
+  check(input.inputKind === 'record', 'Unsupported pedigree input mode')
   if (input.record === null) return {state:'empty',count:null,fills:null,geometry,values:unknown}
   const {offspring} = input.record
   const {aggregate,thresholds,colors} = input.options
   check((aggregate === 'mean' || aggregate === 'max') && Array.isArray(thresholds) && thresholds.length === 2 &&
     thresholds.every(fraction) && thresholds[0] > 0 && thresholds[1] > thresholds[0] && thresholds[1] < 1 &&
-    (['zero','few','moderate','many','unknown'] as const).every(entry=>rgb(colors?.[entry])), '聚合规则、阈值或色表无效')
+    (['zero','few','moderate','many','unknown'] as const).every(entry=>rgb(colors?.[entry])), 'Invalid aggregation rule, threshold or palette')
   check(offspring === null || Array.isArray(offspring) && offspring.every(row=>row && roles.every(role=>row[role]===null || fraction(row[role] as number))),
-    '每个后代需要三个 0 到 1 的错误比例，未知用 null')
+    'Each descendant needs three error fractions from 0 to 1. Use null for unknown')
   const values = offspring === null ? unknown : {sire:estimate(offspring,'sire',aggregate),
     novel:estimate(offspring,'novel',aggregate),dam:estimate(offspring,'dam',aggregate)}
   const fills = {sire:colors[grade(values.sire,thresholds)],novel:colors[grade(values.novel,thresholds)],dam:colors[grade(values.dam,thresholds)]}

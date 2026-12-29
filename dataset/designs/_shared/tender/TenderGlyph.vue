@@ -11,7 +11,7 @@ const faces = computed(() => mesh.value.map(face => ({
 </script>
 
 <template>
-  <svg class="semantic-glyph" viewBox="-49 -49 98 98" role="img" aria-label="Tender 张量对">
+  <svg class="semantic-glyph" viewBox="-49 -49 98 98" role="img" aria-label="Tender tensor pair">
     <g v-if="materials[0].halo" data-tender-halo>
       <polygon v-for="(face, index) in mesh" :key="index" :points="face.points" :fill="materials[face.member].halo"
         :stroke="materials[face.member].halo" stroke-width="4.2" stroke-linejoin="round" />

@@ -1,0 +1,370 @@
+{
+  "designId": "textflow-event",
+  "description": {
+    "label": "TextFlow · Topic events",
+    "checkedComponent": "TextFlowEventGlyph.vue",
+    "verifiedInstances": 8,
+    "semantics": {
+      "summary": "Four shapes identify key events in topic evolution, with an additional importance scale.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One topic birth, death, split or merger in a text stream."
+      },
+      "fields": {
+        "eventKind": {
+          "evidence": "observed",
+          "meaning": "One of four events confirmed by the paper's legend or context.",
+          "unit": null
+        },
+        "options.importanceDomain": {
+          "evidence": "implementation",
+          "meaning": "Relative importance domain configured by the caller for new data.",
+          "unit": null
+        },
+        "originalEventRecord": {
+          "evidence": "unknown",
+          "meaning": "Actual topic IDs, times, branch weights, importance and original mapping range for each instance.",
+          "unit": null
+        },
+        "record.afterTopics": {
+          "evidence": "paper",
+          "meaning": "Topic identifiers after the event.",
+          "unit": null
+        },
+        "record.beforeTopics": {
+          "evidence": "paper",
+          "meaning": "Topic identifiers before the event.",
+          "unit": null
+        },
+        "record.importance": {
+          "evidence": "paper",
+          "meaning": "Event importance, represented by mark size in the source.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Shape type",
+          "evidence": "paper",
+          "fields": [
+            "record.beforeTopics",
+            "record.afterTopics",
+            "eventKind"
+          ],
+          "mapping": "A change from an empty set of topics to a nonempty one indicates birth. The reverse indicates death. A one-to-many change indicates a split, and a many-to-one change indicates a merger. The fixed pair of arms indicates the event category."
+        },
+        {
+          "channel": "Mark size",
+          "evidence": "paper",
+          "fields": [
+            "record.importance"
+          ],
+          "mapping": "The paper uses larger marks for more important events."
+        },
+        {
+          "channel": "Relative scale for new data",
+          "evidence": "implementation",
+          "fields": [
+            "options.importanceDomain"
+          ],
+          "mapping": "Generate new data displays from the explicit input domain and display scale range."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Flow bands intersecting events, words and window backgrounds in Fig. 4 remain contextual.",
+          "role": "Topic streams and keywords"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "TextFlow: Towards Better Understanding of Evolving Topics in Text",
+          "page": 4,
+          "figure": 4,
+          "pdfSha256": "505cd15268f1cd8c35580f76d1c9ada084224b8a0d45772e770907548ec77254"
+        },
+        {
+          "paper": "TextFlow: Towards Better Understanding of Evolving Topics in Text",
+          "page": 5,
+          "figure": 6,
+          "pdfSha256": "505cd15268f1cd8c35580f76d1c9ada084224b8a0d45772e770907548ec77254"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "textflow-event",
+        "propsType": "{ record: { \"id\": \"NEW-505cd15268f1-p004-a786e768b0:1\"; \"beforeTopics\": Array<\"demo-A\" | \"demo-B\" | \"demo-C\" | \"demo-D\"> | null; \"afterTopics\": Array<\"demo-A\" | \"demo-B\" | \"demo-C\" | \"demo-D\"> | null; \"importance\": number | null } | null; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "id": "NEW-505cd15268f1-p004-a786e768b0:1",
+            "beforeTopics": [],
+            "afterTopics": [
+              "demo-B"
+            ],
+            "importance": 0.9757604896180858
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Topic IDs must be unique within a period. Use importance in 0–1 with fixed example scaling of 0.6–1.4. The source screenshot does not supply an actual event list. Held-out inputs first cover birth, death, split and merge, then known topology with unknown importance. Valid records distinguish continuation, no event, complex topology and unknown sets.",
+          "fields": {
+            "record": {
+              "fields": {
+                "afterTopics": {
+                  "items": {
+                    "type": "enum",
+                    "values": [
+                      "demo-A",
+                      "demo-B",
+                      "demo-C",
+                      "demo-D"
+                    ]
+                  },
+                  "maxItems": 4,
+                  "minItems": 0,
+                  "nullable": true,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "beforeTopics": {
+                  "items": {
+                    "type": "enum",
+                    "values": [
+                      "demo-A",
+                      "demo-B",
+                      "demo-C",
+                      "demo-D"
+                    ]
+                  },
+                  "maxItems": 4,
+                  "minItems": 0,
+                  "nullable": true,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "NEW-505cd15268f1-p004-a786e768b0:1"
+                  ]
+                },
+                "importance": {
+                  "max": 1,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                }
+              },
+              "nullable": true,
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Two empty sets mean no event.",
+            "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+            "null": "Show the corresponding unknown state for either unknown set or unknown importance.",
+            "zero": "Zero importance uses the minimum demonstration scale."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Topic sets before and after the period, event importance and source identifier.",
+            "unit": "Topic identifiers and normalized importance"
+          }
+        },
+        "encoding": "Show the birth, death, split or merger of a topic across consecutive periods with a local symbol.\nA transition from absent to present marks birth and present to absent marks death. One-to-many means a split and many-to-one a merger. Importance controls overall scale. Preserve the component state if no type is given or information is insufficient.\nThe four shapes use filled or hollow ellipses and two-arm merging or branching lines, retaining the original colors and styles.\nAdditional rendering rules. Apply each branch's local style before scaling by importance. split branches from a trunk on the left toward the upper right and lower right. merge runs in reverse. armLength gives horizontal projection and upperHeight and lowerHeight give the vertical offsets of the arms. Fixed calibration {\"style\":{\"birth\":{\"radii\":[6.31361771,6.31362915],\"stroke\":\"#a75656\",\"width\":0.53100002,\"fill\":\"#a75756\"},\"death\":{\"radii\":[5.31463242,5.31463242],\"stroke\":\"#a75656\",\"width\":2.12599993},\"split\":{\"stemLength\":5.85400391,\"armLength\":4.7749939,\"upperHeight\":5.13699341,\"lowerHeight\":5.13800049,\"stroke\":\"#a75756\",\"width\":5.84600019},\"merge\":{\"stemLength\":5.85400391,\"armLength\":4.7749939,\"upperHeight\":5.13699341,\"lowerHeight\":5.13800049,\"stroke\":\"#6b574c\",\"width\":5.84600019},\"background\":\"#ffffff\",\"padding\":1}}.\nThe following rendering rules take precedence over the summary. Map importance linearly from [0,1] to [.6,1.4], clamping to the endpoints. Draw no event marker if the event is indeterminate or importance is unknown. Use the same comparison frame for all event types. The public example uses viewBox -13.28781 -12.28399 26.57561 24.56939. Apply any specified data-dependent frame expansion."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "NEW-505cd15268f1-p004-a786e768b0:1"
+                ]
+              },
+              "beforeTopics": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 4,
+                "items": {
+                  "type": "enum",
+                  "values": [
+                    "demo-A",
+                    "demo-B",
+                    "demo-C",
+                    "demo-D"
+                  ]
+                },
+                "nullable": true,
+                "uniqueItems": true
+              },
+              "afterTopics": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 4,
+                "items": {
+                  "type": "enum",
+                  "values": [
+                    "demo-A",
+                    "demo-B",
+                    "demo-C",
+                    "demo-D"
+                  ]
+                },
+                "nullable": true,
+                "uniqueItems": true
+              },
+              "importance": {
+                "type": "number",
+                "min": 0,
+                "max": 1,
+                "nullable": true
+              }
+            },
+            "nullable": true
+          }
+        },
+        "constraints": "Topic IDs must be unique within a period. Use importance in 0–1 with fixed example scaling of 0.6–1.4. The source screenshot does not supply an actual event list. Held-out inputs first cover birth, death, split and merge, then known topology with unknown importance. Valid records distinguish continuation, no event, complex topology and unknown sets.",
+        "states": {
+          "zero": "Zero importance uses the minimum demonstration scale.",
+          "null": "Show the corresponding unknown state for either unknown set or unknown importance.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Two empty sets mean no event."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "505cd15268f1-p004-a786e768b0:1",
+        "referenceSource": {
+          "id": "505cd15268f1-p004-a786e768b0:1",
+          "paper": "TextFlow: Towards Better Understanding of Evolving Topics in Text",
+          "page": 4,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          25,
+          102,
+          67,
+          142
+        ],
+        "bundle": "bundles/246d0ef33c68fa1ac3dc37bb88ef3e992f7af7e70929268c1dc51190bfd8329d.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "textflow-event",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "eventKind": "birth",
+              "options": {
+                "importanceDomain": [
+                  0,
+                  1
+                ],
+                "scaleRange": [
+                  0.6,
+                  1.4
+                ]
+              },
+              "style": {
+                "birth": {
+                  "radii": [
+                    6.313617706298828,
+                    6.313629150390625
+                  ],
+                  "stroke": "#a75656",
+                  "width": 0.531000018119812,
+                  "fill": "#a75756"
+                },
+                "death": {
+                  "radii": [
+                    5.314632415771484,
+                    5.314632415771484
+                  ],
+                  "stroke": "#a75656",
+                  "width": 2.125999927520752
+                },
+                "split": {
+                  "stemLength": 5.85400390625,
+                  "armLength": 4.774993896484375,
+                  "upperHeight": 5.136993408203125,
+                  "lowerHeight": 5.13800048828125,
+                  "stroke": "#a75756",
+                  "width": 5.8460001945495605
+                },
+                "merge": {
+                  "stemLength": 5.85400390625,
+                  "armLength": 4.774993896484375,
+                  "upperHeight": 5.136993408203125,
+                  "lowerHeight": 5.13800048828125,
+                  "stroke": "#6b574c",
+                  "width": 5.8460001945495605
+                },
+                "background": "#ffffff",
+                "padding": 1
+              },
+              "sourceViewport": null,
+              "referenceCrop": [
+                0,
+                0,
+                168,
+                160
+              ],
+              "contextCrop": [
+                0,
+                312,
+                360,
+                352
+              ],
+              "atlasSize": [
+                2836,
+                816
+              ],
+              "exampleInput": {
+                "record": {
+                  "id": "NEW-505cd15268f1-p004-a786e768b0:1",
+                  "beforeTopics": [],
+                  "afterTopics": [
+                    "demo-A"
+                  ],
+                  "importance": 0.5
+                },
+                "options": {
+                  "importanceDomain": [
+                    0,
+                    1
+                  ],
+                  "scaleRange": [
+                    0.6,
+                    1.4
+                  ]
+                }
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "02f534460e09a92f338808ac8fb6c6f5c5ba650f923387076bbd94e29993c9b6",
+        "imageSHA256": "8af6cdc69274cb8d3f30ddcb017ca4304509afe97a1a62485407a95857498a7d",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

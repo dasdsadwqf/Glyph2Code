@@ -1,0 +1,372 @@
+{
+  "designId": "fluxflow-thread",
+  "description": {
+    "label": "FluxFlow · Repost threads",
+    "checkedComponent": "FluxFlowThreadGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "Inner disk color encodes tweet sentiment, outer disk color thread anomaly score and outer radius participant count. Two clock sector angles mark thread start and end.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A retweet thread or an aggregation of threads for timeline comparison."
+      },
+      "fields": {
+        "data.display.anomalyColor": {
+          "evidence": "observed",
+          "meaning": "Visible fill of the original outer disk.",
+          "unit": null
+        },
+        "data.display.clockAngles": {
+          "evidence": "observed",
+          "meaning": "Bearings read from both edges of the original vector sector.",
+          "unit": "Degrees"
+        },
+        "data.display.outerRadius": {
+          "evidence": "observed",
+          "meaning": "Outer radius in the historical vector source, retained as a display observation.",
+          "unit": "Pixels at fourfold PDF zoom"
+        },
+        "data.display.sentimentColor": {
+          "evidence": "observed",
+          "meaning": "Visible fill of the original inner disk.",
+          "unit": null
+        },
+        "data.display.sentimentRadius": {
+          "evidence": "observed",
+          "meaning": "Displayed inner disk radius, approximately 0.793 PDF points in all three crops of Fig. 6.",
+          "unit": "Pixels at fourfold PDF zoom"
+        },
+        "data.display.timeColor": {
+          "evidence": "observed",
+          "meaning": "Contrasting color for the clock sector.",
+          "unit": null
+        },
+        "data.display.timeline": {
+          "evidence": "observed",
+          "meaning": "Fragment of the external timeline extending from the leftmost thread glyph in the paper.",
+          "unit": null
+        },
+        "data.options.anomalyDomain": {
+          "evidence": "implementation",
+          "meaning": "Caller-supplied lower and upper bounds for new anomaly scores.",
+          "unit": null
+        },
+        "data.options.clockDomain": {
+          "evidence": "implementation",
+          "meaning": "Full clock time domain shared by a new record and other threads in its group.",
+          "unit": null
+        },
+        "data.options.radiusRange": {
+          "evidence": "implementation",
+          "meaning": "Linear outer radius range for new data.",
+          "unit": "SVG drawing units"
+        },
+        "data.options.sentimentDomain": {
+          "evidence": "implementation",
+          "meaning": "Caller-supplied lower and upper bounds for new sentiment scores.",
+          "unit": null
+        },
+        "data.options.usersDomain": {
+          "evidence": "implementation",
+          "meaning": "Explicit user-count range for mapping new data to radius.",
+          "unit": "People"
+        },
+        "data.record.anomalyScore": {
+          "evidence": "paper",
+          "meaning": "Thread anomaly score supplied by the paper's OCCRF model. The component takes the score as input.",
+          "unit": "Caller-defined scoring scale"
+        },
+        "data.record.endTime": {
+          "evidence": "paper",
+          "meaning": "Thread end time in the caller's units for the shared time domain.",
+          "unit": null
+        },
+        "data.record.participatingUsers": {
+          "evidence": "paper",
+          "meaning": "Number of users participating in the retweet thread.",
+          "unit": "People"
+        },
+        "data.record.sentimentScore": {
+          "evidence": "paper",
+          "meaning": "Tweet sentiment score extracted by the authors.",
+          "unit": "Caller-defined scoring scale"
+        },
+        "data.record.startTime": {
+          "evidence": "paper",
+          "meaning": "Thread start time in the caller's units for the shared time domain.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Inner disk color",
+          "evidence": "paper",
+          "fields": [
+            "data.record.sentimentScore",
+            "data.display.sentimentColor"
+          ],
+          "mapping": "The paper uses red through green for negative through positive sentiment."
+        },
+        {
+          "channel": "Outer disk color",
+          "evidence": "paper",
+          "fields": [
+            "data.record.anomalyScore",
+            "data.display.anomalyColor"
+          ],
+          "mapping": "The paper uses yellow through purple for low through high anomaly scores. Historical defaults retain the actual vector colors in each crop."
+        },
+        {
+          "channel": "Outer disk radius",
+          "evidence": "paper",
+          "fields": [
+            "data.record.participatingUsers",
+            "data.display.outerRadius"
+          ],
+          "mapping": "More participants produce a larger outer disk in the original design. New records specify the linear display range explicitly."
+        },
+        {
+          "channel": "Sector start and end angles",
+          "evidence": "paper",
+          "fields": [
+            "data.record.startTime",
+            "data.record.endTime",
+            "data.options.clockDomain",
+            "data.display.clockAngles"
+          ],
+          "mapping": "The shared time domain spans one revolution. Thread endpoints map to two times on the circumference."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Black outlines in Fig. 6 delineate shapes and sector boundaries.",
+          "role": "Inner and outer disk outlines"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Crops 1 and 3 retain visible timeline fragments at the right.",
+          "role": "Adjacent timeline"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The three crops do not disclose tweets, thread identities, original user counts, sentiment scores, anomaly scores or timestamps.",
+          "role": "Actual thread identities and values"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "#FluxFlow: Visual Analysis of Anomalous Information Spreading on Social Media",
+          "page": 5,
+          "figure": 3,
+          "panel": "a"
+        },
+        {
+          "paper": "#FluxFlow: Visual Analysis of Anomalous Information Spreading on Social Media",
+          "page": 7,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "fluxflow-thread",
+        "options": {
+          "frame": [
+            38,
+            39
+          ],
+          "center": [
+            18.220001220703125,
+            17.1319580078125
+          ],
+          "outlineWidth": 1.055999755859375,
+          "outlineColor": "#010202",
+          "sentimentRadius": 3.1719970703125,
+          "anomalyTones": {
+            "ochre": [
+              "#dc8a3f",
+              "#f0d0b0"
+            ],
+            "neutral": [
+              "#faf7f3",
+              "#fdfbf9"
+            ],
+            "lavender": [
+              "#d8d7e9",
+              "#efeef6"
+            ]
+          },
+          "sentimentColors": [
+            "#f9f6bd",
+            "#9acc68",
+            "#e3ea9b"
+          ]
+        },
+        "example": {
+          "radiusPx": 15.860000610351562,
+          "start": -120.00610182153,
+          "end": -59.99389817847001,
+          "anomalyTone": "ochre",
+          "sentimentColor": "#f9f6bd"
+        },
+        "encoding": "Center the outer disk in a fixed 38×39 frame using radiusPx as the display radius for participant count. Fill its outer region with anomalyTones[anomalyTone][0]. Measure positive clock angles from right toward down. Draw the light sector from start to end using the 2nd color of the pair. Fix the inner disk radius and fill by sentimentColor. Use fixed black strokes on inner and outer circles and sector edges. Follow the clipped angle-end joins in the published linear timeline. Exclude external links. Use the actual colors shown for the topic. Evaluate only radius, colors, and directions. Original user counts, absolute times, and both model scores were not recovered.\nScope. One thread on the left of the linear timeline in Figure 6(a). Section 5.2.1 on p. 5 states that inner disk color encodes sentiment, outer color encodes anomaly, outer radius encodes participant count, and the two clock sector directions indicate start and end. Evaluate only colors, radius, and angles with independent visual evidence.",
+        "input": "{ \"radiusPx\": number; \"start\": number; \"end\": number; \"anomalyTone\": \"ochre\" | \"neutral\" | \"lavender\"; \"sentimentColor\": \"#f9f6bd\" | \"#9acc68\" | \"#e3ea9b\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { radiusPx:number;start:number;end:number;anomalyTone:\"ochre\"|\"neutral\"|\"lavender\";sentimentColor:string }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Measure negative angles in screen coordinates with positive rotation from right to down. Start and end lie in disjoint ranges. Positive angular width denotes the time sector.\",\"fields\":{\"anomalyTone\":{\"type\":\"enum\",\"values\":[\"ochre\",\"neutral\",\"lavender\"]},\"end\":{\"max\":-26,\"min\":-66,\"type\":\"number\"},\"radiusPx\":{\"max\":15.860000610351562,\"min\":8.54,\"type\":\"number\"},\"sentimentColor\":{\"type\":\"enum\",\"values\":[\"#f9f6bd\",\"#9acc68\",\"#e3ea9b\"]},\"start\":{\"max\":-93,\"min\":-148,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"The domain specifies valid diameters around the source figure and two independent endpoints.\"}},\"fields\":{\"anomalyTone\":{\"meaning\":\"Paired source colors for the anomaly ring and lighter clock sector.\",\"unit\":\"Source color pair\"},\"end\":{\"meaning\":\"Clock position at thread end.\",\"unit\":\"Screen angle\"},\"radiusPx\":{\"meaning\":\"Outer display radius representing participant count.\",\"unit\":\"Source display pixels\"},\"sentimentColor\":{\"meaning\":\"Fill of the inner sentiment disc.\",\"unit\":\"Source RGB\"},\"start\":{\"meaning\":\"Clock position at thread start.\",\"unit\":\"Screen angle\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "radiusPx": {
+            "type": "number",
+            "min": 8.54,
+            "max": 15.860000610351562
+          },
+          "start": {
+            "type": "number",
+            "min": -148,
+            "max": -93
+          },
+          "end": {
+            "type": "number",
+            "min": -66,
+            "max": -26
+          },
+          "anomalyTone": {
+            "type": "enum",
+            "values": [
+              "ochre",
+              "neutral",
+              "lavender"
+            ]
+          },
+          "sentimentColor": {
+            "type": "enum",
+            "values": [
+              "#f9f6bd",
+              "#9acc68",
+              "#e3ea9b"
+            ]
+          }
+        },
+        "constraints": "Measure negative angles in screen coordinates with positive rotation from right to down. Start and end lie in disjoint ranges. Positive angular width denotes the time sector.",
+        "states": {
+          "zero": "The domain specifies valid diameters around the source figure and two independent endpoints.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "dbffa22629da-p007-f82a7db986:1",
+        "referenceSource": {
+          "id": "dbffa22629da-p007-f82a7db986:1",
+          "paper": "#FluxFlow: Visual Analysis of Anomalous Information Spreading on Social Media",
+          "page": 7,
+          "figure": 6,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          20,
+          24,
+          43,
+          48
+        ],
+        "bundle": "bundles/241931d66d4beec91607fbbb3c7c7eb9dc140def909933ecfaeaae6a8ff3c23f.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "fluxflow-thread",
+          "style": {
+            "data": {
+              "inputKind": "display-proxy",
+              "sourceKey": "dbffa22629da-p007-f82a7db986:1",
+              "record": null,
+              "layout": {
+                "frame": [
+                  38,
+                  39
+                ],
+                "center": [
+                  18.220001220703125,
+                  17.1319580078125
+                ],
+                "outlineWidth": 1.055999755859375,
+                "outlineColor": "#010202"
+              },
+              "display": {
+                "outerRadius": 15.860000610351562,
+                "sentimentRadius": 3.1719970703125,
+                "clockAngles": [
+                  -120.00610182153,
+                  -59.99389817847001
+                ],
+                "anomalyColor": "#dc8a3f",
+                "timeColor": "#f0d0b0",
+                "sentimentColor": "#f9f6bd",
+                "timeline": {
+                  "x": 34.5999755859375,
+                  "y": 16.60009765625,
+                  "width": 4.4000244140625,
+                  "height": 1.055999755859375,
+                  "fill": "#666363"
+                },
+                "linearCutout": true
+              }
+            },
+            "anomalyTones": {
+              "ochre": [
+                "#dc8a3f",
+                "#f0d0b0"
+              ],
+              "neutral": [
+                "#faf7f3",
+                "#fdfbf9"
+              ],
+              "lavender": [
+                "#d8d7e9",
+                "#efeef6"
+              ]
+            }
+          },
+          "options": {
+            "frame": [
+              38,
+              39
+            ],
+            "center": [
+              18.220001220703125,
+              17.1319580078125
+            ],
+            "outlineWidth": 1.055999755859375,
+            "outlineColor": "#010202",
+            "sentimentRadius": 3.1719970703125,
+            "anomalyTones": {
+              "ochre": [
+                "#dc8a3f",
+                "#f0d0b0"
+              ],
+              "neutral": [
+                "#faf7f3",
+                "#fdfbf9"
+              ],
+              "lavender": [
+                "#d8d7e9",
+                "#efeef6"
+              ]
+            },
+            "sentimentColors": [
+              "#f9f6bd",
+              "#9acc68",
+              "#e3ea9b"
+            ]
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "9ef23302dc0cfeac746c6d59458f5d3dabb3a66cec0ed4f7148599d45a2ec3e1",
+        "imageSHA256": "ac2fc3bd54fa154d5e962d280e5328c43a0f692abee4c7e979a1e11345bc8ac0"
+      }
+    }
+  }
+}

@@ -50,7 +50,7 @@ watchPostEffect(() => {
     rendered.value = {image, painted: true, error: ''};
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    rendered.value = {image, painted: false, error: message || 'Cadence 出版图采样失败。'};
+    rendered.value = {image, painted: false, error: message || 'Cadence source sampling failed.'};
   }
 });
 
@@ -68,7 +68,7 @@ defineExpose({exportVectorSvg});
 </script>
 
 <template>
-  <svg v-if="mark" ref="strokeSvg" role="img" aria-label="队列选择偏差 glyph" overflow="hidden" :viewBox="'0 0 ' + mark.frame.join(' ')"
+  <svg v-if="mark" ref="strokeSvg" role="img" aria-label="Cohort selection bias glyph" overflow="hidden" :viewBox="'0 0 ' + mark.frame.join(' ')"
     :data-input-kind="mark.inputKind" :data-cohort-bias-state="mark.state"
     :data-cohort-size="mark.cohortSize ?? 'unknown'" :data-cohort-distance="mark.aggregateDistance ?? 'unknown'"
     v-bind="sampleVisible
@@ -84,7 +84,7 @@ defineExpose({exportVectorSvg});
   <canvas v-if="publication.image && mark" ref="sampledCanvas"
     v-bind="sampleVisible ? $attrs : {style: 'display: none !important', 'aria-hidden': 'true'}"
     :width="publication.image.width" :height="publication.image.height" :hidden="!sampleVisible"
-    role="img" aria-label="队列选择偏差 glyph" data-cohort-bias-sampled
+    role="img" aria-label="Cohort selection bias glyph" data-cohort-bias-sampled
     :data-input-kind="mark.inputKind" :data-cohort-bias-state="mark.state"
     :data-cohort-size="mark.cohortSize ?? 'unknown'" :data-cohort-distance="mark.aggregateDistance ?? 'unknown'"/>
   <p v-if="samplingError" role="status" data-cohort-bias-sampling-error>{{ samplingError }}</p>

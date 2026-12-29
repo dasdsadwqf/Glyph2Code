@@ -1,0 +1,214 @@
+{
+  "designId": "muscle-classification",
+  "description": {
+    "label": "Muscle modeling · Sample point classification",
+    "checkedComponent": "MuscleClassificationGlyph.vue",
+    "verifiedInstances": 59,
+    "semantics": {
+      "summary": "Color, shape and outline distinguish sample classes in a schematic classification of skeletal muscle volume data.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One sample point in a semisupervised classification diagram. Fig. 3(a) shows input and composition relationships. Fig. 3(b) shows classification results."
+      },
+      "fields": {
+        "data.frame": {
+          "evidence": "observed",
+          "meaning": "Registered width and height of the fixed crop.",
+          "unit": "PDF points"
+        },
+        "data.height": {
+          "evidence": "observed",
+          "meaning": "Height of the published vector mark's bounding box.",
+          "unit": "PDF points"
+        },
+        "data.label": {
+          "evidence": "observed",
+          "meaning": "Three nominal source categories. The inventory identifies visible patterns as triangle, square and circle. Sample points in Fig. 3(a) remain unlabeled at this algorithmic stage.",
+          "unit": null
+        },
+        "data.width": {
+          "evidence": "observed",
+          "meaning": "Width of the published vector mark's bounding box.",
+          "unit": "PDF points"
+        },
+        "data.x": {
+          "evidence": "observed",
+          "meaning": "Offset from the fixed frame's left edge to the mark's bounding box.",
+          "unit": "PDF points"
+        },
+        "data.y": {
+          "evidence": "observed",
+          "meaning": "Offset from the fixed frame's top edge to the mark's bounding box.",
+          "unit": "PDF points"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Shape, fill and stroke",
+          "evidence": "paper",
+          "fields": [
+            "data.label"
+          ],
+          "mapping": "Each category selects one complete symbol. The inventory types correspond to a yellow triangle, a green square and a red-orange circle with dashed outline. Color and outline jointly distinguish classes."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Dimensions and offsets measured from PDF graphics reproduce mark size and position in the crop.",
+          "role": "Fixed crop geometry"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The large squares in the first column of Fig. 3(a) represent five labeled image points. Equal signs show how samples in a row combine. The gray field and large squares lie outside this mark.",
+          "role": "Illustrated seeds and background"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The algorithm classifies unlabeled points using RGB space and thresholds. The diagram includes no voxel coordinates, classification confidence or clinical diagnosis.",
+          "role": "Actual volume data and clinical conclusions"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Context-aware Volume Modeling of Skeletal Muscles",
+          "page": 3,
+          "figure": 2
+        },
+        {
+          "paper": "Context-aware Volume Modeling of Skeletal Muscles",
+          "page": 4,
+          "figure": 3
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "muscle-classification",
+        "options": {
+          "landmarks": {
+            "triangle": {
+              "frame": [
+                5.6000000000000085,
+                5.599999999999994
+              ],
+              "x": 0.3355316162109432,
+              "y": 0.42650146484373863,
+              "width": 4.866996765136719,
+              "height": 4.86199951171875
+            },
+            "square": {
+              "frame": [
+                5.6000000000000085,
+                5.599999999999994
+              ],
+              "x": 1.3600334167480526,
+              "y": 1.5779907226562386,
+              "width": 2.8179931640625,
+              "height": 2.55902099609375
+            },
+            "circle": {
+              "frame": [
+                5.6000000000000085,
+                5.599999999999994
+              ],
+              "x": 1.4880317687988338,
+              "y": 1.5779983520507699,
+              "width": 2.5619964599609375,
+              "height": 2.5590057373046875
+            }
+          }
+        },
+        "example": {
+          "label": "triangle"
+        },
+        "encoding": "Read frame, x, y, width and height from options.landmarks[label]. For triangle use a yellow #fbea48 triangle with its apex centered at the top. For square use a green #648c61 rectangle. For circle use a red-orange #d26449 ellipse with a dark red #994834 dashed stroke of width 0.098 times the shorter side. Define path length as 360 with dashes of 35, gaps of 10 and offset -5.\nScope. Individual classification landmarks in Fig. 3, each representing a sample point. A nominal class determines shape, fill and the circle's dashed outline. Shape names are illustrated category names. The paper gives no specific tissue names. The public crop in Fig. 3(a) uses a yellow triangle. Fix the canvas to that crop and use a shared center for all three categories. Read widths and heights measured from one published mark per category in Fig. 3(a) via options.landmarks. The panel background, row and column positions and composite mark at left are contextual.",
+        "input": "{ \"label\": \"triangle\" | \"square\" | \"circle\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { label: \"triangle\" | \"square\" | \"circle\" }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix three nominal categories and the anchor dimensions. Specific tissue names are unspecified.\",\"fields\":{\"label\":{\"type\":\"enum\",\"values\":[\"triangle\",\"square\",\"circle\"]}},\"states\":{\"empty\":\"Reject an empty record.\",\"missing\":\"Label is required.\",\"null\":\"No dedicated shape for an unknown category.\",\"zero\":\"Numeric zero is invalid for this category.\"}},\"fields\":{\"label\":{\"meaning\":\"Visible category symbol for the sample point in the paper.\",\"unit\":\"Nominal category\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "label": {
+            "type": "enum",
+            "values": [
+              "triangle",
+              "square",
+              "circle"
+            ]
+          }
+        },
+        "constraints": "Select one of three classes. Use supplied width, height and center in the shared frame.",
+        "states": {
+          "zero": "Numeric zero is invalid for this category.",
+          "null": "No dedicated shape for an unknown category.",
+          "missing": "Label is required.",
+          "empty": "Reject an empty record."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f5740d4a1fc2-p004-3557cc8d35:1",
+        "referenceSource": {
+          "id": "f5740d4a1fc2-p004-3557cc8d35:1",
+          "paper": "Context-aware Volume Modeling of Skeletal Muscles",
+          "page": 4,
+          "figure": 3,
+          "panel": "a, fixed crop 1"
+        },
+        "referenceRectangle": [
+          65,
+          29,
+          79,
+          43
+        ],
+        "bundle": "bundles/47875e68690e075461c83744fa06e0684afe8cc865889373f4f32d933969238f.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "muscle-classification",
+          "style": {
+            "landmarks": {
+              "triangle": {
+                "frame": [
+                  5.6000000000000085,
+                  5.599999999999994
+                ],
+                "x": 0.3355316162109432,
+                "y": 0.42650146484373863,
+                "width": 4.866996765136719,
+                "height": 4.86199951171875
+              },
+              "square": {
+                "frame": [
+                  5.6000000000000085,
+                  5.599999999999994
+                ],
+                "x": 1.3600334167480526,
+                "y": 1.5779907226562386,
+                "width": 2.8179931640625,
+                "height": 2.55902099609375
+              },
+              "circle": {
+                "frame": [
+                  5.6000000000000085,
+                  5.599999999999994
+                ],
+                "x": 1.4880317687988338,
+                "y": 1.5779983520507699,
+                "width": 2.5619964599609375,
+                "height": 2.5590057373046875
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "0e29ba9273d1152368450e053d7bb128806fb5361da2655057da5e740c4cbc6e",
+        "imageSHA256": "7f0347a73246a45cac3d4463121a5ff03db0b849aaf0d99f12282bcb25055cff"
+      }
+    }
+  }
+}

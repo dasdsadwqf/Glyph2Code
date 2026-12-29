@@ -1,0 +1,820 @@
+{
+  "designId": "pareto-tracker-mutation",
+  "description": {
+    "label": "ParetoTracker · Mutations",
+    "checkedComponent": "ParetoTrackerOperationGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "A line between two nodes shows mutation distance, dashed rings show individual quality, and adjacent bars show normalized changes in each decision dimension.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One offspring mutation, including the offspring before mutation and the resulting individual."
+      },
+      "fields": {
+        "data.display.bars[].box": {
+          "evidence": "observed",
+          "meaning": "Display geometry of mutation bars in the published figure.",
+          "unit": "Native pixels"
+        },
+        "data.display.ids[].text": {
+          "evidence": "observed",
+          "meaning": "Legible identifier text in the sidebar of the original image tile.",
+          "unit": null
+        },
+        "data.display.markers[].center": {
+          "evidence": "observed",
+          "meaning": "Displayed node centers in the source figure. Screen distances between centers are measured from the original tile.",
+          "unit": "Native pixels"
+        },
+        "data.display.markers[].ring.radius": {
+          "evidence": "observed",
+          "meaning": "Measured radii of printed dashed quality rings.",
+          "unit": "Native pixels"
+        },
+        "data.record.changeDomains": {
+          "meaning": "The authors' mode uses a range from zero to the maximum absolute change in the corresponding dimension across all mutated individuals in the current generation.",
+          "unit": null,
+          "evidence": "implementation"
+        },
+        "data.record.mutated.decision": {
+          "evidence": "paper",
+          "meaning": "Decision vector after mutation.",
+          "unit": null
+        },
+        "data.record.mutated.objective": {
+          "evidence": "paper",
+          "meaning": "Objective vector after mutation.",
+          "unit": null
+        },
+        "data.record.offspring.decision": {
+          "evidence": "paper",
+          "meaning": "Offspring decision vector before mutation.",
+          "unit": null
+        },
+        "data.record.offspring.objective": {
+          "evidence": "paper",
+          "meaning": "Offspring objective vector before mutation.",
+          "unit": null
+        },
+        "data.record.references": {
+          "evidence": "paper",
+          "meaning": "Reference points in objective space used to measure quality. The original reference points for the example are unknown.",
+          "unit": null
+        },
+        "data.scale.decision": {
+          "evidence": "implementation",
+          "meaning": "Display scale for decision-space distance specified by the caller for new records.",
+          "unit": "Display coordinate units per input distance unit"
+        },
+        "data.scale.quality": {
+          "evidence": "implementation",
+          "meaning": "Display scale for quality ring radius specified by the caller for new records.",
+          "unit": "Display coordinate units per input distance unit"
+        },
+        "data.record.offspring.generationalDistance": {
+          "meaning": "Offspring quality distance GD_premut before mutation.",
+          "unit": null,
+          "evidence": "implementation"
+        },
+        "data.record.mutated.generationalDistance": {
+          "meaning": "Offspring quality distance GD after mutation.",
+          "unit": null,
+          "evidence": "implementation"
+        },
+        "data.scale.author.qualityDomain": {
+          "meaning": "Equivalent range endpoints before clipping, determined from the authors' data. At draw time the component applies the GD clipping and power transformation for this operation.",
+          "unit": null,
+          "evidence": "implementation"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Distance between the purple offspring and yellow result",
+          "evidence": "paper",
+          "fields": [
+            "data.record.offspring.decision",
+            "data.record.mutated.decision",
+            "data.scale.decision"
+          ],
+          "mapping": "Line length shows the Euclidean distance between the new and old decision vectors."
+        },
+        {
+          "channel": "Radii of the two nodes' dashed quality rings",
+          "evidence": "paper",
+          "fields": [
+            "data.record.offspring.objective",
+            "data.record.mutated.objective",
+            "data.record.references",
+            "data.scale.quality"
+          ],
+          "mapping": "Each ring radius is proportional to the node's distance to its nearest reference point in objective space."
+        },
+        {
+          "channel": "Bar height by dimension on the right",
+          "evidence": "paper",
+          "fields": [
+            "data.record.offspring.decision",
+            "data.record.mutated.decision",
+            "data.record.changeDomains"
+          ],
+          "mapping": "Subtract the pre-mutation decision vector from the post-mutation vector elementwise. Normalize each dimension to [0,1] using its explicit minimum and maximum, then map the normalized value to bar height."
+        },
+        {
+          "channel": "Node spacing, rings, bar positions and heights in the published figure",
+          "evidence": "observed",
+          "fields": [
+            "data.display.markers[].center",
+            "data.display.markers[].ring.radius",
+            "data.display.bars[].box"
+          ],
+          "mapping": "Measured from the printed appearance. When the underlying numerical model and normalization ranges are unavailable, only the five visible dimension slots and their display heights are retained."
+        },
+        {
+          "fields": [
+            "data.record.offspring.decision",
+            "data.record.mutated.decision",
+            "data.scale.decision"
+          ],
+          "channel": "Horizontal line length between pre- and post-mutation nodes",
+          "mapping": "Compute the Euclidean distance between X_premut and X, then scale linearly by the generation's maximum mutation distance. Purple and yellow distinguish the nodes before and after mutation.",
+          "evidence": "implementation"
+        },
+        {
+          "fields": [
+            "data.record.offspring.decision",
+            "data.record.mutated.decision",
+            "data.record.changeDomains"
+          ],
+          "channel": "Bar height by dimension on the right",
+          "mapping": "The authors' program normally takes each dimension's absolute difference across mutation. If the original value was zero, the displayed difference is zero. Divide each difference by the corresponding maximum across mutation rows in the generation, to six decimal places. Zero leaves the bar empty. Positive values map linearly to 5%–100% of the available height.",
+          "evidence": "implementation"
+        },
+        {
+          "fields": [
+            "data.record.offspring.generationalDistance",
+            "data.record.mutated.generationalDistance",
+            "data.scale.author.qualityDomain"
+          ],
+          "channel": "Dashed quality rings around nodes",
+          "mapping": "Use GD_premut before mutation and GD after mutation. Cap at 30, raise to the power of 0.3 and map linearly to 6.5–16 CSS pixels using the generation's scale.",
+          "evidence": "implementation"
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The source sidebar prints individual IDs. Roles and outlines identify nodes. Sidebar dividers and the rounded background frame provide layout context.",
+          "role": "ID cells and background color"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Green leaders in Fig. 4(a) point to parents. Fig. 4(a/b) also labels offspring and mutation results. The leaders and field descriptions are reading aids in the published figure.",
+          "role": "Published explanatory text and leaders"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "ParetoTracker: Understanding Population Dynamics in Multi-objective Evolutionary Algorithms through Visual Analytics",
+          "page": 6,
+          "figure": 4
+        },
+        {
+          "paper": "ParetoTracker: Understanding Population Dynamics in Multi-objective Evolutionary Algorithms through Visual Analytics",
+          "page": 7,
+          "figure": null
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "pareto-tracker-mutation",
+        "propsType": "{ record: { \"offspring\": { \"decision\": [number, number, number, number, number]; \"generationalDistance\": number | null }; \"mutated\": { \"decision\": [number, number, number, number, number]; \"generationalDistance\": number | null }; \"id\": \"4456\" | \"4511\"; \"changeMax\": [number, number, number, number, number] }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "id": "4456",
+            "offspring": {
+              "decision": [
+                1.0037261424856043,
+                1.7220543976364282,
+                1.003385147569239,
+                1.0042770028848083,
+                1.0061875440123709
+              ],
+              "generationalDistance": 0.03142438857106791
+            },
+            "mutated": {
+              "decision": [
+                1.1729146774527337,
+                1.5920406241018332,
+                1.003385147569239,
+                1.627974039501002,
+                1.0061875440123709
+              ],
+              "generationalDistance": 0.37978670712790424
+            },
+            "changeMax": [
+              0.20578215937516542,
+              0.3350392610596602,
+              0.21526302025382904,
+              0.6236970366161938,
+              0.5337051869905727
+            ]
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Five dimensions. Per-dimension bounds keep differences within changeMax. The display scale stays near the generation 45 example.",
+          "fields": {
+            "record": {
+              "fields": {
+                "changeMax": {
+                  "items": [
+                    {
+                      "max": 0.3057821593751654,
+                      "min": 0.20578215937516542,
+                      "type": "number"
+                    },
+                    {
+                      "max": 0.4350392610596602,
+                      "min": 0.3350392610596602,
+                      "type": "number"
+                    },
+                    {
+                      "max": 0.315263020253829,
+                      "min": 0.21526302025382904,
+                      "type": "number"
+                    },
+                    {
+                      "max": 0.7236970366161938,
+                      "min": 0.6236970366161938,
+                      "type": "number"
+                    },
+                    {
+                      "max": 0.6337051869905727,
+                      "min": 0.5337051869905727,
+                      "type": "number"
+                    }
+                  ],
+                  "type": "tuple"
+                },
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "4456",
+                    "4511"
+                  ]
+                },
+                "mutated": {
+                  "fields": {
+                    "decision": {
+                      "items": [
+                        {
+                          "max": 1.18,
+                          "min": 1.1,
+                          "type": "number"
+                        },
+                        {
+                          "max": 1.68,
+                          "min": 1.45,
+                          "type": "number"
+                        },
+                        {
+                          "max": 1.04,
+                          "min": 1.0,
+                          "type": "number"
+                        },
+                        {
+                          "max": 1.627974039501002,
+                          "min": 1.5,
+                          "type": "number"
+                        },
+                        {
+                          "max": 1.2,
+                          "min": 1.0,
+                          "type": "number"
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    "generationalDistance": {
+                      "max": 0.75,
+                      "min": 0,
+                      "nullable": true,
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                },
+                "offspring": {
+                  "fields": {
+                    "decision": {
+                      "items": [
+                        {
+                          "max": 1.05,
+                          "min": 1.0,
+                          "type": "number"
+                        },
+                        {
+                          "max": 1.75,
+                          "min": 1.6,
+                          "type": "number"
+                        },
+                        {
+                          "max": 1.04,
+                          "min": 1.0,
+                          "type": "number"
+                        },
+                        {
+                          "max": 1.1,
+                          "min": 1.0042770028848083,
+                          "type": "number"
+                        },
+                        {
+                          "max": 1.2,
+                          "min": 1.0,
+                          "type": "number"
+                        }
+                      ],
+                      "type": "tuple"
+                    },
+                    "generationalDistance": {
+                      "max": 0.75,
+                      "min": 0,
+                      "nullable": true,
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Empty vectors are invalid.",
+            "missing": "Require every field and component.",
+            "null": "A null GD omits only its quality ring.",
+            "zero": "Equal decision components give zero-height bars. Zero GD retains the quality ring."
+          }
+        },
+        "fields": {
+          "record.changeMax": {
+            "meaning": "Normalization limit for absolute change per decision component",
+            "unit": null
+          },
+          "record.id": {
+            "meaning": "Individual ID on the left",
+            "unit": null
+          },
+          "record.mutated.decision": {
+            "meaning": "Five post-mutation decision components in the authors' data order",
+            "unit": null
+          },
+          "record.mutated.generationalDistance": {
+            "meaning": "Post-mutation GD precomputed by the authors",
+            "unit": null
+          },
+          "record.offspring.decision": {
+            "meaning": "Five pre-mutation decision components in the authors' data order",
+            "unit": null
+          },
+          "record.offspring.generationalDistance": {
+            "meaning": "Pre-mutation GD_premut precomputed by the authors",
+            "unit": null
+          }
+        },
+        "encoding": "Use a white 761×100 canvas. The following local coordinates align with the published inset. Apply SVG matrix(.519265 0 0 .516850 .192139 −2.054199) to the whole group. Use rounded base rectangle (14.4,16.8,1437.3,168), radius 20, fill #f0f3fa and #a2a1a9 border of width 8. Fill the left ID region with #e9e5e2. Draw dividers at x=206.5 and x=824.5 from y=14 to 184 using the base border's color and width. Center the ID in black Arial 57pt at anchor (109.5,122.7). In published coordinates place the pre-mutation node at (282,100.6) in fixed purple #e1cbe2. Shift the post-mutation node right by 636.087426603×the Euclidean distance between the five-dimensional decision vectors before and after mutation. Keep y unchanged and use fixed yellow #fdd8a4. Give both solid nodes radius 24.8 and #808087 stroke of width 3.8. Connect them at width 8 with #e0cbdc on the left and #f7dabb on the right. For each dashed ring use its own GD and radius = 4.05 × [6.5 + 9.5 × (min(GD,30)^0.3 − 0.155896098242) / (1.257298353174 − 0.155896098242)]. Use #818188 dashes of width 3.8 with dashes and gaps about 4 each. Draw rings behind solid nodes and omit null rings. A ring for 0 may be hidden by its node. Order the five bars by the original decision fields. For each dimension compute q as the absolute before–after difference divided by that dimension's changeMax, retaining six decimal places. For q equal to 0 leave the slot empty. Otherwise use bar height 167×(.05+.95q), bottom y=184, fill #e8cca7 and #9da2ae border of width 4. The five bars have left edges at x=846, 964, 1083, 1202 and 1320 and respective widths 110, 113, 113, 110 and 110. Fill the five fixed slots with #ebe8f3 from y=17 to 186. Use Arial at size 60.46 for the fixed English annotations, starting purple offspring at (168.33,43.27) and orange mutated result at (514.72,43.27). The paper does not specify physical units for these decision components or GD.\nScope. Score only the mutation row in Figure 4(b). The public record is the authors' DDMOP2/SMS-EMOA generation 45, IID 4456. The paper explains the before and after nodes, distance, quality rings and mutation per dimension. The authors' code provides the exact data transformations. Frame coordinates were calibrated from the published figure. The objective vector and parents are provenance metadata. The English annotations are fixed explanations from the paper."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "offspring": {
+                "type": "object",
+                "fields": {
+                  "decision": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 1.0,
+                        "max": 1.05
+                      },
+                      {
+                        "type": "number",
+                        "min": 1.6,
+                        "max": 1.75
+                      },
+                      {
+                        "type": "number",
+                        "min": 1.0,
+                        "max": 1.04
+                      },
+                      {
+                        "type": "number",
+                        "min": 1.0042770028848083,
+                        "max": 1.1
+                      },
+                      {
+                        "type": "number",
+                        "min": 1.0,
+                        "max": 1.2
+                      }
+                    ]
+                  },
+                  "generationalDistance": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.75,
+                    "nullable": true
+                  }
+                }
+              },
+              "mutated": {
+                "type": "object",
+                "fields": {
+                  "decision": {
+                    "type": "tuple",
+                    "items": [
+                      {
+                        "type": "number",
+                        "min": 1.1,
+                        "max": 1.18
+                      },
+                      {
+                        "type": "number",
+                        "min": 1.45,
+                        "max": 1.68
+                      },
+                      {
+                        "type": "number",
+                        "min": 1.0,
+                        "max": 1.04
+                      },
+                      {
+                        "type": "number",
+                        "min": 1.5,
+                        "max": 1.627974039501002
+                      },
+                      {
+                        "type": "number",
+                        "min": 1.0,
+                        "max": 1.2
+                      }
+                    ]
+                  },
+                  "generationalDistance": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 0.75,
+                    "nullable": true
+                  }
+                }
+              },
+              "id": {
+                "type": "enum",
+                "values": [
+                  "4456",
+                  "4511"
+                ]
+              },
+              "changeMax": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 0.20578215937516542,
+                    "max": 0.3057821593751654
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.3350392610596602,
+                    "max": 0.4350392610596602
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.21526302025382904,
+                    "max": 0.315263020253829
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.6236970366161938,
+                    "max": 0.7236970366161938
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.5337051869905727,
+                    "max": 0.6337051869905727
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "constraints": "Five dimensions. Per-dimension bounds keep differences within changeMax. The display scale stays near the generation 45 example.",
+        "states": {
+          "zero": "Equal decision components give zero-height bars. Zero GD retains the quality ring.",
+          "null": "A null GD omits only its quality ring.",
+          "missing": "Require every field and component.",
+          "empty": "Empty vectors are invalid."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "1d5d72eb2f3f-p006-18ff8b16e7:2",
+        "referenceSource": {
+          "id": "1d5d72eb2f3f-p006-18ff8b16e7:2",
+          "paper": "ParetoTracker: Understanding Population Dynamics in Multi-objective Evolutionary Algorithms through Visual Analytics",
+          "page": 6,
+          "figure": 4,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          170,
+          102,
+          645,
+          164
+        ],
+        "bundle": "bundles/fc7703247c76c3532eb4d6fd0494aec20323ebe5ebde09f9d3b031f2a42fb3a7.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "pareto-tracker-mutation",
+          "style": {
+            "template": {
+              "frame": [
+                761,
+                100
+              ],
+              "transform": [
+                0.5192650212581391,
+                0.5168499013103506,
+                0.192138671875,
+                -2.05419921875
+              ],
+              "background": "#ffffff",
+              "labels": [
+                {
+                  "text": "offspring",
+                  "position": [
+                    168.32756421597205,
+                    43.26907461269068
+                  ],
+                  "size": 60.45584824176098,
+                  "fill": "#7a4fa0",
+                  "anchor": "start"
+                },
+                {
+                  "text": "mutated result",
+                  "position": [
+                    514.7212357012737,
+                    43.26907461269068
+                  ],
+                  "size": 60.45584824176098,
+                  "fill": "#da6627",
+                  "anchor": "start"
+                }
+              ],
+              "kind": "mutation",
+              "plate": {
+                "box": [
+                  14.4,
+                  16.8,
+                  1437.3,
+                  168
+                ],
+                "fill": "#f0f3fa",
+                "stroke": "#a2a1a9",
+                "strokeWidth": 8,
+                "radius": 20
+              },
+              "panels": [
+                {
+                  "box": [
+                    11,
+                    13,
+                    196,
+                    174
+                  ],
+                  "fill": "#e9e5e2"
+                },
+                {
+                  "box": [
+                    844,
+                    17,
+                    114,
+                    169
+                  ],
+                  "fill": "#ebe8f3"
+                },
+                {
+                  "box": [
+                    962,
+                    17,
+                    115,
+                    169
+                  ],
+                  "fill": "#ebe8f3"
+                },
+                {
+                  "box": [
+                    1082,
+                    17,
+                    115,
+                    169
+                  ],
+                  "fill": "#ebe8f3"
+                },
+                {
+                  "box": [
+                    1201,
+                    17,
+                    114,
+                    169
+                  ],
+                  "fill": "#ebe8f3"
+                },
+                {
+                  "box": [
+                    1319,
+                    17,
+                    112,
+                    169
+                  ],
+                  "fill": "#ebe8f3"
+                }
+              ],
+              "dividers": [
+                {
+                  "from": [
+                    206.5,
+                    14
+                  ],
+                  "to": [
+                    206.5,
+                    184
+                  ],
+                  "stroke": "#a2a1a9",
+                  "strokeWidth": 8
+                },
+                {
+                  "from": [
+                    824.5,
+                    14
+                  ],
+                  "to": [
+                    824.5,
+                    184
+                  ],
+                  "stroke": "#a2a1a9",
+                  "strokeWidth": 8
+                }
+              ],
+              "markers": [
+                {
+                  "role": "offspring",
+                  "center": [
+                    282,
+                    100.6
+                  ],
+                  "radius": 24.8,
+                  "fill": "#e1cbe2",
+                  "stroke": "#808087",
+                  "strokeWidth": 3.8,
+                  "ring": {
+                    "radius": 33.4,
+                    "stroke": "#818188",
+                    "strokeWidth": 3.8,
+                    "dash": 3.87430872479627,
+                    "gap": 4.19716778519596
+                  },
+                  "halo": null
+                },
+                {
+                  "role": "mutated",
+                  "center": [
+                    701.3,
+                    100.6
+                  ],
+                  "radius": 24.8,
+                  "fill": "#fdd8a4",
+                  "stroke": "#808087",
+                  "strokeWidth": 3.8,
+                  "ring": {
+                    "radius": 47,
+                    "stroke": "#818188",
+                    "strokeWidth": 3.8,
+                    "dash": 3.9374627924992027,
+                    "gap": 4.265584691874136
+                  },
+                  "halo": null
+                }
+              ],
+              "link": {
+                "stroke": "#e0cbdc",
+                "gradientTo": "#f7dabb",
+                "strokeWidth": 8
+              },
+              "bars": [
+                {
+                  "box": [
+                    846,
+                    51,
+                    110,
+                    133
+                  ],
+                  "fill": "#e8cca7",
+                  "stroke": "#9da2ae",
+                  "strokeWidth": 4
+                },
+                {
+                  "box": [
+                    964,
+                    116.7,
+                    113,
+                    67.3
+                  ],
+                  "fill": "#e8cca7",
+                  "stroke": "#9da2ae",
+                  "strokeWidth": 4
+                },
+                {
+                  "box": [
+                    1083,
+                    184,
+                    113,
+                    0
+                  ],
+                  "fill": "#e8cca7",
+                  "stroke": "#9da2ae",
+                  "strokeWidth": 0
+                },
+                {
+                  "box": [
+                    1202,
+                    17,
+                    110,
+                    167
+                  ],
+                  "fill": "#e8cca7",
+                  "stroke": "#9da2ae",
+                  "strokeWidth": 4
+                },
+                {
+                  "box": [
+                    1320,
+                    184,
+                    110,
+                    0
+                  ],
+                  "fill": "#e8cca7",
+                  "stroke": "#9da2ae",
+                  "strokeWidth": 0
+                }
+              ],
+              "ids": [
+                {
+                  "text": "4456",
+                  "position": [
+                    109.5,
+                    122.7
+                  ],
+                  "size": 57,
+                  "fill": "#080808",
+                  "anchor": "middle"
+                }
+              ]
+            },
+            "calibration": {
+              "distancePixels": 636.0874266027008,
+              "qualityPixels": 4.05,
+              "qualityPowerRange": [
+                0.15589609824182488,
+                1.2572983531737385
+              ],
+              "barMaxHeight": 167,
+              "barBaseline": 184
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "215be11f2ec98a331e8a728769f17e31c8f5e672f3a27c6cad2f65ea7b97cf1d",
+        "imageSHA256": "aa2c7c3309b01d44b8a601486cc3ea329f128a000f8b0dac3a7b956962ed2b33",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

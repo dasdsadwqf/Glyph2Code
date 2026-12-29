@@ -1,0 +1,480 @@
+{
+  "designId": "eventcrumb-trial",
+  "description": {
+    "label": "EventCrumb · Trial status nodes",
+    "checkedComponent": "EventcrumbTrialGlyph.vue",
+    "verifiedInstances": 6,
+    "semantics": {
+      "summary": "A card uses color, status marks and layers to represent one hyperparameter trial or a group of trials.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A single trial record, a collapsed group of trials or a queue of pending trials."
+      },
+      "fields": {
+        "options.metricDomain": {
+          "evidence": "implementation",
+          "meaning": "A shared metric domain and color ramp enable color comparisons across trials.",
+          "unit": "Depends on the metric"
+        },
+        "originalFont": {
+          "evidence": "unknown",
+          "meaning": "Actual font and antialiasing used for the published screenshot.",
+          "unit": null
+        },
+        "originalPalette": {
+          "evidence": "unknown",
+          "meaning": "Actual palette settings and original metric normalization parameters in the authors' source example.",
+          "unit": null
+        },
+        "originalTrialRecords": {
+          "evidence": "unknown",
+          "meaning": "Original trials with their full timelines and hidden member metrics.",
+          "unit": null
+        },
+        "record.improver": {
+          "evidence": "paper",
+          "meaning": "Improvement status indicating whether to show the exact metric value.",
+          "unit": null
+        },
+        "record.kind": {
+          "evidence": "paper",
+          "meaning": "Selects a single trial, collapsed group or queue.",
+          "unit": null
+        },
+        "record.label": {
+          "evidence": "paper",
+          "meaning": "Round or trial label for a single trial.",
+          "unit": "Text"
+        },
+        "record.metric": {
+          "evidence": "paper",
+          "meaning": "Performance metric of one completed trial.",
+          "unit": "Depends on the metric"
+        },
+        "record.progress": {
+          "evidence": "paper",
+          "meaning": "Amount completed and total budget for a running trial.",
+          "unit": "Count"
+        },
+        "record.status": {
+          "evidence": "paper",
+          "meaning": "Status such as completed, running or paused.",
+          "unit": null
+        },
+        "record.trialIds": {
+          "evidence": "paper",
+          "meaning": "Set of pending trial IDs.",
+          "unit": null
+        },
+        "record.trials[].metric": {
+          "evidence": "paper",
+          "meaning": "Metrics of individual trials in the collapsed group.",
+          "unit": "Depends on the metric"
+        },
+        "record.user": {
+          "evidence": "paper",
+          "meaning": "Whether the user specified the trial manually.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Text and user emphasis line",
+          "evidence": "paper",
+          "fields": [
+            "record.kind",
+            "record.label",
+            "record.user"
+          ],
+          "mapping": "The title identifies the trial or group type. User-specified trials carry a separate marker."
+        },
+        {
+          "channel": "Body color and value",
+          "evidence": "paper",
+          "fields": [
+            "record.metric",
+            "record.improver",
+            "options.metricDomain"
+          ],
+          "mapping": "The shared color ramp determines body color. Eligible trials display exact metric values."
+        },
+        {
+          "channel": "Status text and progress bar",
+          "evidence": "paper",
+          "fields": [
+            "record.status",
+            "record.progress"
+          ],
+          "mapping": "Progress is the ratio of completed work to total budget. Paused and completed trials have distinct styles."
+        },
+        {
+          "channel": "Card layers and count",
+          "evidence": "implementation",
+          "fields": [
+            "record.trials[].metric",
+            "record.trialIds",
+            "record.kind"
+          ],
+          "mapping": "A collapsed group uses the maximum, upper median and minimum for its three layers. A queue shows the pending count. No statistics are fabricated for missing members."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "These elements support reading and verification and are excluded from individual card inputs.",
+          "role": "Adjacent cards, figure number and column headings"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "HyPockeTuner: Bringing Hyperparameter Optimization to Mobile Devices",
+          "page": 7,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "eventcrumb-trial",
+        "propsType": "{ record: { \"kind\": \"trial\"; \"id\": \"Test run\"; \"label\": \"R1-2\" | \"Trial B\"; \"status\": \"running\" | \"completed\" | \"paused\"; \"metric\": number | null; \"improver\": false | true | null; \"user\": false | true; \"progress\": { \"done\": number; \"total\": number } | null } | null; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "kind": "trial",
+            "id": "Test run",
+            "label": "R1-2",
+            "status": "running",
+            "metric": null,
+            "improver": null,
+            "user": false,
+            "progress": {
+              "done": 2,
+              "total": 9
+            }
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Use the trial branch only. Completed steps cannot exceed the positive total budget. The metric test range is 0–100. The source example shows R1-2 and 2/9 as on-screen progress. The source data and metric remain unknown.",
+          "fields": {
+            "record": {
+              "fields": {
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "Test run"
+                  ]
+                },
+                "improver": {
+                  "type": "enum",
+                  "values": [
+                    false,
+                    true,
+                    null
+                  ]
+                },
+                "kind": {
+                  "type": "enum",
+                  "values": [
+                    "trial"
+                  ]
+                },
+                "label": {
+                  "type": "enum",
+                  "values": [
+                    "R1-2",
+                    "Trial B"
+                  ]
+                },
+                "metric": {
+                  "max": 100,
+                  "min": 0,
+                  "nullable": true,
+                  "type": "number"
+                },
+                "progress": {
+                  "fields": {
+                    "done": {
+                      "max": 100,
+                      "min": 0,
+                      "type": "integer"
+                    },
+                    "total": {
+                      "max": 100,
+                      "min": 1,
+                      "type": "integer"
+                    }
+                  },
+                  "nullable": true,
+                  "relativeCaps": [
+                    {
+                      "maxFrom": [
+                        "total"
+                      ],
+                      "paths": [
+                        [
+                          "done"
+                        ]
+                      ]
+                    }
+                  ],
+                  "type": "object"
+                },
+                "status": {
+                  "type": "enum",
+                  "values": [
+                    "running",
+                    "completed",
+                    "paused"
+                  ]
+                },
+                "user": {
+                  "type": "enum",
+                  "values": [
+                    false,
+                    true
+                  ]
+                }
+              },
+              "nullable": true,
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them.",
+            "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+            "null": "Metric, improvement flag, progress or the entire record may be unknown. Distinguish them visually.",
+            "zero": "Zero completions means no trial step has occurred."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Trial ID and title, running/paused/completed status, progress, metric value, improvement flag and whether the user specified the trial.",
+            "unit": "Text, counts, numbers and status labels"
+          }
+        },
+        "encoding": "Summarize a hyperparameter trial’s state, running progress, or completed metric on one card.\nWhile running show done/total in the body and update the progress bar. For paused trials use a gray background and Paused. For completed trials color by metric on a fixed scale and show the numeric metric only for improved trials. Indicate user designation with a background highlight.\nUse a pale rounded card with title row, body, and progress bar. Follow the component’s states, user emphasis, and styling.\nAdditional rendering rules. For completed trials normalize by metricDomain. The at field in metricRamp gives normalized position. Interpolate linearly per channel between consecutive stops, round to the nearest integer, and clamp out-of-range values to the nearest endpoint. Display one decimal place. Higher values indicate improvement. Fixed calibration {\"options\":{\"metricDomain\":[0,100],\"metricRamp\":[{\"at\":0,\"color\":\"#d3e3f1\"},{\"at\":1,\"color\":\"#3887b7\"}],\"direction\":\"higher\",\"digits\":1}}\nThe display window is 256×256. Use the design coordinates below for the root SVG viewBox, center with xMidYMid meet, scale uniformly once, and leave margins transparent. Use viewBox 0 0 131 89. Place the card at (10.5,10) with width 111, height 66.5, corner radius 11, and clip content to the rounded shape. The white header has height 26. Use #d5d6da for outline and divider at widths 2.2 and 1.32, respectively. Center the title and body text at their baseline anchors. For the title use (67.4,31.7), Segoe UI 22.5, #71747d, textLength 47.706. For the body use (66,68.475), Arial 32.2, #6b6e78, textLength 56.389. Set lengthAdjust to spacingAndGlyphs. Apply sRGB Gaussian blur to the whole group with standard deviation 0.4.\nFor null record still draw the full card, with ? in both title and body, body fill #eeeeee, and no progress or emphasis. Otherwise use label as the title. When user is true, replace it with User and draw a #e8eff5 band behind the card across the frame at card height. While running, fill the body white and overlay #cfd4da from the left at full body height and width equal to card width times done/total. Show the two numbers separated by a slash with spaces. For unknown progress omit the progress fill and show ? / ?. All running cards have a #a6bd94 strip at the top, height 3.3 and width 40% of card width. For paused cards use body fill #cfd4da and dash patterns 5 3 for the frame and 3 2 for the divider. For completed trials use #eeeeee if metric is unknown, otherwise the supplied scale. Display ? if metric or improver is unknown and leave the text blank for no improvement."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "kind": {
+                "type": "enum",
+                "values": [
+                  "trial"
+                ]
+              },
+              "id": {
+                "type": "enum",
+                "values": [
+                  "Test run"
+                ]
+              },
+              "label": {
+                "type": "enum",
+                "values": [
+                  "R1-2",
+                  "Trial B"
+                ]
+              },
+              "status": {
+                "type": "enum",
+                "values": [
+                  "running",
+                  "completed",
+                  "paused"
+                ]
+              },
+              "metric": {
+                "type": "number",
+                "min": 0,
+                "max": 100,
+                "nullable": true
+              },
+              "improver": {
+                "type": "enum",
+                "values": [
+                  false,
+                  true,
+                  null
+                ]
+              },
+              "user": {
+                "type": "enum",
+                "values": [
+                  false,
+                  true
+                ]
+              },
+              "progress": {
+                "type": "object",
+                "fields": {
+                  "done": {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 100
+                  },
+                  "total": {
+                    "type": "integer",
+                    "min": 1,
+                    "max": 100
+                  }
+                },
+                "nullable": true,
+                "relativeCaps": [
+                  {
+                    "paths": [
+                      [
+                        "done"
+                      ]
+                    ],
+                    "maxFrom": [
+                      "total"
+                    ]
+                  }
+                ]
+              }
+            },
+            "nullable": true
+          }
+        },
+        "constraints": "Use the trial branch only. Completed steps cannot exceed the positive total budget. The metric test range is 0–100. The source example shows R1-2 and 2/9 as on-screen progress. The source data and metric remain unknown.",
+        "states": {
+          "zero": "Zero completions means no trial step has occurred.",
+          "null": "Metric, improvement flag, progress or the entire record may be unknown. Distinguish them visually.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Required objects must be nonempty. Empty arrays are allowed only where the domain explicitly permits them."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "1f871f4b3bc8-p007-430a2091fb:3",
+        "referenceSource": {
+          "id": "1f871f4b3bc8-p007-430a2091fb:3",
+          "paper": "HyPockeTuner: Bringing Hyperparameter Optimization to Mobile Devices",
+          "page": 7,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          292,
+          96,
+          366,
+          144
+        ],
+        "bundle": "bundles/0ac93207cd3c56f925a01472402de55647bb949275994e26579d442f7508993b.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "eventcrumb-trial",
+          "style": {
+            "data": {
+              "inputKind": "record",
+              "frame": [
+                131,
+                89
+              ],
+              "display": {
+                "mode": "trial",
+                "header": "R1-2",
+                "status": "running",
+                "fills": [
+                  "#ffffff"
+                ],
+                "value": "2 / 9",
+                "suffix": "",
+                "progressFraction": 0.2222222222222222,
+                "user": false,
+                "activityFraction": 0.44594594594594594
+              },
+              "options": {
+                "metricDomain": [
+                  0,
+                  100
+                ],
+                "metricRamp": [
+                  {
+                    "at": 0,
+                    "color": "#d3e3f1"
+                  },
+                  {
+                    "at": 1,
+                    "color": "#3887b7"
+                  }
+                ],
+                "direction": "higher",
+                "digits": 1
+              },
+              "layout": {
+                "x": 10.5,
+                "y": 10,
+                "width": 111,
+                "height": 66.5,
+                "headerHeight": 26,
+                "corner": 11,
+                "layerStep": [
+                  7,
+                  6
+                ],
+                "headerBaseline": 21.7,
+                "valueBaseline": 58.475,
+                "textGap": 5,
+                "headerWidth": 47.70586638754987,
+                "headerOffsetX": 1.4,
+                "valueWidth": 56.38923645019531,
+                "valueOffsetX": 0
+              },
+              "style": {
+                "background": "#ffffff",
+                "header": "#ffffff",
+                "border": "#d5d6da",
+                "borderWidth": 2.2,
+                "headerText": "#71747d",
+                "valueText": "#6b6e78",
+                "progress": "#cfd4da",
+                "progressAccent": "#a6bd94",
+                "paused": "#cfd4da",
+                "queued": "#e6e9ec",
+                "unknown": "#eeeeee",
+                "headerSize": 22.5,
+                "valueSize": 32.199999999999996,
+                "suffixSize": 21.849999999999998,
+                "font": "Segoe UI,sans-serif",
+                "valueItalic": false,
+                "opacity": 1,
+                "softness": 0.4,
+                "valueFont": "Arial,sans-serif"
+              },
+              "reference": [
+                271,
+                0,
+                131,
+                89
+              ],
+              "atlasSize": [
+                1400,
+                130
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "29b8bbb643f3b79e0409e0f2a7ac3a01fbf7547141d1fb2ec132025c50501ef5",
+        "imageSHA256": "b03ee3e8ecdae03f43899f05f80afeb614d96d561d8772256cdfbb217b0cd489",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

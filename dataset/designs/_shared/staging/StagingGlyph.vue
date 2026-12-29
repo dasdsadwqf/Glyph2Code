@@ -16,7 +16,7 @@ function guide(angle: number) {
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" aria-label="分期节点 glyph">
+  <svg :viewBox="viewBox" role="img" aria-label="Staging node glyph">
     <g :transform="origin">
       <circle :r="data.radius" fill="white" />
       <g v-for="(sector,i) in sectors" :key="i" data-staging-sector="">

@@ -9,7 +9,7 @@ const percentiles = [0,20,40,60,80,100];
 </script>
 
 <template>
-  <svg role="img" aria-label="Havior 温度百分位 glyph" :viewBox="data.frame.join(' ')">
+  <svg role="img" aria-label="Havior temperature percentile glyph" :viewBox="data.frame.join(' ')">
     <path d="M -5.8 40 V -1.65 A 5.8 5.8 0 0 1 5.8 -1.65 V 40
       C 8.1 42.35 8.35 45.15 8.35 47 A 8.35 8.35 0 1 1 -8.35 47 C -8.35 45.15 -8.1 42.35 -5.8 40 Z"
       fill="none" stroke="#6d6d70" stroke-width="1.55" />

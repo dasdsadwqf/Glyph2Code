@@ -15,7 +15,7 @@ const g=computed(()=>result.value.geometry)
 
 <template>
   <svg v-if="g" :viewBox="`0 0 ${g.frame.join(' ')}`" xmlns="http://www.w3.org/2000/svg" overflow="hidden"
-    role="img" aria-label="CPVis 学生参与度 glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey"
+    role="img" aria-label="CPVis student engagement glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey"
     :data-cpvis-variant="g.variant">
     <rect :width="g.frame[0]" :height="g.frame[1]" fill="white" data-cpvis-role="background" />
     <template v-for="(m,i) of g.marks" :key="i">

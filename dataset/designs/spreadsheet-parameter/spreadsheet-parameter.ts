@@ -80,7 +80,7 @@ function checkedRecord(input:unknown):SpreadsheetParameterRecord {
     }
     if (valid) return input as unknown as SpreadsheetParameterRecord
   }
-  throw new Error('表格参数记录的类型、数值或取值范围无效')
+  throw new Error('Invalid table parameter record type, value or range')
 }
 
 function checkedDisplay(d:Display):Display {
@@ -90,7 +90,7 @@ function checkedDisplay(d:Display):Display {
     (d.fills&&!d.fills.every(s=>fillRoles.includes(s.role)&&list(s.points,3)&&s.points.every(point)&&hex(s.color)))||
     (d.lines&&!d.lines.every(s=>lineRoles.includes(s.role)&&list(s.points,2)&&s.points.every(point)&&hex(s.color)&&positive(s.width)))||
     (d.label&&(!point(d.label.at)||!positive(d.label.size)||!hex(d.label.color)||!/^x[0-9]+(?:\.[0-9]+)?$/.test(d.label.text)))) {
-    throw new Error('原图表格参数的可见几何无效')
+    throw new Error('Invalid visible geometry for source table parameters')
   }
   return d
 }
@@ -191,7 +191,7 @@ function fromRecord(record:SpreadsheetParameterRecord,[w,h]:Point):Display {
 
 export function spreadsheetParameterGeometry(input:SpreadsheetParameterInput) {
   const frame=input?.layout?.frame
-  if (!point(frame)||!frame.every(positive)) throw new Error('表格参数视窗无效')
+  if (!point(frame)||!frame.every(positive)) throw new Error('Invalid table parameter viewport')
   if (input.inputKind==='record') {
     const record=checkedRecord(input.record)
     const d=fromRecord(record,frame)
@@ -199,10 +199,10 @@ export function spreadsheetParameterGeometry(input:SpreadsheetParameterInput) {
       strips:d.strips??[],fills:d.fills??[],lines:d.lines??[],record}
   }
   if (input.inputKind!=='display-proxy'||typeof input.sourceKey!=='string'||!input.sourceKey||!input.record||
-    !kinds.includes(input.record.kind)) throw new Error('原图表格参数身份无效')
+    !kinds.includes(input.record.kind)) throw new Error('Invalid source table parameter ID')
   const t=input.layout.nativeToViewport
   if (!Array.isArray(t)||t.length!==6||!positive(t[0])||t[1]!==0||t[2]!==0||!positive(t[3])||
-    !coordinate(t[4])||!coordinate(t[5])) throw new Error('原图表格参数坐标无效')
+    !coordinate(t[4])||!coordinate(t[5])) throw new Error('Invalid source table parameter coordinates')
   const d=checkedDisplay(input.display)
   return {...d,frame,transform:t,variant:input.record.kind,inputKind:input.inputKind,sourceKey:input.sourceKey,
     strips:d.strips??[],fills:d.fills??[],lines:d.lines??[],record:input.record}

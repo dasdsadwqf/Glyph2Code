@@ -7,7 +7,7 @@ const result=computed(()=>{try{return{geometry:edgeAttributesGeometry(props.data
 </script>
 <template>
   <p v-if="result.error" role="status">{{result.error}}</p>
-  <svg v-else :viewBox="result.geometry!.viewBox" role="img" aria-label="边属性不确定性 glyph">
+  <svg v-else :viewBox="result.geometry!.viewBox" role="img" aria-label="Edge attribute uncertainty glyph">
     <defs v-if="result.geometry!.blur>0">
       <filter :id="id" filterUnits="userSpaceOnUse" :x="result.geometry!.filterBox[0]" :y="result.geometry!.filterBox[1]" :width="result.geometry!.filterBox[2]" :height="result.geometry!.filterBox[3]" color-interpolation-filters="sRGB"><feGaussianBlur :stdDeviation="result.geometry!.blur"/></filter>
     </defs>

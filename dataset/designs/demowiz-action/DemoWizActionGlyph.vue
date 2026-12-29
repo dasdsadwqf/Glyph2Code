@@ -28,7 +28,7 @@ watch(() => props.data, data => {
     :data-demowiz-guide-kind="model.guideKind" :data-demowiz-action-delta="model.delta?.join(' ') ?? 'unknown'"
     :data-demowiz-action-distance="model.distance ?? 'unknown'" :data-demowiz-action-tip="model.renderedTip?.join(' ') ?? 'unknown'"
     :data-demowiz-action-time="model.timestamp ?? 'unknown'" :data-demowiz-next-time="model.nextTimestamp ?? 'unknown'">
-    <title :id="uid + '-title'">DemoWiz 动作提示</title>
+    <title :id="uid + '-title'">DemoWiz Action cue</title>
     <rect :x="viewport[0]" :y="viewport[1]" :width="viewport[2]" :height="viewport[3]" fill="#ffffff" />
     <template v-for="(mark, i) in model.marks" :key="i">
       <circle v-if="mark.kind === 'circle'" :cx="mark.center[0]" :cy="mark.center[1]" :r="mark.radius"
@@ -48,5 +48,5 @@ watch(() => props.data, data => {
     </template>
   </svg>
   <p v-if="error" role="alert" data-demowiz-action-error>{{ error }}</p>
-  <p v-else-if="model?.state === 'unknown'" role="status">动作位置或偏移未知。</p>
+  <p v-else-if="model?.state === 'unknown'" role="status">Unknown action position or offset.</p>
 </template>

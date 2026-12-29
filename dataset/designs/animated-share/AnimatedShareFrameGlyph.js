@@ -12,7 +12,7 @@ const component = {
       const roles = ['background', 'spoon', 'fork', 'track', 'arc', 'endpoint', 'numerals', 'unit'];
       for (const [i, child] of [...svg.children].entries()) child.setAttribute('data-share-role', roles[i]);
       return Vue.h('svg', { viewBox: `0 0 ${plan.frameWidth} ${plan.frameHeight}`, overflow: 'hidden', role: 'img',
-        'aria-label': '动画比例环', 'data-source-display-frame': 'true' }, [
+        'aria-label': 'Animated ratio ring', 'data-source-display-frame': 'true' }, [
         Vue.h('g', { transform: `translate(${x} ${y}) scale(${width / 1280} ${height / 720})`, innerHTML: svg.innerHTML }),
       ]);
     };

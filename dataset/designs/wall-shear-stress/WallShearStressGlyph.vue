@@ -16,7 +16,7 @@ const points=(value:readonly (readonly [number,number])[])=>value.map(p=>p.join(
 
 <template>
   <svg v-if="g" :viewBox="`0 0 ${g.frame.join(' ')}`" xmlns="http://www.w3.org/2000/svg" overflow="hidden"
-    role="img" aria-label="血管壁面切应力 glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey"
+    role="img" aria-label="Vascular wall shear stress glyph" :data-input-kind="g.inputKind" :data-source-key="g.sourceKey"
     :data-wss-variant="g.variant">
     <rect :width="g.frame[0]" :height="g.frame[1]" :fill="g.background" data-wss-role="panel-field" />
     <text v-for="(t,i) of g.contextText" :key="i" :transform="`translate(${t.at.join(' ')}) scale(${t.scaleX} 1)`"

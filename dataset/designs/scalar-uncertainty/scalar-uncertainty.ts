@@ -181,56 +181,56 @@ export function scalarUncertaintySectorPath(region: SectorRegion & RegionData) {
 }
 
 function validateLayout(data: ScalarUncertaintyData) {
-  requireValid(finiteTuple(data.frame, 2) && data.frame[0] > 0 && data.frame[1] > 0, '画框须为有限正宽高');
-  requireValid(finiteTuple(data.plot, 4), '绘图区须为有限坐标和宽高');
+  requireValid(finiteTuple(data.frame, 2) && data.frame[0] > 0 && data.frame[1] > 0, 'Frame dimensions must be finite and positive');
+  requireValid(finiteTuple(data.plot, 4), 'Plot coordinates and dimensions must be finite');
   const [x, y, width, height] = data.plot;
   const right = x + width;
   const bottom = y + height;
   requireValid(validRect(...data.plot) && x >= 0 && y >= 0 && right <= data.frame[0] && bottom <= data.frame[1],
-    '绘图区须有正面积且位于画框内');
-  requireValid(finiteTuple(data.center, 2), '中心须为有限坐标');
+    'Plot area must be positive and fit inside the frame');
+  requireValid(finiteTuple(data.center, 2), 'Center coordinates must be finite');
   const [cx, cy] = data.center;
-  requireValid(cx > x && cx < right && cy > y && cy < bottom, '中心须位于绘图区内');
+  requireValid(cx > x && cx < right && cy > y && cy < bottom, 'Center must lie within the plot');
   const cornerRadius = Math.hypot(Math.max(cx - x, right - cx), Math.max(cy - y, bottom - cy));
   requireValid(validCircle(cx, cy, data.innerRadius) && validCircle(cx, cy, data.outerRadius) &&
     distinctRadii(cx, cy, data.innerRadius, data.outerRadius) && Number.isFinite(cornerRadius) &&
-    data.outerRadius < cornerRadius, '内外圈须有有限正半径，并在绘图区内留有外部区域');
-  requireValid(['unimodal', 'pie', 'isotropic'].includes(data.mode), '分布模式无效');
+    data.outerRadius < cornerRadius, 'Both radii must be finite and positive with space outside the rings in the plot');
+  requireValid(['unimodal', 'pie', 'isotropic'].includes(data.mode), 'Invalid distribution mode');
   return cornerRadius;
 }
 
 function sourceRegions(data: ScalarUncertaintyData): ScalarUncertaintyRegion[] {
   const { proxy, record, options } = data;
   requireValid(record === null && options === null && objectValue(proxy) && Array.isArray(proxy.regions),
-    '显示代理须有显示区域，且原始记录与色标选项须为 null');
+    'Supply display regions and set raw records and palette options to null for display proxies');
   const ids = new Set<string>();
   const regions: ScalarUncertaintyRegion[] = [];
   for (const region of proxy.regions) {
     requireValid(objectValue(region) && nonemptyId(region.id) && !ids.has(region.id) && rgb(region.fill),
-      '显示代理区域须有唯一非空 ID 和六位十六进制 RGB');
+      'Proxy regions need unique nonempty IDs and six-digit hexadecimal RGB');
     const { id, fill, kind } = region;
     ids.add(id);
     switch (kind) {
       case 'rect': {
         const { x, y, width, height } = region;
-        requireValid(validRect(x, y, width, height), '显示代理矩形坐标或宽高无效');
+        requireValid(validRect(x, y, width, height), 'Invalid proxy rectangle position or dimensions');
         regions.push({ id, fill, kind, x, y, width, height });
         break;
       }
       case 'circle': {
         const { cx, cy, r } = region;
-        requireValid(validCircle(cx, cy, r), '显示代理圆坐标或半径无效');
+        requireValid(validCircle(cx, cy, r), 'Invalid proxy circle coordinates or radius');
         regions.push({ id, fill, kind, cx, cy, r });
         break;
       }
       case 'sector': {
         const { cx, cy, inner, outer, start, end } = region;
-        requireValid(validSector(region), '显示代理扇区坐标、半径或角度无效');
+        requireValid(validSector(region), 'Invalid proxy sector coordinates, radius or angle');
         regions.push({ id, fill, kind, cx, cy, inner, outer, start, end });
         break;
       }
       default:
-        throw new Error('ScalarUncertainty 显示代理区域种类无效');
+        throw new Error('Invalid ScalarUncertainty display proxy region type');
     }
   }
   return regions;
@@ -238,13 +238,13 @@ function sourceRegions(data: ScalarUncertaintyData): ScalarUncertaintyRegion[] {
 
 function validateOptions(options: ScalarUncertaintyOptions) {
   requireValid(objectValue(options) && finiteTuple(options.colorDomain, 2) &&
-    options.colorDomain[1] > options.colorDomain[0], 'colorDomain 须为严格递增的有限色域');
-  requireValid(options.outOfDomain === 'clamp' || options.outOfDomain === 'error', '须显式指定超色域行为');
-  requireValid(Number.isFinite(options.startAngle), 'startAngle 须为有限角度');
+    options.colorDomain[1] > options.colorDomain[0], 'colorDomain must be finite and strictly increasing');
+  requireValid(options.outOfDomain === 'clamp' || options.outOfDomain === 'error', 'Specify behavior outside the color domain');
+  requireValid(Number.isFinite(options.startAngle), 'startAngle must be finite');
   const stops = options.colorStops;
   requireValid(Array.isArray(stops) && stops.length >= 2 && stops[0]?.at === 0 && stops.at(-1)?.at === 1 &&
     [...stops].every((stop, index) => objectValue(stop) && rgb(stop.color) && Number.isFinite(stop.at) &&
-      (index === 0 || stop.at > stops[index - 1]!.at)), 'colorStops 须提供完整的 0 至 1 严格递增 RGB 色标');
+      (index === 0 || stop.at > stops[index - 1]!.at)), 'colorStops must define a strictly increasing RGB scale spanning 0 to 1');
 }
 
 function normalizeComponents(components: ScalarUncertaintyComponent[], mode: ScalarUncertaintyMode) {
@@ -254,7 +254,7 @@ function normalizeComponents(components: ScalarUncertaintyComponent[], mode: Sca
   for (const item of components) {
     requireValid(objectValue(item) && nonemptyId(item.id) && !ids.has(item.id) &&
       [item.mean, item.std, item.weight].every(Number.isFinite) && item.std >= 0 && item.weight >= 0,
-    '分量须有唯一非空 ID、有限均值、非负有限标准差和权重');
+    'Components require unique nonempty IDs, finite means and finite nonnegative standard deviations and weights');
     const { id, mean, std, weight } = item;
     ids.add(id);
     if (weight > 0) {
@@ -262,12 +262,12 @@ function normalizeComponents(components: ScalarUncertaintyComponent[], mode: Sca
       maxWeight = Math.max(maxWeight, weight);
     }
   }
-  requireValid(mode !== 'unimodal' || positive.length <= 1, '单峰模式只接受至多一个正权分量');
+  requireValid(mode !== 'unimodal' || positive.length <= 1, 'Unimodal mode accepts at most one positive-weight component');
   // Each scaled weight is at most one, so even very large finite relative weights can be summed safely.
   const scaledTotal = positive.reduce((sum, item) => sum + item.weight / maxWeight, 0);
   const weighted = positive.map(item => {
     const fraction = (item.weight / maxWeight) / scaledTotal;
-    requireValid(fraction > 0, '正权分量归一化超出浮点精度');
+    requireValid(fraction > 0, 'Normalization of positive weights exceeds floating-point precision');
     return { ...item, fraction };
   });
   if (mode === 'isotropic') weighted.sort((a, b) => a.mean - b.mean);
@@ -277,9 +277,9 @@ function normalizeComponents(components: ScalarUncertaintyComponent[], mode: Sca
 function regionPaint(
   options: ScalarUncertaintyOptions, item: ComponentFraction, role: RegionRole, value: number,
 ): RegionPaint & RegionData {
-  requireValid(Number.isFinite(value), '分量派生值须为有限数');
+  requireValid(Number.isFinite(value), 'Derived component values must be finite');
   const [lo, hi] = options.colorDomain;
-  requireValid(options.outOfDomain === 'clamp' || value >= lo && value <= hi, '分量派生值超出显式色域');
+  requireValid(options.outOfDomain === 'clamp' || value >= lo && value <= hi, 'Derived component value outside explicit color domain');
   const span = hi - lo;
   let colorFraction: number;
   if (value <= lo) colorFraction = 0;
@@ -315,7 +315,7 @@ function pieRegions(
         ...regionPaint(options, item, role, value), kind: 'sector' as const,
         cx, cy, inner, outer, start, end, paintFromCenter: true as const,
       };
-      requireValid(validSector(region), '正权分量的扇区超出坐标或角度精度');
+      requireValid(validSector(region), 'Positive-weight sector exceeds coordinate or angular precision');
       regions.push(region);
     }
     start = end;
@@ -337,7 +337,7 @@ function concentricRegions(
   for (const [index, item] of items.entries()) {
     cumulative += item.fraction;
     const outer = index === items.length - 1 ? outerRadius : innerRadius + cumulative * (outerRadius - innerRadius);
-    requireValid(distinctRadii(cx, cy, inner, outer), '正权分量的环宽超出坐标精度');
+    requireValid(distinctRadii(cx, cy, inner, outer), 'Positive-weight ring width exceeds coordinate precision');
     rings.push({
       ...regionPaint(options, item, 'mean', item.mean), kind: 'circle', cx, cy, r: outer, inner, outer,
     });
@@ -368,14 +368,14 @@ export function scalarUncertaintyGeometry(data: ScalarUncertaintyData): ScalarUn
     return model;
   }
 
-  requireValid(inputKind === 'record' && proxy === null, '原始记录入口须移除显示代理');
+  requireValid(inputKind === 'record' && proxy === null, 'Remove display proxies for raw record input');
   if (options !== null) validateOptions(options);
   if (record === null) return model;
   requireValid(objectValue(record) && nonemptyId(record.id) &&
-    (record.components === null || Array.isArray(record.components)), '原始记录须有非空 ID 和分量数组或 null');
+    (record.components === null || Array.isArray(record.components)), 'Require a nonempty raw ID and a component array or null');
   model.recordId = record.id;
   if (record.components === null) return model;
-  requireValid(options !== null, '已有分量须提供显式色域与显示选项');
+  requireValid(options !== null, 'Existing components require explicit color domain and display options');
 
   const components = normalizeComponents(record.components, mode);
   model.summary.components = components;

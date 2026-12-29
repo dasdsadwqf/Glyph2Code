@@ -15,7 +15,7 @@ const g = computed(() => result.value.layer)
 
 <template>
   <svg v-if="g" :viewBox="`0 0 ${g.frame.join(' ')}`" xmlns="http://www.w3.org/2000/svg" overflow="hidden"
-    role="img" aria-label="OnSet 集合成员格网 glyph" :data-source-key="g.sourceKey" :data-input-kind="g.inputKind"
+    role="img" aria-label="OnSet set membership grid glyph" :data-source-key="g.sourceKey" :data-input-kind="g.inputKind"
     :data-onset-state="g.state" :data-operation="g.operation" :data-operand-count="g.operandCount"
     :data-present-count="g.presentCount" :data-printed-count="g.printedPresentCount">
     <desc v-if="g.focusedLabel">{{ g.focusedLabel }}</desc>

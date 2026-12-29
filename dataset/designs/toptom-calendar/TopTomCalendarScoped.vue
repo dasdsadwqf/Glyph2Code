@@ -63,7 +63,7 @@ const date=computed(()=>{
 </script>
 
 <template>
-  <svg :viewBox="[...data.origin,...data.frame].join(' ')" role="img" aria-label="TopTom 日历异常">
+  <svg :viewBox="[...data.origin,...data.frame].join(' ')" role="img" aria-label="TopTom calendar anomaly">
     <rect :x="data.origin[0]" :y="data.origin[1]" :width="data.frame[0]" :height="data.frame[1]" fill="white" />
     <line :x1="data.guideSegments[0].a[0]" :y1="data.guideSegments[0].a[1]"
       :x2="data.guideSegments[0].b[0]" :y2="data.guideSegments[0].b[1]"

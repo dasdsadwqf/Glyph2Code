@@ -1,0 +1,215 @@
+{
+  "designId": "tender-flat-diagram",
+  "description": {
+    "label": "Tender · 2D shape comparison",
+    "checkedComponent": "TenderDiagramGlyph.vue",
+    "verifiedInstances": 4,
+    "semantics": {
+      "summary": "Illustrate how alignment and checkerboard partitioning affect tensor shape comparison.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Diagrams of the same pair of two-dimensional shapes. Blue and red identify members. Alternating quadrants form a checkerboard."
+      },
+      "fields": {
+        "values.first.axes": {
+          "evidence": "inferred",
+          "meaning": "Calibrated horizontal and vertical semiaxes of the blue or red outline.",
+          "unit": "Relative length"
+        },
+        "values.first.exponent": {
+          "evidence": "inferred",
+          "meaning": "Superellipse exponent fitted from the source.",
+          "unit": "Dimensionless"
+        },
+        "values.first.rotation": {
+          "evidence": "inferred",
+          "meaning": "Calibrated orientation of the original outline in the display plane.",
+          "unit": "Degrees"
+        },
+        "values.kind": {
+          "evidence": "implementation",
+          "meaning": "Select a planar outline or three-dimensional surface comparison.",
+          "unit": null
+        },
+        "values.mode": {
+          "evidence": "observed",
+          "meaning": "Side-by-side individual, overlaid or checkerboard style visible in the fixed window.",
+          "unit": null
+        },
+        "values.phase": {
+          "evidence": "inferred",
+          "meaning": "Starting member slot of the checkerboard calibrated to the original.",
+          "unit": null
+        },
+        "values.second.axes": {
+          "evidence": "inferred",
+          "meaning": "Calibrated horizontal and vertical semiaxes of the blue or red outline.",
+          "unit": "Relative length"
+        },
+        "values.second.exponent": {
+          "evidence": "inferred",
+          "meaning": "Superellipse exponent fitted from the source.",
+          "unit": "Dimensionless"
+        },
+        "values.second.rotation": {
+          "evidence": "inferred",
+          "meaning": "Calibrated orientation of the original outline in the display plane.",
+          "unit": "Degrees"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Two-dimensional outline and steps",
+          "evidence": "implementation",
+          "fields": [
+            "values.first.axes",
+            "values.second.axes",
+            "values.first.exponent",
+            "values.second.exponent"
+          ],
+          "mapping": "Two fitted superellipses alternate along the boundary. Seams reveal size and shape differences."
+        },
+        {
+          "channel": "Orientation, overlap and line style",
+          "evidence": "paper",
+          "fields": [
+            "values.first.rotation",
+            "values.second.rotation",
+            "values.mode"
+          ],
+          "mapping": "The original shows an aligned comparison. Solid lines mark visible outlines and dash-dot lines mark hidden portions."
+        },
+        {
+          "channel": "Color and checkerboard member assignment",
+          "evidence": "paper",
+          "fields": [
+            "values.mode",
+            "values.phase"
+          ],
+          "mapping": "Blue and red distinguish tensor sources. Checkerboard regions alternate members, with phase identifying the starting slot."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Individual, overlaid and checkerboard windows all come from one comparison example.",
+          "role": "Relationships among examples"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The authors' original shape parameters and physical eigencoordinates are unknown. Existing parameters reproduce the display.",
+          "role": "Calibrated inputs"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Glyph-Based Comparative Visualization for Diffusion Tensor Fields",
+          "page": 3,
+          "figure": null
+        },
+        {
+          "paper": "Glyph-Based Comparative Visualization for Diffusion Tensor Fields",
+          "page": 4,
+          "figure": 3
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tender-flat-diagram",
+        "options": {},
+        "example": {
+          "second": {
+            "axes": [
+              1.008008,
+              0.317731
+            ],
+            "rotation": -73.316522,
+            "exponent": 8.034479
+          }
+        },
+        "encoding": "A fitted superellipse represents the red member. Fix the red stroke, transparent fill and center. Scale local coordinates by the two semiaxes. Exponent p sets the curve |x/a|^p+|y/b|^p=1. Then rotate about the center by the specified angle. Leave enough viewport space for the full stroke.",
+        "input": "{ \"second\": { \"axes\": [number, number]; \"exponent\": number; \"rotation\": number } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { second: { axes: [number, number]; exponent: number; rotation: number } }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Only the red member within the crop is valid. Shape measures are display proxies. Positive axes, angles and normalized spectra follow the declared domains.\",\"fields\":{\"second\":{\"fields\":{\"axes\":{\"items\":[{\"max\":1.13,\"min\":0.001,\"type\":\"number\"},{\"max\":1.13,\"min\":0.001,\"type\":\"number\"}],\"type\":\"tuple\"},\"exponent\":{\"max\":30,\"min\":1,\"type\":\"number\"},\"rotation\":{\"max\":180,\"min\":-180,\"type\":\"number\"}},\"type\":\"object\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Require declared fields.\",\"null\":\"All fields reject null.\",\"zero\":\"Axis lengths and relative spectra must be positive. Zero angle is valid.\"}},\"fields\":{\"second\":{\"meaning\":\"Two displayed semiaxes, exponent and direction of the red outline.\",\"unit\":\"Relative lengths, dimensionless values and degrees\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "second": {
+            "type": "object",
+            "fields": {
+              "axes": {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 0.001,
+                    "max": 1.13
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.001,
+                    "max": 1.13
+                  }
+                ]
+              },
+              "exponent": {
+                "type": "number",
+                "min": 1,
+                "max": 30
+              },
+              "rotation": {
+                "type": "number",
+                "min": -180,
+                "max": 180
+              }
+            }
+          }
+        },
+        "states": {
+          "zero": "Axis lengths and relative spectra must be positive. Zero angle is valid.",
+          "null": "All fields reject null.",
+          "missing": "Require declared fields.",
+          "empty": "Reject empty records."
+        },
+        "constraints": "Only the red member within the crop is valid. Shape measures are display proxies. Positive axes, angles and normalized spectra follow the declared domains."
+      },
+      "reference": {
+        "frozenAnchor": "e23865f571da-p004-1b5a13d5d6:1",
+        "referenceSource": {
+          "id": "e23865f571da-p004-1b5a13d5d6:1",
+          "paper": "Glyph-Based Comparative Visualization for Diffusion Tensor Fields",
+          "page": 4,
+          "figure": 3,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          15,
+          21,
+          92,
+          161
+        ],
+        "bundle": "bundles/c033bae25838c4d919b1d6eb989200c188b64b12a7194063560ee09db3b11a2c.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tender-flat-diagram",
+          "style": {
+            "values": {
+              "kind": "flat",
+              "mode": "red"
+            },
+            "fitViewport": true
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "5cf35a2ba7818c5315916304d11859f1db4c51817403b2261d2eef92cccdf425",
+        "imageSHA256": "afdd9b90ea9c0c2f92c06f2d00d4ad1c39851bae536664b1afb21ee6e9a8a47e"
+      }
+    }
+  }
+}

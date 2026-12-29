@@ -1,0 +1,234 @@
+{
+  "designId": "coivis-bubble",
+  "description": {
+    "label": "COIVis · Learning state bubbles",
+    "checkedComponent": "CoiVisGlyph.vue",
+    "verifiedInstances": 9,
+    "semantics": {
+      "summary": "Group learning-state icons for a COI inside a bubble while preserving each icon’s quantitative channels.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Learning-state features for a selected concept of interest in an instructional video. The authors use bubbles to emphasize features needing attention."
+      },
+      "fields": {
+        "features[].color": {
+          "evidence": "observed",
+          "meaning": "Identifying color for a feature type.",
+          "unit": "sRGB"
+        },
+        "features[].kind": {
+          "evidence": "paper",
+          "meaning": "Category slots for attention, cognitive load, interest, preference, and synchrony.",
+          "unit": null
+        },
+        "features[].right": {
+          "evidence": "observed",
+          "meaning": "Relative right leaf length in the preference icon.",
+          "unit": "Relative display length"
+        },
+        "features[].value": {
+          "evidence": "observed",
+          "meaning": "Depending on the category, the value represents the triangle's height-to-width ratio, relative liquid level, mouth curvature, left leaf length, or clock hand angle. Frozen values are estimates from the displayed geometry.",
+          "unit": null
+        },
+        "lobes[]": {
+          "evidence": "observed",
+          "meaning": "Centers, radii, and borders of the shapes forming a bubble group.",
+          "unit": "PDF points"
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Render in combined-feature mode.",
+          "unit": null
+        },
+        "sourceEvidence.originalGazeMetrics": {
+          "evidence": "unknown",
+          "meaning": "Original eye-tracking measurements, aggregated behavior, classification thresholds, and original mappings.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Five colored shapes inside the bubble",
+          "evidence": "paper",
+          "fields": [
+            "features[].kind",
+            "features[].color"
+          ],
+          "mapping": "A red triangle, purple vessel, pink face, green leaves, and yellow clock represent the five learning states, respectively."
+        },
+        {
+          "channel": "Triangle, liquid level, mouth, leaf, and clock hand geometry",
+          "evidence": "paper",
+          "fields": [
+            "features[].kind",
+            "features[].value",
+            "features[].right"
+          ],
+          "mapping": "The triangle shows saccade speed, the liquid level shows relative pupil diameter, and mouth shape shows relative blink rate. The left and right leaves compare the learner's dwell time with the time spent teaching the concept. Clock hand angle shows the timing offset between attention and instruction."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The backing encloses the features. Links, hierarchy, and right alignment belong to the original layout. The component redraws one bubble group.",
+          "role": "Gray bubble backing and external links between bubbles and COIs"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "<i>COIVis</i>\n                    : Eye-Tracking-Based Visual Exploration of Concept Learning in MOOC Videos",
+          "page": 9,
+          "figure": 3,
+          "pdfSha256": "9333e7490f9e4d60a8df204b9c7ea979858395980ec5ee4b0a407dd4c43b50a4"
+        },
+        {
+          "paper": "<i>COIVis</i>\n                    : Eye-Tracking-Based Visual Exploration of Concept Learning in MOOC Videos",
+          "page": 11,
+          "figure": 5,
+          "pdfSha256": "9333e7490f9e4d60a8df204b9c7ea979858395980ec5ee4b0a407dd4c43b50a4"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "coivis-bubble",
+        "options": {},
+        "example": {
+          "attentionAspect": 1.12,
+          "loadHeight": 0.44,
+          "clockAngle": -61
+        },
+        "encoding": "Draw the three-lobed node in Figure 5(c) encoding attention, cognitive load, and synchrony. Use a white 302×251 background, centered with uniform scaling. The three circles’ centers, outer radii, and border thicknesses are [([89.541133, 77.797247], 70.201704, 10.298998), ([200.992045, 70.856161], 67.440342, 7.830072), ([148.622854, 169.592282], 68.683469, 8.960887)]. First draw three #aaaaaa outer circles, then hollow them out with three concentric white disks of radius equal to the outer radius minus the border thickness. Center the left triangle at [89.218317, 71.355482], with width 74.689399 and color #ff4f00. Height equals width times attentionAspect. Place the base half a height below the centerline and the apex half a height above it. The right liquid-level ring has center [199.736169, 72.534704], diameter 98.902486, thickness 7.877971, and color #a64ba6. Fill upward from the bottom to fraction loadHeight of the full outer diameter, clipping to a concentric circle of radius equal to the outer radius minus ring thickness minus 1.8. The lower clock face has center [148.607531, 169.745037], diameter 99.017513, border thickness 4.325355, and color #ffa500. Draw a butt-capped hand from the center at clockAngle with length 44.56331 and width 11.985277. Omit links to other nodes and external labels.\nThe public example uses synthetic demonstration data within the valid parameter domain.",
+        "input": "{ \"attentionAspect\": number; \"loadHeight\": number; \"clockAngle\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { attentionAspect: number; loadHeight: number; clockAngle: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"All three independent inputs must be finite. Use display-space ratios and angles.\",\"fields\":{\"attentionAspect\":{\"max\":1.5,\"min\":0.25,\"type\":\"number\"},\"clockAngle\":{\"max\":0,\"min\":-180,\"type\":\"number\"},\"loadHeight\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"At zero liquid level keep the empty ring. At angle 0 the pointer points right.\"}},\"fields\":{\"attentionAspect\":{\"meaning\":\"Triangle height-to-width ratio. Figure 4(b) maps attention to the triangle angle. The original eye movement speed range is unknown.\",\"unit\":\"Proportion\"},\"clockAngle\":{\"meaning\":\"Screen angle of the synchrony hand. Right is zero and downward is positive. In Figure 4(b), lag points left and lead points right. The original angle mapping is unknown.\",\"unit\":\"°\"},\"loadHeight\":{\"meaning\":\"Height of the purple liquid as a fraction of the outer ring diameter. It represents relative pupil diameter. The normalization range is unknown.\",\"unit\":\"Proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "attentionAspect": {
+            "type": "number",
+            "min": 0.25,
+            "max": 1.5
+          },
+          "loadHeight": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "clockAngle": {
+            "type": "number",
+            "min": -180,
+            "max": 0
+          }
+        },
+        "constraints": "All three independent inputs must be finite. Use display-space ratios and angles.",
+        "states": {
+          "zero": "At zero liquid level keep the empty ring. At angle 0 the pointer points right.",
+          "missing": "Reject.",
+          "null": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "9333e7490f9e-p009-0f1ab9664f:6",
+        "referenceSource": {
+          "id": "9333e7490f9e-p011-b172a6efb4:16",
+          "paper": "<i>COIVis</i>\n                    : Eye-Tracking-Based Visual Exploration of Concept Learning in MOOC Videos",
+          "page": 11,
+          "figure": 5,
+          "panel": "c"
+        },
+        "referenceRectangle": [
+          1204,
+          143,
+          1262,
+          191
+        ],
+        "bundle": "bundles/8b5dc7552954869369c3615d472fa9295deb63e885086f4b7c464ad79940d7a5.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "coivis-bubble",
+          "style": {
+            "layout": {
+              "mode": "features",
+              "frame": [
+                302,
+                251
+              ],
+              "lobes": [
+                {
+                  "center": [
+                    89.541133,
+                    77.797247
+                  ],
+                  "radius": 70.201704,
+                  "stroke": 10.298998
+                },
+                {
+                  "center": [
+                    200.992045,
+                    70.856161
+                  ],
+                  "radius": 67.440342,
+                  "stroke": 7.830072
+                },
+                {
+                  "center": [
+                    148.622854,
+                    169.592282
+                  ],
+                  "radius": 68.683469,
+                  "stroke": 8.960887
+                }
+              ],
+              "lobeColor": "#aaaaaa",
+              "features": [
+                {
+                  "kind": "attention",
+                  "center": [
+                    89.218317,
+                    71.355482
+                  ],
+                  "width": 74.689399,
+                  "color": "#ff4f00"
+                },
+                {
+                  "kind": "load",
+                  "center": [
+                    199.736169,
+                    72.534704
+                  ],
+                  "width": 98.902486,
+                  "stroke": 7.877971,
+                  "liquidInset": 1.8,
+                  "color": "#a64ba6"
+                },
+                {
+                  "kind": "sync",
+                  "center": [
+                    148.607531,
+                    169.745037
+                  ],
+                  "width": 99.017513,
+                  "stroke": 4.325355,
+                  "handLength": 44.56331,
+                  "handStroke": 11.985277,
+                  "color": "#ffa500"
+                }
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "12ef16fc89935dc32a4b369b3e5d0ef042bfc493879e68b55be1c9c594ace94d",
+        "imageSHA256": "a9cdc88af9a4d82f82ba20eab50c8efba521a86752fe7b6812adde7c0e59718b"
+      }
+    }
+  }
+}

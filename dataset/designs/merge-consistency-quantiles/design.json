@@ -1,0 +1,176 @@
+{
+  "designId": "merge-consistency-quantiles",
+  "description": {
+    "label": "Merge trees · Five-number consistency summary",
+    "checkedComponent": "MergeConsistencyGlyph.vue",
+    "verifiedInstances": 35,
+    "semantics": {
+      "summary": "Five concentric disks show a five-number summary of node consistency in the structural average tree. Source inputs retain five displayed radii.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A vertex of the structural average 1-center merge tree and its consistency distribution across ensemble members."
+      },
+      "fields": {
+        "values.delta": {
+          "evidence": "paper",
+          "meaning": "Locality parameter δ for the paper's Gaussian-weighted cosine similarity. Fig. 19 labels settings by column. The component retains this metadata and draws disks using calibrated radii.",
+          "unit": null
+        },
+        "values.frame": {
+          "evidence": "implementation",
+          "meaning": "Normalized framing radius used to determine the visible canvas.",
+          "unit": "Relative radius"
+        },
+        "values.mode": {
+          "evidence": "implementation",
+          "meaning": "Select a display for the node consistency distribution.",
+          "unit": null
+        },
+        "values.outline": {
+          "evidence": "implementation",
+          "meaning": "Component stroke width for circular outlines.",
+          "unit": "Relative stroke width"
+        },
+        "values.values[]": {
+          "evidence": "observed",
+          "meaning": "Minimum, first quartile, median, third quartile and maximum consistency respectively. Current values are normalized printed radii. Raw consistency samples and numerical quantiles were not recovered.",
+          "unit": "Relative display radius"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Concentric disk radii and fixed color order",
+          "evidence": "paper",
+          "fields": [
+            "values.values[]"
+          ],
+          "mapping": "The paper sets radii by the five-number summary from minimum to maximum. The component assigns blue, yellow, orange, purple and green respectively. Equal displayed radii share one visible boundary."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Part of the external merge tree. Radial layers within a node glyph do not encode branches, spatial coordinates or other vertices.",
+          "role": "Tree branches, vertex positions and layout"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Retain source radii for editable display. Original consistency scores, matched vertex identities, global maximum deviation and original scale are not specified individually in these crops.",
+          "role": "Display calibration"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Equal calibrated radii establish only that separate concentric boundaries could not be distinguished.",
+          "role": "Overlapping layers"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "A Structural Average of Labeled Merge Trees for Uncertainty Visualization",
+          "page": 7,
+          "figure": 9
+        },
+        {
+          "paper": "A Structural Average of Labeled Merge Trees for Uncertainty Visualization",
+          "page": 13,
+          "figure": 19
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "merge-consistency-quantiles",
+        "options": {},
+        "example": {
+          "values": [
+            0.388383,
+            0.528456,
+            0.585758,
+            0.681262,
+            0.776766
+          ]
+        },
+        "encoding": "The right column of Fig. 9 shows a five-number summary of consistency across all members for one node of the 1-center. Supply display radii on a common scale in order of minimum, first quartile, median, third quartile and maximum. Draw from outside inward. From inside outward use blue #386cb0, yellow #feff99, orange #fdc085, purple #beaed4 and green #7fc97f. For equal radii the inner color covers the outer one. Omit zero radii. Fix the center and outline. Public values are estimates of published circle radii. Original samples and quantile statistics are unknown.\nThe following rendering rules take precedence over the summary. Center at the origin with stroke width 0.008914. The public example uses viewBox -0.844445 -0.844445 1.68889 1.68889. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"values\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply [min,Q1,median,Q3,max] in nondecreasing order. Equal radii overlap. Zero-radius rings are invisible.\",\"fields\":{\"values\":{\"items\":{\"max\":0.823848780487805,\"min\":0,\"type\":\"number\"},\"maxItems\":5,\"minItems\":5,\"nonDecreasing\":true,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject empty arrays or records.\",\"missing\":\"Reject missing values field.\",\"null\":\"Reject null values and empty elements.\",\"zero\":\"Omit zero-radius layers. All zeros leave no colored circles.\"}},\"fields\":{\"values\":{\"meaning\":\"Five normalized display radii for the minimum, first quartile, median, third quartile and maximum\",\"unit\":\"Normalized radius\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 0.823848780487805
+            },
+            "nonDecreasing": true
+          }
+        },
+        "constraints": "Supply [min,Q1,median,Q3,max] in nondecreasing order. Equal radii overlap. Zero-radius rings are invisible.",
+        "states": {
+          "zero": "Omit zero-radius layers. All zeros leave no colored circles.",
+          "null": "Reject null values and empty elements.",
+          "missing": "Reject missing values field.",
+          "empty": "Reject empty arrays or records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "bda1f706a44e-p007-e928c525d6:15",
+        "referenceSource": {
+          "id": "bda1f706a44e-p007-e928c525d6:15",
+          "paper": "A Structural Average of Labeled Merge Trees for Uncertainty Visualization",
+          "page": 7,
+          "figure": 9,
+          "panel": "right column"
+        },
+        "referenceRectangle": [
+          432,
+          22,
+          470,
+          60
+        ],
+        "bundle": "bundles/d94dce9bf09bcfeaa32d26764049d6e22a218a72c61d83128921eb5d39f75987.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "merge-consistency-quantiles",
+          "style": {
+            "mode": "quantiles",
+            "figure": 9,
+            "values": [
+              0.388383,
+              0.528456,
+              0.585758,
+              0.681262,
+              0.776766
+            ],
+            "frame": 0.844445,
+            "sourceGeometry": {
+              "center": [
+                259.375,
+                71.895
+              ],
+              "radii": [
+                30.5,
+                41.5,
+                46.0,
+                53.5,
+                61.0
+              ],
+              "medianColorError": 0.125
+            },
+            "outline": 0.008914
+          },
+          "options": {}
+        },
+        "localAssets": [],
+        "contractSHA256": "5979ab00c1f55281c10ec6c0db43494dba0563b85e3b21afe13a89f818be9dea",
+        "imageSHA256": "3b388158bf82ad53addc1c68ee667efd7c30499df2ce66ead0648cb6df85bc76"
+      }
+    }
+  }
+}

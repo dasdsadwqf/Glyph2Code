@@ -1,0 +1,192 @@
+{
+  "designId": "ego-slider-diverging",
+  "description": {
+    "label": "egoSlider · Two-color center snapshots",
+    "checkedComponent": "EgoSliderDesignGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "A purple–yellow center comparison design for an ego network at one time.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Local relationship network of one central node at a single time."
+      },
+      "fields": {
+        "alters": {
+          "evidence": "observed",
+          "meaning": "Displayed shares of new, weakened, unchanged, and strengthened first-degree ties.",
+          "unit": "Relative share"
+        },
+        "density": {
+          "evidence": "implementation",
+          "meaning": "The legacy field density controls the direction and intensity of the central purple–yellow comparison color in this design.",
+          "unit": "Relative display value"
+        },
+        "first": {
+          "evidence": "observed",
+          "meaning": "Measured outer radius. The paper uses outer radius for second-degree contact count.",
+          "unit": "SVG user units"
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Specifies an alternative egoSlider snapshot design.",
+          "unit": null
+        },
+        "second": {
+          "evidence": "observed",
+          "meaning": "Measured inner radius. The paper uses inner radius for first-degree contact count.",
+          "unit": "SVG user units"
+        },
+        "sourceEvidence.originalDivergingTransfer": {
+          "evidence": "unknown",
+          "meaning": "The authors’ complete purple–yellow comparison scale and endpoint colors.",
+          "unit": null
+        },
+        "sourceEvidence.originalSnapshot": {
+          "evidence": "unknown",
+          "meaning": "Original network topology, actual contact counts, adjacency density, and display calibration.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Sector category color and angular width",
+          "evidence": "paper",
+          "fields": [
+            "alters"
+          ],
+          "mapping": "Green, blue, gray, and red indicate new, weakened, unchanged, and strengthened ties, respectively. Normalize all four weights together within the instance."
+        },
+        {
+          "channel": "Inner and outer radii",
+          "evidence": "paper",
+          "fields": [
+            "first",
+            "second"
+          ],
+          "mapping": "The inner circle represents first-degree contacts and the outer circle second-degree contacts. The component field first stores the outer radius and second the inner radius."
+        },
+        {
+          "channel": "Diverging center fill",
+          "evidence": "paper",
+          "fields": [
+            "density"
+          ],
+          "mapping": "The purple–yellow scale indicates which group is larger. The fixed illustration is on the yellow side. The current field stores a signed display value."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Provide comparison and placement context. Color meaning changes by mode.",
+          "role": "Center position, borders, legend, and design title"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "f7833d0f256d4c55df1dfbf81c76fcfef4129a1731ad976fbb19df3d73ab4cb7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "ego-slider-diverging",
+        "options": {},
+        "example": {
+          "density": 1,
+          "first": 30.39948,
+          "second": 16.528,
+          "alters": [
+            37.521,
+            13.739722222222223,
+            23.93375,
+            24.805527777777776
+          ]
+        },
+        "encoding": "Show two layers for one ego at one time step. Normalize the four nonnegative category weights for the outer ring and arrange them in fixed color order. The first and second fields specify outer and inner display radii. The legacy name density denotes only a comparison color proxy. Blend toward purple for negative and yellow for positive values, using white at zero and magnitude for blend strength. The published comparison color identifies whether first- or second-degree alters are more numerous. Do not infer counts or color conversions from screen radii.\nScope. One snapshot from Figure 5(a), Alternative 2. Printed sizes and colors are display proxies. Actual node counts and original normalization cannot be recovered. Retain other snapshot layouts and the time-step links in Figure 5(b) separately.\nThe following rendering rules take precedence over the summary. Center the viewBox at the origin with half-side max(32,first,second,radius)+4, treating an omitted radius as 0. Use category colors #98c456, #74a2be, #c9caca, #e37871 in order and white separators of width 0.4. Use #7a65a8 at the negative end and #fad6af at the positive end of the center scale, mixing with white in sRGB.",
+        "input": "{ \"density\": number; \"first\": number; \"second\": number; \"alters\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {density:number; first:number; second:number; alters:number[]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Four ordered category weights determine composition only. The central disc radius cannot exceed the outer pie radius. The diverging value uses the illustrative color scale. Its conversion from differences in headcounts is unknown. Input lengths are display values, with actual network values unknown.\",\"fields\":{\"alters\":{\"items\":{\"max\":100,\"min\":0,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"},\"density\":{\"max\":1,\"min\":-1,\"type\":\"number\"},\"first\":{\"max\":34,\"min\":0,\"type\":\"number\"},\"second\":{\"max\":34,\"min\":0,\"type\":\"number\"}},\"orderedPairs\":[[\"second\",\"first\"]],\"states\":{\"empty\":\"Reject empty records. Use the specified array lengths. Represent empty visuals with valid zeros.\",\"missing\":\"Reject omission of any required display input.\",\"null\":\"This display contract rejects null. See the source fields for missing original data.\",\"zero\":\"All-zero category weights omit colored sectors. Zero radius or bar height collapses the shape. density=0 gives white.\"}},\"fields\":{\"alters\":{\"meaning\":\"Relative counts of new, weakened, unchanged and strengthened contacts.\",\"unit\":\"Nonnegative relative weights\"},\"density\":{\"meaning\":\"Legacy field name for the signed purple-to-yellow comparison inside the disc. It does not represent network density.\",\"unit\":\"Relative scale −1 to 1\"},\"first\":{\"meaning\":\"Outer display radius. The actual headcount and its conversion to the published radius are unknown.\",\"unit\":\"SVG display units\"},\"second\":{\"meaning\":\"Inner display radius. The actual headcount and its conversion to the published radius are unknown.\",\"unit\":\"SVG display units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "density": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          },
+          "first": {
+            "type": "number",
+            "min": 0,
+            "max": 34
+          },
+          "second": {
+            "type": "number",
+            "min": 0,
+            "max": 34
+          },
+          "alters": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 100
+            }
+          }
+        },
+        "constraints": "Four ordered category weights determine composition only. The central disc radius cannot exceed the outer pie radius. The diverging value uses the illustrative color scale. Its conversion from differences in headcounts is unknown. Input lengths are display values, with actual network values unknown.",
+        "states": {
+          "zero": "All-zero category weights omit colored sectors. Zero radius or bar height collapses the shape. density=0 gives white.",
+          "null": "This display contract rejects null. See the source fields for missing original data.",
+          "missing": "Reject omission of any required display input.",
+          "empty": "Reject empty records. Use the specified array lengths. Represent empty visuals with valid zeros."
+        },
+        "orderedPairs": [
+          [
+            "second",
+            "first"
+          ]
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "f7833d0f256d-p006-929b465899:2",
+        "referenceSource": {
+          "id": "f7833d0f256d-p006-929b465899:2",
+          "paper": "egoSlider: Visual Analysis of Egocentric Network Evolution",
+          "page": 6,
+          "figure": 5,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          229,
+          15,
+          384,
+          171
+        ],
+        "bundle": "bundles/791f25603833c8bd6ccca06e973c59f45866edc29760e8b8e5cdca84afdad2ad.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "ego-slider-diverging",
+          "style": {
+            "values": {
+              "mode": "diverging",
+              "radius": 0
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "e56ee46dd2d750383cefcd7ff75056d4133ed489331efc6684489b8373464423",
+        "imageSHA256": "c740180fb4d0e4cbe048f6b09cd7b45b26b20b956bffb7ea8bcd5a446c016338"
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "designId": "symmetric-exponential",
+  "description": {
+    "label": "2D tensor · Exponential ellipse",
+    "checkedComponent": "SymmetricTensorGlyph.vue",
+    "verifiedInstances": 21,
+    "semantics": {
+      "summary": "Exponential mapping of eigenvalues gives positive ellipse radii to illustrate near-zero and indefinite tensors.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A unit-norm two-dimensional symmetric tensor drawn in the common eigenbasis using the specified surface construction."
+      },
+      "fields": {
+        "lambda1": {
+          "evidence": "paper",
+          "meaning": "Larger eigenvalue λ₁ in a unit Frobenius norm example. Historical inputs are registered to the paper's parameter grid.",
+          "unit": "Normalized spectral value"
+        },
+        "lambda2": {
+          "evidence": "paper",
+          "meaning": "Smaller eigenvalue λ₂ in the same unit-norm example, with sign retained.",
+          "unit": "Normalized spectral value"
+        },
+        "shape": {
+          "evidence": "implementation",
+          "meaning": "Select a method for drawing two-dimensional symmetric tensors from the original comparison.",
+          "unit": null
+        },
+        "symmetric.angle": {
+          "evidence": "inferred",
+          "meaning": "Polar angle of a sample on the unit circle in the paper's eigenvalue plane. Archived positions follow the parameter grid for λ₁=cos θ and λ₂=sin θ.",
+          "unit": "Degrees"
+        },
+        "symmetric.column": {
+          "evidence": "observed",
+          "meaning": "Sample position from left to right in one row of the original parameter grid.",
+          "unit": "Column index starting at 1"
+        },
+        "symmetric.row": {
+          "evidence": "observed",
+          "meaning": "Original parameter grid row index for positive semidefinite, indefinite and negative semidefinite cases.",
+          "unit": "Row index starting at 1"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Principal axis radii",
+          "evidence": "paper",
+          "fields": [
+            "lambda1",
+            "lambda2"
+          ],
+          "mapping": "Along both eigendirections map λ to exp(λ), retaining a positive display radius even for zero."
+        },
+        {
+          "channel": "Colors of positive and negative sectors",
+          "evidence": "implementation",
+          "fields": [
+            "lambda1",
+            "lambda2"
+          ],
+          "mapping": "The paper uses orange and blue for sign. The component calibrates positive and negative sector widths in the exponential ellipse to the source."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Different panels in the paper compare the same 21 constructed tensors. Corresponding grid cells repeat the same spectrum. Physical diffusion units are unknown.",
+          "role": "Shared spectrum samples"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "The SVG cross indicates the common fixed two-dimensional eigenbasis and scale. The grid's spectral angle determines sampling.",
+          "role": "Display axes"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Exponential scaling makes shape vary smoothly near zero.",
+          "role": "Geometric response near zero"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Superquadric Glyphs for Symmetric Second-Order Tensors",
+          "page": 3,
+          "figure": "1(a)"
+        },
+        {
+          "paper": "Superquadric Glyphs for Symmetric Second-Order Tensors",
+          "page": 4,
+          "figure": 2
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "symmetric-exponential",
+        "options": {},
+        "example": {
+          "lambda1": 0.707106781,
+          "lambda2": 0.707106781
+        },
+        "encoding": "Show the two signed eigenvalues of a two-dimensional symmetric tensor using an exponential ellipse.\nλ₁ is the horizontal eigenvalue. Set horizontal and vertical semiaxes to 33exp(λ₁) and 33exp(λ₂), respectively. A zero value retains semiaxis 33. For opposite signs, this variant divides the spread of the positive-color cone by 3.\nλ₂ is the vertical eigenvalue. Together with λ₁ it determines the geometry of an exponential ellipse, following the same sign-based style rules.\nUse a centered viewport −100 −95 200 190 with fixed dark gray reference axes. Use a drawing height of 190 and 720 points to form the solid shape. Use warm tones for positive values, blue for negative values and gray for two zeros. For opposite signs, overlay a positive-color cone on a blue base, with its spread determined by the square root of the absolute eigenvalue ratio. Clip it to the solid shape. Reference axes and clipping are fixed.\nScope. Row 1, column 1 of Fig. 2 in the paper shows exponential semiaxes and sign-based fill. Recover the signed eigenvalues from the authors' grid.\nAdditional rendering rules. Fill positive and negative regions with #ffa98b and #537dff, respectively. For a single-color fill, prefer blue if either value is negative and neutral gray #b7b7b7 if both are zero. Color contours by branch, using #f3987b for positive and #537dff for negative, both at width 2.4. Use #414141 for degenerate axis segments at width 2.75 and for reference axes at width 1.8.",
+        "input": "{ \"lambda1\": number; \"lambda2\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { lambda1: number; lambda2: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix horizontal and vertical eigenaxes. Offline sampling permits independent finite values in [−1,1], including equal axes and degeneracies. The paper illustrates example spectra in this display domain.\",\"fields\":{\"lambda1\":{\"max\":1,\"min\":-1,\"type\":\"number\"},\"lambda2\":{\"max\":1,\"min\":-1,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"A zero eigenvalue gives a semiaxis of length 33.\"}},\"fields\":{\"lambda1\":{\"meaning\":\"Signed horizontal eigenvalue\",\"unit\":\"Normalized spectral value\"},\"lambda2\":{\"meaning\":\"Signed vertical eigenvalue\",\"unit\":\"Normalized spectral value\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "lambda1": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          },
+          "lambda2": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          }
+        },
+        "constraints": "Fix horizontal and vertical eigenaxes. Offline sampling permits independent finite values in [−1,1], including equal axes and degeneracies. The paper illustrates example spectra in this display domain.",
+        "states": {
+          "zero": "A zero eigenvalue gives a semiaxis of length 33.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e1a9ebb01b47-p004-42643f4653:1",
+        "referenceSource": {
+          "id": "e1a9ebb01b47-p004-42643f4653:1",
+          "paper": "Superquadric Glyphs for Symmetric Second-Order Tensors",
+          "page": 4,
+          "figure": 2,
+          "panel": "a, row 1, column 1"
+        },
+        "referenceRectangle": [
+          22,
+          20,
+          84,
+          82
+        ],
+        "bundle": "bundles/6d33bc58562acf5c25ac699314d442dcc0f3d3badec904575bb7e56646c4c44d.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "symmetric-exponential",
+          "style": {
+            "shape": "exponential"
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "7c16d09863f2591b8a48091ca8713447f4b57b9d1b7d850f6cd77a2063cccd51",
+        "imageSHA256": "cff4bf1506c44d16ab9f89f0c3e5b934727b525d536cbd3f3aef248c007ee6ae"
+      }
+    }
+  }
+}

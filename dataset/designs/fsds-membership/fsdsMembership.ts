@@ -1,4 +1,4 @@
-export const fsdsScenarios=['特征选择','特征聚合与加权','统计分析','相似性检索','子空间聚类分析','数据聚合与加权','数据选择'];
+export const fsdsScenarios=['Feature selection','Feature aggregation and weighting','Statistical analysis','Similarity search','Subspace cluster analysis','Data aggregation and weighting','Data selection'];
 export interface FsdsMembershipData {
  frame:[number,number];center:[number,number];radius:number;strokeWidth:number;memberships:number[];order:number[];palette:string[];
 }

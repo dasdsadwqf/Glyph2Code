@@ -111,7 +111,7 @@ function constructionGeometry(guides: Construction, options: Options) {
   check(local(rotationCenter) && Array.isArray(angularBoundaries) && angularBoundaries.length === 4 &&
     angularBoundaries.every(local) && Array.isArray(projectedCentroid) && projectedCentroid.length >= 4 &&
     projectedCentroid.every((p, i) => local(p) && (i === 0 || p[0] - projectedCentroid[i - 1]![0] > 0.001)) &&
-    point(dash) && dash.every(positive) && Number.isFinite(phase), '构造线需要有限的投影和递增横坐标');
+    point(dash) && dash.every(positive) && Number.isFinite(phase), 'Construction lines require finite projection and increasing x coordinates');
   const [a,b,c,d] = angularBoundaries.map(p => p.join(' '));
   const center = rotationCenter.join(' ');
   return {
@@ -124,10 +124,10 @@ export function ftmsCometGeometry(input:FtmsCometInput) {
   const {options}=input
   check(point(options.frame)&&options.frame.every(positive)&&positive(options.countScale)&&positive(options.strokeWidth)&&
     positive(options.pointRadius)&&/^#[\da-f]{6}$/i.test(options.color)&&
-    [options.sectionDash,options.farRailDash].every(v=>v===undefined||positive(v)),'画框、离子比例尺或颜色无效')
+    [options.sectionDash,options.farRailDash].every(v=>v===undefined||positive(v)),'Invalid frame, ion scale or color')
   const range=options.radiusRange
   check(range===undefined||point(range)&&range[0]>=0&&range[1]>0&&range[0]<=range[1],
-    '截面半径范围必须是有序且有限的非负数值')
+    'Section radius bounds must be ordered, finite and nonnegative')
   const contained=(p:unknown):p is Point=>point(p)&&p.every((v,i)=>v>=0&&v<=options.frame[i]!)
   const sectionValid=(s:Section)=>s && contained(s.center)&&positive(s.aspect)&&s.aspect<=1&&Number.isFinite(s.angle)
 
@@ -142,30 +142,30 @@ export function ftmsCometGeometry(input:FtmsCometInput) {
       (s.visibleSide===undefined||s.visibleSide==='positive'||s.visibleSide==='negative')&&
       (s.hiddenArc===undefined||s.visibleSide!==undefined&&Array.isArray(s.hiddenArc)&&
         s.hiddenArc.every(c=>Array.isArray(c)&&c.length===4&&c.every(contained)))),
-      '原图截面必须有有效几何，原始离子数保留未知')
+      'Source sections require valid geometry. Original ion counts remain unknown')
     raw=observation.sections.map(section=>({section,radius:section.radius,ionCount:null}))
     ions=observation.ions
     sectionsKnown=true
     measuredRails=observation.guideRails
     if (observation.construction !== undefined) {
-      check(observation.construction !== null && typeof observation.construction === 'object','构造线数据无效')
+      check(observation.construction !== null && typeof observation.construction === 'object','Invalid construction lines')
       construction=constructionGeometry(observation.construction,options)
     }
     check(measuredRails===undefined||Array.isArray(measuredRails)&&measuredRails.length===sides.length&&
-      measuredRails.every(rail=>Array.isArray(rail)&&rail.length===raw.length&&rail.every(contained)),'原图连接点与截面不匹配')
+      measuredRails.every(rail=>Array.isArray(rail)&&rail.length===raw.length&&rail.every(contained)),'Source joint and section mismatch')
   } else {
-    check(input.inputKind==='record','输入模式无效')
+    check(input.inputKind==='record','Invalid input mode')
     const record=input.record
     const sections=record?.sections ?? null
     check(sections===null||Array.isArray(sections)&&sections.every(s=>sectionValid(s)&&
       (s.ionCount===null||Number.isSafeInteger(s.ionCount)&&s.ionCount>=0&&Number.isFinite(s.ionCount*options.countScale))),
-      '每个截面需要有效位置、投影方向和非负整数离子数量，未知用 null')
+      'Each section requires a valid position, projection direction and nonnegative integer ion count. Use null for unknown')
     raw=(sections??[]).map(section=>({section,ionCount:section.ionCount,
       radius:countRadius(section.ionCount,options)}))
     ions=record?.ions??null
     sectionsKnown=sections!==null
   }
-  check(ions===null||Array.isArray(ions)&&ions.every(contained),'投影的离子位置须位于画框内')
+  check(ions===null||Array.isArray(ions)&&ions.every(contained),'Projected ions must lie inside the frame')
   const sections:SectionGeometry[]=raw.map(({section,radius,ionCount})=>({...section,radius,ionCount,
     minor:radius===null?null:radius*section.aspect}))
   const ridges=sides.flatMap((side,index)=>{

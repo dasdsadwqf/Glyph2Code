@@ -1,0 +1,320 @@
+{
+  "designId": "vci-transition",
+  "description": {
+    "label": "VCI · Parameter transition clusters",
+    "checkedComponent": "VciTransitionGlyph.vue",
+    "verifiedInstances": 4,
+    "semantics": {
+      "summary": "Signed stacked segments explain the main directions of class transitions in the Iris parameter space.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A principal transition profile formed by a cluster of interfaces between Voronoi regions with different labels."
+      },
+      "fields": {
+        "display.observedSignedComponents": {
+          "evidence": "observed",
+          "meaning": "Component estimates read from the figure and axis ticks.",
+          "unit": null
+        },
+        "originalInterfaceData": {
+          "evidence": "unknown",
+          "meaning": "Exact values of individual interface normals, volumes, cluster normals and components.",
+          "unit": null
+        },
+        "record.clusterId": {
+          "evidence": "paper",
+          "meaning": "Interface cluster identifier in the paper.",
+          "unit": null
+        },
+        "record.interfaceCount": {
+          "evidence": "paper",
+          "meaning": "Number of transition interfaces in the cluster.",
+          "unit": "Count"
+        },
+        "record.meanNormalDistance": {
+          "evidence": "paper",
+          "meaning": "Mean distance of normal vectors from the cluster center, shown using the paper's approximate value.",
+          "unit": null
+        },
+        "record.reading": {
+          "evidence": "paper",
+          "meaning": "Four signed components, supplied directly or generated from a weighted normal and transition magnitude.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Stacked segment length, color and texture",
+          "evidence": "paper",
+          "fields": [
+            "record.reading",
+            "display.observedSignedComponents"
+          ],
+          "mapping": "Four colors distinguish sepal length, sepal width, petal length and petal width. Segment length indicates magnitude and diagonal hatching indicates a negative component."
+        },
+        {
+          "channel": "Numeric annotations",
+          "evidence": "paper",
+          "fields": [
+            "record.interfaceCount",
+            "record.clusterId",
+            "record.meanNormalDistance"
+          ],
+          "mapping": "Text alongside the profile gives the cluster number, interface count and mean normal distance."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Horizontal positions for comparison and reference ticks belong to the same chart. The top of the second fixed window is cropped.",
+          "role": "Axes and external annotations"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Voronoi Cell Interface-Based Parameter Sensitivity Analysis for Labeled Samples",
+          "page": 7,
+          "figure": 10,
+          "pdfSha256": "7dbbc70f884851af96cb4820581e0ceacb7bc94020d1fd9041687c38dfc8d3a0"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "vci-transition",
+        "options": {
+          "layout": {
+            "frame": [
+              133,
+              112
+            ],
+            "left": 3.125244140625,
+            "width": 125.71484375,
+            "baselineY": 110.09368896484375,
+            "pixelsPerTransitionUnit": 11550.854579380582,
+            "palette": [
+              "#7fc97f",
+              "#beaed4",
+              "#fdc086",
+              "#ffff99"
+            ],
+            "background": "#ffffff",
+            "baseline": {
+              "strokeWidth": 1.5860799551010132,
+              "tickHeight": 6.9390869140625,
+              "tickX": 65.9822998046875
+            },
+            "hatch": {
+              "phase": 16.72498537313777,
+              "spacing": 47.57457797810045,
+              "lineWidth": 2.691673777455737,
+              "color": "#000000",
+              "opacity": 0.9206086265586005
+            }
+          },
+          "distanceLabel": {
+            "role": "normal-distance",
+            "baseline": [
+              35.6085205078125,
+              6.3858642578125
+            ],
+            "fontSize": 19.826000213623047,
+            "anchor": "start"
+          }
+        },
+        "example": {
+          "signedComponents": [
+            0.0035245961143553716,
+            0.003054422399865042,
+            -0.00035375578599346566,
+            -0.0020456044045507613
+          ],
+          "distanceHundredths": 29
+        },
+        "encoding": "Read the fixed original viewBox, white background, bar width, x-coordinate, baseline and short downward tick from options.layout. Stack four dimensions upward from the baseline in order. Rectangle height = abs(corresponding component) × pixelsPerTransitionUnit. The fixed bar width and the computed height determine area. Use each dimension's color in palette. For a negative component add black hatching within that layer along x+y=constant, using the settings in hatch. Write the distance above in ~x.xx format using the original font, baseline and starting point in distanceLabel. Retain original viewport clipping. The original representative example uses DejaVu Sans. The label may be null, in which case draw only the stack and baseline.\nScope. The first Iris interface group c0 in Fig. 10, p. 7. The four layers represent sepal length, sepal width, petal length and petal width, respectively. Layer height encodes the absolute component of the weighted principal transition direction, color denotes dimension and black hatching marks negative components. The original frame includes only the strokes of the upper mean normal distance label falling inside the frame and excludes three other external labels. Signed components are measured from ticks and marks. Distance is read to two decimals from the paper. The original normalized interface quantities, normal vector and full-precision cluster weights are unknown.",
+        "input": "{ \"signedComponents\": [number, number, number, number]; \"distanceHundredths\": number | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {signedComponents:[number,number,number,number];distanceHundredths:number|null}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"The four positions denote sepal length, sepal width, petal length and petal width. Ranges keep every stack inside the fixed canvas.\",\"fields\":{\"distanceHundredths\":{\"max\":100,\"min\":0,\"nullable\":true,\"type\":\"integer\"},\"signedComponents\":{\"items\":[{\"max\":0.0036,\"min\":-0.0036,\"type\":\"number\"},{\"max\":0.0031,\"min\":-0.0031,\"type\":\"number\"},{\"max\":0.0004,\"min\":-0.0004,\"type\":\"number\"},{\"max\":0.00215,\"min\":-0.00215,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Both fields must be present.\",\"null\":\"Only distance may be null, omitting its number.\",\"zero\":\"Omit rectangles for zero components. Show distance 0 as ~0.00.\"}},\"fields\":{\"distanceHundredths\":{\"meaning\":\"Displayed mean normalized angular distance between normals\",\"unit\":\"Hundredths\"},\"signedComponents\":{\"meaning\":\"Four signed display components\",\"unit\":\"Vertical transitions axis in Fig. 10\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "signedComponents": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -0.0036,
+                "max": 0.0036
+              },
+              {
+                "type": "number",
+                "min": -0.0031,
+                "max": 0.0031
+              },
+              {
+                "type": "number",
+                "min": -0.0004,
+                "max": 0.0004
+              },
+              {
+                "type": "number",
+                "min": -0.00215,
+                "max": 0.00215
+              }
+            ]
+          },
+          "distanceHundredths": {
+            "type": "integer",
+            "min": 0,
+            "max": 100,
+            "nullable": true
+          }
+        },
+        "constraints": "The four positions denote sepal length, sepal width, petal length and petal width. Ranges keep every stack inside the fixed canvas.",
+        "states": {
+          "zero": "Omit rectangles for zero components. Show distance 0 as ~0.00.",
+          "null": "Only distance may be null, omitting its number.",
+          "missing": "Both fields must be present.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "7dbbc70f8848-p007-6c14cae6c1:1",
+        "referenceSource": {
+          "id": "7dbbc70f8848-p007-6c14cae6c1:1",
+          "paper": "Voronoi Cell Interface-Based Parameter Sensitivity Analysis for Labeled Samples",
+          "page": 7,
+          "figure": 10
+        },
+        "referenceRectangle": [
+          100,
+          231,
+          183,
+          301
+        ],
+        "bundle": "bundles/7892d59059e9df0b1ba60ef0cebae9229625c2c3e3cf5046bb269717bd92dd96.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "vci-transition",
+          "style": {
+            "fixedDisplay": {
+              "inputKind": "display-proxy",
+              "sourceKey": "7dbbc70f8848-p007-6c14cae6c1:1",
+              "clusterId": "c0",
+              "interfaceCount": 20,
+              "layout": {
+                "frame": [
+                  133,
+                  112
+                ],
+                "left": 3.125244140625,
+                "width": 125.71484375,
+                "baselineY": 110.09368896484375,
+                "pixelsPerTransitionUnit": 11550.854579380582,
+                "palette": [
+                  "#7fc97f",
+                  "#beaed4",
+                  "#fdc086",
+                  "#ffff99"
+                ],
+                "background": "#ffffff",
+                "baseline": {
+                  "strokeWidth": 1.5860799551010132,
+                  "tickHeight": 6.9390869140625,
+                  "tickX": 65.9822998046875
+                },
+                "hatch": {
+                  "phase": 16.72498537313777,
+                  "spacing": 47.57457797810045,
+                  "lineWidth": 2.691673777455737,
+                  "color": "#000000",
+                  "opacity": 0.9206086265586005
+                }
+              },
+              "publicationSampling": true,
+              "publicationHatches": {
+                "petal-length": {
+                  "clippedBottom": 0,
+                  "clippedRight": 1,
+                  "colors": [
+                    "#140f0b",
+                    "#bd9064",
+                    "#fdc086"
+                  ],
+                  "decode": 1,
+                  "nativeHeight": 9,
+                  "nativeWidth": 265,
+                  "offsets": [
+                    0.0,
+                    0.0,
+                    0.3785400390625,
+                    0.19622802734375
+                  ],
+                  "period": 100,
+                  "phases": [
+                    60.25,
+                    73.25,
+                    65.08333333333333,
+                    69.25
+                  ],
+                  "pitch": 4.166666666666667,
+                  "rowPhase": 2.7500000000000004
+                },
+                "petal-width": {
+                  "clippedBottom": 1,
+                  "clippedRight": 1,
+                  "colors": [
+                    "#14140c",
+                    "#bfbf73",
+                    "#ffff99"
+                  ],
+                  "decode": 1,
+                  "nativeHeight": 50,
+                  "nativeWidth": 265,
+                  "offsets": [
+                    0.0,
+                    0.0,
+                    0.3785400390625,
+                    0.1627197265625
+                  ],
+                  "period": 100,
+                  "phases": [
+                    10.750000000000002,
+                    23.25,
+                    15.083333333333332,
+                    19.25
+                  ],
+                  "pitch": 4.166666666666667,
+                  "rowPhase": 3.0000000000000013
+                }
+              }
+            },
+            "labelStyle": {
+              "role": "normal-distance",
+              "baseline": [
+                35.6085205078125,
+                6.3858642578125
+              ],
+              "fontSize": 19.826000213623047,
+              "anchor": "start"
+            },
+            "limits": [
+              0.0036,
+              0.0031,
+              0.0004,
+              0.00215
+            ]
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "238eda1535847f952e3d912514048f973bcd2779dc5808fb8339c4f119856b98",
+        "imageSHA256": "b6d677e882631d2e95972e2e3bb9646ba69f44376f8b2ee15beb0093646c143d"
+      }
+    }
+  }
+}

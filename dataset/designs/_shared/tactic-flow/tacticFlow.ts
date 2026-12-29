@@ -36,7 +36,7 @@ export function timelineMarks(data:TacticTimeline) {
     ||(data.observedHeadColor!==undefined&&!/^#[0-9a-f]{6}$/i.test(data.observedHeadColor))
     ||!data.events.length
     ||data.events.some(e=>!['ip','op'].includes(e.player)||e.attributes.length!==3||!e.attributes.every(v=>v===0||v===1)
-      ||!e.frequency.every(v=>finite(v)&&v>=0&&v<=1)))throw new Error('战术数据无效：请填写有限数值、正尺寸、0–1比例和三行二元属性。');
+      ||!e.frequency.every(v=>finite(v)&&v>=0&&v<=1)))throw new Error('Invalid tactic data. Supply finite values, positive dimensions, 0–1 ratios and three rows of binary attributes.');
   const [x,y]=data.origin,w=data.cell[0],h=data.cell[1]*mass,height=h*3,width=w*data.events.length;
   const headHeight=height*unit(data.context),head={x:x-data.headWidth,y:y+(height-headHeight)/2,width:data.headWidth,height:headHeight,
     fill:data.before===null?(data.observedHeadColor??null):tacticRateColor(data.before)};

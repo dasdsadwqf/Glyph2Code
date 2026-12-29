@@ -78,5 +78,5 @@ watchPostEffect(() => {
 <template>
   <canvas ref="canvas" :width="publication.frame[0]" :height="publication.frame[1]"
     :data-share="record.firstShare" :data-slices="JSON.stringify(slices)"
-    role="img" aria-label="PrompTHis 的编辑操作扇区" />
+    role="img" aria-label="PrompTHis editing operation sectors" />
 </template>

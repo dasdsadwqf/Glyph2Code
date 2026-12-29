@@ -7,7 +7,7 @@ const geometry = computed(() => featureGeometry(props.data));
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="MultiRNNExplorer 特征 glyph">
+  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="MultiRNNExplorer feature glyph">
     <rect v-bind="geometry.face" :fill="geometry.colors.background" data-channel="forecast-category" />
     <ellipse v-if="geometry.isDot" :cx="geometry.center[0]" :cy="geometry.center[1]"
       :rx="geometry.distance.width / 2" :ry="geometry.distance.height / 2"

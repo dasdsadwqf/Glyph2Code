@@ -29,12 +29,12 @@ export function isWildfirePublicationDisplay(data:WildfireFlameInput,source:Wild
 
 export function wildfirePublicationGeometry(key:string,record:WildfireCountRecord) {
   const profile=sourceCases[key];
-  if (!profile) throw Error('该实例没有原刊取样设置。');
+  if (!profile) throw Error('No source sampling settings for this instance.');
   const value=record.averageAnnualCount;
   if (value===null || value===0) return null;
-  if (!Number.isFinite(value) || value<0) throw Error('年均次数无效。');
+  if (!Number.isFinite(value) || value<0) throw Error('Invalid annual mean count.');
   const ratio=value/profile.record.averageAnnualCount!;
-  if (!Number.isFinite(ratio) || ratio>80) throw Error('年均次数超出可显示范围。');
+  if (!Number.isFinite(ratio) || ratio>80) throw Error('Annual mean count out of display range.');
   const [x,y,w,h]=profile.outer;
   const center=x+.5*w,base=y+h;
   function resize([left,top,width,height]:Box): Box {
@@ -71,7 +71,7 @@ function paintNative(geometry:NonNullable<ReturnType<typeof wildfirePublicationG
   const canvas=document.createElement('canvas');
   canvas.width=width*supersample; canvas.height=height*supersample;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});
-  if (!ctx) throw Error('当前浏览器无法绘制原刊火焰。');
+  if (!ctx) throw Error('This browser cannot render the published flame.');
   ctx.scale(supersample,supersample);
   ctx.translate(-left,-top);
   ctx.fillStyle='#ffffff';

@@ -1,0 +1,776 @@
+{
+  "designId": "perceptual-scalability-state",
+  "description": {
+    "label": "Perceptual scalability · Single state",
+    "checkedComponent": "PerceptualScalabilityStateGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Each state contains a demographic group time matrix. The study compares a bar matrix with columns for years against a set of lines sharing a vertical axis.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Proportions of homicide victims by demographic group in one US state in selected years."
+      },
+      "fields": {
+        "data.record.groups[].color": {
+          "evidence": "paper",
+          "meaning": "Common palette for the line series. A demographic group has the same color across all states.",
+          "unit": null
+        },
+        "data.record.groups[].name": {
+          "evidence": "paper",
+          "meaning": "Demographic groups by age, race or sex. Groups may overlap.",
+          "unit": null
+        },
+        "data.record.groups[].values[]": {
+          "evidence": "paper",
+          "meaning": "Group proportions by year. The component accepts percentages from 0 to 100 and unknown values. The paper's data were modified for the experiment.",
+          "unit": "%"
+        },
+        "data.record.years[]": {
+          "evidence": "paper",
+          "meaning": "Observation years. The small condition covers 1976–1978 and the large condition 1976–1989.",
+          "unit": "Years"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Rows and columns of the bar matrix",
+          "evidence": "paper",
+          "fields": [
+            "data.record.years[]",
+            "data.record.groups[].name"
+          ],
+          "mapping": "Rows distinguish groups and columns follow year order."
+        },
+        {
+          "channel": "Height and color of each cell's bar",
+          "evidence": "paper",
+          "fields": [
+            "data.record.groups[].values[]"
+          ],
+          "mapping": "Each cell uses the same 0–100 range for proportions and a value-based color scale. The component uses yellow to red for new inputs."
+        },
+        {
+          "channel": "Horizontal and vertical positions of points on lines",
+          "evidence": "paper",
+          "fields": [
+            "data.record.years[]",
+            "data.record.groups[].values[]"
+          ],
+          "mapping": "The common horizontal axis represents year and the shared vertical axis represents proportion."
+        },
+        {
+          "channel": "Line color and local legend order",
+          "evidence": "paper",
+          "fields": [
+            "data.record.groups[].color",
+            "data.record.groups[].values[]"
+          ],
+          "mapping": "Colors identify groups. The local legend is sorted by final-year proportion."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Display frame used to arrange individual state samples in the paper.",
+          "role": "Outer border"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "The Perceptual Scalability of Visualization",
+          "page": 3,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "perceptual-scalability-state",
+        "options": {},
+        "example": {
+          "levels": [
+            15,
+            9,
+            8,
+            0,
+            0,
+            3,
+            3,
+            2,
+            3
+          ]
+        },
+        "encoding": "Use a white 111×165 canvas and apply the overall transform (0.9161155,0.9178019,4.649536,4.972290) to the source layout. Fix row titles at 18–24, 14–17 and under 14. Show labels 1976 and 1978. Use off-white on the left and gray on the right. Each row has three outlined gray tracks and short horizontal ticks. Levels 2, 3, 8, 9 and 15 use the corresponding numerical heights and fills #e7d9c9, #ecdabe, #f0d6a6, #f3d1a1 and #e89f7c respectively. For 0 omit the colored fill. Use bar width 7, column left edge x=59+15×column and bar bottom y=53+52×row.\nScope. BARS example in Fig. 6 on page 3 with three age-group rows and three year columns. The paper specifies a global numerical legend for bar color. Use only the five printed bar heights, their corresponding colors and the uncolored state. Actual percentages and reasons for uncolored slots are unknown.",
+        "input": "{ \"levels\": Array<0 | 2 | 3 | 8 | 9 | 15> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {levels:(0|2|3|8|9|15)[]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Nine display levels in row-major order. Allow only color-height combinations verifiable in the paper.\",\"fields\":{\"levels\":{\"items\":{\"type\":\"enum\",\"values\":[0,2,3,8,9,15]},\"maxItems\":9,\"minItems\":9,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"0 gives no colored bar. The underlying data state is unknown.\"}},\"fields\":{\"levels\":{\"meaning\":\"Bar height levels for three population groups over three years each. 0 indicates no visible fill.\",\"unit\":\"Display pixel levels\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "levels": {
+            "type": "array",
+            "minItems": 9,
+            "maxItems": 9,
+            "items": {
+              "type": "enum",
+              "values": [
+                0,
+                2,
+                3,
+                8,
+                9,
+                15
+              ]
+            }
+          }
+        },
+        "constraints": "Nine display levels in row-major order. Allow only color-height combinations verifiable in the paper.",
+        "states": {
+          "zero": "0 gives no colored bar. The underlying data state is unknown.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "a092e460ccf3-p003-f049cb8a37:1",
+        "referenceSource": {
+          "id": "a092e460ccf3-p003-f049cb8a37:1",
+          "paper": "The Perceptual Scalability of Visualization",
+          "page": 3,
+          "figure": 6,
+          "panel": "bars-3x3"
+        },
+        "referenceRectangle": [
+          13,
+          173,
+          82,
+          276
+        ],
+        "bundle": "bundles/d67de1ae2f0c62c51c73a589a23bb68b057b4d27ef82dd0210e7ff7e6fb30bc2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "perceptual-scalability-state",
+          "style": {
+            "data": {
+              "inputKind": "display-proxy",
+              "mode": "bars",
+              "sourceKey": "a092e460ccf3-p003-f049cb8a37:1",
+              "frame": [
+                111,
+                165
+              ],
+              "record": null,
+              "display": {
+                "background": [
+                  {
+                    "x": 1,
+                    "y": 1,
+                    "width": 106,
+                    "height": 166,
+                    "fill": "#fdfefe"
+                  },
+                  {
+                    "x": 56,
+                    "y": 1,
+                    "width": 51,
+                    "height": 166,
+                    "fill": "#858586"
+                  }
+                ],
+                "tracks": [
+                  {
+                    "x": 58.4,
+                    "y": 5.35,
+                    "width": 8,
+                    "height": 48,
+                    "fill": "#858585",
+                    "stroke": "#242424",
+                    "strokeWidth": 0.9
+                  },
+                  {
+                    "x": 73.4,
+                    "y": 5.35,
+                    "width": 8,
+                    "height": 48,
+                    "fill": "#858585",
+                    "stroke": "#242424",
+                    "strokeWidth": 0.9
+                  },
+                  {
+                    "x": 88.4,
+                    "y": 5.35,
+                    "width": 8,
+                    "height": 48,
+                    "fill": "#858585",
+                    "stroke": "#242424",
+                    "strokeWidth": 0.9
+                  },
+                  {
+                    "x": 58.4,
+                    "y": 57.35,
+                    "width": 8,
+                    "height": 48,
+                    "fill": "#858585",
+                    "stroke": "#242424",
+                    "strokeWidth": 0.9
+                  },
+                  {
+                    "x": 73.4,
+                    "y": 57.35,
+                    "width": 8,
+                    "height": 48,
+                    "fill": "#858585",
+                    "stroke": "#242424",
+                    "strokeWidth": 0.9
+                  },
+                  {
+                    "x": 88.4,
+                    "y": 57.35,
+                    "width": 8,
+                    "height": 48,
+                    "fill": "#858585",
+                    "stroke": "#242424",
+                    "strokeWidth": 0.9
+                  },
+                  {
+                    "x": 58.4,
+                    "y": 109.35,
+                    "width": 8,
+                    "height": 48,
+                    "fill": "#858585",
+                    "stroke": "#242424",
+                    "strokeWidth": 0.9
+                  },
+                  {
+                    "x": 73.4,
+                    "y": 109.35,
+                    "width": 8,
+                    "height": 48,
+                    "fill": "#858585",
+                    "stroke": "#242424",
+                    "strokeWidth": 0.9
+                  },
+                  {
+                    "x": 88.4,
+                    "y": 109.35,
+                    "width": 8,
+                    "height": 48,
+                    "fill": "#858585",
+                    "stroke": "#242424",
+                    "strokeWidth": 0.9
+                  }
+                ],
+                "fills": [
+                  {
+                    "x": 59,
+                    "y": 38,
+                    "width": 7,
+                    "height": 15,
+                    "fill": "#e89f7c"
+                  },
+                  {
+                    "x": 74,
+                    "y": 44,
+                    "width": 7,
+                    "height": 9,
+                    "fill": "#f3d1a1"
+                  },
+                  {
+                    "x": 89,
+                    "y": 45,
+                    "width": 7,
+                    "height": 8,
+                    "fill": "#f0d6a6"
+                  },
+                  {
+                    "x": 89,
+                    "y": 102,
+                    "width": 7,
+                    "height": 3,
+                    "fill": "#ecdabe"
+                  },
+                  {
+                    "x": 59,
+                    "y": 154,
+                    "width": 7,
+                    "height": 3,
+                    "fill": "#ead7b6"
+                  },
+                  {
+                    "x": 89,
+                    "y": 154,
+                    "width": 7,
+                    "height": 3,
+                    "fill": "#e9d9c5"
+                  }
+                ],
+                "axes": [
+                  {
+                    "points": [
+                      [
+                        1,
+                        1
+                      ],
+                      [
+                        107,
+                        1
+                      ],
+                      [
+                        107,
+                        167
+                      ],
+                      [
+                        1,
+                        167
+                      ],
+                      [
+                        1,
+                        1
+                      ]
+                    ],
+                    "color": "#181818",
+                    "width": 2
+                  },
+                  {
+                    "points": [
+                      [
+                        58.5,
+                        17.25
+                      ],
+                      [
+                        66.3,
+                        17.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        58.5,
+                        29.25
+                      ],
+                      [
+                        66.3,
+                        29.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        58.5,
+                        41.25
+                      ],
+                      [
+                        66.3,
+                        41.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        73.5,
+                        17.25
+                      ],
+                      [
+                        81.3,
+                        17.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        73.5,
+                        29.25
+                      ],
+                      [
+                        81.3,
+                        29.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        73.5,
+                        41.25
+                      ],
+                      [
+                        81.3,
+                        41.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        88.5,
+                        17.25
+                      ],
+                      [
+                        96.3,
+                        17.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        88.5,
+                        29.25
+                      ],
+                      [
+                        96.3,
+                        29.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        88.5,
+                        41.25
+                      ],
+                      [
+                        96.3,
+                        41.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        58.5,
+                        69.25
+                      ],
+                      [
+                        66.3,
+                        69.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        58.5,
+                        81.25
+                      ],
+                      [
+                        66.3,
+                        81.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        58.5,
+                        93.25
+                      ],
+                      [
+                        66.3,
+                        93.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        73.5,
+                        69.25
+                      ],
+                      [
+                        81.3,
+                        69.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        73.5,
+                        81.25
+                      ],
+                      [
+                        81.3,
+                        81.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        73.5,
+                        93.25
+                      ],
+                      [
+                        81.3,
+                        93.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        88.5,
+                        69.25
+                      ],
+                      [
+                        96.3,
+                        69.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        88.5,
+                        81.25
+                      ],
+                      [
+                        96.3,
+                        81.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        88.5,
+                        93.25
+                      ],
+                      [
+                        96.3,
+                        93.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        58.5,
+                        121.25
+                      ],
+                      [
+                        66.3,
+                        121.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        58.5,
+                        133.25
+                      ],
+                      [
+                        66.3,
+                        133.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        58.5,
+                        145.25
+                      ],
+                      [
+                        66.3,
+                        145.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        73.5,
+                        121.25
+                      ],
+                      [
+                        81.3,
+                        121.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        73.5,
+                        133.25
+                      ],
+                      [
+                        81.3,
+                        133.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        73.5,
+                        145.25
+                      ],
+                      [
+                        81.3,
+                        145.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        88.5,
+                        121.25
+                      ],
+                      [
+                        96.3,
+                        121.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        88.5,
+                        133.25
+                      ],
+                      [
+                        96.3,
+                        133.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  },
+                  {
+                    "points": [
+                      [
+                        88.5,
+                        145.25
+                      ],
+                      [
+                        96.3,
+                        145.25
+                      ]
+                    ],
+                    "color": "#292929",
+                    "width": 0.7
+                  }
+                ],
+                "graphLines": [],
+                "legend": [],
+                "labels": [
+                  {
+                    "x": 3,
+                    "y": 33,
+                    "text": "18–24",
+                    "size": 9.5,
+                    "anchor": "start"
+                  },
+                  {
+                    "x": 3,
+                    "y": 85,
+                    "text": "14–17",
+                    "size": 9.5,
+                    "anchor": "start"
+                  },
+                  {
+                    "x": 3,
+                    "y": 137,
+                    "text": "under 14",
+                    "size": 9.5,
+                    "anchor": "start"
+                  },
+                  {
+                    "x": 62,
+                    "y": 166,
+                    "text": "1976",
+                    "size": 8.6,
+                    "anchor": "middle"
+                  },
+                  {
+                    "x": 92,
+                    "y": 166,
+                    "text": "1978",
+                    "size": 8.6,
+                    "anchor": "middle"
+                  }
+                ],
+                "transform": [
+                  0.9161155007102273,
+                  0.9178018964959319,
+                  4.6495361328125,
+                  4.9722900390625
+                ],
+                "outline": null
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "f2edb756ea679a49a644d70c574080fcd28c13a89f2c2e37f7228204faf9b3f4",
+        "imageSHA256": "38f5365ede73289f8b9d8f085ef79839fb22b0700a65924c9e8f13e287afcb21"
+      }
+    }
+  }
+}

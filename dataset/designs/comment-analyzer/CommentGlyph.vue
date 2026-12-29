@@ -10,7 +10,7 @@ const schematicColors = ['#f00', '#f00', '#888', '#888', '#fff', '#00f', '#00f']
 </script>
 
 <template>
-  <svg viewBox="-54 -54 108 108" role="img" aria-label="Comment Analyzer 评论 glyph"
+  <svg viewBox="-54 -54 108 108" role="img" aria-label="Comment Analyzer comment glyph"
     xmlns="http://www.w3.org/2000/svg">
     <circle r="49" fill="#fff" :stroke="reduced ? '#cfcfcf' : '#d0d0d0'" :stroke-width="reduced ? 3 : 1.4" />
     <g v-if="values.aggregate && values.mode === 'indicator'">

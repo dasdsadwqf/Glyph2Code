@@ -15,7 +15,7 @@ const extent = computed(() => Math.max(props.referenceExtent ?? 100,
 </script>
 
 <template>
-  <svg :viewBox="`${-extent/2} ${-extent/2} ${extent} ${extent}`" role="img" aria-label="实验张量 glyph">
+  <svg :viewBox="`${-extent/2} ${-extent/2} ${extent} ${extent}`" role="img" aria-label="Experimental tensor glyph">
     <polygon v-for="(face, i) in faces" :key="i" :points="face.points"
       :fill="`rgb(${face.shade} ${face.shade} ${face.shade})`"
       :stroke="`rgb(${face.shade} ${face.shade} ${face.shade})`" stroke-width=".13" data-tensor-face />

@@ -13,7 +13,7 @@ const model = computed(() => {
 
 <template>
   <svg v-if="model.glyph" :viewBox="`0 0 ${data.layout.frame.join(' ')}`" overflow="hidden"
-    role="img" aria-label="ECoalVis 传感器事件" data-ecoal-event :data-input-kind="data.inputKind"
+    role="img" aria-label="ECoalVis sensor event" data-ecoal-event :data-input-kind="data.inputKind"
     :data-state="model.glyph.state" :data-unknown-fields="model.glyph.unknownFields.join(',')">
     <g v-if="model.glyph.publication" data-ecoal-publication>
       <rect :x="model.glyph.publication.cardBox[0]" :y="model.glyph.publication.cardBox[1]"

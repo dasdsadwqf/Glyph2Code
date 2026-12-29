@@ -20,7 +20,7 @@ const intList=(x:unknown,len:number):x is number[] =>
 
 function segmentPolygon([x0,y0,x1,y1,w]:Segment):Point[] {
   const n=Math.hypot(x1-x0,y1-y0)
-  if (!n || w<=0) throw new RangeError('原刊轴笔画的长度与宽度须为正')
+  if (!n || w<=0) throw new RangeError('Published axis stroke length and width must be positive')
   const ux=(x1-x0)/n,uy=(y1-y0)/n
   const l=x0-ux*w*.15,r=x1+ux*w*.15,t=y0-uy*w*.15,b=y1+uy*w*.15
   const tx=-uy*w/2,ty=ux*w/2
@@ -60,15 +60,15 @@ export function rasterizeTop0Publication(profile:Top0PublicationProfile,frame:Po
       !Array.isArray(profile.shapes) || profile.shapes.length < 3 || profile.shapes.length > 13 ||
       !profile.shapes.every(s=>s&&['axis','head','plane-border'].includes(s.role)&&Array.isArray(s.params)&&
         s.params.length===(s.role==='head'?6:5)&&s.params.every(x=>Number.isFinite(x)&&Math.abs(x)<=1024)))
-    throw new RangeError('TOP0 原刊扫描参数无效')
+    throw new RangeError('Invalid TOP0 source scan parameters')
   const [width,height]=frame
   const [px,py,pr,pb]=profile.pageImageBounds
   const [left,top,right,bottom]=profile.fixedCrop
   if (left<px||top<py||right>pr||bottom>pb||right-left!==width||bottom-top!==height)
-    throw new RangeError('TOP0 固定扫描框与画布不匹配')
+    throw new RangeError('TOP0 fixed scan frame and canvas mismatch')
   const [nativeWidth,nativeHeight]=profile.nativeSize
   const sx=(pr-px)/nativeWidth,sy=(pb-py)/nativeHeight
-  if (sx<.3||sy<.3||!Number.isFinite(sx+sy)) throw new RangeError('TOP0 原刊扫描比例无效')
+  if (sx<.3||sy<.3||!Number.isFinite(sx+sy)) throw new RangeError('Invalid TOP0 source scan scale')
   const originX=Math.floor((left-px)/sx)-3,originY=Math.floor((top-py)/sy)-3
   const tileWidth=Math.ceil((right-px)/sx)-originX+3
   const tileHeight=Math.ceil((bottom-py)/sy)-originY+3

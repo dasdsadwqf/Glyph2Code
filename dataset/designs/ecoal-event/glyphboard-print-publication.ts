@@ -63,7 +63,7 @@ function mix(a: number, b: number, weight: number) {
 // frame extends beyond the printed image, so those pixels retain paper white.
 export function sampleGlyphboardPrintRgb(plan: Plan, native: Uint8ClampedArray) {
   const [nw,nh] = plan.nativeSize;
-  if (native.length !== nw * nh * 4) throw new TypeError('Glyphboard 原生像素尺寸不符。');
+  if (native.length !== nw * nh * 4) throw new TypeError('Glyphboard native pixel size mismatch.');
   const [width,height] = plan.frameSize;
   const [x0,y0,x1,y1] = plan.pageIntersection;
   const [left,top,right,bottom] = plan.grid;

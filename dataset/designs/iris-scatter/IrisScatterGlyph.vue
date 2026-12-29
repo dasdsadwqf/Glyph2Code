@@ -8,7 +8,7 @@ const extent = computed(() => Math.max(20, side.value + 4));
 </script>
 
 <template>
-  <svg :viewBox="`-${extent / 2} -${extent / 2} ${extent} ${extent}`" role="img" aria-label="鸢尾花散点 glyph">
+  <svg :viewBox="`-${extent / 2} -${extent / 2} ${extent} ${extent}`" role="img" aria-label="Iris scatterplot glyph">
     <rect v-if="side" :x="-side / 2" :y="-side / 2" :width="side" :height="side"
       :fill="highlighted ? '#ff0000' : '#b2b2b2'" :data-count="validCount" data-iris-point />
   </svg>

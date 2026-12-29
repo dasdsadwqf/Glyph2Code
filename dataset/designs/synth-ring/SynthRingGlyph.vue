@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import{computed,useId}from'vue';import{synthRingGeometry,type SynthRingData}from'./synth-ring';const gradientId=useId();const props=defineProps<{data:SynthRingData}>();const result=computed(()=>{try{return{g:synthRingGeometry(props.data),error:''};}catch(e){return{g:null,error:e instanceof Error?e.message:String(e)};}});
 </script>
-<template><p v-if="result.error" role="status">{{result.error}}</p><svg v-else :viewBox="result.g!.viewBox.join(' ')" role="img" aria-label="SynthLens 双层反应环 glyph" :data-reaction-id="result.g!.reactionId" :data-total-duration="result.g!.stats?.totalDuration" :data-total-yield="result.g!.stats?.totalYield"><title>{{result.g!.reactionId}} · 时长与产率 · 三项难度</title><rect width="100%" height="100%" :fill="data.background"/>
+<template><p v-if="result.error" role="status">{{result.error}}</p><svg v-else :viewBox="result.g!.viewBox.join(' ')" role="img" aria-label="SynthLens two-layer reaction ring glyph" :data-reaction-id="result.g!.reactionId" :data-total-duration="result.g!.stats?.totalDuration" :data-total-yield="result.g!.stats?.totalYield"><title>{{result.g!.reactionId}} · Duration and yield · Three difficulty measures</title><rect width="100%" height="100%" :fill="data.background"/>
   <defs v-if="result.g!.publicationGradients.length || result.g!.publicationYieldBlur">
     <radialGradient v-for="gradient in result.g!.publicationGradients" :id="gradientId+'-'+gradient.role"
       :key="gradient.role" gradientUnits="userSpaceOnUse" :cx="data.center[0]" :cy="data.center[1]" :r="gradient.radius">

@@ -42,68 +42,68 @@ const tennisLayout:TennisLayout = {
 };
 
 export function rasipamFrequencyOpacity(value:RasipamFrequencyBand):number|null {
-  if (typeof value!=='string' || !Object.hasOwn(opacityBands,value)) throw Error('未知频率档位');
+  if (typeof value!=='string' || !Object.hasOwn(opacityBands,value)) throw Error('Unknown frequency level');
   return opacityBands[value];
 }
 
 function geometryValue(value:unknown):number {
-  if (typeof value!=='number' || !Number.isFinite(value) || Math.abs(value)>1e5) throw Error('显示坐标无效');
+  if (typeof value!=='number' || !Number.isFinite(value) || Math.abs(value)>1e5) throw Error('Invalid display coordinates');
   return value;
 }
 
 function positive(value:unknown):number {
   const n=geometryValue(value);
-  if (!(n>0)) throw Error('显示尺寸需要正数');
+  if (!(n>0)) throw Error('Display dimensions must be positive');
   return n;
 }
 
 function point(value:Point):Point {
-  if (!Array.isArray(value)||value.length!==2) throw Error('显示坐标需要一对数值');
+  if (!Array.isArray(value)||value.length!==2) throw Error('Supply a numeric coordinate pair');
   return [geometryValue(value[0]),geometryValue(value[1])];
 }
 
 function bounds(value:Box):Box {
-  if (!value) throw Error('缺少矩形范围');
+  if (!value) throw Error('Missing rectangle bounds');
   return {x:geometryValue(value.x), y:geometryValue(value.y), width:positive(value.width), height:positive(value.height)};
 }
 
 function hitRecord(value:RasipamHitRecord):RasipamHitRecord {
-  if (!value || (value.sport!=='badminton' && value.sport!=='tennis')) throw Error('拍类运动无效');
+  if (!value || (value.sport!=='badminton' && value.sport!=='tennis')) throw Error('Invalid racquet sport');
   if (value.technique!==null && (typeof value.technique!=='string'||!value.technique.trim()||value.technique.length>32)) {
-    throw Error('击球技术缩写无效');
+    throw Error('Invalid stroke technique abbreviation');
   }
   const {position, technique, secondary}=value.frequencies??{} as Partial<Frequencies>;
   for (const band of [position,technique,secondary]) rasipamFrequencyOpacity(band as RasipamFrequencyBand);
   const frequencies={...value.frequencies};
   if (value.sport==='badminton') {
     const cell=value.courtCell;
-    if (cell!==null && (!cell || ![0,1,2].includes(cell.row)||![0,1].includes(cell.column))) throw Error('羽毛球场位置无效');
-    if (value.heightLevel!==null && ![1,2,3,4].includes(value.heightLevel)) throw Error('击球高度档位无效');
+    if (cell!==null && (!cell || ![0,1,2].includes(cell.row)||![0,1].includes(cell.column))) throw Error('Invalid badminton court position');
+    if (value.heightLevel!==null && ![1,2,3,4].includes(value.heightLevel)) throw Error('Invalid hit height level');
     return {...value, frequencies, courtCell:cell===null?null:{...cell}};
   }
-  if (value.poseSector!==null && ![0,1,2,3].includes(value.poseSector)) throw Error('击球姿态分区无效');
+  if (value.poseSector!==null && ![0,1,2,3].includes(value.poseSector)) throw Error('Invalid stroke stance region');
   const region=value.courtRegion;
   if (region!==null && (!region || ![region.x,region.y,region.width,region.height].every(Number.isFinite) ||
       region.x<0 || region.y<0 || region.width<=0 || region.height<=0 ||
-      region.x+region.width>1+1e-12 || region.y+region.height>1+1e-12)) throw Error('网球落点区域无效');
+      region.x+region.width>1+1e-12 || region.y+region.height>1+1e-12)) throw Error('Invalid tennis landing zone');
   return {...value, frequencies,courtRegion:region===null?null:{...region}};
 }
 
 function sourceContext(lines:readonly SourceLine[]):SourceLine[] {
-  if (!Array.isArray(lines)||lines.length>16) throw Error('原文注释引线无效');
+  if (!Array.isArray(lines)||lines.length>16) throw Error('Invalid published annotation leader');
   return lines.map((line:SourceLine) => {
     if (!['position','technique','secondary'].includes(line.role)||!/^#[a-f\d]{6}$/i.test(line.color)||line.points?.length!==2) {
-      throw Error('原文注释引线无效');
+      throw Error('Invalid published annotation leader');
     }
     return {role:line.role,points:[point(line.points[0]),point(line.points[1])],width:positive(line.width),color:line.color};
   });
 }
 
 function badmintonGeometry(record:Badminton, layout:BadmintonLayout) {
-  if (layout.rows?.length!==3 || layout.railEnds?.length!==3 || layout.heights?.length!==4) throw Error('羽毛球场图层无效');
+  if (layout.rows?.length!==3 || layout.railEnds?.length!==3 || layout.heights?.length!==4) throw Error('Invalid badminton court layer');
   const rows=layout.rows.map(row=>row.map(point));
   const rails=layout.railEnds.map(rail=>rail.map(point));
-  if (rows.some(row=>row.length!==3)||rails.some(rail=>rail.length!==2)) throw Error('羽毛球场图层无效');
+  if (rows.some(row=>row.length!==3)||rails.some(rail=>rail.length!==2)) throw Error('Invalid badminton court layer');
   rows.push(rails.map(rail=>rail[1]!));
   const {x,top,width,wall,depth,strokeWidth}=layout.cup;
   const bottom=geometryValue(top)+positive(depth);
@@ -130,7 +130,7 @@ function badmintonGeometry(record:Badminton, layout:BadmintonLayout) {
 function tennisGeometry(record:Tennis, layout:TennisLayout) {
   const box=bounds(layout.netBox), y1=box.y+box.height, x1=box.x+box.width;
   const [rail0,rail1]=point(layout.sideRails), divide=geometryValue(layout.divideY), mid=geometryValue(layout.lowerMidX);
-  if (!(box.x<rail0 && rail0<mid && mid<rail1 && rail1<x1 && divide>box.y && divide<y1)) throw Error('网球场图层无效');
+  if (!(box.x<rail0 && rail0<mid && mid<rail1 && rail1<x1 && divide>box.y && divide<y1)) throw Error('Invalid tennis court layer');
   const margin=positive(layout.baselineExtension);
   const paths:Point[][]=[[[box.x,y1],[box.x,box.y],[x1,box.y],[x1,y1]],
     [[rail0,y1],[rail0,box.y]],[[rail1,y1],[rail1,box.y]],[[rail0,divide],[rail1,divide]],[[mid,divide],[mid,y1]],
@@ -142,7 +142,7 @@ function tennisGeometry(record:Tennis, layout:TennisLayout) {
   const opacity=rasipamFrequencyOpacity(record.frequencies.position);
   const [cx,cy]=point(layout.center), inner=positive(layout.inner), outer=positive(layout.outer);
   const gap=positive(layout.arcGap), width=positive(layout.outlineWidth);
-  if (inner>=outer || gap>=15) throw Error('姿态圆环尺寸无效');
+  if (inner>=outer || gap>=15) throw Error('Invalid stance ring size');
   const from=polar(cx,cy,outer,180), to=polar(cx,cy,outer,360);
   const sectors=[0,1,2,3].map(index=>({index,selected:record.poseSector===index,
     d:annularPath(cx,cy,outer,inner,135-index*45+gap,180-index*45-gap)}));
@@ -156,10 +156,10 @@ function tennisGeometry(record:Tennis, layout:TennisLayout) {
 }
 
 export function rasipamHitGeometry(data:RasipamHitInput) {
-  if (!data || (data.inputKind!=='source' && data.inputKind!=='record')) throw Error('击球图符输入无效');
+  if (!data || (data.inputKind!=='source' && data.inputKind!=='record')) throw Error('Invalid stroke glyph input');
   const record=hitRecord(data.record);
   const source=data.inputKind==='source';
-  if (source&&data.sport!==record.sport) throw Error('原图运动项目与记录不符');
+  if (source&&data.sport!==record.sport) throw Error('Source sport and record disagree');
   const context=source?sourceContext(data.context):[];
   const frame=source?point(data.layout.frame):(record.sport==='badminton'?badmintonLayout.frame:tennisLayout.frame);
   for (const size of frame) positive(size);

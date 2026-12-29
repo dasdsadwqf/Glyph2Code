@@ -1,0 +1,164 @@
+{
+  "designId": "suggestive-neighbors",
+  "description": {
+    "label": "Structural suggestions · Neighbor exploration",
+    "checkedComponent": "SuggestiveGlyph.vue",
+    "verifiedInstances": 24,
+    "semantics": {
+      "summary": "The inner disk and two-color outer ring show node exploration state and neighbor visits.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One node in an interactively expandable network."
+      },
+      "fields": {
+        "innerRadius": {
+          "evidence": "observed",
+          "meaning": "Display radius of the inner disk in the current printed figure.",
+          "unit": "Display coordinates"
+        },
+        "radius": {
+          "evidence": "observed",
+          "meaning": "Display radius of the outer ring in the current printed figure.",
+          "unit": "Display coordinates"
+        },
+        "sourceEvidence.originalNeighbors": {
+          "evidence": "unknown",
+          "meaning": "Original node identity, adjacent edges, neighbor counts and exploration history.",
+          "unit": null
+        },
+        "status": {
+          "evidence": "paper",
+          "meaning": "Previous node, newly expanded node or currently selected node.",
+          "unit": null
+        },
+        "unexplored": {
+          "evidence": "observed",
+          "meaning": "Relative share of unexplored neighbors covered by the green sector.",
+          "unit": "0–1 angular fraction"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Inner disk hue",
+          "evidence": "paper",
+          "fields": [
+            "status"
+          ],
+          "mapping": "Gray denotes existing nodes, blue newly expanded nodes and orange selected nodes."
+        },
+        {
+          "channel": "Green and gray angular shares of the outer ring",
+          "evidence": "paper",
+          "fields": [
+            "unexplored"
+          ],
+          "mapping": "Green represents neighbors yet to explore and gray those already expanded. Angles vary with the corresponding shares."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Radii reproduce the printed display. Layout, edges and adjacent nodes provide graph-level context.",
+          "role": "Inner and outer radii and network layout"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Structure-Based Suggestive Exploration: A New Approach for Effective Exploration of Large Networks",
+          "page": 5,
+          "figure": 5,
+          "pdfSha256": "8aa55e1e420293d5db83c4afded1eec5783bf18db267f2b0e840c03c1514569e"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "suggestive-neighbors",
+        "options": {},
+        "example": {
+          "unexplored": 0.0,
+          "status": "previous"
+        },
+        "encoding": "Show a local graph node's exploration state and the fraction of its neighbors still unvisited.\nDraw a blue outer sector clockwise from 12 o'clock through 360° times the fraction. Draw a full blue disk for a fraction of 1.\nFill the inner disk in gray, blue or pale orange according to state.\nUse a light gray base disk and concentric inner disk. Shared network positions, leaders and interaction controls fall outside this window. Fig. 5 uses blue for the unexplored fraction, although the text and caption call it green. Follow the printed figure and legend. Exclude network links from the glyph.\nAdditional rendering rules. Color the inner disk by state, using previous #c3c4c6, expanded #5166a6 and selected #f7a46a. The fraction independently controls the outer sector angle.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[4.8284,4.3707],\"radius\":4.101,\"innerRadius\":1.775}. The public example uses viewBox 0 0 9.166667 8.833333. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"unexplored\": number; \"status\": \"previous\" | \"expanded\" | \"selected\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { unexplored: number; status: 'previous' | 'expanded' | 'selected' }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use finite ratios and one of three exploration states.\",\"fields\":{\"status\":{\"type\":\"enum\",\"values\":[\"previous\",\"expanded\",\"selected\"]},\"unexplored\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero neighbor fraction retains a light gray outer region.\"}},\"fields\":{\"status\":{\"meaning\":\"Node exploration state\",\"unit\":\"Category\"},\"unexplored\":{\"meaning\":\"Fraction of unexplored neighbors in this node's local neighborhood\",\"unit\":\"Proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "unexplored": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "status": {
+            "type": "enum",
+            "values": [
+              "previous",
+              "expanded",
+              "selected"
+            ]
+          }
+        },
+        "constraints": "Use finite ratios and one of three exploration states.",
+        "states": {
+          "zero": "Zero neighbor fraction retains a light gray outer region.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "8aa55e1e4202-p005-44fe262b0c:1",
+        "referenceSource": {
+          "id": "8aa55e1e4202-p005-44fe262b0c:1",
+          "paper": "Structure-Based Suggestive Exploration: A New Approach for Effective Exploration of Large Networks",
+          "page": 5,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          44,
+          27,
+          66,
+          49
+        ],
+        "bundle": "bundles/ed9a14f6f32538baaebbbe9011703a6461e98e98104c24cdb7781337a58a842e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "suggestive-neighbors",
+          "style": {
+            "data": {
+              "mode": "neighbors",
+              "reference": [
+                88,
+                35,
+                55,
+                53
+              ],
+              "center": [
+                4.8284,
+                4.3707
+              ],
+              "radius": 4.101,
+              "innerRadius": 1.775,
+              "panel": "neighbors",
+              "atlasSize": [
+                1021,
+                443
+              ],
+              "pdfScale": 6
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ad518ba02b8e7cd19fb2adf9dde19e726134c36361e88475090e960ddc2e85dc",
+        "imageSHA256": "5973700c52eebd86b28f91b16416994f8ad6c16ca8a3a6dd9e9825988afc44e3"
+      }
+    }
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "designId": "comment-analyzer",
+  "description": {
+    "label": "Comment Analyzer · Comments",
+    "checkedComponent": "CommentGlyph.vue",
+    "verifiedInstances": 114,
+    "semantics": {
+      "summary": "A comment glyph summarizes one comment or a collection at a structural node using outer stance and inner discussion quality.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One news comment or comments aggregated at the same structural position within the same filter group."
+      },
+      "fields": {
+        "values.aggregate.scale": {
+          "evidence": "implementation",
+          "meaning": "Convention for encoding inner values by area or linearly by radius.",
+          "unit": null
+        },
+        "values.aggregate.sizeFraction": {
+          "evidence": "observed",
+          "meaning": "Displayed fraction of the arc representing collection size. Absolute counts require independent numerical evidence from the original.",
+          "unit": "Proportion"
+        },
+        "values.aggregate.startAngle": {
+          "evidence": "implementation",
+          "meaning": "Calibration angle for the ambiguous start of the first outer stance segment.",
+          "unit": "°"
+        },
+        "values.indicators": {
+          "evidence": "paper",
+          "meaning": "Fifteen indicators in detail mode or four dimensions in overview mode. Supports visible binary states and aggregate proportions.",
+          "unit": "Normalized proportion"
+        },
+        "values.mode": {
+          "evidence": "implementation",
+          "meaning": "Stance, four-dimensional overview, detailed indicators, or simplified display. Determines which marks appear.",
+          "unit": null
+        },
+        "values.stances": {
+          "evidence": "paper",
+          "meaning": "Weights for seven stance categories including bidirectional and unknown stances, normalized by type.",
+          "unit": "Relative weight"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Outer segment length, color, and orientation",
+          "evidence": "paper",
+          "fields": [
+            "values.stances",
+            "values.aggregate.startAngle"
+          ],
+          "mapping": "Stance category sets color and normalized weights allocate angular spans. Start angle rotates the entire ring."
+        },
+        {
+          "channel": "Sector position, color, and area or radius",
+          "evidence": "paper",
+          "fields": [
+            "values.indicators",
+            "values.mode",
+            "values.aggregate.scale"
+          ],
+          "mapping": "Quadrants represent relevance, rationality, respect, and solutions. Detail mode subdivides them into 3/4/5/3 indicators. Area encoding takes the square root of each value for radius."
+        },
+        {
+          "channel": "Extent of the black outer arc",
+          "evidence": "observed",
+          "fields": [
+            "values.aggregate.sizeFraction"
+          ],
+          "mapping": "Larger aggregate counts relative to the reference group produce longer black arcs."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Equal-value guides and group boundaries for comparing proportions.",
+          "role": "Gray rings and dividers"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "The external view shows comment tree relationships, metadata, and source text.",
+          "role": "Links and interface"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Comment Analyzer: A Tool for Analyzing Comment Sets and Thread Structures of News Articles",
+          "page": 2,
+          "figure": 1
+        },
+        {
+          "paper": "Comment Analyzer: A Tool for Analyzing Comment Sets and Thread Structures of News Articles",
+          "page": 5,
+          "figure": 3
+        },
+        {
+          "paper": "Comment Analyzer: A Tool for Analyzing Comment Sets and Thread Structures of News Articles",
+          "page": 6,
+          "figure": 4
+        },
+        {
+          "paper": "Comment Analyzer: A Tool for Analyzing Comment Sets and Thread Structures of News Articles",
+          "page": 6,
+          "figure": 5
+        },
+        {
+          "paper": "Comment Analyzer: A Tool for Analyzing Comment Sets and Thread Structures of News Articles",
+          "page": 7,
+          "figure": 7
+        },
+        {
+          "paper": "Comment Analyzer: A Tool for Analyzing Comment Sets and Thread Structures of News Articles",
+          "page": 8,
+          "figure": 8
+        },
+        {
+          "paper": "Comment Analyzer: A Tool for Analyzing Comment Sets and Thread Structures of News Articles",
+          "page": 9,
+          "figure": 11
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "comment-analyzer",
+        "options": {
+          "center": [
+            0,
+            0
+          ],
+          "viewBox": [
+            -54,
+            -54,
+            108,
+            108
+          ],
+          "indicatorRadius": 40,
+          "stanceRadii": [
+            42,
+            48
+          ],
+          "outerArcRadii": [
+            48.2,
+            50.8
+          ],
+          "gridFractions": [
+            0.25,
+            0.5,
+            0.75,
+            1
+          ],
+          "stanceOrder": [
+            6,
+            5,
+            3,
+            2,
+            1,
+            0,
+            4
+          ],
+          "stanceColors": [
+            "#b5191b",
+            "#f2bac8",
+            "#888888",
+            "#cccccc",
+            "#ffffff",
+            "#8bcdf3",
+            "#405bd2"
+          ],
+          "indicatorColors": [
+            "#ff8000",
+            "#f7d719",
+            "#659f54",
+            "#88539d"
+          ],
+          "slotsByQuadrant": [
+            3,
+            4,
+            5,
+            3
+          ],
+          "groupNames": [
+            "relevance",
+            "rationality",
+            "respect",
+            "solution"
+          ]
+        },
+        "example": {
+          "mode": "indicator",
+          "stances": [
+            0.02749982982778572,
+            0.0414539513988156,
+            0.1083656660540467,
+            0.543530052413042,
+            0.17874889388060716,
+            0.06929412565516302,
+            0.031107480770539785
+          ],
+          "indicators": [
+            0.215,
+            0.247,
+            0.607,
+            0.488,
+            0.088,
+            0.221,
+            0.137,
+            0.031,
+            0.059,
+            0.041,
+            0.168,
+            0.168,
+            0.366,
+            0.092,
+            0.066
+          ],
+          "aggregate": {
+            "scale": "area",
+            "sizeFraction": 1.0,
+            "startAngle": -58
+          }
+        },
+        "encoding": "Draw a white aggregate detail cell in a fixed frame. Center it at (0,0) with angles increasing from right toward down. Arrange four 90° quadrants starting with relevance, dividing them into 3/4/5/3 equal angular slots, respectively. Keep the pale sectors and four light gray grid lines fixed. Set solid sector radius = 40×sqrt(indicators[i]) and use the fixed color for each group. Draw the stance ring clockwise from −58° in options.stanceOrder, skipping zero weights. Each segment spans 360×weight/sum degrees. The black outer size arc uses fixed radii 48.2–50.8, is symmetric about the downward 90° direction, and spans 360×sizeFraction degrees. Fix ring ends and grid styling. Omit external total text and the table. The exact original counts and field order for the fifteen slots were not recovered.\nScope. Total on the left of the corpus overview in Figure 1, covering 14691 entries. Red, pink, gray, white, light blue, and dark blue ring segments encode seven stance categories. The quadrants encode relevance, rationality, respect, and solutions, respectively. Preserve the original 3/4/5/3 radial display slots and encode each item’s occurrence fraction by area. The black outer arc shows the subset size as a fraction of the entire corpus. Do not assign speculative original labels to slots or combine different zoom levels.",
+        "input": "{ \"mode\": \"indicator\"; \"stances\": [number, number, number, number, number, number, number]; \"indicators\": [number, number, number, number, number, number, number, number, number, number, number, number, number, number, number]; \"aggregate\": { \"sizeFraction\": number; \"startAngle\": -58; \"scale\": \"area\" } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {mode:\"indicator\";stances:number[];indicators:number[];aggregate:{sizeFraction:number;startAngle:-58;scale:\"area\"}}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use the aggregate detail layout with the 15 numbered slots from the figure. The seven stances and 15 proportions have fixed orders.\",\"fields\":{\"aggregate\":{\"fields\":{\"scale\":{\"type\":\"enum\",\"values\":[\"area\"]},\"sizeFraction\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"startAngle\":{\"type\":\"enum\",\"values\":[-58]}},\"type\":\"object\"},\"indicators\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"mode\":{\"type\":\"enum\",\"values\":[\"indicator\"]},\"stances\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Omit the solid tapered sector at zero proportion, the colored ring at all-zero stance weights and the black outer arc at zero size.\"}},\"fields\":{\"aggregate\":{\"meaning\":\"Corpus size ratio in [0,1]. Fix the starting angle and area transformation to the source illustration.\",\"unit\":\"Ratio and fixed layout parameters\"},\"indicators\":{\"meaning\":\"Provide proportions in this order: 3 relevance slots, 4 rationality slots, 5 respect slots and 3 solution slots.\",\"unit\":\"0–1\"},\"mode\":{\"meaning\":\"Fixed to aggregate metric detail mode.\"},\"stances\":{\"meaning\":\"Nonnegative weights in order from far left, left, conflicting, none, unknown, right to far right.\",\"unit\":\"Relative share\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "mode": {
+            "type": "enum",
+            "values": [
+              "indicator"
+            ]
+          },
+          "stances": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            ]
+          },
+          "indicators": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            ]
+          },
+          "aggregate": {
+            "type": "object",
+            "fields": {
+              "sizeFraction": {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              "startAngle": {
+                "type": "enum",
+                "values": [
+                  -58
+                ]
+              },
+              "scale": {
+                "type": "enum",
+                "values": [
+                  "area"
+                ]
+              }
+            }
+          }
+        },
+        "constraints": "Use the aggregate detail layout with the 15 numbered slots from the figure. The seven stances and 15 proportions have fixed orders.",
+        "states": {
+          "zero": "Omit the solid tapered sector at zero proportion, the colored ring at all-zero stance weights and the black outer arc at zero size.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "d35978fa5a6a-p002-5a29ca1043:1",
+        "referenceSource": {
+          "id": "d35978fa5a6a-p002-5a29ca1043:1",
+          "paper": "Comment Analyzer: A Tool for Analyzing Comment Sets and Thread Structures of News Articles",
+          "page": 2,
+          "figure": 1,
+          "panel": "aggregated and individual reviews in system screenshot"
+        },
+        "referenceRectangle": [
+          205,
+          64,
+          301,
+          154
+        ],
+        "bundle": "bundles/61b479a08022b1abb033dbdd6ac95d7bd5c8fc706176efe70eea93e6c87ce532.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "comment-analyzer",
+          "style": {
+            "values": {}
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "e3bf03e40e3ee9e4fc66650ba0bd5c4312d1255a64117fcbc330c303779bbc14",
+        "imageSHA256": "4eb888e744e7b81a1973e98373120585a1d9754098845fc411de96a6e1b94b0e"
+      }
+    }
+  }
+}

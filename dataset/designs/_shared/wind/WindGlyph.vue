@@ -33,7 +33,7 @@ const extent = computed(() => {
   <WindBarbRecordGlyph v-if="kind === 'barb-record'" :data="data as WindBarbData" />
   <WindArrowRecordGlyph v-else-if="kind === 'arrow-record' && arrowRecord" :data="arrowRecord" />
   <svg v-else :viewBox="`${-extent/2} ${-extent/2} ${extent} ${extent}`" role="img"
-    :aria-label="kind === 'hedgehog' ? 'Hedgehog 矢量箭头 glyph' : '风场方向与强度 glyph'">
+    :aria-label="kind === 'hedgehog' ? 'Hedgehog vector arrow glyph' : 'Wind field direction and strength glyph'">
     <g :transform="`rotate(${arrow.angle})`" fill="none" stroke="#000" stroke-linecap="round" data-channel="wind-bearing">
       <template v-if="kind !== 'barb'">
         <line :x1="arrow.tail" y1="0" :x2="arrow.tip" y2="0" :stroke-width="weight" data-channel="wind-length" />

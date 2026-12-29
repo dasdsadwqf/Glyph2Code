@@ -1,0 +1,130 @@
+{
+  "designId": "iris-scatter",
+  "description": {
+    "label": "Iris · Overlapping scatterplot points",
+    "checkedComponent": "IrisScatterGlyph.vue",
+    "verifiedInstances": 116,
+    "semantics": {
+      "summary": "Squares in the iris scatterplot grow with the number of coincident records. Color indicates brushing.",
+      "entity": {
+        "evidence": "observed",
+        "text": "One or more iris records with identical sepal dimensions."
+      },
+      "fields": {
+        "count": {
+          "evidence": "observed",
+          "meaning": "Number of coincident records at the current coordinates, estimated from square side length.",
+          "unit": "Edges"
+        },
+        "highlighted": {
+          "evidence": "observed",
+          "meaning": "Whether the paper shows the red brushed state.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Size",
+          "evidence": "implementation",
+          "fields": [
+            "count"
+          ],
+          "mapping": "The component sets the square's side length to 4 + 3 × the record count."
+        },
+        {
+          "channel": "Fill color",
+          "evidence": "observed",
+          "fields": [
+            "highlighted"
+          ],
+          "mapping": "Red indicates brushed points and gray ordinary points."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The parent plot positions points by sepal width horizontally and sepal length vertically. The standalone glyph draws only the square from count and brushing state.",
+          "role": "Scatterplot axes and position"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Controls for scale and brushing.",
+          "role": "Axis sliders"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Interactive visual analysis and exploration of injection systems simulations",
+          "page": 3,
+          "figure": 5
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "iris-scatter",
+        "options": {},
+        "example": {
+          "count": 1,
+          "highlighted": true
+        },
+        "encoding": "Center a square on a fixed 20×20-unit square canvas. count is an integer from 0–4. For 0 records leave the canvas blank. Otherwise set the side length to 4+3×count. highlighted reflects the brushing state. Use #b2b2b2 when unbrushed and #ff0000 when brushed, with the same size rule.\nScope. Reproduce the overlap count and brushing effect that can be isolated in the scatterplot in Fig. 5. The public example uses a fully framed red single-record mark from the same scatterplot. Sepal coordinates belong to the external scatterplot axes. The caption refers to petals, unlike the axis labels.",
+        "input": "{ \"count\": number; \"highlighted\": false | true } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { count: number; highlighted: boolean }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Sample the observed overlap counts 1–4 and test 0.\",\"fields\":{\"count\":{\"max\":4,\"min\":0,\"type\":\"integer\"},\"highlighted\":{\"type\":\"enum\",\"values\":[false,true]}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Return an empty square for no records.\"}},\"fields\":{\"count\":{\"meaning\":\"Number of iris records with coincident coordinates\",\"unit\":\"Edges\"},\"highlighted\":{\"meaning\":\"Brush highlight\",\"unit\":\"Boolean\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "count": {
+            "type": "integer",
+            "min": 0,
+            "max": 4
+          },
+          "highlighted": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          }
+        },
+        "constraints": "count spans 0–4. Brush selection is an independent Boolean display state.",
+        "states": {
+          "zero": "Return an empty square for no records.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "473f8480a4d7-p003-d25fe3ad81:1",
+        "referenceSource": {
+          "id": "473f8480a4d7-p003-d25fe3ad81:74",
+          "paper": "Interactive visual analysis and exploration of injection systems simulations",
+          "page": 3,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          374,
+          299,
+          378,
+          303
+        ],
+        "bundle": "bundles/9c336e01b1b0927fa28ea36ebde415a1572bf799bfc09290a5da9316b6fee9a1.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "iris-scatter",
+          "style": {},
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "6006b60f280f65d5e404d217c7b1b7c4a70f0e8357618dd4358f0cb67d00b095",
+        "imageSHA256": "2bd3af8754a1257d5c007cddd465e81d331e651ce3594f9353fdb50690272049"
+      }
+    }
+  }
+}

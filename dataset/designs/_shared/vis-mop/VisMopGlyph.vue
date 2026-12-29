@@ -16,7 +16,7 @@ function arc(radius: number, start: number, end: number) {
 </script>
 
 <template>
-  <svg role="img" aria-label="visMOP 路径调控" :viewBox="`0 0 ${data.frame.join(' ')}`">
+  <svg role="img" aria-label="visMOP pathway regulation" :viewBox="`0 0 ${data.frame.join(' ')}`">
     <g :transform="`translate(${data.center.join(' ')})`">
       <circle v-if="data.frameRadius" :r="data.frameRadius" :fill="data.frameColor" />
       <template v-for="(sector, index) in layout" :key="sector.title">

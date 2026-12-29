@@ -1,10 +1,10 @@
 # dataquilt-juice-box
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/dataquilt-juice-box/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/dataquilt-juice-box/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `dataquilt-juice-box` · **Catalog anchor** `bac1fe61d714-p008-cc865b9afd:19`
 
@@ -12,7 +12,7 @@ DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizati
 
 **Drawing source**  [DataQuiltCalorieBoxGlyph.vue](DataQuiltCalorieBoxGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -21,7 +21,7 @@ DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizati
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

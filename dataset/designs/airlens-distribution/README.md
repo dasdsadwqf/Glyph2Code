@@ -1,10 +1,10 @@
 # airlens-distribution
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/airlens-distribution/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/airlens-distribution/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `airlens-distribution` · **Catalog anchor** `35e05ee6dae7-p006-a5efd99ad4:9`
 
@@ -12,9 +12,9 @@ AirLens: Multi-Level Visual Exploration of Air Quality Evolution in Urban Agglom
 
 **Drawing source**  [AirLensGlyph.vue](../_shared/air-lens/AirLensGlyph.vue)
 
-**Public record**  Open the full example field in [contract.json](public-example/contract.json). The record is too long to display here.
+**Public record**  See `variants.default.contract.example` in the [design record](design.json).
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

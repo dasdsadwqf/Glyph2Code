@@ -23,11 +23,11 @@ const result = computed<{ snapshot: ReturnType<typeof snapshot> | null; error: s
 const view = computed(() => result.value.snapshot);
 const rect = ([x,y,width,height]: readonly [number,number,number,number]) => ({x,y,width,height});
 const title = (pair: {from:string;to:string;state:string;count:number|null}) =>
-  `${pair.from} → ${pair.to} · ${pair.count ?? (pair.state==='observed' ? '原图可见，计数未知' : '计数未知')}`;
+  `${pair.from} → ${pair.to} · ${pair.count ?? (pair.state==='observed' ? 'Visible in source, count unknown' : 'Unknown count')}`;
 </script>
 
 <template>
-  <svg v-if="view" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="眼动兴趣区域转移 glyph"
+  <svg v-if="view" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gaze transition glyph for areas of interest"
     :viewBox="'0 0 ' + view.frame.join(' ')" :data-input-kind="view.inputKind" :data-word-sized-aoi-mode="view.mode"
     :data-word-sized-aoi-record="view.recordId" overflow="hidden" v-bind="$attrs">
     <rect :width="view.frame[0]" :height="view.frame[1]" fill="#ffffff" />

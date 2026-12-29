@@ -25,7 +25,7 @@ watch(()=>props.data,data=>{
     :data-input-kind="model.inputKind" :data-rasipam-sport="model.record.sport" :data-rasipam-technique="model.record.technique ?? 'unknown'"
     :data-rasipam-position-frequency="model.record.frequencies.position" :data-rasipam-technique-frequency="model.record.frequencies.technique"
     :data-rasipam-secondary-frequency="model.record.frequencies.secondary">
-    <title :id="titleId">{{model.record.sport==='badminton'?'羽毛球':'网球'}}击球图符，技术 {{model.record.technique ?? '未知'}}</title>
+    <title :id="titleId">{{model.record.sport==='badminton'?'Badminton':'Tennis'}}Stroke glyph, technique {{model.record.technique ?? 'Unknown'}}</title>
     <rect :width="model.frame[0]" :height="model.frame[1]" fill="#ffffff" />
     <path v-if="model.outer" :d="model.outer.d" fill="none" :stroke="model.color" :stroke-width="model.outer.width" data-rasipam-body="true" />
     <g v-if="showCourt" data-rasipam-court="true" :stroke="model.color" :stroke-width="model.court.width" fill="none">

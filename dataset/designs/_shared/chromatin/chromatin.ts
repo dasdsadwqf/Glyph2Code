@@ -14,9 +14,9 @@ const dot=(a:readonly number[],b:readonly number[])=>a.reduce((s,x,i)=>s+x*b[i],
 const cross=(a:V,b:V):V=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const norm=(a:readonly number[]):V=>{const n=Math.hypot(...a);return a.map(x=>x/n)as V;};
 function canonical(a:readonly number[]):V{let v=norm(a),k=0;for(let i=1;i<3;i++)if(Math.abs(v[i])>Math.abs(v[k]))k=i;if(v[k]<0)v=v.map(x=>-x)as V;return v.map(x=>x===0?0:x)as V;}
-function vector(x:unknown,n=3){if(!Array.isArray(x)||x.length!==n||x.some(v=>typeof v!=='number'||!Number.isFinite(v)))throw Error('需要有限数值向量');}
-function positive(x:number,zero=false){if(typeof x!=='number'||!Number.isFinite(x)||(zero?x<0:x<=0))throw Error('尺寸／倍率必须为有限正数（统计尺寸允许零）');}
-function pointCloud(p:unknown):asserts p is V[]{if(!Array.isArray(p))throw Error('points必须为三维点数组');p.forEach(x=>vector(x));}
+function vector(x:unknown,n=3){if(!Array.isArray(x)||x.length!==n||x.some(v=>typeof v!=='number'||!Number.isFinite(v)))throw Error('Provide a finite numeric vector');}
+function positive(x:number,zero=false){if(typeof x!=='number'||!Number.isFinite(x)||(zero?x<0:x<=0))throw Error('Dimensions and multipliers must be finite and positive except statistical sizes may be zero');}
+function pointCloud(p:unknown):asserts p is V[]{if(!Array.isArray(p))throw Error('points must be an array of three-dimensional points');p.forEach(x=>vector(x));}
 export function chromatinRegion(points:V[]){
  pointCloud(points);const count=points.length;
  if(!count)return{count,centroid:null,radius:null,normalizationHalfSpan:null,eigenvalues:null,axis:null,axisAmbiguous:true};
@@ -34,15 +34,15 @@ export function chromatinRegion(points:V[]){
  return{count,centroid,radius,normalizationHalfSpan,eigenvalues,axis:axisAmbiguous?null:canonical(spectrum[0].vector),axisAmbiguous};
 }
 function validate(d:ChromatinData){
- if(!d||!['sphere','cone'].includes(d.mode)||!['point-data','display-estimate'].includes(d.inputKind))throw Error('无效的摘要类型／数据来源');
- vector(d.frame,2);vector(d.center,2);vector(d.camera);vector(d.light);if(!Math.hypot(...d.light))throw Error('光照方向不能为零');
- d.frame.forEach(x=>{positive(x);if(!Number.isInteger(x))throw Error('画布尺寸需要整数');});positive(d.scale);positive(d.multiplier);positive(d.tipRadius,true);positive(d.degeneratePixelRadius);
- for(const color of[d.color,d.background])if(!/^#[\da-f]{6}$/i.test(color))throw Error('颜色需要#RRGGBB');
+ if(!d||!['sphere','cone'].includes(d.mode)||!['point-data','display-estimate'].includes(d.inputKind))throw Error('Invalid summary type or data source');
+ vector(d.frame,2);vector(d.center,2);vector(d.camera);vector(d.light);if(!Math.hypot(...d.light))throw Error('Lighting direction cannot be zero');
+ d.frame.forEach(x=>{positive(x);if(!Number.isInteger(x))throw Error('Canvas dimensions must be integers');});positive(d.scale);positive(d.multiplier);positive(d.tipRadius,true);positive(d.degeneratePixelRadius);
+ for(const color of[d.color,d.background])if(!/^#[\da-f]{6}$/i.test(color))throw Error('Use #RRGGBB colors');
  for(const x of Object.values(d.material??{}))positive(x,true);
- for(const k of['ambient','diffuse','specular','shininess','rim','rimPower']as const)if(!Number.isFinite(d.material?.[k]))throw Error('缺少材质参数');
- if(d.material.rim>1||d.material.shininess<1)throw Error('材质范围错误');
- if(d.inputKind==='point-data'){pointCloud(d.points);if(d.shape!==null)throw Error('新点云不能携带旧显示估计');}
- else{if(d.points!==null||!d.shape)throw Error('显示估计不能携带科学点云');vector(d.shape.axis);if(!Math.hypot(...d.shape.axis))throw Error('轴向不能为零');[d.shape.radius,d.shape.halfLength,d.shape.baseRadius].forEach(x=>positive(x,true));}
+ for(const k of['ambient','diffuse','specular','shininess','rim','rimPower']as const)if(!Number.isFinite(d.material?.[k]))throw Error('Missing material parameters');
+ if(d.material.rim>1||d.material.shininess<1)throw Error('Invalid material range');
+ if(d.inputKind==='point-data'){pointCloud(d.points);if(d.shape!==null)throw Error('New point clouds cannot include previous display estimates');}
+ else{if(d.points!==null||!d.shape)throw Error('Display estimates exclude scientific point clouds');vector(d.shape.axis);if(!Math.hypot(...d.shape.axis))throw Error('Axis direction cannot be zero');[d.shape.radius,d.shape.halfLength,d.shape.baseRadius].forEach(x=>positive(x,true));}
 }
 export function chromatinFromPoints(base:ChromatinData,points:V[],options:Partial<Pick<ChromatinData,'mode'|'multiplier'|'scale'>>={}){
  pointCloud(points);const d={...structuredClone(base),...options,inputKind:'point-data' as const,points:points.map(p=>[...p]as V),shape:null};validate(d);return d;
@@ -77,7 +77,7 @@ export function chromatinGeometry(d:ChromatinData){
  const screen=positions.map(p=>[d.center[0]+p[0]*d.scale,d.center[1]-p[1]*d.scale]);
  const pad=Math.max(3,d.degeneratePixelRadius+2),origin:[number,number]=[Math.min(0,Math.floor(Math.min(...screen.map(p=>p[0]),d.center[0])-pad)),Math.min(0,Math.floor(Math.min(...screen.map(p=>p[1]),d.center[1])-pad))];
  const right=Math.max(d.frame[0],Math.ceil(Math.max(...screen.map(p=>p[0]),0)+pad)),bottom=Math.max(d.frame[1],Math.ceil(Math.max(...screen.map(p=>p[1]),0)+pad));
- const width=right-origin[0],height=bottom-origin[1];if(width*height>16e6)throw Error('显示尺寸过大，请减小scale');
+ const width=right-origin[0],height=bottom-origin[1];if(width*height>16e6)throw Error('Display too large. Reduce scale');
  const displayMark=baseRadius*d.scale<.25?(halfLength*d.scale<.25?'point':'line'):null;
  const markPositions=displayMark==='line'?[camera(axis.map(x=>-x*halfLength)as V),camera(axis.map(x=>x*halfLength)as V)]:[[0,0,0]as V];
  return{status:empty?'empty':'ready',topology,region,halfLength,baseRadius,effectiveTipRadius:tip,tipClamped:tip<d.tipRadius,displayMark,markPositions,positions,normals,triangles,origin,width,height};

@@ -1,0 +1,441 @@
+{
+  "designId": "poem-vowel-grid",
+  "description": {
+    "label": "Vowels · Tongue position grid",
+    "checkedComponent": "PoemVowelGridGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "A nine-cell grid shows vowel articulation. Columns encode backness and rows encode openness. Circles and squares distinguish lip rounding. Dark and light shades distinguish current and previous vowels.",
+      "entity": {
+        "evidence": "paper",
+        "text": "The articulation category of one vowel or a shift in articulation between adjacent vowels."
+      },
+      "fields": {
+        "data.layout.cells": {
+          "evidence": "implementation",
+          "meaning": "Measured grid positions, mark sizes and edge styles for SVG rendering of new records.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.record.current": {
+          "evidence": "paper",
+          "meaning": "Three articulation categories for the current vowel.",
+          "unit": null
+        },
+        "data.record.current.frontness": {
+          "evidence": "paper",
+          "meaning": "Current vowel backness index. 0 is front, 1 central and 2 back.",
+          "unit": null
+        },
+        "data.record.current.height": {
+          "evidence": "paper",
+          "meaning": "Current vowel openness index. 0 is close, 1 mid and 2 open.",
+          "unit": null
+        },
+        "data.record.current.rounded": {
+          "evidence": "paper",
+          "meaning": "Whether the current vowel is rounded.",
+          "unit": null
+        },
+        "data.record.previous": {
+          "evidence": "paper",
+          "meaning": "Optional articulation categories for the previous vowel across three dimensions.",
+          "unit": null
+        },
+        "data.record.previous.frontness": {
+          "evidence": "paper",
+          "meaning": "Previous vowel backness index. 0 is front, 1 central and 2 back.",
+          "unit": null
+        },
+        "data.record.previous.height": {
+          "evidence": "paper",
+          "meaning": "Previous vowel openness index. 0 is close, 1 mid and 2 open.",
+          "unit": null
+        },
+        "data.record.previous.rounded": {
+          "evidence": "paper",
+          "meaning": "Whether the previous vowel is rounded.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Column position from left to right",
+          "evidence": "paper",
+          "fields": [
+            "data.record.current.frontness",
+            "data.record.previous.frontness"
+          ],
+          "mapping": "Tongue positions from left to right are front, central and back."
+        },
+        {
+          "channel": "Row position from top to bottom",
+          "evidence": "paper",
+          "fields": [
+            "data.record.current.height",
+            "data.record.previous.height"
+          ],
+          "mapping": "Vowel positions from top to bottom are close, mid and open."
+        },
+        {
+          "channel": "Shape and hue",
+          "evidence": "paper",
+          "fields": [
+            "data.record.current.rounded",
+            "data.record.previous.rounded"
+          ],
+          "mapping": "Orange circles indicate rounded vowels and purple squares unrounded vowels."
+        },
+        {
+          "channel": "Color lightness",
+          "evidence": "paper",
+          "fields": [
+            "data.record.current",
+            "data.record.previous"
+          ],
+          "mapping": "A dark mark indicates the current vowel and a light mark the previous vowel."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Indicate possible articulation positions. Gray identifies no specific vowel.",
+          "role": "Inactive gray placeholder circles"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Original explanatory material outside the fixed window and white paper inside it.",
+          "role": "Adjacent anatomical tongue diagram, caption and printed background"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The figure illustrates only categories and transitions. It identifies no phonetic transcription, corpus or speaker.",
+          "role": "Phonetic symbols, speaker, audio and specific lines of verse"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "When the two states in a new input share a position, the current mark covers the previous one.",
+          "role": "Two states at one position"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "To reproduce the publication, use glyph geometry to calculate pixel coverage on the original embedded image grid, then display at page size. Grid spacing, paper and edges affect drawing only and encode no phonetic quantity.",
+          "role": "Reconstruction of the published raster"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Rule-based Visual Mappings - with a Case Study on Poetry Visualization",
+          "page": 5,
+          "figure": "Figure 2"
+        },
+        {
+          "paper": "Rule-based Visual Mappings - with a Case Study on Poetry Visualization",
+          "page": 5
+        },
+        {
+          "paper": "Rule-based Visual Mappings - with a Case Study on Poetry Visualization",
+          "page": 5,
+          "figure": "Figure 2"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "poem-vowel-grid",
+        "propsType": "{ record: { \"current\": { \"frontness\": 0 | 1 | 2; \"height\": 0 | 1 | 2; \"rounded\": false | true } | null; \"previous\": { \"frontness\": 0 | 1 | 2; \"height\": 0 | 1 | 2; \"rounded\": false | true } | null }; context: {  }; options: {} }",
+        "fixedOptions": {},
+        "example": {
+          "record": {
+            "current": {
+              "frontness": 0,
+              "height": 0,
+              "rounded": true
+            },
+            "previous": null
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Each vowel uses identifiable three-by-three position categories and a rounding flag.",
+          "fields": {
+            "record": {
+              "fields": {
+                "current": {
+                  "fields": {
+                    "frontness": {
+                      "type": "enum",
+                      "values": [
+                        0,
+                        1,
+                        2
+                      ]
+                    },
+                    "height": {
+                      "type": "enum",
+                      "values": [
+                        0,
+                        1,
+                        2
+                      ]
+                    },
+                    "rounded": {
+                      "type": "enum",
+                      "values": [
+                        false,
+                        true
+                      ]
+                    }
+                  },
+                  "nullable": true,
+                  "type": "object"
+                },
+                "previous": {
+                  "fields": {
+                    "frontness": {
+                      "type": "enum",
+                      "values": [
+                        0,
+                        1,
+                        2
+                      ]
+                    },
+                    "height": {
+                      "type": "enum",
+                      "values": [
+                        0,
+                        1,
+                        2
+                      ]
+                    },
+                    "rounded": {
+                      "type": "enum",
+                      "values": [
+                        false,
+                        true
+                      ]
+                    }
+                  },
+                  "nullable": true,
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "When both vowels are unknown, retain only the empty grid with its gray placeholder circles.",
+            "missing": "Supply both states.",
+            "null": "Use explicit null if no preceding vowel exists or position is unknown.",
+            "zero": "Zero is a valid row or column category."
+          }
+        },
+        "fields": {
+          "record": {
+            "meaning": "Backness, height and rounding labels of adjacent vowels.",
+            "unit": "Ordered categories"
+          }
+        },
+        "encoding": "Show the articulatory positions of a vowel and its predecessor. Both record.current and record.previous may be null. Each non-null entry has frontness, height and rounded. frontness=0/1/2 means front/central/back from left to right and height=0/1/2 means close/mid/open from top to bottom. For rounded=true use an orange disk and for false a purple square. Use #f1592a and #754d9c for the current disk and square respectively and #f7941d and #b19ac6 for the previous vowel. Fill other cells with gray #d1d2d4 disks. Use nine evenly spaced cells on white with no numerical labels and centers approximately at x=23/67/112 and y=24/68/112. Final dimensions are 137×140 with disk radius or square half-side about 17. When both entries coincide, show the current one. Omit the mark for a null entry. If both are null show nine gray disks.\nScope. Single vowel tongue-position diagram in Figure 2(b/d). Page 5 specifies rows, columns, rounding shapes and color mappings. The caption gives the temporal order. Fig. 2(b) shows a close front rounded vowel at upper left with no previous state. Fig. 2(d) shows a transition from a close front rounded to a close back rounded vowel. Exact Unicode phonetic symbols and the underlying poem are unknown. Current-entry precedence and empty records are component extensions."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "current": {
+                "type": "object",
+                "fields": {
+                  "frontness": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  },
+                  "height": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  },
+                  "rounded": {
+                    "type": "enum",
+                    "values": [
+                      false,
+                      true
+                    ]
+                  }
+                },
+                "nullable": true
+              },
+              "previous": {
+                "type": "object",
+                "fields": {
+                  "frontness": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  },
+                  "height": {
+                    "type": "enum",
+                    "values": [
+                      0,
+                      1,
+                      2
+                    ]
+                  },
+                  "rounded": {
+                    "type": "enum",
+                    "values": [
+                      false,
+                      true
+                    ]
+                  }
+                },
+                "nullable": true
+              }
+            }
+          }
+        },
+        "states": {
+          "zero": "Zero is a valid row or column category.",
+          "null": "Use explicit null if no preceding vowel exists or position is unknown.",
+          "missing": "Supply both states.",
+          "empty": "When both vowels are unknown, retain only the empty grid with its gray placeholder circles."
+        },
+        "constraints": "Each vowel uses identifiable three-by-three position categories and a rounding flag."
+      },
+      "reference": {
+        "frozenAnchor": "9824dd305a54-p005-6b84545d5b:1",
+        "referenceSource": {
+          "id": "9824dd305a54-p005-6b84545d5b:1",
+          "paper": "Rule-based Visual Mappings - with a Case Study on Poetry Visualization",
+          "page": 5,
+          "figure": "Figure 2",
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          175,
+          53,
+          260,
+          140
+        ],
+        "bundle": "bundles/c30e3788124977d961674c33cd5a3e319d91eaa5915bfb2590f35cdebf59eae4.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "poem-vowel-grid",
+          "style": {
+            "data": {
+              "inputKind": "source-example",
+              "sourceKey": "9824dd305a54-p005-6b84545d5b:1",
+              "layout": {
+                "frame": [
+                  137,
+                  140
+                ],
+                "cells": [
+                  {
+                    "center": [
+                      22.64345,
+                      24.42714
+                    ],
+                    "radius": 17.41343,
+                    "edgeSoftness": 0.84481
+                  },
+                  {
+                    "center": [
+                      67.42933,
+                      24.41821
+                    ],
+                    "radius": 17.29781,
+                    "edgeSoftness": 1.02669
+                  },
+                  {
+                    "center": [
+                      112.23208,
+                      24.40858
+                    ],
+                    "radius": 17.31322,
+                    "edgeSoftness": 0.81718
+                  },
+                  {
+                    "center": [
+                      22.67659,
+                      68.17707
+                    ],
+                    "radius": 17.46471,
+                    "edgeSoftness": 0.84989
+                  },
+                  {
+                    "center": [
+                      67.40197,
+                      68.16164
+                    ],
+                    "radius": 17.35434,
+                    "edgeSoftness": 1.0136
+                  },
+                  {
+                    "center": [
+                      112.23065,
+                      68.19806
+                    ],
+                    "radius": 17.31243,
+                    "edgeSoftness": 0.82395
+                  },
+                  {
+                    "center": [
+                      22.64206,
+                      111.63232
+                    ],
+                    "radius": 17.37027,
+                    "edgeSoftness": 0.96308
+                  },
+                  {
+                    "center": [
+                      67.51456,
+                      111.65846
+                    ],
+                    "radius": 18.2314,
+                    "edgeSoftness": 0.94183
+                  },
+                  {
+                    "center": [
+                      112.25502,
+                      111.58693
+                    ],
+                    "radius": 17.22424,
+                    "edgeSoftness": 0.9173
+                  }
+                ]
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "5e9328ca80ef9ca2d130485b9cfed11a53e4f5a4546a718e48380174cf1a0051",
+        "imageSHA256": "a76856d8705a81ddc0695f98668bc0f8ae8cec03c9ea306b49a874c665ded268",
+        "recordKeys": [
+          "record"
+        ]
+      }
+    }
+  }
+}

@@ -39,7 +39,7 @@ function histogram(values: readonly number[], sign: number) {
 </script>
 
 <template>
-  <svg :viewBox="`-3 -3 ${width+6} 106`" role="img" aria-label="MissiG 缺失模式 glyph">
+  <svg :viewBox="`-3 -3 ${width+6} 106`" role="img" aria-label="MissiG missingness pattern glyph">
     <rect :width="width" height="100" fill="#fff" />
     <rect :x="blockX" :y="100*(1-amount)" :width="width-blockX" :height="100*amount"
       :fill="selected ? colors.red : colors.blue" data-missig="missing" />

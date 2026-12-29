@@ -48,7 +48,7 @@ function validateBinLabels(labels: string[]) {
   if (!Array.isArray(labels) || labels.length === 0 || Array.from(labels).some(label => (
     typeof label !== 'string' || label.trim().length === 0
   )) || new Set(labels.map(label => label.trim())).size !== labels.length) {
-    throw new Error('时间分箱标签须非空且唯一');
+    throw new Error('Time bin labels must be nonempty and unique');
   }
 }
 
@@ -58,14 +58,14 @@ function isCount(value: number | null, reference: number): value is number {
 
 function projectRecord(data: VisCasLocationData) {
   const { record, options } = data;
-  if (!options) throw new Error('事件记录需要共享比例尺');
+  if (!options) throw new Error('Event records require a common scale');
   const { binLabels, binCountReference, totalReference, radiusAtReference, radiusMapping } = options;
   validateBinLabels(binLabels);
   if (!isCount(binCountReference, Number.MAX_SAFE_INTEGER) || binCountReference === 0
     || !isCount(totalReference, Number.MAX_SAFE_INTEGER) || totalReference === 0
     || !Number.isFinite(radiusAtReference) || radiusAtReference <= 0 || radiusAtReference > data.ringInnerRadius
     || (radiusMapping !== 'area' && radiusMapping !== 'radius')) {
-    throw new Error('共享比例尺须使用有效的计数上限与圆心半径');
+    throw new Error('Shared scale requires a valid count limit and center radius');
   }
 
   if (record === null) {
@@ -74,11 +74,11 @@ function projectRecord(data: VisCasLocationData) {
   }
   if (!record || typeof record.id !== 'string' || !record.id.trim()
     || !Array.isArray(record.binCounts) || record.binCounts.length !== binLabels.length) {
-    throw new Error('事件记录需要标识，计数须与分箱标签逐一对应');
+    throw new Error('Event records require IDs and one count per bin label');
   }
   const { binCounts, totalEvents } = record;
   if (totalEvents !== null && !isCount(totalEvents, totalReference)) {
-    throw new Error('总事件数须为比例尺范围内的非负整数或 null');
+    throw new Error('Total events must be a nonnegative integer in range or null');
   }
 
   let knownSum = 0;
@@ -89,14 +89,14 @@ function projectRecord(data: VisCasLocationData) {
       return null;
     }
     if (!isCount(count, binCountReference)) {
-      throw new Error('分箱计数须为比例尺范围内的非负整数或 null');
+      throw new Error('Bin counts require in-range nonnegative integers or null');
     }
     knownSum += count;
     return count / binCountReference;
   });
   if (!Number.isSafeInteger(knownSum)
     || (totalEvents !== null && (knownSum > totalEvents || (complete && knownSum !== totalEvents)))) {
-    throw new Error('总事件数与已知分箱计数不一致');
+    throw new Error('Total events differ from known bin counts');
   }
 
   const coreOpacity = totalEvents === null ? null : totalEvents / totalReference;
@@ -107,7 +107,7 @@ function projectRecord(data: VisCasLocationData) {
 
 function projectDisplay(data: VisCasLocationData) {
   if (data.record !== null || data.options !== null) {
-    throw new Error('原图近似输入的事件记录与共享比例尺须为空');
+    throw new Error('Source approximation requires empty event records and scale');
   }
   const { display } = data;
   const isOpacity = (value: number) => Number.isFinite(value) && value >= 0 && value <= 1;
@@ -115,12 +115,12 @@ function projectDisplay(data: VisCasLocationData) {
     || display.coreRadius > data.ringInnerRadius || !isOpacity(display.coreOpacity)
     || !Array.isArray(display.binOpacities) || display.binOpacities.length === 0
     || Array.from(display.binOpacities).some(value => value !== null && !isOpacity(value))) {
-    throw new Error('原图近似参数需要有效的圆心半径和透明度');
+    throw new Error('Source approximation needs a valid center, radius and opacity');
   }
   const { coreRadius, coreOpacity, binOpacities } = display;
   const binLabels = display.binLabels ?? binOpacities.map((_, index) => String(index + 1));
   validateBinLabels(binLabels);
-  if (binLabels.length !== binOpacities.length) throw new Error('分箱透明度须与分箱标签逐一对应');
+  if (binLabels.length !== binOpacities.length) throw new Error('Supply one opacity per bin label');
   return { coreRadius, coreOpacity, binLabels, binOpacities, totalEvents: null, binCounts: binLabels.map(() => null) };
 }
 
@@ -131,14 +131,14 @@ export function viscasLocationGeometry(data: VisCasLocationData) {
       .every(Number.isFinite)
     || frame.some(value => value <= 0) || ringInnerRadius <= 0 || ringOuterRadius <= ringInnerRadius
     || strokeWidth < 0 || separationWidth < 0 || softness < 0) {
-    throw new Error('地点 glyph 需要有效的画布和环形尺寸');
+    throw new Error('Location glyph requires valid canvas and ring dimensions');
   }
   if (![data.locationColor, data.strokeColor, data.separationColor, data.background].every(
     color => typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color),
   )) {
-    throw new Error('地点 glyph 的颜色须为六位十六进制 RGB');
+    throw new Error('Location colors must be six-digit hexadecimal RGB');
   }
-  if (data.inputKind !== 'display-proxy' && data.inputKind !== 'record') throw new Error('未知的地点 glyph 输入类型');
+  if (data.inputKind !== 'display-proxy' && data.inputKind !== 'record') throw new Error('Unknown location glyph input type');
   const marks = data.inputKind === 'record' ? projectRecord(data) : projectDisplay(data);
   const [cx, cy] = center;
 
@@ -149,9 +149,9 @@ export function viscasLocationGeometry(data: VisCasLocationData) {
   const width = Math.max(frame[0], cx + extent) - left;
   const height = Math.max(frame[1], cy + extent) - top;
   const viewBox: [number, number, number, number] = [left, top, width, height];
-  if (!viewBox.every(Number.isFinite)) throw new Error('地点 glyph 的画布超出有效范围');
+  if (!viewBox.every(Number.isFinite)) throw new Error('Location canvas out of range');
 
-  const precisionError = '地点 glyph 的环形坐标超出数值精度';
+  const precisionError = 'Location ring coordinates exceed numeric precision';
   if (center.some(coordinate => (
     coordinate - ringOuterRadius >= coordinate - ringInnerRadius
     || coordinate - ringInnerRadius >= coordinate

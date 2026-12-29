@@ -1,0 +1,2295 @@
+{
+  "designId": "molecular-motion-reliability",
+  "description": {
+    "label": "Molecular groups · Motion reliability",
+    "checkedComponent": "MolecularMotionReliabilityGlyph.vue",
+    "verifiedInstances": 4,
+    "semantics": {
+      "summary": "The motion trajectory band and directional arrow show fitting error and nonrigid motion energy respectively.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A velocity model and representative trajectory for a group of molecules moving together."
+      },
+      "fields": {
+        "data.display.arrows[].stripes": {
+          "evidence": "observed",
+          "meaning": "Projected locations, thicknesses and colors of connected green strips in the source arrow shaft.",
+          "unit": "Fixed-window pixels"
+        },
+        "data.display.energyClass": {
+          "evidence": "paper",
+          "meaning": "Moderate or high nonrigid energy category explicitly illustrated in Fig. 6.",
+          "unit": null
+        },
+        "data.display.errorBars": {
+          "evidence": "inferred",
+          "meaning": "Projected error bar approximation measured from black lines in the source.",
+          "unit": "Fixed-window pixels"
+        },
+        "data.display.fitClass": {
+          "evidence": "paper",
+          "meaning": "Moderate or high fitting error category explicitly illustrated in Fig. 5.",
+          "unit": null
+        },
+        "data.options.energyThresholds": {
+          "evidence": "paper",
+          "meaning": "Adjustable nonrigid energy thresholds. The paper defaults to 25% and 75%.",
+          "unit": "0–1 fraction"
+        },
+        "data.options.fitBoundary70": {
+          "evidence": "implementation",
+          "meaning": "The caller can specify the error bar category at exactly 70%. Null preserves the ambiguity in the paper.",
+          "unit": null
+        },
+        "data.record.arrowTravelRatio": {
+          "evidence": "implementation",
+          "meaning": "Ratio of displacement during a common demonstration period to displayed trajectory arc length. The caller supplies the calculation period and common scale across groups.",
+          "unit": "0–1 fraction"
+        },
+        "data.record.direction": {
+          "evidence": "paper",
+          "meaning": "Direction of motion relative to trajectory point order.",
+          "unit": null
+        },
+        "data.record.explainedVelocityFraction": {
+          "evidence": "paper",
+          "meaning": "Proportion of group velocity explained by this model.",
+          "unit": "0–1 fraction"
+        },
+        "data.record.nonRigidEnergyFraction": {
+          "evidence": "paper",
+          "meaning": "Fraction of group energy attributable to nonrigid motion.",
+          "unit": "0–1 fraction"
+        },
+        "data.record.ribbon": {
+          "evidence": "paper",
+          "meaning": "Projected trajectory of the group's starting point in the current view.",
+          "unit": "Screen coordinates"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Trajectory band and arrow",
+          "evidence": "paper",
+          "fields": [
+            "data.record.ribbon",
+            "data.record.direction",
+            "data.record.arrowTravelRatio"
+          ],
+          "mapping": "The band shows the trajectory. The arrow indicates direction and relative motion, with length varying by displacement over a common time interval."
+        },
+        {
+          "channel": "Black error bars",
+          "evidence": "paper",
+          "fields": [
+            "data.record.explainedVelocityFraction",
+            "data.display.fitClass",
+            "data.display.errorBars",
+            "data.options.fitBoundary70"
+          ],
+          "mapping": "Omit bars for explained fractions of at least 90%. Use small bars between 70% and 90% and large bars below 70%. The paper includes exactly 70% in both categories. The component preserves this ambiguity."
+        },
+        {
+          "channel": "Transparent gaps in the arrow",
+          "evidence": "paper",
+          "fields": [
+            "data.record.nonRigidEnergyFraction",
+            "data.options.energyThresholds",
+            "data.display.energyClass",
+            "data.display.arrows[].stripes"
+          ],
+          "mapping": "By default the stripes begin to show distinct gaps when the fraction reaches 25% and become sparser when it reaches 75%."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Retain the example's arrow colors and edges. The paper assigns no additional group identity to them.",
+          "role": "Green fill and gray outline in the source figure"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Figs. 5 and 6 establish only the example categories. Molecular identities, original three-dimensional trajectories, projection camera and exact fractions are unknown.",
+          "role": "Original files and author values"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Automated Illustration of Molecular Flexibility",
+          "page": 9,
+          "figure": 5
+        },
+        {
+          "paper": "Automated Illustration of Molecular Flexibility",
+          "page": 9,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "molecular-motion-reliability",
+        "propsType": "{ record: { \"mode\": \"display\"; \"ribbon\": Array<[number, number]>; \"direction\": \"forward\" | \"reverse\"; \"span\": number; \"fitBars\": \"none\" | \"compact\" | \"wide\" | \"unknown\"; \"stripes\": \"solid\" | \"dense\" | \"coarse\" | \"unknown\" }; context: {  }; options: { \"printedGeometry\": { \"frame\": Array<number>; \"ribbon\": { \"points\": Array<Array<number>>; \"width\": number; \"color\": string; \"border\": string; \"borderWidth\": number }; \"arrows\": Array<{ \"points\": Array<Array<number>>; \"fill\": string; \"stripes\": Array<{ \"points\": Array<Array<number>>; \"width\": number; \"color\": string }>; \"outline\": string; \"outlineWidth\": number }>; \"errorBars\": Array<never>; \"fitClass\": null; \"energyClass\": string }; \"printedProfile\": { \"caseId\": string; \"frame\": Array<number>; \"fit\": { \"points\": Array<Array<number>>; \"outlineStrokes\": Array<{ \"points\": Array<Array<number>>; \"width\": number; \"color\": string }>; \"stripePlanes\": Array<{ \"points\": Array<Array<number>>; \"base\": string; \"shade\": string; \"gradient\": Array<number> }> }; \"sigma\": number; \"identity\": { \"bbox\": Array<number>; \"version\": string; \"asset\": string }; \"donorFitProofSHA256\": string } } }",
+        "fixedOptions": {
+          "printedGeometry": {
+            "frame": [
+              345,
+              590
+            ],
+            "ribbon": {
+              "points": [
+                [
+                  241.0995,
+                  5
+                ],
+                [
+                  231.74981,
+                  24.26667
+                ],
+                [
+                  222.81027,
+                  43.53333
+                ],
+                [
+                  214.28088,
+                  62.8
+                ],
+                [
+                  206.16164,
+                  82.06667
+                ],
+                [
+                  198.45255,
+                  101.33333
+                ],
+                [
+                  191.1536,
+                  120.6
+                ],
+                [
+                  184.26481,
+                  139.86667
+                ],
+                [
+                  177.78616,
+                  159.13333
+                ],
+                [
+                  171.71765,
+                  178.4
+                ],
+                [
+                  166.0593,
+                  197.66667
+                ],
+                [
+                  160.81109,
+                  216.93333
+                ],
+                [
+                  155.97304,
+                  236.2
+                ],
+                [
+                  151.54513,
+                  255.46667
+                ],
+                [
+                  147.52736,
+                  274.73333
+                ],
+                [
+                  143.91975,
+                  294
+                ],
+                [
+                  140.72228,
+                  313.26667
+                ],
+                [
+                  137.93496,
+                  332.53333
+                ],
+                [
+                  135.55779,
+                  351.8
+                ],
+                [
+                  133.59077,
+                  371.06667
+                ],
+                [
+                  132.03389,
+                  390.33333
+                ],
+                [
+                  130.88716,
+                  409.6
+                ],
+                [
+                  130.15058,
+                  428.86667
+                ],
+                [
+                  129.82415,
+                  448.13333
+                ],
+                [
+                  129.90787,
+                  467.4
+                ],
+                [
+                  130.40173,
+                  486.66667
+                ],
+                [
+                  131.30574,
+                  505.93333
+                ],
+                [
+                  132.6199,
+                  525.2
+                ],
+                [
+                  134.34421,
+                  544.46667
+                ],
+                [
+                  136.47867,
+                  563.73333
+                ],
+                [
+                  139.02327,
+                  583
+                ]
+              ],
+              "width": 19.017931781490034,
+              "color": "#8bdd8b",
+              "border": "#808080",
+              "borderWidth": 12.417205935517948
+            },
+            "arrows": [
+              {
+                "points": [
+                  [
+                    87.09524,
+                    552.07143
+                  ],
+                  [
+                    89.90476,
+                    480.42857
+                  ],
+                  [
+                    96.92857,
+                    408.78571
+                  ],
+                  [
+                    106.7619,
+                    341.35714
+                  ],
+                  [
+                    125.02381,
+                    205.09524
+                  ],
+                  [
+                    25.28571,
+                    217.7381
+                  ],
+                  [
+                    11.2381,
+                    200.88095
+                  ],
+                  [
+                    207.90476,
+                    69.53571
+                  ],
+                  [
+                    332.92857,
+                    178.40476
+                  ],
+                  [
+                    217.7381,
+                    192.45238
+                  ],
+                  [
+                    202.28571,
+                    276.7381
+                  ],
+                  [
+                    193.85714,
+                    342.7619
+                  ],
+                  [
+                    184.02381,
+                    428.45238
+                  ],
+                  [
+                    182.61905,
+                    553.47619
+                  ]
+                ],
+                "fill": "#ffffff",
+                "stripes": [
+                  {
+                    "points": [
+                      [
+                        86.5,
+                        145.17452
+                      ],
+                      [
+                        274.5,
+                        120.35648
+                      ]
+                    ],
+                    "width": 17.15294,
+                    "color": "#1eca1f"
+                  },
+                  {
+                    "points": [
+                      [
+                        119.5,
+                        211.42739
+                      ],
+                      [
+                        214.5,
+                        202.08109
+                      ]
+                    ],
+                    "width": 18.91035,
+                    "color": "#22d021"
+                  },
+                  {
+                    "points": [
+                      [
+                        107.5,
+                        290.28255
+                      ],
+                      [
+                        199.5,
+                        281.31867
+                      ]
+                    ],
+                    "width": 19.95921,
+                    "color": "#22d524"
+                  },
+                  {
+                    "points": [
+                      [
+                        95.5,
+                        373.6954
+                      ],
+                      [
+                        189.5,
+                        364.43692
+                      ]
+                    ],
+                    "width": 20.69157,
+                    "color": "#23d924"
+                  },
+                  {
+                    "points": [
+                      [
+                        89.5,
+                        459.78609
+                      ],
+                      [
+                        183.5,
+                        450.86169
+                      ]
+                    ],
+                    "width": 21.42073,
+                    "color": "#26dc27"
+                  },
+                  {
+                    "points": [
+                      [
+                        88.5,
+                        546.00409
+                      ],
+                      [
+                        183.5,
+                        537.57712
+                      ]
+                    ],
+                    "width": 18.90523,
+                    "color": "#28df28"
+                  }
+                ],
+                "outline": "#81827f",
+                "outlineWidth": 7.8
+              }
+            ],
+            "errorBars": [],
+            "fitClass": null,
+            "energyClass": "large"
+          },
+          "printedProfile": {
+            "caseId": "bacac611b438-p009-b8f2e8e006:2",
+            "frame": [
+              345,
+              590
+            ],
+            "fit": {
+              "points": [
+                [
+                  87.21923,
+                  552.07143
+                ],
+                [
+                  86.87457,
+                  534.72262
+                ],
+                [
+                  86.71585,
+                  517.37381
+                ],
+                [
+                  86.74662,
+                  500.025
+                ],
+                [
+                  86.9704,
+                  482.67619
+                ],
+                [
+                  87.39072,
+                  465.32738
+                ],
+                [
+                  88.0111,
+                  447.97857
+                ],
+                [
+                  88.83507,
+                  430.62976
+                ],
+                [
+                  89.86617,
+                  413.28095
+                ],
+                [
+                  91.10791,
+                  395.93214
+                ],
+                [
+                  92.56382,
+                  378.58334
+                ],
+                [
+                  94.23744,
+                  361.23453
+                ],
+                [
+                  96.13228,
+                  343.88572
+                ],
+                [
+                  98.25188,
+                  326.53691
+                ],
+                [
+                  100.59977,
+                  309.1881
+                ],
+                [
+                  103.17946,
+                  291.83929
+                ],
+                [
+                  105.9945,
+                  274.49048
+                ],
+                [
+                  109.04839,
+                  257.14167
+                ],
+                [
+                  112.34468,
+                  239.79286
+                ],
+                [
+                  115.88689,
+                  222.44405
+                ],
+                [
+                  119.5393,
+                  205.73239
+                ],
+                [
+                  23.32233,
+                  217.98697
+                ],
+                [
+                  9.63228,
+                  202.22243
+                ],
+                [
+                  202.39131,
+                  64.72189
+                ],
+                [
+                  335.89213,
+                  178.04222
+                ],
+                [
+                  220.07215,
+                  194.26023
+                ],
+                [
+                  216.24626,
+                  210.50357
+                ],
+                [
+                  212.3008,
+                  228.55476
+                ],
+                [
+                  208.65503,
+                  246.60595
+                ],
+                [
+                  205.30238,
+                  264.65714
+                ],
+                [
+                  202.23628,
+                  282.70833
+                ],
+                [
+                  199.45017,
+                  300.75952
+                ],
+                [
+                  196.93746,
+                  318.81071
+                ],
+                [
+                  194.6916,
+                  336.8619
+                ],
+                [
+                  192.70601,
+                  354.91309
+                ],
+                [
+                  190.97412,
+                  372.96428
+                ],
+                [
+                  189.48937,
+                  391.01548
+                ],
+                [
+                  188.24519,
+                  409.06667
+                ],
+                [
+                  187.23501,
+                  427.11786
+                ],
+                [
+                  186.45226,
+                  445.16905
+                ],
+                [
+                  185.89037,
+                  463.22024
+                ],
+                [
+                  185.54277,
+                  481.27143
+                ],
+                [
+                  185.40289,
+                  499.32262
+                ],
+                [
+                  185.46417,
+                  517.37381
+                ],
+                [
+                  185.72003,
+                  535.425
+                ],
+                [
+                  186.16391,
+                  553.47619
+                ]
+              ],
+              "outlineStrokes": [
+                {
+                  "points": [
+                    [
+                      87.21923,
+                      552.07143
+                    ],
+                    [
+                      86.87457,
+                      534.72262
+                    ],
+                    [
+                      86.71585,
+                      517.37381
+                    ],
+                    [
+                      86.74662,
+                      500.025
+                    ],
+                    [
+                      86.9704,
+                      482.67619
+                    ],
+                    [
+                      87.39072,
+                      465.32738
+                    ],
+                    [
+                      88.0111,
+                      447.97857
+                    ],
+                    [
+                      88.83507,
+                      430.62976
+                    ],
+                    [
+                      89.86617,
+                      413.28095
+                    ],
+                    [
+                      91.10791,
+                      395.93214
+                    ],
+                    [
+                      92.56382,
+                      378.58334
+                    ],
+                    [
+                      94.23744,
+                      361.23453
+                    ],
+                    [
+                      96.13228,
+                      343.88572
+                    ],
+                    [
+                      98.25188,
+                      326.53691
+                    ],
+                    [
+                      100.59977,
+                      309.1881
+                    ],
+                    [
+                      103.17946,
+                      291.83929
+                    ],
+                    [
+                      105.9945,
+                      274.49048
+                    ],
+                    [
+                      109.04839,
+                      257.14167
+                    ],
+                    [
+                      112.34468,
+                      239.79286
+                    ],
+                    [
+                      115.88689,
+                      222.44405
+                    ],
+                    [
+                      119.5393,
+                      205.73239
+                    ]
+                  ],
+                  "width": 11.745552173775005,
+                  "color": "#808080"
+                },
+                {
+                  "points": [
+                    [
+                      119.5393,
+                      205.73239
+                    ],
+                    [
+                      23.32233,
+                      217.98697
+                    ]
+                  ],
+                  "width": 5.25,
+                  "color": "#808080"
+                },
+                {
+                  "points": [
+                    [
+                      23.32233,
+                      217.98697
+                    ],
+                    [
+                      9.63228,
+                      202.22243
+                    ]
+                  ],
+                  "width": 6,
+                  "color": "#808080"
+                },
+                {
+                  "points": [
+                    [
+                      9.63228,
+                      202.22243
+                    ],
+                    [
+                      202.39131,
+                      64.72189
+                    ]
+                  ],
+                  "width": 10.25,
+                  "color": "#808080"
+                },
+                {
+                  "points": [
+                    [
+                      202.39131,
+                      64.72189
+                    ],
+                    [
+                      335.89213,
+                      178.04222
+                    ]
+                  ],
+                  "width": 6.5,
+                  "color": "#808080"
+                },
+                {
+                  "points": [
+                    [
+                      335.89213,
+                      178.04222
+                    ],
+                    [
+                      220.07215,
+                      194.26023
+                    ]
+                  ],
+                  "width": 5.25,
+                  "color": "#808080"
+                },
+                {
+                  "points": [
+                    [
+                      220.07215,
+                      194.26023
+                    ],
+                    [
+                      216.24626,
+                      210.50357
+                    ],
+                    [
+                      212.3008,
+                      228.55476
+                    ],
+                    [
+                      208.65503,
+                      246.60595
+                    ],
+                    [
+                      205.30238,
+                      264.65714
+                    ],
+                    [
+                      202.23628,
+                      282.70833
+                    ],
+                    [
+                      199.45017,
+                      300.75952
+                    ],
+                    [
+                      196.93746,
+                      318.81071
+                    ],
+                    [
+                      194.6916,
+                      336.8619
+                    ],
+                    [
+                      192.70601,
+                      354.91309
+                    ],
+                    [
+                      190.97412,
+                      372.96428
+                    ],
+                    [
+                      189.48937,
+                      391.01548
+                    ],
+                    [
+                      188.24519,
+                      409.06667
+                    ],
+                    [
+                      187.23501,
+                      427.11786
+                    ],
+                    [
+                      186.45226,
+                      445.16905
+                    ],
+                    [
+                      185.89037,
+                      463.22024
+                    ],
+                    [
+                      185.54277,
+                      481.27143
+                    ],
+                    [
+                      185.40289,
+                      499.32262
+                    ],
+                    [
+                      185.46417,
+                      517.37381
+                    ],
+                    [
+                      185.72003,
+                      535.425
+                    ],
+                    [
+                      186.16391,
+                      553.47619
+                    ]
+                  ],
+                  "width": 12.210491720597847,
+                  "color": "#808080"
+                }
+              ],
+              "stripePlanes": [
+                {
+                  "points": [
+                    [
+                      102.5,
+                      134.631
+                    ],
+                    [
+                      262.5,
+                      113.1747
+                    ],
+                    [
+                      262.5,
+                      130.36402
+                    ],
+                    [
+                      102.5,
+                      150.77673
+                    ]
+                  ],
+                  "base": "#1dca1d",
+                  "shade": "#1dca1d",
+                  "gradient": [
+                    259.5,
+                    259.5
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      121.5,
+                      202.68242
+                    ],
+                    [
+                      200.5,
+                      192.69973
+                    ],
+                    [
+                      211.5,
+                      200.07672
+                    ],
+                    [
+                      211.5,
+                      221.94072
+                    ],
+                    [
+                      200.5,
+                      211.6359
+                    ],
+                    [
+                      121.5,
+                      220.76358
+                    ]
+                  ],
+                  "base": "#20d020",
+                  "shade": "#059605",
+                  "gradient": [
+                    200.5,
+                    208.5
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      106.5,
+                      281.1275
+                    ],
+                    [
+                      185.5,
+                      271.73964
+                    ],
+                    [
+                      197.5,
+                      279.18557
+                    ],
+                    [
+                      197.5,
+                      298.25525
+                    ],
+                    [
+                      185.5,
+                      291.61841
+                    ],
+                    [
+                      106.5,
+                      300.59367
+                    ]
+                  ],
+                  "base": "#22d522",
+                  "shade": "#049204",
+                  "gradient": [
+                    185.5,
+                    194.5
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      94.5,
+                      364.40336
+                    ],
+                    [
+                      175.5,
+                      354.38501
+                    ],
+                    [
+                      186.5,
+                      360.69916
+                    ],
+                    [
+                      186.5,
+                      382.40317
+                    ],
+                    [
+                      175.5,
+                      375.26459
+                    ],
+                    [
+                      94.5,
+                      384.61385
+                    ]
+                  ],
+                  "base": "#24d924",
+                  "shade": "#069706",
+                  "gradient": [
+                    175.5,
+                    183.5
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      89.5,
+                      449.68913
+                    ],
+                    [
+                      170.5,
+                      440.55942
+                    ],
+                    [
+                      181.5,
+                      445.51827
+                    ],
+                    [
+                      181.5,
+                      466.24956
+                    ],
+                    [
+                      170.5,
+                      462.0991
+                    ],
+                    [
+                      89.5,
+                      471.04974
+                    ]
+                  ],
+                  "base": "#26dc26",
+                  "shade": "#059805",
+                  "gradient": [
+                    170.5,
+                    178.5
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      89.5,
+                      537.53119
+                    ],
+                    [
+                      170.5,
+                      528.64791
+                    ],
+                    [
+                      181.5,
+                      532.1466
+                    ],
+                    [
+                      181.5,
+                      549.46965
+                    ],
+                    [
+                      170.5,
+                      547.79187
+                    ],
+                    [
+                      89.5,
+                      556.03944
+                    ]
+                  ],
+                  "base": "#27df27",
+                  "shade": "#049604",
+                  "gradient": [
+                    170.5,
+                    178.5
+                  ]
+                }
+              ]
+            },
+            "sigma": 0.6347339854741105,
+            "identity": {
+              "bbox": [
+                304,
+                18,
+                519,
+                386
+              ],
+              "version": "fe9144c8b02812f89fa6761159f08733fb7d8ea609ac4a8365dcb13fb3b89481",
+              "asset": "f588d4a614176ade932edcb2afaa33f03c397203e853e255b01faac9a9700222"
+            },
+            "donorFitProofSHA256": "89bc2e954d6260e6010445c47f8ae99aa5f7ba22453868de1fa06f3039a48739"
+          }
+        },
+        "example": {
+          "record": {
+            "mode": "display",
+            "ribbon": [
+              [
+                149,
+                109
+              ],
+              [
+                177,
+                281
+              ],
+              [
+                153,
+                432
+              ]
+            ],
+            "direction": "forward",
+            "span": 0.81,
+            "fitBars": "compact",
+            "stripes": "dense"
+          },
+          "context": {}
+        },
+        "domain": {
+          "constraints": "Consecutive points of the 2D display polyline must differ.",
+          "fields": {
+            "record": {
+              "fields": {
+                "direction": {
+                  "type": "enum",
+                  "values": [
+                    "forward",
+                    "reverse"
+                  ]
+                },
+                "fitBars": {
+                  "type": "enum",
+                  "values": [
+                    "none",
+                    "compact",
+                    "wide",
+                    "unknown"
+                  ]
+                },
+                "mode": {
+                  "type": "enum",
+                  "values": [
+                    "display"
+                  ]
+                },
+                "ribbon": {
+                  "distinctConsecutive": true,
+                  "items": {
+                    "items": [
+                      {
+                        "max": 225,
+                        "min": 120,
+                        "type": "number"
+                      },
+                      {
+                        "max": 487,
+                        "min": 93,
+                        "type": "number"
+                      }
+                    ],
+                    "type": "tuple"
+                  },
+                  "maxItems": 5,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "span": {
+                  "max": 1,
+                  "min": 0,
+                  "type": "number"
+                },
+                "stripes": {
+                  "type": "enum",
+                  "values": [
+                    "solid",
+                    "dense",
+                    "coarse",
+                    "unknown"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {}
+            }
+          },
+          "states": {
+            "empty": "Reject empty polylines.",
+            "missing": "Provide fields required by the selected mode.",
+            "null": "Use the explicit unknown state for unknown appearance.",
+            "zero": "Zero display span hides arrows, textures and error bars."
+          }
+        },
+        "fields": {
+          "record.direction": {
+            "meaning": "Arrow direction relative to path point order",
+            "unit": null
+          },
+          "record.fitBars": {
+            "meaning": "Explicit display level for error bars",
+            "unit": null
+          },
+          "record.mode": {
+            "meaning": "Render from input parameters with mode fixed to display",
+            "unit": null
+          },
+          "record.ribbon": {
+            "meaning": "Projected coordinates of the screen polyline",
+            "unit": "Display units"
+          },
+          "record.span": {
+            "meaning": "Arrow display fraction measured by arc length",
+            "unit": "Proportion"
+          },
+          "record.stripes": {
+            "meaning": "Explicit stripe level for the arrow",
+            "unit": null
+          }
+        },
+        "encoding": "Draw on a white 345×590 viewport. Use only the display branch and ignore fixed print parameters. In display use two-dimensional polylines and lengths. Draw a #91d987 trajectory band of width 19 with a #818181 outer stroke giving an overall width of 1.4 times the band width. Take a centered fraction span of the path's arc length. Reverse the path points for reverse direction. Set arrow width to 46 and locate the arrowhead base at 78% of the covered span. Each side of the head extends 1.15 shaft widths from the axis. For stripes set to solid or unknown, use solid green #219f14. Use 10 schematic green stripes for dense and 5 for coarse, on a white fill, clipping the stripes to the arrow outline. Distribute stripes uniformly by arc length, placing stripe i at (i+.2)/N of the covered span with width 22% of the shaft width. For compact and wide draw black error lines on both sides at distances of 1.15 and 2.1 shaft widths from the path respectively. Omit them for none/unknown. Draw a short transverse connector between error lines at 40% of the covered span. The source provides only display categories. On the right of Fig. 6 on page 9, the arrow in the high nonrigid motion energy category shows six green stripes, white gaps, outlines and a curved band. Evaluate only the two-dimensional display. The caption establishes only the high category. Exact ratios, three-dimensional curves and original materials cannot be determined from the screenshot. Synthetic comparisons vary display state only to test categories, arrow orientation and display span.\nThe public example uses synthetic demonstration data in the valid parameter domain."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "object",
+                "fields": {
+                  "mode": {
+                    "type": "enum",
+                    "values": [
+                      "published"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "mode": {
+                    "type": "enum",
+                    "values": [
+                      "display"
+                    ]
+                  },
+                  "ribbon": {
+                    "type": "array",
+                    "items": {
+                      "type": "tuple",
+                      "items": [
+                        {
+                          "type": "number",
+                          "min": 120,
+                          "max": 225
+                        },
+                        {
+                          "type": "number",
+                          "min": 93,
+                          "max": 487
+                        }
+                      ]
+                    },
+                    "minItems": 2,
+                    "maxItems": 5,
+                    "distinctConsecutive": true
+                  },
+                  "direction": {
+                    "type": "enum",
+                    "values": [
+                      "forward",
+                      "reverse"
+                    ]
+                  },
+                  "span": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "fitBars": {
+                    "type": "enum",
+                    "values": [
+                      "none",
+                      "compact",
+                      "wide",
+                      "unknown"
+                    ]
+                  },
+                  "stripes": {
+                    "type": "enum",
+                    "values": [
+                      "solid",
+                      "dense",
+                      "coarse",
+                      "unknown"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "published uses the fixed rendering on the right of Fig. 6. Consecutive points of the display polyline in two dimensions must differ.",
+        "states": {
+          "zero": "Zero display span hides arrows, textures and error bars.",
+          "null": "Use the explicit unknown state for unknown appearance.",
+          "missing": "Provide fields required by the selected mode.",
+          "empty": "Reject empty polylines."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "bacac611b438-p009-b8f2e8e006:2",
+        "referenceSource": {
+          "id": "bacac611b438-p009-b8f2e8e006:2",
+          "paper": "Automated Illustration of Molecular Flexibility",
+          "page": 9,
+          "figure": 6,
+          "panel": "right"
+        },
+        "referenceRectangle": [
+          304,
+          18,
+          519,
+          386
+        ],
+        "bundle": "bundles/4589203c3d9b4d5ed01d0105be7f193967af803d66d0cd6da74e010011ccfc42.js",
+        "adapter": "existing",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "molecular-motion-reliability",
+          "style": {},
+          "options": {
+            "printedGeometry": {
+              "frame": [
+                345,
+                590
+              ],
+              "ribbon": {
+                "points": [
+                  [
+                    241.0995,
+                    5.0
+                  ],
+                  [
+                    231.74981,
+                    24.26667
+                  ],
+                  [
+                    222.81027,
+                    43.53333
+                  ],
+                  [
+                    214.28088,
+                    62.8
+                  ],
+                  [
+                    206.16164,
+                    82.06667
+                  ],
+                  [
+                    198.45255,
+                    101.33333
+                  ],
+                  [
+                    191.1536,
+                    120.6
+                  ],
+                  [
+                    184.26481,
+                    139.86667
+                  ],
+                  [
+                    177.78616,
+                    159.13333
+                  ],
+                  [
+                    171.71765,
+                    178.4
+                  ],
+                  [
+                    166.0593,
+                    197.66667
+                  ],
+                  [
+                    160.81109,
+                    216.93333
+                  ],
+                  [
+                    155.97304,
+                    236.2
+                  ],
+                  [
+                    151.54513,
+                    255.46667
+                  ],
+                  [
+                    147.52736,
+                    274.73333
+                  ],
+                  [
+                    143.91975,
+                    294.0
+                  ],
+                  [
+                    140.72228,
+                    313.26667
+                  ],
+                  [
+                    137.93496,
+                    332.53333
+                  ],
+                  [
+                    135.55779,
+                    351.8
+                  ],
+                  [
+                    133.59077,
+                    371.06667
+                  ],
+                  [
+                    132.03389,
+                    390.33333
+                  ],
+                  [
+                    130.88716,
+                    409.6
+                  ],
+                  [
+                    130.15058,
+                    428.86667
+                  ],
+                  [
+                    129.82415,
+                    448.13333
+                  ],
+                  [
+                    129.90787,
+                    467.4
+                  ],
+                  [
+                    130.40173,
+                    486.66667
+                  ],
+                  [
+                    131.30574,
+                    505.93333
+                  ],
+                  [
+                    132.6199,
+                    525.2
+                  ],
+                  [
+                    134.34421,
+                    544.46667
+                  ],
+                  [
+                    136.47867,
+                    563.73333
+                  ],
+                  [
+                    139.02327,
+                    583.0
+                  ]
+                ],
+                "width": 19.017931781490034,
+                "color": "#8bdd8b",
+                "border": "#808080",
+                "borderWidth": 12.417205935517948
+              },
+              "arrows": [
+                {
+                  "points": [
+                    [
+                      87.09524,
+                      552.07143
+                    ],
+                    [
+                      89.90476,
+                      480.42857
+                    ],
+                    [
+                      96.92857,
+                      408.78571
+                    ],
+                    [
+                      106.7619,
+                      341.35714
+                    ],
+                    [
+                      125.02381,
+                      205.09524
+                    ],
+                    [
+                      25.28571,
+                      217.7381
+                    ],
+                    [
+                      11.2381,
+                      200.88095
+                    ],
+                    [
+                      207.90476,
+                      69.53571
+                    ],
+                    [
+                      332.92857,
+                      178.40476
+                    ],
+                    [
+                      217.7381,
+                      192.45238
+                    ],
+                    [
+                      202.28571,
+                      276.7381
+                    ],
+                    [
+                      193.85714,
+                      342.7619
+                    ],
+                    [
+                      184.02381,
+                      428.45238
+                    ],
+                    [
+                      182.61905,
+                      553.47619
+                    ]
+                  ],
+                  "fill": "#ffffff",
+                  "stripes": [
+                    {
+                      "points": [
+                        [
+                          86.5,
+                          145.17452
+                        ],
+                        [
+                          274.5,
+                          120.35648
+                        ]
+                      ],
+                      "width": 17.15294,
+                      "color": "#1eca1f"
+                    },
+                    {
+                      "points": [
+                        [
+                          119.5,
+                          211.42739
+                        ],
+                        [
+                          214.5,
+                          202.08109
+                        ]
+                      ],
+                      "width": 18.91035,
+                      "color": "#22d021"
+                    },
+                    {
+                      "points": [
+                        [
+                          107.5,
+                          290.28255
+                        ],
+                        [
+                          199.5,
+                          281.31867
+                        ]
+                      ],
+                      "width": 19.95921,
+                      "color": "#22d524"
+                    },
+                    {
+                      "points": [
+                        [
+                          95.5,
+                          373.6954
+                        ],
+                        [
+                          189.5,
+                          364.43692
+                        ]
+                      ],
+                      "width": 20.69157,
+                      "color": "#23d924"
+                    },
+                    {
+                      "points": [
+                        [
+                          89.5,
+                          459.78609
+                        ],
+                        [
+                          183.5,
+                          450.86169
+                        ]
+                      ],
+                      "width": 21.42073,
+                      "color": "#26dc27"
+                    },
+                    {
+                      "points": [
+                        [
+                          88.5,
+                          546.00409
+                        ],
+                        [
+                          183.5,
+                          537.57712
+                        ]
+                      ],
+                      "width": 18.90523,
+                      "color": "#28df28"
+                    }
+                  ],
+                  "outline": "#81827f",
+                  "outlineWidth": 7.8
+                }
+              ],
+              "errorBars": [],
+              "fitClass": null,
+              "energyClass": "large"
+            },
+            "printedProfile": {
+              "caseId": "bacac611b438-p009-b8f2e8e006:2",
+              "frame": [
+                345,
+                590
+              ],
+              "fit": {
+                "points": [
+                  [
+                    87.21923,
+                    552.07143
+                  ],
+                  [
+                    86.87457,
+                    534.72262
+                  ],
+                  [
+                    86.71585,
+                    517.37381
+                  ],
+                  [
+                    86.74662,
+                    500.025
+                  ],
+                  [
+                    86.9704,
+                    482.67619
+                  ],
+                  [
+                    87.39072,
+                    465.32738
+                  ],
+                  [
+                    88.0111,
+                    447.97857
+                  ],
+                  [
+                    88.83507,
+                    430.62976
+                  ],
+                  [
+                    89.86617,
+                    413.28095
+                  ],
+                  [
+                    91.10791,
+                    395.93214
+                  ],
+                  [
+                    92.56382,
+                    378.58334
+                  ],
+                  [
+                    94.23744,
+                    361.23453
+                  ],
+                  [
+                    96.13228,
+                    343.88572
+                  ],
+                  [
+                    98.25188,
+                    326.53691
+                  ],
+                  [
+                    100.59977,
+                    309.1881
+                  ],
+                  [
+                    103.17946,
+                    291.83929
+                  ],
+                  [
+                    105.9945,
+                    274.49048
+                  ],
+                  [
+                    109.04839,
+                    257.14167
+                  ],
+                  [
+                    112.34468,
+                    239.79286
+                  ],
+                  [
+                    115.88689,
+                    222.44405
+                  ],
+                  [
+                    119.5393,
+                    205.73239
+                  ],
+                  [
+                    23.32233,
+                    217.98697
+                  ],
+                  [
+                    9.63228,
+                    202.22243
+                  ],
+                  [
+                    202.39131,
+                    64.72189
+                  ],
+                  [
+                    335.89213,
+                    178.04222
+                  ],
+                  [
+                    220.07215,
+                    194.26023
+                  ],
+                  [
+                    216.24626,
+                    210.50357
+                  ],
+                  [
+                    212.3008,
+                    228.55476
+                  ],
+                  [
+                    208.65503,
+                    246.60595
+                  ],
+                  [
+                    205.30238,
+                    264.65714
+                  ],
+                  [
+                    202.23628,
+                    282.70833
+                  ],
+                  [
+                    199.45017,
+                    300.75952
+                  ],
+                  [
+                    196.93746,
+                    318.81071
+                  ],
+                  [
+                    194.6916,
+                    336.8619
+                  ],
+                  [
+                    192.70601,
+                    354.91309
+                  ],
+                  [
+                    190.97412,
+                    372.96428
+                  ],
+                  [
+                    189.48937,
+                    391.01548
+                  ],
+                  [
+                    188.24519,
+                    409.06667
+                  ],
+                  [
+                    187.23501,
+                    427.11786
+                  ],
+                  [
+                    186.45226,
+                    445.16905
+                  ],
+                  [
+                    185.89037,
+                    463.22024
+                  ],
+                  [
+                    185.54277,
+                    481.27143
+                  ],
+                  [
+                    185.40289,
+                    499.32262
+                  ],
+                  [
+                    185.46417,
+                    517.37381
+                  ],
+                  [
+                    185.72003,
+                    535.425
+                  ],
+                  [
+                    186.16391,
+                    553.47619
+                  ]
+                ],
+                "outlineStrokes": [
+                  {
+                    "points": [
+                      [
+                        87.21923,
+                        552.07143
+                      ],
+                      [
+                        86.87457,
+                        534.72262
+                      ],
+                      [
+                        86.71585,
+                        517.37381
+                      ],
+                      [
+                        86.74662,
+                        500.025
+                      ],
+                      [
+                        86.9704,
+                        482.67619
+                      ],
+                      [
+                        87.39072,
+                        465.32738
+                      ],
+                      [
+                        88.0111,
+                        447.97857
+                      ],
+                      [
+                        88.83507,
+                        430.62976
+                      ],
+                      [
+                        89.86617,
+                        413.28095
+                      ],
+                      [
+                        91.10791,
+                        395.93214
+                      ],
+                      [
+                        92.56382,
+                        378.58334
+                      ],
+                      [
+                        94.23744,
+                        361.23453
+                      ],
+                      [
+                        96.13228,
+                        343.88572
+                      ],
+                      [
+                        98.25188,
+                        326.53691
+                      ],
+                      [
+                        100.59977,
+                        309.1881
+                      ],
+                      [
+                        103.17946,
+                        291.83929
+                      ],
+                      [
+                        105.9945,
+                        274.49048
+                      ],
+                      [
+                        109.04839,
+                        257.14167
+                      ],
+                      [
+                        112.34468,
+                        239.79286
+                      ],
+                      [
+                        115.88689,
+                        222.44405
+                      ],
+                      [
+                        119.5393,
+                        205.73239
+                      ]
+                    ],
+                    "width": 11.745552173775005,
+                    "color": "#808080"
+                  },
+                  {
+                    "points": [
+                      [
+                        119.5393,
+                        205.73239
+                      ],
+                      [
+                        23.32233,
+                        217.98697
+                      ]
+                    ],
+                    "width": 5.25,
+                    "color": "#808080"
+                  },
+                  {
+                    "points": [
+                      [
+                        23.32233,
+                        217.98697
+                      ],
+                      [
+                        9.63228,
+                        202.22243
+                      ]
+                    ],
+                    "width": 6.0,
+                    "color": "#808080"
+                  },
+                  {
+                    "points": [
+                      [
+                        9.63228,
+                        202.22243
+                      ],
+                      [
+                        202.39131,
+                        64.72189
+                      ]
+                    ],
+                    "width": 10.25,
+                    "color": "#808080"
+                  },
+                  {
+                    "points": [
+                      [
+                        202.39131,
+                        64.72189
+                      ],
+                      [
+                        335.89213,
+                        178.04222
+                      ]
+                    ],
+                    "width": 6.5,
+                    "color": "#808080"
+                  },
+                  {
+                    "points": [
+                      [
+                        335.89213,
+                        178.04222
+                      ],
+                      [
+                        220.07215,
+                        194.26023
+                      ]
+                    ],
+                    "width": 5.25,
+                    "color": "#808080"
+                  },
+                  {
+                    "points": [
+                      [
+                        220.07215,
+                        194.26023
+                      ],
+                      [
+                        216.24626,
+                        210.50357
+                      ],
+                      [
+                        212.3008,
+                        228.55476
+                      ],
+                      [
+                        208.65503,
+                        246.60595
+                      ],
+                      [
+                        205.30238,
+                        264.65714
+                      ],
+                      [
+                        202.23628,
+                        282.70833
+                      ],
+                      [
+                        199.45017,
+                        300.75952
+                      ],
+                      [
+                        196.93746,
+                        318.81071
+                      ],
+                      [
+                        194.6916,
+                        336.8619
+                      ],
+                      [
+                        192.70601,
+                        354.91309
+                      ],
+                      [
+                        190.97412,
+                        372.96428
+                      ],
+                      [
+                        189.48937,
+                        391.01548
+                      ],
+                      [
+                        188.24519,
+                        409.06667
+                      ],
+                      [
+                        187.23501,
+                        427.11786
+                      ],
+                      [
+                        186.45226,
+                        445.16905
+                      ],
+                      [
+                        185.89037,
+                        463.22024
+                      ],
+                      [
+                        185.54277,
+                        481.27143
+                      ],
+                      [
+                        185.40289,
+                        499.32262
+                      ],
+                      [
+                        185.46417,
+                        517.37381
+                      ],
+                      [
+                        185.72003,
+                        535.425
+                      ],
+                      [
+                        186.16391,
+                        553.47619
+                      ]
+                    ],
+                    "width": 12.210491720597847,
+                    "color": "#808080"
+                  }
+                ],
+                "stripePlanes": [
+                  {
+                    "points": [
+                      [
+                        102.5,
+                        134.631
+                      ],
+                      [
+                        262.5,
+                        113.1747
+                      ],
+                      [
+                        262.5,
+                        130.36402
+                      ],
+                      [
+                        102.5,
+                        150.77673
+                      ]
+                    ],
+                    "base": "#1dca1d",
+                    "shade": "#1dca1d",
+                    "gradient": [
+                      259.5,
+                      259.5
+                    ]
+                  },
+                  {
+                    "points": [
+                      [
+                        121.5,
+                        202.68242
+                      ],
+                      [
+                        200.5,
+                        192.69973
+                      ],
+                      [
+                        211.5,
+                        200.07672
+                      ],
+                      [
+                        211.5,
+                        221.94072
+                      ],
+                      [
+                        200.5,
+                        211.6359
+                      ],
+                      [
+                        121.5,
+                        220.76358
+                      ]
+                    ],
+                    "base": "#20d020",
+                    "shade": "#059605",
+                    "gradient": [
+                      200.5,
+                      208.5
+                    ]
+                  },
+                  {
+                    "points": [
+                      [
+                        106.5,
+                        281.1275
+                      ],
+                      [
+                        185.5,
+                        271.73964
+                      ],
+                      [
+                        197.5,
+                        279.18557
+                      ],
+                      [
+                        197.5,
+                        298.25525
+                      ],
+                      [
+                        185.5,
+                        291.61841
+                      ],
+                      [
+                        106.5,
+                        300.59367
+                      ]
+                    ],
+                    "base": "#22d522",
+                    "shade": "#049204",
+                    "gradient": [
+                      185.5,
+                      194.5
+                    ]
+                  },
+                  {
+                    "points": [
+                      [
+                        94.5,
+                        364.40336
+                      ],
+                      [
+                        175.5,
+                        354.38501
+                      ],
+                      [
+                        186.5,
+                        360.69916
+                      ],
+                      [
+                        186.5,
+                        382.40317
+                      ],
+                      [
+                        175.5,
+                        375.26459
+                      ],
+                      [
+                        94.5,
+                        384.61385
+                      ]
+                    ],
+                    "base": "#24d924",
+                    "shade": "#069706",
+                    "gradient": [
+                      175.5,
+                      183.5
+                    ]
+                  },
+                  {
+                    "points": [
+                      [
+                        89.5,
+                        449.68913
+                      ],
+                      [
+                        170.5,
+                        440.55942
+                      ],
+                      [
+                        181.5,
+                        445.51827
+                      ],
+                      [
+                        181.5,
+                        466.24956
+                      ],
+                      [
+                        170.5,
+                        462.0991
+                      ],
+                      [
+                        89.5,
+                        471.04974
+                      ]
+                    ],
+                    "base": "#26dc26",
+                    "shade": "#059805",
+                    "gradient": [
+                      170.5,
+                      178.5
+                    ]
+                  },
+                  {
+                    "points": [
+                      [
+                        89.5,
+                        537.53119
+                      ],
+                      [
+                        170.5,
+                        528.64791
+                      ],
+                      [
+                        181.5,
+                        532.1466
+                      ],
+                      [
+                        181.5,
+                        549.46965
+                      ],
+                      [
+                        170.5,
+                        547.79187
+                      ],
+                      [
+                        89.5,
+                        556.03944
+                      ]
+                    ],
+                    "base": "#27df27",
+                    "shade": "#049604",
+                    "gradient": [
+                      170.5,
+                      178.5
+                    ]
+                  }
+                ]
+              },
+              "sigma": 0.6347339854741105,
+              "identity": {
+                "bbox": [
+                  304,
+                  18,
+                  519,
+                  386
+                ],
+                "version": "fe9144c8b02812f89fa6761159f08733fb7d8ea609ac4a8365dcb13fb3b89481",
+                "asset": "f588d4a614176ade932edcb2afaa33f03c397203e853e255b01faac9a9700222"
+              },
+              "donorFitProofSHA256": "89bc2e954d6260e6010445c47f8ae99aa5f7ba22453868de1fa06f3039a48739"
+            }
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "0eb0c7d4233d64f7945bb9ced1d5bc367a3646f7d77894983936e7610c4daf3d",
+        "imageSHA256": "b825c5b0231ce32cb7d5f1b7dd268d2ce4f22fd666ab91efb4ce4231e4e00657",
+        "recordKeys": [
+          "record"
+        ],
+        "extraPublic": [
+          {
+            "record": {
+              "mode": "published"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

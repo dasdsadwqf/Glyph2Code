@@ -1,0 +1,205 @@
+{
+  "designId": "directory-tag-overlap",
+  "description": {
+    "label": "Directory tags · Intersection rectangles",
+    "checkedComponent": "DirectoryTagOverlapGlyph.vue",
+    "verifiedInstances": 3,
+    "semantics": {
+      "summary": "Concentric squares show the dominant tag in an image directory and co-occurrence of two tags.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Relationship between two selected tags in an image directory."
+      },
+      "fields": {
+        "display.display": {
+          "evidence": "observed",
+          "meaning": "Outer and inner rectangles, colors, and background geometry read from the source.",
+          "unit": null
+        },
+        "layout.denominator": {
+          "evidence": "implementation",
+          "meaning": "The editing interface requires explicit selection of the proportion denominator.",
+          "unit": null
+        },
+        "layout.mapping": {
+          "evidence": "implementation",
+          "meaning": "The editing interface allows explicit choice of area or side length mapping.",
+          "unit": null
+        },
+        "originalDirectoryCounts": {
+          "evidence": "unknown",
+          "meaning": "Original directory identity, total, tag counts, exact proportion definition, and side length transformation.",
+          "unit": null
+        },
+        "record.both": {
+          "evidence": "implementation",
+          "meaning": "Number of images with both tags.",
+          "unit": "Images"
+        },
+        "record.firstOnly": {
+          "evidence": "implementation",
+          "meaning": "Number of images with only the first tag.",
+          "unit": "Images"
+        },
+        "record.neither": {
+          "evidence": "implementation",
+          "meaning": "Number of images with neither tag.",
+          "unit": "Images"
+        },
+        "record.secondOnly": {
+          "evidence": "implementation",
+          "meaning": "Number of images with only the second tag.",
+          "unit": "Images"
+        },
+        "record.tags": {
+          "evidence": "paper",
+          "meaning": "The two tags to compare.",
+          "unit": null
+        },
+        "display.publication": {
+          "evidence": "observed",
+          "meaning": "Printed canvas grid, single-column color values along straight rectangle edges, and placement on the full page. Generate the projection from vector-style filled rectangles.",
+          "unit": "Display pixels"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Outer square color",
+          "evidence": "paper",
+          "fields": [
+            "record.tags",
+            "record.firstOnly",
+            "record.secondOnly"
+          ],
+          "mapping": "The outer color identifies the more frequent tag."
+        },
+        {
+          "channel": "Inner square color and size",
+          "evidence": "paper",
+          "fields": [
+            "record.tags",
+            "record.both",
+            "layout.denominator",
+            "layout.mapping"
+          ],
+          "mapping": "The inner square shows the co-occurrence fraction of two tags. The component requires the caller to specify the denominator and an area or side length scale."
+        },
+        {
+          "channel": "Fixed publication window",
+          "evidence": "observed",
+          "fields": [
+            "display.display"
+          ],
+          "mapping": "Retain visible square measurements in the fixed window. Original counts were not inferred from square sizes."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Background tiles and nearby directory labels aid location. They carry no co-occurrence encoding in the standalone mark.",
+          "role": "Directory background and name"
+        },
+        {
+          "evidence": "implementation",
+          "role": "Printed edges and red dividers",
+          "meaning": "Use these details to reproduce the published appearance. For new data, counts, denominator, and scale determine tag proportions."
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Analysis of large digital collections with interactive visualization",
+          "page": 8,
+          "figure": 12,
+          "pdfSha256": "17167f39823d604d17bc2229e1e4dfa22241999e6fdf61b12f5b5999520a8e10"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "directory-tag-overlap",
+        "options": {},
+        "example": {
+          "dominant": 0,
+          "overlapAreaFraction": 0.2798706171290997
+        },
+        "encoding": "Use a black background and fixed outer rectangle. For index 0 use green outside and yellow inside. For index 1 swap the colors. Keep the inner rectangle concentric with the outer one at the same aspect ratio, multiplying both side lengths by sqrt(overlapAreaFraction). Omit the inner rectangle when the fraction is 0. Exclude folder boundaries, directory names, and other marks. Measured publication layout and colors {\"tags\": [\"tree\", \"snow\"], \"colors\": [\"#00a84f\", \"#ffc21f\"], \"frame\": [194, 164], \"outerBox\": [4.4973906867976865, 5.505149558738424, 186.83184260572565, 155.8016373530354]}\nScope. The directory tag glyph at the upper left of Figure 12. Outer color identifies the dominant tag. The area of the other color inside indicates co-occurrence. The paper gives the colors and meanings of tree/snow but no counts, denominator, or formula mapping statistical proportions to area. Use the directly visible inner-to-outer area ratio as input.\nThe following rendering rules take precedence over the summary. The fixed full-frame background is for the source display only. Leave the root canvas transparent in the submission. Omit only the full background and retain local backplates, fills, outlines, and white marks. Retain the fixed outer rectangle and its color switching. The public example uses viewBox 0 0 194 164. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"dominant\": 0 | 1; \"overlapAreaFraction\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { dominant: 0|1; overlapAreaFraction: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Identify the two tags by ID. Visible inner-to-outer area ratio 0–0.9.\",\"fields\":{\"dominant\":{\"type\":\"enum\",\"values\":[0,1]},\"overlapAreaFraction\":{\"max\":0.9,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Both fields are mandatory.\",\"null\":\"Reject.\",\"zero\":\"Omit the inner rectangle at zero.\"}},\"fields\":{\"dominant\":{\"meaning\":\"Dominant tag ID, 0 for tree and 1 for snow\",\"unit\":\"Identifier\"},\"overlapAreaFraction\":{\"meaning\":\"Visible area ratio of inner to outer rectangle\",\"unit\":\"Dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "dominant": {
+            "type": "enum",
+            "values": [
+              0,
+              1
+            ]
+          },
+          "overlapAreaFraction": {
+            "type": "number",
+            "min": 0,
+            "max": 0.9
+          }
+        },
+        "constraints": "Identify the two tags by ID. Visible inner-to-outer area ratio 0–0.9.",
+        "states": {
+          "zero": "Omit the inner rectangle at zero.",
+          "missing": "Both fields are mandatory.",
+          "null": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "17167f39823d-p008-9df248c169:1",
+        "referenceSource": {
+          "id": "17167f39823d-p008-9df248c169:1",
+          "paper": "Analysis of large digital collections with interactive visualization",
+          "page": 8,
+          "figure": 12
+        },
+        "referenceRectangle": [
+          75,
+          59,
+          196,
+          161
+        ],
+        "bundle": "bundles/a592703d93185286c91bb2ecbb59fad9b9f46cd4174a12ed5839013f72d5ca8b.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "directory-tag-overlap",
+          "style": {
+            "data": {
+              "tags": [
+                "tree",
+                "snow"
+              ],
+              "colors": [
+                "#00a84f",
+                "#ffc21f"
+              ],
+              "frame": [
+                194,
+                164
+              ],
+              "outerBox": [
+                4.4973906867976865,
+                5.505149558738424,
+                186.83184260572565,
+                155.8016373530354
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "c4cab0a89ae8bb9f4ec345eae587767c8411d7ce3d690aef1f6fdc4b746dad72",
+        "imageSHA256": "084597465deb01ac3428b547e5f82bfadd6774fb16b6e65a71b1aea1edc32e3f"
+      }
+    }
+  }
+}

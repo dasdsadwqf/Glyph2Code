@@ -1,10 +1,10 @@
 # go-compass
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/go-compass/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/go-compass/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `go-compass` · **Catalog anchor** `0113a1a524ce-p005-2ac2014d5f:1`
 
@@ -12,7 +12,7 @@ GO-Compass: Visual Navigation of Multiple Lists of GO terms, p. 5, Fig. 1
 
 **Drawing source**  [GoCompassGlyph.vue](GoCompassGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -22,7 +22,7 @@ GO-Compass: Visual Navigation of Multiple Lists of GO terms, p. 5, Fig. 1
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

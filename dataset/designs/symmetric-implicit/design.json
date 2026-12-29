@@ -1,0 +1,172 @@
+{
+  "designId": "symmetric-implicit",
+  "description": {
+    "label": "2D tensor · Implicit ellipse",
+    "checkedComponent": "SymmetricTensorGlyph.vue",
+    "verifiedInstances": 21,
+    "semantics": {
+      "summary": "Signed inverse squares of eigenvalues define implicit quadratic contours.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A unit-norm two-dimensional symmetric tensor drawn in the common eigenbasis using the specified surface construction."
+      },
+      "fields": {
+        "lambda1": {
+          "evidence": "paper",
+          "meaning": "Larger eigenvalue λ₁ in a unit Frobenius norm example. Historical inputs are registered to the paper's parameter grid.",
+          "unit": "Normalized spectral value"
+        },
+        "lambda2": {
+          "evidence": "paper",
+          "meaning": "Smaller eigenvalue λ₂ in the same unit-norm example, with sign retained.",
+          "unit": "Normalized spectral value"
+        },
+        "shape": {
+          "evidence": "implementation",
+          "meaning": "Select a method for drawing two-dimensional symmetric tensors from the original comparison.",
+          "unit": null
+        },
+        "symmetric.angle": {
+          "evidence": "inferred",
+          "meaning": "Polar angle of a sample on the unit circle in the paper's eigenvalue plane. Archived positions follow the parameter grid for λ₁=cos θ and λ₂=sin θ.",
+          "unit": "Degrees"
+        },
+        "symmetric.column": {
+          "evidence": "observed",
+          "meaning": "Sample position from left to right in one row of the original parameter grid.",
+          "unit": "Column index starting at 1"
+        },
+        "symmetric.row": {
+          "evidence": "observed",
+          "meaning": "Original parameter grid row index for positive semidefinite, indefinite and negative semidefinite cases.",
+          "unit": "Row index starting at 1"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Implicit quadratic contours",
+          "evidence": "paper",
+          "fields": [
+            "lambda1",
+            "lambda2"
+          ],
+          "mapping": "Each axis coefficient is sgn(λ)/λ². For indefinite forms the two signed contours may form unbounded hyperbolas."
+        },
+        {
+          "channel": "Rank-one boundary handling",
+          "evidence": "implementation",
+          "fields": [
+            "lambda1",
+            "lambda2"
+          ],
+          "mapping": "At a zero eigenvalue use a segment along the remaining nonzero spectral axis to avoid division by zero."
+        },
+        {
+          "channel": "Positive and negative contour colors",
+          "evidence": "paper",
+          "fields": [
+            "lambda1",
+            "lambda2"
+          ],
+          "mapping": "Orange and blue distinguish sign branches."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Different panels in the paper compare the same 21 constructed tensors. Corresponding grid cells repeat the same spectrum. Physical diffusion units are unknown.",
+          "role": "Shared spectrum samples"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "The SVG cross indicates the common fixed two-dimensional eigenbasis and scale. The grid's spectral angle determines sampling.",
+          "role": "Display axes"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Hyperbolas for indefinite forms extend without bound. The fixed window shows only intersecting curve segments.",
+          "role": "Viewport clipping"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Superquadric Glyphs for Symmetric Second-Order Tensors",
+          "page": 3,
+          "figure": "1(a)"
+        },
+        {
+          "paper": "Superquadric Glyphs for Symmetric Second-Order Tensors",
+          "page": 4,
+          "figure": 2
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "symmetric-implicit",
+        "options": {},
+        "example": {
+          "lambda1": 0.707106781,
+          "lambda2": 0.707106781
+        },
+        "encoding": "Show the two signed eigenvalues of a two-dimensional symmetric tensor using implicit quadratic contours.\nλ₁ is the horizontal eigenvalue. Let A=sign(λ₁)/λ₁², B=sign(λ₂)/λ₂², q=Acos²θ+Bsin²θ and radius=92/√|q|. Color by sign and break the path at sign changes. When exactly one value is zero, draw a segment along the other axis with half-length 92|nonzero value|.\nλ₂ is the vertical eigenvalue. Together with λ₁ it determines the geometry of implicit quadratic contours, following the same sign-based style rules.\nUse a centered viewport −100 −95 200 190 with fixed dark gray reference axes. Compute contours in 720 angular steps. Break the contour when q is near zero and cap the radius at 2200. Stroke positive and negative q branches in warm tones and blue, respectively. Clip the drawing area to height 170. Reference axes and clipping are fixed.\nScope. Row 1, column 1 of Fig. 2 in the paper shows an implicit contour with inverse-square eigenvalue coefficients. Recover the signed eigenvalues from the authors' grid.\nAdditional rendering rules. Fill positive and negative regions with #ffa98b and #537dff, respectively. For a single-color fill, prefer blue if either value is negative and neutral gray #b7b7b7 if both are zero. Color contours by branch, using #f3987b for positive and #537dff for negative, both at width 2.4. Use #414141 for degenerate axis segments at width 2.75 and for reference axes at width 1.8.",
+        "input": "{ \"lambda1\": number; \"lambda2\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { lambda1: number; lambda2: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Fix horizontal and vertical eigenaxes. Offline sampling permits independent finite values in [−1,1], including equal axes and degeneracies. The paper illustrates example spectra in this display domain.\",\"fields\":{\"lambda1\":{\"max\":1,\"min\":-1,\"type\":\"number\"},\"lambda2\":{\"max\":1,\"min\":-1,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Shrink zero values per variant rules. Two zeros collapse the mark, retaining reference axes or a zero-length line.\"}},\"fields\":{\"lambda1\":{\"meaning\":\"Signed horizontal eigenvalue\",\"unit\":\"Normalized spectral value\"},\"lambda2\":{\"meaning\":\"Signed vertical eigenvalue\",\"unit\":\"Normalized spectral value\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "lambda1": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          },
+          "lambda2": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          }
+        },
+        "constraints": "Fix horizontal and vertical eigenaxes. Offline sampling permits independent finite values in [−1,1], including equal axes and degeneracies. The paper illustrates example spectra in this display domain.",
+        "states": {
+          "zero": "Shrink zero values per variant rules. Two zeros collapse the mark, retaining reference axes or a zero-length line.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "e1a9ebb01b47-p004-42643f4653:64",
+        "referenceSource": {
+          "id": "e1a9ebb01b47-p004-42643f4653:64",
+          "paper": "Superquadric Glyphs for Symmetric Second-Order Tensors",
+          "page": 4,
+          "figure": 2,
+          "panel": "d, row 1, column 1"
+        },
+        "referenceRectangle": [
+          25,
+          746,
+          81,
+          801
+        ],
+        "bundle": "bundles/6d33bc58562acf5c25ac699314d442dcc0f3d3badec904575bb7e56646c4c44d.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "symmetric-implicit",
+          "style": {
+            "shape": "implicit"
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "e9829e7c583b37bd8457951ceae00325460bf023b2cd1840bad4047e0c61a837",
+        "imageSHA256": "334eaab57c6d12553d349ab3d5f1fe0bf144ac292f79c95333ab06d41c2cefc5"
+      }
+    }
+  }
+}

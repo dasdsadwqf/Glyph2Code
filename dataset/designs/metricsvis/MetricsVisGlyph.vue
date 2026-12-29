@@ -4,7 +4,7 @@ const props=defineProps<{data:MetricsData}>();const result=computed(()=>{try{ret
 const pts=(p:{x:number;y:number}[])=>p.map(p=>`${p.x},${p.y}`).join(' ');
 </script>
 <template>
- <svg v-if="result.g" :viewBox="result.g.viewBox.join(' ')" :data-empty-group="result.g.emptyGroup" role="img" aria-label="MetricsVis 组贡献 glyph">
+ <svg v-if="result.g" :viewBox="result.g.viewBox.join(' ')" :data-empty-group="result.g.emptyGroup" role="img" aria-label="MetricsVis group contribution glyph">
   <circle v-if="data.mode==='dandelion'&&data.backgroundRadius>0" :cx="result.g.backgroundCenter[0]" :cy="result.g.backgroundCenter[1]" :r="data.backgroundRadius" :fill="data.background" data-metrics-background/>
   <polygon v-for="(c,i) in result.g.context" :key="'context'+i" :points="pts(c.points)" :fill="c.color" data-metrics-context/>
   <template v-if="data.mode==='dandelion'">

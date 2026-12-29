@@ -46,7 +46,7 @@ const component = {
       const geometry = JSON.stringify({ axis: recipe.axisNativeColumns, bins: recipe.bins,
         arrow: include.has('arrow0') ? recipe.arrow : null });
       return Vue.h('canvas', { ref: paint, width: raster.width, height: raster.height,
-        'data-smart-brush-summary': geometry, role: 'img', 'aria-label': 'Smart Brushing 区间范围 glyph' });
+        'data-smart-brush-summary': geometry, role: 'img', 'aria-label': 'Smart Brushing interval range glyph' });
     };
   },
 };

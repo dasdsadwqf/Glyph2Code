@@ -40,7 +40,7 @@ const arrow = useId();
 <template>
   <TargetVueRelationRecordGlyph v-if="!isLegacy(data)" :data="data" :publication-display="publicationDisplay" />
   <svg v-else class="targetvue-relation" :viewBox="`0 0 ${data.frame.join(' ')}`"
-    role="img" :aria-label="`TargetVue 用户 ${data.focus} 的关系`">
+    role="img" :aria-label="`TargetVue User ${data.focus} ’s relationships`">
     <rect width="100%" height="100%" fill="white" />
     <defs>
       <marker :id="arrow" viewBox="0 0 6 6" markerWidth="4" markerHeight="4" refX="6" refY="3" orient="auto">

@@ -1,0 +1,169 @@
+{
+  "designId": "kindlmann-wire",
+  "description": {
+    "label": "Kindlmann · Superquadric mesh",
+    "checkedComponent": "KindlmannGlyph.vue",
+    "verifiedInstances": 25,
+    "semantics": {
+      "summary": "Show the superquadric base shape from Eq. (3) and systematically compare shapes across two independent exponents.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A grid cell for one pair of superquadric shape parameters."
+      },
+      "fields": {
+        "alpha": {
+          "evidence": "paper",
+          "meaning": "Signed-power exponent α for azimuthal trigonometric functions. The five columns of Fig. 6 use 0.25, 0.5, 1, 2 and 4.",
+          "unit": "Dimensionless"
+        },
+        "beta": {
+          "evidence": "paper",
+          "meaning": "Signed-power exponent β for latitudinal trigonometric functions. The five rows of Fig. 6 use 4, 2, 1, 0.5 and 0.25.",
+          "unit": "Dimensionless"
+        },
+        "kindlmann.column": {
+          "evidence": "observed",
+          "meaning": "Column position from left to right within a row of the triangular parameter grid.",
+          "unit": "Column index starting at 1"
+        },
+        "kindlmann.row": {
+          "evidence": "observed",
+          "meaning": "Row position from top to bottom in the triangular parameter grid.",
+          "unit": "Row index starting at 1"
+        },
+        "kindlmann.sourceBounds": {
+          "evidence": "observed",
+          "meaning": "Width and height of the discernible connected surface in the fixed source crop, used for visual checks.",
+          "unit": "Display pixels"
+        },
+        "shape": {
+          "evidence": "implementation",
+          "meaning": "Fixed to wire to show the base shape with mesh edges.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Superquadric outline and sectional profiles",
+          "evidence": "paper",
+          "fields": [
+            "alpha",
+            "beta"
+          ],
+          "mapping": "Apply signed powers separately to the two angular dimensions of a parametric sphere to vary azimuthal and longitudinal profiles according to Eq. (3)."
+        },
+        {
+          "channel": "Discrete surface mesh edges",
+          "evidence": "paper",
+          "fields": [
+            "shape",
+            "alpha",
+            "beta"
+          ],
+          "mapping": "Generate facets at equal steps in both angles. Mesh lines show the parametric subdivision."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The triangular background indicates the subdomain of base shapes used for tensor glyphs.",
+          "role": "Gray triangular region in the paper"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Fig. 6 compares α and β directly. No original diffusion tensor or absolute physical quantity accompanies each cell.",
+          "role": "Independent shape parameters"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Superquadric tensor glyphs",
+          "page": 3,
+          "figure": null
+        },
+        {
+          "paper": "Superquadric tensor glyphs",
+          "page": 4,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "kindlmann-wire",
+        "options": {},
+        "example": {
+          "alpha": 0.25,
+          "beta": 4.0
+        },
+        "encoding": "Use a parametric mesh to show how the azimuthal cross sections and longitudinal profiles of a superquadric change with two exponents.\nApply sign(v)×|v|^α to the cos and sin of azimuth to vary the cross section from smooth to sharply edged.\nFor both the sine and cosine of latitude, use the sign-preserving power sign(v)×|v|^β. The former sets the vertical coordinate and the latter scales the cross section, changing the longitudinal profile.\nFix the polar axis at z and all three axes at 0.54. Use 20 latitude intervals and 36 azimuth samples, closing the poles with triangles. Draw the visible parametric mesh with off-white #fcfcfc faces and #8b8b8b lines of width 0.20.\nSet the fixed orthographic camera's yaw, pitch and roll to [-54.32797856, 52.44901811, 60.29187559] degrees respectively, fitted to the current contour in Fig. 6. Reuse this camera for all inputs.\nScope. Azimuth–latitude wireframe for Eq. 3 in Fig. 6. The authors give α=0.25 for the first column and β=4 for the first row. There is no tensor spectrum input.\nThe following rendering rules take precedence over the summary. Center the frame at the origin with half-side length max(22,1.15×maximum extent of the visible facets). Use these constants in the original coordinate system. They do not introduce additional input fields. {\"view.camera\":[-54.327979,52.449018,60.291876]}.",
+        "input": "{ \"alpha\": number; \"beta\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { alpha: number; beta: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Independent exponents cover the five published levels 0.25, 0.5, 1, 2 and 4 and finite values between them.\",\"fields\":{\"alpha\":{\"max\":4,\"min\":0.25,\"type\":\"number\"},\"beta\":{\"max\":4,\"min\":0.25,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Require both exponents.\",\"null\":\"Reject.\",\"zero\":\"Zero lies outside the exponent range.\"}},\"fields\":{\"alpha\":{\"meaning\":\"Exponent for signed trigonometric powers of azimuth.\",\"unit\":\"Dimensionless\"},\"beta\":{\"meaning\":\"Exponent for signed trigonometric powers of latitude and the cross-section scaling term.\",\"unit\":\"Dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "alpha": {
+            "type": "number",
+            "min": 0.25,
+            "max": 4
+          },
+          "beta": {
+            "type": "number",
+            "min": 0.25,
+            "max": 4
+          }
+        },
+        "constraints": "Independent exponents cover the five published levels 0.25, 0.5, 1, 2 and 4 and finite values between them.",
+        "states": {
+          "zero": "Zero lies outside the exponent range.",
+          "null": "Reject.",
+          "missing": "Require both exponents.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "c0e595e30638-p004-c12c807e78:1",
+        "referenceSource": {
+          "id": "c0e595e30638-p004-c12c807e78:1",
+          "paper": "Superquadric tensor glyphs",
+          "page": 4,
+          "figure": 6,
+          "panel": "row 1, column 1"
+        },
+        "referenceRectangle": [
+          75.544,
+          19.53,
+          174.944,
+          93.186
+        ],
+        "bundle": "bundles/b080d00196c520b42ffd712812e02b2d7f5af7de65f1f949123a5912df4ae553.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "kindlmann-wire",
+          "style": {
+            "shape": "wire",
+            "linear": 0,
+            "planar": 0,
+            "gamma": 0,
+            "view": {
+              "camera": [
+                -54.32797856,
+                52.44901811,
+                60.29187559
+              ]
+            }
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "4b2df23c2b058d33e84b749419459aa36f13f15a98227abfcece05445bc49595",
+        "imageSHA256": "b4cb571c17287d938e5c0b4f1a841e77f32895a9fb5fbbad68b69031ebd25c17"
+      }
+    }
+  }
+}

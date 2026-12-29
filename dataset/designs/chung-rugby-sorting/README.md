@@ -1,12 +1,12 @@
 # chung-rugby-sorting
 
-[Design index](../) · [Source annotations (JSON)](../../glyphs/chung-rugby-sorting/sources.json) · [Field meanings](metadata/description.json) · Catalog only · No scored task
+[Design index](../) · [Source annotations (JSON)](../../glyphs/chung-rugby-sorting/sources.json) · [Design record](design.json) · Catalog only · No scored task
 
 The event icon is external artwork. The example record is provided without the raster preview.
 
 **Component**  [RugbySortingGlyph.vue](RugbySortingGlyph.vue)
 
-**Example**  [input.json](public-example/input.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
+**Example**  [The input field](design.json) stores the annotated case data before any gallery-specific transformations. It has no held-out test set.
 
 ~~~json
 {

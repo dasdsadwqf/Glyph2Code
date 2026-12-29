@@ -1,0 +1,444 @@
+{
+  "designId": "symptom-rose",
+  "description": {
+    "label": "Roses Have Thorns · Temporal symptom rose",
+    "checkedComponent": "SymptomRoseGlyph.vue",
+    "verifiedInstances": 12,
+    "semantics": {
+      "summary": "Radial petals show the mean score for a symptom over time in a patient group.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A twelve-time-point summary of one symptom across all patients or a subgroup."
+      },
+      "fields": {
+        "acuteColor": {
+          "evidence": "paper",
+          "meaning": "Pink for the acute phase.",
+          "unit": null
+        },
+        "inputKind": {
+          "evidence": "implementation",
+          "meaning": "The frozen example uses the printed display. Separate patient rating inputs are also available.",
+          "unit": null
+        },
+        "intervals[]": {
+          "evidence": "paper",
+          "meaning": "Existing time points, phases and angular width weights from baseline through treatment and follow-up.",
+          "unit": null
+        },
+        "intervals[].weight": {
+          "evidence": "observed",
+          "meaning": "Frozen weights of 1 for acute and 3 for late determine unequal displayed sector widths.",
+          "unit": "Dimensionless weight"
+        },
+        "label.text": {
+          "evidence": "observed",
+          "meaning": "Symptom name legible in print.",
+          "unit": null
+        },
+        "lateColor": {
+          "evidence": "paper",
+          "meaning": "Purple for the late phase.",
+          "unit": null
+        },
+        "options.missingPolicy": {
+          "evidence": "implementation",
+          "meaning": "The raw data interface requires explicit handling of missing items by error, exclusion or zero imputation.",
+          "unit": null
+        },
+        "options.radiusMapping": {
+          "evidence": "implementation",
+          "meaning": "The component accepts linear or square-root radius scaling.",
+          "unit": null
+        },
+        "record.patients[].ratings": {
+          "evidence": "implementation",
+          "meaning": "Caller-supplied scores per patient and time point, with explicit missing values allowed.",
+          "unit": "Score 0–10"
+        },
+        "sourceEvidence.originalRatings": {
+          "evidence": "unknown",
+          "meaning": "Original patient score matrix, subgroup sizes and original means at each time.",
+          "unit": null
+        },
+        "values[]": {
+          "evidence": "observed",
+          "meaning": "Radial fractions read from petal edges in the frozen image.",
+          "unit": "0–1 display value"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Clockwise angular positions and sector widths",
+          "evidence": "paper",
+          "fields": [
+            "intervals[]",
+            "intervals[].weight"
+          ],
+          "mapping": "Arrange the time points clockwise from baseline at nine o'clock. Wider sectors mark the late phase to distinguish sampling phases. The display weights do not follow directly from the number of months."
+        },
+        {
+          "channel": "Pink and purple",
+          "evidence": "paper",
+          "fields": [
+            "acuteColor",
+            "lateColor",
+            "intervals[]"
+          ],
+          "mapping": "Pink denotes the acute phase and purple the late phase."
+        },
+        {
+          "channel": "Petal radius at each time point",
+          "evidence": "paper",
+          "fields": [
+            "values[]",
+            "record.patients[].ratings",
+            "options.missingPolicy",
+            "options.radiusMapping"
+          ],
+          "mapping": "The original radius represents mean patient score at that time. The component distinguishes visual estimates from live aggregation of supplied patient ratings."
+        },
+        {
+          "channel": "Symptom label",
+          "evidence": "observed",
+          "fields": [
+            "label.text"
+          ],
+          "mapping": "The current display retains the symptom name."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "External links and group boundaries are outside a single symptom rose.",
+          "role": "Cluster outlines, captions and adjacent symptoms"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Roses Have Thorns: Understanding the Downside of Oncological Care Delivery Through Visual Analytics and Sequential Rule Mining",
+          "page": 5,
+          "figure": 4,
+          "pdfSha256": "74ef261b1dcf5486654d237516adf0cfbc1b48e4a32b53cc2574dec46a572d0c"
+        },
+        {
+          "paper": "Roses Have Thorns: Understanding the Downside of Oncological Care Delivery Through Visual Analytics and Sequential Rule Mining",
+          "page": 5,
+          "figure": 3,
+          "pdfSha256": "74ef261b1dcf5486654d237516adf0cfbc1b48e4a32b53cc2574dec46a572d0c"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "symptom-rose",
+        "options": {
+          "scoreDomain": [
+            0,
+            10
+          ],
+          "missingPolicy": "exclude",
+          "radiusMapping": "linear"
+        },
+        "example": {
+          "values": [
+            0.20204001342210173,
+            0.19243920842495396,
+            0.26355601873233675,
+            0.5859264683275258,
+            0.883219513330019,
+            0.8862340047858839,
+            0.9561105059022612,
+            0.9659748780255611,
+            0.7000215676979386,
+            0.33809796522888563,
+            0.156271874603724,
+            0.0714694930135126
+          ]
+        },
+        "encoding": "Use a 100×96 viewport with center (43.100775,56.222852), hole radius 5.333106 and maximum radius 34.723155. Leave enough bottom margin to show the full maximum radius. Start on the left at 180° and proceed clockwise. Each of eight acute periods spans 18° in #fda4ba and each of four late periods spans 54° in #8c6bb1. Leave .4° clear at each end of every petal. Radial length equals the proportion times the difference between maximum and minimum radii. Omit petals with value 0. Use the fixed symptom label mucositis in black Verdana, weight 700, size 14, at (6,22.75).\nScope. The mucositis rose in Fig. 4, p. 5. The first eight petals represent the acute phase and the last four the late phase. Inputs are relative radii read from the printed figure. Fix angular widths and the two phase colors to the original. Raw patient scores are unknown.",
+        "input": "{ \"values\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {values:number[]}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply one relative radius in 0–1 per fixed period for 12 periods. Preserve the source's relative period widths.\",\"fields\":{\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":12,\"minItems\":12,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject missing values. The source does not define them.\",\"zero\":\"The petal has no radial width.\"}},\"fields\":{\"values\":{\"meaning\":\"Normalized display radii for baseline, seven weeks and four subsequent periods\",\"unit\":\"Proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 12,
+            "maxItems": 12,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "constraints": "Supply one relative radius in 0–1 per fixed period for 12 periods. Preserve the source's relative period widths.",
+        "states": {
+          "zero": "The petal has no radial width.",
+          "null": "Reject missing values. The source does not define them.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "74ef261b1dcf-p005-006d345d20:1",
+        "referenceSource": {
+          "id": "74ef261b1dcf-p005-006d345d20:1",
+          "paper": "Roses Have Thorns: Understanding the Downside of Oncological Care Delivery Through Visual Analytics and Sequential Rule Mining",
+          "page": 5,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          268.32,
+          67.144,
+          302.7,
+          103.036
+        ],
+        "bundle": "bundles/575ce50c4dbb66cad7a76a2b937247a2e658448da4aef72dc2c3640253a0dfbd.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "symptom-rose",
+          "style": {
+            "inputKind": "display-proxy",
+            "frame": [
+              100,
+              96
+            ],
+            "center": [
+              43.10077474836673,
+              56.22285167930062
+            ],
+            "radius": 34.72315519017779,
+            "hole": 5.333106250713449,
+            "aspect": 1,
+            "startAngle": 180,
+            "values": [
+              0.20204001342210173,
+              0.19243920842495396,
+              0.26355601873233675,
+              0.5859264683275258,
+              0.883219513330019,
+              0.8862340047858839,
+              0.9561105059022612,
+              0.9659748780255611,
+              0.7000215676979386,
+              0.33809796522888563,
+              0.156271874603724,
+              0.0714694930135126
+            ],
+            "intervals": [
+              {
+                "id": "baseline",
+                "label": "baseline",
+                "phase": "acute",
+                "weight": 1
+              },
+              {
+                "id": "week1",
+                "label": "week1",
+                "phase": "acute",
+                "weight": 1
+              },
+              {
+                "id": "week2",
+                "label": "week2",
+                "phase": "acute",
+                "weight": 1
+              },
+              {
+                "id": "week3",
+                "label": "week3",
+                "phase": "acute",
+                "weight": 1
+              },
+              {
+                "id": "week4",
+                "label": "week4",
+                "phase": "acute",
+                "weight": 1
+              },
+              {
+                "id": "week5",
+                "label": "week5",
+                "phase": "acute",
+                "weight": 1
+              },
+              {
+                "id": "week6",
+                "label": "week6",
+                "phase": "acute",
+                "weight": 1
+              },
+              {
+                "id": "week7",
+                "label": "week7",
+                "phase": "acute",
+                "weight": 1
+              },
+              {
+                "id": "post6weeks",
+                "label": "post6weeks",
+                "phase": "late",
+                "weight": 3
+              },
+              {
+                "id": "post6months",
+                "label": "post6months",
+                "phase": "late",
+                "weight": 3
+              },
+              {
+                "id": "post12months",
+                "label": "post12months",
+                "phase": "late",
+                "weight": 3
+              },
+              {
+                "id": "post18months",
+                "label": "post18months",
+                "phase": "late",
+                "weight": 3
+              }
+            ],
+            "acuteColor": "#fda4ba",
+            "lateColor": "#8c6bb1",
+            "opacity": 1,
+            "gap": 0.8,
+            "borderWidth": 0,
+            "label": {
+              "text": "mucositis",
+              "position": [
+                6.0,
+                22.75
+              ],
+              "anchor": "start",
+              "fontSize": 14.0,
+              "fontFamily": "Verdana",
+              "fontWeight": 700,
+              "color": "#000000",
+              "width": 75.1953125
+            },
+            "record": null,
+            "options": null,
+            "reference": [
+              0,
+              0,
+              100,
+              83
+            ],
+            "atlasSize": [
+              2000,
+              500
+            ],
+            "sourceEvidence": {
+              "n": 1,
+              "reviewBBox": [
+                268.32,
+                67.144,
+                302.7,
+                103.036
+              ],
+              "reviewAsset": "f81b9515755a323d9b03c01f5331aa7bb5471b73e790f590434c741f24160bef",
+              "sourcePDFSHA256": "74ef261b1dcf5486654d237516adf0cfbc1b48e4a32b53cc2574dec46a572d0c",
+              "sourcePage": 5,
+              "sourceFigure": "4",
+              "referenceScale": 4,
+              "nativePixelOrigin": [
+                1702,
+                281
+              ],
+              "nativeFrame": [
+                56,
+                59
+              ],
+              "workingPixelOrigin": [
+                1680,
+                263
+              ],
+              "workingFrame": [
+                100,
+                83
+              ],
+              "workingClipPDF": [
+                420.0,
+                65.75,
+                445.0,
+                86.5
+              ],
+              "workingMargins": [
+                22,
+                18,
+                22,
+                6
+              ],
+              "referenceRasterSource": "full_page_render_once_4x",
+              "sourceOriginalPatientRatingsKnown": false,
+              "sourceScoreDomainKnown": true,
+              "sourceScoreDomain": [
+                0,
+                10
+              ],
+              "sourceTimeCount": 12,
+              "sourceAcuteCount": 8,
+              "sourceLateCount": 4,
+              "sourceTimeOrderKnown": true,
+              "sourceWeightMapping": "display_weights1_and3_verified_against_original_angle_boundaries_not_elapsed_time",
+              "sourceSVGPathReused": false,
+              "dataOrigin": "symptom_rose_visible_radius_estimate",
+              "sourceLabelRegion": [
+                5,
+                11,
+                82,
+                24
+              ],
+              "sourceContextExclusions": [],
+              "sourceVisiblePixelSupport": [
+                13,
+                11,
+                16,
+                56,
+                115,
+                116,
+                130,
+                131,
+                230,
+                70,
+                23,
+                8
+              ],
+              "visualReview": "assistant_checked_display",
+              "qualityCandidate": "matched_candidate",
+              "parametersComplete": true,
+              "requiredLayersVerified": true,
+              "qualityGatePassed": true,
+              "qualityMinimum2pxCoverage": 0.9565217391304348,
+              "qualityColorP90": 10.0,
+              "sourceFrameUnscaled": true,
+              "sourceGlyphOwnership": "Independent pink/purple connected target component; cluster hulls, UI borders, arrows and neighboring symptom nodes are context.",
+              "sourceKnownDifferences": [
+                "Default radii and colors by time are visual estimates. Actual patient scores are unknown. Radii were not converted into invented 0–10 observations.",
+                "Extra reference margins complete symptom names. Original annotations and assets are unchanged. Font, strokes and RGB are visually calibrated.",
+                "The verified 1:3 width weighting in later periods is a display choice without assuming proportional week or month durations."
+              ]
+            }
+          },
+          "options": {
+            "scoreDomain": [
+              0,
+              10
+            ],
+            "missingPolicy": "exclude",
+            "radiusMapping": "linear"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "aa9dae0d5da7f96424efb5766366ea438e2a74e92a7904381186eaef8e54930a",
+        "imageSHA256": "7dd2478e3e123d17ce1bdca7e65638384993a2bc3678fc433a6038c6a9ec1f87"
+      }
+    }
+  }
+}

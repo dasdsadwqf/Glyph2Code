@@ -20,11 +20,11 @@ const model = shallowRef<CapacityDistortionGeometry>();
 const error = ref('');
 
 const labels: Record<CapacityDistanceClass, string> = {
-  contraction: '收缩', expansion: '扩张', neither: '未越过阈值',
+  contraction: 'Contraction', expansion: 'Expansion', neither: 'Threshold not exceeded',
 };
 
 function sectorLabel(relative: CapacityDistanceClass, absolute: CapacityDistanceClass, count: number | null) {
-  return `相对距离${labels[relative]}，绝对距离${labels[absolute]}，计数${count ?? '未知'}`;
+  return `Relative distance ${labels[relative]}, absolute distance ${labels[absolute]}, count ${count ?? 'Unknown'}`;
 }
 
 watch(() => props.data, data => {
@@ -38,7 +38,7 @@ watch(() => props.data, data => {
 </script>
 
 <template>
-  <svg v-if="model" :viewBox="model.viewBox.join(' ')" role="group" aria-label="Capacity 投影失真 glyph"
+  <svg v-if="model" :viewBox="model.viewBox.join(' ')" role="group" aria-label="Capacity projection distortion glyph"
     :data-input-kind="model.inputKind" :data-count-status="model.status" :data-count-total="model.countTotal">
     <rect :width="model.viewBox[2]" :height="model.viewBox[3]" :fill="model.background" />
     <g v-for="group in model.groups" :key="group.relative" :data-capacity-group="group.relative"
@@ -59,9 +59,9 @@ watch(() => props.data, data => {
     </g>
   </svg>
   <p v-if="error" role="status" data-capacity-error>{{ error }}</p>
-  <p v-else-if="model?.status === 'unknown'" role="status">九个失真类别的计数均未知。</p>
-  <p v-else-if="model?.status === 'empty'" role="status">九个失真类别的计数均为 0。</p>
-  <p v-else-if="model?.status === 'partial'" role="status">含未知计数的相对距离组没有可计算的半径。</p>
+  <p v-else-if="model?.status === 'unknown'" role="status">All nine distortion counts are unknown.</p>
+  <p v-else-if="model?.status === 'empty'" role="status">All nine distortion counts equal 0.</p>
+  <p v-else-if="model?.status === 'partial'" role="status">Cannot compute a radius for a relative distance group with unknown counts.</p>
 </template>
 
 <style scoped>

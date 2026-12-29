@@ -1,0 +1,558 @@
+{
+  "designId": "rnnvis-weighted",
+  "description": {
+    "label": "RNNVis · Variable-width bars",
+    "checkedComponent": "RnnVisGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "Bar width represents cluster size, vertical extent represents response and tapering at the top indicates retention.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Multiple hidden-state clusters at one RNN sequence step."
+      },
+      "fields": {
+        "originalActivation": {
+          "evidence": "unknown",
+          "meaning": "Original hidden states, per-cluster aggregates and updated and retained amounts.",
+          "unit": null
+        },
+        "originalNormalization": {
+          "evidence": "unknown",
+          "meaning": "Original calibration of colors, heights and radial scale.",
+          "unit": null
+        },
+        "originalStep": {
+          "evidence": "unknown",
+          "meaning": "Original word, sequence and model run data.",
+          "unit": null
+        },
+        "originalUnitCount": {
+          "evidence": "unknown",
+          "meaning": "Actual members and counts of hidden-state clusters.",
+          "unit": null
+        },
+        "weighted[].change": {
+          "evidence": "observed",
+          "meaning": "Vertical magnitude and direction of the added or lightened block.",
+          "unit": "Display ratio"
+        },
+        "weighted[].color": {
+          "evidence": "observed",
+          "meaning": "Visible distinguishing color for each cluster.",
+          "unit": "RGB"
+        },
+        "weighted[].prior": {
+          "evidence": "observed",
+          "meaning": "Vertical span of the pale bar.",
+          "unit": "Display ratio"
+        },
+        "weighted[].retained": {
+          "evidence": "observed",
+          "meaning": "Width fraction retained at the narrow end of the connecting shape above.",
+          "unit": "Display ratio"
+        },
+        "weighted[].weight": {
+          "evidence": "observed",
+          "meaning": "Cluster size shares read from individual bar widths.",
+          "unit": "Relative width"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Bar width and group color",
+          "evidence": "paper",
+          "fields": [
+            "weighted[].weight",
+            "weighted[].color"
+          ],
+          "mapping": "Different bar widths represent hidden-state cluster sizes. Colors help identify clusters."
+        },
+        {
+          "channel": "Bar height, update block and width change above",
+          "evidence": "observed",
+          "fields": [
+            "weighted[].prior",
+            "weighted[].change",
+            "weighted[].retained"
+          ],
+          "mapping": "Read relative heights of the body and update segment and changes in width of the upper quadrilateral from the source. Freeze these three quantities only as display readings."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Neutral frames arrange and connect the bars.",
+          "role": "Fixed frame and upper boundary"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Understanding Hidden Memories of Recurrent Neural Networks",
+          "page": 7,
+          "figure": 6,
+          "pdfSha256": "a46cdc7b154818689670888ba58b27a545c9e47f91294da9c79ae1d66e92a9a7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "rnnvis-weighted",
+        "options": {},
+        "example": {
+          "weighted": [
+            {
+              "weight": 0.056657191509075944,
+              "prior": 0.5047906385675014,
+              "change": 0.052099205161682226,
+              "retained": 0.43863731508011156,
+              "color": "#1d78b5"
+            },
+            {
+              "weight": 0.07332527513689077,
+              "prior": 0.541785959668659,
+              "change": 0.09880887455225176,
+              "retained": 0.3783996101528302,
+              "color": "#aec7e8"
+            },
+            {
+              "weight": 0.0766517454497065,
+              "prior": 0.4616075087863156,
+              "change": 0.18853548879853535,
+              "retained": 0.3676202876535619,
+              "color": "#f57f20"
+            },
+            {
+              "weight": 0.08333887796391308,
+              "prior": 0.47202063465391564,
+              "change": 0.06524059772975066,
+              "retained": 0.4471040473110331,
+              "color": "#fcbb78"
+            },
+            {
+              "weight": 0.08500257517286926,
+              "prior": 0.4946103872201174,
+              "change": 0.04524588669206826,
+              "retained": 0.30606520722881964,
+              "color": "#2da248"
+            },
+            {
+              "weight": 0.08666596434679323,
+              "prior": 0.5942178427163642,
+              "change": -0.08071073549998022,
+              "retained": 0.37274436557893875,
+              "color": "#9ed089"
+            },
+            {
+              "weight": 0.09165582383353293,
+              "prior": 0.5032270525031932,
+              "change": 0.27603300719092494,
+              "retained": 0.42613678373382624,
+              "color": "#d72a29"
+            },
+            {
+              "weight": 0.0949832182514453,
+              "prior": 0.5118437177862689,
+              "change": -0.003127172128616351,
+              "retained": 0.311030899750934,
+              "color": "#f69797"
+            },
+            {
+              "weight": 0.09664660742536928,
+              "prior": 0.4566837220556351,
+              "change": 0.21505084041980868,
+              "retained": 0.42857097325276017,
+              "color": "#9268ac"
+            },
+            {
+              "weight": 0.2550068014135112,
+              "prior": 0.5498370725454956,
+              "change": 0.001231062195824985,
+              "retained": 0.3925638702663526,
+              "color": "#c5b0d6"
+            }
+          ]
+        },
+        "encoding": "Encode cluster size by bar width and response by vertical extent. A taper at the top indicates retention.\nEach contiguous bar has width equal to plot width times its weight divided by the total weight. The base bar grows from the bottom to height prior×plot height. The update height is |change|×plot height. Use the cluster color for nonnegative updates and a white overlay for negative ones. Center the short base of the upper trapezoid on the bar and set its length to bar width×retained.\nIn the 52×77.2 data coordinate system, use the plot area, upper connector height, outlines and slot colors from Fig. 6(b). All ten slots have weight, baseline, update and retention channels. Each slot's color is fixed to the paper's palette.\nBar height represents the previous aggregate divided by cluster size. Update values have already been converted to the dominant sign's orientation. The unoutlined upper trapezoid narrows from the full bar width to retained times that width, showing the relative share retained from the previous step.\nThe public display values come from the original vector graphic. The printed figure does not reveal the original neural activations or sample input.",
+        "input": "{ \"weighted\": [{ \"weight\": number; \"prior\": number; \"change\": number; \"retained\": number; \"color\": \"#1d78b5\" }, { \"weight\": number; \"prior\": number; \"change\": number; \"retained\": number; \"color\": \"#aec7e8\" }, { \"weight\": number; \"prior\": number; \"change\": number; \"retained\": number; \"color\": \"#f57f20\" }, { \"weight\": number; \"prior\": number; \"change\": number; \"retained\": number; \"color\": \"#fcbb78\" }, { \"weight\": number; \"prior\": number; \"change\": number; \"retained\": number; \"color\": \"#2da248\" }, { \"weight\": number; \"prior\": number; \"change\": number; \"retained\": number; \"color\": \"#9ed089\" }, { \"weight\": number; \"prior\": number; \"change\": number; \"retained\": number; \"color\": \"#d72a29\" }, { \"weight\": number; \"prior\": number; \"change\": number; \"retained\": number; \"color\": \"#f69797\" }, { \"weight\": number; \"prior\": number; \"change\": number; \"retained\": number; \"color\": \"#9268ac\" }, { \"weight\": number; \"prior\": number; \"change\": number; \"retained\": number; \"color\": \"#c5b0d6\" }] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { weighted: { weight: number; prior: number; change: number; retained: number; color: string }[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use source colors for each slot. Weights are strictly positive. The prior and change ranges ensure prior+change lies in 0–1.\",\"fields\":{\"weighted\":{\"items\":[{\"fields\":{\"change\":{\"max\":0.35,\"min\":-0.3,\"type\":\"number\"},\"color\":{\"type\":\"enum\",\"values\":[\"#1d78b5\"]},\"prior\":{\"max\":0.65,\"min\":0.3,\"type\":\"number\"},\"retained\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"weight\":{\"max\":1,\"min\":0.01,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"change\":{\"max\":0.35,\"min\":-0.3,\"type\":\"number\"},\"color\":{\"type\":\"enum\",\"values\":[\"#aec7e8\"]},\"prior\":{\"max\":0.65,\"min\":0.3,\"type\":\"number\"},\"retained\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"weight\":{\"max\":1,\"min\":0.01,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"change\":{\"max\":0.35,\"min\":-0.3,\"type\":\"number\"},\"color\":{\"type\":\"enum\",\"values\":[\"#f57f20\"]},\"prior\":{\"max\":0.65,\"min\":0.3,\"type\":\"number\"},\"retained\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"weight\":{\"max\":1,\"min\":0.01,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"change\":{\"max\":0.35,\"min\":-0.3,\"type\":\"number\"},\"color\":{\"type\":\"enum\",\"values\":[\"#fcbb78\"]},\"prior\":{\"max\":0.65,\"min\":0.3,\"type\":\"number\"},\"retained\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"weight\":{\"max\":1,\"min\":0.01,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"change\":{\"max\":0.35,\"min\":-0.3,\"type\":\"number\"},\"color\":{\"type\":\"enum\",\"values\":[\"#2da248\"]},\"prior\":{\"max\":0.65,\"min\":0.3,\"type\":\"number\"},\"retained\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"weight\":{\"max\":1,\"min\":0.01,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"change\":{\"max\":0.35,\"min\":-0.3,\"type\":\"number\"},\"color\":{\"type\":\"enum\",\"values\":[\"#9ed089\"]},\"prior\":{\"max\":0.65,\"min\":0.3,\"type\":\"number\"},\"retained\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"weight\":{\"max\":1,\"min\":0.01,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"change\":{\"max\":0.35,\"min\":-0.3,\"type\":\"number\"},\"color\":{\"type\":\"enum\",\"values\":[\"#d72a29\"]},\"prior\":{\"max\":0.65,\"min\":0.3,\"type\":\"number\"},\"retained\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"weight\":{\"max\":1,\"min\":0.01,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"change\":{\"max\":0.35,\"min\":-0.3,\"type\":\"number\"},\"color\":{\"type\":\"enum\",\"values\":[\"#f69797\"]},\"prior\":{\"max\":0.65,\"min\":0.3,\"type\":\"number\"},\"retained\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"weight\":{\"max\":1,\"min\":0.01,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"change\":{\"max\":0.35,\"min\":-0.3,\"type\":\"number\"},\"color\":{\"type\":\"enum\",\"values\":[\"#9268ac\"]},\"prior\":{\"max\":0.65,\"min\":0.3,\"type\":\"number\"},\"retained\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"weight\":{\"max\":1,\"min\":0.01,\"type\":\"number\"}},\"type\":\"object\"},{\"fields\":{\"change\":{\"max\":0.35,\"min\":-0.3,\"type\":\"number\"},\"color\":{\"type\":\"enum\",\"values\":[\"#c5b0d6\"]},\"prior\":{\"max\":0.65,\"min\":0.3,\"type\":\"number\"},\"retained\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"weight\":{\"max\":1,\"min\":0.01,\"type\":\"number\"}},\"type\":\"object\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject empty lists. Supply ten slots in source order.\",\"missing\":\"Reject missing required fields or members.\",\"null\":\"Every slot value must be known.\",\"zero\":\"Zero retention tapers the upper connector to a point. Zero update has no area. Cluster weights and bar heights are positive for this anchor.\"}},\"fields\":{\"weighted\":{\"meaning\":\"Ten fixed-order hidden state clusters. weight controls relative cluster width, prior and change are baseline height and signed update ratios, and retained is the narrow-end width fraction of the track.\",\"unit\":\"Dimensionless ratios and sRGB styling\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "weighted": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "object",
+                "fields": {
+                  "weight": {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  "prior": {
+                    "type": "number",
+                    "min": 0.3,
+                    "max": 0.65
+                  },
+                  "change": {
+                    "type": "number",
+                    "min": -0.3,
+                    "max": 0.35
+                  },
+                  "retained": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#1d78b5"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "weight": {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  "prior": {
+                    "type": "number",
+                    "min": 0.3,
+                    "max": 0.65
+                  },
+                  "change": {
+                    "type": "number",
+                    "min": -0.3,
+                    "max": 0.35
+                  },
+                  "retained": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#aec7e8"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "weight": {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  "prior": {
+                    "type": "number",
+                    "min": 0.3,
+                    "max": 0.65
+                  },
+                  "change": {
+                    "type": "number",
+                    "min": -0.3,
+                    "max": 0.35
+                  },
+                  "retained": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#f57f20"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "weight": {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  "prior": {
+                    "type": "number",
+                    "min": 0.3,
+                    "max": 0.65
+                  },
+                  "change": {
+                    "type": "number",
+                    "min": -0.3,
+                    "max": 0.35
+                  },
+                  "retained": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#fcbb78"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "weight": {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  "prior": {
+                    "type": "number",
+                    "min": 0.3,
+                    "max": 0.65
+                  },
+                  "change": {
+                    "type": "number",
+                    "min": -0.3,
+                    "max": 0.35
+                  },
+                  "retained": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#2da248"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "weight": {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  "prior": {
+                    "type": "number",
+                    "min": 0.3,
+                    "max": 0.65
+                  },
+                  "change": {
+                    "type": "number",
+                    "min": -0.3,
+                    "max": 0.35
+                  },
+                  "retained": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#9ed089"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "weight": {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  "prior": {
+                    "type": "number",
+                    "min": 0.3,
+                    "max": 0.65
+                  },
+                  "change": {
+                    "type": "number",
+                    "min": -0.3,
+                    "max": 0.35
+                  },
+                  "retained": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#d72a29"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "weight": {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  "prior": {
+                    "type": "number",
+                    "min": 0.3,
+                    "max": 0.65
+                  },
+                  "change": {
+                    "type": "number",
+                    "min": -0.3,
+                    "max": 0.35
+                  },
+                  "retained": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#f69797"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "weight": {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  "prior": {
+                    "type": "number",
+                    "min": 0.3,
+                    "max": 0.65
+                  },
+                  "change": {
+                    "type": "number",
+                    "min": -0.3,
+                    "max": 0.35
+                  },
+                  "retained": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#9268ac"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "fields": {
+                  "weight": {
+                    "type": "number",
+                    "min": 0.01,
+                    "max": 1
+                  },
+                  "prior": {
+                    "type": "number",
+                    "min": 0.3,
+                    "max": 0.65
+                  },
+                  "change": {
+                    "type": "number",
+                    "min": -0.3,
+                    "max": 0.35
+                  },
+                  "retained": {
+                    "type": "number",
+                    "min": 0,
+                    "max": 1
+                  },
+                  "color": {
+                    "type": "enum",
+                    "values": [
+                      "#c5b0d6"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": "Use source colors for each slot. Weights are strictly positive. The prior and change ranges ensure prior+change lies in 0–1.",
+        "states": {
+          "zero": "Zero retention tapers the upper connector to a point. Zero update has no area. Cluster weights and bar heights are positive for this anchor.",
+          "null": "Every slot value must be known.",
+          "missing": "Reject missing required fields or members.",
+          "empty": "Reject empty lists. Supply ten slots in source order."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "a46cdc7b1548-p007-9d77278674:2",
+        "referenceSource": {
+          "id": "a46cdc7b1548-p007-9d77278674:2",
+          "paper": "Understanding Hidden Memories of Recurrent Neural Networks",
+          "page": 7,
+          "figure": 6,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          216,
+          16,
+          346,
+          209
+        ],
+        "bundle": "bundles/d8ffc6e868b3d07c046b76c93a7fd08ec16012936e91d431e89556d531fab329.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "rnnvis-weighted",
+          "style": {
+            "data": {
+              "frame": [
+                52.0,
+                77.2
+              ],
+              "plot": {
+                "origin": [
+                  1.3932250976562557,
+                  25.657954406738284
+                ],
+                "size": [
+                  49.535888671875,
+                  49.53588104248047
+                ]
+              },
+              "guideHeight": 24.7679443359375,
+              "stroke": "#808181",
+              "strokeWidth": 0.4795709252357483
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "b57ec3df719dbb34bd16b8a72a6b59ad3be2e8777760feac09fc4770527f27e9",
+        "imageSHA256": "d01b4006ebd72df3e08b3b6bfd7bfb7ad086d0bffb0cd53bd3927f20556b3fa0"
+      }
+    }
+  }
+}

@@ -18,7 +18,7 @@ const arrow = useId();
 </script>
 
 <template>
-  <svg role="img" aria-label="TargetVue 特征偏差" :viewBox="`0 0 ${data.frame.join(' ')}`">
+  <svg role="img" aria-label="TargetVue feature deviation" :viewBox="`0 0 ${data.frame.join(' ')}`">
     <defs>
       <clipPath :id="diskClip">
         <circle :cx="data.center[0]" :cy="data.center[1]" :r="data.baseRadius" />

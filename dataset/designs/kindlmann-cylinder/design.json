@@ -1,0 +1,208 @@
+{
+  "designId": "kindlmann-cylinder",
+  "description": {
+    "label": "Kindlmann · Tensor cylinder",
+    "checkedComponent": "KindlmannGlyph.vue",
+    "verifiedInstances": 21,
+    "semantics": {
+      "summary": "Scale a cylinder by the normalized tensor spectrum and choose its symmetry axis according to linear or planar anisotropy.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A three-dimensional symmetric tensor constructed on a triangular shape parameter grid."
+      },
+      "fields": {
+        "cylinderPole": {
+          "evidence": "inferred",
+          "meaning": "Displayed polar axis verified from published shapes in three cases with equal cₗ and cₚ. x and z refer to the current basis. Original physical axes were not recovered.",
+          "unit": null
+        },
+        "kindlmann.column": {
+          "evidence": "observed",
+          "meaning": "Column position from left to right within a row of the triangular parameter grid.",
+          "unit": "Column index starting at 1"
+        },
+        "kindlmann.isotropic": {
+          "evidence": "paper",
+          "meaning": "Sphericity cₛ, equal to 3 times the smallest eigenvalue divided by the sum of eigenvalues. For regular grid entries derive it as 1−cₗ−cₚ.",
+          "unit": "0–1 fraction"
+        },
+        "kindlmann.row": {
+          "evidence": "observed",
+          "meaning": "Row position from top to bottom in the triangular parameter grid.",
+          "unit": "Row index starting at 1"
+        },
+        "kindlmann.sourceBounds": {
+          "evidence": "observed",
+          "meaning": "Width and height of the discernible connected surface in the fixed source crop, used for visual checks.",
+          "unit": "Display pixels"
+        },
+        "linear": {
+          "evidence": "paper",
+          "meaning": "Westin linear anisotropy cₗ, the difference between the two largest eigenvalues divided by the sum of all eigenvalues.",
+          "unit": "0–1 fraction"
+        },
+        "planar": {
+          "evidence": "paper",
+          "meaning": "Westin planar anisotropy cₚ, equal to 2 times the difference between the smaller two eigenvalues divided by the sum of all eigenvalues.",
+          "unit": "0–1 fraction"
+        },
+        "shape": {
+          "evidence": "implementation",
+          "meaning": "Fixed to cylinder.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Normalized spectrum and three axis lengths",
+          "evidence": "implementation",
+          "fields": [
+            "linear",
+            "planar",
+            "kindlmann.isotropic"
+          ],
+          "mapping": "Using the three shape coefficients in Eq. (2), reconstruct a spectrum summing to 1 with λ₃=cₛ/3, λ₂=λ₃+cₚ/2 and λ₁=λ₂+cₗ. Apply a numerical lower bound to nearly zero displayed axis lengths."
+        },
+        {
+          "channel": "Cylinder axis and cross section",
+          "evidence": "paper",
+          "fields": [
+            "shape",
+            "linear",
+            "planar",
+            "cylinderPole"
+          ],
+          "mapping": "Use the longest axis when cₗ dominates and the shortest when cₚ dominates. For ties follow the source outline. The paper shows that orientation can change abruptly at the midline."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The triangular grid corners represent purely linear, planar and spherical shapes. Grid coordinates support shape comparisons.",
+          "role": "Triangular parameter grid"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The examples use normalized spectra. Original diffusivities and absolute tensor norms are unknown.",
+          "role": "Original physical scale"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "A cylinder retains a symmetry axis even for a spherical tensor. The paper uses this to illustrate how the base shape can emphasize an unconstrained direction.",
+          "role": "Axial orientation and unconstrained directions"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "Help distinguish the cylinder surface and end caps.",
+          "role": "Grayscale shading"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Superquadric tensor glyphs",
+          "page": 2,
+          "figure": 3
+        },
+        {
+          "paper": "Superquadric tensor glyphs",
+          "page": 3,
+          "figure": null
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "kindlmann-cylinder",
+        "options": {},
+        "example": {
+          "linear": 0.0,
+          "planar": 0.0
+        },
+        "encoding": "Scale a cylinder by the tensor spectrum to show linear or planar dominance and principal axis length ratios.\nScale the cylinder using s=1−cₗ−cₚ, λ₃=s/3, λ₂=λ₃+cₚ/2 and λ₁=λ₂+cₗ. For linear dominance use the longest axis x as the polar axis.\ncₚ makes the second axis longer than the third by cₚ/2. For planar dominance use the shortest axis z as the polar axis. For ties follow the anchor's z-axis layout.\nBuild the cylinder mesh with 36-point rings and two end caps. Scale each axis by max(0.0173,λᵢ). Fix the default projection viewpoint and grayscale face lighting. Use the existing SVG component's framing.\nUse the complete three-dimensional object in the paper for alignment. Fit the fixed camera and grayscale lighting to the three edge vectors and visible face brightnesses of the equal-eigenvalue cube in Fig. 2. Fig. 3 shares the same setup. Use projection angles [34.4467704, 145.3907852, -45.7010975] degrees and the paper's unit-trace spectrum. Camera and grayscale are fitted to the printed figure. For equal values use the z polar axis. No principal direction of the original tensor can be inferred from this choice.\nScope. Three-dimensional cylinder in Fig. 3. The vertex is the isotropic corner. The published z polar axis is a visual convention since a unit-trace isotropic tensor has no observable principal direction.\nThe following rendering rules take precedence over the summary. Center the frame at the origin with half-side length max(22,1.15×maximum extent of the visible facets). Use these constants in the original coordinate system. They do not introduce additional input fields. {\"view\":{\"camera\":[34.44677,145.390785,-45.701098],\"light\":[87.904519,101.758964,194.151767],\"ambient\":16,\"diffuse\":236.171548}}.",
+        "input": "{ \"linear\": number; \"planar\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { linear: number; planar: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Two finite nonnegative coefficients sum to at most 1. Use the fixed z polar axis branch when the absolute difference between cₗ and cₚ is below 1e-9.\",\"fields\":{\"linear\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"planar\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Require both shape coefficients.\",\"null\":\"Reject.\",\"zero\":\"Two zeros still yield a cylinder with three equal spectral axes. Break the tie using z.\"},\"sumUpperBounds\":[{\"fields\":[\"linear\",\"planar\"],\"max\":1}]},\"fields\":{\"linear\":{\"meaning\":\"Linear anisotropy coefficient cₗ.\",\"unit\":\"Unit-trace proportion\"},\"planar\":{\"meaning\":\"Planar anisotropy coefficient cₚ.\",\"unit\":\"Unit-trace proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "linear": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "planar": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "sumUpperBounds": [
+          {
+            "fields": [
+              "linear",
+              "planar"
+            ],
+            "max": 1
+          }
+        ],
+        "constraints": "Two finite nonnegative coefficients sum to at most 1. Use the fixed z polar axis branch when the absolute difference between cₗ and cₚ is below 1e-9.",
+        "states": {
+          "zero": "Two zeros still yield a cylinder with three equal spectral axes. Break the tie using z.",
+          "null": "Reject.",
+          "missing": "Require both shape coefficients.",
+          "empty": "Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "c0e595e30638-p002-637370dc8a:1",
+        "referenceSource": {
+          "id": "c0e595e30638-p002-637370dc8a:1",
+          "paper": "Superquadric tensor glyphs",
+          "page": 2,
+          "figure": 3,
+          "panel": "row 1, column 1"
+        },
+        "referenceRectangle": [
+          234.0,
+          44.688,
+          292.24,
+          114.456
+        ],
+        "bundle": "bundles/b98d142630382fa5a20b8d6ed86c994f240e8071fc72fcb2fb969144e50bf59e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "kindlmann-cylinder",
+          "style": {
+            "shape": "cylinder",
+            "gamma": 0,
+            "alpha": 1,
+            "beta": 1,
+            "cylinderPole": "z",
+            "view": {
+              "camera": [
+                34.4467704,
+                145.3907852,
+                -45.7010975
+              ],
+              "light": [
+                87.904519,
+                101.758964,
+                194.151767
+              ],
+              "ambient": 16,
+              "diffuse": 236.171548
+            }
+          },
+          "options": {
+            "recordProp": null
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "d0c8b6a93ecbd578b3921a578848cc5f4178b8f178318a281a1aff14f5ee39b8",
+        "imageSHA256": "77e6aed147df3e7f2709587ce51668c658140e45418b3351d956feed776ad56c"
+      }
+    }
+  }
+}

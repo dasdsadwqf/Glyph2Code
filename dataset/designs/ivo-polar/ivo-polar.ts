@@ -38,7 +38,7 @@ export function ivoNativeViewBox({ clip, center, barScale, outlineRadius }: IvoN
   const [left, top, right, bottom] = [Math.ceil(clip[0]), Math.ceil(clip[1]), Math.ceil(clip[2]), Math.ceil(clip[3])] as const;
   if (!clip.every(Number.isFinite) || !center.every(Number.isFinite) ||
       !Number.isFinite(barScale) || barScale <= 0 || !Number.isFinite(outlineRadius) || outlineRadius <= 0 ||
-      right <= left || bottom <= top) throw new Error('GPUVis 原生投影须提供有效裁框、圆心和正半径');
+      right <= left || bottom <= top) throw new Error('Native GPUVis projection requires a valid crop, center and positive radius');
   return [left+0, top+0, right-left, bottom-top];
 }
 
@@ -49,7 +49,7 @@ export function ivoNativeLinePath(segments: readonly IvoNativeEdge[], projection
   const start = [left, top], end = [left + width, top + height];
   const marks = new Set<number>();
   const line = ([a, b]: IvoNativeEdge, halfWidth?: number) => {
-    if (!a.every(Number.isFinite) || !b.every(Number.isFinite)) throw new Error('GPUVis 连线端点必须是有限坐标');
+    if (!a.every(Number.isFinite) || !b.every(Number.isFinite)) throw new Error('GPUVis link endpoints must have finite coordinates');
     const major = Math.abs(b[1] - a[1]) > Math.abs(b[0] - a[0]) ? 1 : 0;
     const minor = 1 - major;
     const [first, last] = a[major] <= b[major] ? [a, b] : [b, a];
@@ -70,7 +70,7 @@ export function ivoNativeLinePath(segments: readonly IvoNativeEdge[], projection
   };
   for (const endpoints of segments) line(endpoints);
   for (const {endpoints, halfWidth} of measured) {
-    if (!Number.isFinite(halfWidth) || halfWidth < .5 || halfWidth > 1) throw new Error('GPUVis 连线宽度无效');
+    if (!Number.isFinite(halfWidth) || halfWidth < .5 || halfWidth > 1) throw new Error('Invalid GPUVis link width');
     line(endpoints, halfWidth);
   }
   return [...marks].sort((a, b) => a - b).map(offset =>

@@ -17,7 +17,7 @@ const result = computed(() => {
 <template>
   <p v-if="!result.scene" role="status">{{ result.error }}</p>
   <svg v-else :viewBox="`0 0 ${result.scene.frame.join(' ')}`" role="img" overflow="hidden"
-    aria-label="OBTracker 无球跑动关键帧 glyph" :data-input-kind="data.inputKind" xmlns="http://www.w3.org/2000/svg">
+    aria-label="OBTracker off-ball movement keyframe glyph" :data-input-kind="data.inputKind" xmlns="http://www.w3.org/2000/svg">
     <g :transform="result.scene.transform || undefined">
       <template v-for="(mark, index) of result.scene.marks" :key="index">
         <rect v-if="mark.kind === 'rect'" :x="mark.at[0]" :y="mark.at[1]" :width="mark.width" :height="mark.height"

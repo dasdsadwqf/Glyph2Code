@@ -1,0 +1,167 @@
+{
+  "designId": "cluster-scatter-wave",
+  "description": {
+    "label": "Scatterplot clusters · Mean deviation curve",
+    "checkedComponent": "ClusterScatterGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Lay out signed variable deviations as a smooth curve and colored regions on either side of a baseline.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Multivariate statistical summary of one scatterplot cluster."
+      },
+      "fields": {
+        "departures": {
+          "evidence": "observed",
+          "meaning": "Relative value representing the difference between each variable’s cluster and overall means.",
+          "unit": "Relative scale"
+        },
+        "originalCluster": {
+          "evidence": "unknown",
+          "meaning": "Whether the alternatives shown derive from the same original cluster or record.",
+          "unit": null
+        },
+        "originalNormalization": {
+          "evidence": "unknown",
+          "meaning": "Exact calibration from original statistics to plot coordinates.",
+          "unit": null
+        },
+        "originalRows": {
+          "evidence": "unknown",
+          "meaning": "Original scatterplot observations, cluster counts, and actual statistics.",
+          "unit": null
+        },
+        "originalVariableIds": {
+          "evidence": "unknown",
+          "meaning": "Original variable and physical units represented by each illustrated slot.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Horizontal order, curve height, and fill by sign",
+          "evidence": "paper",
+          "fields": [
+            "departures"
+          ],
+          "mapping": "Smoothly connect the signed differences in variable order. Pink above the baseline indicates positive values. Blue below it indicates negative values. Transitions between variables do not represent additional variables."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Published titles, panel numbers, and statistical table values provide context. The baseline is a comparison reference.",
+          "role": "Chart title and baseline"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Cluster-Based Visual Abstraction for Multivariate Scatterplots",
+          "page": 7,
+          "figure": 6,
+          "pdfSha256": "ed7d039a1adf4e79e134c86644655db1d60f47fd69822d7d8c6288756f8a598d"
+        },
+        {
+          "paper": "Cluster-Based Visual Abstraction for Multivariate Scatterplots",
+          "page": 12,
+          "figure": "table 2",
+          "pdfSha256": "ed7d039a1adf4e79e134c86644655db1d60f47fd69822d7d8c6288756f8a598d"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "cluster-scatter-wave",
+        "options": {},
+        "example": {
+          "departures": [
+            0.0,
+            0.0048,
+            0.0139,
+            0.0331,
+            0.0975,
+            0.199,
+            0.2517,
+            0.1953,
+            0.0902,
+            0.0312,
+            0.027,
+            0.0372,
+            0.0408,
+            0.0174,
+            -0.0292,
+            -0.0769,
+            -0.1129,
+            -0.1426,
+            -0.153,
+            -0.0785,
+            0.0091,
+            0.0249,
+            0.039,
+            0.0516,
+            0.0528
+          ]
+        },
+        "encoding": "Summarize one cluster in a multivariate scatterplot using a deviation waveform.\nSpace the input samples evenly along the horizontal axis in order. Generate the waveform by open cubic interpolation with 10 substeps per segment. Use the harmonic mean of adjacent slopes when their signs agree and zero otherwise. Split at the baseline into pink positive regions and blue negative regions.\nSpace the input samples evenly along the horizontal axis in order. Generate the waveform by open cubic interpolation with 10 substeps per segment. Use the harmonic mean of adjacent slopes when their signs agree and zero otherwise. Split at the baseline into pink positive regions and blue negative regions. Exclude the external legend, variable annotations, and selection indicators from this reference layout.\nFix the width at 106, with the curve from x=3 to 103, fills #e590a9 and #397aa6, and a black baseline at y=0. Expand viewport height according to the maximum absolute deviation.\nScope. The horizontal waveform in Figure 6(e), with positive values in pink above the baseline and negative values in blue below. Inputs are deviation samples at 25 display positions. Eight coincide with the variable positions in Figure 6(c).",
+        "input": "{ \"departures\": Array<number> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { departures: number[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Exactly 25 values in [−0.5,0.5]. Use the same variable order and normalization reference across the batch.\",\"fields\":{\"departures\":{\"items\":{\"max\":0.5,\"min\":-0.5,\"type\":\"number\"},\"maxItems\":25,\"minItems\":25,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Zero deviation lies on the reference line with no positive or negative area on that axis.\"}},\"fields\":{\"departures\":{\"meaning\":\"Signed deviations at 25 equally spaced horizontal samples. Eight positions represent the original variables.\",\"unit\":\"Normalized deviation\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "departures": {
+            "type": "array",
+            "minItems": 25,
+            "maxItems": 25,
+            "items": {
+              "type": "number",
+              "min": -0.5,
+              "max": 0.5
+            }
+          }
+        },
+        "constraints": "Exactly 25 values in [−0.5,0.5]. Use the same variable order and normalization reference across the batch.",
+        "states": {
+          "zero": "Zero deviation lies on the reference line with no positive or negative area on that axis.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "ed7d039a1adf-p007-9bc6b6c06f:5",
+        "referenceSource": {
+          "id": "ed7d039a1adf-p007-9bc6b6c06f:5",
+          "paper": "Cluster-Based Visual Abstraction for Multivariate Scatterplots",
+          "page": 7,
+          "figure": 6,
+          "panel": "e"
+        },
+        "referenceRectangle": [
+          54,
+          407,
+          250,
+          490
+        ],
+        "bundle": "bundles/f3a9b76dd36dd6867f79a2cfbc628afd998b23ecb211b872ac74e0818b23fcea.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "cluster-scatter-wave",
+          "style": {
+            "values": {
+              "mode": "wave"
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ba58b6882640fb25e3fc208adb63775432376f6072f6ffb9a20af3e7a77751a1",
+        "imageSHA256": "551a97b88d230dda5b8711b679e9d3febb60c8c96fd684b8902ce1369beab2ce"
+      }
+    }
+  }
+}

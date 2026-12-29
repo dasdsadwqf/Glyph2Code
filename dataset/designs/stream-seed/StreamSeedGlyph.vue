@@ -8,7 +8,7 @@ const shapes = computed(() => props.data.arrows.map(arrow => projectedSeedArrow(
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.reference[2]} ${data.reference[3]}`" role="img" aria-label="流面播种投影箭头">
+  <svg :viewBox="`0 0 ${data.reference[2]} ${data.reference[3]}`" role="img" aria-label="Projected stream surface seeding arrow">
     <defs>
       <template v-for="(arrow, i) in data.arrows" :key="i">
         <linearGradient :id="`${id}-shaft-${i}`" x1="0" x2="0" :y1="arrow.lightSide > 0 ? '0%' : '100%'"

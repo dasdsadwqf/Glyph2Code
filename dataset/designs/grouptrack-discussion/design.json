@@ -1,0 +1,530 @@
+{
+  "designId": "grouptrack-discussion",
+  "description": {
+    "label": "GroupTrackVis · Group discussion",
+    "checkedComponent": "GroupTrackDiscussionGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Three group discussion marks show participation time, distribution of speech, topic composition and interaction.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A discussion group, an ordered summary of its contributions or a member's topic summary over a selected period."
+      },
+      "fields": {
+        "data.display.arcs[]": {
+          "evidence": "inferred",
+          "meaning": "Angles and radial positions of topic and peripheral arcs measured from the figure.",
+          "unit": "Degrees or fixed-frame pixels"
+        },
+        "data.display.bars[]": {
+          "evidence": "inferred",
+          "meaning": "Radial position, thickness, height and category identified from colored regions.",
+          "unit": "Fixed-frame pixels"
+        },
+        "data.display.innerDisc": {
+          "evidence": "inferred",
+          "meaning": "Projected radius of the gray interaction disk measured in the topic panel.",
+          "unit": "Fixed-frame pixels"
+        },
+        "data.display.radar[]": {
+          "evidence": "observed",
+          "meaning": "Letters A–D and corresponding measured radar points. Actual counts are unknown.",
+          "unit": "Fixed-frame pixels"
+        },
+        "data.options.interactionReference": {
+          "evidence": "implementation",
+          "meaning": "Caller-supplied interaction count scale.",
+          "unit": "Count"
+        },
+        "data.options.speechReference": {
+          "evidence": "implementation",
+          "meaning": "Caller-supplied display scale for amount of speech or number of turns.",
+          "unit": null
+        },
+        "data.record.durationSeconds": {
+          "evidence": "paper",
+          "meaning": "Discussion duration, encoded differently in the spiral and group summary.",
+          "unit": "Seconds"
+        },
+        "data.record.interactions": {
+          "evidence": "paper",
+          "meaning": "Number of interactions within a group or between an individual and others.",
+          "unit": "Count"
+        },
+        "data.record.intervals[].seconds": {
+          "evidence": "paper",
+          "meaning": "Time of the bin within the discussion.",
+          "unit": "Seconds"
+        },
+        "data.record.intervals[].speech[].amount": {
+          "evidence": "paper",
+          "meaning": "Amount spoken by this member in the time bin. The authors' exact measure is unknown.",
+          "unit": null
+        },
+        "data.record.intervals[].speech[].color": {
+          "evidence": "paper",
+          "meaning": "Color distinguishing members.",
+          "unit": null
+        },
+        "data.record.intervals[].speech[].id": {
+          "evidence": "paper",
+          "meaning": "Speaker ID. The earlier figure distinguishes speakers only by color. Identities are unknown.",
+          "unit": null
+        },
+        "data.record.speakers[].count": {
+          "evidence": "paper",
+          "meaning": "Member's speaking turn count in the group radar.",
+          "unit": "Count"
+        },
+        "data.record.speakers[].id": {
+          "evidence": "paper",
+          "meaning": "Member ID in the group radar or letter in the example.",
+          "unit": null
+        },
+        "data.record.speechVolume": {
+          "evidence": "paper",
+          "meaning": "Total amount spoken by the member in the individual topic panel. Original scale unknown.",
+          "unit": null
+        },
+        "data.record.topics[].color": {
+          "evidence": "paper",
+          "meaning": "Categorical topic color.",
+          "unit": null
+        },
+        "data.record.topics[].id": {
+          "evidence": "paper",
+          "meaning": "Topic category, such as food, cold protection, survival tools, miscellaneous or off-topic in the original legend.",
+          "unit": null
+        },
+        "data.record.topics[].weight": {
+          "evidence": "paper",
+          "meaning": "Weight used to compute topic share. Individual panels use time spent speaking about the topic.",
+          "unit": null
+        },
+        "data.record.variant": {
+          "evidence": "paper",
+          "meaning": "Temporal spiral, projected group summary or member topic panel.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Temporal spiral and radial stacked bars",
+          "evidence": "paper",
+          "fields": [
+            "data.record.durationSeconds",
+            "data.record.intervals[].seconds",
+            "data.record.intervals[].speech[].id",
+            "data.record.intervals[].speech[].amount",
+            "data.record.intervals[].speech[].color",
+            "data.display.bars[]"
+          ],
+          "mapping": "Spiral length varies with discussion duration. Position along it marks time, stacked bar height indicates amount spoken and color identifies members."
+        },
+        {
+          "channel": "Topic ring",
+          "evidence": "paper",
+          "fields": [
+            "data.record.topics[].id",
+            "data.record.topics[].weight",
+            "data.record.topics[].color",
+            "data.display.arcs[]"
+          ],
+          "mapping": "Sector proportions match topic shares. Colors distinguish topics."
+        },
+        {
+          "channel": "Central group radar",
+          "evidence": "paper",
+          "fields": [
+            "data.record.speakers[].id",
+            "data.record.speakers[].count",
+            "data.display.radar[]"
+          ],
+          "mapping": "Each letter identifies one member's axis. Distance from the center indicates speaking turn count."
+        },
+        {
+          "channel": "Peripheral group arcs",
+          "evidence": "paper",
+          "fields": [
+            "data.record.interactions",
+            "data.record.durationSeconds"
+          ],
+          "mapping": "The blue inner arc shows interaction count and the yellow outer arc shows discussion duration."
+        },
+        {
+          "channel": "Disk area in the individual topic panel",
+          "evidence": "implementation",
+          "fields": [
+            "data.record.speechVolume",
+            "data.record.interactions",
+            "data.display.innerDisc"
+          ],
+          "mapping": "The paper uses overall ring size for amount spoken and the inner disk for interaction. New inputs use explicit caller-calibrated area conversions."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Example labels indicate correspondence. Actual students are unidentified.",
+          "role": "Member letters A–D"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Original conversations, exact units, speech and interaction counts, durations and scales are unpublished.",
+          "role": "Original conversations and counts"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "GroupTrackVis: A Visual Analytics Approach for Online Group Discussion-Based Teaching",
+          "page": 7,
+          "figure": 3
+        },
+        {
+          "paper": "GroupTrackVis: A Visual Analytics Approach for Online Group Discussion-Based Teaching",
+          "page": 9,
+          "figure": 5
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "grouptrack-discussion",
+        "options": {
+          "frame": [
+            271,
+            281
+          ],
+          "variant": "group",
+          "center": [
+            133.25,
+            144.6
+          ],
+          "arcs": [
+            {
+              "role": "topic",
+              "id": "topic-1",
+              "start": -90,
+              "sweep": 71.25,
+              "inner": 68.5,
+              "outer": 103.7,
+              "color": "#9cc684"
+            },
+            {
+              "role": "topic",
+              "id": "topic-2",
+              "start": -18.75,
+              "sweep": 72.375,
+              "inner": 68.5,
+              "outer": 103.7,
+              "color": "#f8d38c"
+            },
+            {
+              "role": "topic",
+              "id": "topic-3",
+              "start": 53.625,
+              "sweep": 71.875,
+              "inner": 68.5,
+              "outer": 103.7,
+              "color": "#b594bf"
+            },
+            {
+              "role": "topic",
+              "id": "topic-4",
+              "start": 125.5,
+              "sweep": 72.125,
+              "inner": 68.5,
+              "outer": 103.7,
+              "color": "#7a7cb5"
+            },
+            {
+              "role": "topic",
+              "id": "topic-5",
+              "start": 197.625,
+              "sweep": 72.375,
+              "inner": 68.5,
+              "outer": 103.7,
+              "color": "#baaba4"
+            },
+            {
+              "role": "duration",
+              "id": "duration",
+              "start": -90,
+              "sweep": 314.7928,
+              "inner": 120.11665,
+              "outer": 133.10286,
+              "color": "#ffd80c"
+            },
+            {
+              "role": "interactions",
+              "id": "interactions",
+              "start": -90,
+              "sweep": 60.0832,
+              "inner": 107.40144,
+              "outer": 116.47324,
+              "color": "#7cc4fe"
+            }
+          ],
+          "radar": [
+            {
+              "id": "A",
+              "angle": 90,
+              "radius": 61
+            },
+            {
+              "id": "B",
+              "angle": -90,
+              "radius": 51.5
+            },
+            {
+              "id": "C",
+              "angle": 0,
+              "radius": 42
+            },
+            {
+              "id": "D",
+              "angle": 180,
+              "radius": 42.8
+            }
+          ],
+          "axisRadius": 68.8,
+          "radarFill": "#ffbe71",
+          "radarAxisColor": "#514940"
+        },
+        "example": {
+          "topicWeights": [
+            71.25,
+            72.375,
+            71.875,
+            72.125,
+            72.375
+          ],
+          "memberLengthsPx": [
+            61,
+            51.5,
+            42,
+            42.8
+          ],
+          "interactionsSweep": 60.0832,
+          "durationSweep": 314.7928
+        },
+        "encoding": "Fix the white background, canvas, center, inner and outer radii of the topic ring and five color classes. Draw the middle ring clockwise from −90°, giving topic i an arc span of 360×topicWeights[i]/total weight. Start the blue interaction arc and yellow duration arc independently at −90° with their supplied spans. In the center, place A downward, B upward, C to the right and D to the left at the specified distances. Join them in order to form a radar polygon. Retain the four fixed-length axes and point markers. Move each label with its point. All fields are display parameters. Speech counts, interaction counts and seconds could not be recovered from the source.\nScope. Group discussion on the left of Fig. 5. The paper maps the four members' speaking turn counts to the central radar lengths. In the middle ring, color distinguishes five topics and arc span indicates share. The blue inner arc encodes student interaction count and the yellow outer arc total discussion duration. The figure gives no raw counts, total duration or normalization scale.",
+        "input": "{ \"topicWeights\": [number, number, number, number, number]; \"memberLengthsPx\": [number, number, number, number]; \"interactionsSweep\": number; \"durationSweep\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {topicWeights:[number,number,number,number,number];memberLengthsPx:[number,number,number,number];interactionsSweep:number;durationSweep:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Keep five topics in fixed positional order and normalize by total weight. Four member lengths follow fixed axes A–D.\",\"fields\":{\"durationSweep\":{\"max\":356,\"min\":0,\"type\":\"number\"},\"interactionsSweep\":{\"max\":325,\"min\":0,\"type\":\"number\"},\"memberLengthsPx\":{\"items\":[{\"max\":67,\"min\":18,\"type\":\"number\"},{\"max\":67,\"min\":18,\"type\":\"number\"},{\"max\":67,\"min\":18,\"type\":\"number\"},{\"max\":67,\"min\":18,\"type\":\"number\"}],\"type\":\"tuple\"},\"topicWeights\":{\"items\":[{\"max\":130,\"min\":10,\"type\":\"number\"},{\"max\":130,\"min\":10,\"type\":\"number\"},{\"max\":130,\"min\":10,\"type\":\"number\"},{\"max\":130,\"min\":10,\"type\":\"number\"},{\"max\":130,\"min\":10,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Omit zero-angle outer arcs. Topics occupy five fixed visible partitions.\"}},\"fields\":{\"durationSweep\":{\"meaning\":\"Yellow arc span for total discussion time on the left.\",\"unit\":\"Degrees\"},\"interactionsSweep\":{\"meaning\":\"Blue arc span for interaction count on the left.\",\"unit\":\"Degrees\"},\"memberLengthsPx\":{\"meaning\":\"Screen lengths of A, B, C and D on the four speech-count radar axes.\",\"unit\":\"Source display pixels\"},\"topicWeights\":{\"meaning\":\"Relative shares of five anonymous topics clockwise from the top.\",\"unit\":\"Relative display weight\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "topicWeights": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 10,
+                "max": 130
+              },
+              {
+                "type": "number",
+                "min": 10,
+                "max": 130
+              },
+              {
+                "type": "number",
+                "min": 10,
+                "max": 130
+              },
+              {
+                "type": "number",
+                "min": 10,
+                "max": 130
+              },
+              {
+                "type": "number",
+                "min": 10,
+                "max": 130
+              }
+            ]
+          },
+          "memberLengthsPx": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 18,
+                "max": 67
+              },
+              {
+                "type": "number",
+                "min": 18,
+                "max": 67
+              },
+              {
+                "type": "number",
+                "min": 18,
+                "max": 67
+              },
+              {
+                "type": "number",
+                "min": 18,
+                "max": 67
+              }
+            ]
+          },
+          "interactionsSweep": {
+            "type": "number",
+            "min": 0,
+            "max": 325
+          },
+          "durationSweep": {
+            "type": "number",
+            "min": 0,
+            "max": 356
+          }
+        },
+        "constraints": "Keep five topics in fixed positional order and normalize by total weight. Four member lengths follow fixed axes A–D.",
+        "states": {
+          "zero": "Omit zero-angle outer arcs. Topics occupy five fixed visible partitions.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "1dd1e62930a6-p009-c11c702635:1",
+        "referenceSource": {
+          "id": "1dd1e62930a6-p009-c11c702635:1",
+          "paper": "GroupTrackVis: A Visual Analytics Approach for Online Group Discussion-Based Teaching",
+          "page": 9,
+          "figure": 5,
+          "panel": "left"
+        },
+        "referenceRectangle": [
+          16,
+          12,
+          185,
+          187
+        ],
+        "bundle": "bundles/19aaeaa9164b0bd4b6e23488077cf129e9cc22f2227e762571865db824f702d9.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "grouptrack-discussion",
+          "style": {
+            "data": {
+              "inputKind": "display-proxy",
+              "record": null,
+              "display": {
+                "frame": [
+                  271,
+                  281
+                ],
+                "variant": "group",
+                "center": [
+                  133.25,
+                  144.6
+                ],
+                "arcs": [
+                  {
+                    "role": "topic",
+                    "id": "topic-1",
+                    "start": -90,
+                    "sweep": 71.25,
+                    "inner": 68.5,
+                    "outer": 103.7,
+                    "color": "#9cc684"
+                  },
+                  {
+                    "role": "topic",
+                    "id": "topic-2",
+                    "start": -18.75,
+                    "sweep": 72.375,
+                    "inner": 68.5,
+                    "outer": 103.7,
+                    "color": "#f8d38c"
+                  },
+                  {
+                    "role": "topic",
+                    "id": "topic-3",
+                    "start": 53.625,
+                    "sweep": 71.875,
+                    "inner": 68.5,
+                    "outer": 103.7,
+                    "color": "#b594bf"
+                  },
+                  {
+                    "role": "topic",
+                    "id": "topic-4",
+                    "start": 125.5,
+                    "sweep": 72.125,
+                    "inner": 68.5,
+                    "outer": 103.7,
+                    "color": "#7a7cb5"
+                  },
+                  {
+                    "role": "topic",
+                    "id": "topic-5",
+                    "start": 197.625,
+                    "sweep": 72.375,
+                    "inner": 68.5,
+                    "outer": 103.7,
+                    "color": "#baaba4"
+                  },
+                  {
+                    "role": "duration",
+                    "id": "duration",
+                    "start": -90,
+                    "sweep": 314.7928,
+                    "inner": 120.11665,
+                    "outer": 133.10286,
+                    "color": "#ffd80c"
+                  },
+                  {
+                    "role": "interactions",
+                    "id": "interactions",
+                    "start": -90,
+                    "sweep": 60.0832,
+                    "inner": 107.40144,
+                    "outer": 116.47324,
+                    "color": "#7cc4fe"
+                  }
+                ],
+                "radar": [
+                  {
+                    "id": "A",
+                    "angle": 90,
+                    "radius": 61
+                  },
+                  {
+                    "id": "B",
+                    "angle": -90,
+                    "radius": 51.5
+                  },
+                  {
+                    "id": "C",
+                    "angle": 0,
+                    "radius": 42
+                  },
+                  {
+                    "id": "D",
+                    "angle": 180,
+                    "radius": 42.8
+                  }
+                ],
+                "axisRadius": 68.8,
+                "radarFill": "#ffbe71",
+                "radarAxisColor": "#514940"
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "1f7f9f8f0e4b52de6e279863ddb7cc031e96cf7cad25d569d1dbc000ff15a4ef",
+        "imageSHA256": "49b3e8a1e09de4e91f33cc76750602f253db9b8e19f1c44ddb0fc4515460ef1f"
+      }
+    }
+  }
+}

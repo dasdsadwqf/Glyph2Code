@@ -1,0 +1,186 @@
+{
+  "designId": "distance-cartographic",
+  "description": {
+    "label": "Distance error · Ridges and bridges",
+    "checkedComponent": "DistanceAdjustmentGlyph.vue",
+    "verifiedInstances": 6,
+    "semantics": {
+      "summary": "Ridges and bridges show relational distance error between two map points.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Error between a geographic point pair’s map separation and the separation required by target attribute dissimilarity."
+      },
+      "fields": {
+        "angle": {
+          "evidence": "observed",
+          "meaning": "Angle of the glyph’s connecting line on the map.",
+          "unit": "Degrees"
+        },
+        "error": {
+          "evidence": "observed",
+          "meaning": "Target distance minus displayed map distance. Fixed figures estimate relative error from direction, size, or level.",
+          "unit": "Display value from −1 to 1"
+        },
+        "ink": {
+          "evidence": "observed",
+          "meaning": "Gray-black strokes for overlay on a colored map.",
+          "unit": "sRGB"
+        },
+        "selected": {
+          "evidence": "paper",
+          "meaning": "Hollow endpoints indicate selection when present. Some encodings show only one side.",
+          "unit": null
+        },
+        "sourceEvidence.originalDistances": {
+          "evidence": "unknown",
+          "meaning": "Original geographic distance, attribute dissimilarity, absolute algorithmic error, and bin thresholds.",
+          "unit": null
+        },
+        "step": {
+          "evidence": "observed",
+          "meaning": "Spacing between repeated symbols.",
+          "unit": "Pixels"
+        },
+        "variant": {
+          "evidence": "paper",
+          "meaning": "Select ridge and bridge encoding.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Symbol shape and repetition count",
+          "evidence": "paper",
+          "fields": [
+            "error",
+            "step",
+            "angle"
+          ],
+          "mapping": "Use ridges for positive and bridges for negative error. The reconstruction uses relative thresholds 1/3 and 2/3 for one to three marks. Actual data bins were not recovered."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Map background and links locate points. Hollow endpoints show selection. Color does not additionally encode error sign.",
+          "role": "Reference link, map background, hollow endpoints, and other marks"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visual Encoding of Dissimilarity Data via Topology-Preserving Map Deformation",
+          "page": 7,
+          "figure": 8,
+          "pdfSha256": "8a7e9a7a89824d68b9bfe67a1ef37cbf1bc4f0358bd3441a7f0908ff430ea3bd"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "distance-cartographic",
+        "options": {
+          "maxLength": 100,
+          "halfWidth": 28,
+          "step": 34,
+          "gap": 0,
+          "strokeWidth": 0.65,
+          "ink": "#646464",
+          "frame": [
+            256,
+            256
+          ],
+          "center": [
+            128,
+            128
+          ],
+          "link": {
+            "halfLength": 99,
+            "radius": 4.5,
+            "strokeWidth": 1.15,
+            "ink": "#747474"
+          }
+        },
+        "example": {
+          "error": 0.86,
+          "angle": 0
+        },
+        "encoding": "One glyph represents the error between a geographic point pair’s current separation and the distance required by its target dissimilarity. Positive error calls for greater separation, shown by hatched mountain shapes. Negative error calls for closer placement, shown by narrow twin-track bridges. Divide absolute error into three display levels at 1/3 and 2/3, producing one to three marks. For zero, retain the endpoint link and omit error symbols. Rotate the link and error marks together about the center by angle. Fixed display settings specify endpoint separation and sizes.",
+        "input": "{ \"error\": number; \"angle\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { error: number; angle: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"The frozen angle domain is −90° to +90°, giving the orientation of the endpoint line on the page. The extreme angles may orient the positive-error chevron differently. Rotate the error mark and endpoint line together.\",\"fields\":{\"angle\":{\"max\":90,\"min\":-90,\"type\":\"number\"},\"error\":{\"max\":1,\"min\":-1,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"Leave the distance mark blank for zero error.\"}},\"fields\":{\"angle\":{\"meaning\":\"Clockwise rotation of the symbol relative to the local vertical\",\"unit\":\"°\"},\"error\":{\"meaning\":\"Signed deviation of the distance between two places from the target distance\",\"unit\":\"Ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "error": {
+            "type": "number",
+            "min": -1,
+            "max": 1
+          },
+          "angle": {
+            "type": "number",
+            "min": -90,
+            "max": 90
+          }
+        },
+        "constraints": "The frozen angle domain is −90° to +90°, giving the orientation of the endpoint line on the page. The extreme angles may orient the positive-error chevron differently. Rotate the error mark and endpoint line together.",
+        "states": {
+          "zero": "Leave the distance mark blank for zero error.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "8a7e9a7a8982-p007-b0702ce436:7",
+        "referenceSource": {
+          "id": "8a7e9a7a8982-p007-b0702ce436:7",
+          "paper": "Visual Encoding of Dissimilarity Data via Topology-Preserving Map Deformation",
+          "page": 7,
+          "figure": 8,
+          "panel": "c"
+        },
+        "referenceRectangle": [
+          525,
+          68,
+          557,
+          234
+        ],
+        "bundle": "bundles/f278c39e7c6fede379e7d19fc64435ae7c21084873c6f0274dbd55832f7a9925.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "distance-cartographic",
+          "style": {
+            "variant": "cartographic"
+          },
+          "options": {
+            "maxLength": 100,
+            "halfWidth": 28,
+            "step": 34,
+            "gap": 0,
+            "strokeWidth": 0.65,
+            "ink": "#646464",
+            "frame": [
+              256,
+              256
+            ],
+            "center": [
+              128,
+              128
+            ],
+            "link": {
+              "halfLength": 99,
+              "radius": 4.5,
+              "strokeWidth": 1.15,
+              "ink": "#747474"
+            }
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "c1148781678bb8fcbd9240ec1e045ff4a277162fd77a4951892dc1051850b306",
+        "imageSHA256": "264d593e523bee472823dc7b58dc7aa3de6ec17f363ca55bc3f9cc7c514776c1"
+      }
+    }
+  }
+}

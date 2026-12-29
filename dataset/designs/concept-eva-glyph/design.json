@@ -1,0 +1,340 @@
+{
+  "designId": "concept-eva-glyph",
+  "description": {
+    "label": "Concept distribution in documents and summaries",
+    "checkedComponent": "ConceptEvaGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "A shared vertical axis compares the distributions of a concept's occurrences in a document and its summary. The left semicircle shows a histogram by section. The right shows a kernel density estimate by sentence. Circle size encodes the concept's dominance in the document.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Distribution of one extracted concept in a source document and its summary."
+      },
+      "fields": {
+        "projection.sectionWidths": {
+          "evidence": "observed",
+          "meaning": "Section widths read from the source and normalized by the printed circle radius.",
+          "unit": "Fraction of displayed radius"
+        },
+        "projection.summaryProfile": {
+          "evidence": "observed",
+          "meaning": "Vertical contour and width relative to radius read from the printed summary curve.",
+          "unit": "Fraction of displayed radius"
+        },
+        "record.concept": {
+          "evidence": "paper",
+          "meaning": "Name or ID identifying the concept under comparison.",
+          "unit": null
+        },
+        "record.documentSections[]": {
+          "evidence": "paper",
+          "meaning": "Ordered concept occurrence counts by source section, one bar per section.",
+          "unit": "Count"
+        },
+        "record.dominance.metric": {
+          "evidence": "paper",
+          "meaning": "Source concept dominance measure, either frequency or TF-IDF.",
+          "unit": null
+        },
+        "record.dominance.value": {
+          "evidence": "paper",
+          "meaning": "Explicit dominance value for the chosen measure. Frequency is an occurrence count and TF-IDF a dimensionless weight.",
+          "unit": null
+        },
+        "record.iteration": {
+          "evidence": "paper",
+          "meaning": "Interface iteration in the paper. Iteration 1 uses a selection outline.",
+          "unit": null
+        },
+        "record.selected": {
+          "evidence": "paper",
+          "meaning": "Whether the current concept is selected.",
+          "unit": null
+        },
+        "record.summarySentences[]": {
+          "evidence": "paper",
+          "meaning": "Ordered concept occurrence counts by summary sentence. Each sentence corresponds to a location before kernel density smoothing.",
+          "unit": "Count"
+        },
+        "scales.maxDocumentShare": {
+          "evidence": "implementation",
+          "meaning": "Common upper bound across comparable concepts for the share of occurrences in any one section.",
+          "unit": "Share"
+        },
+        "scales.maxDominance": {
+          "evidence": "implementation",
+          "meaning": "Upper bound of the dominance scale for the same measure and comparison.",
+          "unit": null
+        },
+        "scales.maxSummaryDensity": {
+          "evidence": "implementation",
+          "meaning": "Shared display ceiling for summary probability density in new data.",
+          "unit": "Inverse relative order units"
+        },
+        "scales.summaryBandwidth": {
+          "evidence": "implementation",
+          "meaning": "Explicit Gaussian KDE bandwidth for new data on a relative summary order scale from 0 to 1.",
+          "unit": "Normalized order units"
+        },
+        "sourceEvidence.originalConceptIdentity": {
+          "evidence": "unknown",
+          "meaning": "Exact identifier of the original concept.",
+          "unit": null
+        },
+        "sourceEvidence.originalDominanceScoreAndMetric": {
+          "evidence": "unknown",
+          "meaning": "Source concept dominance value and measure used for the original radius.",
+          "unit": null
+        },
+        "sourceEvidence.originalKdeKernelAndBandwidth": {
+          "evidence": "unknown",
+          "meaning": "Kernel and exact bandwidth used for the original density estimate.",
+          "unit": null
+        },
+        "sourceEvidence.originalSectionAndDensityNormalization": {
+          "evidence": "unknown",
+          "meaning": "Actual scales and normalization rules for left and right widths in the source.",
+          "unit": null
+        },
+        "sourceEvidence.originalSectionOccurrences": {
+          "evidence": "unknown",
+          "meaning": "Actual occurrence counts by section for this figure.",
+          "unit": "Count"
+        },
+        "sourceEvidence.originalSummarySentenceOccurrences": {
+          "evidence": "unknown",
+          "meaning": "Actual occurrence counts by sentence for this figure.",
+          "unit": "Count"
+        },
+        "sectionWidths[]": {
+          "evidence": "observed",
+          "meaning": "Horizontal display widths of the section histogram in the published tooltip.",
+          "unit": "Pixels in the 4× source crop"
+        },
+        "axis": {
+          "evidence": "observed",
+          "meaning": "Shared vertical axis in the published tooltip.",
+          "unit": "Pixels in the 4× source crop"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Left bar width and vertical position by section",
+          "evidence": "implementation",
+          "fields": [
+            "record.documentSections[]",
+            "scales.maxDocumentShare"
+          ],
+          "mapping": "Arrange one bar per section on the left in document order along the vertical axis. For new data, divide each section's count by the total number of occurrences on this side and convert the shares to widths on a common scale."
+        },
+        {
+          "channel": "Right-hand summary curve",
+          "evidence": "implementation",
+          "fields": [
+            "record.summarySentences[]",
+            "scales.summaryBandwidth",
+            "scales.maxSummaryDensity"
+          ],
+          "mapping": "Smooth sentence-level occurrences by kernel density estimation. For new data place sentence centers on the shared vertical axis and compute Gaussian KDE with normalized sentence weights."
+        },
+        {
+          "channel": "Overall size",
+          "evidence": "paper",
+          "fields": [
+            "record.dominance.metric",
+            "record.dominance.value",
+            "scales.maxDominance"
+          ],
+          "mapping": "The paper uses glyph size for source concept dominance. For new records derive radius from the explicit range."
+        },
+        {
+          "channel": "Orange outline",
+          "evidence": "paper",
+          "fields": [
+            "record.selected",
+            "record.iteration"
+          ],
+          "mapping": "The orange selection ring indicates an interaction state in iteration 1."
+        },
+        {
+          "channel": "Missing side",
+          "evidence": "paper",
+          "fields": [
+            "record.summarySentences[]",
+            "record.documentSections[]"
+          ],
+          "mapping": "Leave the right half blank when the summary lacks the concept. The implementation also distinguishes missing data from known zero occurrences."
+        },
+        {
+          "channel": "Left bar width in the tooltip",
+          "evidence": "observed",
+          "fields": [
+            "sectionWidths[]",
+            "axis"
+          ],
+          "mapping": "Divide vertical space equally along the axis in document order. Draw each section’s visible width leftward from the axis. In Figure 1 the summary side of prototype is empty."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Three colored arrows explain the border, document side, and summary side.",
+          "role": "Explanatory leaders in the paper"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Adjacent layouts provide term comparison context. The shared axis inside the central circle belongs to this window.",
+          "role": "Adjacent document table of contents and summary page"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "ConceptEVA: Concept-Based Interactive Exploration and Customization of Document Summaries",
+          "page": 8,
+          "figure": "4"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "concept-eva-glyph",
+        "options": {
+          "inputKind": "publication-histogram",
+          "concept": "prototype",
+          "frame": [
+            42,
+            135
+          ],
+          "axis": {
+            "x": 35.4389,
+            "top": 5.9395,
+            "height": 123.6052,
+            "width": 1.0338,
+            "color": "#7f7f7f"
+          },
+          "documentColor": "#84cdb6",
+          "background": "#fafafa"
+        },
+        "example": {
+          "sectionWidths": [
+            8.2882,
+            0,
+            13.2334,
+            31.343,
+            4.9594,
+            3.343,
+            1.7403,
+            0
+          ]
+        },
+        "encoding": "Reproduce the prototype style in Figure 1(2e). Draw a fixed background of size options.frame. Define x0=axis.x and slot height h=axis.height/8. Draw rectangles from top to bottom. For slot i use upper left (x0−w_i, axis.top+i×h), width w_i, height h, and fill options.documentColor. Omit bars of width 0. Draw the fixed axis last, with left edge x=x0 and height, width, and color from options.axis. Omit the summary distribution, selection ring, text, and explanatory arrows. Display widths were measured from the source. Original word frequencies, normalization parameters, and summary-side KDE were not recovered.\nScope. The concept “prototype” in Figure 1(2e) occurs only in the source document. Page 8 explicitly states that the missing right half in this example signifies absence from the summary. Eight equal-height regions on the left correspond from top to bottom to the document’s eight sections. Bar width represents normalized display magnitude.\nThe following rendering rules take precedence over the summary. The original full-frame background is for display only. Leave the base canvas transparent in the submission. Retain local fills, outlines, and state indicators, including their white portions. The public example uses viewBox 0 0 42 135. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"sectionWidths\": [number, number, number, number, number, number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { sectionWidths:[number,number,number,number,number,number,number,number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Eight sections in document order. Values are normalized display widths from the source figure.\",\"fields\":{\"sectionWidths\":{\"items\":[{\"max\":35.4389,\"min\":0,\"type\":\"number\"},{\"max\":35.4389,\"min\":0,\"type\":\"number\"},{\"max\":35.4389,\"min\":0,\"type\":\"number\"},{\"max\":35.4389,\"min\":0,\"type\":\"number\"},{\"max\":35.4389,\"min\":0,\"type\":\"number\"},{\"max\":35.4389,\"min\":0,\"type\":\"number\"},{\"max\":35.4389,\"min\":0,\"type\":\"number\"},{\"max\":35.4389,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Require exactly eight sections. Reject empty arrays.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Omit a zero-width bar but retain its slot. The centerline remains visible for eight zeros.\"}},\"fields\":{\"sectionWidths\":{\"meaning\":\"Normalized display width of the concept distribution in each section.\",\"unit\":\"Fixed canvas units\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "sectionWidths": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 35.4389
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 35.4389
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 35.4389
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 35.4389
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 35.4389
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 35.4389
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 35.4389
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 35.4389
+              }
+            ]
+          }
+        },
+        "constraints": "Eight sections in document order. Values are normalized display widths from the source figure.",
+        "states": {
+          "zero": "Omit a zero-width bar but retain its slot. The centerline remains visible for eight zeros.",
+          "missing": "Reject.",
+          "null": "Reject.",
+          "empty": "Require exactly eight sections. Reject empty arrays."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "43b033a2e31f-p002-3d4de6785c:1",
+        "referenceSource": {
+          "id": "43b033a2e31f-p002-3d4de6785c:1",
+          "paper": "ConceptEVA: Concept-Based Interactive Exploration and Customization of Document Summaries",
+          "page": 2,
+          "figure": "1(2e)"
+        },
+        "referenceRectangle": [
+          814,
+          473,
+          840,
+          557
+        ],
+        "bundle": "bundles/95fac1848dafd3e5e56e30c8c6b4ee74bfead8a52d6178416d0a01db226191b2.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "concept-eva-glyph",
+          "style": {
+            "data": {
+              "inputKind": "publication-histogram",
+              "concept": "prototype",
+              "frame": [
+                42,
+                135
+              ],
+              "axis": {
+                "x": 35.4389,
+                "top": 5.9395,
+                "height": 123.6052,
+                "width": 1.0338,
+                "color": "#7f7f7f"
+              },
+              "documentColor": "#84cdb6",
+              "background": "#fafafa"
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "92a9e5333d6e0a1f8b63b5df386eb40207204170518118eae19f8b5ef1d2f19a",
+        "imageSHA256": "44e4e2105c4ffbcc84dc669fa615c3994ed079a720a6ce1b4e9e3e51ffbbaddc"
+      }
+    }
+  }
+}

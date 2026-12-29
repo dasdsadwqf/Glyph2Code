@@ -54,8 +54,8 @@ function indexed<T>(segments: readonly Segment<T>[], upper: number, validValue: 
   const values = new Map<number, Segment<T>>();
   for (const segment of segments) {
     const { id, rest, stress } = segment;
-    if (!Number.isInteger(id) || id < 1 || id > upper || values.has(id)) throw new Error('分段编号超出范围或重复');
-    if ([rest, stress].some(value => value !== null && !validValue(value))) throw new Error('灌注分段值无效');
+    if (!Number.isInteger(id) || id < 1 || id > upper || values.has(id)) throw new Error('Segment ID out of range or duplicated');
+    if ([rest, stress].some(value => value !== null && !validValue(value))) throw new Error('Invalid perfusion segment value');
     values.set(id, segment);
   }
   return values;
@@ -68,10 +68,10 @@ function fills(data: PerfusionBullseyeInput): (id: number, state: State) => stri
   }
   const { parameter, colorDomain, colorStops, segments } = data.record;
   if (!parameter.trim() || !finitePoint(colorDomain) || colorDomain[0] >= colorDomain[1]
-      || !Number.isFinite(colorDomain[1] - colorDomain[0])) throw new Error('需要明确参数名称与共用色标值域');
+      || !Number.isFinite(colorDomain[1] - colorDomain[0])) throw new Error('Specify parameter names and a shared color domain');
   if (colorStops.length < 2 || colorStops[0]!.at !== 0 || colorStops.at(-1)!.at !== 1
       || colorStops.some((stop, i) => !Number.isFinite(stop.at) || !isColor(stop.color)
-        || (i > 0 && stop.at <= colorStops[i - 1]!.at))) throw new Error('色标须覆盖 0–1 且断点严格递增');
+        || (i > 0 && stop.at <= colorStops[i - 1]!.at))) throw new Error('Color scale must span 0–1 with strictly increasing breakpoints');
   const byId = indexed(segments, 17, Number.isFinite);
   const [low, high] = colorDomain;
   return (id, state) => {
@@ -84,12 +84,12 @@ function fills(data: PerfusionBullseyeInput): (id: number, state: State) => stri
 
 export function bullseyeGeometry(data: PerfusionBullseyeInput) {
   if (!finitePoint(data.frame) || data.frame.some(x => x <= 0) || !finitePoint(data.center)
-      || !(data.apexRadius > 0 && Number.isFinite(data.apexRadius))) throw new Error('画框与心尖显示半径无效');
+      || !(data.apexRadius > 0 && Number.isFinite(data.apexRadius))) throw new Error('Invalid frame or apex display radius');
   const [cx, cy] = data.center;
   const { bands, apexRadius } = data;
   if (bands.length !== 3 || bands.some((part, i) =>
       part.length !== 3 || !part.every(Number.isFinite) || part[0] >= part[1] || part[1] >= part[2]
-      || part[0] < (i === 0 ? apexRadius : bands[i - 1]![2]))) throw new Error('三个分段环的半径顺序无效');
+      || part[0] < (i === 0 ? apexRadius : bands[i - 1]![2]))) throw new Error('Invalid radius order for the three segmented rings');
   const fill = fills(data);
   const publicationStyle = data.inputKind === 'display-proxy' ? data.display.publicationStyle : undefined;
   if (publicationStyle) {
@@ -97,7 +97,7 @@ export function bullseyeGeometry(data: PerfusionBullseyeInput) {
     if (!isColor(outlineColor) || ![ringWidth, dividerWidth, horizontalScale].every(value =>
       Number.isFinite(value) && value > 0) || !Number.isFinite(edgeSmoothing)
       || edgeSmoothing < 0 || edgeSmoothing > .25) {
-      throw new Error('出版图样式无效');
+      throw new Error('Invalid source style');
     }
   }
   const sectors = sections.flatMap(({ bandIndex, firstId, count }) => {
@@ -127,7 +127,7 @@ export function bullseyeGeometry(data: PerfusionBullseyeInput) {
     : data.display.centerAppearance;
   if (apexDiscs.some(({ radius, fill: color }, i) => !Number.isFinite(radius) || radius <= 0
       || radius > apexRadius || (i > 0 && radius >= apexDiscs[i - 1]!.radius) || !isColor(color))) {
-    throw new Error('原图心尖显示圆片须以半径降序给出');
+    throw new Error('Order source apical discs by descending radius');
   }
   return { sectors, outlines: bands.flatMap(([inner,, outer]) => [inner, outer]), dividers, apexDiscs,
     publicationStyle };

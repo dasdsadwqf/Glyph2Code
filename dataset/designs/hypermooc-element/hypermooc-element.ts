@@ -32,10 +32,10 @@ export type HyperMoocElementData = RecordData | {
 }
 
 const sourceStyle: Record<HyperKind, {bounds: Pair; fill: string; label: string}> = {
-  concept: {bounds: [89, 89], fill: '#3e9dbf', label: '概念'},
-  figure: {bounds: [85, 85], fill: '#4e805f', label: '图表'},
-  equation: {bounds: [112, 78], fill: '#c55c67', label: '公式和代码'},
-  example: {bounds: [87, 78], fill: '#e7b767', label: '示例和测验'},
+  concept: {bounds: [89, 89], fill: '#3e9dbf', label: 'Concept'},
+  figure: {bounds: [85, 85], fill: '#4e805f', label: 'Chart'},
+  equation: {bounds: [112, 78], fill: '#c55c67', label: 'Formulas and code'},
+  example: {bounds: [87, 78], fill: '#e7b767', label: 'Examples and quizzes'},
 }
 
 const defaultFrame: Pair = [112, 112]
@@ -54,7 +54,7 @@ function fail(message: string): never {
 }
 
 function checkFrame(frame: unknown): Pair {
-  if (!numeric(frame, 2) || frame.some(length => length < 1 || length > 16384)) fail('画布尺寸无效。')
+  if (!numeric(frame, 2) || frame.some(length => length < 1 || length > 16384)) fail('Invalid canvas dimensions.')
   return [frame[0], frame[1]]
 }
 
@@ -123,12 +123,12 @@ export function hyperMoocElementGeometry(data: HyperMoocElementData) {
     const frame = checkFrame(data.frame === undefined ? defaultFrame : data.frame)
     const record = data.record
     if (record !== null && (!hasFields(record, ['kind']) || record.kind !== null && !known(record.kind))) {
-      fail('记录需要明确的课程元素类别或 null。')
+      fail('Specify a course element category or null.')
     }
     if (record?.kind === undefined || record.kind === null) {
       return {
         frame, viewBox: `0 0 ${frame[0]} ${frame[1]}`, kind: null,
-        state: record === null ? 'empty' : 'unknown', label: record === null ? '无课程元素' : '课程元素类别未知',
+        state: record === null ? 'empty' : 'unknown', label: record === null ? 'No course elements' : 'Unknown course element category',
         transform: '', marks: [] as readonly Mark[],
       }
     }
@@ -144,16 +144,16 @@ export function hyperMoocElementGeometry(data: HyperMoocElementData) {
       data.inputKind !== 'display-proxy' || data.record !== null ||
       !hasFields(data.display, ['kind', 'frame', 'box', 'fill', 'motifColor', 'clipped']) || !known(data.display.kind) ||
       !validColor(data.display.fill) || !validColor(data.display.motifColor)) {
-    fail('源显示参数无效。')
+    fail('Invalid source display parameters.')
   }
   const {kind, box, fill, motifColor, clipped} = data.display
   const frame = checkFrame(data.display.frame)
-  if (!numeric(box, 4)) fail('元素范围需要四个有限坐标。')
+  if (!numeric(box, 4)) fail('Element bounds require four finite coordinates.')
   const [x, y, width, height] = box
   const clipsRight = x + width > frame[0]
   if (x < 0 || x >= frame[0] || y < 0 || width < 1 || width > frame[0] * 2 || height < 1 ||
       y + height > frame[1] || (clipped !== undefined && clipped !== 'right') ||
-      clipsRight !== (clipped === 'right')) fail('元素范围与固定源画布不一致。')
+      clipsRight !== (clipped === 'right')) fail('Element bounds differ from the fixed source canvas.')
   return placed(kind, frame, [x, y, width, height], fill, motifColor, 'display')
 }
 

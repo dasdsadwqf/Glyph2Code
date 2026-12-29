@@ -1,0 +1,225 @@
+{
+  "designId": "temporal-cluster",
+  "description": {
+    "label": "Dynamic networks · Temporal clusters",
+    "checkedComponent": "TemporalClusterGlyph.vue",
+    "verifiedInstances": 26,
+    "semantics": {
+      "summary": "Cluster nodes in a dynamic network use background color, a polyline and a number to summarize within-cluster similarity and temporal trend.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A group of cluster members in a dynamic network."
+      },
+      "fields": {
+        "active": {
+          "evidence": "observed",
+          "meaning": "Displayed within-cluster similarity under the current clustering setting, recovered from green intensity.",
+          "unit": "Fraction along the color scale, 0–1"
+        },
+        "count": {
+          "evidence": "observed",
+          "meaning": "Verifiable number of cluster members.",
+          "unit": "Count"
+        },
+        "highlight": {
+          "evidence": "observed",
+          "meaning": "Border highlight color for selection or correspondence.",
+          "unit": null
+        },
+        "sourceEvidence.originalSignals": {
+          "evidence": "unknown",
+          "meaning": "Cluster member list, original timestamps and units, raw member data and original similarities.",
+          "unit": null
+        },
+        "values": {
+          "evidence": "observed",
+          "meaning": "Sequence of relative heights read from the embedded curve.",
+          "unit": "Height fraction 0–1"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Rectangle background",
+          "evidence": "paper",
+          "fields": [
+            "active"
+          ],
+          "mapping": "The fill shows within-cluster similarity measured by the current similarity mode."
+        },
+        {
+          "channel": "Embedded time trend",
+          "evidence": "paper",
+          "fields": [
+            "values"
+          ],
+          "mapping": "The polyline arranges time horizontally and shows the relative temporal trend vertically."
+        },
+        {
+          "channel": "Lower-right number",
+          "evidence": "observed",
+          "fields": [
+            "count"
+          ],
+          "mapping": "Displays the cluster member count."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The border indicates selection or correspondence. External links represent connections between clusters. The two-color comparison layout is listed separately.",
+          "role": "Surrounding network links and colored border"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Supporting the Visual Analysis of Dynamic Networks by Clustering associated Temporal Attributes",
+          "page": 3,
+          "figure": 1,
+          "pdfSha256": "4e63c07579b37d9544ff66213151d87250ee1ffe5d3051b8466b15029b5fc191"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "temporal-cluster",
+        "options": {},
+        "example": {
+          "active": 0.98974,
+          "values": [
+            0.77143,
+            0.77143,
+            0.94286,
+            0.97143,
+            0.97143,
+            0.97143,
+            0.94286,
+            0.94286,
+            0.94286,
+            0.94286,
+            0.94286,
+            0.94286,
+            0.94286,
+            0.94286,
+            0.94286,
+            0.94286,
+            0.94286,
+            0.94286,
+            0.94286,
+            0.94286,
+            0.94286,
+            0.94286,
+            0.88571,
+            0.88571,
+            0.88571,
+            0.88571,
+            0.88571,
+            0.88571,
+            0.88571,
+            0.88571,
+            0.88571,
+            0.88571,
+            0.88571,
+            0.88571,
+            0.88571,
+            0.88571
+          ],
+          "count": 4,
+          "highlight": null
+        },
+        "encoding": "Show within-cluster similarity, temporal trend and member count on one time-series cluster tile.\nInterpolate along an ordered white-to-dark-green scale. Fill the main rectangle with the current color.\nSpace samples evenly along the horizontal axis. Map normalized values vertically into a plotting region with fixed margins and connect them from left to right in dark green.\nFor a non-null count, print the integer at lower right.\nA non-null highlight switches to a thick colored border and gives the count the same color. null retains the normal border.\nUse a fixed rectangular plotting area with 2.4 units of padding for the trend. Outline the lower-right text thinly in white to distinguish it from the polyline.\nScope. One network node in Fig. 1(b). The green background encodes similarity. Individual polyline vertices show the trend over time. The lower-right count is independent, and selection gives the count text the border color. The comparison overlay and relationship lines in Fig. 1(c) are separate.\nAdditional rendering rules. Use active color stops 0=(255,255,255), 0.54=(150,206,144), 0.80=(99,187,96), 1=(60,151,69). Interpolate channels linearly between adjacent stops, rounding to integers and clamping out-of-range values to the nearest endpoint. Highlight colors are orange #e88028, blue #087db8, red #f13b23 and purple #694197.\nThe following rendering rules take precedence over the summary. The similarity background is a data-bearing area and must retain its fill. Omit the number if count is unknown. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"tile\":[7,5,39,39]}. The public example uses viewBox 0 0 50 50. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"active\": number; \"values\": Array<number>; \"count\": number | null; \"highlight\": null | \"orange\" | \"blue\" | \"red\" | \"purple\" } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { active: number; values: number[]; count: number | null; highlight: 'orange'|'blue'|'red'|'purple'|null }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use the shared display domain of the published example. Array order gives time order without inferring time units. Reuse the same interpolated palette across modes.\",\"fields\":{\"active\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"count\":{\"max\":1500,\"min\":0,\"nullable\":true,\"type\":\"integer\"},\"highlight\":{\"type\":\"enum\",\"values\":[null,\"orange\",\"blue\",\"red\",\"purple\"]},\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":60,\"minItems\":2,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Omit text for null count. Use a fixed thin dark edge for null highlight.\",\"zero\":\"Similarity 0 gives white. Trend value 0 lies near the lower margin. Count 0 displays 0.\"}},\"fields\":{\"active\":{\"meaning\":\"Within-cluster similarity under the current measure\",\"unit\":\"0–1 display ratio\"},\"count\":{\"meaning\":\"Current cluster member count\",\"unit\":\"Count\"},\"highlight\":{\"meaning\":\"Border emphasis for the selection context\",\"unit\":\"Discrete highlight state\"},\"values\":{\"meaning\":\"Chronological display values of a representative trend or mean\",\"unit\":\"0–1 display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "active": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "values": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 60,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "count": {
+            "type": "integer",
+            "min": 0,
+            "max": 1500,
+            "nullable": true
+          },
+          "highlight": {
+            "type": "enum",
+            "values": [
+              null,
+              "orange",
+              "blue",
+              "red",
+              "purple"
+            ]
+          }
+        },
+        "constraints": "Use the shared display domain of the published example. Array order gives time order without inferring time units. Reuse the same interpolated palette across modes.",
+        "states": {
+          "zero": "Similarity 0 gives white. Trend value 0 lies near the lower margin. Count 0 displays 0.",
+          "null": "Omit text for null count. Use a fixed thin dark edge for null highlight.",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "4e63c07579b3-p003-d1e2d67668:1",
+        "referenceSource": {
+          "id": "4e63c07579b3-p003-d1e2d67668:1",
+          "paper": "Supporting the Visual Analysis of Dynamic Networks by Clustering associated Temporal Attributes",
+          "page": 3,
+          "figure": 1,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          43,
+          445,
+          91,
+          493
+        ],
+        "bundle": "bundles/e9ab41e67a16f69f2733dd561082068f45aa98d7cb82f48f254c7d400338c565.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "temporal-cluster",
+          "style": {
+            "data": {
+              "panel": "network",
+              "reference": [
+                27,
+                447,
+                50,
+                50
+              ],
+              "tile": [
+                7,
+                5,
+                39,
+                39
+              ],
+              "comparison": null
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ac1fef251bf9262e0684e38734126f592267270a1931ad6c3f92761ca716c65a",
+        "imageSHA256": "ab819020dd0acefbe5ed703c671396d5cdb4288ea208e51286742dd817e9d229"
+      }
+    }
+  }
+}

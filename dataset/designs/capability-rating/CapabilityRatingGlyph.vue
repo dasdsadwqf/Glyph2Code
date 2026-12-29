@@ -7,7 +7,7 @@ const dots = computed(() => capabilityDots(props.data));
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="方法支持程度三圆点">
+  <svg :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="Three dots for method support">
     <title>{{ data.method }} · {{ data.aspect }}</title>
     <rect width="100%" height="100%" :fill="data.background" />
     <circle v-for="(dot, i) in dots" :key="i" :data-rating-dot="i" :cx="dot.x" :cy="dot.y" :r="data.radius"

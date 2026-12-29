@@ -1,0 +1,268 @@
+{
+  "designId": "scalar-uncertainty",
+  "description": {
+    "label": "Scalar field distribution uncertainty",
+    "checkedComponent": "ScalarUncertaintyGlyph.vue",
+    "verifiedInstances": 8,
+    "semantics": {
+      "summary": "Circular color regions show the mean and standard deviation of a unimodal scalar distribution. Sectors or concentric rings show multiple mixture components.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Distribution of ensemble values at one location in a two-dimensional scalar field."
+      },
+      "fields": {
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Unimodal design, sectors by mixture component or isotropic concentric rings.",
+          "unit": null
+        },
+        "options.colorDomain": {
+          "evidence": "implementation",
+          "meaning": "Scalar color domain for new inputs.",
+          "unit": null
+        },
+        "options.colorStops": {
+          "evidence": "implementation",
+          "meaning": "Color scale mapping individual values for new inputs.",
+          "unit": null
+        },
+        "proxy.regions": {
+          "evidence": "observed",
+          "meaning": "Fixed instances store parameters for visible disks, sectors or background color regions.",
+          "unit": null
+        },
+        "record.components[].mean": {
+          "evidence": "paper",
+          "meaning": "Mean scalar value of this component.",
+          "unit": null
+        },
+        "record.components[].std": {
+          "evidence": "paper",
+          "meaning": "Standard deviation of this component in the scalar's units.",
+          "unit": null
+        },
+        "record.components[].weight": {
+          "evidence": "paper",
+          "meaning": "Component weight in the mixture model.",
+          "unit": "Share"
+        },
+        "sourceEvidence.originalMultiParameters": {
+          "evidence": "unknown",
+          "meaning": "Component means, standard deviations and exact weights in the bimodal illustration in Fig. 3.",
+          "unit": null
+        },
+        "sourceEvidence.originalSamples": {
+          "evidence": "unknown",
+          "meaning": "Raw ensemble samples, original absolute color domain and palette.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Central disk, ring and outer color region",
+          "evidence": "paper",
+          "fields": [
+            "mode",
+            "record.components[].mean",
+            "record.components[].std",
+            "options.colorDomain",
+            "options.colorStops",
+            "proxy.regions"
+          ],
+          "mapping": "In the unimodal design, colors from inside out represent mean minus standard deviation, mean and mean plus standard deviation."
+        },
+        {
+          "channel": "Sector angle and color of each radial layer",
+          "evidence": "paper",
+          "fields": [
+            "mode",
+            "record.components[].weight",
+            "record.components[].mean",
+            "record.components[].std",
+            "proxy.regions"
+          ],
+          "mapping": "In the pie design each sector angle is proportional to component weight. Its radial regions use colors at the three statistical positions of that component."
+        },
+        {
+          "channel": "Concentric rings ordered by mean and their radial thickness",
+          "evidence": "paper",
+          "fields": [
+            "mode",
+            "record.components[].weight",
+            "record.components[].mean",
+            "record.components[].std",
+            "proxy.regions"
+          ],
+          "mapping": "Color rings in component mean order with thickness proportional to weight. The central and outermost colors show only the lower bound at the smallest mean and upper bound at the largest mean."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The frame limits the visible extent of the outer data color. Its shape and canvas boundaries convey no additional values.",
+          "role": "Authors' crop boundaries"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Uni- and Multi-modal Uncertainty Visualization in 2D Scalar Field Ensembles",
+          "page": 3,
+          "figure": 2,
+          "pdfSha256": "b294a3415f3c97f2dd125f6595066e7ba2ec49b08ed9021ca2903590b823a995"
+        },
+        {
+          "paper": "Uni- and Multi-modal Uncertainty Visualization in 2D Scalar Field Ensembles",
+          "page": 4,
+          "figure": 3,
+          "pdfSha256": "b294a3415f3c97f2dd125f6595066e7ba2ec49b08ed9021ca2903590b823a995"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "scalar-uncertainty",
+        "options": {},
+        "example": {
+          "meanHundredths": 75,
+          "stdHundredths": 0
+        },
+        "encoding": "Use a white 179×184 canvas. First draw an unstroked rectangle at [9.3095, 13.0182, 160.9918, 161.2599], then overlay solid unstroked disks of radii 74.2372 and 52.4865 centered at (89.8148, 93.7022). Color the rectangle, outer disk and inner disk with the measured colors for μ+σ, μ and μ−σ, respectively. First divide each input field by 100 to obtain μ and σ. The ten valid display values map as follows: 0.05→#d60b00, 0.15→#a80500, 0.25→#7d0200, 0.35→#540100, 0.45→#2c0000, 0.55→#fff739, 0.65→#ffd006, 0.75→#ffa601, 0.85→#ff7600, 0.95→#fa3600.\nScope. The six unimodal examples on the left of Fig. 2, p. 3. Page 2 explicitly assigns μ+σ to the outer region, μ to the ring and μ−σ to the inner disk. The caption gives the means of the two rows and standard deviations of the three columns. Colors sampled from flat areas of each source example are guaranteed only for these six pairs. Exclude the multimodal method, full color scale and interpolation unsupported by the paper.",
+        "input": "{ \"meanHundredths\": 25 | 75; \"stdHundredths\": 0 | 10 | 20 } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { meanHundredths: 25 | 75; stdHundredths: 0 | 10 | 20 }\nField definitions and legal input domain: {\"domain\":{\"fields\":{\"meanHundredths\":{\"type\":\"enum\",\"values\":[25,75]},\"stdHundredths\":{\"type\":\"enum\",\"values\":[0,10,20]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"At σ=0 all three regions share a color and their boundaries disappear.\"}},\"fields\":{\"meanHundredths\":{\"meaning\":\"Mean μ of the source unimodal distribution multiplied by 100.\",\"unit\":\"One hundredth of the source scalar\"},\"stdHundredths\":{\"meaning\":\"Standard deviation σ of the source unimodal distribution multiplied by 100.\",\"unit\":\"Same scale as the mean\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "meanHundredths": {
+            "type": "enum",
+            "values": [
+              25,
+              75
+            ]
+          },
+          "stdHundredths": {
+            "type": "enum",
+            "values": [
+              0,
+              10,
+              20
+            ]
+          }
+        },
+        "states": {
+          "zero": "At σ=0 all three regions share a color and their boundaries disappear.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "b294a3415f3c-p003-5a2337102e:1",
+        "referenceSource": {
+          "id": "b294a3415f3c-p003-5a2337102e:1",
+          "paper": "Uni- and Multi-modal Uncertainty Visualization in 2D Scalar Field Ensembles",
+          "page": 3,
+          "figure": 2
+        },
+        "referenceRectangle": [
+          15,
+          18,
+          119,
+          125
+        ],
+        "bundle": "bundles/3d5d496efc3df2e97f281cae10ba17728cbbb0522e26a263a4ba3b21ce93ef36.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "scalar-uncertainty",
+          "style": {
+            "display": {
+              "frame": [
+                179,
+                184
+              ],
+              "plot": [
+                9.3095,
+                13.0182,
+                160.9918,
+                161.2599
+              ],
+              "center": [
+                89.8148,
+                93.7022
+              ],
+              "innerRadius": 52.4865,
+              "outerRadius": 74.2372,
+              "options": {
+                "outOfDomain": "error",
+                "startAngle": 0,
+                "colorDomain": [
+                  0,
+                  1
+                ],
+                "colorStops": [
+                  {
+                    "at": 0,
+                    "color": "#d60b00"
+                  },
+                  {
+                    "at": 0.05,
+                    "color": "#d60b00"
+                  },
+                  {
+                    "at": 0.15,
+                    "color": "#a80500"
+                  },
+                  {
+                    "at": 0.25,
+                    "color": "#7d0200"
+                  },
+                  {
+                    "at": 0.35,
+                    "color": "#540100"
+                  },
+                  {
+                    "at": 0.45,
+                    "color": "#2c0000"
+                  },
+                  {
+                    "at": 0.55,
+                    "color": "#fff739"
+                  },
+                  {
+                    "at": 0.65,
+                    "color": "#ffd006"
+                  },
+                  {
+                    "at": 0.75,
+                    "color": "#ffa601"
+                  },
+                  {
+                    "at": 0.85,
+                    "color": "#ff7600"
+                  },
+                  {
+                    "at": 0.95,
+                    "color": "#fa3600"
+                  },
+                  {
+                    "at": 1,
+                    "color": "#fa3600"
+                  }
+                ]
+              }
+            },
+            "fitViewport": false
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "1dd98ea44addf30d32170dbb2aad1d08dd58936b5d32dfb52503b05ce44edfbb",
+        "imageSHA256": "a337ebe8a3fd05e3f67d93472a7f310ee23fc6ed20f77e600073ed69682bf795"
+      }
+    }
+  }
+}

@@ -16,6 +16,6 @@ watchPostEffect(()=>{
 });
 </script>
 <template>
- <canvas ref="canvas" :width="image.width" :height="image.height" role="img" aria-label="四维向量场临界点 glyph" class="critical-point-4d" />
+ <canvas ref="canvas" :width="image.width" :height="image.height" role="img" aria-label="Critical point glyph for a four-dimensional vector field" class="critical-point-4d" />
 </template>
 <style scoped>.critical-point-4d{display:block;width:100%;max-height:100%;object-fit:contain}</style>

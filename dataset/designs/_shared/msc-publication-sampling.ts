@@ -27,7 +27,7 @@ const maxKernelWidth = 64
 const weightTotal = 256
 
 function invalid(): never {
-  throw new Error('MSC 出版图采样布局无效。')
+  throw new Error('Invalid MSC source sampling layout.')
 }
 
 function numericList(values: unknown, length: number): values is number[] {
@@ -167,7 +167,7 @@ export function sampleMscPublicationRgba(plan: MscPublicationSamplingPlan, opaqu
 
 export async function rasterizeMscPublicationSvg(svg: SVGSVGElement, plan: MscPublicationSamplingPlan) {
   if (svg.querySelector('image, use, foreignObject')) {
-    throw new Error('MSC 出版图采样须使用生成图元。')
+    throw new Error('MSC source sampling requires generated marks.')
   }
   const [left, top, right, bottom] = plan.nativePatch
   const width = right - left
@@ -191,7 +191,7 @@ export async function rasterizeMscPublicationSvg(svg: SVGSVGElement, plan: MscPu
     patch.width = width
     patch.height = height
     const context = patch.getContext('2d', { alpha: false, willReadFrequently: true })
-    if (!context) throw new Error('MSC 出版图画布不可用。')
+    if (!context) throw new Error('MSC source canvas unavailable.')
     context.fillStyle = '#ffffff'
     context.fillRect(0, 0, width, height)
     context.drawImage(image, 0, 0, width, height)
@@ -209,7 +209,7 @@ export async function paintMscPublicationCanvas(
   if (!isCurrent()) return false
   const [width, height] = plan.outputSize
   const context = canvas.getContext('2d', { alpha: false })
-  if (!context) throw new Error('MSC 出版图画布不可用。')
+  if (!context) throw new Error('MSC source canvas unavailable.')
   canvas.width = width
   canvas.height = height
   context.putImageData(new ImageData(rgba, width, height), 0, 0)

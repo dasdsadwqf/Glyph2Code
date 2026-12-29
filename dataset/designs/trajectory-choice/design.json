@@ -1,0 +1,269 @@
+{
+  "designId": "trajectory-choice",
+  "description": {
+    "label": "Temporal trajectories · Direction and shape",
+    "checkedComponent": "TrajectoryChoiceGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "A two-dimensional trajectory with a terminal arrow depicts a possible motion path in the questionnaire.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A symbol for one motion path that a participant can choose as an answer."
+      },
+      "fields": {
+        "head.direction": {
+          "evidence": "observed",
+          "meaning": "Direction vector of the original arrow in image coordinates.",
+          "unit": null
+        },
+        "head.tip": {
+          "evidence": "observed",
+          "meaning": "Position of the original arrow tip in image coordinates.",
+          "unit": "px"
+        },
+        "options.transform": {
+          "evidence": "implementation",
+          "meaning": "Affine transform from new input coordinates to the display plane.",
+          "unit": null
+        },
+        "originalFeatureTracks": {
+          "evidence": "unknown",
+          "meaning": "Original trajectory in world coordinates and its units.",
+          "unit": null
+        },
+        "originalParticipantAnswers": {
+          "evidence": "unknown",
+          "meaning": "Actual choice and confidence.",
+          "unit": null
+        },
+        "originalTimeSamples": {
+          "evidence": "unknown",
+          "meaning": "Time points, units and thresholds of the original experiment.",
+          "unit": null
+        },
+        "record.samples[].t": {
+          "evidence": "implementation",
+          "meaning": "Strictly increasing order of new time samples.",
+          "unit": null
+        },
+        "record.samples[].x": {
+          "evidence": "implementation",
+          "meaning": "First spatial coordinate of the new record, in caller-specified units.",
+          "unit": null
+        },
+        "record.samples[].y": {
+          "evidence": "implementation",
+          "meaning": "Second spatial coordinate of the new record, in caller-specified units.",
+          "unit": null
+        },
+        "shaftKnots": {
+          "evidence": "observed",
+          "meaning": "Displayed trajectory points read from the original symbol.",
+          "unit": "px"
+        },
+        "printProfile.shaft": {
+          "evidence": "inferred",
+          "meaning": "Shaft center, tail and widths on both sides, independently calibrated from the authors' questionnaire materials.",
+          "unit": "Pixels in the authors' materials"
+        },
+        "printProfile.head": {
+          "evidence": "inferred",
+          "meaning": "Arrow tip, base and left and right endpoints, independently calibrated from the authors' questionnaire materials.",
+          "unit": "Pixels in the authors' materials"
+        },
+        "printProfile.publishedImageBounds": {
+          "evidence": "inferred",
+          "meaning": "Relative placement of the image within the fixed window of the published figure.",
+          "unit": "Pixels in the fixed window of the published figure"
+        },
+        "printProfile.softness": {
+          "evidence": "inferred",
+          "meaning": "Smoothing width for reproducing grayscale edges.",
+          "unit": "Pixels in the authors' materials"
+        },
+        "printProfile.quantization": {
+          "evidence": "observed",
+          "meaning": "Luminance quantization table from the published JPEG, used to reconstruct grayscale edges in print.",
+          "unit": null
+        },
+        "printProfile.shaftSegments": {
+          "evidence": "inferred",
+          "meaning": "Bézier control points describe the curved candidate path in the image.",
+          "unit": "Pixels in the authors' materials"
+        },
+        "printProfile.headVertices": {
+          "evidence": "inferred",
+          "meaning": "Vertices of the triangular arrowhead indicate the final direction.",
+          "unit": "Pixels in the authors' materials"
+        },
+        "printProfile.borderCenters": {
+          "evidence": "inferred",
+          "meaning": "Position of the questionnaire frame border in the authors' answer image.",
+          "unit": "Pixels in the authors' materials"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Trajectory line",
+          "evidence": "paper",
+          "fields": [
+            "shaftKnots",
+            "record.samples[].t",
+            "record.samples[].x",
+            "record.samples[].y",
+            "options.transform",
+            "printProfile.shaft",
+            "printProfile.shaftSegments"
+          ],
+          "mapping": "Straight, bent or oscillating lines depict candidate paths. For new data, generate the line from spatial coordinates in time order."
+        },
+        {
+          "channel": "Position and orientation of the terminal arrow",
+          "evidence": "paper",
+          "fields": [
+            "head.tip",
+            "head.direction",
+            "record.samples[].x",
+            "record.samples[].y",
+            "printProfile.head",
+            "printProfile.headVertices"
+          ],
+          "mapping": "The arrow indicates direction and endpoint. For new data, use the tangent at the end of the projected trajectory."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The question frame, line width and arrow size aid reading. They do not encode speed, duration or confidence.",
+          "role": "Question frame and styling"
+        },
+        {
+          "evidence": "implementation",
+          "role": "Print placement and softened edges",
+          "meaning": "Preserve geometric placement and grayscale edges within the fixed window of the published figure."
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Evaluation of illustration-inspired techniques for time-varying data visualization",
+          "page": 4,
+          "figure": 6,
+          "pdfSha256": "8d8a04eddaddb245a449205cbde50e3a7dabb8c661fd14ace330ef07412eec6a"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "trajectory-choice",
+        "options": {
+          "frame": [
+            150,
+            130
+          ],
+          "interpolation": "smooth",
+          "paint": {
+            "stroke": "#22384f",
+            "strokeWidth": 4,
+            "headLength": 13,
+            "headWidth": 11
+          }
+        },
+        "example": {
+          "samples": [
+            {
+              "t": 0,
+              "x": 75,
+              "y": 100
+            },
+            {
+              "t": 1,
+              "x": 75,
+              "y": 24
+            }
+          ]
+        },
+        "encoding": "Draw the supplied time-ordered coordinates as a candidate trajectory in a questionnaire, with a terminal arrow showing motion direction.\nKeep distinct positions in chronological order. Generate a smooth centerline with Catmull–Rom-style control points. Align the arrowhead with the vector from the last distinct position to the endpoint. Set its length to the smaller of the configured value and 72% of the entire path length. Scale its width proportionally. End the centerline at the midpoint of the arrowhead base. Store the time difference in duration. Records with identical geometry and different durations may have identical pixels.\nUse a white 150×130 canvas with fixed identity affine transform. Use #22384f for the centerline and arrowhead, line width 4, arrowhead length 13, width 11 and radius 2 for a stationary point with zero displacement. When a terminal arrow is present, omit trailing centerline nodes covered by its head. Timestamps determine only valid ordering and duration metadata. Changing individual times along the same polyline does not affect pixels.",
+        "input": "{ \"samples\": Array<{ \"t\": number; \"x\": number; \"y\": number }> | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { samples: {t: number; x: number; y: number}[] | null }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Known sample times t must increase strictly. The component validates order without sorting. Adjacent positions may coincide. Remove only consecutive duplicate positions during geometry construction.\",\"fields\":{\"samples\":{\"increasingKey\":\"t\",\"items\":{\"fields\":{\"t\":{\"max\":4,\"min\":0,\"type\":\"number\"},\"x\":{\"max\":150,\"min\":0,\"type\":\"number\"},\"y\":{\"max\":130,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":5,\"minItems\":0,\"nullable\":true,\"type\":\"array\"}},\"states\":{\"empty\":\"samples=[] denotes known absence of samples. Draw only the base. Reject empty records.\",\"missing\":\"Reject omitted samples or individual sample components.\",\"null\":\"samples=null retains unknown sampling status and draws only the base.\",\"zero\":\"t=0 and zero coordinates are valid. Draw a stationary point if the trajectory has just one distinct position.\"}},\"fields\":{\"samples\":{\"meaning\":\"Two-dimensional trajectory samples in strictly increasing time order.\",\"unit\":\"t is relative sample time. x and y are SVG display coordinates\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "samples": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 5,
+            "nullable": true,
+            "increasingKey": "t",
+            "items": {
+              "type": "object",
+              "fields": {
+                "t": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 4
+                },
+                "x": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 150
+                },
+                "y": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 130
+                }
+              }
+            }
+          }
+        },
+        "constraints": "Known sample times t must increase strictly. The component validates order without sorting. Adjacent positions may coincide. Remove only consecutive duplicate positions during geometry construction.",
+        "states": {
+          "zero": "t=0 and zero coordinates are valid. Draw a stationary point if the trajectory has just one distinct position.",
+          "null": "samples=null retains unknown sampling status and draws only the base.",
+          "missing": "Reject omitted samples or individual sample components.",
+          "empty": "samples=[] denotes known absence of samples. Draw only the base. Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "8d8a04eddadd-p004-aff1d9d9fd:1",
+        "referenceSource": {
+          "id": "8d8a04eddadd-p004-aff1d9d9fd:1",
+          "paper": "Evaluation of illustration-inspired techniques for time-varying data visualization",
+          "page": 4,
+          "figure": 6
+        },
+        "referenceRectangle": [
+          39,
+          22,
+          55,
+          69
+        ],
+        "bundle": "bundles/1c0c0867ab14e24c1790f80d1a699a39531512c0d233be87fe8a0544d704c824.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "trajectory-choice",
+          "style": {},
+          "options": {
+            "frame": [
+              150,
+              130
+            ],
+            "interpolation": "smooth",
+            "paint": {
+              "stroke": "#22384f",
+              "strokeWidth": 4,
+              "headLength": 13,
+              "headWidth": 11
+            }
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ab5d1f51715608d199619fda6e3fc58e6bca7e0901db9202876ff1a47c33dd0b",
+        "imageSHA256": "fa9d35ce0d175fc45a3bf4aa5a55bee12c630ed41a0a98928b03785c641c5677"
+      }
+    }
+  }
+}

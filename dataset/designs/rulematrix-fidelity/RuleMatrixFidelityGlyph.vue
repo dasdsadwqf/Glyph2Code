@@ -24,7 +24,7 @@ watch(() => props.data, data => {
     :data-rule-fidelity-level="model.level ?? 'unknown'" :data-rule-fidelity-ratio="model.ratio ?? 'unknown'"
     :data-rule-fidelity-percent="model.printedPercent ?? 'unknown'" :data-rule-fidelity-sweep="model.sweepDegrees ?? 'unknown'"
     :data-rule-fidelity-coverage="model.coveredCount ?? 'unknown'" :data-rule-fidelity-agreements="model.agreementCount ?? 'unknown'">
-    <title :id="uid + '-title'">规则保真度 {{ model.printedPercent === null ? '未知' : model.printedPercent + '%' }}</title>
+    <title :id="uid + '-title'">Rule fidelity {{ model.printedPercent === null ? 'Unknown' : model.printedPercent + '%' }}</title>
     <rect :width="model.viewBox[2]" :height="model.viewBox[3]" :fill="model.background" />
     <path v-if="showArc && model.arcPath" :d="model.arcPath" :fill="model.arcColor" data-rule-fidelity-arc />
     <text v-if="showLabel" :x="model.label.baseline[0]" :y="model.label.baseline[1]"
@@ -32,6 +32,6 @@ watch(() => props.data, data => {
       font-family="Arial, Helvetica, sans-serif" data-rule-fidelity-label>{{ model.label.text }}</text>
   </svg>
   <p v-if="error" role="alert" data-rule-fidelity-error>{{ error }}</p>
-  <p v-else-if="model?.state === 'no-coverage'" role="status">没有样本满足该规则。</p>
-  <p v-else-if="model?.state === 'unknown'" role="status">规则保真度未知。</p>
+  <p v-else-if="model?.state === 'no-coverage'" role="status">No samples satisfy this rule.</p>
+  <p v-else-if="model?.state === 'unknown'" role="status">Unknown rule fidelity.</p>
 </template>

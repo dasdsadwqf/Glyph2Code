@@ -11,7 +11,7 @@ watchEffect(() => {
     geometry.value = dataGardenPlantGeometry(props.data)
     error.value = ''
   } catch (problem) {
-    error.value = problem instanceof Error ? problem.message : 'DataGarden 输入无效'
+    error.value = problem instanceof Error ? problem.message : 'Invalid DataGarden input'
   }
 })
 </script>
@@ -20,7 +20,7 @@ watchEffect(() => {
   <svg
     v-if="geometry"
     :viewBox="`0 0 ${geometry.frame.join(' ')}`"
-    :aria-label="geometry.day ? `DataGarden 活动植物 glyph，${geometry.day}` : 'DataGarden 活动植物 glyph'"
+    :aria-label="geometry.day ? `DataGarden Active plant glyph, ${geometry.day}` : 'DataGarden activity plant glyph'"
     :data-input-kind="geometry.inputKind"
     :data-unplaced-count="geometry.unplaced.length"
     role="img"

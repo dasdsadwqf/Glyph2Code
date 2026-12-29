@@ -50,7 +50,7 @@ export function planBombalyticsPublication(data: BombaData, registration: Bombal
       registration.gameNumber !== fixed.publicationSampling.gameNumber ||
       !equal(registration.fixedPage4xBounds, fixed.publicationSampling.fixedPage4xBounds) ||
       (data.sourceEvidence as SourceEvidence).sourcePixelsSHA256 !== fixed.sourceRGBSHA256) {
-    throw new TypeError('Bombalytics 出版采样须匹配已登记的来源比赛和固定原框。');
+    throw new TypeError('Bombalytics sampling must match the registered match and original frame.');
   }
   const geometry = bombaGeometry(data);
   const game = recipe.games.find(row => row.n === registration.gameNumber);
@@ -59,7 +59,7 @@ export function planBombalyticsPublication(data: BombaData, registration: Bombal
       data.options.durationMax !== recipe.durationMax || geometry.selection !== null ||
       !data.record.teams.every((team, i) => team.metrics.laidBomb === game.laidBomb[i]) ||
       !geometry.outcomes.every((slot, i) => slot.kind === byValue[game.outcomes[i]])) {
-    throw new TypeError('Bombalytics 源比赛记录或共享计数尺度发生改变。');
+    throw new TypeError('Bombalytics source match or shared count scale changed.');
   }
   const [width, height] = recipe.nativeImageSize as [number, number];
   const [l, t, r, b] = recipe.nativeImagePdfBounds;
@@ -68,7 +68,7 @@ export function planBombalyticsPublication(data: BombaData, registration: Bombal
     fixedPage4xBounds: registration.fixedPage4xBounds,
     nativeToPage4x: [4 * (r - l) / width, 0, 0, 4 * (b - t) / height, 4 * l, 4 * t],
   });
-  if (!equal(data.frame, sampling.outputSize)) throw new TypeError('Bombalytics 出版采样框尺寸不符。');
+  if (!equal(data.frame, sampling.outputSize)) throw new TypeError('Bombalytics sample frame size mismatch.');
   return { sampling, game, nativeImageSize: [width, height] as const };
 }
 
@@ -151,7 +151,7 @@ function paintIcons(ctx: CanvasRenderingContext2D, icons: Mark[], drawOptics: bo
   const [[sx, dx], [sy, dy]] = recipe.cssToNativeAffine;
   const width = 46, height = 47;
   const mask = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true });
-  if (!mask) throw new Error('Bombalytics 无法建立赛果覆盖层。');
+  if (!mask) throw new Error('Cannot create Bombalytics match outcome overlay.');
   for (const icon of icons) {
     if (drawOptics && icon.codepoint === outcomes.tie.codepoint) {
       paintBombalyticsDrawOptics(ctx, icon, [[sx, dx], [sy, dy]]);
@@ -187,7 +187,7 @@ export async function paintBombalyticsPublication(canvas: HTMLCanvasElement, pla
   [native.width, native.height] = plan.nativeImageSize;
   const target = canvas.getContext('2d', { alpha: false });
   const ctx = native.getContext('2d', { alpha: false, willReadFrequently: true });
-  if (!ctx || !target) throw new Error('Bombalytics 出版画布不可用。');
+  if (!ctx || !target) throw new Error('Bombalytics source canvas unavailable.');
   const url = URL.createObjectURL(new Blob([background], { type: 'image/svg+xml;charset=utf-8' }));
   try {
     const image = canvas.ownerDocument.createElement('img');

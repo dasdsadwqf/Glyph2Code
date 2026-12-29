@@ -12,7 +12,7 @@ const icon=computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="event==='scrum'?'-55 -33 110 66':'-46 -53 92 106'" role="img" aria-label="MatchPad 事件图标">
+  <svg :viewBox="event==='scrum'?'-55 -33 110 66':'-46 -53 92 106'" role="img" aria-label="MatchPad event icon">
     <g v-if="scrum" :data-style="style" :stroke="style==='stick'?'#ae7e76':'#292928'" stroke-linecap="round"
       :stroke-width="style==='stick'?2.8:9" fill="none" stroke-linejoin="round">
       <g v-for="side in [-1,1]" :key="side" :transform="'scale('+side+' 1)'">

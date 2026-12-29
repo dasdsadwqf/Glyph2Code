@@ -1,0 +1,323 @@
+{
+  "designId": "synth-ring",
+  "description": {
+    "label": "SynthLens · Ring-shaped reaction node",
+    "checkedComponent": "SynthRingGlyph.vue",
+    "verifiedInstances": 6,
+    "semantics": {
+      "summary": "A two-layer ring shows the duration, yield and difficulty of a single reaction.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One reaction node in a synthesis route overview."
+      },
+      "fields": {
+        "difficultyColors": {
+          "evidence": "observed",
+          "meaning": "Displayed colors of the three sectors in the source.",
+          "unit": null
+        },
+        "duration": {
+          "evidence": "observed",
+          "meaning": "Arc fraction for current duration.",
+          "unit": "0–1 fraction"
+        },
+        "options.durationMax": {
+          "evidence": "implementation",
+          "meaning": "Common time limit across records.",
+          "unit": null
+        },
+        "originalDifficulty": {
+          "evidence": "unknown",
+          "meaning": "Original difficulty labels for each sector in the published figure.",
+          "unit": null
+        },
+        "originalDurationScale": {
+          "evidence": "unknown",
+          "meaning": "Time range and units used in the published figure.",
+          "unit": null
+        },
+        "originalReactionId": {
+          "evidence": "unknown",
+          "meaning": "Reaction identifier for each illustrative ring.",
+          "unit": null
+        },
+        "originalRouteSteps": {
+          "evidence": "unknown",
+          "meaning": "Original durations and step yields in the published figure.",
+          "unit": null
+        },
+        "record.difficulty": {
+          "evidence": "paper",
+          "meaning": "Ratings for obtaining reactants, obtaining and using equipment, and operational complexity.",
+          "unit": null
+        },
+        "record.steps[].duration": {
+          "evidence": "implementation",
+          "meaning": "Duration of each step in a common unit specified by the caller.",
+          "unit": null
+        },
+        "record.steps[].yield": {
+          "evidence": "implementation",
+          "meaning": "Yield of each step in new records.",
+          "unit": "0–1 fraction"
+        },
+        "totalDuration": {
+          "evidence": "observed",
+          "meaning": "Arc fraction for cumulative duration.",
+          "unit": "0–1 fraction"
+        },
+        "totalYield": {
+          "evidence": "observed",
+          "meaning": "Arc fraction for cumulative yield.",
+          "unit": "0–1 fraction"
+        },
+        "yield": {
+          "evidence": "observed",
+          "meaning": "Arc fraction for current yield.",
+          "unit": "0–1 fraction"
+        },
+        "publicationGradientPaint.durationBase.edgeInsetsPx": {
+          "evidence": "observed",
+          "unit": "Pixels in the fixed source frame",
+          "meaning": "Inset of both radial boundaries of the cumulative duration arc."
+        },
+        "publicationGradientPaint.durationBase.sigmaPx": {
+          "evidence": "inferred",
+          "unit": "Pixels in the fixed source frame",
+          "meaning": "Edge gradient width of the cumulative duration arc estimated from published colors and opacity."
+        },
+        "publicationGradientPaint.durationFront.edgeInsetsPx": {
+          "evidence": "observed",
+          "unit": "Pixels in the fixed source frame",
+          "meaning": "Inset of both radial boundaries of the current step duration arc."
+        },
+        "publicationGradientPaint.durationFront.sigmaPx": {
+          "evidence": "inferred",
+          "unit": "Pixels in the fixed source frame",
+          "meaning": "Edge gradient width of the current step duration arc estimated from published colors and opacity."
+        },
+        "publicationGradientPaint.difficulty.edgeInsetsPx": {
+          "evidence": "observed",
+          "unit": "Pixels in the fixed source frame",
+          "meaning": "Inset of both radial boundaries of the difficulty ring."
+        },
+        "publicationGradientPaint.difficulty.sigmaPx": {
+          "evidence": "inferred",
+          "unit": "Pixels in the fixed source frame",
+          "meaning": "Edge gradient width of the difficulty ring estimated from published colors and opacity."
+        },
+        "publicationGradientPaint.yieldBlurSigmaPx": {
+          "meaning": "Shared width of printed edge softening for the two blue yield arcs.",
+          "evidence": "inferred",
+          "unit": "Pixels in the fixed source frame"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Outer ring sweep and dark and light colors",
+          "evidence": "paper",
+          "fields": [
+            "duration",
+            "totalDuration",
+            "yield",
+            "totalYield"
+          ],
+          "mapping": "The two outer halves represent duration and yield. Two tones per half distinguish step and cumulative values."
+        },
+        {
+          "channel": "Outer ring aggregation",
+          "evidence": "implementation",
+          "fields": [
+            "record.steps[].duration",
+            "record.steps[].yield",
+            "options.durationMax"
+          ],
+          "mapping": "For new data use the last step as current. Sum durations and divide by the common upper limit. Multiply step yields for cumulative yield."
+        },
+        {
+          "channel": "Inner ring sector positions and colors",
+          "evidence": "paper",
+          "fields": [
+            "difficultyColors",
+            "record.difficulty"
+          ],
+          "mapping": "The three equal sectors have fixed assignments to the three difficulty dimensions. Color indicates level."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Adjacent links, illustration frames and captions are layout context.",
+          "role": "External leaders and nearby nodes"
+        },
+        {
+          "role": "Printed edge softening",
+          "evidence": "observed",
+          "meaning": "Refines the appearance of duration arcs and the inner ring. Arc length and color encodings remain unchanged."
+        },
+        {
+          "role": "Printed appearance of yield arcs",
+          "evidence": "observed",
+          "meaning": "Edge softening retains the original yield arc outlines and data encoding."
+        }
+      ],
+      "sources": [
+        {
+          "paper": "SynthLens: Visual Analytics for Facilitating Multi-Step Synthetic Route Design",
+          "page": 8,
+          "figure": 6,
+          "pdfSha256": "2a765d8d8e21d051958e948f16f8cd1eb5aae6066e688b060f7f849117ce9846"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "synth-ring",
+        "options": {},
+        "example": {
+          "totalDuration": 0.8148854523969096,
+          "duration": 0.498745609551241,
+          "yield": 0.5927172437334126,
+          "totalYield": 0.3059251634169163,
+          "difficultyTone": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "encoding": "Draw rings with center C and radius R. The outer band's base arcs span radial interval [R(1−outerBand),R]. Inset both sides of the two pale foreground arcs by R×foregroundInset. From a common start angle draw two duration arcs clockwise on the right and two yield arcs counterclockwise on the left. Each spans 180°×proportion. Draw cumulative duration, step duration, step yield and cumulative yield in order. Step duration and cumulative yield are the pale foreground arcs. The inner ring's radial interval is R×difficultyBand. Draw materials, equipment and operation clockwise in order, allowing 120° per segment with gapAngle/2 clear at each end. The three observed reference colors are #f7cf72, #f3a261 and #e66f51, respectively. For each channel B and intensity t, use round(255+(B−255)·2t) if t≤0.5 and round(B·(1−0.35(2t−1))) if t>0.5. Finally draw thin gray circles at the four ring radii and two radial dividers 180° apart on the outer band. Use white with no annotations or path text. The following parameters are display measurements from the original image, with angles in degrees.\n{\"frame\": [243, 240], \"center\": [120.81164437901839, 117.96020660906177], \"radius\": 110.27408816375376, \"outerBand\": 0.24646431116203643, \"foregroundInset\": 0.02530509242916402, \"difficultyBand\": [0.5458315259903215, 0.6922073825367759], \"gapAngle\": 2.0418622707288256, \"startAngle\": -89.93780945837125, \"borderWidth\": 0.8347528527525706, \"borderColor\": \"#d3d3d3\", \"background\": \"#ffffff\", \"colors\": {\"durationCurrent\": \"#cee3bc\", \"durationTotal\": \"#8db596\", \"yieldCurrent\": \"#1f78b4\", \"yieldTotal\": \"#a6cee3\"}}\nScope. The first complete two-layer ring in Fig. 6, an alternative to the bars in Fig. 5. The two sides of the outer ring use separately measured display arc lengths for step and cumulative values. The three inner positions represent materials, equipment and operation difficulty by intensity relative to each segment's printed reference color. The source provides no route step, time scale or actual difficulty levels for this window. Limit inputs to verifiable display quantities.",
+        "input": "{ \"totalDuration\": number; \"duration\": number; \"yield\": number; \"totalYield\": number; \"difficultyTone\": [number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: SynthLensRingDisplay = { duration: number; totalDuration: number; yield: number; totalYield: number; difficultyTone: [number, number, number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use a common scale in [0,1] with step duration≤cumulative duration and cumulative yield≤step yield.\",\"fields\":{\"difficultyTone\":{\"items\":[{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"},{\"max\":1,\"min\":0,\"type\":\"number\"}],\"type\":\"tuple\"},\"duration\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"totalDuration\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"totalYield\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"yield\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"orderedPairs\":[[\"duration\",\"totalDuration\"],[\"totalYield\",\"yield\"]],\"states\":{\"empty\":\"Reject.\",\"missing\":\"Require five fields.\",\"null\":\"Reject.\",\"zero\":\"Zero fraction hides the corresponding outer arc. Zero inner intensity keeps the segment and fills it white.\"}},\"fields\":{\"difficultyTone\":{\"meaning\":\"Normalized intensities in materials, equipment and operations order. 0.5 is the published baseline for each segment\",\"unit\":\"Dimensionless display ratio\"},\"duration\":{\"meaning\":\"Step duration\",\"unit\":\"Dimensionless display ratio\"},\"totalDuration\":{\"meaning\":\"Cumulative duration through this step\",\"unit\":\"Dimensionless display ratio\"},\"totalYield\":{\"meaning\":\"Cumulative yield through this step\",\"unit\":\"Dimensionless display ratio\"},\"yield\":{\"meaning\":\"Step yield\",\"unit\":\"Dimensionless display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "totalDuration": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "duration": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "yield": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "totalYield": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "difficultyTone": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 1
+              }
+            ]
+          }
+        },
+        "orderedPairs": [
+          [
+            "duration",
+            "totalDuration"
+          ],
+          [
+            "totalYield",
+            "yield"
+          ]
+        ],
+        "constraints": "Use a common scale in [0,1] with step duration≤cumulative duration and cumulative yield≤step yield.",
+        "states": {
+          "zero": "Zero fraction hides the corresponding outer arc. Zero inner intensity keeps the segment and fills it white.",
+          "null": "Reject.",
+          "missing": "Require five fields.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "2a765d8d8e21-p008-b4fcfee3e1:1",
+        "referenceSource": {
+          "id": "2a765d8d8e21-p008-b4fcfee3e1:1",
+          "paper": "SynthLens: Visual Analytics for Facilitating Multi-Step Synthetic Route Design",
+          "page": 8,
+          "figure": 6
+        },
+        "referenceRectangle": [
+          14,
+          25,
+          158,
+          167
+        ],
+        "bundle": "bundles/678d990e942affacc0b5c4212a9e2c7b4bb88975ab8e61688adf704fa5bf71f5.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "synth-ring",
+          "style": {
+            "inputKind": "display-proxy",
+            "frame": [
+              243,
+              240
+            ],
+            "center": [
+              120.81164437901839,
+              117.96020660906177
+            ],
+            "radius": 110.27408816375376,
+            "outerBand": 0.24646431116203643,
+            "difficultyBand": [
+              0.5458315259903215,
+              0.6922073825367759
+            ],
+            "gapAngle": 2.0418622707288256,
+            "startAngle": -89.93780945837125,
+            "borderWidth": 0.8347528527525706,
+            "borderColor": "#d3d3d3",
+            "background": "#ffffff",
+            "colors": {
+              "durationCurrent": "#cee3bc",
+              "durationTotal": "#8db596",
+              "yieldCurrent": "#1f78b4",
+              "yieldTotal": "#a6cee3"
+            },
+            "duration": 0.498745609551241,
+            "totalDuration": 0.8148854523969096,
+            "totalYield": 0.3059251634169163,
+            "difficultyColors": [
+              "#f7cf72",
+              "#f3a261",
+              "#e66f51"
+            ],
+            "reactionId": "figure6-example-01",
+            "record": null,
+            "options": null,
+            "yield": 0.5927172437334126,
+            "foregroundInset": 0.02530509242916402
+          },
+          "options": {}
+        },
+        "localAssets": [],
+        "contractSHA256": "cebcef9e0e053fc0d9b03ae252e5545f847d6b229dc3efe437f80fb5d89bfec8",
+        "imageSHA256": "dd984d41ea7c09230f76e2e2fe86aa5cfdd9bcca3e70bd8f96c92a2f874f4116"
+      }
+    }
+  }
+}

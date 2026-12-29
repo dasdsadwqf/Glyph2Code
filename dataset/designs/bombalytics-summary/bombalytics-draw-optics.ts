@@ -55,7 +55,7 @@ export function paintBombalyticsDrawOptics(
   const top = Math.floor(sy * (icon.baseline - 1040 * unit) + ty) - 7;
   const mask = new OffscreenCanvas(supersampledWidth, supersampledHeight)
     .getContext('2d', { willReadFrequently: true });
-  if (!mask) throw new Error('Bombalytics 无法建立平局字形的覆盖层。');
+  if (!mask) throw new Error('Cannot create Bombalytics draw overlay.');
   const outline = symbols.icons.tie;
   const x = sx * (icon.x - outline.advanceWidth * unit / 2) + tx;
   const y = sy * icon.baseline + ty;

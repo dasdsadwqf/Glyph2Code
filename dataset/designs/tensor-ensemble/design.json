@@ -1,0 +1,385 @@
+{
+  "designId": "tensor-ensemble",
+  "description": {
+    "label": "3D diffusion tensor ensemble",
+    "checkedComponent": "TensorEnsembleGlyph.vue",
+    "verifiedInstances": 18,
+    "semantics": {
+      "summary": "Diffusion tensor ensembles have three forms of three-dimensional display, showing directional probability density and variation, positive and negative eigenmode pairs, or a summary of the mean tensor and intrinsic variation.",
+      "entity": {
+        "evidence": "paper",
+        "text": "An ensemble summary or an eigenmode pair from the same synthetic diffusion tensor ensemble. All three views in Fig. 4 share one ensemble. Corresponding comparisons in Fig. 8 share the ensemble in their row."
+      },
+      "fields": {
+        "data.colorBasis": {
+          "evidence": "inferred",
+          "meaning": "Optional three-axis rotation calibration for directional coloring. Available evidence permits only limited checks of the original desaturation and view calibration.",
+          "unit": "Degrees"
+        },
+        "data.inputKind": {
+          "evidence": "implementation",
+          "meaning": "display-estimate identifies an existing visual approximation and matrix-data identifies positive-definite matrices supplied by the caller.",
+          "unit": null
+        },
+        "data.meanCoefficients": {
+          "evidence": "inferred",
+          "meaning": "Optional set of 15 fourth-order real spherical harmonic coefficients for the mean field. Historical coefficients are calibrated from the image. Original values are unknown.",
+          "unit": null
+        },
+        "data.mode": {
+          "evidence": "implementation",
+          "meaning": "Choose directional probability density, positive and negative mode comparison or intrinsic property summary.",
+          "unit": null
+        },
+        "data.normalizeODF": {
+          "evidence": "paper",
+          "meaning": "Whether to rescale mean directional density by its minimum and maximum. Fig. 4(c) uses this operation. Existing display proxies can also fit the rescaled appearance directly.",
+          "unit": null
+        },
+        "data.pairScale": {
+          "evidence": "implementation",
+          "meaning": "Multiplier applied to half the difference between input endpoints. Original covariance mode amplitude is unknown.",
+          "unit": "Proportion"
+        },
+        "data.summary.orientationAngle": {
+          "evidence": "inferred",
+          "meaning": "Full opening angle of the summary's screen sector. Original orientation variation statistics are unknown.",
+          "unit": "Degrees"
+        },
+        "data.summary.scaleStd": {
+          "evidence": "implementation",
+          "meaning": "Scale standard deviation or a display proxy. Matrix mode can derive it from the sample standard deviation of traces.",
+          "unit": null
+        },
+        "data.summary.shapeDensity": {
+          "evidence": "inferred",
+          "meaning": "Dot pattern density control on the summary surface. Existing defaults are texture parameters. The original shape standard deviation is unknown.",
+          "unit": null
+        },
+        "data.tensors": {
+          "evidence": "inferred",
+          "meaning": "Callers may supply 3×3 symmetric positive-definite diffusion matrices. Original windows contain positive-definite display proxies. The array cannot recover original ensemble matrices, sample size or covariance.",
+          "unit": null
+        },
+        "data.thresholdMode": {
+          "evidence": "implementation",
+          "meaning": "Interpret the threshold as a fraction of the maximum or as an absolute input value.",
+          "unit": null
+        },
+        "data.variationCoefficients": {
+          "evidence": "inferred",
+          "meaning": "Optional set of 15 fourth-order real spherical harmonic coefficients for the directional sample standard deviation field. Historical coefficients are calibrated to gray regions and shape. Original values are unknown.",
+          "unit": null
+        },
+        "data.variationThreshold": {
+          "evidence": "paper",
+          "meaning": "Directional variation threshold. Relative mode uses a fraction of the largest directional standard deviation. Absolute mode uses the input statistic's units. Figs. 4(b/c) and 6 specify a relative setting of 0.6. Fig. 8 gives no value.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Radial shape",
+          "evidence": "paper",
+          "fields": [
+            "data.tensors",
+            "data.meanCoefficients",
+            "data.normalizeODF"
+          ],
+          "mapping": "Ensemble mean diffusion probability density determines the radius in each direction. Normalization by the minimum and maximum across directions can emphasize high-density directions."
+        },
+        {
+          "channel": "Directional color",
+          "evidence": "paper",
+          "fields": [
+            "data.colorBasis"
+          ],
+          "mapping": "Color channels correspond to absolute spatial direction components."
+        },
+        {
+          "channel": "Gray for high directional variation",
+          "evidence": "paper",
+          "fields": [
+            "data.tensors",
+            "data.variationCoefficients",
+            "data.variationThreshold",
+            "data.thresholdMode"
+          ],
+          "mapping": "Turn directions gray when variation exceeds the threshold. Matrix inputs allow calculation of directional sample standard deviation from member densities. Explicit spherical harmonic fields can replace sampling."
+        },
+        {
+          "channel": "Paired orange and blue surfaces",
+          "evidence": "implementation",
+          "fields": [
+            "data.tensors",
+            "data.pairScale"
+          ],
+          "mapping": "The component takes the mean and half-difference of two endpoints, scales the half-difference, then draws the sum and difference layers in orange and blue, respectively. This endpoint model represents the source comparison of positive and negative modes."
+        },
+        {
+          "channel": "Mean shape and color",
+          "evidence": "paper",
+          "fields": [
+            "data.tensors"
+          ],
+          "mapping": "Generate the mean body from ensemble mean scale, normalized eigenspectrum and mean orientation. Color indicates the main diffusion direction."
+        },
+        {
+          "channel": "Outer halo, stippling and screen sectors",
+          "evidence": "paper",
+          "fields": [
+            "data.summary.scaleStd",
+            "data.summary.shapeDensity",
+            "data.summary.orientationAngle"
+          ],
+          "mapping": "These represent scale, shape and orientation variation, respectively. The component sizes the halo by scale standard deviation relative to mean trace. Shape density controls dot spacing. Opening angles of two opposing sectors show directional variation."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Panel letters and axes provide context. The IGRT matrices in Fig. 8(b/f) are separate comparison views.",
+          "role": "Panel letters, axes and IGRT matrices"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Black icons, catalogued under a separate member outline design, help identify the ensemble's relative orientation and shape.",
+          "role": "Black icons at the top of Fig. 6"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "These display parameters change projection, shadows and image extent.",
+          "role": "Frame, viewpoint, lighting and material"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Overview + Detail Visualization for Ensembles of Diffusion Tensors",
+          "page": 4,
+          "figure": 4
+        },
+        {
+          "paper": "Overview + Detail Visualization for Ensembles of Diffusion Tensors",
+          "page": 5,
+          "figure": null
+        },
+        {
+          "paper": "Overview + Detail Visualization for Ensembles of Diffusion Tensors",
+          "page": 6,
+          "figure": 6
+        },
+        {
+          "paper": "Overview + Detail Visualization for Ensembles of Diffusion Tensors",
+          "page": 8,
+          "figure": 8
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tensor-ensemble",
+        "options": {},
+        "example": {
+          "tensors": [
+            [
+              0.424952270662415,
+              0.424952270662415,
+              0.15009545867517007,
+              -0.27485681198724493,
+              0.0,
+              0.0
+            ],
+            [
+              0.424952270662415,
+              0.424952270662415,
+              0.15009545867517007,
+              0.27485681198724493,
+              0.0,
+              0.0
+            ]
+          ],
+          "variationThreshold": null
+        },
+        "encoding": "Evaluate only the dODF rendering of Fig. 4. Average the single-tensor densities from Eq. 4 in each direction. Gray out directions whose sample standard deviation exceeds the threshold. Approximate the surface with fourth-order real spherical harmonics, using a fixed camera, light background and directional RGB. The threshold affects color only. The two public matrices are fits to the image and carry no medical measurement information.\nScope. Fig. 4(a) corresponds to the two groups of principal diffusion directions in Fig. 3(a). The public example uses two SPD proxy matrices fitted to the visible directions. The original individual ensemble matrices are unknown. The reference entry constructs a symmetric matrix from six independent components by convention. The existing Vue component computes directional density and rendering.\nAdditional rendering rules. Rotate the camera about fixed Y, X and Z axes in order by the right-hand rule, with angles in degrees. For a positive-definite tensor T and unit direction u the density is 1/(4π√det(T)×(uᵀT⁻¹u)^(3/2)). Compute the directional mean and sample standard deviation using denominator n−1 for the sample variance. Use 1024 equally weighted sphere points with z=1−2(i+0.5)/1024 and azimuth iπ(3−√5). Project onto real spherical harmonics of even orders 0, 2 and 4 with weight 4π/1024, clamping the reconstruction to nonnegative values. Set radius to mean times scale without per-image maximum normalization. colorBasis is an independent rotation for directional coloring. Use the absolute components of the rotated direction. Fixed calibration {\"frame\":[876,880],\"center\":[440.0,440.0],\"scale\":2466.20512792,\"camera\":[-4.93974609,4.18085724,45.18494849],\"colorBasis\":[-1.9548208,1.79326384,45.0267951],\"normalizeODF\":false,\"harmonicOrder\":4,\"thresholdMode\":\"relative\",\"light\":[0.3,0.5,1]}. Canvas refers to the original drawing method. Follow the common SVG output convention for this task, using local projected facets or line segments.",
+        "input": "{ \"tensors\": [[number, number, number, number, number, number], [number, number, number, number, number, number]]; \"variationThreshold\": number | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { tensors: [[Dxx:number,Dyy:number,Dzz:number,Dxy:number,Dxz:number,Dyz:number], [Dxx:number,Dyy:number,Dzz:number,Dxy:number,Dxz:number,Dyz:number]]; variationThreshold: number | null }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Two arrays supply independent components in [Dxx,Dyy,Dzz,Dxy,Dxz,Dyz] order. Mirror cross terms into symmetric matrices. Bounds enforce strict diagonal dominance and positive definiteness. Dxy is negative in the first and positive in the second, following the two directions in Fig. 4.\",\"fields\":{\"tensors\":{\"items\":[{\"items\":[{\"max\":0.43,\"min\":0.42,\"type\":\"number\"},{\"max\":0.43,\"min\":0.42,\"type\":\"number\"},{\"max\":0.185,\"min\":0.149,\"type\":\"number\"},{\"max\":-0.225,\"min\":-0.275,\"type\":\"number\"},{\"max\":0.003,\"min\":-0.003,\"type\":\"number\"},{\"max\":0.003,\"min\":-0.003,\"type\":\"number\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":0.43,\"min\":0.42,\"type\":\"number\"},{\"max\":0.43,\"min\":0.42,\"type\":\"number\"},{\"max\":0.185,\"min\":0.149,\"type\":\"number\"},{\"max\":0.275,\"min\":0.225,\"type\":\"number\"},{\"max\":0.003,\"min\":-0.003,\"type\":\"number\"},{\"max\":0.003,\"min\":-0.003,\"type\":\"number\"}],\"type\":\"tuple\"}],\"type\":\"tuple\"},\"variationThreshold\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"}},\"states\":{\"empty\":\"Require two tensors.\",\"missing\":\"Supply both tensors and the variability threshold for graying.\",\"null\":\"A null threshold disables graying. Provide an explicit list even for an empty tensor set.\",\"zero\":\"0 is the lower threshold bound, revealing nonzero variation readily. A zero matrix is not SPD.\"}},\"fields\":{\"tensors\":{\"meaning\":\"Six independent components each in XX, YY, ZZ, XY, XZ, YZ order.\",\"unit\":\"Consistent relative diffusion units\"},\"variationThreshold\":{\"meaning\":\"Relative directional variation threshold for switching directional color to gray.\",\"unit\":\"Fraction of maximum sample standard deviation\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "tensors": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 0.42,
+                    "max": 0.43
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.42,
+                    "max": 0.43
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.149,
+                    "max": 0.185
+                  },
+                  {
+                    "type": "number",
+                    "min": -0.275,
+                    "max": -0.225
+                  },
+                  {
+                    "type": "number",
+                    "min": -0.003,
+                    "max": 0.003
+                  },
+                  {
+                    "type": "number",
+                    "min": -0.003,
+                    "max": 0.003
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "number",
+                    "min": 0.42,
+                    "max": 0.43
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.42,
+                    "max": 0.43
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.149,
+                    "max": 0.185
+                  },
+                  {
+                    "type": "number",
+                    "min": 0.225,
+                    "max": 0.275
+                  },
+                  {
+                    "type": "number",
+                    "min": -0.003,
+                    "max": 0.003
+                  },
+                  {
+                    "type": "number",
+                    "min": -0.003,
+                    "max": 0.003
+                  }
+                ]
+              }
+            ]
+          },
+          "variationThreshold": {
+            "type": "number",
+            "min": 0,
+            "max": 1,
+            "nullable": true
+          }
+        },
+        "constraints": "Two arrays supply independent components in [Dxx,Dyy,Dzz,Dxy,Dxz,Dyz] order. Mirror cross terms into symmetric matrices. Bounds enforce strict diagonal dominance and positive definiteness. Dxy is negative in the first and positive in the second, following the two directions in Fig. 4.",
+        "states": {
+          "zero": "0 is the lower threshold bound, revealing nonzero variation readily. A zero matrix is not SPD.",
+          "null": "A null threshold disables graying. Provide an explicit list even for an empty tensor set.",
+          "missing": "Supply both tensors and the variability threshold for graying.",
+          "empty": "Require two tensors."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "f3e1890d37a9-p004-85c250381f:1",
+        "referenceSource": {
+          "id": "f3e1890d37a9-p004-85c250381f:1",
+          "paper": "Overview + Detail Visualization for Ensembles of Diffusion Tensors",
+          "page": 4,
+          "figure": 4,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          15.17861557006836,
+          22.328405380249023,
+          206.0494842529297,
+          214.05584716796875
+        ],
+        "bundle": "bundles/2250f66ec208f31dad4131323e9098532fa796aa97ff9091902e23bf8162e19f.js",
+        "adapter": "direct",
+        "surface": "canvas",
+        "inlineImages": false,
+        "payload": {
+          "design": "tensor-ensemble",
+          "style": {
+            "data": {
+              "inputKind": "matrix-data",
+              "mode": "dodf",
+              "frame": [
+                876,
+                880
+              ],
+              "center": [
+                440.0,
+                440.0
+              ],
+              "scale": 2466.205127924838,
+              "camera": [
+                -4.93974608980917,
+                4.18085723577677,
+                45.184948488820474
+              ],
+              "colorBasis": [
+                -1.9548207951404013,
+                1.793263837406914,
+                45.02679509840262
+              ],
+              "normalizeODF": false,
+              "harmonicOrder": 4,
+              "variationCoefficients": null,
+              "thresholdMode": "relative",
+              "pairScale": 1,
+              "pairFamily": "superquadric",
+              "summary": {
+                "scaleStd": 0,
+                "shapeDensity": 0,
+                "orientationAngle": 0,
+                "sectorAxis": 90,
+                "sectorRadius": 350.40000000000003,
+                "dotSpacing": 50,
+                "dotRadius": 4
+              },
+              "background": "#ffffff",
+              "material": {
+                "ambient": 0.25,
+                "diffuse": 0.7,
+                "specular": 0.05,
+                "shininess": 24
+              },
+              "light": [
+                0.3,
+                0.5,
+                1
+              ],
+              "meanCoefficients": null
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          },
+          "auditSurface": "canvas"
+        },
+        "localAssets": [],
+        "contractSHA256": "55ae0b4424fb3cf4ab07bebc43f4e0791b5a3c00635991446b0ff90cbd23d0a4",
+        "imageSHA256": "7f49880f8adda29da5315cf3c85f98ce9462c16011f6fde4405763cdd5aa1a10"
+      }
+    }
+  }
+}

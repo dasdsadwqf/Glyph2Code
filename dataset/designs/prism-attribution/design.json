@@ -1,0 +1,245 @@
+{
+  "designId": "prism-attribution",
+  "description": {
+    "label": "PrismBreak · Basis vector attribution flower",
+    "checkedComponent": "PrismAttributionGlyph.vue",
+    "verifiedInstances": 15,
+    "semantics": {
+      "summary": "An attribution flower uses petals to show the absolute coefficient of each data dimension in a projection basis.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One projection basis vector for comparing multiple distributions."
+      },
+      "fields": {
+        "attributes": {
+          "evidence": "observed",
+          "meaning": "Known data attribute for each radial axis. Use null for an unknown name.",
+          "unit": null
+        },
+        "magnitudes": {
+          "evidence": "observed",
+          "meaning": "Absolute values of nine basis coefficients. Explicitly identified canonical unit vectors can use exact coefficients. Other values are estimated from the radial reach of the petals.",
+          "unit": "Dimensionless, 0–1"
+        },
+        "petalScale": {
+          "evidence": "implementation",
+          "meaning": "Redrawing scale converting magnitudes into petals in data space.",
+          "unit": null
+        },
+        "ringLevels": {
+          "evidence": "observed",
+          "meaning": "Equally spaced radial scale.",
+          "unit": "0–1 scale"
+        },
+        "sourceEvidence.originalBasis": {
+          "evidence": "unknown",
+          "meaning": "Original signed coefficients of general basis vectors, underlying PCA data and the order of other unlabeled attributes.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Equally spaced radial positions and teardrop extent",
+          "evidence": "paper",
+          "fields": [
+            "attributes",
+            "magnitudes",
+            "petalScale"
+          ],
+          "mapping": "Arrange attributes clockwise from twelve o'clock. Teardrop size and reach along the axis jointly encode the absolute value of the normalized basis coefficient."
+        },
+        {
+          "channel": "Concentric ticks",
+          "evidence": "paper",
+          "fields": [
+            "ringLevels"
+          ],
+          "mapping": "Provide a 0–1 reading range. The paper maintains unit norm for the basis vectors."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Variance, sparsity and visibility appear separately in another area of the tile. The flower summarizes only basis vector composition.",
+          "role": "Adjacent statistical bars, labels and bookmarks"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "PrismBreak: Exploration of Multi-Dimensional Mixture Models",
+          "page": 5,
+          "figure": 4,
+          "pdfSha256": "9e405da74c0fbdc4a0815d7a68316b81a6a84c8fbbfca710efde88b5d2c8eb23"
+        },
+        {
+          "paper": "PrismBreak: Exploration of Multi-Dimensional Mixture Models",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "9e405da74c0fbdc4a0815d7a68316b81a6a84c8fbbfca710efde88b5d2c8eb23"
+        },
+        {
+          "paper": "PrismBreak: Exploration of Multi-Dimensional Mixture Models",
+          "page": 7,
+          "figure": 7,
+          "pdfSha256": "9e405da74c0fbdc4a0815d7a68316b81a6a84c8fbbfca710efde88b5d2c8eb23"
+        },
+        {
+          "paper": "PrismBreak: Exploration of Multi-Dimensional Mixture Models",
+          "page": 7,
+          "figure": 8,
+          "pdfSha256": "9e405da74c0fbdc4a0815d7a68316b81a6a84c8fbbfca710efde88b5d2c8eb23"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "prism-attribution",
+        "options": {},
+        "example": {
+          "coefficients": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "encoding": "Compute c_i=abs(coefficients[i])/hypot(coefficients). Omit petals with c_i=0. Keep the center and radius fixed. Draw five scale circles of radii radius×{.2,.4,.6,.8,1} with the same thin dark stroke. Petal i points at −90°+40°×i and has scale radius×c_i. The base droplet points right and follows M(0,0) C(.5,0;.5,.25;.75,.25) C(13/12,.25;13/12,−.25;.75,−.25) C(.5,−.25;.5,0;0,0) Z. Scale, then rotate, then translate to the center. Use a gradient from pale inside to warm pink outside (center .3 .36, radius .8, colors #fffdf8, #ffdad2 and petalColor at 0, .45 and 1, respectively) and a fixed stroke. Use a white background and omit the annotation box and density curves. Layout measured from the figure {\"frame\": [251, 250], \"center\": [118.041084, 121.59805], \"radius\": 112.444484, \"petalScale\": 1, \"attributes\": [null, \"exports\", \"health\", \"imports\", null, null, null, null, null], \"ringLevels\": [0.2, 0.4, 0.6, 0.8, 1], \"ringWidth\": 2.8111121000000003, \"ringColor\": \"#202020\", \"petalWidth\": 1.3493338080000001, \"petalColor\": \"#fba49b\", \"petalStroke\": \"#555555\", \"petalBreadth\": 1}.\nScope. The canonical tile on the left of Fig. 4(A). The paper uses droplets in nine fixed directions to show the absolute coefficients of a unit basis vector. The only visible droplet in the public image lies in the second direction, corresponding to the x-export unit axis. Directions run clockwise from twelve o'clock. There are five scale circles. Exclude the PDF's red annotation box, adjacent density curves and title.",
+        "input": "{ \"coefficients\": [number, number, number, number, number, number, number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { coefficients:[number × 9] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Supply nine finite coefficients. The coefficient of the x-export axis (the second entry) must be at least 0.1 to guarantee a nonzero vector. Normalize first by its Euclidean norm.\",\"fields\":{\"coefficients\":{\"items\":[{\"max\":1,\"min\":-1,\"type\":\"number\"},{\"max\":1,\"min\":0.1,\"type\":\"number\"},{\"max\":1,\"min\":-1,\"type\":\"number\"},{\"max\":1,\"min\":-1,\"type\":\"number\"},{\"max\":1,\"min\":-1,\"type\":\"number\"},{\"max\":1,\"min\":-1,\"type\":\"number\"},{\"max\":1,\"min\":-1,\"type\":\"number\"},{\"max\":1,\"min\":-1,\"type\":\"number\"},{\"max\":1,\"min\":-1,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Require all nine entries.\",\"null\":\"Reject.\",\"zero\":\"Omit the lobe for a zero coefficient.\"}},\"fields\":{\"coefficients\":{\"meaning\":\"Basis coefficients on nine fixed dimensions before Euclidean normalization. Signs are hidden\",\"unit\":\"Dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "coefficients": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -1,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0.1,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": -1,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": -1,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": -1,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": -1,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": -1,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": -1,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": -1,
+                "max": 1
+              }
+            ]
+          }
+        },
+        "constraints": "Supply nine finite coefficients. The coefficient of the x-export axis (the second entry) must be at least 0.1 to guarantee a nonzero vector. Normalize first by its Euclidean norm.",
+        "states": {
+          "zero": "Omit the lobe for a zero coefficient.",
+          "empty": "Reject.",
+          "missing": "Require all nine entries.",
+          "null": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "9e405da74c0f-p005-05fcc3c788:1",
+        "referenceSource": {
+          "id": "9e405da74c0f-p005-05fcc3c788:1",
+          "paper": "PrismBreak: Exploration of Multi-Dimensional Mixture Models",
+          "page": 5,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          18,
+          216,
+          86,
+          284
+        ],
+        "bundle": "bundles/6b02ff563c8e264ecc566cba57d364a08d2a624eafc99252f10afe81a03ae6e4.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "prism-attribution",
+          "style": {
+            "data": {
+              "frame": [
+                251,
+                250
+              ],
+              "center": [
+                118.041084,
+                121.59805
+              ],
+              "radius": 112.444484,
+              "petalScale": 1,
+              "attributes": [
+                null,
+                "exports",
+                "health",
+                "imports",
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "ringLevels": [
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1
+              ],
+              "ringWidth": 2.8111121000000003,
+              "ringColor": "#202020",
+              "petalWidth": 1.3493338080000001,
+              "petalColor": "#fba49b",
+              "petalStroke": "#555555",
+              "petalBreadth": 1
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "8cce3a9e4494798b9563fdb22a09b3a2249abd41f9bd0a3b02cc93bdbd4ad9ee",
+        "imageSHA256": "e5ad4a099d91b7a93984223e9a008f374904c9e4c6bc521127837416fd5de3e4"
+      }
+    }
+  }
+}

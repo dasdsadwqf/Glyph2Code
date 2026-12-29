@@ -1,0 +1,182 @@
+{
+  "designId": "general-tensor-2d",
+  "description": {
+    "label": "General 2D tensor",
+    "checkedComponent": "GeneralTensor2dGlyph.vue",
+    "verifiedInstances": 70,
+    "semantics": {
+      "summary": "Normalized parameters of a general two-dimensional tensor generate an ellipse, an eigenvector-based outline or a partitioned saddle.",
+      "entity": {
+        "evidence": "paper",
+        "text": "A general second-order tensor in two dimensions. Fig. 6 shows examples in normalized parameter space."
+      },
+      "fields": {
+        "values.gamma": {
+          "evidence": "paper",
+          "meaning": "Angle γ of rotation factor Q in the canonical tensor. The interface uses degrees and the paper uses radians.",
+          "unit": "Degrees"
+        },
+        "values.orientation": {
+          "evidence": "implementation",
+          "meaning": "Independent display rotation after canonical shape construction. Use 0° for the left disk in Fig. 6 and −90° for the three right columns to match the figure.",
+          "unit": "Degrees"
+        },
+        "values.radial": {
+          "evidence": "paper",
+          "meaning": "Parameter-space radius r sets the smaller signed singular value of the canonical matrix. The largest singular value is fixed at 1.",
+          "unit": "0–1"
+        },
+        "values.section": {
+          "evidence": "observed",
+          "meaning": "Assignment to disk samples in Fig. 6 or to chord, diagonal ray or diameter sweeps at right.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Contour shape, length and corners",
+          "evidence": "paper",
+          "fields": [
+            "values.radial",
+            "values.gamma"
+          ],
+          "mapping": "Construct T=Q(γ)diag(1,q), where q is a signed transform of r. Use an eigenellipse when real eigendirections are not unique. Real eigenvalues of like sign give a convex shape and opposite signs a concave one. Eigenvector endpoint distances reflect eigenvalue magnitudes and corners indicate eigendirections. At r=0.5 use a rank-one segment."
+        },
+        {
+          "channel": "Single-region hue",
+          "evidence": "paper",
+          "fields": [
+            "values.gamma"
+          ],
+          "mapping": "For r≥0.5 map γ through a cyclic palette. Positive real eigenvalues correspond to red, negative ones to blue and quarter turns to yellow and green."
+        },
+        {
+          "channel": "Saddle region hues",
+          "evidence": "paper",
+          "fields": [
+            "values.radial",
+            "values.gamma"
+          ],
+          "mapping": "For r<0.5 generate two symmetric pairs of color regions. Calculate two hues from the directed angle between real eigenvectors to indicate inflow and outflow."
+        },
+        {
+          "channel": "Overall orientation",
+          "evidence": "implementation",
+          "fields": [
+            "values.orientation"
+          ],
+          "mapping": "Apply the example's display rotation to the entire generated contour."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Circles, ellipses, annotations and right-hand sweep lines provide parameter-space context in Fig. 6. Each tensor glyph uses the parameters of its sample point.",
+          "role": "Parameter disk, boundary curves and sampling paths"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Fig. 6 normalizes the largest singular value to 1. Historical examples have no independent physical units or underlying flow field measurements.",
+          "role": "Uniform size"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Glyphs for General Second-Order 2D and 3D Tensors",
+          "page": 2,
+          "figure": null
+        },
+        {
+          "paper": "Glyphs for General Second-Order 2D and 3D Tensors",
+          "page": 3,
+          "figure": null
+        },
+        {
+          "paper": "Glyphs for General Second-Order 2D and 3D Tensors",
+          "page": 4,
+          "figure": 3
+        },
+        {
+          "paper": "Glyphs for General Second-Order 2D and 3D Tensors",
+          "page": 6,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "general-tensor-2d",
+        "options": {},
+        "example": {
+          "gamma": 0,
+          "radial": 0.7,
+          "orientation": 0
+        },
+        "encoding": "Generate an ellipse, an eigenvector-based outline or a partitioned saddle from normalized parameters of a general two-dimensional tensor.\nConstruct R(γ)diag(1,q). γ affects the real spectrum, eigendirections and the position on the cyclic color map for non-saddle shapes.\nSet x=2r−1 and q=x/(1+sqrt(1−x²)). At r=.5 draw a rank-one line. Use an eigenellipse for nonreal or repeated roots, a multicolored concave saddle for real eigenvalues of opposite signs and a convex shape for real eigenvalues of the same sign.\nRotate all eigenvector endpoints and the contour together, retaining colors based on the original relationship between γ and the eigendirections.\nFix viewBox at [-1.1,-1.1,2.2,2.2]. Interpolate the same 16-level cyclic palette. Depending on the real roots, draw the SVG elliptical outline, rank-one line or four-region saddle. Negate output y coordinates.\nScope. One miniature in the polar disk in Fig. 6. The normalized singular value ratio and rotation angle determine the shape of the two-dimensional tensor.\nAdditional rendering rules. Place one color every π/8 starting at 0 radians. Reduce the angle modulo 2π, interpolate linearly between adjacent RGB colors and round. Wrap the last level to the first. Fixed calibration {\"rgb\":[[231,76,76],[225,110,83],[222,145,90],[216,176,98],[212,212,105],[178,177,137],[144,144,168],[111,109,178],[83,91,168],[76,104,177],[71,133,148],[65,160,106],[70,182,73],[106,161,66],[146,132,70],[190,104,73]]}",
+        "input": "{ \"gamma\": number; \"radial\": number; \"orientation\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { gamma: number; radial: number; orientation: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use γ=0–360°, r=0–1 and overall orientation −180–180°. Overall matrix magnitude is normalized and omitted from this input structure.\",\"fields\":{\"gamma\":{\"max\":360,\"min\":0,\"type\":\"number\"},\"orientation\":{\"max\":180,\"min\":-180,\"type\":\"number\"},\"radial\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"No glyph for empty records.\",\"missing\":\"All three entries are required.\",\"null\":\"Reject unknown tensors.\",\"zero\":\"r=0 means signed singular value q=−1. Zero γ or orientation adds no rotation.\"}},\"fields\":{\"gamma\":{\"meaning\":\"Rotation component angle of the normalized matrix.\",\"unit\":\"Degrees\"},\"orientation\":{\"meaning\":\"Overall orientation after drawing the canonical form.\",\"unit\":\"Degrees\"},\"radial\":{\"meaning\":\"Radial coordinate r of the second signed singular value in canonical form.\",\"unit\":\"Normalized proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "gamma": {
+            "type": "number",
+            "min": 0,
+            "max": 360
+          },
+          "radial": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "orientation": {
+            "type": "number",
+            "min": -180,
+            "max": 180
+          }
+        },
+        "constraints": "Use γ=0–360°, r=0–1 and overall orientation −180–180°. Overall matrix magnitude is normalized and omitted from this input structure.",
+        "states": {
+          "zero": "r=0 means signed singular value q=−1. Zero γ or orientation adds no rotation.",
+          "null": "Reject unknown tensors.",
+          "missing": "All three entries are required.",
+          "empty": "No glyph for empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "4b53d729ee41-p006-0e24d23d1a:17",
+        "referenceSource": {
+          "id": "4b53d729ee41-p006-0e24d23d1a:17",
+          "paper": "Glyphs for General Second-Order 2D and 3D Tensors",
+          "page": 6,
+          "figure": 6,
+          "panel": "left parameter dial, sample location 17"
+        },
+        "referenceRectangle": [
+          534,
+          327,
+          599,
+          345
+        ],
+        "bundle": "bundles/61b479a08022b1abb033dbdd6ac95d7bd5c8fc706176efe70eea93e6c87ce532.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "general-tensor-2d",
+          "style": {
+            "values": {
+              "section": "disk"
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ee900f8a12f84960387127cf072e6e8ea4ae78418b1b824c687b8b8500455388",
+        "imageSHA256": "4213f9f97deeb050b919a19f12db5194e37134a452272a4c351f194ac260ec0f"
+      }
+    }
+  }
+}

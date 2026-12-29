@@ -1,9 +1,9 @@
 export const paretoObjectives = [
-  { label: '空气质量', fill: '#e6ab02' },
-  { label: '经济增长', fill: '#e7298a' },
-  { label: '骑行及步行道路', fill: '#7570b3' },
-  { label: '安全', fill: '#d95f02' },
-  { label: '缓解拥堵', fill: '#1b9e77' },
+  { label: 'Air quality', fill: '#e6ab02' },
+  { label: 'Economic growth', fill: '#e7298a' },
+  { label: 'Cycling and walking paths', fill: '#7570b3' },
+  { label: 'Safety', fill: '#d95f02' },
+  { label: 'Congestion relief', fill: '#1b9e77' },
 ] as const;
 
 export type ParetoRadialData = {

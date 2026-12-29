@@ -1,0 +1,218 @@
+{
+  "designId": "popi-list",
+  "description": {
+    "label": "PoPI · Side-by-side filtering",
+    "checkedComponent": "PopiGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "A row of colored dots shows whether each collaborator's filter matches the same data item.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One data point in a collaborative tabletop visualization surrounded by each person's local filter status."
+      },
+      "fields": {
+        "collaborators[].bearing": {
+          "evidence": "observed",
+          "meaning": "Drawing angle from the center to a mark. The row in A does not correspond to users' physical orientations.",
+          "unit": "Degrees"
+        },
+        "collaborators[].color": {
+          "evidence": "observed",
+          "meaning": "Collaborator's consistent identifying color.",
+          "unit": "RGB"
+        },
+        "collaborators[].distance": {
+          "evidence": "observed",
+          "meaning": "Polar distance of the drawing offset.",
+          "unit": "Display pixels"
+        },
+        "collaborators[].matched": {
+          "evidence": "paper",
+          "meaning": "Whether the current data point satisfies this collaborator's filter.",
+          "unit": "Boolean"
+        },
+        "hideUnmatched": {
+          "evidence": "implementation",
+          "meaning": "The component can hide nonmatching marks.",
+          "unit": "Boolean"
+        },
+        "originalCollaborators": {
+          "evidence": "unknown",
+          "meaning": "Actual color assignments, identities and session.",
+          "unit": null
+        },
+        "originalFilters": {
+          "evidence": "unknown",
+          "meaning": "Filter criteria and original data point identity.",
+          "unit": null
+        },
+        "originalPositions": {
+          "evidence": "unknown",
+          "meaning": "Actual locations of collaborators around the table in the sample.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Positions, identifying colors and neutral colors of match circles",
+          "evidence": "paper",
+          "fields": [
+            "collaborators[].color",
+            "collaborators[].matched",
+            "collaborators[].bearing",
+            "collaborators[].distance",
+            "hideUnmatched"
+          ],
+          "mapping": "The row in baseline A is a display layout. Matches use the person's highlight color and nonmatches use gray. The code also allows hiding nonmatches."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The center represents the data point. Changes to the selection border and gray background slot encode no additional participant positions.",
+          "role": "Central mark and selection styling"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "PoPI: Glyph Designs for Collaborative Filtering on Interactive Tabletops",
+          "page": 2,
+          "figure": 2,
+          "pdfSha256": "86bb935fcc8139a32f7599ecde60dc783214d411a05671107e2c13f90d940aae"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "popi-list",
+        "options": {},
+        "example": {
+          "matched": [
+            true,
+            false,
+            false,
+            true,
+            true
+          ]
+        },
+        "encoding": "Show the fixed personal identification color for a filter match and gray otherwise. Retain the five slots and published elliptical markers. Fix the five positions to the layout in Fig. 2(A).\nScope. Fig. 2(A) and §4.2. The five fixed slot positions are independent of where participants stand. Each slot shows only the corresponding participant's match status.\nAdditional rendering rules. Use match colors in slot order and gray for nonmatches. Fixed calibration {\"colors\":[\"#b2f344\",\"#aaaacc\",\"#aaaacc\",\"#f18ce9\",\"#5ee5ff\"]}. The nonmatch color is #d9d9d9.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"anchor\":[49.48312,119.88719],\"scale\":10,\"core\":[4.019547,4.428902],\"marker\":[2.009674,2.214447],\"linkWidth\":0,\"slots\":[{\"color\":\"#b2f344\",\"distance\":13.24203,\"bearing\":-41.98285},{\"color\":\"#aaaacc\",\"distance\":10.79383,\"bearing\":-24.22423},{\"color\":\"#aaaacc\",\"distance\":9.8434,\"bearing\":0.00058},{\"color\":\"#f18ce9\",\"distance\":10.79387,\"bearing\":24.22467},{\"color\":\"#5ee5ff\",\"distance\":13.24202,\"bearing\":41.98281}]}. The public example uses viewBox 0 0 184 240. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"matched\": Array<false | true> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { matched: [boolean, boolean, boolean, boolean, boolean] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Each array has five entries. Fix slot order, identity colors, mark sizes and relative radii.\",\"fields\":{\"matched\":{\"items\":{\"type\":\"enum\",\"values\":[false,true]},\"maxItems\":5,\"minItems\":5,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject a record without five slots.\",\"missing\":\"Reject missing fields.\",\"null\":\"Reject null values.\",\"zero\":\"Use #d9d9d9 when matched is false.\"}},\"fields\":{\"matched\":{\"meaning\":\"Matches to the personal filter in fixed five-slot order\",\"unit\":\"Boolean\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "matched": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "enum",
+              "values": [
+                false,
+                true
+              ]
+            }
+          }
+        },
+        "constraints": "Each array has five entries. Fix slot order, identity colors, mark sizes and relative radii.",
+        "states": {
+          "empty": "Reject a record without five slots.",
+          "missing": "Reject missing fields.",
+          "null": "Reject null values.",
+          "zero": "Use #d9d9d9 when matched is false."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "86bb935fcc81-p002-1e892c7123:1",
+        "referenceSource": {
+          "id": "86bb935fcc81-p002-1e892c7123:1",
+          "paper": "PoPI: Glyph Designs for Collaborative Filtering on Interactive Tabletops",
+          "page": 2,
+          "figure": 2,
+          "panel": "A"
+        },
+        "referenceRectangle": [
+          42,
+          23,
+          88,
+          83
+        ],
+        "bundle": "bundles/ea953841c2f31357a5d356065ed708d9a88189fe316e2f3b100bcd8ff630dbc0.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "popi-list",
+          "style": {
+            "data": {
+              "mode": "list",
+              "background": "#000000",
+              "hideUnmatched": false,
+              "selected": false,
+              "core": [
+                4.0195465087890625,
+                4.428901672363281
+              ],
+              "marker": [
+                2.009674072265625,
+                2.214447021484375
+              ],
+              "linkWidth": 0,
+              "selectionRing": null,
+              "reference": [
+                20,
+                20,
+                184,
+                240
+              ],
+              "atlasSize": [
+                1988,
+                1220
+              ],
+              "anchor": [
+                49.48312,
+                119.88719
+              ],
+              "scale": 10,
+              "panel": "variants",
+              "slots": [
+                {
+                  "bearing": -41.98285,
+                  "distance": 13.24203,
+                  "color": "#b2f344"
+                },
+                {
+                  "bearing": -24.22423,
+                  "distance": 10.79383,
+                  "color": "#aaaacc"
+                },
+                {
+                  "bearing": 0.00058,
+                  "distance": 9.8434,
+                  "color": "#aaaacc"
+                },
+                {
+                  "bearing": 24.22467,
+                  "distance": 10.79387,
+                  "color": "#f18ce9"
+                },
+                {
+                  "bearing": 41.98281,
+                  "distance": 13.24202,
+                  "color": "#5ee5ff"
+                }
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "caac62a3a49e7eb472535913486aa11628f9520da682f851de642541fbb2831e",
+        "imageSHA256": "da9b5d0d93fc0b6d6fbef3c992a5dcd42e4abe85acfbfa166fbd214dce66d2b5"
+      }
+    }
+  }
+}

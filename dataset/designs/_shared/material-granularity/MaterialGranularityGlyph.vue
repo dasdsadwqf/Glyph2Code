@@ -7,7 +7,7 @@ const model = computed(() => materialEncoding(props.mode, props.level));
 </script>
 
 <template>
-  <svg viewBox="-27 -25 54 50" role="img" aria-label="材料粒度 glyph">
+  <svg viewBox="-27 -25 54 50" role="img" aria-label="Material granularity glyph">
     <polygon v-for="(shape, i) in model.polygons" :key="'polygon'+i" :fill="shape.fill"
       :points="shape.points.map(point => point.join(',')).join(' ')" />
     <circle v-for="(shape, i) in model.circles" :key="'circle'+i" v-bind="shape" stroke-width=".85" />

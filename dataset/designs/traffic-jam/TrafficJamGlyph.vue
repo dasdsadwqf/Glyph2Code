@@ -6,7 +6,7 @@ const result=computed(()=>{try{return {model:trafficGeometry(props.data),error:'
 const model=computed(()=>result.value.model);
 </script>
 <template>
- <svg v-if="model?.visible" :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="交通拥堵传播图 glyph">
+ <svg v-if="model?.visible" :viewBox="`0 0 ${data.frame.join(' ')}`" role="img" aria-label="Traffic congestion propagation glyph">
   <rect :width="data.frame[0]" :height="data.frame[1]" fill="white" />
   <defs>
    <linearGradient :id="id+'-right'"><stop offset="0" stop-color="#d9d9d9" /><stop offset="1" stop-color="#333333" /></linearGradient>
@@ -23,5 +23,5 @@ const model=computed(()=>result.value.model);
   <polygon v-for="(head,i) in model.heads" :key="i" :points="head.points" :fill="head.fill" data-traffic-end />
   <text :x="data.headerPosition[0]" :y="data.headerPosition[1]" :font-size="data.fontSize" font-family="Arial,sans-serif" font-weight="700" fill="#222222" data-traffic-header>{{ model.header }}</text>
  </svg>
- <p v-else-if="result.error" role="status">请检查状态、日期、节点和持续时间输入。</p>
+ <p v-else-if="result.error" role="status">Check state, dates, nodes and duration.</p>
 </template>

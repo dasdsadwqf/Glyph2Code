@@ -36,7 +36,7 @@ const viewBox = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" aria-label="MatchPad 事件 glyph">
+  <svg :viewBox="viewBox" role="img" aria-label="MatchPad event glyph">
     <g v-if="data.variant === 'metaphor'">
       <defs>
         <linearGradient :id="gradient" x2="0%" y2="100%">

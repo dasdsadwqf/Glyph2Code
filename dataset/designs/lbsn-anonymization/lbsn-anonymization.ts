@@ -41,11 +41,11 @@ function context(input:Context={}) {
   const {before=[],after=[],ellipse=null,label=null,ruler=null}=input;
   checks(Array.isArray(before)&&before.length<=24&&before.every(segmentOk)&&Array.isArray(after)&&after.length<=12&&
     after.every(segmentOk)&&(!ellipse||circleOk(ellipse))&&(!label||key(label.text)&&point(label.at)&&positive(label.size)),
-  '原图的背景、引线或分面标签无效。');
+  'Invalid source background, leader or panel label.');
   if(!ruler)return {before,after,ellipse,label};
   const {x,top,bottom,y0,step,minorLength,majorLength,color,width}=ruler;
   checks([x,top,bottom,y0].every(valid)&&step>=2&&positive(step)&&bottom>top&&bottom-top<4000&&
-    step*120>=bottom-top&&positive(minorLength)&&positive(majorLength)&&rgb(color)&&positive(width),'原图的参考轴和刻度无效。');
+    step*120>=bottom-top&&positive(minorLength)&&positive(majorLength)&&rgb(color)&&positive(width),'Invalid source reference axes or ticks.');
   const units:Segment[]=[{from:[x,top],to:[x,bottom],color,width}];
   for(let i=Math.ceil((top-y0)/step);i<=(bottom-y0)/step;i++){
     const y=y0+i*step,length=(i%2===0?majorLength:minorLength)/2;
@@ -59,24 +59,24 @@ function original(d:SourceDisplay):Model {
     const {original,anonymized,change}=d;
     checks(circleOk(original)&&circleOk(anonymized)&&['increase','decrease'].includes(change)&&
       (change==='increase'?original.radius[0]<anonymized.radius[0]:original.radius[0]>anonymized.radius[0]),
-    '原图节点度的内外环范围无效。');
+    'Invalid inner or outer node degree range.');
     const pre={...original,role:'original-degree'} as const,post={...anonymized,role:'anonymized-degree'} as const;
     return {...empty,change,circles:change==='increase'?[post,pre]:[pre,post]};
   }
   const {rays,...star}=d.displacement;
   checks(point(star.center)&&range(star.centerRadius)&&[star.lineColor,star.anonymizedColor,star.originalColor].every(rgb)&&
     positive(star.lineWidth)&&positive(star.pointStrokeWidth)&&Array.isArray(rays)&&rays.length>0&&rays.length<=128&&
-    rays.every(r=>r&&key(r.id)&&point(r.end)&&range(r.radius)),'原图星图的局部几何无效。');
+    rays.every(r=>r&&key(r.id)&&point(r.end)&&range(r.radius)),'Invalid local source star geometry.');
   return {...empty,star,rays:rays.map(r=>({...r,distance:null}))};
 }
 
 function inputModel(r:LbsnAnonymizationRecord,o:Options):Model {
   if(r.variant==='degree'){
     const [lo,hi]=o.degreeDomain;
-    checks(pairDomain(o.degreeDomain)&&positive(o.maxRadius)&&['radius','area'].includes(o.degreeScale),'节点度显示比例尺无效。');
+    checks(pairDomain(o.degreeDomain)&&positive(o.maxRadius)&&['radius','area'].includes(o.degreeScale),'Invalid node degree display scale.');
     const {originalDegree:before,anonymizedDegree:after}=r;
     const amount=(v:number|null)=>v===null||Number.isInteger(v)&&v>=lo&&v<=hi;
-    checks(amount(before)&&amount(after),'节点度必须为显式域内的非负整数。');
+    checks(amount(before)&&amount(after),'Node degree must be a nonnegative integer within the specified domain.');
     const unknown=[...(before===null?['originalDegree']:[]),...(after===null?['anonymizedDegree']:[])];
     const rise=before!==null&&after!==null&&after>before;
     const change=unknown.length?'unknown':rise?'increase':before===after?'unchanged':'decrease';
@@ -86,19 +86,19 @@ function inputModel(r:LbsnAnonymizationRecord,o:Options):Model {
     const post=after===null||after===0||before===after?[]:[part(after,'anonymized-degree',before===null?'none':white)];
     return {...empty,change,unknown,circles:rise?[...post,...pre]:[...pre,...post]};
   }
-  checks(positive(o.pixelsPerDistance),'位移比例尺无效。');
+  checks(positive(o.pixelsPerDistance),'Invalid displacement scale.');
   const star={center:o.center,centerRadius:[3.4,3.4] as const,
     lineColor:gray,anonymizedColor:'#e917e9',originalColor:blue,lineWidth:1.25,pointStrokeWidth:1.15};
   const list=r.points;
   checks(list===null||Array.isArray(list)&&list.length<=128&&list.every(p=>p&&key(p.id)&&(p.offset===null||point(p.offset)))&&
-    new Set(list.map(p=>p.id)).size===list.length,'位移须为唯一标识与局部二维坐标。');
+    new Set(list.map(p=>p.id)).size===list.length,'Displacements require unique IDs and local planar coordinates.');
   if(list===null)return {...empty,star,unknown:['points']};
   const unknown:string[]=[],rays:Model['rays'][number][]=[];
   for(const p of list){
     if(p.offset===null){unknown.push('offset:'+p.id);continue;}
     const [x,y]=p.offset,k=o.pixelsPerDistance;
     const end=[o.center[0]+k*x,o.center[1]-k*y] as const;
-    checks(point(end),'位移超出画布坐标表示范围。');
+    checks(point(end),'Displacement exceeds canvas coordinate range.');
     rays.push({id:p.id,end,radius:[2.5,2.5],distance:Math.hypot(x,y)});
   }
   return {...empty,star,rays,unknown};
@@ -107,15 +107,15 @@ function inputModel(r:LbsnAnonymizationRecord,o:Options):Model {
 const pairDomain=(p:Point)=>point(p)&&p[0]===0&&positive(p[1]);
 
 export function lbsnAnonymizationGeometry(d:LbsnAnonymizationInput) {
-  checks(d&&(d.inputKind==='display-proxy'||d.inputKind==='record'),'请选择原图显示或新记录。');
+  checks(d&&(d.inputKind==='display-proxy'||d.inputKind==='record'),'Choose the source display or a new record.');
   const frame=d.inputKind==='record'?d.options?.frame:d.display?.frame;
   const variant:Variant=d.inputKind==='record'?d.record?.variant:d.display?.variant;
-  checks(frame&&range(frame)&&(variant==='degree'||variant==='displacement'),'图元画框或类型无效。');
+  checks(frame&&range(frame)&&(variant==='degree'||variant==='displacement'),'Invalid mark frame or type.');
   if(d.inputKind==='record'){
-    checks(d.options&&point(d.options.center),'中心位置无效。');
+    checks(d.options&&point(d.options.center),'Invalid center position.');
     return {...inputModel(d.record,d.options),context:context(),inputKind:d.inputKind,frame,variant,background:safeBackground};
   }
-  checks(d.record===null&&rgb(d.display.background),'原窗记录只允许可观察的显示输入。');
+  checks(d.record===null&&rgb(d.display.background),'Source records permit only observable display inputs.');
   return {...original(d.display),context:context(d.display.context),inputKind:d.inputKind,frame,variant,background:d.display.background};
 }
 const safeBackground='#ffffff';

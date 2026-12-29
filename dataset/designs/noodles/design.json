@@ -1,0 +1,444 @@
+{
+  "designId": "noodles",
+  "description": {
+    "label": "Ensemble deviation · Graded disks",
+    "checkedComponent": "NoodlesGlyph.vue",
+    "verifiedInstances": 5,
+    "semantics": {
+      "summary": "A graded uncertainty disk shows deviations among ensemble forecast members at one grid point. Disk radius encodes absolute deviation from the ensemble mean and color encodes deviation rank.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Ensemble member values of a given meteorological variable at one grid point. Five windows in the review illustrate successive stages of constructing the same disk from the outside in."
+      },
+      "fields": {
+        "data.display.layersLargestFirst[].fill": {
+          "evidence": "observed",
+          "meaning": "Observed display color of the corresponding layer in the source. The measured color steps differ from the paper's formula. The original software's color mapping details and the reason for the discrepancy are unknown.",
+          "unit": "RGB color"
+        },
+        "data.display.layersLargestFirst[].rank": {
+          "evidence": "observed",
+          "meaning": "Ensemble rank of an identifiable display layer. Left empty when only the outer envelope is visible and its rank cannot be assigned.",
+          "unit": null
+        },
+        "data.display.layersLargestFirst[].rx": {
+          "evidence": "observed",
+          "meaning": "Horizontal layer radius measured from the source figure.",
+          "unit": "Source layout pixels"
+        },
+        "data.display.layersLargestFirst[].ry": {
+          "evidence": "observed",
+          "meaning": "Vertical layer radius measured from the source figure.",
+          "unit": "Source layout pixels"
+        },
+        "data.display.observedStageCutoff": {
+          "evidence": "observed",
+          "meaning": "Number of outer layers directly evidenced in the construction example. The exact layer counts drawn in the finished disk and final frame are unspecified.",
+          "unit": "Layers"
+        },
+        "data.display.rankRadiiXY[]": {
+          "evidence": "observed",
+          "meaning": "Horizontal and vertical display radii stored by deviation rank. Entries for indistinguishable, cropped or occluded ranks remain empty.",
+          "unit": "Source layout pixels"
+        },
+        "data.display.reportedMemberCount": {
+          "evidence": "paper",
+          "meaning": "The original study reports 18 ensemble members. The number of individually distinguishable layer colors in the source window is recorded separately.",
+          "unit": "Count"
+        },
+        "data.display.stagePresentation.connectors[]": {
+          "evidence": "observed",
+          "meaning": "White arrows or ellipsis marks and their positions in the original construction example.",
+          "unit": "Source layout pixels"
+        },
+        "data.display.stagePresentation.rim.semiAxes": {
+          "evidence": "observed",
+          "meaning": "Horizontal and vertical semiaxes of the visible outer rim in the original construction example, recorded as independent measurements of that rim in the figure.",
+          "unit": "Source layout pixels"
+        },
+        "data.layout.spacing": {
+          "evidence": "paper",
+          "meaning": "Disk spacing g in the formula serves as a common scale for the radii. The source layout has its own display coordinates. Its original spacing calibration is unknown.",
+          "unit": "Layout units"
+        },
+        "data.options.globalMaxDeviation": {
+          "evidence": "paper",
+          "meaning": "Maximum absolute deviation Dm shared across a batch for the same meteorological variable. An unknown domain and a known zero deviation are handled separately.",
+          "unit": null
+        },
+        "data.options.outerRankLimit": {
+          "evidence": "implementation",
+          "meaning": "Number of outermost layers to show for a new record. Color grades still use ranks in the full ensemble.",
+          "unit": "Layers"
+        },
+        "data.options.rankShadeDivisor": {
+          "evidence": "implementation",
+          "meaning": "Color scale denominator for new data. Defaults to the member count minus one. A single member uses the designated starting color.",
+          "unit": "Dimensionless"
+        },
+        "data.record.id": {
+          "evidence": "implementation",
+          "meaning": "Ensemble record identifier supplied by the caller. The grid point and time in the source are unknown.",
+          "unit": null
+        },
+        "data.record.values[]": {
+          "evidence": "paper",
+          "meaning": "Member values of the same meteorological variable at one grid point. Units depend on the variable. The source figure gives neither these values nor their units.",
+          "unit": null
+        },
+        "data.style.highColor": {
+          "evidence": "implementation",
+          "meaning": "Color endpoint for the highest rank in new data.",
+          "unit": "RGB color"
+        },
+        "data.style.lowColor": {
+          "evidence": "implementation",
+          "meaning": "Color endpoint for the lowest rank in new data.",
+          "unit": "RGB color"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Concentric disk radii",
+          "evidence": "paper",
+          "fields": [
+            "data.record.values[]",
+            "data.options.globalMaxDeviation",
+            "data.layout.spacing"
+          ],
+          "mapping": "Compute the ensemble arithmetic mean M, then sort absolute deviations |ei−M| in ascending order. The radius at rank i is g×Di/(2×Dm). All locations share Dm for the meteorological variable."
+        },
+        {
+          "channel": "Deviation rank color",
+          "evidence": "paper",
+          "fields": [
+            "data.record.values[]"
+          ],
+          "mapping": "The paper uses (i−1)/17 for its 18-member color scale. Larger disks are lighter and smaller disks darker."
+        },
+        {
+          "channel": "Rank color for new records",
+          "evidence": "implementation",
+          "fields": [
+            "data.record.values[]",
+            "data.options.rankShadeDivisor",
+            "data.style.lowColor",
+            "data.style.highColor"
+          ],
+          "mapping": "Divide rank minus one by the specified denominator to get the mixing fraction, then interpolate between the two supplied RGB endpoints."
+        },
+        {
+          "channel": "Visible disk layers stacked from largest to smallest",
+          "evidence": "implementation",
+          "fields": [
+            "data.options.outerRankLimit",
+            "data.display.observedStageCutoff"
+          ],
+          "mapping": "Draw the largest disk first, overlaying successive disks in descending radius order. Construction stages show only the outer layers evidenced at that point. The display cutoff changes the layer count while the color scale for the full ranking stays fixed."
+        },
+        {
+          "channel": "Layer boundaries and display colors in the fixed source window",
+          "evidence": "observed",
+          "fields": [
+            "data.display.rankRadiiXY[]",
+            "data.display.layersLargestFirst[].rank",
+            "data.display.layersLargestFirst[].rx",
+            "data.display.layersLargestFirst[].ry",
+            "data.display.layersLargestFirst[].fill"
+          ],
+          "mapping": "Source mode uses the observed horizontal and vertical radii and individual layer colors. Both display radii are retained when the image is slightly stretched. The underlying physical quantities and original values of invisible layers remain unknown."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The construction diagram explains the stacking order and omitted intermediate steps.",
+          "role": "White arrows and ellipsis"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "These are display features of the figure. The visible outer edge is verified independently. Colors of clearly identifiable ranks have separate observations.",
+          "role": "Outer edge, antialiasing and original page background"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "The white circle and letter are part of the review layout and obscure part of the first construction stage.",
+          "role": "Circular panel label a in the review"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Noodles: A Tool for Visualization of Numerical Weather Model Ensemble Uncertainty",
+          "page": 4,
+          "figure": 5
+        },
+        {
+          "paper": "Visualization and Visual Analysis of Ensemble Data: A Survey",
+          "page": 6,
+          "figure": 7
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "noodles",
+        "propsType": "{ record: { \"id\": \"new-ensemble-8\"; \"values\": Array<number | null> | null } | null; context: { parameters: { \"globalMaxDeviation\": number | null; \"rankShadeDivisor\": number | null; \"outerRankLimit\": number | null } }; options: { \"frame\": Array<number>; \"center\": Array<number>; \"spacing\": number; \"colors\": { \"background\": string; \"rankLow\": string; \"rankHigh\": string }; \"projectionX\": number } }",
+        "fixedOptions": {
+          "frame": [
+            320,
+            320
+          ],
+          "center": [
+            160,
+            160
+          ],
+          "spacing": 280,
+          "colors": {
+            "background": "#000000",
+            "rankLow": "#0000ff",
+            "rankHigh": "#ffffff"
+          },
+          "projectionX": 0.833684
+        },
+        "example": {
+          "record": {
+            "id": "new-ensemble-8",
+            "values": [
+              -5,
+              -3.6,
+              -2.8,
+              -2,
+              -1.4,
+              -0.75,
+              -0.5,
+              -0.25,
+              0.2,
+              0.44,
+              0.68,
+              0.9,
+              1.45,
+              2.1,
+              2.8,
+              3.5,
+              4.25,
+              5
+            ]
+          },
+          "context": {
+            "parameters": {
+              "globalMaxDeviation": 10,
+              "rankShadeDivisor": 18,
+              "outerRankLimit": null
+            }
+          }
+        },
+        "domain": {
+          "constraints": "Synthetic member values lie in [-5, 5]. When supplied, shared maximum deviation is in [10, 20], bounding all valid known local absolute deviations. Outer ring count cannot exceed known member array length. The color denominator is 17–30 or derived from member count.",
+          "fields": {
+            "record": {
+              "fields": {
+                "id": {
+                  "type": "enum",
+                  "values": [
+                    "new-ensemble-8"
+                  ]
+                },
+                "values": {
+                  "items": {
+                    "max": 5,
+                    "min": -5,
+                    "nullable": true,
+                    "type": "number"
+                  },
+                  "maxItems": 18,
+                  "minItems": 0,
+                  "nullable": true,
+                  "type": "array"
+                }
+              },
+              "nullable": true,
+              "type": "object"
+            },
+            "context": {
+              "type": "object",
+              "fields": {
+                "parameters": {
+                  "fields": {
+                    "globalMaxDeviation": {
+                      "max": 20,
+                      "min": 10,
+                      "nullable": true,
+                      "type": "number"
+                    },
+                    "outerRankLimit": {
+                      "max": 18,
+                      "min": 0,
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "rankShadeDivisor": {
+                      "max": 30,
+                      "min": 17,
+                      "nullable": true,
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "referenceGuard": "noodles",
+          "states": {
+            "empty": "An empty member list gives empty.",
+            "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+            "null": "Omit the statistical disc for unknown members or nonzero deviation without a common scale.",
+            "zero": "All-zero deviations collapse the disc. Compute the denominator by the existing rule."
+          }
+        },
+        "fields": {
+          "context.parameters": {
+            "meaning": "Shared maximum deviation, color denominator and optional outer ring count.",
+            "unit": "Deviation, rank differences and counts"
+          },
+          "record": {
+            "meaning": "Member values for one attribute with null for unknown entries.",
+            "unit": "Common attribute units, illustrative here"
+          }
+        },
+        "encoding": "Draw the graded uncertainty glyph for an ensemble forecast at one location in Fig. 7(a). Compute the arithmetic mean of all known members, rank absolute deviations in ascending order and set concentric disk radii to r=g×Dᵢ/(2×Dₘ). Dₘ is the maximum absolute deviation shared across locations and must be at least as large as every deviation in this ensemble. Draw larger, lighter disks first and overlay smaller, darker disks. The color denominator and number of outer rings retained are fixed rendering parameters. The public example uses synthetic values and shows only complete disks and a fixed black background. Printed labels, gray-white construction arrows and dotted separators lie outside the reviewed source rectangle. For the source display use a fixed black 320×320 viewport with center (160,160) and g equal to 280. Apply a common horizontal scale about the center to all statistical disks in the final rendering, using the horizontal-to-vertical ratio 0.833684 measured in the final stage of the figure. Fix the color scale from blue to white. Synthetic member values, ranks and the shared scale serve only to verify the mapping. Original member data and absolute units are unknown.\nThe following rendering rules take precedence over the summary. The full-frame solid background of the original figure is for display only. Leave the base of the submitted canvas transparent. Retain local fills, outlines and state-encoding marks, including their white portions. The public example uses viewBox 0 0 320 320. Apply any specified data-dependent frame expansion."
+      },
+      "domain": {
+        "fields": {
+          "record": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "enum",
+                "values": [
+                  "new-ensemble-8"
+                ]
+              },
+              "values": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 18,
+                "items": {
+                  "type": "number",
+                  "min": -5,
+                  "max": 5,
+                  "nullable": true
+                },
+                "nullable": true
+              }
+            },
+            "nullable": true
+          },
+          "options": {
+            "type": "object",
+            "fields": {
+              "globalMaxDeviation": {
+                "type": "number",
+                "min": 10,
+                "max": 20,
+                "nullable": true
+              },
+              "rankShadeDivisor": {
+                "type": "integer",
+                "min": 17,
+                "max": 30,
+                "nullable": true
+              },
+              "outerRankLimit": {
+                "type": "integer",
+                "min": 0,
+                "max": 18,
+                "nullable": true
+              }
+            }
+          }
+        },
+        "constraints": "Synthetic member values lie in [-5, 5]. When supplied, shared maximum deviation is in [10, 20], bounding all valid known local absolute deviations. Outer ring count cannot exceed known member array length. The color denominator is 17–30 or derived from member count.",
+        "states": {
+          "zero": "All-zero deviations collapse the disc. Compute the denominator by the existing rule.",
+          "null": "Omit the statistical disc for unknown members or nonzero deviation without a common scale.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "An empty member list gives empty."
+        },
+        "referenceGuard": "noodles"
+      },
+      "reference": {
+        "frozenAnchor": "cad7aa6d8b6a-p006-51573d6747:1",
+        "referenceSource": {
+          "id": "cad7aa6d8b6a-p006-51573d6747:5",
+          "paper": "Visualization and Visual Analysis of Ensemble Data: A Survey",
+          "page": 6,
+          "figure": 7,
+          "panel": "a, final construction stage"
+        },
+        "referenceRectangle": [
+          205,
+          17,
+          249,
+          70
+        ],
+        "bundle": "bundles/f44c6ab9c678e4a642549272f2679a8b5e8183d9060a5b4e29d1fcc58502425f.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "noodles",
+          "style": {
+            "data": {
+              "layout": {
+                "frame": [
+                  320,
+                  320
+                ],
+                "center": [
+                  160,
+                  160
+                ],
+                "spacing": 240
+              },
+              "style": {
+                "background": "#000000",
+                "lowColor": "#0000ff",
+                "highColor": "#ffffff"
+              },
+              "inputKind": "record",
+              "display": null,
+              "sourceViewport": null
+            }
+          },
+          "options": {
+            "frame": [
+              320,
+              320
+            ],
+            "center": [
+              160,
+              160
+            ],
+            "spacing": 280,
+            "colors": {
+              "background": "#000000",
+              "rankLow": "#0000ff",
+              "rankHigh": "#ffffff"
+            },
+            "projectionX": 0.833684
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "f4e2c677f7a926702a553112966bc13dd5fd7fd34f233e391365a106f71f8cc3",
+        "imageSHA256": "0c33d69208de6dca1799bf2088ecdfdfce2f3c762670661d4e625ecc1197181f",
+        "recordKeys": [
+          "record",
+          "options"
+        ]
+      }
+    }
+  }
+}

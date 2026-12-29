@@ -97,9 +97,9 @@ function rgb(value: unknown): value is string {
 function checkFrame(data: ModalCellData) {
   requireValid(Array.isArray(data.frame) && data.frame.length === 2 &&
     Number.isFinite(data.frame[0]) && Number.isFinite(data.frame[1]) &&
-    data.frame[0] > 0 && data.frame[1] > 0, '画框须为有限正宽高');
+    data.frame[0] > 0 && data.frame[1] > 0, 'Frame dimensions must be finite and positive');
   requireValid(Array.isArray(data.center) && data.center.length === 2 &&
-    Number.isFinite(data.center[0]) && Number.isFinite(data.center[1]), '中心须为有限坐标');
+    Number.isFinite(data.center[0]) && Number.isFinite(data.center[1]), 'Center coordinates must be finite');
 }
 
 function checkOptions(options: ModalCellOptions) {
@@ -107,21 +107,21 @@ function checkOptions(options: ModalCellOptions) {
     maxTotal, areaPerTrip, lengthPerTrip, startAngle, circleRingRadius, detailBaseRadius, radialGap, barWidth,
     modeIds, modeColors, secondarySaturation, remainingColor,
   } = options;
-  requireValid(Number.isSafeInteger(maxTotal) && maxTotal > 0, 'maxTotal 须为正安全整数');
+  requireValid(Number.isSafeInteger(maxTotal) && maxTotal > 0, 'maxTotal must be a positive safe integer');
   requireValid(Number.isFinite(areaPerTrip) && areaPerTrip / Math.PI > 0 &&
-    Number.isFinite(maxTotal * areaPerTrip), 'areaPerTrip 须提供有限正面积尺度');
+    Number.isFinite(maxTotal * areaPerTrip), 'areaPerTrip must be a finite positive area scale');
   requireValid(Number.isFinite(lengthPerTrip) && lengthPerTrip > 0 &&
-    Number.isFinite(maxTotal * lengthPerTrip), 'lengthPerTrip 须提供有限正长度尺度');
-  requireValid(Number.isFinite(startAngle), 'startAngle 须为有限角度');
+    Number.isFinite(maxTotal * lengthPerTrip), 'lengthPerTrip must be a finite positive length scale');
+  requireValid(Number.isFinite(startAngle), 'startAngle must be finite');
   requireValid([circleRingRadius, detailBaseRadius, radialGap].every(value => Number.isFinite(value) && value >= 0),
-    '布局半径和径向间隙须为有限非负数');
-  requireValid(Number.isFinite(barWidth) && barWidth / 2 > 0, 'barWidth 须为有限正宽度');
+    'Layout radius and radial gap must be finite and nonnegative');
+  requireValid(Number.isFinite(barWidth) && barWidth / 2 > 0, 'barWidth must be finite and positive');
   requireValid(Array.isArray(modeIds) && modeIds.length === 3 && name(modeIds[0]) && name(modeIds[1]) &&
-    name(modeIds[2]) && new Set(modeIds).size === 3, '须指定三个非空且唯一的 modeIds');
+    name(modeIds[2]) && new Set(modeIds).size === 3, 'Specify three unique nonempty modeIds');
   requireValid(Array.isArray(modeColors) && modeColors.length === 3 && rgb(modeColors[0]) && rgb(modeColors[1]) &&
-    rgb(modeColors[2]) && rgb(remainingColor), '须指定六位十六进制 RGB 色');
+    rgb(modeColors[2]) && rgb(remainingColor), 'Specify six-digit hexadecimal RGB colors');
   requireValid(Number.isFinite(secondarySaturation) && secondarySaturation >= 0 && secondarySaturation <= 1,
-    'secondarySaturation 须在 0 至 1 之间');
+    'secondarySaturation must lie between 0 and 1');
 }
 
 function validCircleExtent({ cx, cy, r }: ProxyCircle) {
@@ -143,13 +143,13 @@ function validBarExtent({ x1, y1, x2, y2, width }: ProxyBar) {
 function checkProxy(data: ModalCellData, model: ModalCellGeometry) {
   const { proxy, record, options, mode } = data;
   requireValid(record === null && options === null && objectValue(proxy) &&
-    Array.isArray(proxy.circles) && Array.isArray(proxy.bars), '显示代理须保留未知的原始记录和选项');
+    Array.isArray(proxy.circles) && Array.isArray(proxy.bars), 'Keep raw records and options unknown for display proxies');
   const ids = new Set<string>();
   for (const circle of proxy.circles) {
     requireValid(objectValue(circle) && name(circle.id) && !ids.has(circle.id) &&
       (circle.role === 'summary' || circle.role === 'flow' && mode !== 'bars') && rgb(circle.fill) &&
       Number.isFinite(circle.cx) && Number.isFinite(circle.cy) && Number.isFinite(circle.r) && validCircleExtent(circle),
-    '显示代理圆参数无效');
+    'Invalid proxy circle parameters');
     const { id, cx, cy, r, fill, role } = circle;
     ids.add(id);
     model.circles.push({ id, cx, cy, r, fill, role });
@@ -157,7 +157,7 @@ function checkProxy(data: ModalCellData, model: ModalCellGeometry) {
   for (const bar of proxy.bars) {
     requireValid(mode === 'bars' && objectValue(bar) && name(bar.id) && !ids.has(bar.id) && bar.role === 'flow' &&
       rgb(bar.stroke) && [bar.x1, bar.y1, bar.x2, bar.y2, bar.width].every(Number.isFinite) && validBarExtent(bar),
-    '显示代理线参数无效');
+    'Invalid proxy line parameters');
     const { id, x1, y1, x2, y2, stroke, width, role } = bar;
     ids.add(id);
     model.bars.push({ id, x1, y1, x2, y2, stroke, width, role });
@@ -166,22 +166,22 @@ function checkProxy(data: ModalCellData, model: ModalCellGeometry) {
 
 function safeSum(a: number, b: number) {
   const sum = a + b;
-  requireValid(Number.isSafeInteger(sum), '次数之和须为安全整数');
+  requireValid(Number.isSafeInteger(sum), 'The sum of counts must be a safe integer');
   return sum;
 }
 
 function recordTotals(flows: number[][][]) {
-  requireValid(Array.isArray(flows) && (flows.length === 0 || flows.length === 12), '次数矩阵须为空或有 12 个方向');
+  requireValid(Array.isArray(flows) && (flows.length === 0 || flows.length === 12), 'Count matrix must be empty or cover 12 directions');
   const modeTotals: Triplet<number> = [0, 0, 0];
   let total = 0;
   // Array iteration visits empty slots so partial data is rejected.
   for (const direction of flows) {
-    requireValid(Array.isArray(direction) && direction.length === 3, '各方向须有 3 个距离段的次数');
+    requireValid(Array.isArray(direction) && direction.length === 3, 'Each direction requires counts for 3 distance bins');
     for (const distance of direction) {
-      requireValid(Array.isArray(distance) && distance.length === 3, '各距离段须有 3 个模式的次数');
+      requireValid(Array.isArray(distance) && distance.length === 3, 'Each distance bin requires counts for 3 modes');
       for (const index of [0, 1, 2] as const) {
         const count = distance[index];
-        requireValid(Number.isSafeInteger(count) && count >= 0, '次数须为非负安全整数');
+        requireValid(Number.isSafeInteger(count) && count >= 0, 'Counts must be nonnegative safe integers');
         modeTotals[index] = safeSum(modeTotals[index], count);
         total = safeSum(total, count);
       }
@@ -216,7 +216,7 @@ function addNestedCircles(
     if (count === 0) break;
     const color = options.modeColors[modeIndex]!;
     const r = radius(cumulative, options);
-    requireValid(r < previousRadius, '嵌套圆之间的面积差超出数值精度');
+    requireValid(r < previousRadius, 'Nested circle area difference exceeds numeric precision');
     const fill = index === 0 ? color : index === 1 ? dimColor(color, options.secondarySaturation) : options.remainingColor;
     model.circles.push({ id: `${id}-${index + 1}`, cx, cy, r, fill, role: direction === undefined ? 'summary' : 'flow',
       direction, rank: index + 1, count, modeId: options.modeIds[modeIndex] });
@@ -227,7 +227,7 @@ function addNestedCircles(
 
 function advance(radius: number, step: number) {
   const next = radius + step;
-  requireValid(Number.isFinite(next) && (step === 0 || next > radius), '径向位置超出数值精度');
+  requireValid(Number.isFinite(next) && (step === 0 || next > radius), 'Radial position exceeds numeric precision');
   return next;
 }
 
@@ -248,7 +248,7 @@ function rawViewBox(data: ModalCellData, options: ModalCellOptions): ViewBox {
   const height = bottom - top;
   requireValid(Number.isFinite(width) && Number.isFinite(height) &&
     cx - extent < cx && cx + extent > cx && cy - extent < cy && cy + extent > cy,
-  '原始记录画框超出数值范围');
+  'Raw record frame exceeds numeric range');
   return [left, top, width, height];
 }
 
@@ -284,7 +284,7 @@ function addDirection(
       const start = polar(...center, edge, angle);
       edge = advance(edge, count * options.lengthPerTrip);
       const end = polar(...center, edge, angle);
-      requireValid(start.x !== end.x || start.y !== end.y, '线段长度超出坐标精度');
+      requireValid(start.x !== end.x || start.y !== end.y, 'Segment length exceeds coordinate precision');
       model.bars.push({ ...mark, x1: start.x, y1: start.y, x2: end.x, y2: end.y, stroke: color, width: options.barWidth });
     }
   }
@@ -292,10 +292,10 @@ function addDirection(
 
 export function modalCellGeometry(data: ModalCellData): ModalCellGeometry {
   requireValid(data && (data.inputKind === 'display-proxy' || data.inputKind === 'record') &&
-    (data.mode === 'embedded' || data.mode === 'circles' || data.mode === 'bars'), '输入类型或模式无效');
+    (data.mode === 'embedded' || data.mode === 'circles' || data.mode === 'bars'), 'Invalid input type or mode');
   checkFrame(data);
   const { softness = 0 } = data;
-  requireValid(Number.isFinite(softness) && softness >= 0 && softness <= 2, 'softness 须在 0 至 2 之间');
+  requireValid(Number.isFinite(softness) && softness >= 0 && softness <= 2, 'softness must lie between 0 and 2');
   const model: ModalCellGeometry = {
     viewBox: [0, 0, ...data.frame], mode: data.mode, softness: 0, state: 'unknown', recordId: null,
     summary: { total: null, modeTotals: null }, circles: [], bars: [],
@@ -308,24 +308,24 @@ export function modalCellGeometry(data: ModalCellData): ModalCellGeometry {
   }
 
   const { record, options } = data;
-  requireValid(record === null || objectValue(record) && name(record.id), '原始记录须为带 id 的对象或 null');
-  requireValid(options === null || objectValue(options), '原始选项须为对象或 null');
+  requireValid(record === null || objectValue(record) && name(record.id), 'Raw record must be an object with id or null');
+  requireValid(options === null || objectValue(options), 'Raw options must be an object or null');
   if (options !== null) {
     checkOptions(options);
     model.viewBox = rawViewBox(data, options);
   }
   model.recordId = record?.id ?? null;
   if (record === null || record.flows === null) return model;
-  requireValid(options !== null, '已有次数须指定共用尺度选项');
+  requireValid(options !== null, 'Known counts need shared scale options');
   const totals = recordTotals(record.flows);
-  requireValid(totals.total <= options.maxTotal, '次数总量超过 maxTotal');
+  requireValid(totals.total <= options.maxTotal, 'Total count exceeds maxTotal');
   model.summary = totals;
   model.state = record.flows.length === 0 ? 'empty' : totals.total === 0 ? 'zero' : 'known';
   if (totals.total === 0) return model;
 
   addNestedCircles(model, 'summary', ...data.center, totals.modeTotals, options);
   for (const [direction, ranges] of record.flows.entries()) addDirection(model, data.center, ranges, direction, options);
-  requireValid(model.circles.every(validCircleExtent), '圆半径超出坐标精度');
+  requireValid(model.circles.every(validCircleExtent), 'Radius exceeds coordinate precision');
   return model;
 }
 

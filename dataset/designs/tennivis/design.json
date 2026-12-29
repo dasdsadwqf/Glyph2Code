@@ -1,0 +1,515 @@
+{
+  "designId": "tennivis",
+  "description": {
+    "label": "TenniVis · Point outcome",
+    "checkedComponent": "TennisOutcomeGlyph.vue",
+    "verifiedInstances": 13,
+    "semantics": {
+      "summary": "Show who won a tennis point, how it ended, duration ticks and serve information.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One completed tennis point in a Fish Grid or Pie Meter."
+      },
+      "fields": {
+        "pointWinner": {
+          "evidence": "paper",
+          "meaning": "The winner is player 1 or player 2. Published values are verified against visible hue.",
+          "unit": null
+        },
+        "outcome": {
+          "evidence": "paper",
+          "meaning": "Point outcome. a denotes an ace, w a winner, f a forced error, u an unforced error and d a double fault.",
+          "unit": null
+        },
+        "tickCount": {
+          "evidence": "observed",
+          "meaning": "Number of white time ticks distinguishable in the source, used only as a display proxy.",
+          "unit": "Ticks"
+        },
+        "record.durationSeconds": {
+          "evidence": "paper",
+          "meaning": "Actual point duration in seconds for new records. Original durations in Fig. 5 are unknown.",
+          "unit": "s"
+        },
+        "options.tickSeconds": {
+          "evidence": "implementation",
+          "meaning": "Generation mode explicitly records seconds per tick. The paper's example uses 5 seconds per tick.",
+          "unit": "s"
+        },
+        "serveAttempt": {
+          "evidence": "observed",
+          "meaning": "First or second serve inferred from a solid black or hollow white triangle in the source.",
+          "unit": null
+        },
+        "serveSide": {
+          "evidence": "observed",
+          "meaning": "Ad or deuce court inferred from the left or right triangle position.",
+          "unit": null
+        },
+        "record.serveAttempt": {
+          "evidence": "paper",
+          "meaning": "First or second serve in the original point-by-point service record. Only the visible encoding is retained in print.",
+          "unit": null
+        },
+        "record.serveSide": {
+          "evidence": "paper",
+          "meaning": "Left ad court or right deuce court in the original point-by-point service record.",
+          "unit": null
+        },
+        "zoom": {
+          "evidence": "paper",
+          "meaning": "Three semantic zoom levels. Low shows the winner and hollow or solid fill, medium adds the outcome letter and high adds duration and serve details.",
+          "unit": null
+        },
+        "serveDisplay": {
+          "evidence": "observed",
+          "meaning": "Positions and optical stroke widths of the two visible black second-serve edge segments in source windows 3 and 5. For display comparison only.",
+          "unit": "px"
+        },
+        "printProfile": {
+          "evidence": "observed",
+          "meaning": "Fig. 5 print calibration, including second-serve corner edges, ticks, letterforms and circle geometry in certain windows. Thin rings in windows 1 and 10 use radii, ring edge ink colors and second-serve marker cross sections measured in several directions. Lengths use pixels in the frozen 48×48 working frame.",
+          "unit": "px"
+        }
+      },
+      "encodings": [
+        {
+          "fields": [
+            "pointWinner"
+          ],
+          "channel": "Disk hue",
+          "evidence": "paper",
+          "mapping": "Green means player 1 wins the point and red means player 2 wins."
+        },
+        {
+          "fields": [
+            "outcome",
+            "zoom"
+          ],
+          "channel": "Hollow or solid disk and letter",
+          "evidence": "paper",
+          "mapping": "Aces, winners and forced errors use solid disks. Unforced errors and double faults use hollow circles. Medium and high levels show the corresponding letters."
+        },
+        {
+          "fields": [
+            "tickCount",
+            "record.durationSeconds",
+            "options.tickSeconds",
+            "zoom"
+          ],
+          "channel": "White ticks around the circle",
+          "evidence": "paper",
+          "mapping": "The high level shows ticks. The paper uses 5 seconds per tick. For new records calculate full intervals from the supplied seconds and step size. Retain the visible tick count for source images."
+        },
+        {
+          "fields": [
+            "serveAttempt",
+            "record.serveAttempt",
+            "zoom"
+          ],
+          "channel": "Triangle fill",
+          "evidence": "paper",
+          "mapping": "At the highest level a solid black triangle marks a first serve and a white triangle outlined in black a second serve."
+        },
+        {
+          "fields": [
+            "serveSide",
+            "record.serveSide",
+            "zoom"
+          ],
+          "channel": "Left or right triangle position",
+          "evidence": "paper",
+          "mapping": "Left denotes the ad court and right the deuce court."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "role": "Fish Grid diamond cell background, score and neighboring points",
+          "evidence": "paper",
+          "meaning": "These elements provide multi-point context. Diamond cell position indicates score situation or order. Background color is part of the score situation encoding."
+        },
+        {
+          "role": "Position and optical width of the thin black second-serve edge",
+          "evidence": "observed",
+          "meaning": "Appearance calibration for printed windows 3 and 5. No additional tennis fields are introduced."
+        },
+        {
+          "role": "Thin printed strokes, edges of outcome letters and local optical colors",
+          "evidence": "observed",
+          "meaning": "Display differences arise from published screenshots and page scaling. New actual records still use winner, outcome, duration, serve number and service court."
+        }
+      ],
+      "sources": [
+        {
+          "paper": "TenniVis: Visualization for Tennis Match Analysis",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "c91743beaac18047d8983a6aa2b9691baee6ea76a7380f0414064bc198b5b962"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tennivis",
+        "options": {
+          "tickSeconds": 5,
+          "tickStep": 30
+        },
+        "example": {
+          "present": true,
+          "pointWinner": 2,
+          "outcome": "forced",
+          "durationSeconds": 19,
+          "serveAttempt": 2,
+          "serveSide": "deuce"
+        },
+        "encoding": "Summarize the winner, outcome type, duration, serving side and serve number of one tennis rally.\nShow the rally geometry only for present=true. For false leave the entire glyph empty.\nUse green #008000 for player 1 and red #ff0000 for player 2. Fall back to the outline color if the player is unknown.\nThe center letters a/w/f/u/d denote five outcomes. Fill the first three with the player color. Leave the last two white with a colored border.\nAdd one tick per full 5 seconds, starting at −90° and proceeding clockwise every 30°.\nFill the first-serve triangle black. Leave the second-serve triangle white with its outline.\nPlace ad at the lower left of the circle and deuce at lower right.\nUse a 48 × 48 SVG, center near (24.047,24.535) and radius about 13.944. Generate new records with the fixed relative dimensions of the letters, ring, ticks and corner marks. Reserve the optical replica style for comparison to the original image.\nThe following rendering rules take precedence over the summary. Express tickInner, tickWidth, ringWidth, triangleWidth, fontRatio and fontBaseline as multiples of the radius. Display ? for unknown duration without substituting 0 seconds. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[24.047438,24.535031],\"radius\":13.944244,\"tickInner\":0.74,\"tickWidth\":0.11,\"ringWidth\":0.15,\"triangleWidth\":0.065,\"fontRatio\":1.25,\"fontBaseline\":0.52,\"palette\":{\"one\":\"#008000\",\"two\":\"#ff0000\",\"background\":\"#ffffff\",\"outline\":\"#111111\"},\"fontWeight\":700}. The public example uses viewBox 0 0 48 48. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"present\": true | false; \"pointWinner\": 1 | 2 | null; \"outcome\": \"ace\" | \"winner\" | \"forced\" | \"unforced\" | \"double\" | null; \"durationSeconds\": number | null; \"serveAttempt\": 1 | 2 | null; \"serveSide\": \"ad\" | \"deuce\" | null } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { present: boolean; pointWinner: 1 | 2 | null; outcome: 'ace' | 'winner' | 'forced' | 'unforced' | 'double' | null; durationSeconds: number | null; serveAttempt: 1 | 2 | null; serveSide: 'ad' | 'deuce' | null }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use a fixed high semantic zoom level exposing all channels. Duration spans 0–60 seconds with 12 slots per turn. present=false denotes an empty slot, ignoring the other parameters. Actual rallies may have unknown fields. Tests retain explicit empty slots and complete visible rallies.\",\"fields\":{\"durationSeconds\":{\"max\":60,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"outcome\":{\"type\":\"enum\",\"values\":[\"ace\",\"winner\",\"forced\",\"unforced\",\"double\",null]},\"pointWinner\":{\"type\":\"enum\",\"values\":[1,2,null]},\"present\":{\"type\":\"enum\",\"values\":[true,false]},\"serveAttempt\":{\"type\":\"enum\",\"values\":[1,2,null]},\"serveSide\":{\"type\":\"enum\",\"values\":[\"ad\",\"deuce\",null]}},\"states\":{\"empty\":\"present=false explicitly denotes an empty slot. Reject empty records.\",\"missing\":\"Reject omitted required fields. Use explicit permitted states for unknowns.\",\"null\":\"Player, outcome, duration and serve fields may independently be unknown. Show default marks in those positions. present cannot be null.\",\"zero\":\"Duration 0 gives no white ticks. Categories 1 and 2 exclude numeric 0.\"}},\"fields\":{\"durationSeconds\":{\"meaning\":\"Elapsed time from start to end of a point.\",\"unit\":\"Seconds\"},\"outcome\":{\"meaning\":\"How the rally ended.\",\"unit\":\"Category\"},\"pointWinner\":{\"meaning\":\"Player winning the point.\",\"unit\":\"Position category 1 or 2\"},\"present\":{\"meaning\":\"Whether a rally occurred in this grid slot.\",\"unit\":\"Boolean\"},\"serveAttempt\":{\"meaning\":\"Number of the valid serve in this rally.\",\"unit\":\"First or second serve\"},\"serveSide\":{\"meaning\":\"Serving side.\",\"unit\":\"ad or deuce\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "present": {
+            "type": "enum",
+            "values": [
+              true,
+              false
+            ]
+          },
+          "pointWinner": {
+            "type": "enum",
+            "values": [
+              1,
+              2,
+              null
+            ]
+          },
+          "outcome": {
+            "type": "enum",
+            "values": [
+              "ace",
+              "winner",
+              "forced",
+              "unforced",
+              "double",
+              null
+            ]
+          },
+          "durationSeconds": {
+            "type": "number",
+            "min": 0,
+            "max": 60,
+            "nullable": true
+          },
+          "serveAttempt": {
+            "type": "enum",
+            "values": [
+              1,
+              2,
+              null
+            ]
+          },
+          "serveSide": {
+            "type": "enum",
+            "values": [
+              "ad",
+              "deuce",
+              null
+            ]
+          }
+        },
+        "constraints": "Use a fixed high semantic zoom level exposing all channels. Duration spans 0–60 seconds with 12 slots per turn. present=false denotes an empty slot, ignoring the other parameters. Actual rallies may have unknown fields. Tests retain explicit empty slots and complete visible rallies.",
+        "states": {
+          "zero": "Duration 0 gives no white ticks. Categories 1 and 2 exclude numeric 0.",
+          "null": "Player, outcome, duration and serve fields may independently be unknown. Show default marks in those positions. present cannot be null.",
+          "missing": "Reject omitted required fields. Use explicit permitted states for unknowns.",
+          "empty": "present=false explicitly denotes an empty slot. Reject empty records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "c91743beaac1-p006-d2e0187c45:1",
+        "referenceSource": {
+          "id": "c91743beaac1-p006-d2e0187c45:1",
+          "paper": "TenniVis: Visualization for Tennis Match Analysis",
+          "page": 6,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          50,
+          85,
+          72,
+          107
+        ],
+        "bundle": "bundles/1c0c0867ab14e24c1790f80d1a699a39531512c0d233be87fe8a0544d704c824.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tennivis",
+          "style": {
+            "inputKind": "display-estimate",
+            "frame": [
+              48,
+              48
+            ],
+            "center": [
+              24.04743825859097,
+              24.535030875272668
+            ],
+            "radius": 13.944243912467238,
+            "aspect": 1,
+            "opacity": 1,
+            "pointWinner": 2,
+            "outcome": "unforced",
+            "tickCount": 3,
+            "serveAttempt": 2,
+            "serveSide": "deuce",
+            "zoom": 2,
+            "tickStep": 30,
+            "startAngle": -90,
+            "tickInner": 0.74,
+            "tickWidth": 0.11,
+            "ringWidth": 0.15,
+            "triangleWidth": 0.065,
+            "fontRatio": 1.25,
+            "fontBaseline": 0.52,
+            "palette": {
+              "one": "#008000",
+              "two": "#ff0000",
+              "background": "#ffffff",
+              "outline": "#111111"
+            },
+            "record": null,
+            "options": null,
+            "empty": false,
+            "fontWeight": 700,
+            "serveOutline": "#aaaaaa",
+            "printProfile": {
+              "basis": {
+                "frame": [
+                  48,
+                  48
+                ],
+                "center": [
+                  24.04743825859097,
+                  24.535030875272668
+                ],
+                "radius": 13.944243912467238,
+                "aspect": 1,
+                "opacity": 1,
+                "pointWinner": 2,
+                "outcome": "unforced",
+                "tickCount": 3,
+                "serveAttempt": 2,
+                "serveSide": "deuce",
+                "zoom": 2,
+                "tickStep": 30,
+                "startAngle": -90,
+                "tickInner": 0.74,
+                "tickWidth": 0.11,
+                "fontRatio": 1.25,
+                "fontBaseline": 0.52,
+                "fontWeight": 700,
+                "ringWidth": 0.15,
+                "triangleWidth": 0.065,
+                "palette": {
+                  "one": "#008000",
+                  "two": "#ff0000",
+                  "background": "#ffffff",
+                  "outline": "#111111"
+                }
+              },
+              "body": {
+                "center": [
+                  24.38982639932325,
+                  24.598093109785946
+                ],
+                "outer": 15.008535654475526,
+                "inner": 12.219642342096531,
+                "optics": {
+                  "whiteRadius": 14.019642342096532,
+                  "opacityByRadius": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      11.119642342096531,
+                      0.0117647058823529
+                    ],
+                    [
+                      11.394642342096532,
+                      0.01764705882352946
+                    ],
+                    [
+                      11.669642342096532,
+                      0.07450980392156858
+                    ],
+                    [
+                      11.944642342096532,
+                      0.2549019607843137
+                    ],
+                    [
+                      12.219642342096533,
+                      0.33333333333333337
+                    ],
+                    [
+                      12.494642342096533,
+                      0.6431372549019607
+                    ],
+                    [
+                      12.769642342096533,
+                      0.7803921568627451
+                    ],
+                    [
+                      13.044642342096534,
+                      0.903921568627451
+                    ],
+                    [
+                      13.319642342096534,
+                      0.9764705882352941
+                    ],
+                    [
+                      13.594642342096535,
+                      0.9843137254901961
+                    ],
+                    [
+                      14.158535654475527,
+                      0.996078431372549
+                    ],
+                    [
+                      14.433535654475527,
+                      0.9823529411764705
+                    ],
+                    [
+                      14.708535654475527,
+                      0.9254901960784314
+                    ],
+                    [
+                      14.983535654475528,
+                      0.8490196078431372
+                    ],
+                    [
+                      15.258535654475528,
+                      0.6470588235294117
+                    ],
+                    [
+                      15.533535654475529,
+                      0.44313725490196076
+                    ],
+                    [
+                      15.808535654475529,
+                      0.27450980392156865
+                    ],
+                    [
+                      16.08353565447553,
+                      0.14117647058823535
+                    ],
+                    [
+                      16.35853565447553,
+                      0.0607843137254902
+                    ],
+                    [
+                      16.808535654475527,
+                      0.0
+                    ]
+                  ]
+                }
+              },
+              "serve": {
+                "starts": [
+                  24.5,
+                  25.5
+                ],
+                "legs": [
+                  {
+                    "axis": 39,
+                    "inks": [
+                      [
+                        38,
+                        216.0,
+                        31
+                      ],
+                      [
+                        39,
+                        128.0
+                      ],
+                      [
+                        40,
+                        234.0
+                      ]
+                    ],
+                    "opticalJoin": [
+                      [
+                        37,
+                        128.0
+                      ],
+                      [
+                        38,
+                        128.0
+                      ]
+                    ]
+                  },
+                  {
+                    "axis": 39,
+                    "inks": [
+                      [
+                        39,
+                        158.0
+                      ],
+                      [
+                        40,
+                        171.0
+                      ]
+                    ],
+                    "opticalJoin": [
+                      [
+                        37,
+                        158.0
+                      ],
+                      [
+                        38,
+                        158.0
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "ticks": [
+                {
+                  "width": 2.215976015459678,
+                  "lateralOffset": 0.00701879913343966,
+                  "innerStart": 11.91964234209653,
+                  "outerEnd": 15.458791724109792,
+                  "intensity": 224.91998577271875
+                },
+                {
+                  "width": 2.260675073038454,
+                  "lateralOffset": 0.1692774630944095,
+                  "innerStart": 11.91964234209653,
+                  "outerEnd": 15.458791724109792,
+                  "intensity": 232.9227339698725
+                },
+                {
+                  "width": 2.266431088501314,
+                  "lateralOffset": 0.13917206784232344,
+                  "innerStart": 11.91964234209653,
+                  "outerEnd": 15.458791724109792,
+                  "intensity": 227.03083491015047
+                }
+              ]
+            }
+          },
+          "options": {
+            "tickSeconds": 5,
+            "tickStep": 30
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "36d1aceefd26f23c97fcd068fb5af09ea33598b88fc23a02d87902a17a2f6206",
+        "imageSHA256": "2979f0711af8b8d526fc7050e062cf94bf26bf4f56a5282f19a1e91edecf8e6f"
+      }
+    }
+  }
+}

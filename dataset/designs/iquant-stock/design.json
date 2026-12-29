@@ -1,0 +1,524 @@
+{
+  "designId": "iquant-stock",
+  "description": {
+    "label": "iQUANT · Stocks and factors",
+    "checkedComponent": "IquantStockGlyph.vue",
+    "verifiedInstances": 36,
+    "semantics": {
+      "summary": "A stock price change bar and factor plots above and below highlight prediction error, bias and individual factor contributions.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Observed price change of one stock in one time unit and factors contributing positively or negatively to its model."
+      },
+      "fields": {
+        "data.errorScale": {
+          "evidence": "implementation",
+          "meaning": "Ratio mapping error rate to bar width.",
+          "unit": "Display pixels per input unit"
+        },
+        "data.priceScale": {
+          "evidence": "implementation",
+          "meaning": "Ratio mapping price change to bar height.",
+          "unit": "Display pixels per input unit"
+        },
+        "data.radialScale": {
+          "evidence": "implementation",
+          "meaning": "Ratio mapping normalized factor radius to displayed length.",
+          "unit": "Display pixels per input unit"
+        },
+        "data.relativeError": {
+          "evidence": "inferred",
+          "meaning": "Price change prediction error rate, approximated from bar width in fixed crops.",
+          "unit": "Relative ratio"
+        },
+        "data.rings[].bias": {
+          "evidence": "inferred",
+          "meaning": "Model bias scale for the corresponding inner disk.",
+          "unit": null
+        },
+        "data.rings[].sectors[].colored.area": {
+          "evidence": "inferred",
+          "meaning": "Relative area proxy for the displayed region of an important factor.",
+          "unit": "Display area proxy"
+        },
+        "data.rings[].sectors[].dividers": {
+          "evidence": "inferred",
+          "meaning": "Fitted visible dividers between several major factors of the same type.",
+          "unit": "Normalized display coordinates"
+        },
+        "data.rings[].sectors[].other.area": {
+          "evidence": "inferred",
+          "meaning": "Combined area proxy for other unlisted factors.",
+          "unit": "Display area proxy"
+        },
+        "data.rings[].sectors[].type": {
+          "evidence": "paper",
+          "meaning": "One of six factor types, determining sector and fixed categorical color.",
+          "unit": "Category"
+        },
+        "data.rise": {
+          "evidence": "inferred",
+          "meaning": "Stock price change. Sign distinguishes gains from losses. Magnitudes in fixed crops are calibrated from bar lengths.",
+          "unit": null
+        },
+        "source.originalModelAndStockInputs": {
+          "evidence": "unknown",
+          "meaning": "Actual stock returns, error rates, individual factor values and weights, market dates and undisplayed factors.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Central bar color, height and width",
+          "evidence": "paper",
+          "fields": [
+            "data.rise",
+            "data.priceScale",
+            "data.relativeError",
+            "data.errorScale"
+          ],
+          "mapping": "Height encodes change magnitude and width prediction error rate. Red indicates a gain and green a loss."
+        },
+        {
+          "channel": "Inner disk radius",
+          "evidence": "paper",
+          "fields": [
+            "data.rings[].bias",
+            "data.radialScale"
+          ],
+          "mapping": "Center disk radius indicates model bias."
+        },
+        {
+          "channel": "Sector angular position, color and area",
+          "evidence": "paper",
+          "fields": [
+            "data.rings[].sectors[].type",
+            "data.rings[].sectors[].colored.area",
+            "data.rings[].sectors[].other.area",
+            "data.rings[].sectors[].dividers"
+          ],
+          "mapping": "Assign each of six factor types a sector and map importance to area. Subdivide overlapping major factors of the same type. Combine remaining factors in the gray region near the center."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Dividers clarify factor regions. Links across time and tooltips provide interaction context.",
+          "role": "White dividers, interactive links and tooltips"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "iQUANT: Interactive Quantitative Investment Using Sparse Regression Factors",
+          "page": 10,
+          "figure": 6
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "iquant-stock",
+        "options": {},
+        "example": {
+          "rise": -0.13971535756853595,
+          "relativeError": 0.15924914372232413,
+          "priceScale": 1446.5346676654829,
+          "errorScale": 57.99608393331518,
+          "radialScale": 182.27048072633474,
+          "rings": [
+            {
+              "x": 37.932737996357545,
+              "y": 98.33055723378982,
+              "bias": 0.18087933323894018,
+              "sectors": [
+                {
+                  "type": 0,
+                  "colored": null,
+                  "other": null,
+                  "dividers": []
+                },
+                {
+                  "type": 4,
+                  "colored": {
+                    "inner": 0.2622602287565052,
+                    "area": 0.7395068140406775
+                  },
+                  "other": {
+                    "inner": 0.42112881122240986,
+                    "area": 0.48212985259508767
+                  },
+                  "dividers": [
+                    [
+                      -0.9466635333530482,
+                      -0.35600418500053554,
+                      -0.9709924467155344,
+                      -0.6892539251347278
+                    ],
+                    [
+                      -0.6041460230348785,
+                      -0.11576007633472196,
+                      0.45942340405515125,
+                      -0.966829563576689
+                    ],
+                    [
+                      -0.5790891006631591,
+                      -0.8222460096473552,
+                      0.6857961148798672,
+                      0.03326408873265452
+                    ],
+                    [
+                      -0.5651864845599797,
+                      0.9186428041611923,
+                      -0.4304891617965563,
+                      -0.07320917541843741
+                    ]
+                  ]
+                },
+                {
+                  "type": 2,
+                  "colored": {
+                    "inner": 0.043483381440210606,
+                    "area": 1.008897235892753
+                  },
+                  "other": {
+                    "inner": 0.2791974997328066,
+                    "area": 0.6100193178218642
+                  },
+                  "dividers": []
+                }
+              ]
+            },
+            {
+              "x": 356.9641177532743,
+              "y": 301.2847420401344,
+              "bias": 0.11320289651625404,
+              "sectors": [
+                {
+                  "type": 1,
+                  "colored": null,
+                  "other": null,
+                  "dividers": [
+                    [
+                      -0.09985493851177418,
+                      -0.6118085098982706,
+                      -0.30988257650080087,
+                      0.20030033706764172
+                    ],
+                    [
+                      0.37784801339609464,
+                      -0.010611591354315886,
+                      -0.7543878672581339,
+                      0.48560669074501916
+                    ],
+                    [
+                      0.452836658230267,
+                      0.6372014928577738,
+                      0.050555984365518336,
+                      -0.18758933611277384
+                    ],
+                    [
+                      -0.10872875984449126,
+                      -0.021747919901266677,
+                      0.7498774927472311,
+                      -0.07496387918006131
+                    ],
+                    [
+                      0.0077154568198467555,
+                      -0.35497895672572133,
+                      -0.5320735307595257,
+                      0.2938613226381348
+                    ],
+                    [
+                      -0.6485360617949587,
+                      0.7319079320898212,
+                      0.3989934260096599,
+                      0.23996577681483378
+                    ],
+                    [
+                      0.5214496651296809,
+                      -0.5653221154072701,
+                      0.4272982635316185,
+                      0.21395420982669333
+                    ],
+                    [
+                      0.6828927785301051,
+                      0.4185087354483974,
+                      0.16354827180846843,
+                      -0.14359802003309374
+                    ],
+                    [
+                      -0.27794372456899374,
+                      0.7702501000728237,
+                      -0.031613594421504354,
+                      -0.021606625353536968
+                    ]
+                  ]
+                },
+                {
+                  "type": 5,
+                  "colored": {
+                    "inner": 0.01854545567236441,
+                    "area": 0.8985648342094289
+                  },
+                  "other": {
+                    "inner": 0.5515619666483139,
+                    "area": 0.5857230113121927
+                  },
+                  "dividers": [
+                    [
+                      0.6561441720669372,
+                      0.5045697828889693,
+                      -0.42423125735578293,
+                      -0.18262867271494487
+                    ],
+                    [
+                      -0.8893855178824899,
+                      -0.09754411902412108,
+                      -0.0905911061819702,
+                      -0.8157418031431727
+                    ]
+                  ]
+                },
+                {
+                  "type": 0,
+                  "colored": {
+                    "inner": 0.3881529851452379,
+                    "area": 0.767150801218369
+                  },
+                  "other": {
+                    "inner": 0.4447341846372683,
+                    "area": 0.05198951489658556
+                  },
+                  "dividers": [
+                    [
+                      0.651778434125821,
+                      -0.5028933324014557,
+                      -0.13793589351931979,
+                      -0.7816490521366706
+                    ],
+                    [
+                      0.7459987679139983,
+                      0.9158360006797106,
+                      0.3760592381203762,
+                      0.8721807734239266
+                    ],
+                    [
+                      0.19558543740733936,
+                      -0.5288369813378775,
+                      0.1643465474849486,
+                      -0.6013426174542649
+                    ],
+                    [
+                      -0.8621491426231782,
+                      0.10305288390609912,
+                      -0.09686557850040378,
+                      0.5824248265529803
+                    ],
+                    [
+                      -0.2888902305627934,
+                      0.7517155448182018,
+                      -0.6710391357872514,
+                      -0.5118234472431871
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "encoding": "Use a price bar and two sets of factor rings to compare one stock's price change, prediction error, model bias and factor importance.\nMultiply absolute change by priceScale for bar height. Use red for nonnegative changes and green for negative changes.\nMultiply by errorScale to determine bar width, extending symmetrically about the center coordinate.\nAdjust bar height. Center y at the fixed baseline plus the offset.\nAdjust bar width.\nScale the central bias radius, sector radii and separator spacing together.\nSet central radius to bias × radialScale and allocate each class a 60° sector. Use outer radius √(inner radius² + area × radialScale²) to encode weight by area. Layer with the gray center ring and white dividers.\nPosition the six category sectors and bias disk around each ring's own center, then draw the central price-change rectangle. Use the source crop for the frame and bar reference position. The scoring viewport accommodates the rings and white dividers. Leave the published fixed frame unchanged. Assign a clipping region to each type within a ring, allowing each type at most once. Do not fill a color for zero area.\nAdditional rendering rules. Use type as a zero-based index into the first six colors starting at 0. For the bar use index 6 for a rise or no change and 7 for a fall. Use gray #858585 for other areas. Zero area adds no radius. Omit the corresponding color band for missing area. Fixed calibration {\"rgb\":[[244,199,36],[172,117,174],[155,195,207],[30,85,165],[235,118,22],[64,161,214],[232,131,101],[143,204,173]]}",
+        "input": "{ \"rise\": number; \"relativeError\": number; \"priceScale\": number; \"errorScale\": number; \"radialScale\": number; \"rings\": Array<{ \"x\": number; \"y\": number; \"bias\": number; \"sectors\": Array<{ \"type\": 0 | 1 | 2 | 3 | 4 | 5; \"colored\": { \"inner\": number; \"area\": number } | null; \"other\": { \"inner\": number; \"area\": number } | null; \"dividers\": Array<[number, number, number, number]> }> }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<StockGlyph, 'rise' | 'relativeError' | 'priceScale' | 'errorScale' | 'radialScale' | 'rings'>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Each type occurs at most once per ring. Keep types 0–5. Either color ring may independently be null. Dividers are optional. Use existing source inputs and paired probes with independent changes.\",\"fields\":{\"errorScale\":{\"max\":150,\"min\":50,\"type\":\"number\"},\"priceScale\":{\"max\":1500,\"min\":400,\"type\":\"number\"},\"radialScale\":{\"max\":310,\"min\":130,\"type\":\"number\"},\"relativeError\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"rings\":{\"items\":{\"fields\":{\"bias\":{\"max\":0.9,\"min\":0,\"type\":\"number\"},\"sectors\":{\"items\":{\"fields\":{\"colored\":{\"fields\":{\"area\":{\"max\":1.2,\"min\":0,\"type\":\"number\"},\"inner\":{\"max\":0.8,\"min\":0,\"type\":\"number\"}},\"nullable\":true,\"type\":\"object\"},\"dividers\":{\"items\":{\"items\":[{\"max\":1,\"min\":-1,\"type\":\"number\"},{\"max\":1,\"min\":-1,\"type\":\"number\"},{\"max\":1,\"min\":-1,\"type\":\"number\"},{\"max\":1,\"min\":-1,\"type\":\"number\"}],\"type\":\"tuple\"},\"maxItems\":10,\"minItems\":0,\"type\":\"array\"},\"other\":{\"fields\":{\"area\":{\"max\":1.2,\"min\":0,\"type\":\"number\"},\"inner\":{\"max\":0.8,\"min\":0,\"type\":\"number\"}},\"nullable\":true,\"type\":\"object\"},\"type\":{\"type\":\"enum\",\"values\":[0,1,2,3,4,5]}},\"type\":\"object\"},\"maxItems\":6,\"minItems\":0,\"sampleWithoutReplacement\":true,\"type\":\"array\",\"uniqueBy\":[\"type\"]},\"x\":{\"max\":454,\"min\":0,\"type\":\"number\"},\"y\":{\"max\":708,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":2,\"minItems\":0,\"type\":\"array\"},\"rise\":{\"max\":0.3,\"min\":-0.3,\"type\":\"number\"}},\"states\":{\"empty\":\"Without factor rings draw only the central price change bar.\",\"missing\":\"Apply component defaults to optional fields. Missing required fields invalidate the input.\",\"null\":\"Main and other factor bands may be null within a sector.\",\"zero\":\"Zero error or price change collapses the central bar. Omit zero-area segments.\"}},\"fields\":{\"errorScale\":{\"meaning\":\"Scale from error to bar width.\",\"unit\":\"SVG units per unit fraction\"},\"priceScale\":{\"meaning\":\"Scale from magnitude to bar height.\",\"unit\":\"SVG units per unit fraction\"},\"radialScale\":{\"meaning\":\"Scale of factor rings and central disc.\",\"unit\":\"SVG units per unit fraction\"},\"relativeError\":{\"meaning\":\"Nonnegative display proxy for relative prediction error.\",\"unit\":\"Ratio proxy\"},\"rings\":{\"meaning\":\"Center, central offset, sector categories, two sets of areas and optional white dividers of the local factor model.\",\"unit\":\"SVG coordinates and proportions\"},\"rise\":{\"meaning\":\"Sign and magnitude of the stock price change. The single-window version uses fitted display values.\",\"unit\":\"Signed ratio proxy\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "rise": {
+            "type": "number",
+            "min": -0.3,
+            "max": 0.3
+          },
+          "relativeError": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "priceScale": {
+            "type": "number",
+            "min": 400,
+            "max": 1500
+          },
+          "errorScale": {
+            "type": "number",
+            "min": 50,
+            "max": 150
+          },
+          "radialScale": {
+            "type": "number",
+            "min": 130,
+            "max": 310
+          },
+          "rings": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "fields": {
+                "x": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 454
+                },
+                "y": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 708
+                },
+                "bias": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 0.9
+                },
+                "sectors": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 6,
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "type": {
+                        "type": "enum",
+                        "values": [
+                          0,
+                          1,
+                          2,
+                          3,
+                          4,
+                          5
+                        ]
+                      },
+                      "colored": {
+                        "type": "object",
+                        "fields": {
+                          "inner": {
+                            "type": "number",
+                            "min": 0,
+                            "max": 0.8
+                          },
+                          "area": {
+                            "type": "number",
+                            "min": 0,
+                            "max": 1.2
+                          }
+                        },
+                        "nullable": true
+                      },
+                      "other": {
+                        "type": "object",
+                        "fields": {
+                          "inner": {
+                            "type": "number",
+                            "min": 0,
+                            "max": 0.8
+                          },
+                          "area": {
+                            "type": "number",
+                            "min": 0,
+                            "max": 1.2
+                          }
+                        },
+                        "nullable": true
+                      },
+                      "dividers": {
+                        "type": "array",
+                        "minItems": 0,
+                        "maxItems": 10,
+                        "items": {
+                          "type": "tuple",
+                          "items": [
+                            {
+                              "type": "number",
+                              "min": -1,
+                              "max": 1
+                            },
+                            {
+                              "type": "number",
+                              "min": -1,
+                              "max": 1
+                            },
+                            {
+                              "type": "number",
+                              "min": -1,
+                              "max": 1
+                            },
+                            {
+                              "type": "number",
+                              "min": -1,
+                              "max": 1
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "uniqueBy": [
+                    "type"
+                  ],
+                  "sampleWithoutReplacement": true
+                }
+              }
+            }
+          }
+        },
+        "constraints": "Each type occurs at most once per ring. Keep types 0–5. Either color ring may independently be null. Dividers are optional. Use existing source inputs and paired probes with independent changes.",
+        "states": {
+          "zero": "Zero error or price change collapses the central bar. Omit zero-area segments.",
+          "null": "Main and other factor bands may be null within a sector.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "Without factor rings draw only the central price change bar."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "2745c9bdcb3a-p010-daa8cf77ef:1",
+        "referenceSource": {
+          "id": "2745c9bdcb3a-p010-daa8cf77ef:1",
+          "paper": "iQUANT: Interactive Quantitative Investment Using Sparse Regression Factors",
+          "page": 10,
+          "figure": 6
+        },
+        "referenceRectangle": [
+          76,
+          72,
+          238,
+          325
+        ],
+        "bundle": "bundles/8eb2e03e1589ee3ec2132aedea373c5867e71f37a701b9fc3af7932183a1ac80.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "iquant-stock",
+          "style": {
+            "data": {
+              "frame": [
+                454,
+                708
+              ],
+              "x": 241.51506848869445,
+              "baseline": 324.6436440881281,
+              "barOffset": -1.9152273997067382
+            },
+            "autoExtent": true
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "c8a677e4ec9800d8bffefad30a8c109f24a0d0a364856f2832a6c4882153e5d5",
+        "imageSHA256": "92c47b7cc35a3fc319ec22abe3a16ab326230f5c63429c4c42c1d0a2782f85b1"
+      }
+    }
+  }
+}

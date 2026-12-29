@@ -1,10 +1,10 @@
 # stress-scatter
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/stress-scatter/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/stress-scatter/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `stress-scatter` · **Catalog anchor** `902db045b9d2-p002-5ab30ee39b:4`
 
@@ -12,9 +12,9 @@ Glyph-Based Comparative Stress Tensor Visualization in Cerebral Aneurysms, p. 2,
 
 **Drawing source**  [StressScatterGlyph.vue](StressScatterGlyph.vue)
 
-**Public record**  Open the full example field in [contract.json](public-example/contract.json). The record is too long to display here.
+**Public record**  See `variants.default.contract.example` in the [design record](design.json).
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

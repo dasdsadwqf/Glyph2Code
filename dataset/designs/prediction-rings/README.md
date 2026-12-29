@@ -1,10 +1,10 @@
 # prediction-rings
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/prediction-rings/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/prediction-rings/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `prediction-rings` · **Catalog anchor** `14bb89116ad2-p008-f80d48fe0f:1`
 
@@ -12,15 +12,15 @@ Survey on Visual Analysis of Event Sequence Data, p. 8, Fig. 4, panel a
 
 **Drawing source**  [PredictionRingsGlyph.vue](PredictionRingsGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
   "record": {
-    "groupId": "测试群组",
+    "groupId": "Test group",
     "records": [
       {
-        "id": "测试1",
+        "id": "Test 1",
         "probabilities": [
           {
             "event": "read-email",
@@ -61,7 +61,7 @@ Survey on Visual Analysis of Event Sequence Data, p. 8, Fig. 4, panel a
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

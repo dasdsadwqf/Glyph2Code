@@ -6,7 +6,7 @@ const result=computed(()=>{try{return{g:contactSpatialGeometry(props.data),error
 </script>
 <template>
   <p v-if="result.error" role="status">{{result.error}}</p>
-  <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="工业接触三维箭头">
+  <svg v-else :viewBox="result.g!.viewBox" role="img" aria-label="Industrial contact arrow in three dimensions">
     <defs>
       <linearGradient :id="`${id}-shaft`" x1="0" y1="0" x2="0" y2="1"><stop v-for="(offset,i) in [0,.26,.56,1]" :key="i" :offset="offset" :stop-color="result.g!.shaftPaint[i]"/></linearGradient>
       <linearGradient :id="`${id}-head`" x1=".17" y1="0" x2=".74" y2="1"><stop v-for="(offset,i) in [0,.30,.53,1]" :key="i" :offset="offset" :stop-color="result.g!.headPaint[i]"/></linearGradient>

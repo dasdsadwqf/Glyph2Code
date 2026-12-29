@@ -8,7 +8,7 @@ const id=useId();
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${g.frame.join(' ')}`" role="img" aria-label="二维流向刺猬 glyph"
+  <svg :viewBox="`0 0 ${g.frame.join(' ')}`" role="img" aria-label="Planar flow hedgehog glyph"
     xmlns="http://www.w3.org/2000/svg" overflow="hidden" :data-input-kind="data.inputKind"
     :data-flow-study-state="g.state" :data-flow-study-variant="data.variant">
     <rect width="100%" height="100%" fill="#000000" data-flow-study-role="cell" />

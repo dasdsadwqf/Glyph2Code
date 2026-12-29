@@ -1,0 +1,231 @@
+{
+  "designId": "tender-spatial-diagram",
+  "description": {
+    "label": "Tender · 3D shape comparison",
+    "checkedComponent": "TenderDiagramGlyph.vue",
+    "verifiedInstances": 7,
+    "semantics": {
+      "summary": "Illustrate how alignment and checkerboard partitioning affect tensor shape comparison.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Comparison of a synthetic three-dimensional tensor pair. Individual windows retain either its blue or red surface."
+      },
+      "fields": {
+        "values.checkerView": {
+          "evidence": "inferred",
+          "meaning": "Calibrated shared view for checkerboard octants.",
+          "unit": "Degrees"
+        },
+        "values.firstView": {
+          "evidence": "inferred",
+          "meaning": "Calibrated projection angle for the blue shape.",
+          "unit": "Degrees"
+        },
+        "values.first[]": {
+          "evidence": "inferred",
+          "meaning": "Blue tensor spectral ratios jointly fitted to the three-dimensional projection.",
+          "unit": "Relative spectral value"
+        },
+        "values.kind": {
+          "evidence": "implementation",
+          "meaning": "Select a planar outline or three-dimensional surface comparison.",
+          "unit": null
+        },
+        "values.mode": {
+          "evidence": "observed",
+          "meaning": "Side-by-side individual, overlaid or checkerboard style visible in the fixed window.",
+          "unit": null
+        },
+        "values.phase": {
+          "evidence": "inferred",
+          "meaning": "Starting member slot of the checkerboard calibrated to the original.",
+          "unit": null
+        },
+        "values.secondView": {
+          "evidence": "inferred",
+          "meaning": "Calibrated projection angle for the original orientation of the red shape.",
+          "unit": "Degrees"
+        },
+        "values.second[]": {
+          "evidence": "inferred",
+          "meaning": "Red tensor spectral ratios jointly fitted to the three-dimensional projection.",
+          "unit": "Relative spectral value"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Three-dimensional shape and seams",
+          "evidence": "paper",
+          "fields": [
+            "values.first[]",
+            "values.second[]"
+          ],
+          "mapping": "The text compares the shapes of two unit-scale tensors. Octants alternate between the two normalized spectra."
+        },
+        {
+          "channel": "Juxtaposition, alignment, overlay and opacity",
+          "evidence": "implementation",
+          "fields": [
+            "values.firstView",
+            "values.secondView",
+            "values.checkerView",
+            "values.mode"
+          ],
+          "mapping": "The original shows both the initial relative orientations and an aligned comparison. Transparent overlays reveal occluded surfaces. The component view is fitted."
+        },
+        {
+          "channel": "Color and checkerboard member assignment",
+          "evidence": "paper",
+          "fields": [
+            "values.mode",
+            "values.phase"
+          ],
+          "mapping": "Blue and red distinguish tensor sources. Checkerboard regions alternate members, with phase identifying the starting slot."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Individual, overlaid and checkerboard windows all come from one comparison example.",
+          "role": "Relationships among examples"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "The authors' original shape parameters and physical eigencoordinates are unknown. Existing parameters reproduce the display.",
+          "role": "Calibrated inputs"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Glyph-Based Comparative Visualization for Diffusion Tensor Fields",
+          "page": 3,
+          "figure": null
+        },
+        {
+          "paper": "Glyph-Based Comparative Visualization for Diffusion Tensor Fields",
+          "page": 4,
+          "figure": 2
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "tender-spatial-diagram",
+        "options": {},
+        "example": {
+          "second": [
+            1,
+            0.655032,
+            0.374347
+          ],
+          "secondView": [
+            18.31987,
+            10.753597,
+            -43.759603
+          ]
+        },
+        "encoding": "Draw an instructional projection of one normalized red tensor. Sort and L2-normalize the relative eigenspectrum to determine the superquadric axis lengths and curvature. Orient the orthographic projection by yaw, pitch and roll. Use fixed red and lighting and draw faces in camera depth order.\nThe following rendering rules take precedence over the summary. Stroke each projected facet with its own fill color at width .18. The public example uses viewBox -49 -49 98 98. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"second\": [number, number, number]; \"secondView\": [number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { second: [number, number, number]; secondView: [number, number, number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Only the red member within the crop is valid. Shape measures are display proxies. Positive axes, angles and normalized spectra follow the declared domains.\",\"fields\":{\"second\":{\"items\":[{\"max\":1,\"min\":0.02,\"type\":\"number\"},{\"max\":1,\"min\":0.02,\"type\":\"number\"},{\"max\":1,\"min\":0.02,\"type\":\"number\"}],\"nonIncreasing\":true,\"type\":\"tuple\"},\"secondView\":{\"items\":[{\"max\":180,\"min\":-180,\"type\":\"number\"},{\"max\":89,\"min\":-89,\"type\":\"number\"},{\"max\":180,\"min\":-180,\"type\":\"number\"}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject empty tuples or records.\",\"missing\":\"Require declared fields.\",\"null\":\"Every field rejects null.\",\"zero\":\"Axis lengths and relative spectra must be positive. Zero angle is valid.\"}},\"fields\":{\"second\":{\"meaning\":\"Three relative eigenvalues for the red shape.\",\"unit\":\"Relative spectral value\"},\"secondView\":{\"meaning\":\"Three projection angles for the unaligned red shape.\",\"unit\":\"Degrees\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "second": {
+            "type": "tuple",
+            "nonIncreasing": true,
+            "items": [
+              {
+                "type": "number",
+                "min": 0.02,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0.02,
+                "max": 1
+              },
+              {
+                "type": "number",
+                "min": 0.02,
+                "max": 1
+              }
+            ]
+          },
+          "secondView": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": -180,
+                "max": 180
+              },
+              {
+                "type": "number",
+                "min": -89,
+                "max": 89
+              },
+              {
+                "type": "number",
+                "min": -180,
+                "max": 180
+              }
+            ]
+          }
+        },
+        "states": {
+          "zero": "Axis lengths and relative spectra must be positive. Zero angle is valid.",
+          "null": "Every field rejects null.",
+          "missing": "Require declared fields.",
+          "empty": "Reject empty tuples or records."
+        },
+        "constraints": "Only the red member within the crop is valid. Shape measures are display proxies. Positive axes, angles and normalized spectra follow the declared domains."
+      },
+      "reference": {
+        "frozenAnchor": "e23865f571da-p004-fd4497c4e5:1",
+        "referenceSource": {
+          "id": "e23865f571da-p004-fd4497c4e5:1",
+          "paper": "Glyph-Based Comparative Visualization for Diffusion Tensor Fields",
+          "page": 4,
+          "figure": 2,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          18,
+          14,
+          149,
+          138
+        ],
+        "bundle": "bundles/c033bae25838c4d919b1d6eb989200c188b64b12a7194063560ee09db3b11a2c.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "tender-spatial-diagram",
+          "style": {
+            "values": {
+              "kind": "spatial",
+              "first": [
+                1,
+                0.592018,
+                0.303932
+              ],
+              "firstView": [
+                30.195039,
+                35.410673,
+                -56.812105
+              ],
+              "mode": "red"
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "b0d6c27d05282f455e306cb2242199a8f73f24d802973d512f0a9f9984e828a2",
+        "imageSHA256": "0fe91181eec455ba15d7eb427892b4333600aa43453b796ea68d2594d96e14e7"
+      }
+    }
+  }
+}

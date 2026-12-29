@@ -1,18 +1,18 @@
 # maico-pitch-strip
 
-[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/maico-pitch-strip/sources.json) · [Field meanings](metadata/description.json) · [Protocol](../../../PROTOCOL.md)
+[All tasks](../../../benchmark/) · [Design index](../) · [Source annotations (JSON)](../../glyphs/maico-pitch-strip/sources.json) · [Design record](design.json) · [Protocol](../../../PROTOCOL.md)
 
 ![Rendered example](public-example/example.png)
 
-*Reference component rendered with the [public input](public-example/contract.json). The model sees this image when generating code.*
+*Reference component rendered with the [public example](design.json). The benchmark uses this image for generation.*
 
 **Design** `maico-pitch-strip` · **Catalog anchor** `d29387e09875-p005-bd9cb9360b:2`
 
-MAICO: A Visualization Design Study on AI-Assisted Music Composition, p. 5, Fig. 3, panel 流程示例中的时序色带
+MAICO: A Visualization Design Study on AI-Assisted Music Composition, p. 5, Fig. 3, panel time band in workflow example
 
 **Drawing source**  [MaicoMusicGlyph.vue](MaicoMusicGlyph.vue)
 
-**Public record**  [contract.json](public-example/contract.json) includes the example, drawing specification and fixed options.
+**Public record**  [Design record](design.json) contains the model input under `variants.default.contract`.
 
 ~~~json
 {
@@ -66,7 +66,7 @@ MAICO: A Visualization Design Study on AI-Assisted Music Composition, p. 5, Fig.
 }
 ~~~
 
-[Sampling ranges](metadata/domain.json) · [Source, fixed settings and runtime](metadata/reference.json)
+[Sampling domain and reference settings](design.json)
 
 ### Run from the repository root
 

@@ -8,7 +8,7 @@ const outline=computed(() => axes.value.map(axis => axis.point.join(',')).join('
 </script>
 
 <template>
-  <svg :viewBox="data.view.join(' ')" preserveAspectRatio="none" role="img" aria-label="星形轮廓比较 glyph">
+  <svg :viewBox="data.view.join(' ')" preserveAspectRatio="none" role="img" aria-label="Star outline comparison glyph">
     <circle v-for="layer in data.guide==='grid' ? 3 : 0" :key="layer" :r="layer*data.radius/3" fill="none"
       data-grid stroke="#c6c6c6" :stroke-width="data.stroke*.8" />
     <polygon v-if="data.mode!=='lines'" :points="outline" :fill="data.fill?'#121212':'none'"

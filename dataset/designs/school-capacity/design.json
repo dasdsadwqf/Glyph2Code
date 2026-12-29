@@ -1,0 +1,269 @@
+{
+  "designId": "school-capacity",
+  "description": {
+    "label": "School capacity · Vacancies and overflow",
+    "checkedComponent": "SchoolCapacityGlyph.vue",
+    "verifiedInstances": 12,
+    "semantics": {
+      "summary": "School capacity circles on a school assignment map show vacancy share and overcapacity.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One high school in a geographic zoning plan."
+      },
+      "fields": {
+        "capacityRadius": {
+          "evidence": "observed",
+          "meaning": "Target capacity radius estimated from the figure and used with the overcapacity ring.",
+          "unit": "Image pixels"
+        },
+        "color": {
+          "evidence": "paper",
+          "meaning": "School color matching the map zone hue.",
+          "unit": "sRGB"
+        },
+        "inputKind": {
+          "evidence": "implementation",
+          "meaning": "Distinguish printed display estimates from new school records.",
+          "unit": null
+        },
+        "occupiedFraction": {
+          "evidence": "observed",
+          "meaning": "Occupied share of capacity, equal to 1 when shown full.",
+          "unit": "0–1"
+        },
+        "options.referenceCapacity": {
+          "evidence": "implementation",
+          "meaning": "Reference capacity for comparison across schools.",
+          "unit": "People"
+        },
+        "options.referenceRadius": {
+          "evidence": "implementation",
+          "meaning": "Display radius for the reference capacity.",
+          "unit": "Image pixels"
+        },
+        "options.sizeMapping": {
+          "evidence": "implementation",
+          "meaning": "The caller explicitly chooses whether area or radius is proportional to enrollment.",
+          "unit": null
+        },
+        "overflow": {
+          "evidence": "observed",
+          "meaning": "Whether to draw the overcapacity ring for this icon.",
+          "unit": null
+        },
+        "radiusRatio": {
+          "evidence": "observed",
+          "meaning": "Ratio of actual displayed outer radius to capacity reference radius.",
+          "unit": "Scale factor"
+        },
+        "record.capacity": {
+          "evidence": "paper",
+          "meaning": "Target capacity.",
+          "unit": "People"
+        },
+        "record.color": {
+          "evidence": "implementation",
+          "meaning": "Category color assigned to the school.",
+          "unit": "sRGB"
+        },
+        "record.enrolled": {
+          "evidence": "paper",
+          "meaning": "Number of students assigned to the school.",
+          "unit": "People"
+        },
+        "record.schoolId": {
+          "evidence": "implementation",
+          "meaning": "Actual school index supplied by the caller.",
+          "unit": null
+        },
+        "schoolId": {
+          "evidence": "implementation",
+          "meaning": "Site number for stable indexing in the fixed figure.",
+          "unit": null
+        },
+        "sourceEvidence.figure8ClosestPlan.enrolled": {
+          "evidence": "paper",
+          "meaning": "Number of students hypothetically assigned to this school under the proximity rule in Fig. 8.",
+          "unit": "People"
+        },
+        "sourceEvidence.figure8ClosestPlan.targetCapacity": {
+          "evidence": "paper",
+          "meaning": "Target capacity reported for the school, used to compare the nearest-school and current zoning plans.",
+          "unit": "People"
+        },
+        "sourceEvidence.originalSizeLaw": {
+          "evidence": "unknown",
+          "meaning": "Whether the original system uses area or radius for size, and its shared reference parameters.",
+          "unit": null
+        },
+        "sourceEvidence.schoolIdentity": {
+          "evidence": "observed",
+          "meaning": "School name verified against the common legend and map positions in Figs. 1 and 8.",
+          "unit": null
+        },
+        "startAngle": {
+          "evidence": "observed",
+          "meaning": "Pie start position for matching the illustration.",
+          "unit": "Degrees"
+        },
+        "schoolCapacityPublication.outerRatio": {
+          "evidence": "observed",
+          "unit": null,
+          "meaning": "Ratio of observed outer ring radius to capacity reference radius in the paper."
+        },
+        "schoolCapacityPublication.outerRailSpacing": {
+          "evidence": "inferred",
+          "unit": "Native image pixels",
+          "meaning": "Spacing of three outer ring sampling traces used to redraw the printed edge programmatically."
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Sector angle and category color",
+          "evidence": "paper",
+          "fields": [
+            "color",
+            "occupiedFraction",
+            "startAngle",
+            "record.enrolled",
+            "record.capacity",
+            "record.color"
+          ],
+          "mapping": "School color marks the occupied share and black marks vacancies. Use enrollment divided by target capacity for the occupied angle, capped at one full circle."
+        },
+        {
+          "channel": "Circle size and overcapacity outline",
+          "evidence": "implementation",
+          "fields": [
+            "capacityRadius",
+            "radiusRatio",
+            "overflow",
+            "record.enrolled",
+            "record.capacity",
+            "options.referenceCapacity",
+            "options.referenceRadius",
+            "options.sizeMapping"
+          ],
+          "mapping": "Capacity determines base size. Exceeding the target adds an outline and increases size. Recalculate new records using the specified area or radius calibration."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "The map links each glyph to a school district location. The fixed frame does not record the school's actual name.",
+          "role": "Surrounding map, planning boundaries, labels and nearby schools"
+        },
+        {
+          "evidence": "implementation",
+          "role": "Outer ring sampling",
+          "meaning": "Printed outer ring traces and image resampling settings reproduce the displayed appearance."
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Temporal visualization of planning polygons for efficient partitioning of geo-spatial data",
+          "page": 6,
+          "figure": 8,
+          "pdfSha256": "d27c5074120ead192f86786bc88a849e61133ac00fd881a956219ac7878a5e37"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "school-capacity",
+        "options": {
+          "referenceCapacity": 1000,
+          "referenceRadius": 28.285755335117194,
+          "sizeMapping": "area"
+        },
+        "example": {
+          "capacityRadius": 28.285755335117194,
+          "occupiedFraction": 0.8986720621184012
+        },
+        "encoding": "Use a yellow 96×96 background. At (47.43220,50.01349), draw a yellow disk of the given radius with a black border of width 2.05 and opacity .66. Starting near the top at −89.656365°, keep the first 360°×occupancy share clockwise yellow and fill the remaining sector in black. At 0 fill the entire circle black. At 1 omit the vacant sector. Exclude map boundaries and neighboring blocks.\nScope. Fig. 8, p. 6. For yellow school disks within capacity, the angle of the black sector encodes the vacant share. Assess the printed radius and occupied fraction. Original enrollment, capacity calibration and the printed threshold for the overcapacity branch are unknown.\nThe following rendering rules take precedence over the summary. The full-frame background is for display in the original figure only. Leave the submitted root canvas transparent. Retain local fills, outlines and marks that convey state, including their white areas. The public example uses viewBox 0 0 96 96. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"capacityRadius\": number; \"occupiedFraction\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: {capacityRadius:number;occupiedFraction:number}\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Stay within capacity. Circle radius is in pixels and shares are fractions in 0–1.\",\"fields\":{\"capacityRadius\":{\"max\":34,\"min\":11,\"type\":\"number\"},\"occupiedFraction\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"At occupancy 0 fill the entire circle black.\"}},\"fields\":{\"capacityRadius\":{\"meaning\":\"Display radius of the capacity circle\",\"unit\":\"Display pixels\"},\"occupiedFraction\":{\"meaning\":\"Occupied fraction of capacity\",\"unit\":\"Proportion\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "capacityRadius": {
+            "type": "number",
+            "min": 11,
+            "max": 34
+          },
+          "occupiedFraction": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          }
+        },
+        "constraints": "Stay within capacity. Circle radius is in pixels and shares are fractions in 0–1.",
+        "states": {
+          "zero": "At occupancy 0 fill the entire circle black.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "d27c5074120e-p006-9c3561fe13:1",
+        "referenceSource": {
+          "id": "d27c5074120e-p006-9c3561fe13:1",
+          "paper": "Temporal visualization of planning polygons for efficient partitioning of geo-spatial data",
+          "page": 6,
+          "figure": 8
+        },
+        "referenceRectangle": [
+          239,
+          154,
+          257,
+          173
+        ],
+        "bundle": "bundles/fb9f7b0c162be2b9e08c4c978a26184e055b9f7c9f8505e60c5cfa483ee84980.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "school-capacity",
+          "style": {
+            "inputKind": "display-proxy",
+            "frame": [
+              96,
+              96
+            ],
+            "center": [
+              47.43220283914536,
+              50.01348754730077
+            ],
+            "capacityRadius": 9.42858511170573,
+            "radiusRatio": 1.0,
+            "occupiedFraction": 0.8986720621184012,
+            "overflow": false,
+            "startAngle": -89.65636502929026,
+            "strokeWidth": 2.05,
+            "innerStrokeWidth": 1.999688473510918,
+            "background": "#ffff00",
+            "color": "#ffff00",
+            "outlineColor": "#000000",
+            "vacancyColor": "#000000",
+            "schoolId": "figure8-site-01",
+            "record": null,
+            "options": null,
+            "softness": 0.15,
+            "strokeOpacity": 0.66,
+            "innerStrokeOpacity": 0.9997588733908888
+          },
+          "options": {
+            "referenceCapacity": 1000,
+            "referenceRadius": 28.285755335117194,
+            "sizeMapping": "area"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "66457f0a805d7a511283a3a27f92a338e20bdeb00e12d676789ab05dfa887e6f",
+        "imageSHA256": "37b564d9916bdc175c5009119ca594db87f41063619edb215c5188afc4ee83d6"
+      }
+    }
+  }
+}

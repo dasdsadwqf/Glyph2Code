@@ -1,0 +1,272 @@
+{
+  "designId": "hifive-cylinder",
+  "description": {
+    "label": "HiFiVE · Cylinder and residual",
+    "checkedComponent": "HiFiveGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "A cylinder alternative shows the principal fiber direction with the directional distribution residual overlaid.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Cylindrical representation of principal direction weight and residual for the same local fiber distribution."
+      },
+      "fields": {
+        "axisAngle": {
+          "evidence": "observed",
+          "meaning": "In-plane axis orientation estimated from the printed projection.",
+          "unit": "Degrees"
+        },
+        "axisLength": {
+          "evidence": "observed",
+          "meaning": "Half-axis length measured in the working frame.",
+          "unit": "Working frame pixels"
+        },
+        "axisWidth": {
+          "evidence": "observed",
+          "meaning": "Half-width estimated in the working frame.",
+          "unit": "Working frame pixels"
+        },
+        "center": {
+          "evidence": "observed",
+          "meaning": "Projected instance center in the working frame.",
+          "unit": "Working frame pixels"
+        },
+        "colors": {
+          "evidence": "observed",
+          "meaning": "Base colors fitted at both ends of the original mark. The tensor ellipse uses the first.",
+          "unit": "sRGB"
+        },
+        "lobes[].angle": {
+          "evidence": "observed",
+          "meaning": "Bearing of a residual lobe in the two-dimensional projection.",
+          "unit": "Degrees"
+        },
+        "lobes[].halfWidth": {
+          "evidence": "observed",
+          "meaning": "Angular half-width of a parameterized residual lobe.",
+          "unit": "Degrees"
+        },
+        "lobes[].length": {
+          "evidence": "observed",
+          "meaning": "Radial length of a residual lobe in the working frame.",
+          "unit": "Working frame pixels"
+        },
+        "lobes[].profilePower": {
+          "evidence": "implementation",
+          "meaning": "Optional power parameter used to generate displayed lobes.",
+          "unit": null
+        },
+        "mode": {
+          "evidence": "implementation",
+          "meaning": "Select probability density, confidence cone, diffusion tensor or cylinder alternative.",
+          "unit": null
+        },
+        "sourceEvidence.original3DSamplesAndView": {
+          "evidence": "unknown",
+          "meaning": "Three-dimensional direction samples, statistically estimated true principal direction vector, camera transform and absolute scale.",
+          "unit": null
+        },
+        "sourceEvidence.originalResidualAndWeights": {
+          "evidence": "unknown",
+          "meaning": "Original residual directional probability function and principal direction weight λ.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Projected axis orientation, length and width",
+          "evidence": "paper",
+          "fields": [
+            "axisAngle",
+            "axisLength",
+            "axisWidth"
+          ],
+          "mapping": "The source design aligns the cylinder axis with the principal direction and uses the magnitude associated with that direction to determine axial extent. The component redraws the cylinders at both ends using the printed half-width and length."
+        },
+        {
+          "channel": "Principal direction color",
+          "evidence": "paper",
+          "fields": [
+            "colors",
+            "axisAngle"
+          ],
+          "mapping": "The design uses the XYZ-to-RGB direction mapping of diffusion MRI. Frozen colors come from the printed projection and reproduce only the source colors and shapes."
+        },
+        {
+          "channel": "Bearing, span and length of gray residual lobes",
+          "evidence": "implementation",
+          "fields": [
+            "lobes[].angle",
+            "lobes[].length",
+            "lobes[].halfWidth",
+            "lobes[].profilePower"
+          ],
+          "mapping": "The original design represents residuals in a spherical radial plot. The project approximates them with centrally symmetric two-dimensional lobes."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Gradients reproduce three-dimensional shading. Panel letters, external scatter points and comparison marks are contextual.",
+          "role": "Projected lighting, shading and external annotations"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "HiFiVE: A Hilbert Space Embedding of Fiber Variability Estimates for Uncertainty Modeling and Visualization",
+          "page": 6,
+          "figure": 5,
+          "pdfSha256": "fc5b9a60abac07040132f53a54495e07b8fca65421ea922bbb74e082a1bd8c39"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "hifive-cylinder",
+        "options": {},
+        "example": {
+          "axisAngle": -75.85,
+          "axisLength": 22.928,
+          "axisWidth": 0.605,
+          "colors": [
+            "#6b9e69",
+            "#6ca16b"
+          ],
+          "lobes": [
+            {
+              "angle": 80.51,
+              "length": 8.958,
+              "halfWidth": 29.12
+            },
+            {
+              "angle": -42.64,
+              "length": 7.576,
+              "halfWidth": 27.92
+            }
+          ]
+        },
+        "encoding": "Show the principal direction of the candidate cylinders and the gray residual projection, preserving directional cues visible in the paper.\nRotate the local principal axes about the glyph center, with 0° horizontal. Measure gray residual angles in global figure coordinates.\naxisLength is the projected distance from the center to the outer end of each cylinder.\naxisWidth is the projected cylinder half-width. Scale the rounding within each end curve by length and half-width as well.\nUse the corresponding base color and fixed gradient shading at each visible end. Changing axisAngle does not automatically recompute the base color.\nSample 144 directions around the circle. Each lobe contributes length × 2^(−f^p). Take the maximum contribution as the gray envelope radius. Here f is the angular distance to the nearer half-axis of the lobe direction divided by halfWidth. If profilePower is omitted, use p=2 and instead set f to the sine of the angular distance divided by the sine of the half-width angle.\nDraw two cylinders with slightly rounded ends extending in opposite directions along a common axis. Overlay the gray residual path. Use the anchor's working frame dimensions and a shared center. Size and angle changes do not trigger recalculation of the three-dimensional camera or original tensor.\nScope. Only the comparison cylinders and gray residual projection visible in Fig. 5(b). The final double cone in Fig. 5(a), directional RGB and original probability distribution are separate tasks. Expand the fixed viewport to accommodate valid radii.",
+        "input": "{ \"axisAngle\": number; \"axisLength\": number; \"axisWidth\": number; \"colors\": Array<\"#6b9e69\" | \"#6ca16b\" | \"#659963\" | \"#6ba169\">; \"lobes\": Array<{ \"angle\": number; \"length\": number; \"halfWidth\": number; \"profilePower\"?: number }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { axisAngle: number; axisLength: number; axisWidth: number; colors: [string, string]; lobes: { angle: number; length: number; halfWidth: number; profilePower?: number }[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use display coordinates. Limit the principal axis angle to ±90° for opposite semiaxes. Both dimensions must be finite and nonnegative. Use base colors observed in source instances. Allow zero to two residual lobe pairs. Omit lobe profile exponents to use the default Gaussian based on sine distance.\",\"fields\":{\"axisAngle\":{\"max\":90,\"min\":-90,\"type\":\"number\"},\"axisLength\":{\"max\":35,\"min\":0,\"type\":\"number\"},\"axisWidth\":{\"max\":18,\"min\":0,\"type\":\"number\"},\"colors\":{\"items\":{\"type\":\"enum\",\"values\":[\"#6b9e69\",\"#6ca16b\",\"#659963\",\"#6ba169\"]},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"},\"lobes\":{\"items\":{\"fields\":{\"angle\":{\"max\":90,\"min\":-90,\"type\":\"number\"},\"halfWidth\":{\"max\":89,\"min\":1,\"type\":\"number\"},\"length\":{\"max\":20,\"min\":0,\"type\":\"number\"},\"profilePower\":{\"max\":8,\"min\":1,\"optional\":true,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":2,\"minItems\":0,\"type\":\"array\"}},\"states\":{\"empty\":\"Draw no gray residuals when lobes is [].\",\"missing\":\"Only profilePower on individual lobes may be omitted.\",\"null\":\"Reject\",\"zero\":\"0° gives a horizontal principal axis. Zero half-length or half-width collapses the outline. Zero residual peak length adds no radius to the envelope.\"}},\"fields\":{\"axisAngle\":{\"meaning\":\"Projected principal axis angle, positive clockwise on screen\",\"unit\":\"Degrees\"},\"axisLength\":{\"meaning\":\"Axial half-length estimated from the working frame\",\"unit\":\"Length in the figure\"},\"axisWidth\":{\"meaning\":\"Transverse half-width estimated from the working frame\",\"unit\":\"Length in the figure\"},\"colors\":{\"meaning\":\"Fitted source base colors at both ends. Only the first is drawn in the tensor ellipse\",\"unit\":\"Discrete sRGB swatches\"},\"lobes\":{\"meaning\":\"Projected residual lobe pair bearing, peak length, half-width and optional fitted power\",\"unit\":\"Degrees, display lengths, degrees and dimensionless values\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "axisAngle": {
+            "type": "number",
+            "min": -90,
+            "max": 90
+          },
+          "axisLength": {
+            "type": "number",
+            "min": 0,
+            "max": 35
+          },
+          "axisWidth": {
+            "type": "number",
+            "min": 0,
+            "max": 18
+          },
+          "colors": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "enum",
+              "values": [
+                "#6b9e69",
+                "#6ca16b",
+                "#659963",
+                "#6ba169"
+              ]
+            }
+          },
+          "lobes": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "fields": {
+                "angle": {
+                  "type": "number",
+                  "min": -90,
+                  "max": 90
+                },
+                "length": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 20
+                },
+                "halfWidth": {
+                  "type": "number",
+                  "min": 1,
+                  "max": 89
+                },
+                "profilePower": {
+                  "type": "number",
+                  "min": 1,
+                  "max": 8,
+                  "optional": true
+                }
+              }
+            }
+          }
+        },
+        "constraints": "Use display coordinates. Limit the principal axis angle to ±90° for opposite semiaxes. Both dimensions must be finite and nonnegative. Use base colors observed in source instances. Allow zero to two residual lobe pairs. Omit lobe profile exponents to use the default Gaussian based on sine distance.",
+        "states": {
+          "zero": "0° gives a horizontal principal axis. Zero half-length or half-width collapses the outline. Zero residual peak length adds no radius to the envelope.",
+          "null": "Reject",
+          "missing": "Only profilePower on individual lobes may be omitted.",
+          "empty": "Draw no gray residuals when lobes is []."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "fc5b9a60abac-p006-9b6b9e8829:2",
+        "referenceSource": {
+          "id": "fc5b9a60abac-p006-9b6b9e8829:2",
+          "paper": "HiFiVE: A Hilbert Space Embedding of Fiber Variability Estimates for Uncertainty Modeling and Visualization",
+          "page": 6,
+          "figure": 5,
+          "panel": "b"
+        },
+        "referenceRectangle": [
+          426,
+          17,
+          463,
+          140
+        ],
+        "bundle": "bundles/e18e5b7d4b60d5048adcf1538127a6ae9d05af4ea5d6f3a07294951b66307d15.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "hifive-cylinder",
+          "style": {
+            "data": {
+              "mode": "cylinder",
+              "size": [
+                86,
+                86
+              ],
+              "center": [
+                43,
+                43
+              ],
+              "knee": 0.5945,
+              "sourceEvidence": {
+                "figure": 5
+              }
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "225065adb2c980141524c010d18c0bdf48a6d8e0b6616675919377dd82b25a5d",
+        "imageSHA256": "2ac3fec4d303ace02ba0ed3622156b86f8ca91a86c2c1483fa03b46da6c6c470"
+      }
+    }
+  }
+}

@@ -13,7 +13,7 @@ const viewBox = computed(() => {
 </script>
 
 <template>
-  <svg :viewBox="viewBox" role="img" aria-label="神经网络重复操作节点">
+  <svg :viewBox="viewBox" role="img" aria-label="Repeated operation node in a neural network">
     <ellipse v-for="(y,i) in layers" :key="i" :cx="data.center[0]" :cy="y"
       :rx="data.radii[0]" :ry="data.radii[1]" :fill="pileColors[data.category]"
       :stroke="data.category === 'neutral' ? '#717275' : '#6d6e70'" :stroke-width="data.strokeWidth" />

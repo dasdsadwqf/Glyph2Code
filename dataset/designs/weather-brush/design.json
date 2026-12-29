@@ -1,0 +1,291 @@
+{
+  "designId": "weather-brush",
+  "description": {
+    "label": "Weather · Four-channel brush stroke",
+    "checkedComponent": "WeatherBrushGlyph.vue",
+    "verifiedInstances": 18,
+    "semantics": {
+      "summary": "Painterly brushstrokes show four weather attributes simultaneously through color, density, coverage and orientation.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One weather observation cell in the region to be drawn, or an example in the legend illustrating the effect of a single variable."
+      },
+      "fields": {
+        "centerPalette": {
+          "evidence": "implementation",
+          "meaning": "Interior stroke color anchor paired with the edge color.",
+          "unit": "sRGB"
+        },
+        "observation.domains": {
+          "evidence": "implementation",
+          "meaning": "Normalization bounds for each weather variable in new inputs, supplied by the caller.",
+          "unit": null
+        },
+        "palette": {
+          "evidence": "implementation",
+          "meaning": "Primary stroke color anchor controlled by temperature.",
+          "unit": "sRGB"
+        },
+        "sourceEvidence.originalWeather": {
+          "evidence": "unknown",
+          "meaning": "Actual weather records and units, original normalization ranges, original pigment texture and geographic projection.",
+          "unit": null
+        },
+        "style.angleRange": {
+          "evidence": "implementation",
+          "meaning": "Rotation range from vertical to horizontal.",
+          "unit": "Degrees"
+        },
+        "style.densitySteps": {
+          "evidence": "implementation",
+          "meaning": "Number of density levels allowed per side.",
+          "unit": null
+        },
+        "style.minCoverage": {
+          "evidence": "implementation",
+          "meaning": "Minimum displayed coverage fraction.",
+          "unit": "0–1 area ratio"
+        },
+        "values": {
+          "evidence": "observed",
+          "meaning": "Normalized legend proxies in order of temperature, vapor pressure, wind speed and precipitation.",
+          "unit": "0–1 display fraction"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Stroke color",
+          "evidence": "paper",
+          "fields": [
+            "values",
+            "palette",
+            "centerPalette"
+          ],
+          "mapping": "Temperature runs from dark blue for cold to bright pink for hot. The print preview may use lightness instead."
+        },
+        {
+          "channel": "Stroke density per unit area",
+          "evidence": "paper",
+          "fields": [
+            "values",
+            "style.densitySteps"
+          ],
+          "mapping": "Higher vapor pressure produces denser strokes within the region."
+        },
+        {
+          "channel": "Fraction of area covered",
+          "evidence": "paper",
+          "fields": [
+            "values",
+            "style.minCoverage"
+          ],
+          "mapping": "Stronger winds increase the fraction of the region covered by strokes."
+        },
+        {
+          "channel": "Stroke orientation",
+          "evidence": "paper",
+          "fields": [
+            "values",
+            "style.angleRange"
+          ],
+          "mapping": "Strokes tend toward vertical for light precipitation and horizontal for heavy precipitation."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "Generated from the component's deterministic seed and styling. Neighboring strokes at the edges of the fixed crop belong to other observation cells.",
+          "role": "Fine brush texture, edge perturbations and illustrative layout"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Attribute preserving dataset simplification",
+          "page": 7,
+          "figure": 4,
+          "pdfSha256": "1d286c6228c9697c859ff956aac4696734ae177d7bd915277f4ab99d4e1e702c"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "weather-brush",
+        "options": {},
+        "example": {
+          "values": [
+            0.58,
+            0.55,
+            0.6,
+            0.45
+          ],
+          "seed": 2081,
+          "empty": false
+        },
+        "encoding": "Show temperature, vapor pressure, wind speed and precipitation in a weather field with a group of textured brushstrokes.\nInterpolate temperature along the color scale. Vapor pressure sets the number of grid cells per side, so the brush count is its square. Wind speed adjusts coverage and scales brush width and height by a square root. Interpolate precipitation over a shared rotation range.\nWhen empty is true, omit the brushstrokes and the unknown marker. If data are present but any value is unknown, draw a question mark.\nWith the attributes fixed, changing seed affects only fiber jitter, fine texture and opacity.\nArrange soft rounded strokes on a rectangular grid, overlaying procedural fibers and a fixed blur. Expand the frame to the actual stroke bounds to preserve all visible detail.\nAdditional rendering rules. Use normalized values for all four channels. Interpolate center and outer colors separately by temperature. shade is the weight for blending from the center color toward the outer color at five evenly spaced positions across each stroke. Set the number of cells per side to 1+round(2×vapor pressure). Use cell centers in field centered on center. Multiply cell width and height by paintWidth and paintHeight, respectively, then multiply both by √(0.09+0.91×wind speed). Rotate clockwise by 90°×precipitation, then scale by viewScale. Corner radius equals width times corner. Distribute 64 longitudinal fibers evenly across the width, reusing one texture. Start from seed. For each draw, first update state to (1664525×state+1013904223) mod 2³², then divide by 2³² to get u. For each fiber, draw in order the longitudinal perturbations at both ends, brightness factor 0.96+0.08u, seven transverse perturbations and opacity factor (1+u)/2. Each perturbation is (u−0.5)×roughness×the corresponding side length. Use the union of the original frame and each stroke's bounds including line width and an extra three times the blur extent. Fixed calibration {\"frame\":[88,157],\"center\":[44,78],\"field\":[120,136],\"palette\":[{\"at\":0,\"color\":\"#090f15\"},{\"at\":0.25,\"color\":\"#302112\"},{\"at\":0.5,\"color\":\"#df2305\"},{\"at\":0.75,\"color\":\"#f82c4e\"},{\"at\":1,\"color\":\"#df47e9\"}],\"centerPalette\":[{\"at\":0,\"color\":\"#212324\"},{\"at\":0.25,\"color\":\"#342922\"},{\"at\":0.5,\"color\":\"#6e2920\"},{\"at\":0.75,\"color\":\"#81323c\"},{\"at\":1,\"color\":\"#784481\"}],\"style\":{\"paintWidth\":0.56,\"paintHeight\":0.82608696,\"minCoverage\":0.09,\"densitySteps\":3,\"angleRange\":[0,90],\"corner\":0.12,\"filaments\":64,\"roughness\":0.04,\"blur\":0.45,\"shade\":[0.85,0.1,0,0.15,0.95],\"filamentOpacity\":0.4,\"background\":\"#ffffff\",\"viewScale\":[1,1.15]}}.",
+        "input": "{ \"values\": Array<number | null>; \"empty\": false | true; \"seed\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: Pick<WeatherBrushData, 'values' | 'empty' | 'seed'>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Sample four numbers in [0,1]. At wind speed 0 retain baseline coverage. Use the source texture ranges, palette and geometry. Identical data and seed give identical output.\",\"fields\":{\"empty\":{\"type\":\"enum\",\"values\":[false,true]},\"seed\":{\"max\":9999,\"min\":1,\"type\":\"integer\"},\"values\":{\"items\":{\"max\":1,\"min\":0,\"nullable\":true,\"type\":\"number\"},\"maxItems\":4,\"minItems\":4,\"type\":\"array\"}},\"states\":{\"empty\":\"empty denotes no observation. Retain the background.\",\"missing\":\"Apply component defaults to optional fields. Missing required fields invalidate the input.\",\"null\":\"Any null entry denotes unknown and draws a question mark.\",\"zero\":\"Four zeros form a valid observation at the low end of each channel.\"}},\"fields\":{\"empty\":{\"meaning\":\"Whether the entire observation is absent.\",\"unit\":\"Boolean\"},\"seed\":{\"meaning\":\"Deterministic texture seed.\",\"unit\":\"Integer seed\"},\"values\":{\"meaning\":\"Fixed order of temperature, vapor pressure, wind speed and precipitation.\",\"unit\":\"Normalized display value\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1,
+              "nullable": true
+            }
+          },
+          "empty": {
+            "type": "enum",
+            "values": [
+              false,
+              true
+            ]
+          },
+          "seed": {
+            "type": "integer",
+            "min": 1,
+            "max": 9999
+          }
+        },
+        "constraints": "Sample four numbers in [0,1]. At wind speed 0 retain baseline coverage. Use the source texture ranges, palette and geometry. Identical data and seed give identical output.",
+        "states": {
+          "zero": "Four zeros form a valid observation at the low end of each channel.",
+          "null": "Any null entry denotes unknown and draws a question mark.",
+          "missing": "Apply component defaults to optional fields. Missing required fields invalidate the input.",
+          "empty": "empty denotes no observation. Retain the background."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "1d286c6228c9-p007-adaeae3e4e:1",
+        "referenceSource": {
+          "id": "1d286c6228c9-p007-adaeae3e4e:1",
+          "paper": "Attribute preserving dataset simplification",
+          "page": 7,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          42.432,
+          16.796,
+          85.696,
+          101.27
+        ],
+        "bundle": "bundles/3233d72bc8fe75aa17c5688ec7dcfeac71d774463f7ca9d82b43a9020d108a07.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "weather-brush",
+          "style": {
+            "data": {
+              "inputKind": "display-estimate",
+              "frame": [
+                88,
+                157
+              ],
+              "center": [
+                44,
+                78
+              ],
+              "field": [
+                120,
+                136
+              ],
+              "palette": [
+                {
+                  "at": 0,
+                  "color": "#090f15"
+                },
+                {
+                  "at": 0.25,
+                  "color": "#302112"
+                },
+                {
+                  "at": 0.5,
+                  "color": "#df2305"
+                },
+                {
+                  "at": 0.75,
+                  "color": "#f82c4e"
+                },
+                {
+                  "at": 1,
+                  "color": "#df47e9"
+                }
+              ],
+              "style": {
+                "paintWidth": 0.56,
+                "paintHeight": 0.8260869565217391,
+                "minCoverage": 0.09,
+                "densitySteps": 3,
+                "angleRange": [
+                  0,
+                  90
+                ],
+                "corner": 0.12,
+                "filaments": 64,
+                "roughness": 0.04,
+                "blur": 0.45,
+                "shade": [
+                  0.85,
+                  0.1,
+                  0,
+                  0.15,
+                  0.95
+                ],
+                "filamentOpacity": 0.4,
+                "background": "#ffffff",
+                "viewScale": [
+                  1,
+                  1.15
+                ]
+              },
+              "reference": [
+                0,
+                0,
+                88,
+                157
+              ],
+              "atlasSize": [
+                1000,
+                331
+              ],
+              "centerPalette": [
+                {
+                  "at": 0,
+                  "color": "#212324"
+                },
+                {
+                  "at": 0.25,
+                  "color": "#342922"
+                },
+                {
+                  "at": 0.5,
+                  "color": "#6e2920"
+                },
+                {
+                  "at": 0.75,
+                  "color": "#81323c"
+                },
+                {
+                  "at": 1,
+                  "color": "#784481"
+                }
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ec2e99f01245ee668821f119ee8983ac55ff24da7f117d8f02d1667bb80977bc",
+        "imageSHA256": "0ba26baec6a0de8981dc27681e5ea5bef8c2c1da0f21d4e61f3e2ad113e7c2ea"
+      }
+    }
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "designId": "temporal-stripe",
+  "description": {
+    "label": "Temporal glyph · Stripes",
+    "checkedComponent": "TemporalGlyph.vue",
+    "verifiedInstances": 51,
+    "semantics": {
+      "summary": "Vertical color stripes show a time series. Horizontal position encodes time and color encodes value.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One univariate time series in small multiples. The paper uses synthetic series to compare encoding designs and task performance."
+      },
+      "fields": {
+        "design": {
+          "evidence": "implementation",
+          "meaning": "Component display mode.",
+          "unit": null
+        },
+        "highlighted": {
+          "evidence": "implementation",
+          "meaning": "Display a red border according to the option to highlight the target in the illustration.",
+          "unit": null
+        },
+        "max": {
+          "evidence": "implementation",
+          "meaning": "Upper bound for normalization when using a color scale. Historical windows default to 1.",
+          "unit": null
+        },
+        "min": {
+          "evidence": "implementation",
+          "meaning": "Lower bound for normalization when using a color scale. Historical windows default to 0.",
+          "unit": null
+        },
+        "samples[].time": {
+          "evidence": "observed",
+          "meaning": "Relative sample position in a shared time interval. Historical inputs use the centers of equally spaced time slots.",
+          "unit": "0–1"
+        },
+        "samples[].value": {
+          "evidence": "observed",
+          "meaning": "Value at one time point. Historical windows use normalized display values inferred from color scale positions.",
+          "unit": "Dimensionless display value"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Horizontal position",
+          "evidence": "paper",
+          "fields": [
+            "samples[].time"
+          ],
+          "mapping": "Arrange time left to right on a shared linear interval. Midpoints between adjacent samples set vertical stripe boundaries."
+        },
+        {
+          "channel": "Yellow-to-red color scale",
+          "evidence": "paper",
+          "fields": [
+            "samples[].value",
+            "min",
+            "max"
+          ],
+          "mapping": "The paper maps measurements to a ColorBrewer-inspired yellow-to-red heatmap scale. The component maps the domain to an approximate pale-yellow-to-dark-red palette."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Small multiple dividers, design titles and peripheral panel labels belong to external presentation.",
+          "role": "Frame and small multiples grid"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Fig. 1 manually highlights the target cell of a peak-finding task to mark the illustrated answer.",
+          "role": "Red target frame"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "Stripe height is fixed. Time slot boundaries determine width.",
+          "role": "Equal-height color stripes"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Evaluation of alternative glyph designs for time series data in a small multiple setting",
+          "page": 3,
+          "figure": "table 1"
+        },
+        {
+          "paper": "Evaluation of alternative glyph designs for time series data in a small multiple setting",
+          "page": 4,
+          "figure": 1
+        },
+        {
+          "paper": "Evaluation of alternative glyph designs for time series data in a small multiple setting",
+          "page": 4,
+          "figure": 3
+        },
+        {
+          "paper": "Evaluation of alternative glyph designs for time series data in a small multiple setting",
+          "page": 5,
+          "figure": null
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "temporal-stripe",
+        "options": {
+          "min": -10,
+          "max": 30
+        },
+        "example": {
+          "samples": [
+            {
+              "time": 0.0208,
+              "value": 12.044
+            },
+            {
+              "time": 0.0625,
+              "value": 12.044
+            },
+            {
+              "time": 0.1042,
+              "value": 22.844
+            },
+            {
+              "time": 0.1458,
+              "value": 12.044
+            },
+            {
+              "time": 0.1875,
+              "value": 30.0
+            },
+            {
+              "time": 0.2292,
+              "value": 0.624
+            },
+            {
+              "time": 0.2708,
+              "value": 0.624
+            },
+            {
+              "time": 0.3125,
+              "value": 5.512
+            },
+            {
+              "time": 0.3542,
+              "value": -4.8
+            },
+            {
+              "time": 0.3958,
+              "value": 5.512
+            },
+            {
+              "time": 0.4375,
+              "value": 5.512
+            },
+            {
+              "time": 0.4792,
+              "value": 30.0
+            },
+            {
+              "time": 0.5208,
+              "value": 16.336
+            },
+            {
+              "time": 0.5625,
+              "value": 16.336
+            },
+            {
+              "time": 0.6042,
+              "value": 20.664
+            },
+            {
+              "time": 0.6458,
+              "value": 18.328
+            },
+            {
+              "time": 0.6875,
+              "value": 30.0
+            },
+            {
+              "time": 0.7292,
+              "value": 22.844
+            },
+            {
+              "time": 0.7708,
+              "value": 22.844
+            },
+            {
+              "time": 0.8125,
+              "value": 30.0
+            },
+            {
+              "time": 0.8542,
+              "value": 27.408
+            },
+            {
+              "time": 0.8958,
+              "value": 22.844
+            },
+            {
+              "time": 0.9375,
+              "value": 30.0
+            },
+            {
+              "time": 0.9792,
+              "value": 20.664
+            }
+          ]
+        },
+        "encoding": "One univariate time series in a set of small multiples. The paper uses synthetic series to compare encoding designs and task performance.\nSort by time in ascending order, then compute the normalized magnitude v=clamp((value+10)/40,0,1). Divide horizontal intervals at midpoints between adjacent times, with 0 and 1 as outer boundaries. Fill each stripe from y=4 to y=96 using linear interpolation between five RGB control points. From low to high the colors are #fff49d, #e1c571, #cf9852, #b26437 and #9d3022.\nIn a 100×100 viewport place a white 98×98 panel at (1,1) with a gray #c8c8c8 outline. Divide horizontal intervals at midpoints between adjacent times, with 0 and 1 as outer boundaries. Fill each stripe from y=4 to y=96 using linear interpolation between five RGB control points.\nA single value change affects only the corresponding stripe's color. Time changes affect only adjacent stripe widths and boundaries. Interpolate the palette between five RGB control points.\nScope. The Stripe Glyph row in Table 1. Time uses a common horizontal axis and a yellow-to-red heatmap scale represents value. This is one of the paper's experimental conditions. The 24 public time-series samples were estimated from the standalone native image in Table 1, using a fixed display range to infer the proportions. These estimates do not establish original simulation observations or units. Values and irregular times used for targeted tests are synthetic. The paper does not define individual missing samples. Targeted tests distinguish a numerical zero, the lower display bound and the time position.",
+        "input": "{ \"samples\": Array<{ \"time\": number; \"value\": number }> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { samples: Array<{ time: number; value: number }> }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Use a fixed display range −10 to 30. Clamp valid out-of-range values to the endpoints. Draw distinct times in ascending order. Normalized times need not be evenly spaced.\",\"fields\":{\"samples\":{\"items\":{\"fields\":{\"time\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"value\":{\"max\":38,\"min\":-18,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":24,\"minItems\":3,\"type\":\"array\",\"uniqueBy\":[\"time\"]}},\"states\":{\"empty\":\"Require at least three records. Exclude empty sequences from scoring.\",\"missing\":\"Each record requires a time and a value.\",\"null\":\"Reject null. The paper does not define missing observations.\",\"zero\":\"time=0 is the start. Map value=0 to .25 on the fixed domain first.\"}},\"fields\":{\"samples\":{\"meaning\":\"Three to twenty-four samples with required times and values. Times must be unique.\",\"unit\":\"time is a fraction. value uses the example's fixed range without physical units.\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "samples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "fields": {
+                "time": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                },
+                "value": {
+                  "type": "number",
+                  "min": -18,
+                  "max": 38
+                }
+              }
+            },
+            "minItems": 3,
+            "maxItems": 24,
+            "uniqueBy": [
+              "time"
+            ]
+          }
+        },
+        "constraints": "Use a fixed display range −10 to 30. Clamp valid out-of-range values to the endpoints. Draw distinct times in ascending order. Normalized times need not be evenly spaced.",
+        "states": {
+          "zero": "time=0 is the start. Map value=0 to .25 on the fixed domain first.",
+          "null": "Reject null. The paper does not define missing observations.",
+          "missing": "Each record requires a time and a value.",
+          "empty": "Require at least three records. Exclude empty sequences from scoring."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "fb7d2d132085-p003-015c67a2f5:5",
+        "referenceSource": {
+          "id": "fb7d2d132085-p003-015c67a2f5:5",
+          "paper": "Evaluation of alternative glyph designs for time series data in a small multiple setting",
+          "page": 3,
+          "figure": "table 1",
+          "panel": "Stripe Glyph row"
+        },
+        "referenceRectangle": [
+          24,
+          376,
+          95,
+          447
+        ],
+        "bundle": "bundles/d94dce9bf09bcfeaa32d26764049d6e22a218a72c61d83128921eb5d39f75987.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "temporal-stripe",
+          "style": {
+            "variant": "stripe"
+          },
+          "options": {
+            "min": -10,
+            "max": 30
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "2ce985fcc20acde83aeb3244164845485c42e2d89fc7fdd796918d8dcc977040",
+        "imageSHA256": "06ed664ecfc71996454a33d25670b78a31a902b2220dcfd67211ce0634a572db"
+      }
+    }
+  }
+}

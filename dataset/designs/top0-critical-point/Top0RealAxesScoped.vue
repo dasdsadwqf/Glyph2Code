@@ -14,7 +14,7 @@ const axisShapes = computed(() => props.data.profile.shapes.flatMap(shape => sha
 const shapes = computed<Top0PublicationProfile['shapes']>(() => {
   const { center:[cx,cy], profile, realSigns, lengthScales, angleOffsets } = props.data
   return profile.shapes.map(shape => {
-    if (shape.role==='plane-border') throw Error('只支持三个实轴')
+    if (shape.role==='plane-border') throw Error('Only three real axes are supported')
     const i=shape.role==='head'?shape.axis:shape.index
     const rad=angleOffsets[i]*Math.PI/180, cos=Math.cos(rad), sin=Math.sin(rad)
     const rotate=([x,y]:Point):Point=>[cx+cos*(x-cx)-sin*(y-cy),cy+sin*(x-cx)+cos*(y-cy)]
@@ -53,7 +53,7 @@ watchPostEffect(() => {
   const p={...props.data.profile,shapes:shapes.value}
   const {width,height,bytes}=rasterizeTop0Publication(p,props.data.frame,{axes:true,arrows:true,plane:false})
   const context=element.getContext('2d')
-  if (!context) throw Error('TOP0 需要 Canvas 2D')
+  if (!context) throw Error('TOP0 requires Canvas 2D')
   element.width=width
   element.height=height
   const image=new ImageData(width,height)
@@ -63,5 +63,5 @@ watchPostEffect(() => {
 </script>
 
 <template>
-  <canvas ref="figure" role="img" aria-label="TOP0 实特征方向图式" :data-geometry="geometry" />
+  <canvas ref="figure" role="img" aria-label="TOP0 real eigendirection diagram" :data-geometry="geometry" />
 </template>

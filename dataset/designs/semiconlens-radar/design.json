@@ -1,0 +1,195 @@
+{
+  "designId": "semiconlens-radar",
+  "description": {
+    "label": "SemiConLens · Source radar",
+    "checkedComponent": "SemiConLensAlternativeGlyph.vue",
+    "verifiedInstances": 1,
+    "semantics": {
+      "summary": "An eight-axis outline with solid and hollow markers compares material attributes and their sources.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Eight attributes of one candidate two-dimensional semiconductor material."
+      },
+      "fields": {
+        "originalCompound": {
+          "evidence": "unknown",
+          "meaning": "Original compound identity in the alternative example.",
+          "unit": null
+        },
+        "originalProvenanceRows": {
+          "evidence": "unknown",
+          "meaning": "Original ground-truth or prediction records for each axis and the corresponding source entries.",
+          "unit": null
+        },
+        "originalSlotIds": {
+          "evidence": "unknown",
+          "meaning": "Full attribute names and ordering for each pair or axis.",
+          "unit": null
+        },
+        "originalValues": {
+          "evidence": "unknown",
+          "meaning": "Original material property values, units and normalization ranges.",
+          "unit": null
+        },
+        "radius": {
+          "evidence": "implementation",
+          "meaning": "Reference radius for reconstruction.",
+          "unit": "px"
+        },
+        "solidMarkers": {
+          "evidence": "observed",
+          "meaning": "Whether each axis endpoint is filled in the source.",
+          "unit": null
+        },
+        "values": {
+          "evidence": "observed",
+          "meaning": "Eight relative axis values estimated from printed radial lengths.",
+          "unit": "0–1 fraction"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Radial positions on eight axes",
+          "evidence": "paper",
+          "fields": [
+            "values",
+            "radius"
+          ],
+          "mapping": "Distance from center to vertex represents attribute value. Connect the vertices into a translucent polygon."
+        },
+        {
+          "channel": "Solid and hollow dots",
+          "evidence": "paper",
+          "fields": [
+            "solidMarkers"
+          ],
+          "mapping": "Solid black and hollow white dots distinguish ground truth from predictions as described in the paper."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Rings, dividers and pale outer band support the current display. No independent numeric values for these peripheral styles are documented.",
+          "role": "Reference ring and outer background"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "SemiConLens: Visual Analytics for 2D Semiconductor Discovery",
+          "page": 7,
+          "figure": 4,
+          "panel": "C",
+          "pdfSha256": "bf2ff82bfc5aacca7cfb0d8e7f6a8b59169c54ccd1fe156c4fb03e5f1e43cf61"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "semiconlens-radar",
+        "options": {},
+        "example": {
+          "values": [
+            0.6965,
+            0.5528,
+            0.4357,
+            0.3372,
+            0.5368,
+            0.26,
+            0.4304,
+            0.5687
+          ],
+          "solidMarkers": [
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        "encoding": "Fix eight axes clockwise from the top. Set each vertex radius to its proportion along the axis times the fixed radius. Connect vertices in order. Mark the source category of each vertex independently with a solid black dot or a nearly white hollow circle. Keep the outer ring and inner blue-green band fixed.\nScope. Fig. 4(C) and Alternative Designs. Eight vertices represent eight attribute values. Their black and white markers distinguish ground truth from predictions. Exclude the additional peripheral dots and the example at the bottom.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[140.36,148.26],\"radius\":131.52}. The public example uses viewBox 0 0 300 300. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"values\": Array<number>; \"solidMarkers\": Array<true | false> } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: number[]; solidMarkers: boolean[] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Both arrays cover the same eight slots. Normalized fractions must be finite. The caller labels each source as ground truth or prediction.\",\"fields\":{\"solidMarkers\":{\"items\":{\"type\":\"enum\",\"values\":[true,false]},\"maxItems\":8,\"minItems\":8,\"type\":\"array\"},\"values\":{\"items\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"maxItems\":8,\"minItems\":8,\"type\":\"array\"}},\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject\",\"zero\":\"A zero reading centers the vertex. Its source dot may remain visible.\"}},\"fields\":{\"solidMarkers\":{\"meaning\":\"Observed or predicted flag for each axis\",\"unit\":\"Boolean category\"},\"values\":{\"meaning\":\"Eight attribute values in the existing circular order\",\"unit\":\"0–1 display ratio\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "array",
+            "minItems": 8,
+            "maxItems": 8,
+            "items": {
+              "type": "number",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "solidMarkers": {
+            "type": "array",
+            "minItems": 8,
+            "maxItems": 8,
+            "items": {
+              "type": "enum",
+              "values": [
+                true,
+                false
+              ]
+            }
+          }
+        },
+        "constraints": "Both arrays cover the same eight slots. Normalized fractions must be finite. The caller labels each source as ground truth or prediction.",
+        "states": {
+          "zero": "A zero reading centers the vertex. Its source dot may remain visible.",
+          "null": "Reject",
+          "missing": "Reject",
+          "empty": "Reject"
+        }
+      },
+      "reference": {
+        "frozenAnchor": "bf2ff82bfc5a-p007-f9b435aa29:3",
+        "referenceSource": {
+          "id": "bf2ff82bfc5a-p007-f9b435aa29:3",
+          "paper": "SemiConLens: Visual Analytics for 2D Semiconductor Discovery",
+          "page": 7,
+          "figure": 4,
+          "panel": "C"
+        },
+        "referenceRectangle": [
+          453,
+          21,
+          565,
+          133
+        ],
+        "bundle": "bundles/cc496df9952d4956eab9c8eb151d494d9b6df94dbccf43a9f8040fecacd8f480.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "semiconlens-radar",
+          "style": {
+            "data": {
+              "mode": "radar",
+              "frame": [
+                300,
+                300
+              ],
+              "center": [
+                140.36,
+                148.26
+              ],
+              "radius": 131.52
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "4c0e13534373be6060a010dfc4123a3dcc757d4086023803f6d4abf24e85ccb0",
+        "imageSHA256": "9df48d0f61e65f06c7be33c1905d250b80c102c7ab68bbae1a0d42acbfdbc674"
+      }
+    }
+  }
+}

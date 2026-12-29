@@ -32,8 +32,8 @@ const guides = computed(()=>props.data.kind==='crossing' ? crossingDirections(pr
 </script>
 
 <template>
-  <canvas v-if="polynomial" ref="canvas" :width="polynomial.width" :height="polynomial.height" role="img" aria-label="HOME 高阶张量 glyph" class="home-polynomial" />
-  <svg v-else :viewBox="viewBox" role="img" aria-label="HOME 高阶张量 glyph">
+  <canvas v-if="polynomial" ref="canvas" :width="polynomial.width" :height="polynomial.height" role="img" aria-label="HOME higher-order tensor glyph" class="home-polynomial" />
+  <svg v-else :viewBox="viewBox" role="img" aria-label="HOME higher-order tensor glyph">
     <defs>
       <filter :id="id" x="-.15" y="-.22" width="1.30" height="1.44" color-interpolation-filters="sRGB">
         <feGaussianBlur stdDeviation=".42" />

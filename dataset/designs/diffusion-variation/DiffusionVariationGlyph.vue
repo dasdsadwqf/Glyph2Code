@@ -18,5 +18,5 @@ watchEffect(() => {
 </script>
 
 <template>
-  <canvas ref="canvas" role="img" aria-label="扩散张量不确定性 glyph" />
+  <canvas ref="canvas" role="img" aria-label="Diffusion tensor uncertainty glyph" />
 </template>

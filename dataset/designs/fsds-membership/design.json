@@ -1,0 +1,477 @@
+{
+  "designId": "fsds-membership",
+  "description": {
+    "label": "FS/DS · Scene membership",
+    "checkedComponent": "FsdsMembershipGlyph.vue",
+    "verifiedInstances": 23,
+    "semantics": {
+      "summary": "Equal colored sectors identify which joint feature-space and data-space analysis scenarios a paper addresses.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One of the 23 papers selected for the authors' survey."
+      },
+      "fields": {
+        "memberships": {
+          "evidence": "paper",
+          "meaning": "Presence of feature selection, feature aggregation and weighting, statistical analysis, similarity search, subspace clustering, data aggregation and weighting, and data selection, in that order.",
+          "unit": "Binary"
+        },
+        "order": {
+          "evidence": "observed",
+          "meaning": "Observed sector order used to match the source.",
+          "unit": null
+        },
+        "palette": {
+          "evidence": "observed",
+          "meaning": "Visible colors for the seven scenarios.",
+          "unit": "sRGB"
+        },
+        "sourceEvidence.originalMapping": {
+          "evidence": "unknown",
+          "meaning": "Exact correspondence between each crop and paper title, and the complete feature vectors used for layout.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Presence of equal-sized color sectors",
+          "evidence": "paper",
+          "fields": [
+            "memberships",
+            "palette",
+            "order"
+          ],
+          "mapping": "Show the corresponding color for each applicable scenario. Equal sectors imply no individual scenario weights."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The paper computes similarity from tabulated features with scenario weights to position observations in the full view. This does not encode individual glyph size or area.",
+          "role": "MDS position in the full view"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "FS/DS: A Theoretical Framework for the Dual Analysis of Feature Space and Data Space",
+          "page": 5,
+          "figure": 4,
+          "pdfSha256": "3a0260c0e306c1a8ac3336e12f3cb216f64319891915f6483feecbdf8839f14d"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "fsds-membership",
+        "options": {
+          "membership": {
+            "frame": [
+              90,
+              90
+            ],
+            "center": [
+              43.5466,
+              43.9707
+            ],
+            "radius": 33.4704,
+            "strokeWidth": 6.15,
+            "order": [
+              6,
+              2,
+              0,
+              1,
+              3,
+              4,
+              5
+            ],
+            "palette": [
+              "#d83127",
+              "#f48b5a",
+              "#fbdf90",
+              "#fbf8c1",
+              "#e0f2f9",
+              "#91beda",
+              "#4375b4"
+            ]
+          }
+        },
+        "example": {
+          "memberships": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "encoding": "Fig. 4 on page 5 and Table I on page 6 of the paper. Each circle represents a paper on dual-space analysis belonging to one or more of seven scenarios. Equal-angle sectors of different colors within a circle indicate multiple memberships.\nAllocate equal-angle sectors only to scenarios with value 1. Start at −90° and proceed clockwise in the order specified by order for the primary anchor in the paper. Look up colors in palette. Draw the fixed outline and dividers. Omit neighboring points in the MDS projection and group boundaries. At least one scenario must apply.",
+        "input": "{ \"memberships\": [1, number, number, number, number, number, number] | [number, 1, number, number, number, number, number] | [number, number, 1, number, number, number, number] | [number, number, number, 1, number, number, number] | [number, number, number, number, 1, number, number] | [number, number, number, number, number, 1, number] | [number, number, number, number, number, number, 1] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { memberships: [0 | 1, 0 | 1, 0 | 1, 0 | 1, 0 | 1, 0 | 1, 0 | 1] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Seven binary flags, each 0 or 1, with at least one 1.\",\"fields\":{\"memberships\":{\"type\":\"union\",\"variants\":[{\"items\":[{\"type\":\"enum\",\"values\":[1]},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"type\":\"enum\",\"values\":[1]},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"type\":\"enum\",\"values\":[1]},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"type\":\"enum\",\"values\":[1]},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"type\":\"enum\",\"values\":[1]},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"type\":\"enum\",\"values\":[1]},{\"max\":1,\"min\":0,\"type\":\"integer\"}],\"type\":\"tuple\"},{\"items\":[{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"max\":1,\"min\":0,\"type\":\"integer\"},{\"type\":\"enum\",\"values\":[1]}],\"type\":\"tuple\"}]}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"An empty intersection has no visible area. Membership mode excludes all-zero inputs.\"}},\"fields\":{\"memberships\":{\"meaning\":\"Use 0 or 1 for membership in each of the seven scenarios indexed as in Fig. 4.\",\"unit\":\"Category membership flags\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "memberships": {
+            "type": "union",
+            "variants": [
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "enum",
+                    "values": [
+                      1
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      1
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      1
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      1
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      1
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      1
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  }
+                ]
+              },
+              {
+                "type": "tuple",
+                "items": [
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "min": 0,
+                    "max": 1
+                  },
+                  {
+                    "type": "enum",
+                    "values": [
+                      1
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "constraints": "Seven binary flags, each 0 or 1, with at least one 1.",
+        "states": {
+          "zero": "An empty intersection has no visible area. Membership mode excludes all-zero inputs.",
+          "null": "Reject.",
+          "missing": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "3a0260c0e306-p005-bcfa98f566:1",
+        "referenceSource": {
+          "id": "3a0260c0e306-p005-bcfa98f566:1",
+          "paper": "FS/DS: A Theoretical Framework for the Dual Analysis of Feature Space and Data Space",
+          "page": 5,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          334,
+          20,
+          364,
+          50
+        ],
+        "bundle": "bundles/452e8234f8a121f28e97f6e0b5e7424fc12a951d466a7700ca980e15d50eb911.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "fsds-membership",
+          "style": {},
+          "options": {
+            "membership": {
+              "frame": [
+                90,
+                90
+              ],
+              "center": [
+                43.5466,
+                43.9707
+              ],
+              "radius": 33.4704,
+              "strokeWidth": 6.15,
+              "order": [
+                6,
+                2,
+                0,
+                1,
+                3,
+                4,
+                5
+              ],
+              "palette": [
+                "#d83127",
+                "#f48b5a",
+                "#fbdf90",
+                "#fbf8c1",
+                "#e0f2f9",
+                "#91beda",
+                "#4375b4"
+              ]
+            }
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "f75b78f97983b29481a40205bb98bc92c7bfcde9b931b7bc408bf6e989b18787",
+        "imageSHA256": "bdf5a7c881c5e0036f8b803b27716f63cd1f7b99b5578b55c7aa9ea929f6d17e"
+      }
+    }
+  }
+}

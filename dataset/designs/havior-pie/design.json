@@ -1,0 +1,189 @@
+{
+  "designId": "havior-pie",
+  "description": {
+    "label": "Havior · Casualty pie",
+    "checkedComponent": "HaviorCasualtyGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "Total area and sector shares jointly represent three categories of impact.",
+      "entity": {
+        "evidence": "paper",
+        "text": "Three categories of human impact in one heat risk news report."
+      },
+      "fields": {
+        "originalCounts": {
+          "evidence": "unknown",
+          "meaning": "Original counts and common scale undisclosed in the source.",
+          "unit": null
+        },
+        "reportedCounts": {
+          "evidence": "observed",
+          "meaning": "Reported counts directly verifiable from the figure or text. Leave other values null.",
+          "unit": "People"
+        },
+        "scale": {
+          "evidence": "implementation",
+          "meaning": "Geometric scales used for rendering examples and application views.",
+          "unit": null
+        },
+        "values": {
+          "evidence": "implementation",
+          "meaning": "Counts of deaths, injuries and people affected. Design examples can use printed counts. Application views may use relative display proxies.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Color",
+          "evidence": "paper",
+          "fields": [
+            "values"
+          ],
+          "mapping": "The fixed categories are deaths, injuries and people affected. Different colors distinguish them."
+        },
+        {
+          "channel": "Area and proportions",
+          "evidence": "paper",
+          "fields": [
+            "values"
+          ],
+          "mapping": "Disk size represents the total count. Sector angle represents each category's share of the total."
+        },
+        {
+          "channel": "Rendering scale",
+          "evidence": "implementation",
+          "fields": [
+            "scale"
+          ],
+          "mapping": "The interface retains the example scale and the relative scale fitted to the figure."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The fixed center keeps a news item visible even without casualty information. Lists, headlines, labels and external legends remain contextual.",
+          "role": "Gray center and news list"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Save It for the “Hot” Day: An LLM-Empowered Visual Analytics System for Heat Risk Management",
+          "page": 8,
+          "figure": 5,
+          "pdfSha256": "dedf5b86fff8fe19386ee644d2802bbc9941193dbfbfb3acb3f850913d1aa14b"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "havior-pie",
+        "options": {},
+        "example": {
+          "values": [
+            1,
+            3,
+            4
+          ]
+        },
+        "encoding": "Show the total human impact recorded in one heat wave news report and the shares of deaths, injuries and people affected.\nTotal S is the sum of the three counts. For S>0 draw sectors in order clockwise from 12 o'clock, each spanning 360°×v/S with shared radius sqrt(12.38+59.785×S). Draw a full disk when only one value is positive.\nThe original example uses a fixed frame approximately (494.8,87.6,46,46), center approximately (518.264465,111.239094) and gray core radius approximately 3.997801. Use #fb8072, #bc80bd and #8dd3c7 in category order and #d9d9d9 for the gray core.\nScope. Fig. 5(C). The total across the three human impact categories controls circle size and each share controls its sector angle.",
+        "input": "{ \"values\": [number, number, number] } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { values: [number, number, number] }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Nonnegative triple totaling at most 8 so the pie sized by the total fits the source viewport.\",\"fields\":{\"values\":{\"items\":[{\"max\":8,\"min\":0,\"type\":\"number\"},{\"max\":8,\"min\":0,\"type\":\"number\"},{\"max\":8,\"min\":0,\"type\":\"number\"}],\"sumUpperBounds\":[{\"fields\":[0,1,2],\"max\":8}],\"type\":\"tuple\"}},\"states\":{\"empty\":\"Reject empty arrays or records.\",\"missing\":\"Reject missing values field.\",\"null\":\"Reject null values and empty elements.\",\"zero\":\"Zero angle for that category. All zeros remove pie sectors and retain the gray core.\"}},\"fields\":{\"values\":{\"meaning\":\"Relative counts of people killed, injured and affected, aggregated in advance by the caller\",\"unit\":\"Relative headcounts, dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "values": {
+            "type": "tuple",
+            "items": [
+              {
+                "type": "number",
+                "min": 0,
+                "max": 8
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 8
+              },
+              {
+                "type": "number",
+                "min": 0,
+                "max": 8
+              }
+            ],
+            "sumUpperBounds": [
+              {
+                "fields": [
+                  0,
+                  1,
+                  2
+                ],
+                "max": 8
+              }
+            ]
+          }
+        },
+        "constraints": "Nonnegative triple totaling at most 8 so the pie sized by the total fits the source viewport.",
+        "states": {
+          "zero": "Zero angle for that category. All zeros remove pie sectors and retain the gray core.",
+          "null": "Reject null values and empty elements.",
+          "missing": "Reject missing values field.",
+          "empty": "Reject empty arrays or records."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "dedf5b86fff8-p008-404ea097b2:5",
+        "referenceSource": {
+          "id": "dedf5b86fff8-p008-404ea097b2:5",
+          "paper": "Save It for the “Hot” Day: An LLM-Empowered Visual Analytics System for Heat Risk Management",
+          "page": 8,
+          "figure": 5
+        },
+        "referenceRectangle": [
+          467,
+          93,
+          582,
+          208
+        ],
+        "bundle": "bundles/5c351ba9390d7ff59806dcdb778e8ad66b1d020ef8aec285152e7e84be1a1eee.js",
+        "adapter": "existing",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "havior-pie",
+          "style": {
+            "mode": "pie",
+            "frame": [
+              494.8,
+              87.6,
+              45.99999999999994,
+              46.0
+            ],
+            "center": [
+              518.2644653320312,
+              111.23909378051758
+            ],
+            "core": 3.997800827026367,
+            "scale": {
+              "mode": "example"
+            },
+            "values": [
+              1,
+              3,
+              4
+            ],
+            "reportedCounts": [
+              1,
+              3,
+              4
+            ]
+          },
+          "options": {}
+        },
+        "localAssets": [],
+        "contractSHA256": "07234c8236d48cbf6903ddac9ae329457b8a3ff1faca62b8c5d359574ef21f7d",
+        "imageSHA256": "ef4d041c69c3e225c440c617be8afa23b3ee5822f481e58778a5598356d306d7"
+      }
+    }
+  }
+}

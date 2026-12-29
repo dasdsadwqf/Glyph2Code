@@ -1,0 +1,153 @@
+{
+  "designId": "superellipsoid-wire",
+  "description": {
+    "label": "Wireframe superellipsoid",
+    "checkedComponent": "NematicGlyph.vue",
+    "verifiedInstances": 24,
+    "semantics": {
+      "summary": "Superellipsoid wireframes with different parameters illustrate the surface types the paper can generate.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One theoretical superellipsoid example in parameter space."
+      },
+      "fields": {
+        "alpha": {
+          "evidence": "paper",
+          "meaning": "Azimuthal exponent α explicitly labeled in the published figure.",
+          "unit": "Dimensionless"
+        },
+        "azimuth": {
+          "evidence": "implementation",
+          "meaning": "View azimuth for redrawing the wireframe.",
+          "unit": "Degrees"
+        },
+        "beta": {
+          "evidence": "paper",
+          "meaning": "Polar exponent β explicitly labeled in the published figure.",
+          "unit": "Dimensionless"
+        },
+        "elevation": {
+          "evidence": "implementation",
+          "meaning": "View elevation for redrawing the wireframe.",
+          "unit": "Degrees"
+        },
+        "sourceEvidence.originalCamera": {
+          "evidence": "unknown",
+          "meaning": "Original wireframe camera and exact drawing origin.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Roundness or sharpness along meridians and parallels",
+          "evidence": "paper",
+          "fields": [
+            "alpha",
+            "beta"
+          ],
+          "mapping": "Generate the superellipsoid with two signed trigonometric powers. Each exponent determines a family of cross-sectional outlines."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Grid lines come from equal angular sampling. Light and dark background regions distinguish parameter domains discussed in the paper without assigning additional values to individual wireframes.",
+          "role": "Equal-angle mesh lines and shaded background regions"
+        },
+        {
+          "evidence": "implementation",
+          "meaning": "These settings control the current screen projection. Fig. 2 directly supplies shape exponents. Tensor directions and eigenvalues must come from other examples.",
+          "role": "Camera azimuth and elevation"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Superellipsoid-based, Real Symmetric Traceless Tensor Glyphs Motivated by Nematic Liquid Crystal Alignment Visualization",
+          "page": 2,
+          "figure": 2,
+          "pdfSha256": "7e83955a46d91cd3363d181e52c33f99da31190a4cf638ddf9913240641b330b"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "superellipsoid-wire",
+        "options": {},
+        "example": {
+          "alpha": 0,
+          "beta": 4,
+          "azimuth": 45,
+          "elevation": 30
+        },
+        "encoding": "Use world coordinates x=sₓ·Cα(θ)·Cβ(φ), y=sᵧ·Sα(θ)·Cβ(φ), z=s_z·Sβ(φ). Define Sᵖ(t)=sgn(sin t)·|sin t|ᵖ and Cᵖ analogously with cos. Set trigonometric values with absolute magnitude below 10⁻¹⁰ to zero. First rotate world points about z by azimuth A to get x′=x cos A−y sin A and d=x sin A+y cos A. Then project at elevation E to SVG coordinates (44x′,−44(z cos E−d sin E)), with depth d cos E+z sin E. Input angles are in degrees. Calculate in radians. Use a fixed white viewport -36 -34 72 68 and uniform scaling. Omit legend, labels and background graphics. All three world scales are 0.5. Draw only 9 interior parallels at φ=−72°, −54°, …, 72°, each with θ divided into 48 equal steps over 0°–360°, and 12 meridians at θ=0°, 30°, …, 330°, each with φ divided into 40 equal steps from −90° to 90°. Use coordinates to three decimal places, no fill and #54585b strokes of width .2 and opacity .55.\nScope. The superellipsoid wireframe with equal angular steps in Fig. 2 and Eq. (3). The public example in the first row and first column has α=0 and β=4. Exponents are from the paper and the pose reproduces the projection. The gray background region and headers are outside the individual wireframe.",
+        "input": "{ \"alpha\": number; \"beta\": number; \"azimuth\": number; \"elevation\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: NematicData<wire>\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"α ∈ [0,1], β ∈ [0,4]. The two angles affect projection only.\",\"fields\":{\"alpha\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"azimuth\":{\"max\":70,\"min\":20,\"type\":\"number\"},\"beta\":{\"max\":4,\"min\":0,\"type\":\"number\"},\"elevation\":{\"max\":48,\"min\":12,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject empty records.\",\"missing\":\"Provide the declared fields.\",\"null\":\"Reject null numeric fields.\",\"zero\":\"Zero exponents are valid shape parameters.\"}},\"fields\":{\"alpha\":{\"meaning\":\"Azimuthal superellipsoid exponent.\",\"unit\":\"Dimensionless\"},\"azimuth\":{\"meaning\":\"Viewing azimuth.\",\"unit\":\"Degrees\"},\"beta\":{\"meaning\":\"Polar superellipsoid exponent.\",\"unit\":\"Dimensionless\"},\"elevation\":{\"meaning\":\"Viewing elevation.\",\"unit\":\"Degrees\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "alpha": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "beta": {
+            "type": "number",
+            "min": 0,
+            "max": 4
+          },
+          "azimuth": {
+            "type": "number",
+            "min": 20,
+            "max": 70
+          },
+          "elevation": {
+            "type": "number",
+            "min": 12,
+            "max": 48
+          }
+        },
+        "states": {
+          "zero": "Zero exponents are valid shape parameters.",
+          "null": "Reject null numeric fields.",
+          "missing": "Provide the declared fields.",
+          "empty": "Reject empty records."
+        },
+        "constraints": "α ∈ [0,1], β ∈ [0,4]. The two angles affect projection only."
+      },
+      "reference": {
+        "frozenAnchor": "7e83955a46d9-p002-77c019040e:1",
+        "referenceSource": {
+          "id": "7e83955a46d9-p002-77c019040e:1",
+          "paper": "Superellipsoid-based, Real Symmetric Traceless Tensor Glyphs Motivated by Nematic Liquid Crystal Alignment Visualization",
+          "page": 2,
+          "figure": 2
+        },
+        "referenceRectangle": [
+          109,
+          22,
+          211,
+          80
+        ],
+        "bundle": "bundles/b1b9cdc3b6c941e97f7c898308c57a6f1f8353c2fa282638912cbca0d60981d0.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "superellipsoid-wire",
+          "style": {
+            "values": {
+              "mode": "wire"
+            }
+          },
+          "options": {
+            "recordProp": "values"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "8ee9c0c73cce7f525ef694ba74e59fb3f75356e9a162bab108e7a2cdd0104114",
+        "imageSHA256": "89ecdd912a9567eb15f5f9072336fb8c2b8e990d6eb672beccd40f32198250ff"
+      }
+    }
+  }
+}

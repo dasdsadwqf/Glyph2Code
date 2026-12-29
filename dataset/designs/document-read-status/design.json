@@ -1,0 +1,500 @@
+{
+  "designId": "document-read-status",
+  "description": {
+    "label": "Document collaboration · Reading status",
+    "checkedComponent": "DocumentReadStatusGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "A square collaborative reading glyph combines reading status at four workspace positions, one triangle per analyst.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One document representation in a workspace with read status by analyst."
+      },
+      "fields": {
+        "data.display.corners": {
+          "evidence": "inferred",
+          "meaning": "Screen corners of the reconstructed archived square.",
+          "unit": "Original embedded image pixels"
+        },
+        "data.display.sectors[].fill": {
+          "evidence": "observed",
+          "meaning": "Visible composite fills in the embedded image, including original screen brightness and compression effects.",
+          "unit": "RGB"
+        },
+        "data.display.sectors[].read": {
+          "evidence": "paper",
+          "meaning": "Archived state. The source explicitly identifies the blue and orange analysts as having read the document.",
+          "unit": null
+        },
+        "data.display.sectors[].role": {
+          "evidence": "observed",
+          "meaning": "Blue or orange analyst role confirmed by the caption and visible colors in the archived window. Other roles remain unknown.",
+          "unit": null
+        },
+        "data.options.unreadOpacity": {
+          "evidence": "implementation",
+          "meaning": "Fill opacity of unread triangles in new records.",
+          "unit": "0–1 opacity factor"
+        },
+        "data.record.analystSeats[].color": {
+          "evidence": "paper",
+          "meaning": "Workspace color assigned to distinguish analysts.",
+          "unit": "RGB"
+        },
+        "data.record.analystSeats[].id": {
+          "evidence": "implementation",
+          "meaning": "Analyst ID supplied for new records. Actual identities in archived examples are unknown.",
+          "unit": null
+        },
+        "data.record.analystSeats[].read": {
+          "evidence": "paper",
+          "meaning": "Whether this analyst has read the document. Use null if unknown.",
+          "unit": null
+        },
+        "data.record.analystSeats[].workspaceQuarter": {
+          "evidence": "implementation",
+          "meaning": "Four workspace seat positions indexed by the caller.",
+          "unit": "Quarter-turn index"
+        },
+        "data.record.ownerQuarter": {
+          "evidence": "paper",
+          "meaning": "Document owner’s viewpoint used to rotate the complete seating layout.",
+          "unit": "Quarter-turn index"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Owner-oriented triangle positions",
+          "evidence": "paper",
+          "fields": [
+            "data.record.analystSeats[].workspaceQuarter",
+            "data.record.ownerQuarter",
+            "data.display.corners"
+          ],
+          "mapping": "Triangles correspond to workspace search button positions and rotate to the document owner’s viewpoint."
+        },
+        {
+          "channel": "Configured color",
+          "evidence": "paper",
+          "fields": [
+            "data.record.analystSeats[].color",
+            "data.display.sectors[].role",
+            "data.display.sectors[].fill"
+          ],
+          "mapping": "Color distinguishes analysts. Archived colors preserve recognizable roles and visible composite colors."
+        },
+        {
+          "channel": "Triangle fill opacity",
+          "evidence": "paper",
+          "fields": [
+            "data.record.analystSeats[].read",
+            "data.options.unreadOpacity",
+            "data.display.sectors[].read"
+          ],
+          "mapping": "Opaque triangles denote read status and faded fills unread status. Dashed outlines distinguish unknown states in new records."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "The glyph appears in search box details, the reader title, and the workspace title. Retain the surrounding interface colors when validating the fixed source window.",
+          "role": "Screen background and document title"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "Figure 11(a) illustrates the base glyph only. The paper associates no specific document reading record with the example at left.",
+          "role": "Prototype colors"
+        },
+        {
+          "evidence": "unknown",
+          "meaning": "Original analyst identities, exact seating orientations, and actual unread fill factor are unknown.",
+          "role": "Original identities and orientation"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Collaborative Brushing and Linking for Co-located Visual Analytics of Document Collections",
+          "page": 6,
+          "figure": 11
+        },
+        {
+          "paper": "Collaborative Brushing and Linking for Co-located Visual Analytics of Document Collections",
+          "page": 6,
+          "figure": 11
+        }
+      ]
+    }
+  },
+  "variants": {},
+  "input": {
+    "design": "document-read-status",
+    "input_origin": "observed_collaborative_document_read_status",
+    "documentReadStatus": {
+      "display": {
+        "inputKind": "display-proxy",
+        "record": null,
+        "display": {
+          "frame": [
+            41,
+            41
+          ],
+          "transform": [
+            1.91529769,
+            1.9170631,
+            -27.03808594,
+            -44.20135498
+          ],
+          "center": [
+            26.458,
+            34.7526
+          ],
+          "corners": [
+            [
+              18.6579,
+              26.4132
+            ],
+            [
+              34.4003,
+              26.4132
+            ],
+            [
+              34.4003,
+              42.4109
+            ],
+            [
+              18.6579,
+              42.4109
+            ]
+          ],
+          "backdrop": "#6ebac4",
+          "softness": 0.7023,
+          "sectors": [
+            {
+              "role": "orange",
+              "read": true,
+              "fill": "#5b590b"
+            },
+            {
+              "role": null,
+              "read": false,
+              "fill": null
+            },
+            {
+              "role": "blue",
+              "read": true,
+              "fill": "#004798"
+            },
+            {
+              "role": null,
+              "read": false,
+              "fill": null
+            }
+          ],
+          "background": [
+            {
+              "bounds": [
+                12,
+                20,
+                26,
+                28
+              ],
+              "fill": {
+                "from": [
+                  14,
+                  22
+                ],
+                "to": [
+                  14,
+                  43
+                ],
+                "stops": [
+                  {
+                    "offset": 0,
+                    "color": "#0c3042"
+                  },
+                  {
+                    "offset": 1,
+                    "color": "#18525c"
+                  }
+                ]
+              }
+            },
+            {
+              "bounds": [
+                15.5,
+                23.3,
+                22.8,
+                23
+              ],
+              "fill": {
+                "from": [
+                  16,
+                  23
+                ],
+                "to": [
+                  35,
+                  42
+                ],
+                "stops": [
+                  {
+                    "offset": 0,
+                    "color": "#6ebbcb"
+                  },
+                  {
+                    "offset": 1,
+                    "color": "#7ac8d5"
+                  }
+                ]
+              }
+            },
+            {
+              "bounds": [
+                15.5,
+                22.5,
+                22.4,
+                1.1
+              ],
+              "fill": {
+                "from": [
+                  17,
+                  23
+                ],
+                "to": [
+                  35,
+                  23
+                ],
+                "stops": [
+                  {
+                    "offset": 0,
+                    "color": "#659bae"
+                  },
+                  {
+                    "offset": 1,
+                    "color": "#6eb4c4"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "sourceEvidence": {
+        "dataOrigin": "paper_printed_read_state_and_embedded_native_color_support",
+        "paper": "Collaborative Brushing and Linking for Co-located Visual Analytics of Document Collections",
+        "section": "§4.7 Has someone read the same document?",
+        "pdfPage": 6,
+        "figure": 11,
+        "panel": "c",
+        "pdfSha256": "db75d9748b3a3a89ce0a6c5abee964c3e06b0234049a57705e477671cac9a709",
+        "imageXref": 67,
+        "imageSha256": "472b771b959f7839752592e629f9a93552604d260ddd405d99887c29e7f8b92f",
+        "nativeSize": [
+          118,
+          68
+        ],
+        "imageBoxPdf": [
+          407.490478515625,
+          157.1996612548828,
+          463.99176025390625,
+          189.78973388671875
+        ],
+        "fixedPage4xEdges": [
+          1657,
+          673,
+          1698,
+          714
+        ],
+        "reviewBbox": [
+          280,
+          45,
+          305,
+          70
+        ],
+        "reportedReadColors": [
+          "blue",
+          "orange"
+        ],
+        "exactAnalystIdentities": null,
+        "exactOwnerAndWorkspaceAngles": null,
+        "ownerColorAsStated": null,
+        "sourceUnreadAlpha": null,
+        "publishedContext": "document_reader_title",
+        "nativeWitnesses": {
+          "panel": "c",
+          "xref": 67,
+          "bbox": [
+            280,
+            45,
+            305,
+            70
+          ],
+          "context": "document_reader_title",
+          "center": [
+            25.9,
+            33.8
+          ],
+          "corners": [
+            [
+              18.5,
+              26.1
+            ],
+            [
+              33.1,
+              26.1
+            ],
+            [
+              33.1,
+              41.9
+            ],
+            [
+              18.5,
+              41.9
+            ]
+          ],
+          "topRole": "orange",
+          "topSamples": [
+            [
+              23,
+              28
+            ],
+            [
+              25,
+              28
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              28,
+              28
+            ],
+            [
+              25,
+              29
+            ]
+          ],
+          "bottomSamples": [
+            [
+              24,
+              38
+            ],
+            [
+              25,
+              38
+            ],
+            [
+              27,
+              38
+            ],
+            [
+              28,
+              39
+            ],
+            [
+              25,
+              40
+            ]
+          ],
+          "outerSamples": [
+            [
+              16,
+              29
+            ],
+            [
+              17,
+              32
+            ],
+            [
+              16,
+              36
+            ],
+            [
+              17,
+              39
+            ]
+          ],
+          "nativeEdgeSoftnessPx": 0.62
+        },
+        "nativeCalibration": {
+          "method": "bounded native triangle coverage and paint, independent checkerboard holdout",
+          "holdoutMeanAbsoluteChannelError": [
+            13.8795,
+            6.6206
+          ],
+          "adopted": true
+        },
+        "referenceRgbSHA256": "53b206813ba74aab2f6db119605f9c915f4cef22347ebdd6a2f79c5e2b30dc6a",
+        "hypothesisNotice": "The paper states that the blue and orange analysts read the document. Their identities, orientation angles and opacity calibration are unknown.",
+        "qualityGatePassed": true,
+        "requiredLayersVerified": true,
+        "sourceFullGlyphCaptured": true,
+        "sourceOwnershipResolved": true,
+        "publicationSamplingReceiptSHA256": "c351db3189f85cdf9a93cf03c5e733b62a0fd27d8c3ed4f6eb6b238123846bfb"
+      },
+      "exampleInput": {
+        "record": {
+          "analystSeats": [
+            {
+              "id": "Application example 1",
+              "color": "#3155cc",
+              "workspaceQuarter": 0,
+              "read": false
+            },
+            {
+              "id": "Application example 2",
+              "color": "#d07919",
+              "workspaceQuarter": 1,
+              "read": true
+            },
+            {
+              "id": "Application example 3",
+              "color": "#248a57",
+              "workspaceQuarter": 2,
+              "read": true
+            },
+            {
+              "id": "Application example 4",
+              "color": "#895db2",
+              "workspaceQuarter": 3,
+              "read": false
+            }
+          ],
+          "ownerQuarter": 1
+        },
+        "options": {
+          "frame": [
+            64,
+            64
+          ],
+          "center": [
+            32,
+            32
+          ],
+          "side": 49,
+          "unreadOpacity": 0.32,
+          "backdrop": "#f5f6f8"
+        },
+        "inputKind": "record"
+      },
+      "referenceCrop": [
+        0,
+        37,
+        41,
+        41
+      ],
+      "contextCrop": [
+        0,
+        37,
+        41,
+        41
+      ],
+      "atlasSize": [
+        41,
+        119
+      ]
+    },
+    "documentReadStatusPublication": true,
+    "instance": "db75d9748b3a-p006-cbea6dacbe:3"
+  }
+}

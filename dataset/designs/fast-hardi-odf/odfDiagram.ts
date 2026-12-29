@@ -8,7 +8,7 @@ export interface OdfDiagramData {
   models:{color:string; lobes:Lobe[]}[];
 }
 
-export const odfStages = ['离散方向采样','连续模型','残差','自助采样模型集合'];
+export const odfStages = ['Discrete direction sampling','Continuous model','Residual','Ensemble of bootstrap models'];
 
 export function odfLobe(lobe:Lobe) {
   const {near,far,width}=lobe;

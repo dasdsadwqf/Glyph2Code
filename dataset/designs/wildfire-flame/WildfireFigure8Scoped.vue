@@ -22,7 +22,7 @@ watchPostEffect(() => {
 
 <template>
   <canvas ref="canvas" :width="raster.width" :height="raster.height"
-    role="img" aria-label="年均大型野火数量"
+    role="img" aria-label="Mean annual large wildfire count"
     :data-width="shape?.outer[2]" :data-height="shape?.outer[3]"
     :data-baseline="shape && (shape.outer[1]+shape.outer[3])"
     :data-count="record.averageAnnualCount" />

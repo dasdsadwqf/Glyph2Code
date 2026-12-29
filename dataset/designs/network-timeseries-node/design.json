@@ -1,0 +1,147 @@
+{
+  "designId": "network-timeseries-node",
+  "description": {
+    "label": "Temporal networks · Single-value nodes",
+    "checkedComponent": "NetworkTimeseriesGlyph.vue",
+    "verifiedInstances": 24,
+    "semantics": {
+      "summary": "A single-value node overlays a measurement for the current condition on an existing graph node.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One univariate observation for a network node under a given condition."
+      },
+      "fields": {
+        "lightness": {
+          "evidence": "observed",
+          "meaning": "Lightness of the visible node fill.",
+          "unit": "0–1 HSL component"
+        },
+        "saturation": {
+          "evidence": "observed",
+          "meaning": "Saturation of the visible node fill.",
+          "unit": "0–1 HSL component"
+        },
+        "shape": {
+          "evidence": "observed",
+          "meaning": "Displayed node shape, supporting ellipses, rectangles and diamonds.",
+          "unit": null
+        },
+        "sourceEvidence.originalAttribute": {
+          "evidence": "unknown",
+          "meaning": "Actual attribute units, original values, exact legend and entity categories corresponding to shapes.",
+          "unit": null
+        },
+        "value": {
+          "evidence": "observed",
+          "meaning": "Relative hue position inferred from the source color.",
+          "unit": "0–1 display fraction"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Node fill color",
+          "evidence": "paper",
+          "fields": [
+            "value"
+          ],
+          "mapping": "Overlay one condition or attribute at a time on the node using color."
+        },
+        {
+          "channel": "HSL hue conversion",
+          "evidence": "implementation",
+          "fields": [
+            "value",
+            "lightness",
+            "saturation"
+          ],
+          "mapping": "Map relative color values to hues from 190° to 300°. Display parameters control lightness and saturation."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Retain visible published shapes. Available sources establish no mapping from shape or size to this value.",
+          "role": "Node shape, outline and size"
+        },
+        {
+          "evidence": "paper",
+          "meaning": "These belong to graph context and interaction outside the standalone node component.",
+          "role": "Links and condition-switching interface"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualization of graphs with associated timeseries data",
+          "page": 2,
+          "figure": 2,
+          "pdfSha256": "a6118dc1298624ad8608f3901d8f8093dac540decb0ea884876f9694c272ed59"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "network-timeseries-node",
+        "options": {},
+        "example": {
+          "nodeIndex": 1,
+          "sampleValue": 6.0
+        },
+        "encoding": "Implement the default state of a single-attribute PathVis node in Fig. 7. A node represents a graph vertex. Fill encodes the current time point's value and the node number identifies the object. On a white 52×26 canvas draw an unstroked ellipse centered at (26,13) with horizontal and vertical radii (22.2,10). Let v be sampleValue. For v≥0 use RGB(255, round(255−25.5v), 0) and for v<0 use RGB(round(255+25.5v), 255, 0). The negative endpoint is green, zero yellow and the positive endpoint red. Write the ID as N followed by a decimal integer. Each bitmap character spans five columns and seven rows with top y=7. Start N at x=11 and the first digit at x=17. Shift each subsequent digit right by 5. Read rows from top to bottom and draw a black unit square for every 1. Use these bitmaps in the given order. N 10001/11001/11001/10101/10011/10011/10001, 2 01100/10010/00010/00100/00100/01000/11110, 3 01100/10010/00010/00100/00010/10010/01100, 4 00010/00110/01010/10010/11111/00010/00010, 7 11110/00010/00100/00100/01000/01000/01000, 8 01100/10010/10010/01100/10010/10010/01100, 6 01100/10010/11100/10010/10010/10010/01100, 1 00100/01100/00100/00100/00100/00100/00100, 5 01110/01000/11100/10010/00010/10010/01100, 0 01100/10010/10010/10010/10010/10010/11100, 9 01100/10010/10010/10010/01110/10010/01100. Keep the ellipse size and position fixed. Omit links between nodes, brushing borders and interface elements.",
+        "input": "{ \"nodeIndex\": number; \"sampleValue\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { nodeIndex: number; sampleValue: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"One value at a selected time for the same node. Its ID and reading vary independently.\",\"fields\":{\"nodeIndex\":{\"max\":50,\"min\":1,\"type\":\"integer\"},\"sampleValue\":{\"max\":10,\"min\":-10,\"type\":\"number\"}},\"states\":{\"empty\":\"Reject.\",\"missing\":\"Reject.\",\"null\":\"Reject.\",\"zero\":\"Zero gives yellow. Node ID zero is invalid.\"}},\"fields\":{\"nodeIndex\":{\"meaning\":\"Vertex number in the fixed topology, used only for the internal label N followed by the decimal ID.\",\"unit\":\"Vertex ID\"},\"sampleValue\":{\"meaning\":\"Vertex observation at the selected time, controlling only ellipse fill.\",\"unit\":\"Dimensionless experimental value from the paper\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "nodeIndex": {
+            "type": "integer",
+            "min": 1,
+            "max": 50
+          },
+          "sampleValue": {
+            "type": "number",
+            "min": -10,
+            "max": 10
+          }
+        },
+        "constraints": "One value at a selected time for the same node. Its ID and reading vary independently.",
+        "states": {
+          "zero": "Zero gives yellow. Node ID zero is invalid.",
+          "missing": "Reject.",
+          "null": "Reject.",
+          "empty": "Reject."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "a6118dc12986-p002-9477c1ea8a:1",
+        "referenceSource": {
+          "id": "3493c616671c-p004-f07-n1",
+          "paper": "Visualization of graphs with associated timeseries data",
+          "page": 4,
+          "figure": 7,
+          "panel": "Graph, N1, 1 Hr"
+        },
+        "referenceRectangle": [
+          1,
+          79,
+          53,
+          105
+        ],
+        "bundle": "bundles/34656e0b2b8d79512faeec1e2a1f6d6ecaae014ff74de8821d867e9d8b43d44f.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "network-timeseries-node",
+          "style": {},
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "12bae363a1827cf979721d667685d40d4b098a107a1902f296710adfec4166cf",
+        "imageSHA256": "e6ef637c9b1eabd0cbe5f6bcdc912cf95f25abf37859437f445ce4d2f9cf35fb"
+      }
+    }
+  }
+}

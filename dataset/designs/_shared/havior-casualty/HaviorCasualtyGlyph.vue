@@ -8,7 +8,7 @@ const shape = computed(() => casualtyGeometry(props.data));
 </script>
 
 <template>
-  <svg role="img" aria-label="Havior 伤亡 glyph" :viewBox="data.frame.join(' ')">
+  <svg role="img" aria-label="Havior casualty glyph" :viewBox="data.frame.join(' ')">
     <template v-for="(sector, i) in shape.sectors" :key="i">
       <g v-if="sector.end > sector.start" :data-casualty="i" :fill="sector.fill">
         <title>{{ casualtyNames[i] }}</title>

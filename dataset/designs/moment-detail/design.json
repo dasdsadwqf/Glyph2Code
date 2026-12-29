@@ -1,0 +1,389 @@
+{
+  "designId": "moment-detail",
+  "description": {
+    "label": "Moment summary · Mean and median",
+    "checkedComponent": "MomentSummaryGlyph.vue",
+    "verifiedInstances": 4,
+    "semantics": {
+      "summary": "A distribution and overlaid marks show mean and median.",
+      "entity": {
+        "evidence": "paper",
+        "text": "The statistical distribution of a set of univariate observations."
+      },
+      "fields": {
+        "bins[].density": {
+          "evidence": "observed",
+          "meaning": "Relative histogram height derived from displayed bar width or rebinning.",
+          "unit": "Relative density"
+        },
+        "bins[].high": {
+          "evidence": "observed",
+          "meaning": "Upper endpoint of a normalized density bin.",
+          "unit": "0–1 display position"
+        },
+        "bins[].low": {
+          "evidence": "observed",
+          "meaning": "Lower endpoint of a normalized density bin read from the illustrated range.",
+          "unit": "0–1 display position"
+        },
+        "colorMode": {
+          "evidence": "implementation",
+          "meaning": "Select the overview or detail density palette.",
+          "unit": null
+        },
+        "densityMax": {
+          "evidence": "implementation",
+          "meaning": "Normalization reference for converting bin density to half-width.",
+          "unit": "Relative density"
+        },
+        "domain": {
+          "evidence": "implementation",
+          "meaning": "Shared input domain for mapping values to vertical positions.",
+          "unit": null
+        },
+        "halfWidth": {
+          "evidence": "implementation",
+          "meaning": "Maximum layout half-width of bins.",
+          "unit": "Working frame pixels"
+        },
+        "range": {
+          "evidence": "implementation",
+          "meaning": "Vertical output pixel range.",
+          "unit": "Working frame pixels"
+        },
+        "sourceEvidence.clippedStatistics": {
+          "evidence": "unknown",
+          "meaning": "Range outside the original crop, quartiles, standard deviation and higher-order statistics.",
+          "unit": null
+        },
+        "sourceEvidence.originalSamplesAndScale": {
+          "evidence": "unknown",
+          "meaning": "Raw samples, sample units, actual statistics and the authors' full calibration.",
+          "unit": null
+        },
+        "statistics.mean": {
+          "evidence": "observed",
+          "meaning": "The source cross locates the mean on the shared vertical axis. Its fixed value was measured from the strokes.",
+          "unit": "0–1 display position"
+        },
+        "statistics.median": {
+          "evidence": "observed",
+          "meaning": "Paired source brackets locate the median on the shared vertical axis.",
+          "unit": "0–1 display position"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Vertical bins, symmetric width and distribution color",
+          "evidence": "paper",
+          "fields": [
+            "bins[].low",
+            "bins[].high",
+            "bins[].density",
+            "colorMode",
+            "domain",
+            "range",
+            "halfWidth",
+            "densityMax"
+          ],
+          "mapping": "Each bin's value interval sets its vertical extent. Density controls width on both sides and color. Fixed inputs retain display quantities."
+        },
+        {
+          "channel": "Cross position and paired bracket height",
+          "evidence": "paper",
+          "fields": [
+            "statistics.mean",
+            "statistics.median",
+            "domain",
+            "range"
+          ],
+          "mapping": "The cross indicates mean and dark gray brackets median. Compare heights on the same vertical axis."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "implementation",
+          "meaning": "For layout and explanation. Display gain for higher moments is independent of the original statistics.",
+          "role": "External design headings, scale parameters and stroke widths"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Visualizing Summary Statistics and Uncertainty",
+          "page": 4,
+          "figure": 4,
+          "pdfSha256": "32e928484015188659dc99412c5b8ac74e79829776ba740416073949af87d3c7"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "moment-detail",
+        "options": {},
+        "example": {
+          "bins": [
+            {
+              "low": 0.031476774973849375,
+              "high": 0.1323849372384932,
+              "density": 15.617053985595703
+            },
+            {
+              "low": 0.1323849372384932,
+              "high": 0.2331380753138067,
+              "density": 16.873279571533203
+            },
+            {
+              "low": 0.2331380753138067,
+              "high": 0.3340585774058583,
+              "density": 17.715728759765625
+            },
+            {
+              "low": 0.3340585774058583,
+              "high": 0.4348117154811718,
+              "density": 16.72896957397461
+            },
+            {
+              "low": 0.4348117154811718,
+              "high": 0.5357322175732215,
+              "density": 17.933895111083984
+            },
+            {
+              "low": 0.5357322175732215,
+              "high": 0.636485355648535,
+              "density": 17.045387268066406
+            },
+            {
+              "low": 0.636485355648535,
+              "high": 0.7374058577405858,
+              "density": 18.36237335205078
+            },
+            {
+              "low": 0.7374058577405858,
+              "high": 0.8381589958158993,
+              "density": 17.605724334716797
+            },
+            {
+              "low": 0.8381589958158993,
+              "high": 0.9390307310734832,
+              "density": 16.84417724609375
+            }
+          ],
+          "statistics": {
+            "low": null,
+            "q1": null,
+            "median": 0.6389451286283996,
+            "q3": null,
+            "high": null,
+            "mean": 0.3258138361336297,
+            "sigma": null,
+            "skew": null,
+            "kurtosis": null,
+            "tailing": null
+          }
+        },
+        "encoding": "Show a univariate distribution with its mean and median.\nMap low and high onto the same vertical axis. Density sets the half-width of each symmetric rectangle to halfWidth×min(1,density/densityMax) and its color on a fixed scale.\nMark the mean with a cross and the median with paired brackets.\nAlign density bars, brackets and the cross on one axis. Draw endpoint lines or extra moment marks only if enabled. Use the anchor's fixed geometry, color scale, layer visibility switches and cropping.\nPublic readings are relative display estimates. Sample only the visible vertical domain for scoring. Retain brackets and the enabled statistical marks.\nThe public example shows relative measurements of the nine intervals, the red cross and the gray brackets.\nScope. Leftmost detail in Fig. 4 on PDF page 4. The red cross marks the mean and the dark gray left and right brackets mark the median. Symmetrically colored density intervals form the background. This figure has no endpoint, quartile or standard deviation marks. The relative densities of the nine public intervals and the positions of the red cross and gray brackets were read from the published vector artwork. The scientific samples and absolute scale are unknown.\nAdditional rendering rules. Map domain linearly to range on the vertical axis. Scale horizontal density displacement by densityMax with maximum half-width halfWidth. Draw statistical marks at fixed sizes using the show switches and crop according to cropToFrame. Fixed calibration {\"frame\":[157,239],\"center\":79.00582886,\"domain\":[0,1],\"range\":[239,0],\"halfWidth\":76.2,\"densityMax\":19.05,\"show\":{\"histogram\":true,\"axis\":false,\"box\":false,\"mean\":true,\"median\":true,\"sigma\":false,\"skew\":false,\"kurtosis\":false,\"tailing\":false},\"markSize\":33.89726257,\"strokeWidth\":6.9500246,\"meanStrokeWidth\":9.928606,\"meanXOffset\":-4.83149719,\"momentUnit\":0.08,\"maxMomentWidth\":30,\"maxMomentHeight\":40,\"skewGain\":2,\"tailGain\":1.2,\"tailSharpness\":1,\"kurtGain\":4,\"kurtOffset\":1,\"colorMode\":\"detail\",\"cropToFrame\":true,\"boxWidthRatio\":0.75,\"meanSizeRatio\":0.9881512,\"histogramCenter\":79.11526489,\"histogramStroke\":6.9500246}. Clamp normalized density t to [0,1]. Interpolate piecewise linearly by channel between the following [t,R,G,B] stops and round. [[0,255,255,255],[0.81979286,197.115,228.225,212.16],[0.86548612,195.33,223.125,207.315],[0.86847821,195.33,223.125,207.315],[0.87438388,195.33,222.105,206.295],[0.87729747,195.33,222.105,206.295],[0.87816113,195.33,222.105,206.295],[0.88420878,195.33,221.085,205.275],[0.88573646,195.33,221.085,205.275],[0.89477099,194.31,220.065,204.255],[0.89590799,194.31,220.065,204.255],[0.89716754,194.31,219.045,204.255],[0.90031701,194.31,219.045,203.235],[0.90477971,194.31,218.025,203.235],[0.90614459,194.31,218.025,203.235],[0.91753622,194.31,217.26,201.195],[0.92084349,194.31,216.24,201.195],[0.924185,193.29,216.24,201.195],[0.92745844,193.29,215.22,200.175],[0.92995951,193.29,215.22,200.175],[0.93829898,193.29,213.18,199.155],[0.94141182,193.29,213.18,199.155],[0.94517585,193.29,212.16,198.135],[0.95108152,193.29,211.14,197.115],[0.95672527,192.27,210.12,197.115],[0.96076725,192.27,209.1,196.35],[0.96390411,192.27,208.08,196.35],[0.9768837,192.27,205.275,194.31],[0.97953456,192.27,204.255,194.31],[0.99258022,190.74,199.155,192.27],[1.00069121,190.74,190.74,190.74],[1,190.74,190.74,190.74]]",
+        "input": "{ \"bins\": Array<{ \"low\": number; \"high\": number; \"density\": number }>; \"statistics\": { \"low\": null; \"q1\": null; \"median\": number; \"q3\": null; \"high\": null; \"mean\": number; \"sigma\": null; \"skew\": null; \"kurtosis\": null; \"tailing\": null } } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { bins: { low: number; high: number; density: number }[]; statistics: Moments }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Each density bin has a lower bound below its upper bound. In supplied order, each upper bound must not exceed the next lower bound, allowing the renderer's 1e-9 rounding tolerance. The five-number summary must be nondecreasing after ignoring missing entries. Supply mean and median explicitly.\",\"fields\":{\"bins\":{\"items\":{\"fields\":{\"density\":{\"max\":18.5,\"min\":0,\"type\":\"number\"},\"high\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"low\":{\"max\":1,\"min\":0,\"type\":\"number\"}},\"type\":\"object\"},\"maxItems\":100,\"minItems\":0,\"nonOverlapping\":{\"end\":\"high\",\"start\":\"low\",\"tolerance\":1e-09},\"type\":\"array\"},\"statistics\":{\"fields\":{\"high\":{\"type\":\"enum\",\"values\":[null]},\"kurtosis\":{\"type\":\"enum\",\"values\":[null]},\"low\":{\"type\":\"enum\",\"values\":[null]},\"mean\":{\"max\":0.83,\"min\":0.17,\"type\":\"number\"},\"median\":{\"max\":0.83,\"min\":0.17,\"type\":\"number\"},\"q1\":{\"type\":\"enum\",\"values\":[null]},\"q3\":{\"type\":\"enum\",\"values\":[null]},\"sigma\":{\"type\":\"enum\",\"values\":[null]},\"skew\":{\"type\":\"enum\",\"values\":[null]},\"tailing\":{\"type\":\"enum\",\"values\":[null]}},\"orderedKeys\":[\"low\",\"q1\",\"median\",\"q3\",\"high\"],\"type\":\"object\"}},\"states\":{\"empty\":\"If bins is empty, the background histogram may be omitted. Still draw the statistical marks.\",\"missing\":\"Reject\",\"null\":\"Mean, median and density reject null. Other fields permit null only for valid unknown states of the variant.\",\"zero\":\"Zero density gives zero width. A zero standardized moment omits its triangle or cap.\"}},\"fields\":{\"bins\":{\"meaning\":\"Nonoverlapping density bins in increasing order. The caller supplies statistics and bins for the illustrated variant.\",\"unit\":\"Separately normalized display quantities\"},\"statistics\":{\"meaning\":\"Mean and median. Unused moment fields are fixed to null.\",\"unit\":\"Location statistics use normalized display values. Standardized moments are dimensionless\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "bins": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "fields": {
+                "low": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                },
+                "high": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1
+                },
+                "density": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 18.5
+                }
+              }
+            },
+            "nonOverlapping": {
+              "start": "low",
+              "end": "high",
+              "tolerance": 1e-09
+            }
+          },
+          "statistics": {
+            "type": "object",
+            "fields": {
+              "low": {
+                "type": "enum",
+                "values": [
+                  null
+                ]
+              },
+              "q1": {
+                "type": "enum",
+                "values": [
+                  null
+                ]
+              },
+              "median": {
+                "type": "number",
+                "min": 0.17,
+                "max": 0.83
+              },
+              "q3": {
+                "type": "enum",
+                "values": [
+                  null
+                ]
+              },
+              "high": {
+                "type": "enum",
+                "values": [
+                  null
+                ]
+              },
+              "mean": {
+                "type": "number",
+                "min": 0.17,
+                "max": 0.83
+              },
+              "sigma": {
+                "type": "enum",
+                "values": [
+                  null
+                ]
+              },
+              "skew": {
+                "type": "enum",
+                "values": [
+                  null
+                ]
+              },
+              "kurtosis": {
+                "type": "enum",
+                "values": [
+                  null
+                ]
+              },
+              "tailing": {
+                "type": "enum",
+                "values": [
+                  null
+                ]
+              }
+            },
+            "orderedKeys": [
+              "low",
+              "q1",
+              "median",
+              "q3",
+              "high"
+            ]
+          }
+        },
+        "constraints": "Each density bin has a lower bound below its upper bound. In supplied order, each upper bound must not exceed the next lower bound, allowing the renderer's 1e-9 rounding tolerance. The five-number summary must be nondecreasing after ignoring missing entries. Supply mean and median explicitly.",
+        "states": {
+          "zero": "Zero density gives zero width. A zero standardized moment omits its triangle or cap.",
+          "null": "Mean, median and density reject null. Other fields permit null only for valid unknown states of the variant.",
+          "missing": "Reject",
+          "empty": "If bins is empty, the background histogram may be omitted. Still draw the statistical marks."
+        }
+      },
+      "reference": {
+        "frozenAnchor": "32e928484015-p004-ae996d4920:1",
+        "referenceSource": {
+          "id": "32e928484015-p004-ae996d4920:1",
+          "paper": "Visualizing Summary Statistics and Uncertainty",
+          "page": 4,
+          "figure": 4
+        },
+        "referenceRectangle": [
+          15,
+          16,
+          113,
+          165
+        ],
+        "bundle": "bundles/923cab7000e604f3ba637977195bd46b5655502b433268ecdc417d2f4a1dd00e.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "moment-detail",
+          "style": {
+            "data": {
+              "frame": [
+                157,
+                239
+              ],
+              "center": 79.00582885742188,
+              "domain": [
+                0,
+                1
+              ],
+              "range": [
+                239,
+                0
+              ],
+              "halfWidth": 76.2,
+              "densityMax": 19.05,
+              "show": {
+                "histogram": true,
+                "axis": false,
+                "box": false,
+                "mean": true,
+                "median": true,
+                "sigma": false,
+                "skew": false,
+                "kurtosis": false,
+                "tailing": false
+              },
+              "markSize": 33.89726257324219,
+              "strokeWidth": 6.9500246,
+              "meanStrokeWidth": 9.928606,
+              "meanXOffset": -4.8314971923828125,
+              "momentUnit": 0.08,
+              "maxMomentWidth": 30,
+              "maxMomentHeight": 40,
+              "skewGain": 2,
+              "tailGain": 1.2,
+              "tailSharpness": 1,
+              "kurtGain": 4,
+              "kurtOffset": 1,
+              "colorMode": "detail",
+              "cropToFrame": true,
+              "boxWidthRatio": 0.75,
+              "meanSizeRatio": 0.9881512011527394,
+              "histogramCenter": 79.11526489257812,
+              "histogramStroke": 6.9500246,
+              "kind": "detail",
+              "reference": [
+                4,
+                4,
+                157,
+                239
+              ],
+              "atlasSize": [
+                1177,
+                477
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "c4bf2b7d44dbd009c31c8afe68173bc9eda521de2d009775ac34a0642f614ba1",
+        "imageSHA256": "dca6d9942586eccf8d4ff9af33ee7cddb677a3bb6f9536a1cd6536bf09aa516d"
+      }
+    }
+  }
+}

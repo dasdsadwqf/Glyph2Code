@@ -8,8 +8,8 @@ export const leashColors = {
   white: '#ffffff', red: '#e63036', yellow: '#efe581',
 } as const;
 export const dogColorNames = {
-  beige: '米白', black: '黑', tan: '棕', gold: '金黄', gray: '灰', pale: '浅棕', rust: '赤棕',
-  white: '白', blue: '蓝', green: '绿', purple: '紫', red: '红', yellow: '黄',
+  beige: 'Off-white', black: 'Black', tan: 'Brown', gold: 'Golden yellow', gray: 'Gray', pale: 'Light brown', rust: 'Reddish brown',
+  white: 'White', blue: 'Blue', green: 'Green', purple: 'Purple', red: 'Red', yellow: 'Yellow',
 } as const;
 export interface DataInkDog {
   coat: keyof typeof coatColors;
@@ -22,7 +22,7 @@ defineProps<{ values: DataInkDog }>();
 </script>
 
 <template>
-  <svg viewBox="0 0 108 100" role="img" aria-label="DataInk 通勤犬 glyph" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 108 100" role="img" aria-label="DataInk commuter dog glyph" xmlns="http://www.w3.org/2000/svg">
     <g stroke="#171412" stroke-width="3" stroke-linejoin="round">
       <path data-mark="coat" :fill="coatColors[values.coat]"
         d="M10 43 C15 36 32 37 39 29 C44 23 41 14 48 8 C57 0 69 4 78 12 C88 22 90 30 88 44 C95 52 89 64 84 69 C70 83 43 85 22 78 C9 74 4 65 5 55 C5 50 7 45 10 43Z" />

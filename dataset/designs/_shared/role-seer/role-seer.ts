@@ -65,7 +65,7 @@ const neutralMetricColors = ['#e45857', '#4f94bc', '#66a86a', '#ab72ae', '#eb963
 const fullCircle = 360
 
 function require(valid: unknown, label: string): asserts valid {
-  if (!valid) throw Error(`无效的 RoleSeer ${label}`)
+  if (!valid) throw Error(`Invalid RoleSeer ${label}`)
 }
 const safe = (v: number, min: number, max: number) => Number.isFinite(v) && v >= min && v <= max
 const paint = (v: string) => typeof v === 'string' && /^(none|#[0-9a-fA-F]{6})$/.test(v)
@@ -107,7 +107,7 @@ function sourceMark(m: RoleSeerMark): RoleSeerMark {
       require(point(m.size) && m.size.every(v => positive(v)), 'rectangle')
       return { ...ink, kind: m.kind, corner: copyPoint(m.corner), size: copyPoint(m.size) }
     default:
-      throw Error('无效的 RoleSeer mark')
+      throw Error('Invalid RoleSeer mark')
   }
 }
 

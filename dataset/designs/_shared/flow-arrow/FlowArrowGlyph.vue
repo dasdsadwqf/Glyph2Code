@@ -8,7 +8,7 @@ const frame = computed(() => Math.max(33, props.values.magnitude+5));
 </script>
 
 <template>
-  <svg :viewBox="`${-frame/2} ${-frame/2} ${frame} ${frame}`" role="img" aria-label="Flow Radar 方向箭头">
+  <svg :viewBox="`${-frame/2} ${-frame/2} ${frame} ${frame}`" role="img" aria-label="Flow Radar direction arrow">
     <rect v-if="outlined" :x="-frame/2" :y="-frame/2" :width="frame" :height="frame" fill="#050505" />
     <polygon :points="arrow.points.map(point => point.join(',')).join(' ')"
       :transform="`rotate(${arrow.angle})`" :fill="outlined ? 'none' : '#000'"

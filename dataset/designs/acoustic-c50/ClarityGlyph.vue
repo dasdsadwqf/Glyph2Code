@@ -15,7 +15,7 @@ const lowerColor = computed(() => above.value===props.values.sourceAbove ? props
 
 <template>
   <svg :viewBox="`${-extent} ${-extent} ${2*extent} ${2*extent}`" role="img"
-    aria-label="声学清晰度 C50 glyph" data-clarity-glyph>
+    aria-label="Acoustic clarity C50 glyph" data-clarity-glyph>
     <g :transform="`matrix(1 0 ${values.shear} ${values.flatten} 0 0)`">
       <path :d="semicirclePath(values.lateRadius,false)" :fill="lowerColor"
         :data-clarity-above="above" data-clarity-late />

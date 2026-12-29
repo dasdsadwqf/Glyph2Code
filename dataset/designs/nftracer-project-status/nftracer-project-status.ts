@@ -48,9 +48,9 @@ function drawGuides(guides?: NFTracerPublicationGuides) {
       !Array.isArray(labels) || labels.length > 3 || labels.some(v => !validTuple(v.position,2) || !positive(v.size) ||
         !['0','1','[IMP]'].includes(v.text) || !['end','middle'].includes(v.anchor) ||
         (v.strokeWidth !== undefined && (!finite(v.strokeWidth) || v.strokeWidth < 0 || v.strokeWidth > 2))))
-    throw new RangeError('出版指注几何无效');
+    throw new RangeError('Invalid published annotation geometry');
   const [start, end] = scale.angles;
-  if (!(end > start && end - start < 180)) throw new RangeError('出版指注圆弧角度无效');
+  if (!(end > start && end - start < 180)) throw new RangeError('Invalid published annotation arc angle');
   const point = (angle: number) => {
     const {x, y} = polar(0,0,1,angle);
     return `${scale.center[0]+x*scale.radii[0]} ${scale.center[1]+y*scale.radii[1]}`;
@@ -61,19 +61,19 @@ function drawGuides(guides?: NFTracerPublicationGuides) {
 
 function validateMetrics(raw: MetricValues) {
   if (!raw || metrics.some(({ id }) => raw[id] !== null && (!finite(raw[id]) || raw[id]! < 0 || raw[id]! > 1))) {
-    throw new RangeError('机制与影响值需归一化至 0–1，未知值可用 null');
+    throw new RangeError('Normalize mechanism and impact values to 0–1. Use null for unknowns');
   }
 }
 
 function fromRecord(record: ScientificRecord, frame: Point) {
-  if (!record || !record.roleCounts) throw new RangeError('需要项目角色计数');
+  if (!record || !record.roleCounts) throw new RangeError('Provide project role counts');
   const counts = nftracerProjectRoles.map(role => record.roleCounts[role]);
   if (counts.some(n => n !== null && (!Number.isSafeInteger(n) || n < 0))) {
-    throw new RangeError('项目角色计数需为非负整数或 null');
+    throw new RangeError('Project role counts must be nonnegative integers or null');
   }
   validateMetrics(record.normalizedMetrics);
   const total = counts.some(n => n === null) ? null : counts.reduce<number>((sum, n) => sum + (n ?? 0), 0);
-  if (total !== null && !Number.isSafeInteger(total)) throw new RangeError('项目角色总计数超出有效范围');
+  if (total !== null && !Number.isSafeInteger(total)) throw new RangeError('Total project role count out of range');
   const members = Object.fromEntries(nftracerProjectRoles.map((role, i) => [
     role, total && counts[i] !== null ? counts[i]! / total : null,
   ])) as RoleValues;
@@ -85,13 +85,13 @@ function fromRecord(record: ScientificRecord, frame: Point) {
 }
 
 function fromDisplay(input: Extract<NFTracerProjectStatusInput, { inputKind: 'display-proxy' }>) {
-  if (input.record !== null) throw new RangeError('出版窗没有可确认的原始计数');
+  if (input.record !== null) throw new RangeError('Source window has no verifiable raw count');
   const { layout, observedShares: members, observedMetrics: values, logo } = input.display;
   validateMetrics(values);
   const shares = nftracerProjectRoles.map(role => members[role]);
   if (!shares.every(n => n !== null && finite(n) && n >= 0 && n <= 1) ||
       Math.abs(shares.reduce<number>((sum, n) => sum + (n ?? 0), 0) - 1) > 1e-6) {
-    throw new RangeError('出版窗的圆饼比值须合计为 1');
+    throw new RangeError('Published pie fractions must sum to 1');
   }
   return { layout, members, values, logo, total: null, projectName: undefined };
 }
@@ -108,7 +108,7 @@ function drawLogo(logo: Logo | undefined, layout: Layout) {
       !Array.isArray(rows) || !rows.length || rows.length > 64 || !Array.isArray(rows[0]) ||
       rows[0].length < 1 || rows[0].length > 64 || !rows.every(row => Array.isArray(row) &&
         row.length === rows[0].length && row.every(n => Number.isInteger(n) && n >= 0 && n <= palette.length))) {
-    throw new RangeError('无效的项目图标格');
+    throw new RangeError('Invalid project icon cell');
   }
   const size = layout.logoRadius * 1.22 / Math.hypot(rows.length, rows[0].length);
   const [cx, cy] = layout.logoCenter;
@@ -121,13 +121,13 @@ function drawLogo(logo: Logo | undefined, layout: Layout) {
 
 export function nftracerProjectStatusGeometry(data: NFTracerProjectStatusInput) {
   if (!data || !validTuple(data.frame, 2) || data.frame.some(v => v < 24 || v > 2048) ||
-      (data.inputKind !== 'record' && data.inputKind !== 'display-proxy')) throw new RangeError('无效的项目状态画布');
+      (data.inputKind !== 'record' && data.inputKind !== 'display-proxy')) throw new RangeError('Invalid project status canvas');
   const input = data.inputKind === 'record' ? fromRecord(data.record, data.frame) : fromDisplay(data);
   const { layout, members, values } = input;
   if (!layout || ![layout.center, layout.pieCenter, layout.logoCenter].every(v => validTuple(v, 2)) ||
       ![layout.outerRadius, layout.pieRadius, layout.innerRadius, layout.logoRadius, layout.outerStroke].every(n => finite(n) && n > 0) ||
       layout.logoRadius >= layout.pieRadius || layout.pieRadius >= layout.innerRadius || layout.innerRadius >= layout.outerRadius ||
-      layout.logoBounds !== undefined && !validTuple(layout.logoBounds, 4)) throw new RangeError('无效的项目状态同心布局');
+      layout.logoBounds !== undefined && !validTuple(layout.logoBounds, 4)) throw new RangeError('Invalid concentric project status layout');
   const arcs = metrics.map(({ id, start, color, label }) => {
     const value = values[id];
     const sweep = 90 * (value ?? 0);

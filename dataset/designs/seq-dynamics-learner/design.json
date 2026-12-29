@@ -1,0 +1,232 @@
+{
+  "designId": "seq-dynamics-learner",
+  "description": {
+    "label": "SeqDynamics · Learner",
+    "checkedComponent": "SeqDynamicsGlyph.vue",
+    "verifiedInstances": 24,
+    "semantics": {
+      "summary": "Concentric disks, a sector and an outer arc summarize a learner's problem-solving activity.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One learner on an online programming practice platform."
+      },
+      "fields": {
+        "activity": {
+          "evidence": "observed",
+          "meaning": "Outer arc reading for the percentage of active days.",
+          "unit": "Display share 0–1"
+        },
+        "delay": {
+          "evidence": "observed",
+          "meaning": "Angular fraction read for the time to the first submission on a hard problem.",
+          "unit": "0–1 angular fraction"
+        },
+        "hardShare": {
+          "evidence": "observed",
+          "meaning": "Share of submissions for hard problems.",
+          "unit": "Display share 0–1"
+        },
+        "radiusUnit": {
+          "evidence": "implementation",
+          "meaning": "Area-to-radius scale used for redrawing.",
+          "unit": "Display coordinates"
+        },
+        "solved": {
+          "evidence": "observed",
+          "meaning": "Area proxy for problems solved successfully. Retain null if indeterminate from the figure.",
+          "unit": "Relative display area"
+        },
+        "sourceEvidence.originalLearnerHistory": {
+          "evidence": "unknown",
+          "meaning": "Original learning history, actual submission and completion counts, exact dates and original normalization range.",
+          "unit": null
+        },
+        "submissions": {
+          "evidence": "observed",
+          "meaning": "Area proxy for all submissions.",
+          "unit": "Relative display area"
+        },
+        "variety": {
+          "evidence": "observed",
+          "meaning": "Position on the blue scale for the number of problem types completed.",
+          "unit": "Levels 1–8"
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Areas of outer disk and white inner disk",
+          "evidence": "paper",
+          "fields": [
+            "submissions",
+            "solved",
+            "radiusUnit"
+          ],
+          "mapping": "The outer disk represents all submissions and the translucent white inner disk represents successfully solved problems. Use square roots to obtain radii."
+        },
+        {
+          "channel": "Yellow sector sweep and starting edge",
+          "evidence": "paper",
+          "fields": [
+            "hardShare",
+            "delay"
+          ],
+          "mapping": "Sweep indicates the share of hard-problem submissions. Clockwise distance from north to the first edge represents time before the first hard-problem submission."
+        },
+        {
+          "channel": "Outer arc sweep and blue intensity",
+          "evidence": "paper",
+          "fields": [
+            "activity",
+            "variety"
+          ],
+          "mapping": "The outer arc represents active day share. More types of completed problems yield a darker color."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "observed",
+          "meaning": "Position shows the distribution of all learners. Legend and system examples use their own styles. The collaboration hexagon is a separate component mode.",
+          "role": "Projected position, panel-dependent colors and nearby collaboration glyph"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "SeqDynamics: Visual Analytics for Evaluating Online Problem-solving Dynamics",
+          "page": 6,
+          "figure": 3,
+          "pdfSha256": "42e1c9c7ff93cffd2a2458833cc6ae7122944a7989fe4d04b76f77ca422f803f"
+        },
+        {
+          "paper": "SeqDynamics: Visual Analytics for Evaluating Online Problem-solving Dynamics",
+          "page": 8,
+          "figure": 8,
+          "pdfSha256": "42e1c9c7ff93cffd2a2458833cc6ae7122944a7989fe4d04b76f77ca422f803f"
+        },
+        {
+          "paper": "SeqDynamics: Visual Analytics for Evaluating Online Problem-solving Dynamics",
+          "page": 10,
+          "figure": 12,
+          "pdfSha256": "42e1c9c7ff93cffd2a2458833cc6ae7122944a7989fe4d04b76f77ca422f803f"
+        }
+      ]
+    }
+  },
+  "variants": {
+    "default": {
+      "contract": {
+        "design": "seq-dynamics-learner",
+        "options": {},
+        "example": {
+          "submissions": 3.9634174,
+          "solved": 0.5839507,
+          "hardShare": 0.225,
+          "delay": 0.12778,
+          "activity": 0.71667,
+          "variety": 7
+        },
+        "encoding": "One glyph represents one learner. Measure times and proportions clockwise from due north at 0. Convert each displayed area value v to radius 120√v. The outer disk shows submissions. The overlaid translucent white inner disk shows problems solved, with fixed opacity .51. The yellow sector for hard-problem submissions spans 360°×hardShare starting at 360°×delay. The orange outer arc spans 360°×activity from due north. Select the background by variety, from light to dark: #b5decf, #a4d6dd, #86d0e7, #73c1dd, #6dadcc, #6799bf, #6884b8, #5e66a4. Page text, vector scales and dashed annotations lie outside the comparison area. The public record is estimated from the displayed geometry.\nScope. Section 6.2 and Fig. 3(a) on p. 6 specify that outer disk area represents total submissions, translucent inner disk area represents problems solved, yellow sector angle represents the share of submissions for hard problems, the sector's clockwise start from north represents time before the first hard-problem attempt, the orange outer arc represents the proportion of active days and blue intensity represents the variety of problem types solved. The 15-day and 30-day scales and explanatory lines are annotations.\nThe following rendering rules take precedence over the summary. Use these constants in the original coordinate system. They do not introduce additional input fields. {\"center\":[278.2,285.3],\"radiusUnit\":120,\"innerOpacity\":0.51,\"arcWidth\":0.16}. The public example uses viewBox 0 0 564 576. Apply any specified data-dependent frame expansion.",
+        "input": "{ \"submissions\": number; \"solved\": number; \"hardShare\": number; \"delay\": number; \"activity\": number; \"variety\": number } // The host passes the entire record below as props.record. Keep its outer fields. Source type label: { submissions: number; solved: number; hardShare: number; delay: number; activity: number; variety: number }\nField definitions and legal input domain: {\"domain\":{\"constraints\":\"Displayed solved count ≤ displayed submissions. Do not infer unknown raw records from the figure.\",\"fields\":{\"activity\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"delay\":{\"max\":0.95,\"min\":0,\"type\":\"number\"},\"hardShare\":{\"max\":1,\"min\":0,\"type\":\"number\"},\"solved\":{\"max\":2,\"min\":0,\"type\":\"number\"},\"submissions\":{\"max\":3.97,\"min\":0.8,\"type\":\"number\"},\"variety\":{\"max\":8,\"min\":1,\"type\":\"integer\"}},\"orderedPairs\":[[\"solved\",\"submissions\"]],\"states\":{\"empty\":\"Reject\",\"missing\":\"Reject\",\"null\":\"Reject.\",\"zero\":\"Omit sectors or outer arcs for zero fractions. Submission area must be positive. Zero solved count removes the white inner disc.\"}},\"fields\":{\"activity\":{\"meaning\":\"Activity fraction\",\"unit\":\"Normalized proportion\"},\"delay\":{\"meaning\":\"Normalized display value for delay\",\"unit\":\"Normalized proportion\"},\"hardShare\":{\"meaning\":\"Fraction of submissions for difficult problems\",\"unit\":\"Normalized proportion\"},\"solved\":{\"meaning\":\"Displayed volume of solved problems\",\"unit\":\"Area proxy\"},\"submissions\":{\"meaning\":\"Normalized submission volume\",\"unit\":\"Area proxy\"},\"variety\":{\"meaning\":\"Eight display levels for number of problem types solved, from lightest 1 to darkest 8.\",\"unit\":\"Levels 1–8\"}}}"
+      },
+      "domain": {
+        "fields": {
+          "submissions": {
+            "type": "number",
+            "min": 0.8,
+            "max": 3.97
+          },
+          "solved": {
+            "type": "number",
+            "min": 0,
+            "max": 2
+          },
+          "hardShare": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "delay": {
+            "type": "number",
+            "min": 0,
+            "max": 0.95
+          },
+          "activity": {
+            "type": "number",
+            "min": 0,
+            "max": 1
+          },
+          "variety": {
+            "type": "integer",
+            "min": 1,
+            "max": 8
+          }
+        },
+        "constraints": "Displayed solved count ≤ displayed submissions. Do not infer unknown raw records from the figure.",
+        "states": {
+          "zero": "Omit sectors or outer arcs for zero fractions. Submission area must be positive. Zero solved count removes the white inner disc.",
+          "null": "Reject.",
+          "missing": "Reject",
+          "empty": "Reject"
+        },
+        "orderedPairs": [
+          [
+            "solved",
+            "submissions"
+          ]
+        ]
+      },
+      "reference": {
+        "frozenAnchor": "42e1c9c7ff93-p006-cce297e67b:1",
+        "referenceSource": {
+          "id": "42e1c9c7ff93-p006-cce297e67b:1",
+          "paper": "SeqDynamics: Visual Analytics for Evaluating Online Problem-solving Dynamics",
+          "page": 6,
+          "figure": 3,
+          "panel": "a"
+        },
+        "referenceRectangle": [
+          107,
+          33,
+          248,
+          177
+        ],
+        "bundle": "bundles/e18e5b7d4b60d5048adcf1538127a6ae9d05af4ea5d6f3a07294951b66307d15.js",
+        "adapter": "direct",
+        "surface": "svg",
+        "inlineImages": false,
+        "payload": {
+          "design": "seq-dynamics-learner",
+          "style": {
+            "data": {
+              "mode": "learner",
+              "radiusUnit": 120,
+              "innerOpacity": 0.51,
+              "arcWidth": 0.16,
+              "ink": "figure",
+              "panel": "explanation",
+              "reference": [
+                30,
+                30,
+                564,
+                576
+              ],
+              "atlasSize": [
+                1340,
+                636
+              ],
+              "center": [
+                278.2,
+                285.3
+              ]
+            }
+          },
+          "options": {
+            "recordProp": "data"
+          }
+        },
+        "localAssets": [],
+        "contractSHA256": "ae708e72008675a6d63c38756c899b6b59acde0c6211399d05b4fc18683168e0",
+        "imageSHA256": "5cd7ba1aef4f07f19803e645a569d4ab1dcd032976d6238fda6e0ff89b9a1e79"
+      }
+    }
+  }
+}

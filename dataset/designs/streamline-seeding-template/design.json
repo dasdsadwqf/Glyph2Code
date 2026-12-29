@@ -1,0 +1,251 @@
+{
+  "designId": "streamline-seeding-template",
+  "description": {
+    "label": "Streamline seeding template",
+    "checkedComponent": "StreamlineSeedingTemplateGlyph.vue",
+    "verifiedInstances": 2,
+    "semantics": {
+      "summary": "A sphere, two cones pointing apart or two cones pointing toward each other represent seeding templates at flow critical points. The cone axis follows the local eigenplane normal. Template size varies with the magnitude of the eigenvalue's real part.",
+      "entity": {
+        "evidence": "paper",
+        "text": "One critical point in a three-dimensional flow field and its solid seeding template."
+      },
+      "fields": {
+        "data.display.angle": {
+          "evidence": "observed",
+          "meaning": "Screen direction of the cone axis in the published window.",
+          "unit": "Degrees"
+        },
+        "data.display.center": {
+          "evidence": "observed",
+          "meaning": "Local template center measured in the published window.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.classification": {
+          "evidence": "paper",
+          "meaning": "Template category in the subpanels of Fig. 4. Type b outlines can represent node saddles and spiral saddles.",
+          "unit": "Category"
+        },
+        "data.display.cones[]": {
+          "evidence": "inferred",
+          "meaning": "Local tip, base position, width and end ellipse half-height of the published cone.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.display.sphereRadius": {
+          "evidence": "inferred",
+          "meaning": "Projected radius of the printed sphere.",
+          "unit": "Pixels at four times PDF scale"
+        },
+        "data.frame": {
+          "evidence": "implementation",
+          "meaning": "Width and height of the original review window or canvas size for new records.",
+          "unit": "Display coordinate units"
+        },
+        "data.record.classification": {
+          "evidence": "paper",
+          "meaning": "Critical point category supplied by the caller, including node, node saddle, spiral saddle and spiral.",
+          "unit": "Category"
+        },
+        "data.record.eigenAxisDegrees": {
+          "evidence": "implementation",
+          "meaning": "Projected cone axis direction on the canvas, increasing clockwise from up. An unknown direction gives no oriented cone pair.",
+          "unit": "Degrees"
+        },
+        "data.record.realEigenvalue": {
+          "evidence": "implementation",
+          "meaning": "Real part of the eigenvalue selected by the caller. Magnitude determines size. null indicates that the original spectral value is unavailable.",
+          "unit": null
+        },
+        "data.record.unitsPerMagnitude": {
+          "evidence": "implementation",
+          "meaning": "Display scale for a unit magnitude of the eigenvalue's real part in new records.",
+          "unit": "Display coordinate units per unit magnitude"
+        },
+        "source.originalCameraAndScale": {
+          "evidence": "unknown",
+          "meaning": "Original three-dimensional camera and size calibration.",
+          "unit": null
+        },
+        "source.originalJacobianAndPhysicalUnits": {
+          "evidence": "unknown",
+          "meaning": "Original Jacobian, exact eigenvalues and eigenvectors used, and their physical dimensions.",
+          "unit": null
+        }
+      },
+      "encodings": [
+        {
+          "channel": "Solid shape and relative tip positions",
+          "evidence": "paper",
+          "fields": [
+            "data.record.classification",
+            "data.display.classification"
+          ],
+          "mapping": "Nodes use spheres. Cone tips point away from each other for node saddles and spiral saddles and toward each other for spirals. Attracting and repelling nodes share the spherical template."
+        },
+        {
+          "channel": "Cone pair axis",
+          "evidence": "paper",
+          "fields": [
+            "data.record.eigenAxisDegrees",
+            "data.display.angle"
+          ],
+          "mapping": "Align the cone pair with the local eigenplane normal. The current interface takes its canvas angle from the caller."
+        },
+        {
+          "channel": "Sphere radius, cone radius and height",
+          "evidence": "paper",
+          "fields": [
+            "data.record.realEigenvalue",
+            "data.record.unitsPerMagnitude",
+            "data.display.sphereRadius",
+            "data.display.cones[]"
+          ],
+          "mapping": "The paper scales the template by the real part of the eigenvalue. New records use the specified magnitude and scale. Published windows use independently measured projection dimensions."
+        }
+      ],
+      "nonEncodings": [
+        {
+          "evidence": "paper",
+          "meaning": "Explain local flow and seeding geometry. Retain them in the publication comparison image.",
+          "role": "Coordinate axes, eigenplanes and streamlines"
+        },
+        {
+          "evidence": "observed",
+          "meaning": "Show solid surfaces, end caps and three-dimensional lighting. Available material identifies no independent scientific quantity encoded by color.",
+          "role": "Magenta gradient and shading"
+        }
+      ],
+      "sources": [
+        {
+          "paper": "Image-based streamline generation and rendering",
+          "page": 5,
+          "figure": 4
+        },
+        {
+          "paper": "Image-Based Streamline Generation and Rendering",
+          "page": 5,
+          "figure": 4
+        }
+      ]
+    }
+  },
+  "variants": {},
+  "input": {
+    "design": "streamline-seeding-template",
+    "input_origin": "observed_streamline_seeding_critical_point_template",
+    "streamlineSeedingTemplate": {
+      "display": {
+        "inputKind": "display-proxy",
+        "frame": [
+          89,
+          86
+        ],
+        "record": null,
+        "display": {
+          "classification": "node",
+          "center": [
+            43.5,
+            43
+          ],
+          "angle": 0,
+          "sphereRadius": 37.1,
+          "cones": [],
+          "sphereMaterial": {
+            "ambient": [
+              46.68,
+              22.52,
+              39.7
+            ],
+            "diffuse": {
+              "direction": [
+                0.598935,
+                -0.565401,
+                0.567097
+              ],
+              "power": 1.0483,
+              "rgb": [
+                178.59,
+                71.91,
+                70.68
+              ]
+            },
+            "highlight": {
+              "direction": [
+                0.335401,
+                -0.245172,
+                0.909614
+              ],
+              "power": 15.9038,
+              "rgb": [
+                4.75,
+                47.36,
+                108.09
+              ]
+            }
+          }
+        }
+      },
+      "exampleInput": {
+        "inputKind": "record",
+        "frame": [
+          128,
+          128
+        ],
+        "record": {
+          "classification": "node",
+          "realEigenvalue": 0.8,
+          "eigenAxisDegrees": 15,
+          "unitsPerMagnitude": 20
+        }
+      },
+      "sourceEvidence": {
+        "paper": "Image-based streamline generation and rendering",
+        "page": 5,
+        "figure": 4,
+        "panel": "a",
+        "pdfSHA256": "1cafa81fb8a04f814424abd7452572eeeedde4ccec4347fc6483cdd7cfd61738",
+        "nativeXref": 49,
+        "nativeImageSHA256": "cc52c2080e54b698a5fa6cd59590a8bc6478355d6316adacdf3c61bda4716253",
+        "referenceRGBSHA256": "cbb5edd22f0060d42343593b9f7258ddf2208e10a8ef7928c4b4f104e1feba4a",
+        "pdfFrame4x": [
+          227,
+          588,
+          316,
+          674
+        ],
+        "originalJacobian": null,
+        "originalEigenvalues": null,
+        "originalEigenvectors": null,
+        "originalView": null,
+        "sourceFullGlyphCaptured": true,
+        "bodyComplete": true,
+        "visibleTopCutPixels": 0,
+        "partlyOccludedByDiagram": false,
+        "sourceLimit": "The fixed window contains the complete sphere. The black coordinate frame and flow arrow belong to the background explanation.",
+        "hypothesisNotice": "The paper confirms critical point class and template shape. Original eigenvalues, axis directions and camera are unpublished.",
+        "qualityGatePassed": true,
+        "requiredLayersVerified": true,
+        "sourceOwnershipResolved": true,
+        "qualityReviewerSHA256": "d5a8aa443cdb1770164cab4ce37b1ddb569ce8174592678c71051acd41a90018",
+        "sphereMaterialSHA256": "241b3850b6b238d0e0e50a98329ca92e04c532354be92dd679507bae47e02144"
+      },
+      "referenceCrop": [
+        0,
+        615,
+        89,
+        86
+      ],
+      "contextCrop": [
+        0,
+        0,
+        1020,
+        615
+      ],
+      "atlasSize": [
+        1020,
+        2072
+      ]
+    },
+    "instance": "1cafa81fb8a0-p005-fd219b7ca3:1"
+  }
+}

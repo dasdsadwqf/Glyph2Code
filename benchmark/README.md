@@ -18,23 +18,22 @@ The design index maps each ID to one `file`. Within that file, `variants[variant
 From the repository root, export the two public files for a task into a new directory. Give those files and your method instructions to the generator. Exclude reference sources, runtime settings, test draws and results. The three tasks with [private artwork](../PROTOCOL.md#local-artwork) require locally reconstructed examples.
 
 ```sh
-python evaluation/protocol.py C output/C
-python scripts/setup.py --only inputs --generate
-python evaluation/sampling/materialize.py --check --workers 4
+npm run export -- C output/C
+npm run setup -- inputs --generate
+npm run sample -- --check --workers 4
 ```
 
 The evaluator resolves a task through [dataset/designs/index.json](../dataset/designs/index.json). A design's domain determines legal values. The benchmark selects how to draw them. Published draws and programs are available from the [release](../README.md#reproduce-the-results). See the [reproduction protocol](../PROTOCOL.md) for details.
 
 ## Use the sampler separately
 
-The [shared sampler](../evaluation/sampling/sampler.py) accepts a design dictionary and a policy. It does not read task lists or download data. The following example takes the first three records without writing any files. The public record and any additional excluded records are in the reference interface.
+The [shared sampler](../evaluation/sampling/sampler.mjs) accepts a design object and a policy. It does not read task lists or download data. The following example takes the first three records without writing any files. The public record and any additional excluded records are in the reference interface.
 
-```python
-from evaluation import protocol
-from evaluation.sampling.sampler import sample
-
-design = protocol.domain("C")
-draws = sample(design, protocol.sampling, indices=range(3))
+```js
+import {domain, sampling} from './evaluation/protocol.mjs'
+import {sample} from './evaluation/sampling/sampler.mjs'
+const design = domain('C')
+const draws = sample(design, sampling, [0, 1, 2])
 ```
 
-For a new study use a separate policy, e.g. `dict(protocol.sampling, seed=42, samples=256)`. The published evaluator validates the original draw hashes and will reject a different sequence.
+For a new study use a separate policy, e.g. `{...sampling, seed:42, samples:256}`. The published evaluator validates the original draw hashes and will reject a different sequence.

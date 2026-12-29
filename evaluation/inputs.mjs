@@ -8,7 +8,7 @@ export const root=resolve(import.meta.dirname,'..')
 export const read=path=>readFileSync(join(root,path),'utf8')
 export const sha=data=>createHash('sha256').update(data).digest('hex')
 const json=path=>JSON.parse(read(path))
-const tasks=json('benchmark/tasks.json'), index=json('dataset/designs/index.json')
+export const tasks=json('benchmark/tasks.json'), index=json('dataset/designs/index.json')
 const generation=json('benchmark/generation.json'), policy=json('benchmark/scoring.json')
 const backing=json('evaluation/rendering/backings.json'), external=json('evaluation/rendering/external.json')
 const {inputs,runtime}=json('scripts/assets.json')
@@ -55,7 +55,7 @@ export function heldout(name) {
   if(rows.length!==count)throw Error('Invalid draw count')
   return rows
 }
-export function loadTask(name){
+export function resolveTask(name){
   checkName(name)
   const {designId,variant='default'}=tasks[name]
   // Match the public export's SHA-256 without rounding or rewriting numeric literals.
@@ -70,6 +70,10 @@ export function loadTask(name){
   const nested=!!meta.recordKeys
   if(!isDeepStrictEqual(Object.keys(contract).sort(),generation.contractKeys[nested?'nested':'flat'].slice().sort()))
     throw Error('Public contract changed for '+name)
+  return {designId,variant,descriptor:index[designId].variants[variant],entry,meta,nested,contract,data}
+}
+export function loadTask(name){
+  const {meta,nested,contract}=resolveTask(name)
   return {name,meta,nested,example:contract.example,options:nested?contract.fixedOptions:contract.options,
     spec:backing[name],semantic:name==='texture-line'||name==='tonal-harmony'}
 }

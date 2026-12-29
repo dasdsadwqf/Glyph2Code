@@ -1,6 +1,6 @@
 # Reproduction guide
 
-[Install the release data](README.md#reproduce-the-results) before using the commands below. For rendering, also [install the evaluator](README.md#render-a-component). Version 1.2.0 separates dataset entries from benchmark policies and reuses the three v1.1.0 data packs. Contracts, public images, sample order, programs and numerical archives are unchanged.
+Use Node.js 24.14+ and run `npm ci`, then [install the benchmark data](README.md#reproduce-the-results). The three v1.1.0 data packs supply reference programs, ordered records and archived results. The current design records provide the English contracts. Keep the measurement archive paired with the run you want to reproduce.
 
 ## Identifiers and inputs
 
@@ -8,7 +8,7 @@ The catalog and task list have different inclusion criteria. The catalog include
 
 - The key in [dataset/glyphs/index.json](dataset/glyphs/index.json) identifies an annotated unit. Its `designId` joins [the design catalog](dataset/designs/). Boxes contain the two corner coordinates in the annotated scene's coordinate system. The scene and source fields locate the evidence. The catalog distinguishes observed, documented and inferred encodings and implementation choices. Display parameters should not be interpreted as recovered real-world measurements.
 - [benchmark/tasks.json](benchmark/tasks.json) selects a design and optional variant. Look up the design in [dataset/designs/index.json](dataset/designs/index.json), then select the variant or `default`. All paths in this index start at the repository root. The historical `design` inside a public contract identifies the task. Four such names differ from the catalog design ID.
-- Follow the index’s `file` to [design.json](dataset/designs/C/design.json). Under `variants[variant]`, `contract` contains the English task and `domain` specifies the sampling distribution. Do not sort the domain fields. The [generation rules](benchmark/generation.json) define the two model-visible files. `python evaluation/protocol.py C output/C` exports just those inputs. Method-specific instructions are supplied separately.
+- Follow the index’s `file` to [design.json](dataset/designs/C/design.json). Under `variants[variant]`, `contract` contains the English task and `domain` specifies the sampling distribution. Do not sort the domain fields. The [generation rules](benchmark/generation.json) define the two model-visible files. `npm run export -- C output/C` exports just those inputs. Method-specific instructions are supplied separately.
 - The variant's `reference` object records the reviewed source, rectangle, frozen anchor, executable bundle, fixed payload, asset requirements and hashes. The source may differ from the original anchor. `recordKeys` preserves nested field order, `recordLiteral` preserves numeric serialization where required, and five designs also exclude an earlier public record. The runtime manifest in [assets.json](scripts/assets.json) supplies exact status messages for nine reference bundles that emit an additional DOM element. These checks run only on the reference side. Keep the design record and manifest out of the generator input.
 - The task ID is the filename stem under `benchmark/heldout/`. In 515 tasks each entry is the variable record. In 56 tasks it has record and context fields. In both cases the evaluator keeps options fixed. For the nested variant, an inner options field is exposed as context.parameters to avoid shadowing the fixed options.
 - The [design index](dataset/designs/index.json) links each design to a `file` containing its `description` and each task variant to readable code. Sources used by one design live in that design's folder. Shared components and helpers live in [designs/_shared](dataset/designs/_shared/). The selected entry is a Vue component for 553 tasks and a JavaScript or TypeScript module for 18 tasks.
@@ -16,11 +16,11 @@ The catalog and task list have different inclusion criteria. The catalog include
 
 ## Sampling and scoring
 
-[Sampling](benchmark/sampling.json) and [scoring](benchmark/scoring.json) are benchmark policies. Their implementations live under [evaluation](evaluation/). The typed field law draws bounded numbers uniformly, uses inclusive integer ranges and uniform discrete choices, and proposes null with probability 1/5 for nullable fields. Array lengths and union alternatives are drawn before their contents. Domain constraints and constructors can change the resulting distribution. See [the generator](evaluation/sampling/constraints/corpus_contracts.py).
+[Sampling](benchmark/sampling.json) and [scoring](benchmark/scoring.json) are benchmark policies. Their implementations live under [evaluation](evaluation/). The typed field law draws bounded numbers uniformly, uses inclusive integer ranges and uniform discrete choices, and proposes null with probability 1/5 for nullable fields. Array lengths and union alternatives are drawn before their contents. Domain constraints and constructors can change the resulting distribution. See [the generator](evaluation/sampling/constraints/domain.mjs).
 
-For each task and zero-based draw index, the generator derives its random stream from the protocol identifier, master seed 18532, task ID, draw index and retry index. Whole records are sampled subject to the domain and cross-field constraints. Public records are excluded, scheduled cases are disabled and natural repetitions are retained. Compare [evaluation/sampling/regenerate.py](evaluation/sampling/regenerate.py) with [evaluation/sampling/materialize.py](evaluation/sampling/materialize.py) for the pre-adaptation hashes and the exposed fields, respectively. All methods share the same ordered draws. Six tasks use English category labels in place of the identifiers in the original input pack. The loader verifies the pack and applies the exact value aliases in [assets.json](scripts/assets.json). Locally regenerated inputs already use these labels. There are 65,444 distinct records counted within tasks.
+For each task and zero-based draw index, the generator derives its random stream from the protocol identifier, master seed 18532, task ID, draw index and retry index. Whole records are sampled subject to the domain and cross-field constraints. Public records are excluded, scheduled cases are disabled and natural repetitions are retained. Compare [evaluation/sampling/regenerate.mjs](evaluation/sampling/regenerate.mjs) with [evaluation/sampling/materialize.mjs](evaluation/sampling/materialize.mjs) for the pre-adaptation hashes and the exposed fields, respectively. All methods share the same ordered draws. Six tasks use English category labels in place of the identifiers in the original input pack. The loader verifies the pack and applies the exact value aliases in [assets.json](scripts/assets.json). Locally regenerated inputs already use these labels. There are 65,444 distinct records counted within tasks.
 
-The check against [ordered hashes](experiments/input-digests.json) protects the published run. For an independent sampling experiment, pass a policy dictionary to `sample(design, policy)` in [sampler.py](evaluation/sampling/sampler.py) and use a separate output directory. Changing a policy does not change the archived comparison.
+The check against [ordered hashes](experiments/input-digests.json) protects the published run. For an independent sampling experiment, pass a policy object to `sample(design, policy)` in [sampler.mjs](evaluation/sampling/sampler.mjs) and use a separate output directory. Changing a policy does not change the archived comparison.
 
 The scoring path `direct-rgba-v1` reads both sides through Canvas. SVG uses Chromium's `drawElementImage` and `requestPaint`. Canvas references use a fitted `drawImage` with snapped edges. Pixel transfer uses raw RGBA or lossless run lengths. Unsupported readout raises an error. A bundled [WebAssembly SIMD module](evaluation/scoring/metric.wasm) computes the three integer sums. Alpha sums fit in 32 bits and weighted color uses 64-bit accumulation. The JS fallback uses exact integers below 2^53. The [WAT source](evaluation/scoring/metric.wat) can be rebuilt by maintainers with wabt 1.0.39 (`wat2wasm metric.wat -o metric.wasm`). Exponential terms and the final logarithm use 40 decimal digits internally and round to binary64 before compensated summation and final division, respectively. The JSON fields `renderer`, `kernel` and `browser` identify the configuration. Compilation can fail before a browser starts.
 
@@ -75,12 +75,31 @@ No document is fetched or sent to an external service. For the three tasks below
 | eye-flower | Active Gaze Labeling: Visualization for Trust Building | 2 |
 
 ```sh
-python evaluation/rendering/assets.py /path/to/private-copies
-python evaluation/rendering/assets.py /path/to/private-copies --stream eye-flower | node evaluation/evaluate.mjs eye-flower --artwork-stdin --example private-example.png
-python evaluation/rendering/assets.py /path/to/private-copies --stream dataquilt-coffee | node evaluation/evaluate.mjs dataquilt-coffee --artwork-stdin --reference private-target.png
+node evaluation/rendering/assets.mjs /path/to/private-copies
+npm run evaluate -- eye-flower --artwork-dir /path/to/private-copies --example private-example.png
+npm run evaluate -- dataquilt-coffee --artwork-dir /path/to/private-copies --reference private-target.png
 ```
 
-Install the optional Python packages in requirements.txt for private asset preparation. The first command checks both documents. During the two example runs, the extractor pipes verified data URIs to Node. A caller with its own verified assets can supply the same key-to-URI map through the session’s artwork option. No PDF is read by the scorer. The loader renders the specified areas in memory and verifies every asset before supplying it to a component. Never commit locally restored images. Standalone numerical reproduction works without either document.
+The first command verifies both documents and ten extracted assets. For a single task, `--artwork-dir` loads only the necessary document. MuPDF renders the regions in memory and sharp encodes the WebP asset. The loader checks each asset digest. The session also accepts a verified `artwork` map via its constructor. Keep the PDFs and any locally restored images private. Archived comparisons need neither document.
+
+## Generation and resumption
+
+```sh
+npm run generate -- --help
+npm run generate -- --task C --model qwen3.8-flash --method direct
+npm run generate -- --task public --model all --method all
+npm run generate -- --task all --model all --method all --artwork-dir /path/to/private-copies
+```
+
+All four commands run offline. The last one covers 571 tasks and 15,988 configurations. It constructs 11,420 first-stage requests. The remaining stages depend on actual model replies. `critique` (Feedback) uses the Direct draft, `repair` reuses the DB draft and `plan` first obtains a plan. A selection includes required parents. `public` selects the 568 tasks that need no local artwork.
+
+Paid generation requires the explicit combination `--paid --out DIR --budget TOKENS --max-calls N` and environment variables `DASHSCOPE_BASE_URL` and `DASHSCOPE_API_KEY`. The base URL must be an accepted HTTPS compatible-mode endpoint. Use a private run directory such as `output/run-01`, outside version control. Set `--rpm` and `--concurrency` to control dispatch. Only run generated code in an isolated environment. Feedback may execute a generated draft. The provider receives the task instructions, public example and method-specific material, including draft code or previews when applicable. Select tasks with local artwork for a paid run only if sending the reconstructed example is permitted.
+
+Keep the entire directory together. One writer records reservations in `ledger.jsonl` before sending. The caps cover the whole directory, including earlier attempts. To pause new requests, create `HOLD` in that directory. Resume with the same directory and endpoint after clearing the hold. Never remove `generation.lock` while a writer is active. An uncertain request without a verifiable receipt blocks resumption to prevent duplicate charges. Inspect the provider record and restore consistent checkpoints before continuing.
+
+Text checks and local Tesseract OCR can hold a configuration for review (exit code 2). Inspect the flagged previews. For an approved preview only, add its SHA-256 to the JSON array in `DIR/approved-images.json` and rerun the same selection. Approval does not bypass text checks. No OCR data is fetched at runtime.
+
+Each `DIR/<model>/jobs/<task>/<method>/generation.json` records the source digest or failure. For a reviewed successful submission pass the adjacent `Submission.vue` to `npm run evaluate -- TASK --vue PATH` or `factory.js` to `npm run evaluate -- TASK --piccl PATH`. Include all failed configurations when comparing methods. The archived-table commands below read pinned measurements, independent of this directory.
 
 ## Archived results
 
@@ -97,12 +116,19 @@ The result axes are task ID (see the task array in measurements.npz), model, met
 | PiCCL | Authors' renderer with a custom factory prompt | 1 |
 
 ```sh
-python scripts/setup.py --only results
-python experiments/reproduce.py
-python experiments/analysis/check_sampling.py
-python experiments/analysis/check_cases.py
+npm run setup -- results
+npm run reproduce
+npm run precision
+npm run cases
 ```
 
-The first command recomputes aggregate errors, completion counts, paired comparisons and the supplied table fragments. It checks the pinned results.json and writes a new JSON file and four TeX fragments in experiments/generated/. Resolution sensitivity constants come from the earlier diagnostic run. The remaining commands check the sampling analysis and selected historical examples. The quality sample concerns the earlier audit. It is not an estimate of the residual error rate in this release.
+`reproduce` recomputes the historical aggregate errors, completion counts, paired comparisons and table fragments. It checks the pinned `results.json` and writes JSON and TeX files to `experiments/generated/`. Six raster-density annotations are carried forward from the earlier diagnostic study. The pack does not contain those raw observations. `precision` checks sampling diagnostics and `cases` verifies historical examples. The earlier quality audit does not estimate residual error in this release.
 
-This is an offline evaluation and numerical reproduction release. Rerunning the provider calls is outside its scope. New Vue submissions must be a single component with a TypeScript script setup block, a single SVG root and no external resources. For PiCCL, supply a JavaScript function expression accepting the PiCCL library, the record and options, returning an array of native objects. The host provides the library. Browser versions and typefaces can affect new renders. The historical environment used Edge 159.0.4402.72 on Windows with GPU rasterization disabled.
+If you have the English run’s separate `measurements.npz`, supply its containing directory. The loader checks the archive digest and uses its fixed task, model and method order. Keep outputs separate. The historical case diagnostics are unavailable for this pack.
+
+```sh
+npm run reproduce -- --data /path/to/english --output output/english
+npm run precision -- --data /path/to/english --output output/english
+```
+
+New Vue submissions must be a single component with a TypeScript script setup block, a single SVG root and no external resources. For PiCCL, supply a JavaScript function expression accepting the PiCCL library, the record and options, returning an array of native objects. The host provides the library. Browser versions and typefaces can affect new renders. The historical environment used Edge 159.0.4402.72 on Windows with GPU rasterization disabled.

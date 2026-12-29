@@ -2,18 +2,28 @@
   "name": "glyph2code-benchmark",
   "private": true,
   "type": "module",
-  "description": "Offline Node.js renderer and scorer for Glyph2Code",
+  "description": "Node.js sampling, generation, evaluation and reproduction for Glyph2Code",
   "scripts": {
-    "test": "node --test evaluation/evaluate.test.mjs evaluation/scoring/portable.test.mjs",
-    "evaluate": "node evaluation/evaluate.mjs",
     "postinstall": "node scripts/browser.mjs",
-    "setup": "node scripts/setup.mjs"
+    "setup": "node scripts/setup.mjs",
+    "test": "node --test --test-concurrency=2 \"scripts/*.test.mjs\" \"evaluation/**/*.test.mjs\" \"experiments/**/*.test.mjs\"",
+    "export": "node evaluation/protocol.mjs",
+    "sample": "node evaluation/sampling/materialize.mjs",
+    "generate": "node experiments/generate.mjs",
+    "evaluate": "node evaluation/evaluate.mjs",
+    "reproduce": "node experiments/reproduce.mjs",
+    "precision": "node experiments/analysis/check_sampling.mjs",
+    "cases": "node experiments/analysis/check_cases.mjs"
   },
   "dependencies": {
+    "@tesseract.js-data/chi_sim": "1.0.0",
     "@vue/compiler-sfc": "3.5.44",
     "decimal.js": "10.6.0",
     "fflate": "0.8.4",
+    "mupdf": "1.28.6",
     "playwright-core": "1.65.2",
+    "sharp": "0.34.5",
+    "tesseract.js": "7.0.0",
     "typescript": "5.9.3"
   },
   "engines": {

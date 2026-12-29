@@ -29,33 +29,37 @@ Click an example to open its **input, drawing code and source location**. SmartA
 
 Only the chosen task's `contract.json`, `example.png` and method instructions go to the generation model. Keep the evaluation records, reference code and results separate. Historical test records are public for reproduction.
 
-For example, [task C](benchmark/tasks.json) selects [design C](dataset/designs/C/). The [design record](dataset/designs/C/design.json) groups its English contract, sampling domain and reference settings under `variants.default`. The [example image](dataset/designs/C/public-example/example.png) sits beside the record. Run `python evaluation/protocol.py C output/C` to export just the two public inputs. Three examples require [local artwork](PROTOCOL.md#local-artwork).
+For example, [task C](benchmark/tasks.json) selects [design C](dataset/designs/C/). The [design record](dataset/designs/C/design.json) groups its English contract, sampling domain and reference settings under `variants.default`. The [example image](dataset/designs/C/public-example/example.png) sits beside the record. Run `npm run export -- C output/C` to export just the two public inputs. Three examples require [local artwork](PROTOCOL.md#local-artwork).
 
 ## Reproduce the results
 
-Use Python 3.11 in a clean environment and run commands from the repository root. For the historical checkout, unpack the [v1.2.0 offline edition](https://github.com/dasdsadwqf/Glyph2Code/releases/download/v1.2.0/Glyph2Code-v1.2.0-offline.zip) and skip the first command. It contains the previous PNG evaluator and all three data packs. For direct RGBA, use this checkout and the setup command below. Python, Node, their dependencies and a browser are installed separately. No model calls, original articles or API keys are needed to recompute the archived results.
+Run these commands at the repository root with Node.js 24.14+ and npm. The commands below use no API key and make no model requests.
 
 ```sh
-python scripts/setup.py
-python scripts/setup.py --verify
-python -m pip install numpy==2.2.6
-python experiments/reproduce.py
-python experiments/analysis/check_sampling.py
-python experiments/analysis/check_cases.py
-python evaluation/sampling/materialize.py --check
-python scripts/test_release.py
-python evaluation/test_protocol.py
+npm ci
+npm run setup -- --generate
+npm run setup -- --verify
+npm test
+npm run evaluate
+npm run generate
+npm run reproduce
+npm run precision
+npm run cases
 ```
 
-For the main table alone, install NumPy and run `python scripts/setup.py --only results` followed by `python experiments/reproduce.py`. This validates [the published numbers](experiments/results.json) and writes fresh files to `experiments/generated/`. See [the protocol](PROTOCOL.md) for the scoring equations, confidence checks and model settings.
+`npm ci` installs the software and checks the [browser](#render-a-component). Setup verifies the data packs and generates the 571 ordered input files locally when missing. Omit `--generate` to download the inputs instead. Use `npm run sample -- --check` to regenerate in memory and compare every record with an installed pack.
+
+`npm run evaluate` compares the two [SmartAdP examples](examples/smartadp/) on all 128 draws. `npm run generate` checks an English request offline. See [generation and resumption](PROTOCOL.md#generation-and-resumption) for all four models, seven strategies and explicit paid controls.
+
+For the published table alone, run `npm ci`, `npm run setup -- results` and `npm run reproduce`. The last command recomputes the historical comparison from the installed losses, checks [the published numbers](experiments/results.json) and writes to `experiments/generated/`. The [reproduction guide](PROTOCOL.md#archived-results) also covers the separate English-run archive.
 
 | Pack | Installed location | Contents |
 |---|---|---|
 | `inputs` | `benchmark/heldout/` | 571 ordered JSON files with 128 draws each |
 | `runtime` | `evaluation/rendering/bundles/` | 264 frozen JavaScript programs linked from the [dataset](dataset/) |
-| `results` | `experiments/data/` | Two NumPy archives covering 15,988 submissions and 2,046,464 scored positions, including failures |
+| `results` | `experiments/data/` | Two NPZ files covering 15,988 submissions and 2,046,464 scored positions, including failures |
 
-`python scripts/setup.py --local /path/to/zips` uses local packs. `python scripts/setup.py --only inputs --generate` regenerates the inputs without a download. Checksums for each ZIP and its extracted tree are pinned in [assets.json](scripts/assets.json). Existing files that differ are never overwritten by the installer.
+`npm run setup -- --local /path/to/zips` uses local packs. `npm run setup -- inputs --generate` regenerates the inputs without a download. Checksums for each ZIP and its extracted tree are pinned in [assets.json](scripts/assets.json). Existing files that differ are never overwritten by the installer.
 
 ## Render a component
 
@@ -76,7 +80,7 @@ Use `--piccl factory.js` for a PiCCL factory. Run only reviewed submissions in a
 
 Repeat `--vue` or `--piccl` for multiple submissions of the same kind. A single submission returns a JSON object. Multiple submissions return an ordered array. The default pool runs up to four workers. Use `--workers 1 --depth 1` for serial scoring. For a long run keep one [EvaluationSession](PROTOCOL.md) open and group submissions by task. Up to two submissions overlap by default. Consecutive submissions for the same task share up to 128 reference frames (512 MiB). Each group uses a fresh offline context.
 
-The live scorer uses a bundled WebAssembly SIMD module with a JavaScript fallback. Set `GLYPH_KERNEL=js` to force JavaScript. Scoring requires no local compiler, GPU or Python. Set `GLYPH_RENDER_TEST=1` before `npm test` for a real browser test. Direct readout requires `drawElementImage`, `requestPaint` and `Uint8Array.toBase64`. Three tasks need [private artwork](PROTOCOL.md#local-artwork) prepared separately. Sampling experiments and historical table reproduction are offline Python tools.
+The live scorer uses a bundled WebAssembly SIMD module with a JavaScript fallback. Set `GLYPH_KERNEL=js` to force JavaScript. All commands use Node.js. Keep the platform-specific npm packages enabled for image processing. No local compiler or GPU is required. Set `GLYPH_RENDER_TEST=1` before `npm test` for a real browser test. Direct readout requires `drawElementImage`, `requestPaint` and `Uint8Array.toBase64`. Three tasks need [private artwork](PROTOCOL.md#local-artwork) prepared separately.
 
 ## Reproduction scope
 

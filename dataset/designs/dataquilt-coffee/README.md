@@ -27,6 +27,6 @@ DataQuilt: Extracting Visual Elements from Images to Craft Pictorial Visualizati
 Follow the [setup instructions](../../../README.md#render-a-component) once. The example uses the public record. The transparent target uses the first of 128 held-out records.
 
 ~~~sh
-python evaluation/rendering/assets.py /path/to/private-copies --stream dataquilt-coffee | node evaluation/evaluate.mjs dataquilt-coffee --artwork-stdin --example public.png
-python evaluation/rendering/assets.py /path/to/private-copies --stream dataquilt-coffee | node evaluation/evaluate.mjs dataquilt-coffee --artwork-stdin --reference target.png --index 0
+npm run evaluate -- dataquilt-coffee --artwork-dir /path/to/private-copies --example public.png
+npm run evaluate -- dataquilt-coffee --artwork-dir /path/to/private-copies --reference target.png --index 0
 ~~~

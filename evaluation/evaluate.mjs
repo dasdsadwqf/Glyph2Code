@@ -2,10 +2,10 @@ import { Dispatch } from './rendering/dispatch.mjs'
 import {browserChannel} from '../scripts/browser.mjs'
 import { Worker } from 'node:worker_threads'
 import { readFileSync,writeFileSync } from 'node:fs'
-import { basename } from 'node:path'
+import { basename,join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { crc32,deflateSync } from 'node:zlib'
-import { group, sha, count as samples, failure, lambda, loadTask, legacy, prepare, heldout } from './inputs.mjs'
+import { root, group, sha, count as samples, failure, lambda, loadTask, legacy, prepare, heldout } from './inputs.mjs'
 import { kernel } from './scoring/kernel.mjs'
 import { renderingMode, useEdits, canShare } from './rendering/groups.mjs'
 export {useEdits}
@@ -256,22 +256,28 @@ function png(rgba){
 }
 async function main(){
   const str={type:'string'},bool={type:'boolean'},files={...str,multiple:true}
-  const {values:v,positionals}=parseArgs({allowPositionals:true,options:{
+  const demo=process.argv.length===2
+  const example=file=>join(root,'examples','smartadp',file+'.vue')
+  const args=demo?['C','--vue',example('Complete'),'--vue',example('Incomplete')]:process.argv.slice(2)
+  const {values:v,positionals}=parseArgs({args,allowPositionals:true,options:{
     vue:files,piccl:files,example:str,reference:str,index:str,draws:bool,workers:str,count:str,
-    depth:str,policy:str,channel:str,'artwork-stdin':bool,'repeat-public':bool,help:bool}})
-  const usage='node evaluation/evaluate.mjs TASK (--vue file.vue ... | --piccl factory.js ... | --draws | --example out.png | --reference out.png) [--index 0] [--count 128] [--workers 4] [--depth 1|2] [--policy static|queue|steal] [--channel msedge|chromium] [--artwork-stdin] [--repeat-public]'
+    depth:str,policy:str,channel:str,'artwork-stdin':bool,'artwork-dir':str,'repeat-public':bool,help:bool}})
+  const usage='node evaluation/evaluate.mjs TASK (--vue file.vue ... | --piccl factory.js ... | --draws | --example out.png | --reference out.png) [--index 0] [--count 128] [--workers 4] [--depth 1|2] [--policy static|queue|steal] [--channel msedge|chromium] [--artwork-stdin | --artwork-dir DIR] [--repeat-public]'
   if(v.help){console.log(usage);return}
   if(positionals.length!==1||[v.vue,v.piccl,v.example,v.reference,v.draws].filter(Boolean).length!==1)throw Error(usage)
   const [name]=positionals
   if(v.draws){console.log(JSON.stringify(heldout(name)));return}
-  const artwork=v['artwork-stdin']?JSON.parse(readFileSync(0,'utf8').replace(/^\uFEFF/,'')):{}
+  if(v['artwork-stdin']&&v['artwork-dir'])throw Error('Choose one artwork source')
+  const artwork=v['artwork-dir']?await (await import('./rendering/assets.mjs')).localArtwork(v['artwork-dir'],[name]):
+    v['artwork-stdin']?JSON.parse(readFileSync(0,'utf8').replace(/^\uFEFF/,'')):{}
   const session=new EvaluationSession({channel:v.channel,workers:Number(v.workers??4),depth:Number(v.depth??2),policy:v.policy,artwork,reusePublic:!v['repeat-public']})
   try {
     if(v.vue||v.piccl){
       const paths=v.vue??v.piccl
       const rows=await session.scoreMany(paths.map(path=>({task:name,path,count:Number(v.count??samples),piccl:!!v.piccl})))
       const results=rows.map((result,i)=>({...result,submission:basename(paths[i])}))
-      console.log(JSON.stringify(results.length===1?results[0]:results,null,2))
+      const display=demo?results.map(({loss,...summary})=>summary):results
+      console.log(JSON.stringify(display.length===1?display[0]:display,null,2))
     }else{
       const {image}=await session.render(name,{example:!!v.example,indices:[Number(v.index??0)]})
       writeFileSync(v.example??v.reference,v.example?image:png(image))
